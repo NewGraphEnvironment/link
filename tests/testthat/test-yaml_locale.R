@@ -21,9 +21,8 @@ test_that("every bundled config loads the same under LC_CTYPE=C", {
       withr::with_locale(c(LC_CTYPE = "C"), lnk_config(nm)),
       error = function(e) e
     )
-    expect_false(inherits(c_loc, "error"),
-                 info = paste(nm, if (inherits(c_loc, "error"))
-                   conditionMessage(c_loc)))
+    why <- if (inherits(c_loc, "error")) conditionMessage(c_loc) else ""
+    expect_false(inherits(c_loc, "error"), info = paste(nm, why))
     if (inherits(c_loc, "error")) next
     expect_gt(length(utf8$species), 0)
     expect_identical(c_loc, utf8, info = nm)
@@ -79,10 +78,11 @@ test_that("R/ reads YAML only through .lnk_yaml_read()", {
     walk <- function(e) {
       if (is.call(e)) {
         head <- e[[1]]
+        ns_call <- is.call(head) && length(head) == 3L &&
+          as.character(head[[1]]) %in% c("::", ":::")
         fn <- if (is.name(head)) {
           as.character(head)
-        } else if (is.call(head) && length(head) == 3L &&
-                   as.character(head[[1]]) %in% c("::", ":::")) {
+        } else if (ns_call) {
           as.character(head[[3]])
         } else {
           ""
