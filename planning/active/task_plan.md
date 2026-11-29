@@ -79,7 +79,7 @@ Decisions made while planning, mechanism only:
 - [x] Edit #334's body: the "One related cost" paragraph (the listing is bounded by the 30-day rule) and
       the History bullet's "A keep-the-last-N lifecycle rule is the bucket owner's call" (what exists, and
       decision 3)
-- [ ] NEWS bullet (no version change; `Bump: patch` in the PR body); `/code-check branch`;
+- [x] NEWS bullet (no version change; `Bump: patch` in the PR body); `/code-check branch`;
       `/planning-archive` only under decision 1(a), then `/gh-pr-push` with #334 staying open on the public
       read (under 1(b) keep the PWF open across both PRs, or archive and start Phase 2 from a fresh branch)
 
@@ -128,7 +128,7 @@ Decisions made while planning, mechanism only:
 ## Validation
 
 - [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
