@@ -1,3 +1,14 @@
+# link 0.96.0
+
+**link pins fresh 0.57.0: `lake_rearing` counts reservoirs, and YAML is read as UTF-8 whatever the locale** ([#511](https://github.com/NewGraphEnvironment/link/issues/511), backlog move 21). No output token moves.
+
+- **`lake_rearing` gains reservoir lines.** fresh 0.57.0's lake bucket reads reservoirs (`fwa_manmade_waterbodies_poly`) as well as lakes, each under the rule's `lake_ha_min`; its rule compiler already did, so those lines already counted in `rearing` and `rearing_lake_km`. Built before and after on NARC and CHWK under `default` and NARC under `bcfishpass`: every persisted table's digest outside `lake_rearing`, the output tokens and the habitat gate's counts are identical, and 132 `lake_rearing` rows go FALSE to TRUE on 5 reservoirs (CHWK BT, CO, RB; NARC BT, CO, RB). Lake hectares rise with them (NARC BT and RB +235.65 ha). `data-raw/logs/fresh_pin_511/`.
+- **No token moves** (owner, at the plan gate): no axis names habitat flags, so a re-model at 0.57.0 lands under the same tokens with a different `lake_rearing`, told apart by `log.fresh_version` and `fresh_sha`.
+- **YAML is read as UTF-8 whatever the locale.** Under `LC_CTYPE=C`, `yaml::read_yaml()` read the bundles' rules and manifests (which hold em-dashes) as NULL: six bundles failed to load and `default_rearbreaks` loaded with no species. Every YAML read in `R/` now goes through one reader, fresh's form, and a test refuses a bare one.
+- **fresh's stricter rules files refuse nothing link ships or generates** (all 29 rules files in the repo load), and its waterbody-connected spawning floor change moves nothing: every SK and KO rule declares `lake_ha_min: 200`.
+- `.lnk_discharge_join()` keeps adding its own discharge columns, now documented for its per-group reset rather than fresh's old text typing, which 0.57.0 fixed.
+- **Owed after merge:** fresh 0.57.0 at the tag into each host's shared library and a re-prep (`load_all()` refuses 0.56.0 at the new floor); the full pre-run gate before the next provincial run (`R/` and the pin changed); that run re-models every group at 0.57.0.
+
 # link 0.95.1
 
 - **How long a pinned build stays readable** ([#334](https://github.com/NewGraphEnvironment/link/issues/334)). `habitat/` keeps a superseded version for at least 30 days after the republish that replaced it (the bucket's noncurrent-version rule), not indefinitely: past that, a reader pinned to an older manifest falls back to the current object, which loads only if its md5 still matches. RUNBOOK §6d and the help for `lnk_catalog()`, `lnk_db_load()` and `lnk_downstream_files()` now say so, and a consumer that pins a build for longer keeps its own copy of the parts. A test now covers the pinned read over https (the encoded `?versionId=` URL and the fallback) with no database, so CI runs it. The public read of `habitat/` stays open on #334, waiting on the account's cost guardrails.

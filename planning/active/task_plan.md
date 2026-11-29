@@ -42,8 +42,8 @@ No plan gate in this pane: a running coordinator dispatched this park (`park rev
 
 ## Phase 3: Release text
 
-- [ ] `NEWS.md`: a new top entry in the form `/gh-pr-merge` writes (NEWS.md has no development heading; the top is the released 0.95.1), the PR body carrying `Bump: minor`: fresh 0.57.0, `lake_rearing` counts reservoirs (what moves, measured), locale-safe YAML reads, the discharge comment; the token answer.
-- [ ] CLAUDE.md status block for this move (what landed, Owed, facts not worth re-deriving: the C-locale reads, the silent `default_rearbreaks` load, why the discharge ALTER stays, `yaml::as.yaml`'s escaping under C). Mark two older facts "**Superseded 2026-MM-DD (#511):**" in the file's form (as at CLAUDE.md:543): `frs_col_join()` typing subqueries `text` (CLAUDE.md:976) and `lake_rearing` reading `fwa_lakes_poly` only (CLAUDE.md:872).
+- [x] `NEWS.md`: a new top entry in the form `/gh-pr-merge` writes (NEWS.md has no development heading; the top is the released 0.95.1), the PR body carrying `Bump: minor`. Landed as `# link 0.96.0` with DESCRIPTION 0.96.0 in the PR, as 0.95.0's PR (#526) did: fresh 0.57.0, `lake_rearing` counts reservoirs (what moves, measured), locale-safe YAML reads, the discharge comment; the token answer.
+- [x] CLAUDE.md status block for this move (what landed, Owed, facts not worth re-deriving: the C-locale reads, the silent `default_rearbreaks` load, why the discharge ALTER stays, `yaml::as.yaml`'s escaping under C). Mark two older facts "**Superseded 2026-MM-DD (#511):**" in the file's form (as at CLAUDE.md:543): `frs_col_join()` typing subqueries `text` (CLAUDE.md:976) and `lake_rearing` reading `fwa_lakes_poly` only (CLAUDE.md:872).
 - [ ] Edit #511's body: item 2 corrected (the ALTER stays, and why).
 
 ## Owed at the end (reported, done after merge)
