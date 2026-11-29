@@ -30,6 +30,15 @@ test_that("the vocabulary table holds its invariants", {
   # one.
   expect_false(any(v$introduced == "next" & !is.na(v$retired) &
                      v$retired != "next"))
+  # A branch names its release `next`: a version above the package's own is
+  # one a branch guessed, and two branches guessing collide (#523). The
+  # release writes its own version, which equals it.
+  pkg <- utils::packageVersion("link")
+  for (col in c("introduced", "retired")) {
+    x <- v[[col]][!is.na(v[[col]]) & grepl(ver, v[[col]])]
+    expect_true(all(package_version(x) <= pkg),
+                info = paste(col, "above", format(pkg), "(write next)"))
+  }
 })
 
 vocab_write <- function(lines) {
@@ -80,12 +89,12 @@ test_that("the release fills next in introduced and retired only (#523)", {
   f <- vocab_write(lines)
   n <- link:::.lnk_vocabulary_fill(f, "0.96.0")
   expect_identical(n, 4L)
-  expect_identical(readLines(f), c(
-    vocab_header,
-    '"cut-a","cut","next, then more","next","0.1.0","0.96.0"',
-    '"cut-b","cut","d","s2","0.96.0",',
-    '"cut-c","cut","d","s3","0.96.0","0.96.0"',
-    '"cut-d","cut","d","s4","0.1.0","0.2.0"'))
+  filled <- c(vocab_header,
+              '"cut-a","cut","next, then more","next","0.1.0","0.96.0"',
+              '"cut-b","cut","d","s2","0.96.0",',
+              '"cut-c","cut","d","s3","0.96.0","0.96.0"',
+              '"cut-d","cut","d","s4","0.1.0","0.2.0"')
+  expect_identical(readLines(f), filled)
   # Unquoted cells keep their quoting, and CRLF its line endings.
   g <- withr::local_tempfile(fileext = ".csv")
   writeBin(charToRaw(paste0(vocab_header, "\r\n",
@@ -102,15 +111,19 @@ test_that("a fill with no next leaves the file byte-identical (#523)", {
   before <- tools::md5sum(f)
   expect_identical(link:::.lnk_vocabulary_fill(f, "9.9.9"), 0L)
   expect_identical(unname(tools::md5sum(f)), unname(before))
-  # The shipped table, filled, keeps every other cell.
+  # The shipped table with a `next` in each column, filled, keeps every
+  # other cell.
+  w <- lnk_vocabulary_read()
+  live <- which(is.na(w$retired))[1]
+  w$retired[live] <- "next"
+  w$introduced[nrow(w)] <- "next"
   g <- withr::local_tempfile(fileext = ".csv")
-  file.copy(vocab_path(), g)
-  v <- lnk_vocabulary_read()
-  link:::.lnk_vocabulary_fill(g, "9.9.9")
-  w <- link:::.lnk_vocabulary_read_path(g)
-  fill <- function(x) ifelse(!is.na(x) & x == "next", "9.9.9", x)
-  expect_identical(w, transform(v, introduced = fill(introduced),
-                                retired = fill(retired)))
+  utils::write.csv(w, g, row.names = FALSE, na = "", fileEncoding = "UTF-8")
+  expect_identical(link:::.lnk_vocabulary_fill(g, "9.9.9"), 2L)
+  want <- w
+  want$retired[live] <- "9.9.9"
+  want$introduced[nrow(w)] <- "9.9.9"
+  expect_identical(link:::.lnk_vocabulary_read_path(g), want)
 })
 
 test_that("the fill refuses a malformed version and leaves the file (#523)", {
@@ -177,14 +190,18 @@ vocab_append_only <- function(base, head) {
   ret_back <- back(b$retired, h$retired)
   ret_bad <- !ret_back & !is.na(b$retired) &
     !same_or_filled(b$retired, h$retired)
-  as.character(c(if (length(gone)) paste0(gone, ": removed or renamed"),
+  back_any <- intro_back | ret_back
+  out <- c(
+    if (length(gone)) paste0(gone, ": removed or renamed"),
     if (length(edited)) paste0(edited, ": token, axis or spec edited"),
     if (any(intro_bad)) paste0(b$token[intro_bad], ": introduced changed"),
     if (any(ret_bad)) paste0(b$token[ret_bad], ": unretired or retired changed"),
-    if (any(intro_back | ret_back)) {
-      paste0(b$token[intro_back | ret_back],
+    if (any(back_any)) {
+      paste0(b$token[back_any],
              ": a version on the default branch reads next here; merge main")
-    }))
+    }
+  )
+  as.character(out)
 }
 
 test_that("the append-only check catches a rename, an edit and an unretire", {

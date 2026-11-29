@@ -97,8 +97,9 @@ lnk_vocabulary_read <- function() {
 # unchanged and no `next` left, or nothing is written. Returns the number of
 # cells filled; with none the file is not touched.
 .lnk_vocabulary_fill <- function(path, version) {
-  if (!is.character(version) || length(version) != 1L || is.na(version) ||
-      !.lnk_vocabulary_version_ok(version)) {
+  ok <- is.character(version) && length(version) == 1L && !is.na(version) &&
+    .lnk_vocabulary_version_ok(version)
+  if (!ok) {
     stop("the version to fill must be one string x.y.z; got ",
          paste(format(version), collapse = ", "), call. = FALSE)
   }

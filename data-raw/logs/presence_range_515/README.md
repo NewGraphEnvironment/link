@@ -20,6 +20,7 @@ rows of `configs/default/wsg_species_presence_review.csv`; the write-up is
 - `ranges_six.R` → `ranges_six.csv`: the share of each group's polygon under each range
   code for the species in question (CT, WCT and CCT for the two cutthroat cells).
 - `ranges_liard.R` → `ranges_liard.csv`: rainbow trout range codes over every BC Liard
-  group (`wsg_regions.csv` code `200.692231`), beside `default`'s RB cell.
+  group (`wsg_regions.csv` code `200.692231`), beside the RB cell of bcfishpass's copy of
+  the presence table, without `default`'s overlay (which removes RB in LPRO and UPET).
 
 Both read group polygons from local fwapg and run from the repository root.
