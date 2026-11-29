@@ -54,9 +54,9 @@ No plan gate in this pane: a running coordinator dispatched this park (`park rev
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (full suite 1,613 / 0 failed at `4fd70c74`; after it only `test-yaml_locale.R` and `test-pretest.R`'s inputs changed, both re-run: 6 and 36 blocks, 0 failed)
+- [x] `/code-check branch`: 9 rounds, ended on an enumeration (`review-verdict.md`, `review-enumeration.md`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: the locale tests fail at HEAD and pass after; Phase 2's expected-set compare proves only `lake_rearing` (and the counts that read it) move, every change on a reservoir; `--pick-only` finds no unmapped file; `lnk_preflight_fresh()` passes at 0.57.0 and refuses 0.56.0 on a scratch library.

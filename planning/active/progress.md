@@ -51,3 +51,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-11-29 (resume, run to PR)
+
+- Main had not moved since the park; the plan stood. The owner's gate answer (#533 decision 1, option a: no token moves) recorded.
+- Phase 1 (`add440f8`, `4fd70c74`): fresh pin 0.57.0; `.lnk_yaml_read()` for every YAML read in `R/`; locale tests (fail at HEAD for all 7 bundles); discharge and reservoir text; 28 rules files load under fresh 0.57.0; full suites compared per test (no new failure); `load_all()` and `lnk_preflight_fresh()` refuse fresh 0.56.0.
+- Phase 2 (`f93494d8`): before/after builds on scratch libraries; only `lake_rearing` moves, 132 rows FALSE to TRUE on 5 reservoirs; scratch schemas dropped.
+- Phase 3 (`d2cb135f`): 0.96.0, NEWS, CLAUDE.md status block; #511 body item 2 corrected.
+- `/code-check branch`, 9 rounds (`a5b16a63` to `abdec465`): rounds 2 to 8 each found a gap inside the previous fix to the `R/` YAML-reader scan; round 6's response cut the scan back to names and exact-name strings; ended on an enumeration of 27 string positions and every parser token type. Round 9 (clean) reviewed `a763ae7c`, which restored the gate map's rows for the files 0.93.0 deleted.
+- The gate's pick at the branch head passed (`pick_20261129_211413/`).
+- Next: archive, PR with `Bump: minor`; owed after merge as in task_plan.md.
