@@ -25,7 +25,9 @@ lnk_downstream_files(
 A data frame, one row per dependency and table (one row for a
 dependency with nothing to fetch): \code{target}, \code{config}, \code{wsg}, \code{class},
 \code{reason}, \code{table}, \code{key}, \code{href}, \code{rows}, \code{bytes}, \code{md5}, \code{version_id}
-(the S3 version a publish recorded, fetched as named; NA before it),
+(the S3 version a publish recorded, fetched as named while the bucket
+keeps it, at least 30 days after a republish supersedes it; NA before
+it),
 \code{run_id}, \code{config_hash}, \code{link_version}, \code{link_sha}, \code{fwa_url}.
 }
 \description{

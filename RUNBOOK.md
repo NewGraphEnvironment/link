@@ -1649,24 +1649,41 @@ the manifest put starts after every other put has ended.
 asserts it). Each part's, changed per-group part's and the dependency map's
 `VersionId` comes from its put's reply; an unchanged per-group part's comes
 from one `list-object-versions` of its prefix (`IsLatest`; delete markers are
-listed apart). That listing grows with every publish until a rule keeps the
-last N versions. PUBLISH writes them into the local manifest atomically and
-then uploads it, so the copy read back is the one written. `lnk_catalog()`
+listed apart). That listing stays bounded, because noncurrent versions under
+`habitat/` expire (below). PUBLISH writes them into the local manifest
+atomically and then uploads it, so the copy read back is the one written. `lnk_catalog()`
 returns `version_id`, and `lnk_db_load()` and `lnk_downstream_load()` (through
 `lnk_downstream_files()`'s `version_id`) fetch that version
 (`s3api get-object --version-id`, `?versionId=` over https), so a reader pinned
-to a manifest reads exactly the parts it lists even after a republish. Naming
-a version needs `s3:GetObjectVersion`, which a reader granted only
-`s3:GetObject` (a scoped user, and the public-read statement #334 will add,
-unless it grants both) lacks; such a reader falls back to the current
-object, and the md5 check then refuses it once a republish has replaced it. The
+to a manifest reads exactly the parts it lists, for as long as the bucket keeps
+them. Naming a version needs `s3:GetObjectVersion`, which a reader granted only
+`s3:GetObject` (a scoped user) lacks; such a reader falls back to the current
+object, and the md5 check then refuses it once a republish has changed it. The
 manifest cannot name its own version: pin it with
 `aws s3api list-object-versions --bucket fresh-bc --prefix habitat/fwa/v1/manifest.json`
-and read the one you want with `get-object --version-id`. How many versions to
-keep (a lifecycle rule) is the bucket owner's call.
+and read the one you want with `get-object --version-id`.
 
-**Not yet:** public read (#334, an infrastructure change after budget and
-anomaly alerts); discharge from wet's `discharge.fwa_v1_segment_monthly`
+**How long a version is kept.** fresh-bc's lifecycle rule
+`noncurrent-30d-habitat` expires a version under `habitat/` 30 days after a
+publish supersedes it, the manifest's own old versions included (read live on
+2026-11-29 UTC; the rule lives in the infrastructure repository). Expiry runs
+asynchronously, so a superseded version is readable for at least 30 days after
+the republish that replaced it, and not reliably after. Past that the
+versioned read fails and the reader falls back to the current object: the md5
+check refuses it unless that part's content is unchanged, and a part deleted
+as stale at the republish fails outright. A consumer that pins a build for
+longer (a published floodplain item) keeps its own copy of the parts it
+relies on (owner, 2026-11-29, #334). It is a time rule, not a count: a
+version superseded more than 30 days ago is no longer reliably readable,
+however few publishes followed it. Separately, the bucket-wide `transition-to-standard-ia` rule
+moves current objects of 128 KB and up to Standard-IA after 30 days, every
+segment part among them, and a Standard-IA object bills a retrieval fee per
+read.
+
+**Not yet:** public read (#334, an infrastructure change after the account's
+budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
+`s3:GetObject` on `habitat/` only, so an anonymous reader can name the
+versions a manifest lists, owner 2026-11-29); discharge from wet's `discharge.fwa_v1_segment_monthly`
 (#331); the desktop GeoPackage (#332); the webmap (#335).
 
 ## 7. Where every rule lives

@@ -11,7 +11,10 @@
 #' before a column was added to v1 (`access`, link#423) loads with that column
 #' NULL, and a table loaded before it gains the column; the columns a tree
 #' holds are read from its manifest. A part that names its S3 version
-#' (`version_id`, link#334) is fetched at that version.
+#' (`version_id`, link#334) is fetched at that version. The bucket keeps a
+#' superseded version for at least 30 days after the republish that replaced
+#' it; past that, or for a reader not allowed to name versions, the current
+#' object is read, and it loads only if its md5 still matches the manifest's.
 #'
 #' Everything runs in one transaction: a part that fails its md5, a column
 #' mismatch, a duplicate key or a short read leaves the table as it was.

@@ -39,7 +39,9 @@
 #' @return A data frame, one row per dependency and table (one row for a
 #'   dependency with nothing to fetch): `target`, `config`, `wsg`, `class`,
 #'   `reason`, `table`, `key`, `href`, `rows`, `bytes`, `md5`, `version_id`
-#'   (the S3 version a publish recorded, fetched as named; NA before it),
+#'   (the S3 version a publish recorded, fetched as named while the bucket
+#'   keeps it, at least 30 days after a republish supersedes it; NA before
+#'   it),
 #'   `run_id`, `config_hash`, `link_version`, `link_sha`, `fwa_url`.
 #' @family export
 #' @export

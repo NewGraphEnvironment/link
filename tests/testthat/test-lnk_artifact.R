@@ -56,11 +56,6 @@ test_that("the DDL keys on host, table and url, and constrains the labels", {
 
 # --- HEAD -------------------------------------------------------------------
 
-fake_response <- function(status, headers = list()) {
-  structure(list(status_code = status, headers = headers),
-            class = "response")
-}
-
 test_that(".lnk_artifact_head reads the three identity handles", {
   local_mocked_bindings(
     HEAD = function(url, ...) fake_response(200L, list(
