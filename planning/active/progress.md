@@ -60,3 +60,7 @@ mandate; the merge stays with me.
 - All 14 failed groups read line-rule groups outside the run. Commented on #527 with the reading, the interim override and the compare answer, and asked for the job logs.
 - Commits: (this one)
 - Next: Phases 2 and 3
+
+## Phase 2, 2026-11-29
+- `wsg_recompute_one.R` writes `[wsg_recompute_one] <WSG> FAILED (<post-condition|recompute>): <first line>` then the full message (helpers `.lnk_recompute_failure_lines()`, `.lnk_recompute_postcondition()` in `R/lnk_log.R`); the downstream check is wrapped so its failure is named apart. `study_area_finish.sh` prints each failed group's line under the failed-recompute summary (`recompute_failure_lines`).
+- Tests: helper and live script test in `test-driver_config.R`, summary test in `test-study_area_finish.R`. With the old handler and summary restored in a mutant `data-raw/` copy, the live script test and the summary test fail (2 expectations each).

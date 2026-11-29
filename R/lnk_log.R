@@ -1672,6 +1672,40 @@ lnk_log_read <- function(conn, cfg, aoi = NULL, latest = TRUE,
 }
 
 
+#' A recompute post-condition failure, classed so the failure line names it.
+#'
+#' `lnk_wsg_downstream_check()` raises a plain error, so
+#' `data-raw/wsg_recompute_one.R` wraps the check's error in this class to tell a
+#' post-condition failure (a group the walk reads holds no rows) from the
+#' recompute's own (link#527). Inherits `error`.
+#' @noRd
+.lnk_recompute_postcondition <- function(e) {
+  structure(class = c("lnk_recompute_postcondition", "error", "condition"),
+            list(message = conditionMessage(e), call = NULL))
+}
+
+
+#' The lines a failed recompute writes: one prefixed line with its stage and
+#' the message's first line, then the full message (link#527).
+#'
+#' The stage and reason go on the prefixed line because a log view that keeps
+#' only `[wsg_recompute_one]` lines would otherwise show the group and drop
+#' the reason. `study_area_finish.sh` prints the first line under a failed
+#' recompute's summary.
+#' @noRd
+.lnk_recompute_failure_lines <- function(wsg, e) {
+  stage <- if (inherits(e, "lnk_recompute_postcondition")) {
+    "post-condition"
+  } else {
+    "recompute"
+  }
+  msg <- conditionMessage(e)
+  first <- trimws(strsplit(msg, "\n", fixed = TRUE)[[1]][1])
+  if (is.na(first) || !nzchar(first)) first <- "(no message)"
+  c(sprintf("[wsg_recompute_one] %s FAILED (%s): %s", wsg, stage, first), msg)
+}
+
+
 #' git SHA of the fwapg checkout's HEAD when the model runs.
 #'
 #' **Not** the commit that ran `load.sh`, and not a version of the FWA data. It

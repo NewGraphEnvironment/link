@@ -31,10 +31,10 @@ The Plan review showed the driver does not lose the error text: `message()` goes
 
 ## Phase 2: The recompute's failure line carries its reason (#527)
 
-- [ ] Tests first, in `tests/testthat/test-study_area_finish.R` (its Rscript stub and `LNK_TEST_FINISH_LIB` hook) for the summary, and a local driver test (`test-driver_config.R` pattern) for the script: a failing recompute writes `[wsg_recompute_one] <WSG> FAILED (<post-condition|recompute>): <first line of the message>` with the full message beneath
-- [ ] `wsg_recompute_one.R`: the handler writes that line with the prefix, so a prefix filter keeps the reason; wrap `lnk_wsg_downstream_check()` (`:236`) in its own `tryCatch` so a post-condition failure is named apart (the check raises a plain `stop()`, so class cannot tell them apart); the `log_recompute.notes` message already exists (`:169-170`) and stays
-- [ ] `study_area_finish.sh`: under the failed-recompute summary, print each failed group's failure line from its job log
-- [ ] Restore the old handler and show the new tests fail (`code-check.md`, "Restore the bug and prove the guard fires")
+- [x] Tests first, in `tests/testthat/test-study_area_finish.R` (its Rscript stub and `LNK_TEST_FINISH_LIB` hook) for the summary, and a local driver test (`test-driver_config.R` pattern) for the script: a failing recompute writes `[wsg_recompute_one] <WSG> FAILED (<post-condition|recompute>): <first line of the message>` with the full message beneath
+- [x] `wsg_recompute_one.R`: the handler writes that line with the prefix, so a prefix filter keeps the reason; wrap `lnk_wsg_downstream_check()` (`:236`) in its own `tryCatch` so a post-condition failure is named apart (the check raises a plain `stop()`, so class cannot tell them apart); the `log_recompute.notes` message already exists (`:169-170`) and stays
+- [x] `study_area_finish.sh`: under the failed-recompute summary, print each failed group's failure line from its job log
+- [x] Restore the old handler and show the new tests fail (`code-check.md`, "Restore the bug and prove the guard fires")
 
 ## Phase 3: The compare skips groups the reference does not model (#527)
 

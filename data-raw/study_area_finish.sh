@@ -697,6 +697,7 @@ run_finish_recompute() {
     judged=1
   else
     echo "  ✗ recompute incomplete; see $RECOMPUTE_LOG and $RC_DIR/"
+    recompute_failure_lines
     RECOMPUTE_FAIL_STAGE="pool"
     # Per-job logs KEPT on failure: the concatenation is the artifact, the
     # per-job files are what you actually grep.
@@ -725,6 +726,24 @@ run_finish_recompute() {
   # launch record in it, and only when everything passed.
   if [ "$judged" = "1" ] && [ "$RECOMPUTE_FAIL" = "0" ]; then rm -rf "$RC_DIR"; fi
   phase_end recompute "" "$N_RECOMPUTE" "$([ "$RECOMPUTE_FAIL" = "0" ] && echo ok || echo failed)"
+}
+
+# recompute_failure_lines: under a failed recompute, each failed group's
+# failure line from its job log (link#527), so the summary says why without
+# opening a log. wsg_recompute_one.R writes it as `[wsg_recompute_one] <WSG>
+# FAILED (<stage>): <reason>`; a job that died before writing one is named
+# with its exit status and log.
+recompute_failure_lines() {
+  local w rc line
+  while IFS=$'\t' read -r w rc; do
+    [ -n "${w:-}" ] && [ "${rc:-0}" != "0" ] || continue
+    line=$(LC_ALL=C grep -m1 -F "[wsg_recompute_one] $w FAILED (" "$RC_DIR/$w.log" 2>/dev/null) || line=""
+    if [ -n "$line" ]; then
+      echo "    ${line#\[wsg_recompute_one\] }"
+    else
+      echo "    $w: no failure line in $RC_DIR/$w.log (exit $rc)"
+    fi
+  done < "$RC_TSV"
 }
 
 # run_finish_recompute_early: the end of an early recompute (link#374). Hands
