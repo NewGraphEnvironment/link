@@ -53,3 +53,8 @@ Move 21 of link's backlog. Waits on nothing; lands before move 17, so the provin
 - CH gains nothing on NARC's 235.6 ha reservoir (above its 100 ha floor): `access_ch = 0` on all 17 segments, so the gate settles it.
 - `compare.R` first failed on a zero-row result (no `lake_rearing` at all in NARC under `bcfishpass`); it now skips empty results in the two reported tables.
 - Scratch schemas `fresh_pin511_*` and the run's `working_narc` / `working_chwk` dropped after the compare.
+
+## The pre-run gate's pick (2026-11-29, after the last code-check fix)
+
+- First run of `pretest_run.sh --config=default --schema=fresh_default --pick-only` refused on four unmapped files: `R/lnk_score.R`, `R/lnk_source.R`, `R/lnk_thresholds.R`, `inst/extdata/thresholds_default.csv`. #341 (0.93.0, `a2f5aeb1`) deleted them and their `none` rows together, so every gate range spanning 0.93.0 refused, at `origin/main` too. The plan allowed editing the map when a check refuses, and no valid gate record exists to void (`R/` has moved since every record), so two `none` rows were restored for the deleted files (`a763ae7c`); `test-pretest.R` passes (36 blocks, 0 failed).
+- Re-run at `a763ae7c` (bash 5.3; macOS `/bin/bash` 3.2 is refused): exit 0, no unmapped file across link `4dfbfa49`..HEAD and fresh v0.52.0..v0.57.0; 116 changed files; inputs crossings, dams, gradient, near_river_conn, obs_upstream, observations, segments; picks QUES, BULK, SETN, LFRA, TOAD, OKAN, HARR, TAKL, UPCE, HORS, SAJR; not exercised: `schema_consolidate.R`, `study_area_run.sh`, `wsg_recompute_one.R`, `R/lnk_access.R`. Record: `pick_20261129_211413/` (archived with this plan). The full gate stays owed to move 17's launch.
