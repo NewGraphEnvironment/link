@@ -20,11 +20,11 @@ Full state in `~/.claude/projects/-Users-airvine-Projects-repo-link/memory/proje
 # 1. PG_PASS_SHARE env var set (needed for bcfp tunnel)
 echo $PG_PASS_SHARE   # should be non-empty
 
-# 2. bcfp tunnel alive on M4
-pg_isready -h localhost -p 63333
+# 2. bcfp tunnel alive on the dispatcher
+pg_isready -h localhost -p <tunnel port>
 # If down: <open the tunnel to the reference database>
 
-# 3. local fwapg up on M4
+# 3. local fwapg up on the dispatcher
 pg_isready -h localhost -p 5432
 
 # 4. SSH connectivity to the worker
@@ -32,14 +32,14 @@ ssh -o ConnectTimeout=3 <worker> 'hostname'
 
 # 5. doctl + tofu work for cypher infra
 doctl compute droplet list --no-header | head -3
-cd <infrastructure repo>/cypher-env && tofu workspace list
+cd <workspace directory> && tofu workspace list
 
 # 6. branch is main + tag v0.36.0 present
 cd ~/Projects/repo/link && git status && git tag -l v0.36.0
 
 # 7. bcfp tunnel rebuild cadence (Tuesday 19-23 PDT)
 # Skip if in the window; safe otherwise
-psql -h localhost -p 63333 -U newgraph -d bcfishpass -c "
+psql -h localhost -p <tunnel port> -U <reference user> -d bcfishpass -c "
 SELECT model_run_id, date_completed, model_version FROM bcfishpass.log ORDER BY model_run_id DESC LIMIT 1"
 ```
 
@@ -50,30 +50,30 @@ If ANY of these fail, surface to user and pause. Don't try to fix infrastructure
 ```bash
 # === Step 1: cross-host alignment audit (catch drift before spend) ===
 # Verify all hosts will compare apples-to-apples vs bcfp tunnel.
-# Row counts should match across M4 + the worker + bcfp tunnel:
+# Row counts should match across the dispatcher + the worker + bcfp tunnel:
 #   PSCIS: 19,903   CABD: 2,594   modelled: 532,166   bcfishobs: 372,627
 # (numbers from 2026-05-13; will drift over time as bcfp rebuilds)
 PGPASSWORD=postgres psql -h localhost -p 5432 -U postgres -d fwapg -At -c \
-  "SELECT count(*) FROM bcfishobs.observations"   # M4
+  "SELECT count(*) FROM bcfishobs.observations"   # the dispatcher
 ssh <worker> 'docker exec fresh-db psql -U postgres -d fwapg -At -c "SELECT count(*) FROM bcfishobs.observations"'  # the worker
-psql -h localhost -p 63333 -U newgraph -d bcfishpass -At -c "SELECT count(*) FROM bcfishobs.observations"  # bcfp tunnel
-# If M4 or the worker drifts vs bcfp tunnel: run snapshot_bcfp.sh --force on the lagging host.
+psql -h localhost -p <tunnel port> -U <reference user> -d bcfishpass -At -c "SELECT count(*) FROM bcfishobs.observations"  # bcfp tunnel
+# If the dispatcher or the worker drifts vs bcfp tunnel: run snapshot_bcfp.sh --force on the lagging host.
 
-# === Step 2: refresh M4 + the worker snapshots if needed ===
+# === Step 2: refresh the dispatcher + the worker snapshots if needed ===
 PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg \
   bash ~/Projects/repo/link/data-raw/snapshot_bcfp.sh --force
 ssh <worker> 'export PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg && \
         cd ~/Projects/repo/link/data-raw && bash snapshot_bcfp.sh --force'
 
 # === Step 3: spin 3 cyphers in parallel (~3 min wall, ~$0.02 each) ===
-cd <infrastructure repo>/scripts/cypher
+cd <cypher scripts directory>
 for WS in job1 job2 job3; do
   ./cypher_up.sh --workspace "$WS" > "/tmp/up_$WS.log" 2>&1 &
 done
 wait
 # Capture IPs for later steps:
 for WS in job1 job2 job3; do
-  IP=$(cd <infrastructure repo>/cypher-env && TF_WORKSPACE="$WS" tofu output -raw droplet_ip)
+  IP=$(cd <workspace directory> && TF_WORKSPACE="$WS" tofu output -raw droplet_ip)
   echo "$WS=$IP"
 done
 
@@ -130,7 +130,7 @@ if (nrow(unexp) > 0) print(head(unexp[, c('wsg','species','habitat_type','link_v
 #        before extending taxonomy. DO NOT extend taxonomy without
 #        running diagnostics.
 
-# === Step 9: consolidate fresh schema (m1 + 3 cyphers -> M4) ===
+# === Step 9: consolidate fresh schema (worker + 3 cyphers -> the dispatcher) ===
 # Extract per-host buckets from orchestrator log:
 ORCH_LOG=$(ls -1t data-raw/logs/*_wsgs_dispatch_orchestrator.txt | head -1)
 WORKER_BUCKET=$(grep '^  <worker>     bucket:' "$ORCH_LOG" | sed 's/.*bucket: //')
@@ -148,7 +148,7 @@ source("schema_consolidate.R")
 result <- schema_consolidate(
   schema = "fresh",
   sources = list(
-    list(host = "m1",                                  via = "docker", bucket = strsplit(Sys.getenv("WORKER_BUCKET"),  ",")[[1]]),
+    list(host = "<worker>",                                  via = "docker", bucket = strsplit(Sys.getenv("WORKER_BUCKET"),  ",")[[1]]),
     list(host = paste0("cypher@", Sys.getenv("CY1_IP")), via = "docker", bucket = strsplit(Sys.getenv("CY1_BUCKET"), ",")[[1]]),
     list(host = paste0("cypher@", Sys.getenv("CY2_IP")), via = "docker", bucket = strsplit(Sys.getenv("CY2_BUCKET"), ",")[[1]]),
     list(host = paste0("cypher@", Sys.getenv("CY3_IP")), via = "docker", bucket = strsplit(Sys.getenv("CY3_BUCKET"), ",")[[1]])
@@ -159,7 +159,7 @@ saveRDS(result, "/tmp/consolidate_result.rds")
 # Verify all four sources reported ok=TRUE.
 
 # === Step 10: BURN CYPHERS — MANDATORY, run regardless of outcome ===
-cd <infrastructure repo>/scripts/cypher
+cd <cypher scripts directory>
 for WS in job1 job2 job3; do
   ./cypher_down.sh --workspace "$WS" > "/tmp/burn_$WS.log" 2>&1 &
 done
@@ -167,7 +167,7 @@ wait
 
 # Verify destruction via TWO methods:
 for WS in job1 job2 job3; do
-  N=$(cd <infrastructure repo>/cypher-env && TF_WORKSPACE="$WS" tofu state list 2>/dev/null | wc -l | tr -d ' ')
+  N=$(cd <workspace directory> && TF_WORKSPACE="$WS" tofu state list 2>/dev/null | wc -l | tr -d ' ')
   echo "cy[$WS]: $N tofu resources (expect 0)"
 done
 doctl compute droplet list --no-header | grep -i cypher || echo "(no cypher droplets — clean)"
@@ -181,7 +181,7 @@ Use `trap EXIT` defense if you write a wrapper. Without a wrapper, you do this m
 
 ## LPT split gotcha (added 2026-05-13 after fix)
 
-**Symptom**: Orchestrator log shows `[LPT] no timing CSVs found; using deterministic split` and buckets come out roughly equal in size (`m4=44  m1=44  cypher_total=129` for 217 WSGs = 44 per cypher), ignoring host_speeds entirely.
+**Symptom**: Orchestrator log shows `[LPT] no timing CSVs found; using deterministic split` and buckets come out roughly equal in size (`dispatcher=44  worker=44  cypher_total=129` for 217 WSGs = 44 per cypher), ignoring host_speeds entirely.
 
 **Why it matters**: the worker is the slowest host (~0.83×), cyphers are fastest (~1.83×). Equal-split forces the cyphers to idle ~40% of wall while waiting for the worker → run wall is bound by the worker. With proper weighting, runtime drops ~25-30%.
 
@@ -193,12 +193,12 @@ Use `trap EXIT` defense if you write a wrapper. Without a wrapper, you do this m
 
 ## Tunnel architecture gotchas (added 2026-05-13 after fix)
 
-All hosts run the link pipeline against their OWN local fwapg, and ALL HOSTS run the bcfp comparison against `localhost:63333` (per `compare_bcfishpass_wsg.R:48`). How each host reaches the bcfp tunnel at the reference host:
+All hosts run the link pipeline against their OWN local fwapg, and ALL HOSTS run the bcfp comparison against `localhost:<tunnel port>` (per `compare_bcfishpass_wsg.R:48`). How each host reaches the bcfp tunnel at the reference host:
 
 | Host | How it reaches bcfp |
 |---|---|
-| M4 | Operator's persistent tunnel + `wsgs_dispatch.sh` opens an idempotent inline tunnel as backup (no harm if already up — bind fails silently, existing tunnel preserved) |
-| the worker | **Reverse forward from M4** (`ssh -R 63333:127.0.0.1:63333 <worker>`) — the worker's localhost:63333 → M4's localhost:63333 → the reference host:5432. The worker does NOT need its own working identity on the reference host. |
+| the dispatcher | Operator's persistent tunnel + `wsgs_dispatch.sh` opens an idempotent inline tunnel as backup (no harm if already up — bind fails silently, existing tunnel preserved) |
+| the worker | **Reverse forward from the dispatcher** (`ssh -R <tunnel port>:127.0.0.1:<tunnel port> <worker>`) — the worker's localhost:<tunnel port> → the dispatcher's localhost:<tunnel port> → the reference host:5432. The worker does NOT need its own working identity on the reference host. |
 | cypher[jobN] | Opens its OWN ssh tunnel via an ssh port forward to the reference database inside the generated wrapper script. Cyphers have a passphrase-free key authorized on the reference host. |
 
 **Why the worker uses reverse-forward instead of opening its own tunnel:**
@@ -207,7 +207,7 @@ The worker's key IS authorized on the reference host, BUT it is passphrase-prote
 
 History: Prior runs (e.g. 2026-05-12 with 67 worker WSGs OK) worked only because the operator had manually opened a persistent tunnel on the worker from an interactive shell beforehand, and the dispatch happened to land while that tunnel was still up. Reboots (or any reason the tunnel dropped) silently broke the next dispatch.
 
-**Symptom of regression**: the worker WSG errors with `connection to server at "localhost", port 63333 failed: Connection refused`. Verify M4's tunnel is up (`pg_isready -h localhost -p 63333` on M4) and re-dispatch — the `-R` flag will reopen the forward.
+**Symptom of regression**: the worker WSG errors with `connection to server at "localhost", port <tunnel port> failed: Connection refused`. Verify the dispatcher's tunnel is up (`pg_isready -h localhost -p <tunnel port>` on the dispatcher) and re-dispatch — the `-R` flag will reopen the forward.
 
 ## When to pause and ask the user
 
@@ -244,7 +244,7 @@ History: Prior runs (e.g. 2026-05-12 with 67 worker WSGs OK) worked only because
 | Snapshot loader | `data-raw/snapshot_bcfp.sh` (with `--force` flag) |
 | Archive helper | `data-raw/runs_archive.sh` |
 | Consolidation | `data-raw/schema_consolidate.R` (R, not shell — pre/post row delta verification) |
-| Cypher infra | `<infrastructure repo>/scripts/cypher/cypher_{up,down,run}.sh --workspace <name>` |
+| Cypher infra | `<cypher scripts directory>/cypher_{up,down,run}.sh --workspace <name>` |
 | Findings from Phase 7 | `planning/archive/2026-05-link162-lnk-compare-wsg-annotated-csv/findings.md` |
 | Memory state | `~/.claude/projects/-Users-airvine-Projects-repo-link/memory/project_link_state.md` |
 
@@ -256,7 +256,7 @@ History: Prior runs (e.g. 2026-05-12 with 67 worker WSGs OK) worked only because
 
 ## Done
 
-When the province run finishes with 0 UNEXPLAINED at |diff_pct|>=2% AND cyphers are burned AND `fresh` schema is consolidated to M4, you're done. Report findings to user with:
+When the province run finishes with 0 UNEXPLAINED at |diff_pct|>=2% AND cyphers are burned AND `fresh` schema is consolidated to the dispatcher, you're done. Report findings to user with:
 
 - Wall time
 - 217/N OK count

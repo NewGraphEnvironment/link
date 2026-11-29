@@ -926,7 +926,7 @@ inside `default` test one stream size two ways.**
 - **`cw` moves nothing** (NATR and ADMS digests match main). Under `mad`, `default`'s two
   models agree to within about 5 % for BT, GR, KO and RB. `default_tuned` keeps the
   observed ranges, so biology and observation stay contrastable.
-- `research/habitat_discharge.md`, "`default`'s MAD ranges"; evidence in
+- `research/habitat_discharge.md`, "`default`'s minima, converted from its width minima"; evidence in
   `data-raw/logs/habitat_thresholds_307/`.
 
 **Facts not worth re-deriving:**
