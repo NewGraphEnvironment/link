@@ -33,3 +33,13 @@ Move 21 of link's backlog. Waits on nothing; lands before move 17, so the provin
 - Under C, `yaml::as.yaml` escapes non-ASCII values as `<U+00E9>` (review's measurement), so `lnk_rules_build()` under C would write other bytes for a non-ASCII value; not changed by this move.
 - Largest reservoir on a stream line: NARC 236 ha, OKAN 231 ha; CHWK's largest 40 ha (review's measurement).
 - `fresh_default`'s newest build per group: link 0.78.2, fresh 0.52.0, all 241 groups, so the gate's fresh range is v0.52.0..v0.57.0 (12 changed `R/` files, all mapped).
+
+## Phase 1 (2026-11-29)
+
+- The owner answered the token question at the plan gate (#533 body, "Answered at the plan gate, 2026-11-29": 1, option a): no token moves.
+- `members_check.sh ... --batch 29`: `FREE #511`, exit 0.
+- Locale tests failed at HEAD for all 7 bundled configs (`default_parent` too, not only the six the plan named); after `.lnk_yaml_read()` every config loads identically under `LC_CTYPE=C`, and the 5 bundles the vocabulary resolves give the same tokens. Planting a bare `yaml::read_yaml()` back in `R/lnk_parity_annotate.R` fails the source scan (1 failure), restored.
+- fresh 0.57.0's `frs_params()` loads all 29 rules files in the repo (inst configs and their sample, `tests/testthat/fixtures/rules_build_0667/*`, `data-raw/logs/**/rules.yaml`), 0 refused. It validates every species in a file, not only those in its thresholds table: a `gradient:` with no value is refused for `BT` and for an unknown `ZZ` alike.
+- fresh#251 (no 200 ha fallback for waterbody-connected spawning) moves nothing link ships: the floor is the first rear L/W rule's own key, and across 28 rules files every SK (28) and KO (25) species with spawn `requires_connected: rearing` declares `lake_ha_min: 200` on that rule.
+- `load_all()` with `R_LIBS` on a scratch library holding fresh v0.56.0 alone: `The package "fresh" (>= 0.57.0) is required.` `lnk_preflight_fresh()` (R/ sourced) on the same library: `[preflight] fresh 0.56.0 (floor 0.57.0) - FAILED / version below the floor declared in link's DESCRIPTION`, `ok: FALSE`.
+- fresh 0.57.0's NEWS states its `lake_rearing` change: lakes and reservoirs, each under the rule's `lake_ha_min`; on CHWK, CO +24 lines on 4 reservoirs, BT +20 on 2; `accessible`, `spawning`, `rearing`, `wetland_rearing` unchanged.

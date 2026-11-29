@@ -590,7 +590,8 @@ test_that(".lnk_pipeline_prep_network joins mad_m3s onto the working streams (#2
   }
   for (fill in c(FALSE, TRUE)) {
     sql <- run(fill)
-    # Typed here: frs_col_join() types a subquery's columns text (#305).
+    # Added here, not by frs_col_join(): the join resets both columns for
+    # the groups before writing them, which frs_col_join() does not (#511).
     add <- grep("ADD COLUMN IF NOT EXISTS mad_m3s double precision", sql,
                 fixed = TRUE, value = TRUE)
     expect_length(add, 1L)

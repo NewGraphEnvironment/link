@@ -313,11 +313,14 @@
 
 #' Write `mad_m3s` and `mad_m3s_source` onto a streams table
 #'
-#' The columns are added as `double precision` and `text` here, not by
-#' `fresh::frs_col_join()`, which types a subquery's columns `text`; fresh's
-#' `mad` predicate (`s.mad_m3s BETWEEN ...`) has no operator for text.
-#' Re-runnable: both columns are rewritten in full, so a working table built
-#' on one fill state can be moved to the other (the variants harness does).
+#' The columns are added here as `double precision` and `text`, and both are
+#' reset to NULL for `aoi` before the join writes them. That reset is why this
+#' does not call `fresh::frs_col_join()`, which adds a column and updates only
+#' the rows it matches (fresh 0.57.0 types a subquery's columns from the
+#' source, so typing is no longer the reason; link#511). Re-runnable: both
+#' columns are rewritten in full for `aoi`, so a working table built on one
+#' fill state can be moved to the other (the variants harness does), and a
+#' line the new source does not value reads NULL, not the old value.
 #'
 #' @param conn A DBI connection.
 #' @param table Schema-qualified streams table carrying `linear_feature_id`

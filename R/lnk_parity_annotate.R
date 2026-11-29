@@ -74,7 +74,7 @@ lnk_parity_annotate <- function(rollup, taxonomy, to = NULL,
 
   tax <- if (is.character(taxonomy)) {
     stopifnot(length(taxonomy) == 1L, file.exists(taxonomy))
-    yaml::read_yaml(taxonomy)
+    .lnk_yaml_read(taxonomy)
   } else if (is.list(taxonomy)) {
     taxonomy
   } else {
