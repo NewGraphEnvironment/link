@@ -122,7 +122,7 @@ FINA, PARS and LKEL, at link `21e0fea2` on fresh 0.43.0 (2026-10-27, round 2), n
 
 Only an overlap join, which reconciles both networks, sees segment-level disagreement.
 
-## What segmentation did to BT habitat before #326
+## What segmentation did to BT habitat before the present-species breaks
 
 PCEA BT rearing read +1.87 % against bcfishpass after the lake-connection-line split, with accessible km in agreement (PCEA BT 5,003.0 / 5,003.4, -0.01 %), so the difference was in the `rearing` flag. The measurement was made on 2026-10-11 against the `fresh` schema as PCEA last modelled it (link 0.50.0, fresh 0.33.0), with the upstream SQL at `smnorris/bcfishpass@620dbe4` (model run 142).
 

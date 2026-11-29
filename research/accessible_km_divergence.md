@@ -1,19 +1,7 @@
 # accessible_km divergence — high-threshold species (BT / ST / CT-DV-RB)
 
-**Verification:** none yet. Written before this header existed and not checked against the code since; read its claims as of when it was written.
-
-**Status:** RESOLVED + ROOT-CAUSED (2026-07-03) — mechanism is **segmentation
-granularity**: link's streams don't break at gradient barriers because the break source
-`gradient_barriers_minimal` is the `frs_barriers_minimal()` downstream-most reduction
-(correct for the access DECISION, wrong as a SEGMENTATION source). **Fixable link
-defect** — break at the full per-species barrier positions + reclassify like bcfp (do
-NOT clip); `barriers_<sp>_access` already holds the barrier, so no barrier-set change is
-needed. See "## ROOT CAUSE" + "## RESOLVED" below. Living doc — append dated entries.
-**Relates to:** link#221 (per-WSG `accessible_km` parity), `planning/active/findings.md`
-(task-scoped, will be archived), and **link#223** (the tracking issue — filed 2026-07-03,
-root-cause framing + embedded PNG). **Visual proof:** `research/blk359209845_bt_accessible_km.png`
-(committed `1a26f7d`; generator `/tmp/blk_proof.R`) — blk 359209845 FINA BT, the
-`[3835, 7998]` reach link keeps whole & accessible while bcfp blocks it.
+**Verified:** 2026-11-29 (historical record: not re-verified; checked only that the defect it names is closed and that its successor file holds the finding) · **Issues:** #221, #223 (the defect, closed), #326 · **Produced by:** read-only queries on the local database and a FINA / PARS / PCEA comparison, 2026-07-02 to 07-03
+**Status:** HISTORICAL. The mechanism it found, segmentation granularity from `gradient_barriers_minimal` reducing the break source, was fixed by #223 (every gradient position broke the network) and then refined by #326, which breaks streams only where a present species' access changes and measures accessible km within 0.11 % of bcfishpass on 17 pairs. What is known now: `research/bcfp_segmentation_parity.md` (how bcfishpass and link break streams, with the 2026-07-03 history row), `research/bcfishpass_parity.md` (accessible km by group) and `RUNBOOK.md` (the break source). The decisive evidence below stays as written: the ruled-out list ("Ruled OUT") and the committed figure `research/blk359209845_bt_accessible_km.png` (blue line 359209845, FINA BT: the `[3835, 7998]` reach link kept whole and accessible while bcfishpass blocked it). Line numbers, paths and table names below are as of 2026-07 (for instance `lnk_pipeline_prepare.R:592` and the retired `planning/active/findings.md` task notes).
 
 This doc exists because this class of problem (link-vs-bcfp parity divergence) has
 historically burned tens of hours in **misdiagnosis-after-misdiagnosis**. Its

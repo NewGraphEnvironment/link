@@ -87,7 +87,7 @@ These rearing rungs held spawning at its P05 candidate (BT 0.027, GR 0.095); the
 - KO 0.57 is unscored and the literature argues lower (AMEC 2015: Davidson Creek 0.37–0.40; in Creek 661 spawning occurs at ≤ 0.283, above 0.105).
 - Clustering moved a little habitat the other way (BT rear 3.2 and 1.1 km against 2,037 and 2,523 km added).
 
-## Build A: wet's discharge, fixed rule of #302
+## Build A: wet's discharge, fixed rule
 
 `variants_331.csv`: the `default` base on `cw`; BT P10 → P05 → P02 ladders for spawning and rearing on wet (`discharge_source: wet`) and the same ladders at fwapg's percentiles as a control, one segmentation; roles `wsg_roles_331.csv` (#302's BT rows); `--floor=expected`. The harness first had to accept #302-shaped rungs again: a `set` cell the base already carries (`*_mad_max = 9999` since #307) is dropped with a message; a rung whose own cell equals the base still stops the build.
 
