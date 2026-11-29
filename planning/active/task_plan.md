@@ -42,18 +42,9 @@ What follows from 2 and 3: Phase 2 is not built; Phase 4 has no KO return, so th
 - [x] Restore the old reader and the old append-only check against each new test and see it fail (the old reader already accepts `next` in `introduced`; what goes red is the format check and the append-only rule).
 - [x] Commit with the boxes ticked; `/code-check branch` reviews it with the rest before the PR.
 
-## Phase 2: Batch 31, which records count as kokanee and the 138 rows (#516)
+## Phase 2: Batch 31, kokanee (#516): held, not built
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 534 534-backlog-move-22-how-vocabulary-rows-name --batch 31`. On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
-- [ ] Read the owner's answers to decisions 2 and 3.
-- [ ] `species_modelled.csv`: KO `t`, `reason` and `date` cleared, `issue` #516 (before the re-run).
-- [ ] Check `fresh_default.log` on this host (`link_version`, `token_cut`) and say whether the re-run sees #479's barriers.
-- [ ] Re-run `data-raw/wsg_species_presence_check.R --evidence=data-raw/logs/presence_check_402/evidence --seed-tracker` into `data-raw/logs/presence_check_534/`; compare KO's flags and measures with `presence_check_501/`, and recompute decision 3's counts on the new measures.
-- [ ] Write the record rule: `species_pooling.csv` rows only under decision 2 (b).
-- [ ] Decide the 138 KO rows in `wsg_species_presence_review.csv` (decision, reviewer, date, the story opening on the reason) by the agreed rule; each changed cell a row of `overrides/wsg_species_presence_overlay.csv` with its reason and #516; CARP's existing row deleted if it is removed.
-- [ ] Provenance checksums in `inst/extdata/configs/default/config.yaml` for `species_modelled.csv` and the overlay (and `species_pooling.csv` under 2 (b)), written directly, as #501 did, since `regen_provenance.R` re-dates `rules.yaml`.
-- [ ] Tests: `test-dictionaries.R`; the pinned presence digest in `test-lnk_csv_sync.R:66-78`; a KO cell read through `lnk_load_overrides()`.
-- [ ] `/code-check`, commit.
+- [x] Held by the owner (decisions 2 and 3): #516 left this move and waits on a sockeye/kokanee literature review. Its body carries the review's questions with this plan's measured forks; #534's member table and `planning/backlog.md` batch 31 say it left.
 
 ## Phase 3: Batch 31, six cells from the literature (#515)
 
