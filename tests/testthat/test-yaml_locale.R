@@ -65,30 +65,51 @@ test_that(".lnk_yaml_read() names the file in a parse error", {
   expect_error(.lnk_yaml_read(f), basename(f), fixed = TRUE)
 })
 
-# Where a file names a YAML reader that is not locale-safe, as "<file>:<line>
-# <text>". Reads the parser's tokens, so a reference is caught however it is
-# written in the source: called, passed as a function (`lapply(ps,
-# yaml::read_yaml)`, `do.call()`), in a formal's default, or quoted
-# (`` yaml::`read_yaml` ``, `yaml::"read_yaml"`). A string literal counts when
-# its value, parsed as R, names a reader: `get("read_yaml")`, a raw string, or
-# code run later (`eval(str2lang("yaml::read_yaml(p)"))`). Its value is read
-# by parsing the whole token (getParseData() shortens a long string to a
-# placeholder; getParseText() does not). Not caught: comments, and a name or
-# code assembled at run time (`paste0("read", "_yaml")`, a file read in).
-yaml_reader_refs <- function(f) {
+# Where R source names a YAML reader that is not locale-safe, as
+# "<file>:<line> <token>". One predicate over the parser's tokens: a symbol
+# (bare, called, `pkg::name`, in a formal's default, passed as a function)
+# counts by the name the parser gives it, so backtick quoting and escapes
+# (`` yaml::`read\x5fyaml` ``) resolve to the reader; a string literal counts
+# when its value names a reader, either outright (`get("read_yaml")`,
+# `yaml::"read_yaml"`) or as R code the same scan finds a reader in, nested
+# strings included to a depth of 5 (`eval(str2lang("yaml::read_yaml(p)"))`).
+# Not caught, by design: comments, argument and formal names, slots
+# (`x@read_yaml`), and a name or code assembled at run time
+# (`paste0("read", "_yaml")`, a file read in).
+yaml_reader_refs_text <- function(pd, depth = 0L) {
   banned <- c("read_yaml", "yaml.load_file")
-  pd <- utils::getParseData(parse(f, keep.source = TRUE))
   is_sym <- pd$token %in% c("SYMBOL", "SYMBOL_FUNCTION_CALL")
   is_str <- pd$token == "STR_CONST"
-  hit <- is_sym & gsub("`", "", pd$text, fixed = TRUE) %in% banned
-  str_text <- utils::getParseText(pd, pd$id[is_str])
-  hit[is_str] <- vapply(str_text, function(t) {
-    v <- parse(text = t, keep.source = FALSE)[[1]]
-    code <- tryCatch(parse(text = v, keep.source = FALSE),
-                     error = function(e) NULL)
-    any(all.names(as.call(c(as.name("{"), as.list(code)))) %in% banned)
-  }, TRUE, USE.NAMES = FALSE)
-  sprintf("%s:%d %s", basename(f), pd$line1[hit], pd$text[hit])
+  value <- rep(NA_character_, nrow(pd))
+  # The parser's own name for a symbol, escapes and backticks resolved.
+  value[is_sym] <- vapply(pd$text[is_sym], function(t) {
+    tryCatch(as.character(str2lang(t)), error = function(e) t)
+  }, "", USE.NAMES = FALSE)
+  # getParseData() shortens a long string to a placeholder; getParseText()
+  # gives the token whole.
+  value[is_str] <- vapply(utils::getParseText(pd, pd$id[is_str]), function(t) {
+    str2lang(t)
+  }, "", USE.NAMES = FALSE)
+  hit <- (is_sym | is_str) & value %in% banned
+  if (depth < 5L) {
+    for (i in which(is_str & !hit)) {
+      code <- tryCatch(suppressWarnings(parse(text = value[i], keep.source = TRUE)),
+                       error = function(e) NULL)
+      if (length(code)) {
+        sub <- utils::getParseData(code)
+        if (!is.null(sub) && length(yaml_reader_refs_text(sub, depth + 1L))) {
+          hit[i] <- TRUE
+        }
+      }
+    }
+  }
+  which(hit)
+}
+
+yaml_reader_refs <- function(f) {
+  pd <- utils::getParseData(parse(f, keep.source = TRUE))
+  i <- yaml_reader_refs_text(pd)
+  sprintf("%s:%d %s", basename(f), pd$line1[i], pd$text[i])
 }
 
 test_that("R/ reads YAML only through .lnk_yaml_read()", {
@@ -116,14 +137,22 @@ test_that("the R/ scan sees every way of naming a banned reader", {
     "m <- get(\"read_yaml\", asNamespace(\"yaml\"))",
     "n <- match.fun(r\"(yaml.load_file)\")",
     "q <- eval(str2lang(\"yaml::read_yaml(p)\"))",
+    "u <- yaml::`read\\x5fyaml`('x')",
+    "v <- eval(str2lang(\"yaml::'read_yaml'(p)\"))",
+    "w <- eval(str2lang(\"function(p = yaml::read_yaml) p\"))",
+    "z <- eval(str2lang('eval(str2lang(\"get(1, read_yaml)\"))'))",
     "# read_yaml in a comment",
     "e <- 'read_yaml in a sentence'"
   ), f)
   expect_identical(yaml_reader_refs(f),
-                   sprintf("%s:%d %s", basename(f), 1:9,
+                   sprintf("%s:%d %s", basename(f), 1:13,
                            c("read_yaml", "read_yaml", "yaml.load_file",
                              "`read_yaml`", "\"read_yaml\"",
                              "'yaml.load_file'", "\"read_yaml\"",
                              "r\"(yaml.load_file)\"",
-                             "\"yaml::read_yaml(p)\"")))
+                             "\"yaml::read_yaml(p)\"",
+                             "`read\\x5fyaml`",
+                             "\"yaml::'read_yaml'(p)\"",
+                             "\"function(p = yaml::read_yaml) p\"",
+                             "'eval(str2lang(\"get(1, read_yaml)\"))'")))
 })
