@@ -109,7 +109,7 @@ BULK SK stream-level detail and its three hypotheses (not checkable, superseded 
 | (status) | accessible km now agree | `research/bcfishpass_parity.md` "within 0.11 % on all 17 pairs" | held (cited in the header) |
 | (deleted from header) | "Living doc — append dated entries"; relates to `planning/active/findings.md` (task notes, since archived) | file absent | deleted |
 
-The `Ruled OUT` list and the figure link are kept. Line numbers and ephemeral paths in the body (`lnk_pipeline_prepare.R:592`, `/tmp/blk_proof.R`, the `:63333` tunnel table) are the 2026-07 record, flagged in the header.
+The `Ruled OUT` list and the figure link are kept. Line numbers and ephemeral paths in the body (`lnk_pipeline_prepare.R:592`, `/tmp/blk_proof.R`, the tunnel table) are the 2026-07 record, flagged in the header.
 
 ## research/dimensions_audit.md (historical)
 

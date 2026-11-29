@@ -192,7 +192,7 @@ made by the planning session (2026-11-29), for the gate and the builder to read.
       current statements
 - [x] `research/README.md`: rows for the new files, historical files moved under run records, the header
       paragraph matching the header rules now in force
-- [x] Update citations in `CLAUDE.md` (above the soul conventions marker only), `RUNBOOK.md`, `research/`,
+- [x] Update citations in `CLAUDE.md` (above the conventions marker only), `RUNBOOK.md`, `research/`,
       `data-raw/habitat_score/README.md` to files and headings that moved
 - [x] `research_check.sh`: every planned and new file `OK` except `provincial_parity_2026_05_11.md`
       (`sections`; open decision 2). A file outside the plan that has aged (`upstream_input_provenance.md`
