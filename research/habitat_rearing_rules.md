@@ -56,7 +56,7 @@ From `default` (`default_tuned` inherits all of it). The rules are built by `lnk
 
 **The question.** bcfishpass rears an order-1 line whose parent is order 5 or more when its channel width is below the rearing minimum, for BT, CH, CO, ST and WCT (`smnorris/bcfishpass@620dbe4`, `load_habitat_linear_bt.sql`). fwapg models no width for order 1 (`WHERE s.stream_order > 1` in its `channel_width.sql`), so the exception admits only field-measured or river-polygon widths. Does `default` take it?
 
-**Why fwapg leaves order 1 out was not found.** The Thorley & Irvine (2021) channel-width appendix in Zotero drops only widths of 0 or over 300 m, catchments under 0.1 ha and negative gradients; the 2021b memo has no stored file. fresh's `research/fwapg_channel_width.md` finds the regression itself is not order-limited.
+**Why fwapg leaves order 1 out was not found.** The Thorley & Irvine (2021) channel-width appendix in Zotero drops only widths of 0 or over 300 m, catchments under 0.1 ha and negative gradients; the 2021b memo has no stored file. a research note in the fresh repository (`fwapg_channel_width.md`) finds the regression itself is not order-limited.
 
 **Scored** with the rule fixed before the build (a band expecting fewer than 10 locations under `--floor=expected` declines), each arm one species' `rear_stream_order_bypass = yes` on `default`:
 
