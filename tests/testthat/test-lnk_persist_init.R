@@ -98,6 +98,14 @@ test_that("lnk_persist_init creates schema + streams + per-species habitat table
                "PRIMARY KEY \\(blue_line_key, downstream_route_measure, species_code, watershed_group_code\\)")
   expect_match(joined,
                "CREATE INDEX IF NOT EXISTS barrier_overrides_blk_drm_idx ON fresh\\.barrier_overrides \\(blue_line_key, downstream_route_measure\\)")
+
+  # Where link placed each PSCIS assessment (link#529): one row per
+  # assessment per group, with whether the snap or the xref placed it.
+  expect_match(joined, "CREATE TABLE IF NOT EXISTS fresh\\.pscis \\(")
+  expect_match(joined,
+               "stream_crossing_id integer NOT NULL,\\s+watershed_group_code varchar\\(4\\) NOT NULL,\\s+linear_feature_id bigint,\\s+blue_line_key integer,\\s+downstream_route_measure double precision,\\s+distance_to_stream double precision,\\s+modelled_crossing_id integer,\\s+name_score integer,\\s+width_order_score integer,\\s+match_source text,\\s+PRIMARY KEY \\(stream_crossing_id, watershed_group_code\\)")
+  expect_match(joined,
+               "CREATE INDEX IF NOT EXISTS pscis_wsg_idx ON fresh\\.pscis \\(watershed_group_code\\)")
 })
 
 test_that("lnk_persist_init errors on invalid inputs", {
@@ -251,8 +259,8 @@ test_that("an up-to-date persist schema waits on no other session's write (#369)
   withr::defer(DBI::dbDisconnect(holder))
   tbls <- c("streams", paste0("streams_habitat_", tolower(sp)), "barriers",
             "barrier_overrides", "barrier_override_evidence", "streams_access",
-            "streams_mapping_code", "streams_near_river", "log", "log_input",
-            "log_recompute")
+            "streams_mapping_code", "streams_near_river", "pscis", "log",
+            "log_input", "log_recompute")
   DBI::dbExecute(holder, "BEGIN")
   for (t in tbls) {
     DBI::dbExecute(holder, sprintf("LOCK TABLE %s.%s IN ROW EXCLUSIVE MODE", schema, t))

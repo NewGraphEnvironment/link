@@ -235,6 +235,32 @@ cols_streams_near_river <- c(
   linear_feature_id    = "bigint"
 )
 
+#' Column shape for where link placed each PSCIS assessment (link#529).
+#'
+#' `<persist_schema>.pscis` keeps, per group, the placement
+#' `.lnk_pipeline_pscis_build()` made in `<working>.pscis`: the FWA line,
+#' blue line and measure each assessment sits at, its snap distance, the
+#' modelled crossing it matched and the two scores of the pick.
+#' `match_source` is `snap` for a row the pick placed and `xref` for a row
+#' the bundle's `pscis_modelledcrossings_streams_xref.csv` placed, which
+#' carries no scores. Assessments that are not barriers are kept too. The
+#' primary key mirrors every per-group table's. One named vector drives the
+#' DDL ([lnk_persist_init()]) and the INSERT projection
+#' ([lnk_persist_write()]).
+#' @noRd
+cols_pscis <- c(
+  stream_crossing_id       = "integer NOT NULL",
+  watershed_group_code     = "varchar(4) NOT NULL",
+  linear_feature_id        = "bigint",
+  blue_line_key            = "integer",
+  downstream_route_measure = "double precision",
+  distance_to_stream       = "double precision",
+  modelled_crossing_id     = "integer",
+  name_score               = "integer",
+  width_order_score        = "integer",
+  match_source             = "text"
+)
+
 #' Validate that an existing target table doesn't carry stale DDL
 #' (unexpected `GENERATED ALWAYS` columns).
 #'
@@ -413,7 +439,10 @@ cols_streams_near_river <- c(
 #' Initialize persistent province-wide habitat tables
 #'
 #' Creates `<schema>.streams` and `<schema>.streams_habitat_<sp>` (one
-#' per species) with `IF NOT EXISTS`. Idempotent — safe to call before
+#' per species) with `IF NOT EXISTS`, beside the barriers, overrides,
+#' access, mapping-code, near-river and log tables, and `<schema>.pscis`:
+#' where link placed each PSCIS assessment, and whether the snap or the
+#' bundle's xref CSV placed it (`match_source`, `snap` or `xref`). Idempotent — safe to call before
 #' every per-WSG run, and safe under concurrent first-time provisioning
 #' (multiple workers can race; only one CREATE wins).
 #'
@@ -506,6 +535,8 @@ lnk_persist_init <- function(conn, cfg, species, force_recreate = FALSE) {
                               force_recreate = force_recreate)
   .lnk_validate_persist_table(conn, schema = schema,
                               table = "streams_mapping_code",
+                              force_recreate = force_recreate)
+  .lnk_validate_persist_table(conn, schema = schema, table = "pscis",
                               force_recreate = force_recreate)
   .lnk_validate_persist_table(conn, schema = schema,
                               table = "streams_near_river",
@@ -663,6 +694,15 @@ lnk_persist_init <- function(conn, cfg, species, force_recreate = FALSE) {
   .lnk_index_create(conn, have_idx, "streams_near_river_wsg_idx",
     sprintf("%s.streams_near_river (watershed_group_code)", schema))
   .lnk_near_river_lfid_migrate(conn, schema)
+
+  # Where link placed each PSCIS assessment (link#529), one row per
+  # assessment per group.
+  .lnk_db_execute(conn, sprintf(
+    "CREATE TABLE IF NOT EXISTS %s.pscis (\n  %s\n)",
+    schema, .lnk_cols_clause(cols_pscis,
+      c("stream_crossing_id", "watershed_group_code"))))
+  .lnk_index_create(conn, have_idx, "pscis_wsg_idx",
+    sprintf("%s.pscis (watershed_group_code)", schema))
 
   # Long-form habitat view (link#187). UNION ALL across per-species
   # `streams_habitat_<sp>` tables — emits (id_segment, watershed_group_code,

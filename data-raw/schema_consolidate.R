@@ -253,7 +253,7 @@ consolidate_evidence_unmigrated <- function(dest_cols, src_cols) {
 consolidate_persist_core <- c("streams", "barriers", "barrier_overrides",
                               "barrier_override_evidence",
                               "streams_access", "streams_mapping_code",
-                              "streams_near_river")
+                              "streams_near_river", "pscis")
 
 #' The tables consolidate may copy and delete: link's own.
 #'

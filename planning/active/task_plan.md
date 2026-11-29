@@ -32,11 +32,11 @@ No plan gate in this pane: this park was dispatched by a running coordinator, an
 
 ## Phase 2: Persist the table
 
-- [ ] Failing tests first: `test-lnk_persist_init.R` (the DDL with the decided key and `pscis_wsg_idx`; add `pscis` to the no-lock test's table list), `test-lnk_persist_write.R` (DELETE by group then INSERT of `cols_pscis` with the group filter; skipped when the working table is absent; `NULL::text` for a working table without `match_source`), `test-schema_consolidate.R` (add `pscis` to the `fresh` fixture), `test-study_area_hosts.R` (the two core lists stay equal).
-- [ ] `R/lnk_persist_init.R`: `cols_pscis` (decision 1's shape), validate, `CREATE TABLE IF NOT EXISTS`, index.
-- [ ] `R/lnk_persist_write.R`: the block beside `barriers`.
-- [ ] `data-raw/schema_consolidate.R` `consolidate_persist_core` and `data-raw/study_area_hosts.sh` `_HOSTS_PERSIST_CORE`: add the table.
-- [ ] Roxygen of the exported `lnk_persist_init()` and `lnk_persist_write()` names the new table; `devtools::document()` regenerates their man pages.
+- [x] Failing tests first: `test-lnk_persist_init.R` (the DDL with the decided key and `pscis_wsg_idx`; add `pscis` to the no-lock test's table list), `test-lnk_persist_write.R` (DELETE by group then INSERT of `cols_pscis` with the group filter; skipped when the working table is absent; `NULL::text` for a working table without `match_source`), `test-schema_consolidate.R` (add `pscis` to the `fresh` fixture), `test-study_area_hosts.R` (the two core lists stay equal).
+- [x] `R/lnk_persist_init.R`: `cols_pscis` (decision 1's shape), validate, `CREATE TABLE IF NOT EXISTS`, index.
+- [x] `R/lnk_persist_write.R`: the block beside `barriers`.
+- [x] `data-raw/schema_consolidate.R` `consolidate_persist_core` and `data-raw/study_area_hosts.sh` `_HOSTS_PERSIST_CORE`: add the table.
+- [x] Roxygen of the exported `lnk_persist_init()` and `lnk_persist_write()` names the new table; `devtools::document()` regenerates their man pages.
 
 ## Phase 3: Verify the persisted placement
 

@@ -7,7 +7,10 @@
 #' Copies the per-WSG staging tables (`<schema>.streams`,
 #' `<schema>.streams_habitat`) from the working schema into the
 #' persistent province-wide tables (`<persist_schema>.streams`,
-#' `<persist_schema>.streams_habitat_<sp>`, one per species). Wide-per-
+#' `<persist_schema>.streams_habitat_<sp>`, one per species), and, where
+#' the working schema holds them, its barriers, overrides, access,
+#' mapping-code and near-river tables and its PSCIS placement
+#' (`<persist_schema>.pscis`, with `match_source` `snap` or `xref`). Wide-per-
 #' species pivot — fresh's long-format `streams_habitat` (one row per
 #' segment-species) becomes one row per segment in each per-species
 #' table.
@@ -107,6 +110,42 @@ lnk_persist_write <- function(conn, aoi, cfg, species,
     .lnk_db_execute(conn, sprintf(
       "INSERT INTO %s (%s) SELECT %s FROM %s.barriers",
       barriers_table, barriers_cols, barriers_cols, schema))
+  }
+
+  # ----- pscis (link#529) -----
+  # Where link placed each PSCIS assessment: <schema>.pscis, built by
+  # .lnk_pipeline_pscis_build(), copied by the same DELETE-WHERE-WSG +
+  # INSERT idiom, only when the working table exists. Its columns come from
+  # the catalog: a working table built before match_source existed (a kept
+  # base the variants harness re-persists) gets match_source NULL; any other
+  # missing column is refused before anything is deleted.
+  pscis_have <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT column_name FROM information_schema.columns
+      WHERE table_schema = %s AND table_name = 'pscis';",
+    DBI::dbQuoteString(conn, schema)
+  ))$column_name
+  if (length(pscis_have) > 0L) {
+    pscis_table <- paste0(tn$schema, ".pscis")
+    pscis_cols <- names(cols_pscis)
+    pscis_missing <- setdiff(pscis_cols, c(pscis_have, "match_source"))
+    if (length(pscis_missing) > 0L) {
+      stop(sprintf(
+        "%s.pscis lacks the placement column(s) %s; rebuild the group",
+        schema, paste(pscis_missing, collapse = ", ")), call. = FALSE)
+    }
+    pscis_select <- ifelse(
+      pscis_cols == "match_source" & !pscis_cols %in% pscis_have,
+      "NULL::text AS match_source", pscis_cols)
+    .lnk_db_execute(conn, sprintf(
+      "DELETE FROM %s WHERE watershed_group_code = %s",
+      pscis_table, aoi_lit))
+    .lnk_db_execute(conn, sprintf(
+      "INSERT INTO %s (%s)
+       SELECT %s
+       FROM %s.pscis
+       WHERE watershed_group_code = %s",
+      pscis_table, paste(pscis_cols, collapse = ", "),
+      paste(pscis_select, collapse = ", "), schema, aoi_lit))
   }
 
   # ----- barrier_overrides (link#200) -----
