@@ -7,7 +7,8 @@
 #
 # 1. Refuses unless the library's fresh is the version the step names, then
 #    waits until no other client has run a query on the database for five
-#    consecutive minutes, or QUIET_MAX_MIN minutes (default 60) have passed.
+#    consecutive minutes; after QUIET_MAX_MIN minutes (default 60) without
+#    them it builds nothing and exits 3.
 # 2. `default` into fresh_pin511_<step>: NARC, CHWK.
 #    `bcfishpass` into fresh_pin511_bcfp_<step>: NARC.
 # Each group from <worktree> by wsg_run_one.R under load_all with
@@ -47,6 +48,10 @@ while [ "$quiet" -lt 5 ] && [ "$waited" -lt "$QUIET_MAX_MIN" ]; do
   if [ "$n" = "0" ]; then quiet=$((quiet + 1)); else quiet=0; fi
   [ "$quiet" -lt 5 ] && { sleep 60; waited=$((waited + 1)); }
 done
+if [ "$quiet" -lt 5 ]; then
+  echo "[run] $(stamp) TIMED OUT: no five quiet minutes in $waited min; nothing built (record the measurement as owed)" >&2
+  exit 3
+fi
 echo "[run] $(stamp) gate passed (quiet minutes $quiet, waited $waited min)"
 
 run() {  # run <config> <wsg>

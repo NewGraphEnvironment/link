@@ -68,12 +68,13 @@ test_that(".lnk_yaml_read() names the file in a parse error", {
 # Where a file names a YAML reader that is not locale-safe, as "<file>:<line>
 # <name>". Reads the parser's tokens, so a reference is caught however it is
 # written: called, passed as a function (`lapply(ps, yaml::read_yaml)`,
-# `do.call()`), or in a formal's default. Comments and strings are their own
-# tokens and are not.
+# `do.call()`), in a formal's default, or backtick-quoted (the parser keeps a
+# quoted symbol's backticks in its text). Comments and strings are their own
+# tokens and are not, nor is a name built at run time (`get("read_yaml")`).
 yaml_reader_refs <- function(f) {
   pd <- utils::getParseData(parse(f, keep.source = TRUE))
   hit <- pd$token %in% c("SYMBOL", "SYMBOL_FUNCTION_CALL") &
-    pd$text %in% c("read_yaml", "yaml.load_file")
+    gsub("`", "", pd$text, fixed = TRUE) %in% c("read_yaml", "yaml.load_file")
   sprintf("%s:%d %s", basename(f), pd$line1[hit], pd$text[hit])
 }
 
@@ -93,10 +94,12 @@ test_that("the R/ scan sees every way of naming a banned reader", {
     "a <- function(p = yaml::read_yaml('x')) p",
     "b <- lapply(ps, yaml::read_yaml)",
     "d <- do.call(yaml.load_file, list('x'))",
+    "g <- yaml::`read_yaml`('x')",
     "# read_yaml in a comment",
     "e <- 'read_yaml in a string'"
   ), f)
   expect_identical(yaml_reader_refs(f),
-                   sprintf("%s:%d %s", basename(f), 1:3,
-                           c("read_yaml", "read_yaml", "yaml.load_file")))
+                   sprintf("%s:%d %s", basename(f), 1:4,
+                           c("read_yaml", "read_yaml", "yaml.load_file",
+                             "`read_yaml`")))
 })
