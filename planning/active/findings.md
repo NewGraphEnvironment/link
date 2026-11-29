@@ -43,6 +43,18 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - The compare: GR was modelled at `2da2db35` (0.83.0), so SAHD, TSEA and UPET (GR only) probably printed the same `ERROR` then. RB was paused until 0.91.0 (#501), so LNRS and PITR (RB only) were skipped as paused-only groups. The compare's columns did not change in 0.95.0.
 - `.lnk_wsg_line_deps()` per group costs 0.1 to 1.2 s on m4 (feeds the Phase 4 choice between calling it per group and walking `recompute_deps.R`).
 
+## Phase 4 measurement: the outlet closure against the line rule (2026-11-29, m4)
+
+`data-raw/logs/study_area_531/closure_line_rule.{R,csv}` (`default`, 241 modelled groups):
+
+| focal | outlet closure | added at one level | transitive set | closure s | line rule s |
+|---|---|---|---|---|---|
+| FINA | 5 | 17 | 192 | 1.7 | 69.5 (every group once, cached for the rest) |
+| PARS+BULK | 9 | 18 | 192 | 1.7 | 0 (cached) |
+| #527's 14 | 35 | 44 | 196 | 1.6 | 0 (cached) |
+
+The transitive line rule covers most of the province from any start, because a main stem's line touches every group along it and each of those reads its own main stems. The 40-group ceiling trips for all three. One level gives 22, 27 and 79 groups, and the added groups then fail their own post-condition unless they get an override. `.lnk_wsg_line_deps()` costs 0.1 to 1.2 s per group, so the exact-list check for a 17-group run costs seconds called per group, against about 70 s for the province-wide `recompute_deps.R` map.
+
 ## Errors Encountered
 
 | Error | Resolution |
