@@ -127,9 +127,9 @@ Decisions made while planning, mechanism only:
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass (one environmental error re-run clean; findings.md)
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: Phase 1's test proves the https version URL and the fallback by mutation, in CI; the docs

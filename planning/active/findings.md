@@ -41,3 +41,10 @@ and anomaly alerts. No comments ask for anything (one claim comment).
   `<href>?versionId=a%2Bb%2Fc%3D`, read before the bare URL; the fallback's bytes must match the md5.
   Mutations, 2026-11-28: dropping `URLencode()` fails the URL assert (1 failure); dropping the `tryCatch`
   in `.lnk_part_fetch()` fails both cases (2 failures). `fake_response()` moved to `helper-http.R`.
+- **Full suite, 2026-11-29 UTC:** `[ FAIL 1 | WARN 7 | SKIP 4 | PASS 6966 ]`. The one error,
+  `test-lnk_gradient_parent.R:56` ("crate_registry.csv not found in installed package"), was crate being
+  reinstalled under the run by another session: the file is present afterwards and the file re-run
+  passes 90 of 90. Not this branch (its R/ change is roxygen only).
+- **Lint:** compared per file, linter and line against origin/main for the six touched files; the branch
+  adds only `object_usage_linter` notes for `local_mocked_bindings` and the helper `fake_response`
+  (lintr cannot see testthat or helpers), the same kind the other test files carry.
