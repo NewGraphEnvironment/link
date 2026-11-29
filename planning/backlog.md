@@ -20,6 +20,14 @@ fresh's 0.56.0 release and NewGraphEnvironment/fresh#328 and #329 (open); the op
 (#279, #402, #236, #334, #270); the research check (19 files flagged: 6 grown, 10 undated, 3 on dated
 historical records) · one umbrella filed for move 18; two research issues filed from #279; #279 closed
 
+**Verified:** 2026-11-29 against 51 open issues · **Produced by:** a read of the fourteen open issues the
+file did not place (#529, #528, #527, #525, #523, #522, #520, #516, #515, #511, #510, #341, #201, #83) and
+their comments (none carried any); each premise against `origin/main` (65a3c4f5, link 0.95.1): the recompute
+driver still swallows its error text, the fresh pin is 0.56.0 against fresh's 0.57.0 release, `CLAUDE.md`
+still says a token release bumps in its PR; #508 and #509 named only in a closure line, now placed; the
+research check (22 files flagged, folded into #508 and #509); knowledge#139 still open, knowledge#235 closed on
+its stand-in · the pass's own issue, #528, closes with this commit · seven umbrellas filed for moves 19 to 25 (#531 to #537)
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -51,10 +59,17 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 9 | #477 | 12, 13: mapping codes as rules, the persist and run API (8 issues) | done: https://github.com/NewGraphEnvironment/link/pull/526 | A | 3, 7, 8, 13 | opus |
 | - [x] 10 | #478 | 14, 15: snapping, habitat upstream of each crossing (6 issues) | done: https://github.com/NewGraphEnvironment/link/pull/518 | C | 3 | opus |
 | - [x] 11 | #479 | 16: what blocks access at a barrier (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/521 | C | 3, 10, 16 | fable then opus |
-| - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | **waiting** on knowledge#139's decision of which method sets link's flow numbers | C | 3, 11, 16 | opus |
+| - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | **waiting** on knowledge#139's decision of which method sets link's flow numbers | C | 3, 11, 16, 22, 23, 24 | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens (1 issue) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24 | opus |
+| - [ ] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | open: start here | A | — | opus |
+| - [ ] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | open | B | — | opus |
+| - [ ] 21 | #533 | 29: fresh 0.57.0 (1 issue) | open | D | — | opus |
+| - [ ] 22 | #534 | 30, 31: how vocabulary rows name a version, kokanee and six presence cells (3 issues) | open | E | — | opus |
+| - [ ] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | open | E | 22, 24 | fable then opus |
+| - [ ] 24 | #536 | 33: the research files (2 issues) | open | F | — | sonnet |
+| - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | — | fable |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -96,8 +111,16 @@ built and knowledge#120 reads it.
 | 22 | #499 | publish in parallel, and the public read: #488, #334 | 2 | worker pool or the CLI's parallel copy; whether the public read is ready | both are `habitat_publish.R`'s publish step; one full publish measures it |
 | 23 | #500 | load an export's input snapshots: #491 | 1 | crate#66's contract; the crate release pinned | after batch 21 settles the table layout the loader writes into |
 | 24 | #501 | rainbow trout back in `default`: #497, #402 | 2 | how a rainbow trout record is told from steelhead; the pending rows | one record rule, one overlay, one `acc` row, before the provincial runs |
-| 25 | #502 | province-wide builds at the new tokens: #490 | 1 | the run decisions; whether move 11's `acc` row goes first | the parent-gradient build needs `default` and `default_minimal` at one `acc` |
+| 25 | #502 | province-wide builds at the new tokens: #490, #510 | 2 | the run decisions; whether move 11's `acc` row goes first | the parent-gradient build needs `default` and `default_minimal` at one `acc` |
 | 26 | #507 | fresh's internals by argument: #504 | 1 | formals link passes or full signatures; before or after fresh#329 | one pin bump to fresh 0.56.0 and one pre-run gate pay for both |
+| 27 | #531 | study-area runs at 0.95.0: #527, #522, #525 | 3 | #522's option; whether a finished run drops its working schemas by default | one end-to-end `study_area_run.sh` on a small closure proves all three |
+| 28 | #532 | the PSCIS placement in the persist schema: #529 | 1 | the table's name and key | one persisted table and its init |
+| 29 | #533 | fresh 0.57.0: #511 | 1 | whether reservoirs in `lake_rearing` need a token | one pin bump and one pre-run gate |
+| 30 | #534 | how vocabulary rows name a version: #523 | 1 | #523's option | it decides how batch 31's and move 23's `acc` rows are written |
+| 31 | #534 | kokanee and six presence cells: #516, #515 | 2 | which records count as kokanee; each of the six cells from the literature | one presence overlay and one `acc` row |
+| 32 | #535 | which crossing and lift rules `default` adopts: #341, #520 | 2 | the values and their sources; adopt or reject the second BT rule | one `acc` row, one write-up in `research/barrier_rules.md` |
+| 33 | #536 | the research files: #508, #509 | 2 | none | one pass over `research/` |
+| 34 | #537 | dams and barrier ingredients: #201, #83 | 2 | the owner's read of #479's draft | one issue replaces both before any code |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -447,7 +470,9 @@ provincial builds stale.
 
 **Touches:** `research/study_area_run.md`, `data-raw/logs/`, `CLAUDE.md`
 
-#490 (a provincial `default` run and a provincial `default_minimal` run at one `acc`, one link commit and
+#510 (the host steps owed after 0.87.0 and 0.88.0: fresh in each host's library, `lnk_persist_init()` per
+schema at a quiet time, `snapshot_bcfp.sh --force` per host, the variants bases, the next PUBLISH's minutes)
+comes first; then #490 (a provincial `default` run and a provincial `default_minimal` run at one `acc`, one link commit and
 one fresh, `streams_parent` rebuilt, then a province-wide `default_parent` build into
 `fresh_default_parent`). Every re-model owed since 0.82.0 rides the `default` run; the pre-run gate runs on
 each bundle first, and every host's primitives are re-snapshotted. Gate: the operator's word, and the run
@@ -469,6 +494,92 @@ go (2026-11-23): this move bumps the pin to fresh 0.56.0, whose new refusals (a 
 group; an `id_segment` overlay join without `watershed_group_code`) reach link's calls of
 `frs_habitat_overlay()` and `frs_cluster()`. Gate: which formals to pin; before or after fresh#329. One pin
 bump and one pre-run gate. It lands before move 17, so the provincial builds run at the pinned fresh.
+
+### 27. Study-area runs at 0.95.0: the recompute, the closure, the working schemas
+
+- [ ] Carried by move 19, #531
+
+**Touches:** `data-raw/wsg_recompute_one.R`, `data-raw/study_area_run.sh`, `data-raw/study_area_compare.R`, `data-raw/study_area_wsgs.R`, `data-raw/wsg_run_one.R`, `R/lnk_pipeline_run.R`, a new `R/lnk_working_schemas.R`
+
+#527 (on 0.95.0, 14 of 17 recompute jobs exit 1 and the log carries only `FAILED for <WSG>`: the `tryCatch`
+at `wsg_recompute_one.R`'s end drops the error text; and the compare refuses groups whose only species are RB
+or GR, which the reference does not model), #522 (since 0.93.0 a closure run leaves out groups owning stretches
+of the focal groups' lines, so the downstream check refuses), #525 (finished runs leave working and test schemas
+behind; about 300 GB filled the disk on 2026-11-26). One end-to-end run on a small closure proves the three.
+Gate: #522's option; whether a finished run drops its working schemas unless asked to keep them. It lands before
+move 17: the provincial runs go through this driver.
+
+### 28. The PSCIS placement in the persist schema
+
+- [ ] Carried by move 20, #532
+
+**Touches:** `R/lnk_pipeline_pscis_build.R`, `R/lnk_persist_init.R`, `R/lnk_persist_write.R`
+
+#529 (persist where link placed each PSCIS assessment: stream, measure, distance, the modelled crossing and
+whether the snap or the cross-reference placed it). knowledge#235 measured its crossings on a reproduction of
+link 0.78.2's match as a stand-in for this. Gate: the table's name and key.
+
+### 29. fresh 0.57.0
+
+- [ ] Carried by move 21, #533
+
+**Touches:** `DESCRIPTION`, `R/lnk_discharge.R`, `R/lnk_config.R`, `R/lnk_rollup_wsg.R`, `data-raw/pretest_inputs.csv`
+
+#511 (`lake_rearing` gains reservoirs; drop the `mad_m3s` typing workaround; read rules under UTF-8 whatever
+the locale; one stale roxygen line). Gate: whether reservoirs in `lake_rearing` move a token. It lands before
+move 17, so the provincial builds run at the pinned fresh.
+
+### 30. How vocabulary rows name a version
+
+- [ ] Carried by move 22, #534
+
+**Touches:** `inst/extdata/vocabulary.csv`, `R/lnk_vocabulary.R`, `CLAUDE.md`
+
+#523 (a token release bumps its version in the PR, while the merge now cuts the version). Gate: #523's three
+options. It goes first in its move: it decides how batch 31's `acc` row, and move 23's, are written.
+
+### 31. Kokanee and six presence cells
+
+- [ ] Carried by move 22, #534
+
+**Touches:** `inst/extdata/configs/default/wsg_species_presence_review.csv`, `inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv`, `inst/extdata/configs/default/species_modelled.csv`, `inst/extdata/configs/default/species_pooling.csv`, `inst/extdata/vocabulary.csv`
+
+#516 (kokanee back in `default`: which records count, the 138 pending review rows, then `species_modelled.csv`),
+#515 (six cells the records cannot settle, decided from the native-range literature). One overlay, one `acc`
+row. Gate: the kokanee record rule; each of the six cells. It lands before move 17, so its `acc` row does not
+make the provincial builds stale.
+
+### 32. Which crossing and lift rules `default` adopts
+
+- [ ] Carried by move 23, #535
+
+**Touches:** `inst/extdata/configs/default/parameters_barrier_rules.csv`, a new `inst/extdata/configs/default/parameters_barrier_lifts.csv`, `research/barrier_rules.md`, `inst/extdata/vocabulary.csv`
+
+#341 (what is left open after 0.93.0: which measured crossing rules `default` starts from and their sources,
+unassessed crossings, POTENTIAL, field assessments as a source), #520 (adopt or reject a second BT lift rule:
+two salmon or steelhead records since 1990). One `acc` row and one write-up. Gate: the values and their
+sources; the BT rule's province-wide count. It lands before move 17.
+
+### 33. The research files
+
+- [ ] Carried by move 24, #536
+
+**Touches:** `research/`
+
+#508 (consolidate the files grown into logs), #509 (re-verify and date the undated ones). The 2026-11-29
+check flags 22 files: grown (`words` or `sections`) and undated as those issues list, plus five past their age
+(`habitat_thresholds`, `habitat_validation`, `species_pooling`, `post_compact_provincial_handoff` and the 2026-08-31 run record). Gate: none.
+
+### 34. Dams and barrier ingredients
+
+- [ ] Carried by move 25, #537
+
+**Touches:** `R/lnk_barriers_unify.R`
+
+#201 (carry barrier ingredients and classify access late, per species, with an evidence-based dam override),
+#83 (species-dependent dam handling). Move 11 split them out: one issue replacing both is drafted in #479's
+archived plan, to be filed once the owner has read it. Gate: that read; a deliberate departure from
+bcfishpass.
 
 ## Singles
 
