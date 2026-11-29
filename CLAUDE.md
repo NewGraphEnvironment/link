@@ -21,14 +21,14 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Backlog move 21 (#533) lands as one release: #511.** link pins fresh v0.57.0 (floor and `Remotes:`). Its lake bucket reads reservoirs too, so `lake_rearing` gains reservoir lines and nothing else persisted moves: NARC and CHWK under `default`, NARC under `bcfishpass`, built before and after, are identical outside `lake_rearing`, with 132 rows FALSE to TRUE on 5 reservoirs (`data-raw/logs/fresh_pin_511/`). No token moves (owner, plan gate): told apart by `log.fresh_version` and `fresh_sha`. Every YAML read in `R/` goes through `.lnk_yaml_read()` (UTF-8, fresh's form); `test-yaml_locale.R` refuses a bare `read_yaml()`. Mechanics: RUNBOOK §7 (reservoirs, discharge columns), §8d (the pin).
 
-**Owed:** fresh 0.57.0 at the tag into each host's shared library and a re-prep (this Mac holds fresh main `a6ef2e89`, code-identical to the tag; `load_all()` refuses 0.56.0); the full pre-run gate before the next provincial run (`R/` and the pin changed; `--pick-only` ran at this branch, `data-raw/logs/fresh_pin_511/pick_*/`); that run (move 17) re-models every group at 0.57.0.
+**Owed:** fresh 0.57.0 at the tag into each host's shared library and a re-prep (this Mac holds fresh main `a6ef2e89`, code-identical to the tag; `load_all()` refuses 0.56.0); the full pre-run gate before the next provincial run (`R/` and the pin changed); that run (move 17) re-models every group at 0.57.0.
 
 **Facts not worth re-deriving:**
 - **Under `LC_CTYPE=C`, `yaml::read_yaml()` reads a file holding a non-ASCII byte as NULL** (its connection converts to the native encoding): six bundles failed to load and `default_rearbreaks` loaded with no species and no error. `yaml::yaml.load(readLines(path, encoding = "UTF-8"))` reads the same bytes whatever the locale. `data-raw/` still reads with `read_yaml()` (`pretest.R`'s `extends:` survives under C).
 - **Under C, `yaml::as.yaml()` escapes non-ASCII values as `<U+00E9>`,** so `lnk_rules_build()` run under C would write other bytes for a non-ASCII value. Not changed.
 - **`.lnk_discharge_join()` keeps its own `ADD COLUMN`** although fresh 0.57.0's `frs_col_join()` types a subquery's columns from the source: the join resets both columns to NULL for the run's groups before writing, which `frs_col_join()` (matched rows only) does not.
 - **SK's reservoir `lake_rearing` is reachable only in OKAN under `default`** (SK's floor is 200 ha; OKAN's reservoir is 231 ha) and was not measured. NARC holds the province's largest reservoir on a stream line (235.6 ha); CH gains nothing there, having no access on it.
-- **fresh 0.57.0 refuses empty rule keys and reversed or non-finite ranges for every species in a file,** not only those in its thresholds table; all 29 rules files in the repo load. Its waterbody-connected spawning floor is the first rear L/W rule's own key, which every SK and KO rule sets to 200.
+- **fresh 0.57.0 refuses empty rule keys and reversed or non-finite ranges for every species in a file,** not only those in its thresholds table; all 28 rules files in the repo load. Its waterbody-connected spawning floor is the first rear L/W rule's own key, which every SK and KO rule sets to 200.
 
 ## Status (2026-11-27) — the mapping code's barrier token is rules; persist and compare families renamed (#477, 0.95.0)
 

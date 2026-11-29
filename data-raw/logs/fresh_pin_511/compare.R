@@ -128,7 +128,11 @@ if (nrow(bad)) {
        call. = FALSE)
 }
 # The digest's per-group lake_rearing verdict must agree with the row compare.
-moved <- unique(paste(chg$config, paste0("streams_habitat_", tolower(chg$species)), chg$wsg))
+moved <- if (nrow(chg)) {
+  unique(paste(chg$config, paste0("streams_habitat_", tolower(chg$species)), chg$wsg))
+} else {
+  character(0)
+}
 dig_moved <- with(out[!out$lake_rearing_same, ], paste(config, table, wsg))
 if (!setequal(moved, dig_moved)) {
   stop("lake_rearing digests and row compare disagree: rows ",

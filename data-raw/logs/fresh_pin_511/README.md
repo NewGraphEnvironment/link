@@ -1,6 +1,6 @@
 # The fresh pin from 0.56.0 to 0.57.0 (#511)
 
-**Verified:** 2026-11-29 · **Issues:** #511 (backlog move 21, #533) · **Produced by:** `run.sh`, `digest.R`, `compare.R` in this directory; `pretest_run.sh --pick-only` (`pick_*/`)
+**Verified:** 2026-11-29 · **Issues:** #511 (backlog move 21, #533) · **Produced by:** `run.sh`, `digest.R`, `compare.R` in this directory
 
 ## What was asked
 
