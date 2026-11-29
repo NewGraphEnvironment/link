@@ -1,10 +1,10 @@
 # The PSCIS placement in the persist schema: proof builds (link#529)
 
-Built 2026-11-29 on m1's local docker fwapg, scratch schemas only (`zz529_main`, `zz529_branch`), kept until the merge and dropped then.
+Built 2026-11-29 on m4's local docker fwapg, scratch schemas only (`zz529_main`, `zz529_branch`), kept until the merge and dropped then.
 
 **Question.** Does persisting `<schema>.pscis` move anything already persisted, and does the persisted placement equal the one the build made?
 
-**Answer.** Nothing moves: on ATNA, ADMS and BULK under `default`, every base table both schemas hold digests identical per group (42 of 42 table-group pairs, `digests.csv`). The persisted `pscis` equals the working `pscis` row for row in each group, read right after each build (`pscis_vs_working.tsv`: ATNA 4, ADMS 69, BULK 1,564). Every `xref` row's `stream_crossing_id` is in the bundle's xref CSV, no `snap` row's is, and no `xref` row carries a score (`pscis_summary.csv`: ATNA 2 snap / 2 xref, ADMS 69 / 0, BULK 102 / 1,462). ATNA holds both cases the plan named: 203324 (an xref row setting both ids) and 203322, whose CSV row is filed under BELA.
+**Answer.** Nothing moves: on ATNA, ADMS and BULK under `default`, every base table but the log tables that both schemas hold digests identical per group (42 of 42 table-group pairs, `digests.csv`). The persisted `pscis` equals the working `pscis` row for row in each group, read right after each build (`pscis_vs_working.tsv`: ATNA 4, ADMS 69, BULK 1,564). Every `xref` row's `stream_crossing_id` is in the bundle's xref CSV, no `snap` row's is, and no `xref` row carries a score (`pscis_summary.csv`: ATNA 2 snap / 2 xref, ADMS 69 / 0, BULK 102 / 1,462). ATNA holds both cases the plan named: 203324 (an xref row setting both ids) and 203322, whose CSV row is filed under BELA.
 
 ## Stamps
 

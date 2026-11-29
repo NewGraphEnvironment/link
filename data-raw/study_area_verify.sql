@@ -925,8 +925,8 @@ BEGIN
   -- finished build at pscis_from or later): every PSCIS barrier has a placement
   -- row (`id_barrier` is the raw stream_crossing_id), at the barrier's line,
   -- blue line and measure, and no assessment is placed in two groups (the key
-  -- forbids a repeat within one). Assessments that are not barriers are
-  -- placement-only and checked by none of these.
+  -- forbids a repeat within one). An assessment that is not a barrier is
+  -- checked only by the last: no barrier row names it.
   IF to_regclass(format('%I.pscis', v_sch)) IS NULL
      OR to_regclass(format('%I.barriers', v_sch)) IS NULL THEN
     RAISE NOTICE 'NOTE: no pscis or barriers table in %; the PSCIS placement is not checked (link#529)', v_sch;

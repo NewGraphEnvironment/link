@@ -244,7 +244,8 @@ cols_streams_near_river <- c(
 #' `match_source` is `snap` for a row the pick placed and `xref` for a row
 #' the bundle's `pscis_modelledcrossings_streams_xref.csv` placed, which
 #' carries no scores. Assessments that are not barriers are kept too. The
-#' primary key mirrors every per-group table's. One named vector drives the
+#' primary key is the assessment's id with `watershed_group_code`, as
+#' `streams` and `barriers` key theirs. One named vector drives the
 #' DDL ([lnk_persist_init()]) and the INSERT projection
 #' ([lnk_persist_write()]).
 #' @noRd
