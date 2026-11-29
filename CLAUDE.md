@@ -869,7 +869,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - **Open (#317):** Adams Lake alone puts 211.6 km on ADMS CH / CO, 149 km of it 1450 connection lines, which takes ADMS CH to +91 % against bcfishpass.
 
 **Facts not worth re-deriving:**
-- **fresh's `lake_rearing` bucket reads `fwa_lakes_poly` only**, while its rule compiler also reads reservoirs (fresh v0.39.0 `frs_habitat_predicates.R:205-211`). Reservoir lines rear but are never `lake_rearing` (fresh#250).
+- **Superseded 2026-11-29 (#511): fresh 0.57.0's `lake_rearing` bucket reads lakes and reservoirs**, each under the rule's `lake_ha_min`. What this said then: **fresh's `lake_rearing` bucket reads `fwa_lakes_poly` only**, while its rule compiler also reads reservoirs (fresh v0.39.0 `frs_habitat_predicates.R:205-211`). Reservoir lines rear but are never `lake_rearing` (fresh#250).
 - **`fwa_waterbodies` has no row for ~23,000 km of lines inside lake / wetland / reservoir polygons.** Classify a line by the polygon tables, as fresh does.
 - **CT and DV have no thresholds row, so `default` emits no rules for them**; their dimension cells are inert.
 - **fresh anchors waterbody-connected spawning on the first rear L *or* W rule**, and the additive branch emits W before L.
@@ -973,7 +973,7 @@ RB rearing reads both ways.**
   table.
   - The Beatton (UBTN) has no row anywhere along its line.
   - A downstream-line fill would have given it the Peace's value.
-- **`frs_col_join()` types a subquery's columns `text`.** prepare adds `mad_m3s` as
+- **Superseded 2026-11-29 (#511): fresh 0.57.0's `frs_col_join()` types a subquery's columns from the source;** `.lnk_discharge_join()` still adds its own columns, for its per-group reset. What this said then: **`frs_col_join()` types a subquery's columns `text`.** prepare adds `mad_m3s` as
   `double precision` itself. Otherwise fresh's `BETWEEN` fails on the first `mad`
   classify.
 - **The fill state is recorded, not re-derived:**
