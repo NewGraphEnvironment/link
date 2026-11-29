@@ -66,26 +66,28 @@ test_that(".lnk_yaml_read() names the file in a parse error", {
 })
 
 # Where a file names a YAML reader that is not locale-safe, as "<file>:<line>
-# <name>". Reads the parser's tokens, so a reference is caught however it is
-# written: called, passed as a function (`lapply(ps, yaml::read_yaml)`,
-# `do.call()`), in a formal's default, or quoted (`` yaml::`read_yaml` ``,
-# `yaml::"read_yaml"`, a raw string). A string whose value is the name
-# counts, which also catches `get("read_yaml")`; its value is read by parsing
-# the token, so every quoting R allows is covered. Comments are their own
-# tokens and are not; nor is a name pasted together at run time.
+# <text>". Reads the parser's tokens, so a reference is caught however it is
+# written in the source: called, passed as a function (`lapply(ps,
+# yaml::read_yaml)`, `do.call()`), in a formal's default, or quoted
+# (`` yaml::`read_yaml` ``, `yaml::"read_yaml"`). A string literal counts when
+# its value, parsed as R, names a reader: `get("read_yaml")`, a raw string, or
+# code run later (`eval(str2lang("yaml::read_yaml(p)"))`). Its value is read
+# by parsing the whole token (getParseData() shortens a long string to a
+# placeholder; getParseText() does not). Not caught: comments, and a name or
+# code assembled at run time (`paste0("read", "_yaml")`, a file read in).
 yaml_reader_refs <- function(f) {
+  banned <- c("read_yaml", "yaml.load_file")
   pd <- utils::getParseData(parse(f, keep.source = TRUE))
-  value <- ifelse(pd$token == "STR_CONST", NA_character_,
-                  gsub("`", "", pd$text, fixed = TRUE))
+  is_sym <- pd$token %in% c("SYMBOL", "SYMBOL_FUNCTION_CALL")
   is_str <- pd$token == "STR_CONST"
-  # getParseData() shortens a long string to a "[N chars quoted ...]"
-  # placeholder; getParseText() gives the token whole.
+  hit <- is_sym & gsub("`", "", pd$text, fixed = TRUE) %in% banned
   str_text <- utils::getParseText(pd, pd$id[is_str])
-  value[is_str] <- vapply(str_text, function(t) {
-    as.character(parse(text = t, keep.source = FALSE)[[1]])
-  }, "", USE.NAMES = FALSE)
-  hit <- pd$token %in% c("SYMBOL", "SYMBOL_FUNCTION_CALL", "STR_CONST") &
-    value %in% c("read_yaml", "yaml.load_file")
+  hit[is_str] <- vapply(str_text, function(t) {
+    v <- parse(text = t, keep.source = FALSE)[[1]]
+    code <- tryCatch(parse(text = v, keep.source = FALSE),
+                     error = function(e) NULL)
+    any(all.names(as.call(c(as.name("{"), as.list(code)))) %in% banned)
+  }, TRUE, USE.NAMES = FALSE)
   sprintf("%s:%d %s", basename(f), pd$line1[hit], pd$text[hit])
 }
 
@@ -93,9 +95,10 @@ test_that("R/ reads YAML only through .lnk_yaml_read()", {
   # Source-tree only: an installed package has no R/.
   root <- testthat::test_path("..", "..")
   skip_if_not(dir.exists(file.path(root, "R")), "source tree not available")
-  # Every file R CMD INSTALL and load_all() source: .R, .r, .S, .s, .q,
-  # and R/unix, R/windows.
-  files <- tools::list_files_with_type(file.path(root, "R"), "code")
+  # Every file R CMD INSTALL and load_all() source: .R, .r, .S, .s, .q, and
+  # both R/unix and R/windows (the default lists only this platform's).
+  files <- tools::list_files_with_type(file.path(root, "R"), "code",
+                                       OS_subdirs = c("unix", "windows"))
   expect_gt(length(files), 0)
   hits <- unlist(lapply(files, yaml_reader_refs))
   expect_identical(as.character(hits), character(0))
@@ -112,13 +115,15 @@ test_that("the R/ scan sees every way of naming a banned reader", {
     "k <- yaml::'yaml.load_file'('x')",
     "m <- get(\"read_yaml\", asNamespace(\"yaml\"))",
     "n <- match.fun(r\"(yaml.load_file)\")",
+    "q <- eval(str2lang(\"yaml::read_yaml(p)\"))",
     "# read_yaml in a comment",
     "e <- 'read_yaml in a sentence'"
   ), f)
   expect_identical(yaml_reader_refs(f),
-                   sprintf("%s:%d %s", basename(f), 1:8,
+                   sprintf("%s:%d %s", basename(f), 1:9,
                            c("read_yaml", "read_yaml", "yaml.load_file",
                              "`read_yaml`", "\"read_yaml\"",
                              "'yaml.load_file'", "\"read_yaml\"",
-                             "r\"(yaml.load_file)\"")))
+                             "r\"(yaml.load_file)\"",
+                             "\"yaml::read_yaml(p)\"")))
 })
