@@ -6,7 +6,9 @@ Batch 27 of `planning/backlog.md`: #527, #522, #525. One end-to-end `study_area_
 
 ## Decided at the gate
 
-No plan gate in this pane: the coordinator dispatched this park (`park review`), so its plan gate reads this file. The decisions below are the plan's; the owner's forks are under `## Open decisions
+No plan gate in this pane: the coordinator dispatched this park (`park review`), so its plan gate reads this file. The decisions below are the plan's; the owner's forks are under "Open decisions" below. Decided here: Phase 1's cause is tested from the job logs and the line-rule computation before any modelling; the compare skips a group whose species the reference does not model (Phase 3); the batch stays one PR, and closure mode splits out under the umbrella's rule only if Phase 4's ceiling trips.
+
+## Open decisions
 
 1. **#522: how a run gets every group whose barrier rows its walk reads.**
    (a) **Recommended:** two parts. `study_area_run.sh --buckets-exact` (the mode #527 ran in) checks the union of the hosts' lists against the line rule before any spend and refuses, naming the missing groups, unless `LNK_GUARD_DOWNSTREAM_NOTE` gives a reason; and closure mode adds the line rule's groups transitively and downstream-first, in `study_area_wsgs.R`, behind a ceiling (Phase 4). More groups are modelled.
@@ -22,10 +24,10 @@ No plan gate in this pane: the coordinator dispatched this park (`park review`),
 
 The Plan review showed the driver does not lose the error text: `message()` goes to stderr, `recompute_one()` (also the early scheduler's, `study_area_recompute.sh:198`) sends `>log 2>&1`, and the finish phase concatenates every job log. So the reason should be in `<TS>_recompute.d/<WSG>.log`, and the likeliest reading of "no error text" is a view in the external job that keeps only `[wsg_recompute_one]`-prefixed lines.
 
-- [ ] Comment on #527: ask for the run's `<TS>_recompute.d/*.log` (kept on failure, `study_area_finish.sh:722`) and the persist schema it wrote to; say the scheduled job can run today with `LNK_GUARD_DOWNSTREAM_NOTE="<reason>"`; and give the compare answer (above)
-- [ ] Test the cause without modelling: on m4's fwapg, for each of #527's 17 groups, `.lnk_wsg_line_deps()` intersected with the modelled groups (`lnk_wsg_resolve(cfg, loaded, NULL)`), less the 17; record in `findings.md` whether the groups with a non-empty remainder are exactly the 14 that failed. If #527's schema already held the province, `.lnk_wsg_unheld()` would have found those rows and the hypothesis is wrong: say which
-- [ ] Only if the logs, once shared, and the computation disagree: model the smallest failing group `--buckets-exact` into scratch `fresh_531_repro` and keep its job log
-- [ ] Commit the evidence under `data-raw/logs/study_area_531/` with a README
+- [x] Comment on #527: ask for the run's `<TS>_recompute.d/*.log` (kept on failure, `study_area_finish.sh:722`) and the persist schema it wrote to; say the scheduled job can run today with `LNK_GUARD_DOWNSTREAM_NOTE="<reason>"`; and give the compare answer (above)
+- [x] Test the cause without modelling: on m4's fwapg, for each of #527's 17 groups, `.lnk_wsg_line_deps()` intersected with the modelled groups (`lnk_wsg_resolve(cfg, loaded, NULL)`), less the 17; record in `findings.md` whether the groups with a non-empty remainder are exactly the 14 that failed. If #527's schema already held the province, `.lnk_wsg_unheld()` would have found those rows and the hypothesis is wrong: say which
+- [ ] (not needed yet: the logs are not shared; nothing disagrees) Only if the logs, once shared, and the computation disagree: model the smallest failing group `--buckets-exact` into scratch `fresh_531_repro` and keep its job log
+- [x] Commit the evidence under `data-raw/logs/study_area_531/` with a README
 
 ## Phase 2: The recompute's failure line carries its reason (#527)
 

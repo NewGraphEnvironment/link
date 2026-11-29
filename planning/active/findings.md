@@ -37,6 +37,12 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - `wsg_run_one.R:224` passes `cleanup_working = FALSE` (since #206), so every modelled group leaves `working_<wsg>`. `lnk_pipeline_run()` drops it on success when `cleanup_working = TRUE`. `habitat_variants_build.R:777` decides for itself (`cleanup_working = !w %in% focal`).
 - `lnk_pipeline_setup()` creates the schema with no comment; Postgres keeps no creation time for a schema.
 
+## Phase 1: #527's cause (2026-11-29, m4)
+
+- Each of the 14 failed groups reads 5 to 25 modelled groups under the line rule, and every one has some outside the 14: KAKC and PITR read BARR LSTR MSTR STIR USTK; UPET, TSEA and SAHD read BEAV COAL DUNE LFRT LIAR LPET ULRD; the Fraser groups read LFRA SETN HARR CHWK etc. (`data-raw/logs/study_area_531/line_deps_527.csv`). The 3 groups that passed are not named in #527. With `--buckets-exact` into a schema not holding those groups, `wsgs_unheld` refuses all 14, so #527's recompute half is #522. It is not confirmed without the job logs, which were asked for on #527 (comment 7260611893) together with the schema name. A province-holding schema would refute this reading. A host holding only some groups' FWA would also refuse, through `fwa_absent`.
+- The compare: GR was modelled at `2da2db35` (0.83.0), so SAHD, TSEA and UPET (GR only) probably printed the same `ERROR` then. RB was paused until 0.91.0 (#501), so LNRS and PITR (RB only) were skipped as paused-only groups. The compare's columns did not change in 0.95.0.
+- `.lnk_wsg_line_deps()` per group costs 0.1 to 1.2 s on m4 (feeds the Phase 4 choice between calling it per group and walking `recompute_deps.R`).
+
 ## Errors Encountered
 
 | Error | Resolution |

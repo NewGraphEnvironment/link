@@ -54,3 +54,9 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-11-29 (resumed on m4)
+- Nothing moved on main since the park; the plan stands. Restored the `## Open decisions` heading, which was folded into a paragraph at the park. The issue body has no answers, so decisions 1 and 2 stay open.
+- All 14 failed groups read line-rule groups outside the run. Commented on #527 with the reading, the interim override and the compare answer, and asked for the job logs.
+- Commits: (this one)
+- Next: Phases 2 and 3
