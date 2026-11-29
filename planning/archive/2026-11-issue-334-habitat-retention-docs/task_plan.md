@@ -121,7 +121,8 @@ Decisions made while planning, mechanism only:
 
 - [ ] Under decision 1(a): the public read (Phases 2 and 3) once the owner says the cost guardrails are in;
       #334 stays open on it
-- [ ] Under decision 3(b): the retention change in the infrastructure repository
+- [x] Under decision 3(b): the retention change in the infrastructure repository (not applicable: the owner
+      chose 3(a))
 - [ ] The pre-run gate runs again before the next provincial run (`R/` changed; already owed from earlier
       releases)
 
@@ -130,7 +131,7 @@ Decisions made while planning, mechanism only:
 - [x] Tests pass (one environmental error re-run clean; findings.md)
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Verification: Phase 1's test proves the https version URL and the fallback by mutation, in CI; the docs
 claims are read against the live lifecycle rules. Phases 2 and 3 are proved by anonymous requests and a
