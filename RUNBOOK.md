@@ -1115,8 +1115,11 @@ prints the spec. `study_area_run.sh`'s local pre-flight asks the same question o
 before any spend.
 
 **Adding a token.** Add a row with `token`, `axis`, `definition` (prose that still makes
-sense in years), `spec` (paste the one the error printed), `introduced` (the release
-that ships it) and an empty `retired`. Then add a test of the config resolving to it in
+sense in years), `spec` (paste the one the error printed), `introduced` (`next`: the
+merge cuts the version, and the release writes it into every `next` with
+`data-raw/vocabulary_version_fill.R <version>`, staged with the release commit, link#523)
+and an empty `retired`. A token retired on a branch takes `next` in `retired` the same
+way. The PR bumps no version. Then add a test of the config resolving to it in
 `test-lnk_vocabulary.R`.
 
 The rules:
@@ -1882,8 +1885,8 @@ bundle, loaded by path, and compares the four output token specs:
 | `review` | a token spec moved (a presence cell), or the bundle no longer loads (an overlay row whose key upstream dropped) | `token-review` PR, not merged, red run; the body names the axis and the new spec for `vocabulary.csv` |
 | `shape` | a header moved, or a canonical schema refused the file | `schema-drift` PR, not merged, red run |
 
-The worst kind wins. A `review` PR needs the new vocabulary row, the old one
-retired and a version bump before it merges (§6b, "Output vocabulary"). The dry run
+The worst kind wins. A `review` PR needs the new vocabulary row and the old one
+retired, both naming `next`, before it merges (§6b, "Output vocabulary"). The dry run
 (`--dry-run`) does all of this but the writes.
 
 ### Who owns which `parameters_fresh` column

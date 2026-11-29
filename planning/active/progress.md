@@ -56,3 +56,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-11-29 (resume)
+
+- Nothing on the plan's files moved on main since the park; main itself had not moved.
+- Owner's answers read from #534's body (OWNER): 1 (a); 2 and 3 held, #516 leaves this build; 4 the build proposes, the owner confirms, and the DUNC sighting is recorded as an observation.
+- Batch 30 built: `introduced` / `retired` take a version or `next`; `.lnk_vocabulary_fill()` and `data-raw/vocabulary_version_fill.R`; the append-only test lets `next` become a version and refuses the reverse. The new tests go red against the old reader (format) and the old append-only check (both tests); the wrapper filled a `next` row end to end in a disposable worktree (`FILLED 1 0.96.0`).
+- Docs: CLAUDE.md "A vocabulary row names its release `next`", the two older lines marked superseded; RUNBOOK §6b and the sync's review-PR text.
+- Filed soul#1404 (a `/gh-pr-merge` release hook).

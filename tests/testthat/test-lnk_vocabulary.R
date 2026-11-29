@@ -14,12 +14,114 @@ test_that("the vocabulary table holds its invariants", {
   for (col in c("definition", "spec", "introduced")) {
     expect_true(all(!is.na(v[[col]]) & nzchar(trimws(v[[col]]))), info = col)
   }
-  expect_true(all(grepl("^[0-9]+\\.[0-9]+\\.[0-9]+$", v$introduced)))
+  # A version, or `next` until the release that ships the row fills it
+  # (#523).
+  ver <- "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+  expect_true(all(grepl(ver, v$introduced) | v$introduced == "next"))
+  expect_true(all(is.na(v$retired) | grepl(ver, v$retired) |
+                    v$retired == "next"))
   live <- v[is.na(v$retired), ]
   expect_false(anyDuplicated(paste(live$axis, live$spec)) > 0)
-  ret <- v[!is.na(v$retired), ]
+  ret <- v[!is.na(v$retired) & grepl(ver, v$retired) &
+             grepl(ver, v$introduced), ]
   expect_true(all(package_version(ret$retired) >=
                     package_version(ret$introduced)))
+  # A row introduced at the coming release cannot be retired at an earlier
+  # one.
+  expect_false(any(v$introduced == "next" & !is.na(v$retired) &
+                     v$retired != "next"))
+})
+
+vocab_write <- function(lines) {
+  f <- withr::local_tempfile(fileext = ".csv", .local_envir = parent.frame())
+  writeLines(lines, f, useBytes = TRUE)
+  f
+}
+
+vocab_header <- '"token","axis","definition","spec","introduced","retired"'
+
+test_that("introduced and retired take a version or next, nothing else (#523)", {
+  ok <- vocab_write(c(vocab_header,
+                      '"cut-a","cut","d","s1","0.1.0","next"',
+                      '"cut-b","cut","d","s2","next",',
+                      '"cut-c","cut","d","s3","0.1.0","0.2.0"'))
+  v <- link:::.lnk_vocabulary_read_path(ok)
+  expect_identical(v$introduced, c("0.1.0", "next", "0.1.0"))
+  expect_identical(v$retired, c("next", NA, "0.2.0"))
+  for (bad in c('"cut-a","cut","d","s1","0.1","0.2.0"',
+                '"cut-a","cut","d","s1","v0.1.0",',
+                '"cut-a","cut","d","s1","Next",',
+                '"cut-a","cut","d","s1","0.1.0","0.2"',
+                '"cut-a","cut","d","s1","0.1.0","nxt"',
+                '"cut-a","cut","d","s1","0.1.0"," 0.2.0"')) {
+    f <- vocab_write(c(vocab_header, bad))
+    expect_error(link:::.lnk_vocabulary_read_path(f),
+                 "a version \\(x\\.y\\.z\\) or next", info = bad)
+  }
+})
+
+test_that("a token retired at the coming release reads as retired (#523)", {
+  vocab <- data.frame(token = c("acc-a", "acc-b"), axis = "acc",
+                      definition = "d", spec = c("s1", "s2"),
+                      introduced = c("0.1.0", "next"),
+                      retired = c("next", NA))
+  expect_identical(link:::.lnk_vocabulary_match(c(acc = "s2"), vocab),
+                   c(acc = "acc-b"))
+  expect_error(link:::.lnk_vocabulary_match(c(acc = "s1"), vocab, "x"),
+               "retired token acc-a")
+})
+
+test_that("the release fills next in introduced and retired only (#523)", {
+  lines <- c(vocab_header,
+             '"cut-a","cut","next, then more","next","0.1.0","next"',
+             '"cut-b","cut","d","s2","next",',
+             '"cut-c","cut","d","s3","next","next"',
+             '"cut-d","cut","d","s4","0.1.0","0.2.0"')
+  f <- vocab_write(lines)
+  n <- link:::.lnk_vocabulary_fill(f, "0.96.0")
+  expect_identical(n, 4L)
+  expect_identical(readLines(f), c(
+    vocab_header,
+    '"cut-a","cut","next, then more","next","0.1.0","0.96.0"',
+    '"cut-b","cut","d","s2","0.96.0",',
+    '"cut-c","cut","d","s3","0.96.0","0.96.0"',
+    '"cut-d","cut","d","s4","0.1.0","0.2.0"'))
+  # Unquoted cells keep their quoting, and CRLF its line endings.
+  g <- withr::local_tempfile(fileext = ".csv")
+  writeBin(charToRaw(paste0(vocab_header, "\r\n",
+                            "cut-a,cut,d,s1,next,\r\n")), g)
+  link:::.lnk_vocabulary_fill(g, "1.2.3")
+  expect_identical(rawToChar(readBin(g, "raw", file.size(g))),
+                   paste0(vocab_header, "\r\n", "cut-a,cut,d,s1,1.2.3,\r\n"))
+})
+
+test_that("a fill with no next leaves the file byte-identical (#523)", {
+  f <- vocab_write(c(vocab_header,
+                     '"cut-a","cut","next","s1","0.1.0","0.2.0"',
+                     '"cut-b","cut","d","next","0.1.0",'))
+  before <- tools::md5sum(f)
+  expect_identical(link:::.lnk_vocabulary_fill(f, "9.9.9"), 0L)
+  expect_identical(unname(tools::md5sum(f)), unname(before))
+  # The shipped table, filled, keeps every other cell.
+  g <- withr::local_tempfile(fileext = ".csv")
+  file.copy(vocab_path(), g)
+  v <- lnk_vocabulary_read()
+  link:::.lnk_vocabulary_fill(g, "9.9.9")
+  w <- link:::.lnk_vocabulary_read_path(g)
+  fill <- function(x) ifelse(!is.na(x) & x == "next", "9.9.9", x)
+  expect_identical(w, transform(v, introduced = fill(introduced),
+                                retired = fill(retired)))
+})
+
+test_that("the fill refuses a malformed version and leaves the file (#523)", {
+  f <- vocab_write(c(vocab_header, '"cut-b","cut","d","s2","next",'))
+  before <- tools::md5sum(f)
+  for (bad in list("0.96", "v0.96.0", "next", NA_character_, c("1.0.0", "2.0.0"),
+                   0.96)) {
+    expect_error(link:::.lnk_vocabulary_fill(f, bad), "version",
+                 info = paste(bad, collapse = " "))
+  }
+  expect_identical(unname(tools::md5sum(f)), unname(before))
 })
 
 test_that("a vocabulary file with other columns is refused", {
@@ -52,15 +154,37 @@ vocab_base <- function() {
 }
 
 vocab_append_only <- function(base, head) {
-  keep <- c("token", "axis", "spec", "introduced")
+  ver <- "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+  keep <- c("token", "axis", "spec")
   gone <- setdiff(base$token, head$token)
   m <- match(base$token, head$token)
   b <- base[!is.na(m), , drop = FALSE]
   h <- head[m[!is.na(m)], , drop = FALSE]
   edited <- b$token[rowSums(b[keep] != h[keep]) > 0]
-  unretired <- b$token[!is.na(b$retired) & (is.na(h$retired) |
-                                              b$retired != h$retired)]
-  c(gone, edited, unretired)
+  # A version the release filled in on the default branch never goes back to
+  # `next`: the branch is behind and needs main merged in (#523).
+  back <- function(bc, hc) {
+    !is.na(bc) & grepl(ver, bc) & !is.na(hc) & hc == "next"
+  }
+  same_or_filled <- function(bc, hc) {
+    (is.na(bc) & is.na(hc)) |
+      (!is.na(bc) & !is.na(hc) &
+         (bc == hc | (bc == "next" & grepl(ver, hc))))
+  }
+  intro_back <- back(b$introduced, h$introduced)
+  intro_bad <- !intro_back & !same_or_filled(b$introduced, h$introduced)
+  # `retired` may be filled from empty (a retirement) or from `next`.
+  ret_back <- back(b$retired, h$retired)
+  ret_bad <- !ret_back & !is.na(b$retired) &
+    !same_or_filled(b$retired, h$retired)
+  as.character(c(if (length(gone)) paste0(gone, ": removed or renamed"),
+    if (length(edited)) paste0(edited, ": token, axis or spec edited"),
+    if (any(intro_bad)) paste0(b$token[intro_bad], ": introduced changed"),
+    if (any(ret_bad)) paste0(b$token[ret_bad], ": unretired or retired changed"),
+    if (any(intro_back | ret_back)) {
+      paste0(b$token[intro_back | ret_back],
+             ": a version on the default branch reads next here; merge main")
+    }))
 }
 
 test_that("the append-only check catches a rename, an edit and an unretire", {
@@ -70,19 +194,48 @@ test_that("the append-only check catches a rename, an edit and an unretire", {
   expect_length(vocab_append_only(base, base), 0)
   renamed <- base
   renamed$token[1] <- "cut-z"
-  expect_identical(vocab_append_only(base, renamed), "cut-a")
+  expect_identical(vocab_append_only(base, renamed),
+                   "cut-a: removed or renamed")
   respec <- base
   respec$spec[1] <- "s9"
-  expect_identical(vocab_append_only(base, respec), "cut-a")
+  expect_identical(vocab_append_only(base, respec),
+                   "cut-a: token, axis or spec edited")
+  reintro <- base
+  reintro$introduced[1] <- "0.1.1"
+  expect_identical(vocab_append_only(base, reintro),
+                   "cut-a: introduced changed")
   unret <- base
   unret$retired[2] <- NA
-  expect_identical(vocab_append_only(base, unret), "acc-b")
+  expect_identical(vocab_append_only(base, unret),
+                   "acc-b: unretired or retired changed")
   retire <- base
   retire$retired[1] <- "0.3.0"
   added <- rbind(retire, data.frame(token = "q-c", axis = "flow",
                                     definition = "d", spec = "s3",
                                     introduced = "0.3.0", retired = NA))
   expect_length(vocab_append_only(base, added), 0)
+})
+
+test_that("next may become a version, never the reverse (#523)", {
+  base <- data.frame(token = c("cut-a", "acc-b", "q-c"),
+                     axis = c("cut", "acc", "flow"), definition = "d",
+                     spec = c("s1", "s2", "s3"),
+                     introduced = c("next", "0.1.0", "0.1.0"),
+                     retired = c(NA, "next", NA))
+  expect_length(vocab_append_only(base, base), 0)
+  filled <- base
+  filled$introduced[1] <- "0.3.0"
+  filled$retired[2] <- "0.3.0"
+  filled$retired[3] <- "next"
+  expect_length(vocab_append_only(base, filled), 0)
+  expect_identical(vocab_append_only(filled, base),
+                   c("q-c: unretired or retired changed",
+                     paste0(c("cut-a", "acc-b"), ": a version on the default ",
+                            "branch reads next here; merge main")))
+  unret <- base
+  unret$retired[2] <- NA
+  expect_identical(vocab_append_only(base, unret),
+                   "acc-b: unretired or retired changed")
 })
 
 test_that("the vocabulary only grows against the default branch", {

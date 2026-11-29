@@ -19,37 +19,28 @@ No plan gate ran in this pane (2026-11-29): this park was dispatched by a runnin
 - **"Provincial Fish Ranges - Watersheds" is not independent of the records** (its codes 1, 2 and 8 are overwritten from them, `research/species_presence.md:98`): say so wherever it is cited. Zotero is read through `/zotero-api`'s web route.
 - **Each batch phase opens with the member re-check.**
 
-## Open decisions
+### Answered at the plan gate (owner, issue body, 2026-11-29)
 
-1. **#523: how a vocabulary row names its version.** Recommended (a).
-   - (a) A row carries `next` in `introduced` or `retired` until its release, and the release writes the cut version into every `next` (mechanics above). `/gh-pr-merge` has no repo hook today: a soul issue asks for one, and until it lands the merging session runs the fill by hand, as link's `CLAUDE.md` will say. The PR changes no version and states `Bump: minor`.
-   - (b) Keep link's exception (the PR bumps `DESCRIPTION` and the rows name that version), and record link in the shared release convention as a repo where the branch bumps. Two parallel token releases still collide.
-   - (c) Drop the versions from the rows and read them from git history. `retired` cannot go (`lnk_vocabulary_resolve()` reads it to tell live from retired), so it becomes a state, and the installed package no longer says when a token was introduced.
-2. **#516: which records count as kokanee.** Recommended (a).
-   - (a) Records coded `KO` only, under #402's counting rule (at least one record dated 1950 or later; releases and excluded records out). No `species_pooling.csv` row, so only the `acc` token moves.
-   - (b) Also lake-resident sockeye records (`SK`) above a barrier no sockeye passes. `species_pooling.csv` scopes a row by region, sub-region or group, not by position, so this is a new mechanism, filed as its own issue; under (b) the cut token moves too.
-   - And (review): **are `KO` records in known sockeye lakes with anadromous access kokanee, or mislabelled juvenile sockeye?** 37 of the 137 groups hold such records, and 10 of those have no record above a barrier. Recommended: count them (kokanee and sockeye share those lakes), and decide the 10 one by one under decision 3.
-3. **#516: how the 138 rows are decided.** On `presence_check_501`'s measures (recomputed on the re-run), the rule first proposed here (add KO where a counting record is in a lake or on two or more sites; keep absent where every record sits on a stream with no lake above) adds 132 of the 137 `absent_recorded` rows, and its keep-absent arm settles none: all 15 groups with a record above a barrier with no lake above it also have lake records and two or more sites. That leaves DRIR, MCGR, OSPK, PARA and STUR (one record, one site, no lake) and CARP (`present_unsupported`: a test value, no KO record). So in effect it is "KO present everywhere a KO record counts, but five", taking KO from 4 groups to about 135. Choose:
-   - (a) That rule, with the five and CARP decided one by one. Recommended, if the owner accepts KO in about 135 groups.
-   - (b) Present only where a lake record sits above a barrier a sockeye cannot pass (resident by place).
-   - (c) Exclude groups whose only lake records are in known sockeye lakes.
-   - (d) A minimum rearing-lake area (`research/species_presence.md:88` leaves it to the operator).
-   - Not addressed by any of these: native against introduced kokanee (Williston, stocked interior lakes), while #515 decides its cells by native range. Say whether introduced populations count.
-4. **#515: the six cells.** The build reads McPhail (2007) and "Provincial Fish Ranges - Watersheds" and proposes a decision per cell with its source; the owner confirms each before it lands. Today: CRYL RB, UFRT RB, TUTR RB and TURN ST read absent; CLRH CT and DUNC CT read present. Whether the owner's DUNC snorkel sighting can be recorded as an observation is the owner's call.
+1. **#523: (a).** A row carries `next` in `introduced` or `retired` until its release; the release fills it (mechanics above).
+2. **#516, which records count as kokanee: held.** #516 leaves this build and waits on a sockeye/kokanee literature review (owner, split). KO stays paused; `species_modelled.csv` and the 138 KO rows are not touched.
+3. **#516, how the 138 rows are decided: held** with #516.
+4. **#515, the six cells:** the build proposes each from McPhail (2007) and "Provincial Fish Ranges - Watersheds", and the owner confirms each before it lands; the owner's DUNC cutthroat snorkel sighting is recorded as a dated observation (date and place asked of the owner).
+
+What follows from 2 and 3: Phase 2 is not built; Phase 4 has no KO return, so the tests and docs naming the pause stay. Only the six cells can move `acc` (presence species columns are in its spec); if every cell keeps its value as written, no `acc` row is minted.
 
 ## Phase 1: Batch 30, how vocabulary rows name a version (#523)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 534 534-backlog-move-22-how-vocabulary-rows-name --batch 30` (`T` from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
-- [ ] Read the owner's answers in the issue body's last `### Answered at the plan gate` subsection; record them under "Decided at the gate" and take them out of `## Open decisions` (the last one out takes the heading).
-- [ ] Under (a):
-  - [ ] Tests first (`tests/testthat/test-lnk_vocabulary.R`): `introduced` and `retired` accept a version or `next` and refuse anything else (the invariant regex `:17` and the `package_version()` ordering `:21-22` skip `next`); the append-only check (`:54-63`) lets `next` become a version in either column and refuses a version becoming `next`, saying "merge main"; `retired = "next"` reads as retired in the resolver; `.lnk_vocabulary_fill()` fills only those two columns, is byte-identical with no `next`, keeps the quoting, and refuses a malformed version.
-  - [ ] `.lnk_vocabulary_read_path()` checks both columns; `.lnk_vocabulary_fill()`; `data-raw/vocabulary_version_fill.R` as its wrapper; roxygen of `lnk_vocabulary_read()` (`R/lnk_vocabulary.R:34-35`), `man/lnk_vocabulary_read.Rd` regenerated.
-  - [ ] The rule in a current `CLAUDE.md` section (fill at the release in the release tree, stage `vocabulary.csv`, no `next` in the release commit or tag); the old bullets at `CLAUDE.md:414` and `:393` sit in dated status blocks, so each gets a line saying it is superseded. RUNBOOK §6b, "Output vocabulary" (`:1118` names the release that ships it), and the PR body text in `data-raw/sync_bcfishpass_csvs.R:368-369` ("with a version bump") say the same.
-  - [ ] File the soul issue for the release hook (`/gh-pr-merge` step 7 runs a repo's fill once the version is cut, step 8 stages its files), linking the open soul issue on that rule; our repo, so filed, its draft shown in the report.
-- [ ] Under (b): the `CLAUDE.md` bullet kept and moved to a current section as the exception; the shared convention's line drafted as a soul issue beside the open one on that rule.
-- [ ] Under (c): `introduced` dropped and `retired` a state; reader, resolver tests, roxygen, RUNBOOK and `research/output_vocabulary.md` follow; a helper reads introduction and retirement from `git log` for the docs.
-- [ ] Restore the old reader and the old append-only check against each new test and see it fail (the old reader already accepts `next` in `introduced`; what goes red is the format check and the append-only rule).
-- [ ] `/code-check`, commit with the boxes ticked.
+- [x] Before building (`FREE #523`): `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 534 534-backlog-move-22-how-vocabulary-rows-name --batch 30` (`T` from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
+- [x] Read the owner's answers in the issue body's last `### Answered at the plan gate` subsection; record them under "Decided at the gate" and take them out of `## Open decisions` (the last one out takes the heading).
+- [x] Under (a):
+  - [x] Tests first (`tests/testthat/test-lnk_vocabulary.R`): `introduced` and `retired` accept a version or `next` and refuse anything else (the invariant regex `:17` and the `package_version()` ordering `:21-22` skip `next`); the append-only check (`:54-63`) lets `next` become a version in either column and refuses a version becoming `next`, saying "merge main"; `retired = "next"` reads as retired in the resolver; `.lnk_vocabulary_fill()` fills only those two columns, is byte-identical with no `next`, keeps the quoting, and refuses a malformed version.
+  - [x] `.lnk_vocabulary_read_path()` checks both columns; `.lnk_vocabulary_fill()`; `data-raw/vocabulary_version_fill.R` as its wrapper; roxygen of `lnk_vocabulary_read()` (`R/lnk_vocabulary.R:34-35`), `man/lnk_vocabulary_read.Rd` regenerated.
+  - [x] The rule in a current `CLAUDE.md` section (fill at the release in the release tree, stage `vocabulary.csv`, no `next` in the release commit or tag); the old bullets at `CLAUDE.md:414` and `:393` sit in dated status blocks, so each gets a line saying it is superseded. RUNBOOK §6b, "Output vocabulary" (`:1118` names the release that ships it), and the PR body text in `data-raw/sync_bcfishpass_csvs.R:368-369` ("with a version bump") say the same.
+  - [x] File the soul issue (soul#1404) for the release hook (`/gh-pr-merge` step 7 runs a repo's fill once the version is cut, step 8 stages its files), linking the open soul issue on that rule; our repo, so filed, its draft shown in the report.
+- [x] Under (b): not taken. the `CLAUDE.md` bullet kept and moved to a current section as the exception; the shared convention's line drafted as a soul issue beside the open one on that rule.
+- [x] Under (c): not taken. `introduced` dropped and `retired` a state; reader, resolver tests, roxygen, RUNBOOK and `research/output_vocabulary.md` follow; a helper reads introduction and retirement from `git log` for the docs.
+- [x] Restore the old reader and the old append-only check against each new test and see it fail (the old reader already accepts `next` in `introduced`; what goes red is the format check and the append-only rule).
+- [x] Commit with the boxes ticked; `/code-check branch` reviews it with the rest before the PR.
 
 ## Phase 2: Batch 31, which records count as kokanee and the 138 rows (#516)
 

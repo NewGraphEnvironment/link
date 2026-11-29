@@ -1,0 +1,47 @@
+# data-raw/vocabulary_version_fill.R
+#
+# Write the release's version into every `next` in inst/extdata/vocabulary.csv
+# (its `introduced` and `retired` columns), link#523. A row added or retired on
+# a branch names its release `next`, because the merge cuts the version; this
+# fill runs at the release, in the release tree, once DESCRIPTION and NEWS.md
+# carry the new version and before the release commit, which stages
+# inst/extdata/vocabulary.csv with them. A merge that cuts no version leaves
+# `next` for the next release.
+#
+# Usage:
+#   Rscript data-raw/vocabulary_version_fill.R <version>
+#
+# <version> must equal DESCRIPTION's Version and NEWS.md's first heading, so a
+# run before the bump refuses rather than filling the old version. Prints
+# `FILLED <n> <version>` (n may be 0) and exits non-zero on any refusal. The
+# work is `.lnk_vocabulary_fill()` (R/lnk_vocabulary.R), loaded from the
+# source tree.
+
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) != 1L) {
+  stop("usage: Rscript data-raw/vocabulary_version_fill.R <version>",
+       call. = FALSE)
+}
+version <- args[[1]]
+
+desc <- read.dcf("DESCRIPTION", fields = c("Package", "Version"))
+if (!identical(unname(desc[1, "Package"]), "link")) {
+  stop("run from link's repository root", call. = FALSE)
+}
+if (!identical(unname(desc[1, "Version"]), version)) {
+  stop("DESCRIPTION's Version is ", desc[1, "Version"], ", not ", version,
+       ": bump the version first", call. = FALSE)
+}
+news <- grep("^# ", readLines("NEWS.md", n = 50L), value = TRUE)[1]
+if (!identical(news, paste("# link", version))) {
+  stop("NEWS.md's first heading is '", news, "', not '# link ", version,
+       "'", call. = FALSE)
+}
+
+pkgload::load_all(quiet = TRUE)
+path <- file.path("inst", "extdata", "vocabulary.csv")
+n <- .lnk_vocabulary_fill(path, version)
+v <- .lnk_vocabulary_read_path(path)
+left <- sum(v$introduced == "next") + sum(v$retired == "next", na.rm = TRUE)
+if (left > 0L) stop(left, " next cell(s) left in ", path, call. = FALSE)
+cat("FILLED", n, version, "\n")

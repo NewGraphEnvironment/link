@@ -10,8 +10,9 @@ lnk_vocabulary_read()
 A data frame, one row per token, with columns \code{token}, \code{axis}
 (\code{cut}, \code{acc}, \code{grad} or \code{flow}), \code{definition} (prose), \code{spec} (the
 canonical string or digest \code{\link[=lnk_vocabulary_resolve]{lnk_vocabulary_resolve()}} matches),
-\code{introduced} (the link version that added it) and \code{retired} (the link
-version that retired it, \code{NA} while live).
+\code{introduced} (the link version that added it, or \code{next} before its
+release) and \code{retired} (the link version that retired it, \code{next} before
+that release, \code{NA} while live).
 }
 \description{
 The table of tokens that name what an output is: how its streams were cut
@@ -26,6 +27,11 @@ Tokens are lowercase, never renamed and never reused. A changed definition
 is a new token, and a retired token stays in the table so old names still
 decode. Consumers read this table (or \code{inst/extdata/vocabulary.csv} at a
 release tag) rather than copying it.
+
+A row added or retired on a branch names the release it ships in as
+\code{next}: the merge cuts the version, and the release writes it into every
+\code{next} before tagging (\code{data-raw/vocabulary_version_fill.R}), so a release
+tag holds versions only.
 }
 \examples{
 v <- lnk_vocabulary_read()
