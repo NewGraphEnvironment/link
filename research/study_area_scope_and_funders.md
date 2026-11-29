@@ -1,6 +1,6 @@
 # Study areas: funders, and the two scopes that get conflated
 
-**Verified:** 2026-11-29 (the counts below were re-measured on the local fwapg; field scope, model scope and funders were not re-checked, and are as read on 2026-08-31) · **Issues:** link#256, link#259 · **Produced by:** reading each project's area-of-interest layer against `whse_basemapping.fwa_watershed_groups_poly` on 2026-08-31; `lnk_wsg_resolve()` over `fresh::frs_wsg_outlets()` on 2026-11-29.
+**Verified:** 2026-11-29 (the counts below were re-measured on the local fwapg; field scope, model scope and funders were not re-checked, and are as read on 2026-08-31) [Only the 246 and 241 counts were re-measured; the 96/125/119 and 4.49M/2.56M figures were not.] · **Issues:** link#256, link#259 · **Produced by:** reading each project's area-of-interest layer against `whse_basemapping.fwa_watershed_groups_poly` on 2026-08-31; `lnk_wsg_resolve()` over `fresh::frs_wsg_outlets()` on 2026-11-29.
 
 Assembled 2026-08-31 by reading each GIS project's own AOI layer against
 `whse_basemapping.fwa_watershed_groups_poly` — "not invented" — which is why it

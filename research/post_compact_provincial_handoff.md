@@ -12,7 +12,7 @@ Read this first if you're a fresh Claude session and the user asks you to run th
 - Phase 7 hardening: DDL drift detection, smoke fail-fast, log visibility, truth-in-headline
 - 5-WSG audit (ADMS/SETN/HORS/BULK/THOM) hit 0 UNEXPLAINED at |diff_pct|>=2%
 
-Full state in `~/.claude/projects/-Users-airvine-Projects-repo-link/memory/project_link_state.md` (also auto-loaded).
+Full state was in the machine-local assistant memory.
 
 ## Pre-flight requirements (verify BEFORE doing anything)
 
@@ -246,7 +246,7 @@ History: Prior runs (e.g. 2026-05-12 with 67 worker WSGs OK) worked only because
 | Consolidation | `data-raw/schema_consolidate.R` (R, not shell — pre/post row delta verification) |
 | Cypher infra | `<cypher scripts directory>/cypher_{up,down,run}.sh --workspace <name>` |
 | Findings from Phase 7 | `planning/archive/2026-05-link162-lnk-compare-wsg-annotated-csv/findings.md` |
-| Memory state | `~/.claude/projects/-Users-airvine-Projects-repo-link/memory/project_link_state.md` |
+| Memory state | machine-local assistant memory (not in the repository) |
 
 ## Open follow-ups (not blocking a province run)
 

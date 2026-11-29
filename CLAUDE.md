@@ -1031,7 +1031,7 @@ while every group is on `cw`.**
 - **Cost before moving any group to `mad`:** at least −33 % BT and −82 % GR stream
   rearing against `cw` on the held-out WSGs. Stream size and sampling effort are not
   separated; a size-stratified core is the next tuning. `research/habitat_discharge.md`,
-  "MAD (discharge)"; archive `planning/archive/2026-10-issue-302-mad-thresholds/`.
+  "Values in force" (the cost against `cw`: `habitat_discharge_models.md`); archive `planning/archive/2026-10-issue-302-mad-thresholds/`.
 
 **Facts not worth re-deriving:**
 - **The variants harness scores MAD ladders now:** `model` / `set` columns, an anchor
