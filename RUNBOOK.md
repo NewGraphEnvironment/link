@@ -1673,12 +1673,13 @@ versioned read fails and the reader falls back to the current object: the md5
 check refuses it unless that part's content is unchanged, and a part deleted
 as stale at the republish fails outright. A consumer that pins a build for
 longer (a published floodplain item) keeps its own copy of the parts it
-relies on (owner, 2026-11-29, #334). It is a time rule, not a count: the
-scheduled provincial run republishes, so the last few builds are not kept
-past 30 days. Separately, the bucket-wide `transition-to-standard-ia` rule
+relies on (owner, 2026-11-29, #334). It is a time rule, not a count: a
+version superseded more than 30 days ago is gone however few publishes
+followed it. Separately, the bucket-wide `transition-to-standard-ia` rule
 moves current objects of 128 KB and up to Standard-IA after 30 days (every
-segment part; per-group barrier and override parts are mostly smaller and stay
-Standard), and a Standard-IA object bills a retrieval fee per read.
+segment part and most per-group barrier parts; the override parts, provenance
+and the dependency map are smaller and stay Standard), and a Standard-IA object
+bills a retrieval fee per read.
 
 **Not yet:** public read (#334, an infrastructure change after the account's
 budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
