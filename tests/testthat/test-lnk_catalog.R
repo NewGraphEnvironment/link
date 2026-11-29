@@ -85,11 +85,14 @@ local_https_part <- function(env = parent.frame()) {
   dir <- withr::local_tempdir(.local_envir = env)
   src <- file.path(dir, "fixture.parquet")
   writeBin(as.raw(0:255), src)
-  list(src = src, part = data.frame(
-    key = "segment/config=cfgx/species=BT/part-100.parquet",
-    href = "https://fresh-bc.s3.amazonaws.com/habitat/fwa/v1/segment/config=cfgx/species=BT/part-100.parquet",
+  key <- "segment/config=cfgx/species=BT/part-100.parquet"
+  part <- data.frame(
+    key = key,
+    href = paste0("https://fresh-bc.s3.amazonaws.com/habitat/fwa/v1/", key),
     bytes = file.size(src), md5 = unname(tools::md5sum(src)),
-    version_id = "a+b/c=", stringsAsFactors = FALSE))
+    version_id = "a+b/c=", stringsAsFactors = FALSE
+  )
+  list(src = src, part = part)
 }
 
 mock_https_get <- function(serve, env = parent.frame()) {
@@ -103,7 +106,8 @@ mock_https_get <- function(serve, env = parent.frame()) {
     },
     write_disk = function(path, overwrite) path,
     status_code = function(r) r$status_code,
-    .package = "httr", .env = env)
+    .package = "httr", .env = env
+  )
   function() urls
 }
 
@@ -126,7 +130,8 @@ test_that("a fallback whose bytes differ from the manifest's is refused", {
   cache <- withr::local_tempdir()
   expect_error(
     suppressMessages(link:::.lnk_part_fetch(fx$part, cache)),
-    "does not match")
+    "does not match"
+  )
   expect_length(urls(), 2L)
   expect_false(file.exists(file.path(cache, fx$part$key)))
 })
