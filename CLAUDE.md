@@ -1842,7 +1842,7 @@ A row added to `inst/extdata/vocabulary.csv` carries `next` in `introduced`, and
 
 **Why:** the merge cuts the version, so a branch cannot know it, and two token releases in flight would each name the same version and collide.
 
-**How to apply:** `.lnk_vocabulary_read_path()` refuses anything in those columns but a version or `next`; the append-only test lets `next` become a version and refuses the reverse ("merge main": the default branch has released the row). Until `/gh-pr-merge` runs a repo's fill itself, run it by hand at step 7 and stage the file at step 8, and check the tag: `git show v<version>:inst/extdata/vocabulary.csv | grep -c next` reads 0. `next` keeps versions apart, not token names: two branches minting `acc-v9` still collide, and the backlog's move order keeps them apart.
+**How to apply:** `.lnk_vocabulary_read_path()` refuses anything in those columns but a version or `next`; the append-only test lets `next` become a version and refuses the reverse ("merge main": the default branch has released the row). Until `/gh-pr-merge` runs a repo's fill itself, run it by hand at step 7 and stage the file at step 8, and check the tag's last two fields, which are `introduced` and `retired` (a definition may say "next"): `git show v<version>:inst/extdata/vocabulary.csv | awk -F, '$NF ~ /next/ || $(NF-1) ~ /next/' | wc -l` reads 0. `next` keeps versions apart, not token names: two branches minting `acc-v9` still collide, and the backlog's move order keeps them apart.
 
 ### A bcfishpass file is a verbatim copy; link's changes are an overlay
 
