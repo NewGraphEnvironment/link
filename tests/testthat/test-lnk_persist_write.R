@@ -573,8 +573,13 @@ test_that("a working pscis built before link#529 persists match_source NULL", {
   expect_match(ins, "width_order_score, NULL::text AS match_source\\s+FROM")
 })
 
-test_that("a working pscis missing any other placement column fails loud", {
-  local_mocked_bindings(.lnk_db_execute = function(conn, sql) invisible(NULL))
+test_that("a working pscis missing any other placement column fails before any write", {
+  captured <- character(0)
+  local_mocked_bindings(
+    .lnk_db_execute = function(conn, sql) {
+      captured <<- c(captured, sql); invisible(NULL)
+    }
+  )
   m <- mock_dbi_pscis(setdiff(pscis_cols_working, "name_score"))
   with_mocked_bindings(
     dbGetQuery = m$dbGetQuery, dbQuoteString = m$dbQuoteString,
@@ -585,6 +590,9 @@ test_that("a working pscis missing any other placement column fails loud", {
                         species = "BT"),
       "name_score")
   )
+  # Nothing is deleted or written: the group's streams, habitat and barriers
+  # keep their rows (round 1 of the branch review).
+  expect_length(captured, 0L)
 })
 
 test_that("lnk_persist_write leaves the PSCIS placement alone with no working pscis", {
