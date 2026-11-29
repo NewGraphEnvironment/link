@@ -14,7 +14,9 @@ A data frame, one row per part: \code{dataset}, \code{config}, \code{species},
 \code{code}, \code{drainage}, \code{wsgs}, \code{key}, \code{href}, \code{rows}, \code{bytes}, \code{md5}, and
 \code{version_id} (the S3 object version a publish recorded, NA in a tree
 built locally or published before link#334; \code{\link[=lnk_db_load]{lnk_db_load()}} fetches that
-version, so a reader pinned to a manifest reads the parts it lists).
+version, so a reader pinned to a manifest reads the parts it lists while
+the bucket keeps them: at least 30 days after a republish supersedes
+them, after which a part reads only if its content is unchanged).
 Attributes: \code{manifest} (where it was read), \code{id}, \code{built}, \code{provenance},
 \code{datasets} (each dataset's column contract as the export wrote it),
 \code{configs} (per config: the log rows of each build, config hashes, the

@@ -28,3 +28,12 @@ and anomaly alerts. No comments ask for anything (one claim comment).
   (updated 2026-10-29); a CloudFront issue there would make public egress cheaper. Neither is link work.
 - **Track:** #334 is a member of the Wedzin Kwa webmap track, ahead of #335 (PMTiles webmap of published
   habitat).
+
+## Resume, 2026-11-28 (the plan gate's answers: 1a, 2a, 3a)
+
+- **Lifecycle re-read live** (`aws s3api get-bucket-lifecycle-configuration --bucket fresh-bc`):
+  `noncurrent-30d-habitat` (prefix `habitat/`, `NoncurrentVersionExpiration` 30 days, Enabled) and
+  `transition-to-standard-ia` (prefix `""`, 30 days to STANDARD_IA, `TransitionDefaultMinimumObjectSize`
+  `all_storage_classes_128K`) both unchanged since the plan. Also present and bucket-wide:
+  `abort-incomplete-multipart-7d`, `expired-object-delete-markers`.
+- No plan file moved on origin/main between the park (8e5facf) and the resume: the plan stood.

@@ -38,39 +38,24 @@ Decisions made while planning, mechanism only:
   repository".
 - **Release size:** docs and one test, so `Bump: patch` for the first PR.
 
-## Open decisions
+### Answered at the plan gate, 2026-11-29 (owner, in #334's body)
 
-1. **Open `habitat/` now, or wait.** On 2026-11-22 the owner judged the public read not ready: it waits on
-   account-wide S3 cost guardrails (budget and anomaly alerts, tested), which the infrastructure
-   repository's issue for them still lists as open on 2026-11-28. Cost of opening: anonymous egress past
-   the account's free tier, plus Standard-IA retrieval fees, because the bucket-wide
-   `transition-to-standard-ia` rule moves current objects of 128 KB and up (every habitat part) to
-   Standard-IA after 30 days. (a) Wait (recommended unless the guardrails have landed): build Phase 1 only;
-   #334 stays open on the public read. (b) Go now: Phase 1's PR, then Phases 2 and 3 as a second PR that
-   closes #334.
-2. **Which readers may name a version.** The public statement grants only `s3:GetObject`, so an anonymous
-   reader cannot read the versions a manifest names; it falls back to the current object, which the md5
-   refuses once a republish changes the part. (a) Grant `s3:GetObjectVersion` on `habitat/` only, as a
-   second statement from a new optional module variable (recommended: no other prefix changes exposure).
-   (b) Grant it on every public prefix (every public prefix then serves its noncurrent versions while they
-   are kept). (c) Grant neither: anonymous readers read the current tree only. And the scoped IAM readers
-   the issue names: grant them `s3:GetObjectVersion` too (list which exist first), or leave them on the
-   fallback. Only matters under 1(b).
-3. **How much history `habitat/` keeps.** The issue asks that `habitat/` keep history so a floodplain item
-   can pin a build. Today a superseded build is fetchable for about 30 days after the next republish (the
-   scheduled provincial run republishes). (a) Accept 30 days and say in the docs that a consumer pinning a
-   build keeps its own copy of the parts it relies on (recommended while no floodplain item pins one yet).
-   (b) Ask the infrastructure repository for a true keep-the-last-N (`NewerNoncurrentVersions`) or a longer
-   window under `habitat/`, accepting the storage cost.
+- **1. Open `habitat/` now, or wait: (a) wait.** Build Phase 1 only; #334 stays open on the public read
+  until the owner says the account's cost guardrails are in. Phases 2 and 3 are not built on this branch.
+- **2. Which readers may name a version: (a)** `s3:GetObjectVersion` on `habitat/` only, as a second
+  statement from a new optional module variable, when the public read is built.
+- **3. How much history `habitat/` keeps: (a)** accept the 30-day window and document it: a consumer
+  pinning a build keeps its own copy of the parts it relies on.
+
 
 ## Phase 1: The text matches the bucket, and the https version read is tested (PR 1, whatever the decisions)
 
-- [ ] Before editing, read the owner's answers in #334's body (its last `### Answered at the plan gate`
+- [x] Before editing, read the owner's answers in #334's body (its last `### Answered at the plan gate`
       subsection), record them under "Decided at the gate", and move them out of `## Open decisions`
-- [ ] Re-read the lifecycle rules live (`aws s3api get-bucket-lifecycle-configuration --bucket fresh-bc`),
+- [x] Re-read the lifecycle rules live (`aws s3api get-bucket-lifecycle-configuration --bucket fresh-bc`),
       record `noncurrent-30d-habitat` and `transition-to-standard-ia` in `findings.md`; if either is gone or
       changed, stop and write what changed under `## Open decisions`
-- [ ] RUNBOOK §6d "Versions (#334)": replace "That listing grows with every publish until a rule keeps the
+- [x] RUNBOOK §6d "Versions (#334)": replace "That listing grows with every publish until a rule keeps the
       last N versions", "even after a republish" and "How many versions to keep (a lifecycle rule) is the
       bucket owner's call" with the measured behaviour: noncurrent versions under `habitat/` (the
       manifest's included) expire at least 30 days after they are superseded, so the per-group listing is
@@ -78,7 +63,7 @@ Decisions made while planning, mechanism only:
       republish that replaced them; past that the versioned read fails and the fallback reads the current
       object, which the md5 refuses unless the part's content is unchanged (a part deleted as stale at the
       republish fails outright). Under decision 3(a), add that a consumer pinning a build keeps its own copy
-- [ ] The same 30-day clause in the roxygen that promises a pinned read: `R/lnk_catalog.R` `@return`
+- [x] The same 30-day clause in the roxygen that promises a pinned read: `R/lnk_catalog.R` `@return`
       (`version_id`), `R/lnk_db_load.R` (the `version_id` sentence, lines 13-14), `R/lnk_downstream.R`
       (`version_id`, lines 41-42); `devtools::document()`
 - [ ] Test in `tests/testthat/test-lnk_catalog.R` (no DB, so it runs in CI; `test-lnk_db_load.R` skips
