@@ -76,7 +76,7 @@ Decisions made while planning, mechanism only:
       and the returned path's md5; a second case where the fallback's bytes differ errors with
       "does not match". Mutation: drop the `URLencode()` and the URL assert goes red; drop the `tryCatch`
       and the fallback case goes red
-- [ ] Edit #334's body: the "One related cost" paragraph (the listing is bounded by the 30-day rule) and
+- [x] Edit #334's body: the "One related cost" paragraph (the listing is bounded by the 30-day rule) and
       the History bullet's "A keep-the-last-N lifecycle rule is the bucket owner's call" (what exists, and
       decision 3)
 - [ ] NEWS bullet (no version change; `Bump: patch` in the PR body); `/code-check branch`;

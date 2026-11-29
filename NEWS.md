@@ -1,3 +1,7 @@
+# link (development version)
+
+- **How long a pinned build stays readable** ([#334](https://github.com/NewGraphEnvironment/link/issues/334)). `habitat/` keeps a superseded version for at least 30 days after the republish that replaced it (the bucket's noncurrent-version rule), not indefinitely: past that, a reader pinned to an older manifest falls back to the current object, which loads only if its md5 still matches. RUNBOOK §6d and the help for `lnk_catalog()`, `lnk_db_load()` and `lnk_downstream_files()` now say so, and a consumer that pins a build for longer keeps its own copy of the parts. A test now covers the pinned read over https (the encoded `?versionId=` URL and the fallback) with no database, so CI runs it. The public read of `habitat/` stays open on #334, waiting on the account's cost guardrails.
+
 # link 0.95.0
 
 **The mapping code's barrier token is a bundle's rules, the exported mapping-code functions read a bundle, the persist and compare families are renamed, a failed run drops its working schema, and wide tables gain a new species' columns** ([#477](https://github.com/NewGraphEnvironment/link/issues/477), backlog move 9). No persisted mapping code moves: eight groups' codes rebuilt before and after digest identical (`data-raw/logs/mapping_code_rules_477/`). No output token moves. `config_hash` moves for `default`, `bcfishpass` and the bundles extending them (a new declared file).
