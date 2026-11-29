@@ -215,9 +215,9 @@ made by the planning session (2026-11-29), for the gate and the builder to read.
 
 - [x] Tests pass (`test-lnk_config.R`, `test-dictionaries.R`, `test-lnk_parity_annotate.R`, which reads the
       taxonomy file in `research/`, and `test-study_area_packing.R`)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/code-check` clean (3 rounds, ended on an enumeration; review-verdict.md) (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 **Verification of the prose.** The check script only counts words, headings and dates. The proof that a
 file is current is its ledger in `findings.md`; the branch review gets the ledger and is asked to probe a
