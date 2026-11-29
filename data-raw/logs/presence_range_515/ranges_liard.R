@@ -1,0 +1,18 @@
+suppressMessages({library(sf); library(dplyr); library(bcdata)})
+sf_use_s2(FALSE)
+con <- DBI::dbConnect(RPostgres::Postgres(), dbname="fwapg", host="localhost", port=5432L, user="postgres", password="postgres")
+reg <- read.csv("inst/extdata/wsg_regions.csv", colClasses = "character")
+codes <- reg[grepl("^200\\.692231", reg[[4]]), 1]
+g <- st_read(con, query = paste0("select watershed_group_code, watershed_group_name, geom from whse_basemapping.fwa_watershed_groups_poly where watershed_group_code in ('", paste(codes, collapse="','"), "')"), quiet = TRUE)
+DBI::dbDisconnect(con)
+bb <- st_as_sfc(st_bbox(g))
+r <- local(bcdc_query_geodata("WHSE_FISH.FISS_FISH_RANGES_SP") |> filter(SPECIES_CODE == "RB", INTERSECTS(bb)) |> collect())
+r <- st_make_valid(st_transform(r, st_crs(g)))
+p <- read.csv("inst/extdata/configs/default/overrides/wsg_species_presence.csv", colClasses="character"); names(p) <- tolower(names(p))
+out <- do.call(rbind, lapply(seq_len(nrow(g)), function(k) {
+  a <- as.numeric(st_area(g[k, ]))
+  sh <- sapply(split(r, r$RANGE_CODE), function(x) round(sum(as.numeric(st_area(suppressWarnings(st_intersection(st_union(x), st_geometry(g[k, ])))))) / a, 2))
+  data.frame(wsg = g$watershed_group_code[k], name = g$watershed_group_name[k], rb_cell = p$rb[p$watershed_group_code == g$watershed_group_code[k]], t(sh))
+}))
+out <- out[order(out$wsg), ]; print(out, row.names = FALSE)
+write.csv(out, "data-raw/logs/presence_range_515/ranges_liard.csv", row.names = FALSE)

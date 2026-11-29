@@ -1,0 +1,9 @@
+"wsg","species","range_code","share"
+"CRYL","RB","Exotic",1
+"UFRT","RB","Exotic",1
+"TUTR","RB","(none)",0
+"TURN","ST","Core",0.001
+"CLRH","WCT","Core",0.998
+"CLRH","WCT","Peripheral",0
+"DUNC","WCT","Core",0.999
+"DUNC","WCT","Peripheral",0.001

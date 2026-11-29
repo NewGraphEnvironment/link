@@ -63,4 +63,11 @@ mandate; the merge stays with me.
 - Owner's answers read from #534's body (OWNER): 1 (a); 2 and 3 held, #516 leaves this build; 4 the build proposes, the owner confirms, and the DUNC sighting is recorded as an observation.
 - Batch 30 built: `introduced` / `retired` take a version or `next`; `.lnk_vocabulary_fill()` and `data-raw/vocabulary_version_fill.R`; the append-only test lets `next` become a version and refuses the reverse. The new tests go red against the old reader (format) and the old append-only check (both tests); the wrapper filled a `next` row end to end in a disposable worktree (`FILLED 1 0.96.0`).
 - Docs: CLAUDE.md "A vocabulary row names its release `next`", the two older lines marked superseded; RUNBOOK §6b and the sync's review-PR text.
-- Filed soul#1404 (a `/gh-pr-merge` release hook).
+- Filed the release-skill issue for a `/gh-pr-merge` repo hook (in the private conventions repo).
+
+## Phases 2 to 5, 2026-11-29
+
+- Phase 2 held (#516 to a literature review); its questions written into #516's body, #534's member table and the backlog.
+- Phase 3: McPhail and Carveth (1993) and the generalized range layer read; the owner confirmed all six cells as written (CRYL RB kept absent over the proposed add). Filed #542 for a link-owned observations table. Six tracker rows decided; research and evidence written.
+- Phase 4 not needed: no cell or species moved, so no `acc` row.
+- Next: full suite, R CMD check, lintr, `/code-check branch`, archive, PR.

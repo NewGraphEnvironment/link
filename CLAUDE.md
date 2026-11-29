@@ -17,6 +17,17 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-11-29) — vocabulary rows name their release `next`; six presence cells kept; kokanee held (#534)
+
+**Backlog move 22 (#534): #523 and #515 land; #516 left the move.** A row added to `vocabulary.csv` carries `next` in `introduced` (a retirement, in `retired`), the reader refuses anything else there, and the release writes the cut version into every `next` (`data-raw/vocabulary_version_fill.R`; Working Conventions, "A vocabulary row names its release `next`"). The six native-range cells keep the copy's values: RB in CRYL, UFRT, TUTR and ST in TURN absent, CT in CLRH and DUNC present (`research/species_presence.md`, "The six cells left to the literature"). No output token moves. Kokanee waits on a sockeye and kokanee literature review, its questions in #516's body; 138 review rows stay pending.
+
+**Owed:** the fill at each release until `/gh-pr-merge` gains a repo release hook (filed with the release skill); the pre-run gate before the next provincial run (`R/` changed); #542, a link-owned observations table (the Duncan sighting is its first row).
+
+**Facts not worth re-deriving:**
+- **The generalized Provincial Fish Ranges layer reads rainbow trout exotic over all 35 BC Liard groups,** upper and lower, while McPhail and Carveth (1993) call the upper Liard native and bcfishpass's copy marks RB present in 15 of them (`data-raw/logs/presence_range_515/`). Neither the layer nor its watersheds version is independent of the records.
+- **McPhail (2007) is not in the Zotero library;** McPhail and Carveth's *Field Key* (1993) is, with an OCR'd PDF whose distribution tables lost their cells.
+- **bcdata's `filter()` takes its geometry and value lists from variables**, inside `local()`: `!!st_geometry(x)` aborts in dbplyr's partial evaluation.
+
 ## Status (2026-11-27) — the mapping code's barrier token is rules; persist and compare families renamed (#477, 0.95.0)
 
 **Backlog move 9 (#477) lands as one release: #197, #153, #191, #351, #512 (folded in at the gate), #177, #176, #159, #204.** The second token of `mapping_code_<sp>` comes from a bundle's `parameters_mapping_code_rules.csv` (declared in `default` and `bcfishpass`; a package copy otherwise), evaluated by `R/lnk_mapping_code_rules.R` under a five-alias grammar. `lnk_mapping_code()` / `lnk_pipeline_mapping_code()` take `cfg` and read residence from it. Hard renames, no shims: `lnk_pipeline_persist()` → `lnk_persist_write()`, `lnk_compare_wsg()` → `lnk_compare_run()`; the v0.41.0 aliases are gone. `lnk_pipeline_run(cleanup_working = TRUE)` drops its working schema on an error after setup; `lnk_persist_init()` adds a missing species' wide-table columns. No persisted mapping code and no token moves (36 digests over eight groups, `data-raw/logs/mapping_code_rules_477/`). Mechanics: RUNBOOK §4, §6, §7.

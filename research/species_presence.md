@@ -1,6 +1,6 @@
 # Species presence: which groups each species is modelled in
 
-**Verified:** 2026-11-23 · **Issues:** #402 (this), #497 and #501 (the second review), #515 (the cells left to the literature), #516 (kokanee's return), #292 and #153 (the presence groups), #290 (pooling), #398 (CT aliases in code 2), #425 to #427 (follow-ups) · **Produced by:** `.lnk_presence_check()` (`R/lnk_presence_check.R`) and `.lnk_presence_measures()` (`R/lnk_presence_measures.R`) through `data-raw/wsg_species_presence_check.R` on local fwapg, bcfishobs 375,962 rows (newest valid date 2026-10-10) → `data-raw/logs/presence_check_402/` and `data-raw/logs/presence_check_501/`; historical zones from `data-raw/presence_evidence_load.R` (retrieved 2026-10-31) · **Status:** second review done 2026-11-23, provisional: 121 cells added, 11 removed, 80 kept, 144 pending (138 kokanee on #516, 6 native-range cells on #515); see "The first review" and "The second review"
+**Verified:** 2026-11-29 · **Issues:** #402 (this), #497 and #501 (the second review), #515 (the cells left to the literature), #516 (kokanee's return), #292 and #153 (the presence groups), #290 (pooling), #398 (CT aliases in code 2), #425 to #427 (follow-ups) · **Produced by:** `.lnk_presence_check()` (`R/lnk_presence_check.R`) and `.lnk_presence_measures()` (`R/lnk_presence_measures.R`) through `data-raw/wsg_species_presence_check.R` on local fwapg, bcfishobs 375,962 rows (newest valid date 2026-10-10) → `data-raw/logs/presence_check_402/` and `data-raw/logs/presence_check_501/`; historical zones from `data-raw/presence_evidence_load.R` (retrieved 2026-10-31); range codes from `data-raw/logs/presence_range_515/` (2026-11-29) · **Status:** second review done 2026-11-23, provisional: 121 cells added, 11 removed, 80 kept; the six native-range cells kept as written 2026-11-29 (#515); 138 kokanee rows pending (#516, held for a sockeye and kokanee literature review); see "The first review", "The second review" and "The six cells left to the literature"
 
 ## What a presence cell decides
 
@@ -95,7 +95,7 @@ What each measure is, per record (`.lnk_presence_measures()`), and what it canno
 
 **What the flagged cells look like.** Of the 327 absent-recorded cells, 117 rest on a single waterbody and 94 on a single site. Of the 168 anadromous ones, 12 have every record above a blocking barrier (6 of them with at most 2 records of the class above), 21 are recorded only on a main stem flowing through the group, 59 have no record on a zoned stream, and 22 lie in the Columbia (11), Mackenzie (7) and Yukon (4, KUSR counted by `wsg_regions.csv`), where native range decides. Of the 137 kokanee cells, 123 have lake records and none has every record above a barrier with no lake (15 have some). The story of each cell with records of its own species carries its measures: 319 of the 351 rows. The other 32 carry none: the 24 present cells with no counting record, and 8 BT cells whose only evidence is DV pooled into them.
 
-**Still to come** (a second PR): McPhail (2007) and the zoogeography literature through the Zotero skills, "Provincial Fish Ranges - Watersheds" (a BC Geographic Warehouse custom download whose codes 1, 2 and 8 were overwritten from the records), the E-Fauna probe, and a native-or-introduced table per species by major drainage.
+**Still to come:** McPhail (2007), which is not in the library, and the zoogeography literature through the Zotero skills; "Provincial Fish Ranges - Watersheds" (a BC Geographic Warehouse custom download whose codes 1, 2 and 8 were overwritten from the records; its generalized version is on the public WFS and was read for #515, below); the E-Fauna probe; and a native-or-introduced table per species by major drainage.
 
 ## The first review (2026-11-01)
 
@@ -137,6 +137,23 @@ The check was re-run under that rule with RB modelled (`data-raw/logs/presence_c
 - **Kokanee's 138 rows** wait for the species' own return (#516; they carried #432, the pause, which is closed).
 
 After the review the check flags 223 cells: 79 decided `keep`, 138 kokanee and 6 on #515 (`presence_check_501/after/`).
+
+## The six cells left to the literature (2026-11-29)
+
+Six cells the records could not settle were decided on native range (#515, at backlog move 22's plan gate, #534). Every one keeps the value bcfishpass's copy gives it, so there is no overlay row and no output token moves. Two sources were read; McPhail (2007) is not in the library.
+
+- **McPhail and Carveth (1993), *Field Key to the Freshwater Fishes of British Columbia*,** its regional introductions. In the Mackenzie, rainbow trout reached the upper Liard (above Liard Canyon, which rises near Dease Lake) from the south, and "in the Liard system, rainbow trout, Dolly Varden, and pygmy whitefish are found only in the upper Liard". The BC Yukon holds sixteen species and is "the only major drainage basin in the province without introduced species"; its salmonid keys list no rainbow trout. Westslope cutthroat are the native cutthroat of the upper Columbia, "common in the upper Columbia, upper Kootenay and Flathead systems; sporadic populations in the lower Columbia and lower Kootenay".
+- **"Provincial Fish Ranges - Generalized"** (`WHSE_FISH.FISS_FISH_RANGES_SP`, the public WFS). Over each group's polygon (`data-raw/logs/presence_range_515/`): rainbow trout read exotic over all 35 BC Liard groups, upper and lower (core at most 1 %), although McPhail and Carveth call them native in the upper Liard and bcfishpass's copy marks RB present in 15 of those groups; the layer has no rainbow trout in TUTR; steelhead touch 0.1 % of TURN, an edge sliver; westslope cutthroat are core over 99.8 % of CLRH and 99.9 % of DUNC, with no other cutthroat. Like the watersheds version, it is not independent of the records.
+
+The decisions:
+
+- **CRYL RB, kept absent.** The two sources disagree (native upper Liard against exotic), and one 1985 lake record at 1,212 m does not settle it.
+- **UFRT RB, kept absent:** the lower Liard is outside the native range in both sources.
+- **TUTR RB, kept absent:** no rainbow trout in the BC Yukon in either source; its two steelhead records are misplaced or mislabelled.
+- **TURN ST, kept absent:** steelhead do not reach the Mackenzie. Its two records count as rainbow trout, which TURN marks present.
+- **CLRH CT and DUNC CT, kept present:** cutthroat are native there as westslope, and WCT is marked present too. `default` does not model CT. In DUNC the owner saw a cutthroat on a snorkel survey about 15 years ago; recording such a sighting as an observation needs a link-owned observation table, which link does not have (#542).
+
+After it, 138 rows are pending, all kokanee's (#516).
 
 ## The tracker
 
