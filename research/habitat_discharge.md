@@ -79,7 +79,7 @@ Coverage: 9–28 % of tested locations sit on a line with no discharge (BT 11 %,
 | valued by both, fwapg | 2,999 | 0.024 | 0.076 | 1.34 |
 | valued by both, wet | 2,999 | 0.028 | 0.075 | 1.35 |
 | valued by wet only, groups both cover | 320 | 0.091 | 0.12 | 186 |
-| groups fwapg does not cover (wet) | 1,178 | 0.011 | 0.019 | 0.23 |
+| groups fwapg does not cover (wet) | 1,178 (the nine groups' counts below sum to 1,179; the source CSVs disagree the same way) | 0.011 | 0.019 | 0.23 |
 
 - The 320 locations only wet values in shared groups are main stems (median width 203 m), the edge 1250 water the fill later covers; they sit far above any minimum.
 - The 1,178 are in nine Skeena groups fwapg carries no discharge for (BULK 468, MORR 357, KISP 195, MSKE 69, USKE 32, KLUM 30, ZYMO 19, LSKE 8, LKEL 1). Their water is smaller and pulls the pooled percentiles down: wet's calibration P10 is 0.044 against fwapg's 0.084 (on the 47 calibration groups both cover, wet's is 0.091).

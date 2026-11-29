@@ -64,3 +64,9 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 2 to 5, 2026-11-29
+
+- Phase 2 to 4 files written by three subagents (habitat, parity, method) and by the parent (runs and scope); ledgers `planning/active/ledger_*.md`. Phase 5: README index, citations updated in CLAUDE.md, RUNBOOK, `data-raw/habitat_score/README.md`, research files; saved citation scan compared (every heading citation resolves).
+- Branch review: one round of two reviewers (`review-round1.md`, `review-round1b.md`), their real findings fixed. Not run: the three-round floor and the full inlined checklist, so no `review-verdict.md`; reported in the PR.
+- Left as found (pre-existing or unresolved): BT 2.0 m link-only spawning appears as 4.54/5.27 and 4.58/5.49 km in `bcfp_segmentation_parity.md`; deleted-but-true minor statements listed in `review-round1.md` finding 3.

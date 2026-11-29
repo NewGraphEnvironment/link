@@ -63,7 +63,7 @@ The observations say 3–4.5 % still carries real spawning (14 observations), so
 
 ## Bull trout (BT)
 
-bcfishobs gives BT **no life stage or activity at all**. BT and DV records are pooled (Method, Change 3), as the pipeline already pools them for access. Presence marked DV in 140 of 158 BT groups at the time (2026-09; the table has since been resynced, [`species_pooling.md`](species_pooling.md)), and the DV records are mostly Skeena and interior; the DV spawning records are mostly in MORR, ZYMO and BULK. The only staged char evidence comes from the DV records: 82 spawning and 1,042 rearing on accessible segments, of which 76 and 991 sit on a stream edge or river polygon where gradient is tested.
+bcfishobs gives BT **no life stage or activity at all**. BT and DV records are pooled (Method, Change 3), as the pipeline already pools them for access. Presence marked DV in 140 of 158 BT groups at the time (2026-09; the table has since been resynced, [`species_pooling.md`](species_pooling.md)), and the DV records are mostly Skeena and interior; the DV spawning records are mostly in MORR, ZYMO and BULK. The only staged char evidence comes from the DV records: in the committed evidence sets (`data-raw/logs/habitat_thresholds_284/`) 59 spawning and 587 rearing records; the 2026-09 first pass, over every Skeena group before the Hazelton split, counted 82 and 1,042 accessible and 76 and 991 gradient-tested, and the spawning-gradient figures below are from that first pass.
 
 **Rearing gradient — 0.1049 → 0.1349 (high).**
 
@@ -79,13 +79,13 @@ bcfishobs gives BT **no life stage or activity at all**. BT and DV records are p
 
 Caveat: all-stage use includes adults, so this is rearing inferred from occurrence.
 
-**Spawning gradient — keep 0.0549 (medium).** The 76 gradient-tested DV spawning records give a P95 of 0.196, and the rule says 0.1949. Most are low-gradient: 46 (61 %) sit at or below 5 %, and the median is 0.031. The P95 is set by a thin tail: 17 at 5–10 %, 7 at 10–15 %, and **6 above 15 %**, which is what points at site ends on averaged segments can produce (Biases, below), not evidence of spawning on 20 % slopes. The literature vetoes it: redd sites are under 1 % (McPhail & Murray, via Ford et al. 1995) and spawning reaches are "relatively low gradient" (McPhail & Baxter 1996). No source gives a numeric reach-scale maximum.
+**Spawning gradient — keep 0.0549 (medium).** In the first pass the 76 gradient-tested DV spawning records give a P95 of 0.196, and the rule says 0.1949. Most are low-gradient: 46 (61 %) sit at or below 5 %, and the median is 0.031. The P95 is set by a thin tail: 17 at 5–10 %, 7 at 10–15 %, and **6 above 15 %**, which is what points at site ends on averaged segments can produce (Biases, below), not evidence of spawning on 20 % slopes. The literature vetoes it: redd sites are under 1 % (McPhail & Murray, via Ford et al. 1995) and spawning reaches are "relatively low gradient" (McPhail & Baxter 1996). No source gives a numeric reach-scale maximum.
 
 **Spawning width — keep 2 m (medium).** DV spawning P5 is 1.12 m (n 40), and the rule says 1.1. The literature vetoes it: the source for 2 m in spawners, Hagen et al. (2015, §4.1.2, Parsnip and Pack), gives it as **wetted** width, the limit of use by migratory spawners. Wetted runs narrower than the channel width the model tests, so 2 m of channel width is, if anything, generous. Resident BT spawn in smaller streams (McPhail & Baxter 1996), but no source gives a number, so this stays open for scoring.
 
 **Rearing width — keep 1.5 m (medium).** Pooled P5 is 1.47 m (BT alone 1.91 m) and pooled selection is ≥ 1 from 3 m; FISS presence sites have a P5 of 1.9 m with none below 1.5; juvenile occurrence is "very unlikely" below 2 m wetted width (Dunham & Rieman 1999, as cited in Dunham & Chandler 2001, pp. 3 and 26). The pooled P5 sits on the current value and nothing argues for a lower one.
 
-**`spawn_gradient_min` — keep 0.** DV spawning selection is 2.2 in the flattest bin.
+**`spawn_gradient_min` — keep 0.** DV spawning selection is 2.04 in the flattest bin (`selection.csv`).
 
 **`cluster_bridge_gradient` — keep 0.05.** Only 1.5 % of pooled BT+DV observations (62 of 4,275; BT alone 1.2 %, 31 of 2,560) sit on accessible segments that pass the rearing predicate yet end up `rearing = FALSE` (`bridge_bt.csv`). From fresh's `.frs_cluster_both()`: a rearing cluster is kept if spawning lies anywhere **upstream** of it, with no gradient test; failing that, if a downstream trace reaches spawning within 10 km through reaches under the bridge gradient. So the 5 % matters only for rearing **above** spawning. Newly admitted 10.5–13.5 % rearing is kept when spawning lies above it, and otherwise only when it can reach spawning below through gentler water. The literature gives the bridge rule no origin.
 

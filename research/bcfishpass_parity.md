@@ -74,7 +74,7 @@ A score moves when code, an input or the reference moves. Each re-score since 20
 
 ## What is not yet explained
 
-Against `bcfp_divergence_taxonomy.yml` at its tolerances (accessible 1 %, habitat 5 %, `tol_acc` and `tol_hab` in `parity_crosssection.R`; BULK SK is parked there), two pairs are UNEXPLAINED at 0.78.0 and one is class C (BULK SK spawning, `sk-lake-clustering-divergence`):
+Against `bcfp_divergence_taxonomy.yml` at its tolerances (accessible 1 %, habitat 5 %, `tol_acc` and `tol_hab` in `parity_crosssection.R`; BULK SK is parked there), two pairs are UNEXPLAINED at 0.78.0 (BULK SK rearing and ELKR WCT spawning; the label follows `lnk_parity_annotate()`'s default `tolerance = 2`, so ELKR WCT spawning's +2.72 %, inside the 5 % habitat tolerance, is still labelled) and one is class C (BULK SK spawning, `sk-lake-clustering-divergence`):
 
 | Pair | link vs bcfishpass |
 |---|---|
@@ -82,6 +82,8 @@ Against `bcfp_divergence_taxonomy.yml` at its tolerances (accessible 1 %, habita
 | ELKR WCT spawning | +2.72 % |
 
 BABL ST rearing, BABL CH rearing and ELKR WCT rearing, UNEXPLAINED at 0.68.0, are within tolerance now. Where streams break is the first suspect for ELKR WCT spawning (`bcfp_segmentation_parity.md`), not measured on this pair. The other open input is the SK difference: SK upstream spawning over-credits multi-lake drainages (fresh#190, link#130).
+
+The 50 pairs were scored against bcfishpass `v0.7.15-50-g620dbe4`, loaded 2026-10-23 (`data-raw/logs/parity_0.78.0/` README names the build); a re-score owed against a newer reference.
 
 ## What these four groups cannot show
 

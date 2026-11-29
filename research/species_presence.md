@@ -59,7 +59,7 @@ The check judges each cell as written and reports, beside it, whether promotion 
 | WST | Steelhead (Winter-run) | 358 | ST |
 | ADV | Dolly Varden (Anadromous) | 79 | DV |
 | BT/DV | either, suspected BT | 57 | BT |
-| DV/BT | either, suspected DV | 52 | DV |
+| DV/BT | either, suspected DV | 52 | BT, only where DV pools into BT (`default`'s `species_pooling.csv`) |
 | RB/CT | either, suspected RB | 23 | counts as neither (operator, 2026-11-16) |
 | ABT | Anadromous Bull Trout | 12 | BT |
 | ` RB` | (leading space) | 1 | nothing reads it |

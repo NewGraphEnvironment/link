@@ -15,7 +15,7 @@ How the per-segment, per-species `mapping_code_<sp>` that link persists is compa
 | resident | `REMEDIATED` (`any_remed`), `DAM` (`any_dam_resident`: the next barrier down is a dam), `ASSESSED` (`any_anth & any_pscis & !any_dam_resident`), `MODELLED` (`any_anth & !any_pscis & !any_dam_resident`), `NONE` |
 | anadromous | `REMEDIATED`, `DAM` (`any_dam_anadr`: any dam downstream), `ASSESSED` (`any_pscis`), `MODELLED` (`any_anth`), `NONE` |
 
-These are the two `case` chains of `load_streams_mapping_code.sql` (`mcbi_r` and `mcbi_a`), and the shipped rows of both bundles are identical (checked). The five aliases are read from `streams_access`: `any_anth` is `has_barriers_anthropogenic_dnstr`, `any_pscis` `has_barriers_pscis_dnstr`, `any_dam_resident` `dam_dnstr_ind`, `any_dam_anadr` `has_barriers_dams_dnstr`, `any_remed` `remediated_dnstr_ind`; a missing column or an NA cell reads FALSE. Which species read which chain follows the bundle's `residence` column of `dimensions.csv`.
+These are the two `case` chains of `load_streams_mapping_code.sql` (`mcbi_r` and `mcbi_a`), and the shipped rows of both bundles are identical (checked). The five aliases are read from `streams_access`: `any_anth` is `has_barriers_anthropogenic_dnstr`, `any_pscis` `has_barriers_pscis_dnstr`, `any_dam_resident` `dam_dnstr_ind`, `any_dam_anadr` `has_barriers_dams_dnstr`, `any_remed` `remediated_dnstr_ind`; a missing column or an NA cell reads FALSE, except that `any_dam_resident` falls back to `has_barriers_dams_dnstr` and `any_remed` to `has_remediated_dnstr` where `dam_dnstr_ind` or `remediated_dnstr_ind` is absent (`R/lnk_mapping_code_rules.R`). Which species read which chain follows the bundle's `residence` column of `dimensions.csv`.
 
 ## How the comparison is made
 

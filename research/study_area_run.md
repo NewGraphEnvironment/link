@@ -24,7 +24,7 @@ The driver needs bash 5.1 or later (it waits on legs with `wait -n -p`), an expl
 6. **Recompute** every run group on the dispatcher with `wsg_recompute_one.R` (`lnk_access(merge = TRUE)` and `lnk_mapping_code`), each as soon as it and every group whose barrier rows its walk reads have landed (`--recompute-at-end` keeps the old order). Width `--recompute-jobs` (default 4, at most 16).
 7. **Coverage, compare, report.** Coverage reads which groups hold rows from a build this run finished; the recompute and compare run over those and the rest are named with a non-zero exit. `--recompute-only --run-uid=<uid>` finishes a run once its missing groups are re-modelled under that uid. Every phase's start and end per host goes to `<TS>_phases.tsv`, and the summary prints the critical path.
 
-Each remote status is read from what the remote shell prints, not ssh's exit status, which Tailscale SSH to a Mac returns as 0 whatever ran. A statement past `--statement-timeout` (default 30 minutes) is cancelled server-side through `PGOPTIONS` on both legs and named in the report; the longest group of the 2026-10-17 run took 16.3 minutes in total, while one statement sat four hours on 2026-10-23. `--stall-sample-after` starts recording what a long statement waits on.
+Each remote status is read from what the remote shell prints, not ssh's exit status, which Tailscale SSH to a Mac returns as 0 whatever ran. A statement past `--statement-timeout` (default 30 minutes) is cancelled server-side through `PGOPTIONS` on both legs and named in the report; the longest group finished before 2026-10-23 took 16.3 minutes in total (SETN), while one statement sat four hours on 2026-10-23. `--stall-sample-after` starts recording what a long statement waits on.
 
 ## The recompute is the correctness guarantee
 
@@ -81,7 +81,7 @@ Evidence: `data-raw/logs/pretest_372/`.
 
 | date | run_uid | config, schema | hosts | critical path | verdict | evidence prefix |
 |---|---|---|---|---|---|---|
-| 2026-10-17 | `20261017_004619-3f4c713b` | `default`, `fresh_default` | dispatcher, three cloud | 8 h 48 min | both verifiers pass at 241 | `data-raw/logs/provincial_246/` |
+| 2026-10-17 | `20261017_004619-3f4c713b` | `default`, `fresh_default` | dispatcher, three cloud | 8 h 48 min (including a pause of about 30 min to recover work) | both verifiers pass at 241 | `data-raw/logs/provincial_246/` |
 | 2026-10-23 | `20261023_074321-24d85e8c` | `default`, `fresh_default` | dispatcher, three cloud | 12 h 21 min (4 h 10 min one stalled group) | both verifiers pass at 241 | `data-raw/logs/provincial_361/` |
 | 2026-11-02 | `20261102_203300-60ab009d` | `default_minimal`, `fresh_default_minimal` | dispatcher, worker, three cloud | 228.2 min | verifiers, audit (2,191 of 2,191 pairs) pass | `data-raw/logs/minimal_run_441/` |
 | 2026-11-03 | `20261103_163715-269b585a` | `default`, `fresh_default` | dispatcher, worker, three cloud | 237.2 min | `check.sh` passes in full | `data-raw/logs/default_run_454/` |

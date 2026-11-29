@@ -158,6 +158,8 @@ From `data-raw/logs/rearing_diff_324/<wsg>_bt_mechanism_net.csv`, scope `rearing
 
 At group level link on the `bcfishpass` config reproduced BT rearing to within 0.5 to 1.9 % in these four groups, and under that segmentation alone moved 71 to 85 km of the `rearing` row per BT-only group in both directions (LKEL, with salmon present: 1.4 km).
 
+Caveat: the two persist schemas (`fresh`, `fresh_default`) do not share one segmentation, so a join of the two configs on `id_segment` is invalid unless both sides are checked to come from the same segmentation.
+
 ## Decisions in force
 
 The `bcfishpass` config is there to match bcfishpass step by step wherever link can; decided 2026-10-11 and implemented at #326's gate (2026-10-26 and 2026-10-27).

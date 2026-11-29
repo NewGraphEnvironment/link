@@ -1,7 +1,7 @@
 # default vs bcfishpass — method departures
 
 **Verified:** 2026-11-29 · **Issues:** #51, #55, #130, #284, #310, #311, #324, #326, #364, #501 ·
-**Produced by:** a read of `inst/extdata/configs/{default,bcfishpass}/dimensions.csv`, `parameters_fresh.csv`, `parameters_habitat_thresholds.csv`, `rules.yaml` and `config.yaml`; `R/lnk_rules_build.R`, `R/lnk_compare_rollup.R`, `R/lnk_compare_run.R`, `R/lnk_pipeline_classify.R`; the habitat SQL of a local bcfishpass checkout (`7f444f1b`, not the pinned reference build) and fresh's inclusive `BETWEEN` range predicates (`R/utils.R`). Not re-run: every result figure in "Results", the observations' BABL sockeye buckets and the 5,670-segment count in §6, which keep their dated producers; nothing here was rebuilt. The 2026-05 per-group result tables (link 0.9.0, fresh 0.21.0) were deleted: the bundles have changed too much for them to be read as current.
+**Produced by:** a read of `inst/extdata/configs/{default,bcfishpass}/dimensions.csv`, `parameters_fresh.csv`, `parameters_habitat_thresholds.csv`, `rules.yaml` and `config.yaml`; `R/lnk_rules_build.R`, `R/lnk_compare_rollup.R`, `R/lnk_compare_run.R`, `R/lnk_pipeline_classify.R`; the habitat SQL of a local bcfishpass checkout (`7f444f1b`, not the pinned reference build) and fresh's inclusive `BETWEEN` range predicates (`R/utils.R`). Not re-run: every result figure in "Results", the observations' BABL sockeye buckets and the 5,670-segment count in Observations §6, which keep their dated producers; nothing here was rebuilt. The 2026-05 per-group result tables (link 0.9.0, fresh 0.21.0) were deleted: the bundles have changed too much for them to be read as current.
 
 link ships two bundles: `bcfishpass` (checks link against bcfishpass; parity in `research/bcfishpass_parity.md`) and `default` (link's own method, which departs on purpose). This file records each departure and why. How a result is measured is in `research/bcfishpass_comparison.md`; bcfishpass's own rules, species by species, are in `research/bcfishpass_methodology.md`.
 
@@ -126,7 +126,7 @@ About 10 km is under a 0.0025 floor (a floor excludes it correctly, since the fi
 
 ## Follow-up: spawn gradient minimum design
 
-`spawn_gradient_min = 0.0025` for all `default` species, on a five-group rerun (2026-05), over-pruned spawning that fish records validate: ADMS SK fell 88.83 to 2.32 km (the Adams River outlet is iconic spawning but measures 0 gradient), BULK spawning lost 230 to 255 km per species in braided floodplains, and the BABL `default_catches_known` bucket in §6 fell from 13 km to 0, because every segment where the model matched known spawning was excluded. It was reverted to 0; a calibrated floor belongs in a later change.
+`spawn_gradient_min = 0.0025` for all `default` species, on a five-group rerun (2026-05), over-pruned spawning that fish records validate: ADMS SK fell 88.83 to 2.32 km (the Adams River outlet is iconic spawning but measures 0 gradient), BULK spawning lost 230 to 255 km per species in braided floodplains, and the BABL `default_catches_known` bucket in Observations §6 fell from 13 km to 0, because every segment where the model matched known spawning was excluded. It was reverted to 0; a calibrated floor belongs in a later change.
 
 Candidates:
 
