@@ -44,3 +44,5 @@ Keep `<schema>.pscis` (or a `crossings_pscis` beside `barriers_pscis_unified`) i
 
 | Error | Resolution |
 |-------|------------|
+| Docs stated QUES 17103605 and 17103760 land in ALBN (from the plan review reading the CSV); neither is in the local PSCIS, so no build places them (review round 3) | Kept only the measured BELA 203322 example; Step 5's doc says when a CSV row places nothing |
+| `lnk_persist_write()` refused a bad working pscis after replacing other tables (review round 1) | Probe and refusal moved before the first DELETE (`df6de39b`) |

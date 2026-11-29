@@ -1,6 +1,6 @@
 # The PSCIS placement in the persist schema: proof builds (link#529)
 
-Built 2026-11-29 on m1's local docker fwapg, scratch schemas only (`zz529_main`, `zz529_branch`), dropped after.
+Built 2026-11-29 on m1's local docker fwapg, scratch schemas only (`zz529_main`, `zz529_branch`), kept until the merge and dropped then.
 
 **Question.** Does persisting `<schema>.pscis` move anything already persisted, and does the persisted placement equal the one the build made?
 

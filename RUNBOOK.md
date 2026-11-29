@@ -206,8 +206,13 @@ so the two agree on line and measure, which `study_area_verify.sql` checks from
 `-v pscis_from=` (0.96.0). A reader joining PSCIS fields to segments reads this
 table, not its own copy of the match. Its group is the placement's, not the CSV
 row's: an xref row places an assessment by its modelled crossing's or line's
-group, so QUES 17103605 and 17103760 land in ALBN and BELA 203322 in ATNA, and a
-join on the CSV's group code misses them. No `run_uid` is stored: the group's
+group (BELA 203322 is placed in ATNA, measured in `data-raw/logs/pscis_persist_529/`),
+and a join on the CSV's group code misses such rows. A CSV row places an assessment
+only when its modelled crossing or line is in the group being built and exists on the
+host, and the assessment is in the PSCIS source; the line-and-measure dedup after the
+insert can still drop it. So an assessment the CSV names can lose its snap row and get
+no xref row: the table holds where link placed each assessment it placed, not one row
+per CSV entry. No `run_uid` is stored: the group's
 newest `<schema>.log` row names its build, as for every persisted table.
 
 **Snapping and ties (#478).** `lnk_points_snap()` is `fresh::frs_point_snap()`

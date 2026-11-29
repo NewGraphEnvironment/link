@@ -24,10 +24,9 @@ The settled findings behind the methods (what is known, with provenance and the 
 **Owed:** the merge tags 0.96.0 (the verify's default `pscis_from`; another version moves the default with it); the pre-run gate before the next provincial run (`R/` and the drivers changed); persisted groups gain `pscis` rows only when re-modelled, so the next provincial run fills every group; `lnk_persist_init()` on any persist schema that takes a consolidate outside a driver run (`fresh_default_minimal`, for one); tell the knowledge repository's PSCIS gradient check it can read the table after that run; drop `zz529_main`, `zz529_branch` and the proof worktrees.
 
 **Facts not worth re-deriving:**
-- **An xref placement takes its crossing's or line's group, not its CSV row's:** QUES 17103605 and 17103760 land in ALBN, BELA 203322 in ATNA.
+- **An xref placement takes its crossing's or line's group, not its CSV row's:** BELA 203322 is placed in ATNA. A CSV row places nothing when its crossing or line is outside the group or the host, or its assessment is not in the PSCIS source (QUES 17103605 and 17103760 are not in this database's PSCIS), so the table is not one row per CSV entry.
 - **A PSCIS barrier is built from its placement row** (`barriers.id_barrier` is the raw `stream_crossing_id`), so the two agree on line and measure by construction; assessments that are not barriers are placement-only.
 - **The xref rows leave both scores NULL;** BULK holds 1,462 xref and 102 snap rows, so most of its placement is the CSV's.
-- **The shared R library on m1 held fresh 0.57.0 against the 0.56.0 pin** (installed 2026-11-25); the proof read 0.56.0 from a scratch library.
 
 ## Status (2026-11-27) — the mapping code's barrier token is rules; persist and compare families renamed (#477, 0.95.0)
 

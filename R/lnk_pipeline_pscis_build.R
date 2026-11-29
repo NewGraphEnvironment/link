@@ -23,10 +23,13 @@
 #'    multiple_match_ind IS NULL`) and ORDER BY (`name_score DESC,
 #'    weighted_distance ASC`).
 #' 5. Apply xref overrides — DELETE every snap row whose
-#'    `stream_crossing_id` the xref CSV names, then INSERT each from its
-#'    xref row: by its `modelled_crossing_id`, else by its
-#'    `linear_feature_id` (one row per assessment), placed even where the
-#'    snap rejected it.
+#'    `stream_crossing_id` the xref CSV names, then INSERT one row per
+#'    assessment from its xref row: by its `modelled_crossing_id`, else by
+#'    its `linear_feature_id`, whether or not the snap placed it. A row is
+#'    inserted only when that crossing or line is in this group and on the
+#'    host and the assessment is in `pscis_table`, and the line-and-measure
+#'    dedup after it can drop it, so an assessment the CSV names can be left
+#'    with no row.
 #'
 #' Output table `<schema>.pscis` carries `bcfishpass.pscis`'s columns
 #' (`stream_crossing_id, modelled_crossing_id, current_barrier_result_code,
