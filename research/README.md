@@ -1,7 +1,7 @@
 # research
 
 What is known about link's methods and inputs, kept current so it does not have to be
-re-derived. Each topic file carries its provenance in the line under its heading: `**Verified:**` where the file was checked against the code, `**Verification:** none yet` where it was not, and `**Status:** HISTORICAL` on a dated record, which names the topic file that holds what is known now.
+re-derived. Each topic file carries its provenance in the line under its heading: `**Verified:**` where the file was checked against the code (naming what was not re-checked), and `**Status:** HISTORICAL` on a dated record, which names the topic file that holds what is known now.
 Committed logs under `data-raw/logs/` hold the raw measurements. The PWF archives under
 `planning/archive/` hold the story of the issue that produced each file.
 
@@ -28,9 +28,9 @@ renamed.
 | [`bcfp_compare_mapping_code.md`](bcfp_compare_mapping_code.md) | mapping_code comparison: enrich + score |
 | [`bcfp_divergence_taxonomy.yml`](bcfp_divergence_taxonomy.yml) | Taxonomy that `lnk_parity_annotate()` tags divergences with |
 | [`access_columns.md`](access_columns.md) | Which column says a segment is accessible: fresh's `accessible` against link's `access_<sp>`, the four mechanisms that split them, and the settle that makes the habitat flags follow link (#349) |
-| [`accessible_km_divergence.md`](accessible_km_divergence.md) | `accessible_km` divergence for high-threshold species ([figure](blk359209845_bt_accessible_km.png)) |
+| [`accessible_km_divergence.md`](accessible_km_divergence.md) | (historical) `accessible_km` divergence for high-threshold species ([figure](blk359209845_bt_accessible_km.png)) |
 | [`default_vs_bcfishpass.md`](default_vs_bcfishpass.md) | The `default` config vs bcfishpass, per WSG, incl. the reverted gradient floor |
-| [`dimensions_audit.md`](dimensions_audit.md) | Audit of the bcfishpass bundle's `dimensions.csv` |
+| [`dimensions_audit.md`](dimensions_audit.md) | (historical) Audit of the bcfishpass bundle's `dimensions.csv` |
 | [`rule_flexibility.md`](rule_flexibility.md) | Three configs, one pipeline, one CSV (data: `rule_flexibility_data.rds`) |
 | [`output_vocabulary.md`](output_vocabulary.md) | Naming link's outputs: the four token axes (cut, acc, grad, flow), why access is its own axis, what stays out of tokens, and how each shipped config resolves (#414) |
 
@@ -38,7 +38,13 @@ renamed.
 
 | File | Covers |
 |---|---|
-| [`habitat_thresholds.md`](habitat_thresholds.md) | CH and BT gradient and channel-width thresholds, and the MAD (discharge) ranges for BT, GR, KO and RB (#302): observation evidence, literature, scoring and the `default_tuned` values; `default`'s ranges converted from its width minima (#307) |
+| [`habitat_thresholds.md`](habitat_thresholds.md) | CH and BT gradient and channel-width thresholds: observation evidence, literature, FISS sites, biases, and the `default_tuned` values; its "Moved topics" table says where each older section went |
+| [`habitat_scoring.md`](habitat_scoring.md) | How a threshold change is scored on one shared segmentation: the two pre-registered floors, step 5's results |
+| [`habitat_discharge.md`](habitat_discharge.md) | The MAD (discharge) ranges in force for BT, GR, KO and RB, `default`'s width-converted minima, and MAD on wet's discharge |
+| [`habitat_discharge_scoring.md`](habitat_discharge_scoring.md) | How the MAD ranges were scored: candidates, method, literature, FISS sites, results |
+| [`habitat_discharge_models.md`](habitat_discharge_models.md) | `cw` against `mad` scored on observations, the main-stem discharge fill and wet's Build B |
+| [`habitat_rearing_rules.md`](habitat_rearing_rules.md) | The wetland floor, through-wetland lines and the near-river test, the order-1 exception |
+| [`habitat_rearing_km.md`](habitat_rearing_km.md) | Lake and wetland rearing connected to spawning, lake connection lines, and what `rearing_km` means |
 | [`habitat_validation.md`](habitat_validation.md) | Scoring a run against fish observations (`lnk_habitat_validate()`): capture, cost, miss reasons, absences; `default` vs `bcfishpass` baseline |
 | [`species_pooling.md`](species_pooling.md) | Which observation species count as evidence for which model species, by region: the state of knowledge behind `species_pooling.csv` |
 | [`species_presence.md`](species_presence.md) | Which groups each species is modelled in: what a presence cell decides, the rule it is checked by (one record since 1950, releases and exclusions out, pooling applied), the 351 flags and their patterns, the codes the pipeline drops, and the review tracker (#402) |
@@ -47,10 +53,9 @@ renamed.
 
 | File | Covers |
 |---|---|
-| [`study_area_run.md`](study_area_run.md) | The tunnel-free, M1-dispatch study-area runner |
+| [`study_area_run.md`](study_area_run.md) | The study-area runner: what a run does, the recompute guarantee, packing, and the provincial runs table |
 | [`study_areas.md`](study_areas.md) | Drainage-independent components and host buckets |
 | [`study_area_scope_and_funders.md`](study_area_scope_and_funders.md) | Funders, and field scope vs model scope |
-| [`provincial_run_runbook.md`](provincial_run_runbook.md) | Provincial run runbook |
 | [`upstream_input_provenance.md`](upstream_input_provenance.md) | What pins fwapg, bcfishobs and bcfishpass inputs |
 | [`recompute_parallel_2026_09_01.md`](recompute_parallel_2026_09_01.md) | Parallelising the post-consolidate recompute |
 | [`recompute_cost.md`](recompute_cost.md) | What a group's recompute costs and why: the downstream walk's province-wide probe, not the barriers below the group (#261) |
@@ -68,6 +73,7 @@ The parity files here are the history of [`bcfishpass_parity.md`](bcfishpass_par
 | [`parity_accessible_habitat_2026_07_03.md`](parity_accessible_habitat_2026_07_03.md) | Accessible + spawning + rearing parity |
 | [`distributed_2hosts_2026_05_01.md`](distributed_2hosts_2026_05_01.md) | First 2-host distributed parity run |
 | [`run_record_2026_08_31_cypher_pilots.md`](run_record_2026_08_31_cypher_pilots.md) | v0.47.0 orchestration on a real cypher |
+| [`provincial_run_runbook.md`](provincial_run_runbook.md) | The retired manual five-host provincial run (historical) |
 | [`post_compact_provincial_handoff.md`](post_compact_provincial_handoff.md) | Provincial run handoff notes |
 
 ## Related work

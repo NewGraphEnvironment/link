@@ -2095,7 +2095,7 @@ next dispatch.**
   is anchored on their lake rearing). All are inert until a group is moved to `mad`. At
   `default_tuned`'s values a `mad` group keeps less stream rearing than `cw`
   (held-out, with the #305 fill: −32 % BT, −76 % GR, −2.8 % RB); at `default`'s,
-  the two models agree within about 5 % (NATR, ADMS; #307). Read `research/habitat_thresholds.md`
+  the two models agree within about 5 % (NATR, ADMS; #307). Read `research/habitat_discharge.md`
   before moving one. link also skips the stream-order rearing bypass
   (`frs_order_child`) for a `mad` group — bcfp applies it in its cw branch only.
   On a `cw` group, a bypass rule carrying `width_known_below_min: true` (written by

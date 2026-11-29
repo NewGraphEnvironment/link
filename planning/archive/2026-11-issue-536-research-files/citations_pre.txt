@@ -1,0 +1,58 @@
+CLAUDE.md | bcfishpass_parity | Crossings, and habitat upstream of each crossing
+CLAUDE.md | study_area_run | The province-wide `default` run (2026-11-03)
+CLAUDE.md | study_area_run | The province-wide `default_minimal` run
+CLAUDE.md | species_presence | The first review
+CLAUDE.md | species_presence | Measures before a record counts
+CLAUDE.md | study_area_run | How hosts are packed
+CLAUDE.md | bcfp_segmentation_parity | Measured since #326
+CLAUDE.md | study_area_run | The province-wide `default` run (2026-10-23)
+CLAUDE.md | study_area_run | Hosts against wall clock
+CLAUDE.md | study_area_run | The province-wide `default` run
+CLAUDE.md | habitat_thresholds | MAD on wet's discharge (#331)
+CLAUDE.md | habitat_thresholds | One meaning of `rearing_km` (#319)
+CLAUDE.md | habitat_thresholds | Lake connection lines
+CLAUDE.md | habitat_thresholds | Lake and wetland rearing connected to spawning
+CLAUDE.md | habitat_thresholds | The wetland floor on `rearing`
+CLAUDE.md | habitat_thresholds | `default`'s MAD ranges
+CLAUDE.md | habitat_thresholds | Filling discharge on river-polygon main stems
+CLAUDE.md | habitat_thresholds | `cw` against `mad`
+CLAUDE.md | habitat_thresholds | MAD (discharge)
+CLAUDE.md | habitat_thresholds | Step 5
+CLAUDE.md | SECT habitat_thresholds | §7
+NEWS.md | study_area_run | How hosts are packed
+NEWS.md | habitat_thresholds | Through-wetland lines and the near-river test
+NEWS.md | study_area_run | The province-wide `default` run
+NEWS.md | habitat_thresholds | MAD on wet's discharge (#331)
+NEWS.md | habitat_thresholds | One meaning of `rearing_km` (#319)
+NEWS.md | habitat_thresholds | Lake connection lines
+NEWS.md | habitat_thresholds | Lake and wetland rearing connected to spawning
+NEWS.md | habitat_thresholds | The wetland floor on `rearing`
+NEWS.md | habitat_thresholds | Filling discharge on river-polygon main stems
+NEWS.md | habitat_thresholds | `cw` against `mad`
+NEWS.md | habitat_thresholds | MAD (discharge)
+NEWS.md | habitat_thresholds | Step 5
+NEWS.md | bcfishpass_comparison | falls in break_order (#96)
+NEWS.md | SECT study_area_run | §8
+RUNBOOK.md | study_area_run | How hosts are packed
+data-raw/habitat_score/README.md | habitat_thresholds | Scoring design
+data-raw/habitat_score/README.md | habitat_thresholds | `cw` against `mad`
+data-raw/habitat_variants_score.R | habitat_thresholds | Scoring design
+data-raw/rule_flexibility_render.R | rule_flexibility |  if (!file.exists(data_rds)) { stop(
+data-raw/study_area_buckets.R | study_area_run | Equal packing was right
+data-raw/study_area_buckets.R | study_area_run | How hosts are packed
+data-raw/study_area_buckets.R | study_areas | ) if (!dir.exists(dirname(out))) { stop(
+data-raw/study_area_buckets.R | study_area_scope_and_funders | ) wr(
+data-raw/study_area_packing.R | study_area_run | How hosts are packed
+data-raw/wsg_species_presence_map.R | species_presence | The first review
+inst/extdata/configs/default/README.md | SECT default_vs_bcfishpass | §4
+inst/extdata/configs/default/config.yaml | SECT default_vs_bcfishpass | §4
+inst/extdata/configs/default_extrabreaks/README.md | SECT default_vs_bcfishpass | §4
+inst/extdata/configs/default_rearbreaks/README.md | SECT default_vs_bcfishpass | §4
+inst/extdata/configs/default_tuned/config.yaml | habitat_thresholds | MAD on wet's discharge (#331)
+inst/extdata/configs/dictionary_parameters_fresh.csv | SECT default_vs_bcfishpass | section 4
+research/bcfishpass_methodology.md | habitat_thresholds | Lake connection lines
+research/bcfp_divergence_taxonomy.yml | bcfp_segmentation_parity | Measured since #326
+research/bcfp_segmentation_parity.md | SECT default_vs_bcfishpass | §6
+research/habitat_thresholds.md | default_vs_bcfishpass | Follow-up: spawn gradient minimum design
+research/habitat_thresholds.md | habitat_validation | Baseline
+research/habitat_validation.md | habitat_thresholds | Step 5
