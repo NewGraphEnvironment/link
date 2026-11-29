@@ -67,9 +67,9 @@ No plan gate in this pane: this park was dispatched by a running coordinator, an
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass (`devtools::test()` 0 failed / 6,983 passed / 5 skipped; `devtools::check()` 0 errors, 0 warnings, 3 notes none in this branch's files)
+- [x] `/code-check branch`: five rounds, ended by enumeration of the 104 prose sentences (`review-verdict.md`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: Phases 1 and 2 by unit tests (SQL emitted, mocked) and the live PSCIS test; Phase 3 by the negative cases, each shown to fail with its defect restored; Phase 4 by digests of every existing persisted table, persisted against working rows per group, and the verify script on the branch build judging all three groups. `devtools::test()`, `lintr::lint_package()` per file and linter against `origin/main`, and `devtools::check()` before the PR.
