@@ -61,7 +61,7 @@ No plan gate in this pane: this park was dispatched by a running coordinator, an
 
 - [ ] The pre-run gate runs again before the next provincial run (`R/` and the drivers changed).
 - [ ] Persisted groups gain `pscis` rows only when re-modelled: the next provincial run fills every group.
-- [ ] `lnk_persist_init()` on every persist schema that receives a consolidate outside a driver run (`fresh_default_minimal`, for one): a source initialised at this release refuses into a destination without the table.
+- [ ] `lnk_persist_init()` on every persist schema that receives a consolidate outside a driver run: a source initialised at this release refuses into a destination without the table.
 - [ ] Tell the knowledge repository's PSCIS gradient check that the placement is persisted, so its stand-in can read it after that run.
 - [ ] Drop the Phase 4 scratch schemas and worktree.
 
