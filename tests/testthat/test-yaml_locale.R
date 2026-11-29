@@ -74,9 +74,9 @@ test_that(".lnk_yaml_read() names the file in a parse error", {
 # a raw string, a string used as an argument name). A string whose source
 # runs past about 1,000 bytes reaches the token list only as a
 # "[N chars quoted ...]" placeholder, so its value is read from the parse
-# tree instead: when any string in the tree is a reader's name, every
-# placeholder in the file is reported (a short one is already a hit, so this
-# adds no report to a clean file). Not caught, by design:
+# tree instead: when any string or name in the tree is a reader's name,
+# every placeholder in the file is reported (a short one is already a token
+# hit, so this adds no report to a clean file). Not caught, by design:
 # comments, symbol argument and formal names, slots (`x@read_yaml`), R code
 # held in a string and evaluated later (`eval(str2lang("yaml::read_yaml(p)"))`),
 # and a name or code assembled at run time (`paste0("read", "_yaml")`, a file
@@ -92,13 +92,19 @@ yaml_reader_refs <- function(f) {
     if (is.character(v) || is.name(v)) as.character(v) else NA_character_
   }, "", USE.NAMES = FALSE)
   hit <- named & value %in% banned
-  # Every string constant in the parse tree, placeholders' values included.
+  # Every string the parse tree holds, placeholders' values included: string
+  # constants, a call's argument names (where `c("x" = 1)` keeps "x"), and
+  # symbols, since the parser turns a string into a name after `::`, `$`, `@`,
+  # at a call's head and on the left of `<-`. A reader-named symbol is already
+  # a token hit, so collecting symbols adds no report to a clean file.
   tree_strings <- function(e) {
     if (is.character(e)) return(e)
+    if (is.name(e)) return(as.character(e))
     if (is.call(e) || is.pairlist(e) || is.expression(e) || is.list(e)) {
-      return(unlist(lapply(as.list(e), function(x) {
+      tags <- if (is.call(e)) names(e) else NULL
+      return(c(tags[nzchar(tags)], unlist(lapply(as.list(e), function(x) {
         if (missing(x)) NULL else tree_strings(x)
-      })))
+      }))))
     }
     NULL
   }
@@ -137,15 +143,18 @@ test_that("the R/ scan sees every way of naming a banned reader", {
     "w <- list(\"read_yaml\" = 1)",
     paste0("y <- get(r\"", strrep("-", 600), "(read_yaml)", strrep("-", 600),
            "\", asNamespace(\"yaml\"))"),
+    paste0("t <- c(r\"", strrep("-", 600), "(read_yaml)", strrep("-", 600),
+           "\" = 1)"),
     "q <- eval(str2lang(\"yaml::read_yaml(p)\"))",
     "# read_yaml in a comment",
     "e <- 'read_yaml in a sentence'",
     paste0("s <- '", strrep("a", 1200), "'")
   ), f)
   refs <- yaml_reader_refs(f)
-  # The raw string's source runs past the token buffer: it, and the file's
-  # other long string, are reported as placeholders on lines 11 and 15.
-  expect_length(grep("^[^:]+:(11|15) \\[[0-9]+ chars quoted", refs), 2L)
+  # The raw strings' source runs past the token buffer (a value, line 11; an
+  # argument name, line 12): they and the file's other long string (line 16)
+  # are reported as placeholders.
+  expect_length(grep("^[^:]+:(11|12|16) \\[[0-9]+ chars quoted", refs), 3L)
   expect_identical(refs[!grepl("chars quoted", refs, fixed = TRUE)],
                    sprintf("%s:%d %s", basename(f), 1:10,
                            c("read_yaml", "read_yaml", "yaml.load_file",
