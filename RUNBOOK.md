@@ -1658,7 +1658,7 @@ returns `version_id`, and `lnk_db_load()` and `lnk_downstream_load()` (through
 to a manifest reads exactly the parts it lists, for as long as the bucket keeps
 them. Naming a version needs `s3:GetObjectVersion`, which a reader granted only
 `s3:GetObject` (a scoped user) lacks; such a reader falls back to the current
-object, and the md5 check then refuses it once a republish has replaced it. The
+object, and the md5 check then refuses it once a republish has changed it. The
 manifest cannot name its own version: pin it with
 `aws s3api list-object-versions --bucket fresh-bc --prefix habitat/fwa/v1/manifest.json`
 and read the one you want with `get-object --version-id`.
@@ -1666,7 +1666,7 @@ and read the one you want with `get-object --version-id`.
 **How long a version is kept.** fresh-bc's lifecycle rule
 `noncurrent-30d-habitat` expires a version under `habitat/` 30 days after a
 publish supersedes it, the manifest's own old versions included (read live on
-2026-11-28; the rule lives in the infrastructure repository). Expiry runs
+2026-11-29 UTC; the rule lives in the infrastructure repository). Expiry runs
 asynchronously, so a superseded version is readable for at least 30 days after
 the republish that replaced it, and not reliably after. Past that the
 versioned read fails and the reader falls back to the current object: the md5
@@ -1674,12 +1674,11 @@ check refuses it unless that part's content is unchanged, and a part deleted
 as stale at the republish fails outright. A consumer that pins a build for
 longer (a published floodplain item) keeps its own copy of the parts it
 relies on (owner, 2026-11-29, #334). It is a time rule, not a count: a
-version superseded more than 30 days ago is gone however few publishes
-followed it. Separately, the bucket-wide `transition-to-standard-ia` rule
-moves current objects of 128 KB and up to Standard-IA after 30 days (every
-segment part and most per-group barrier parts; the override parts, provenance
-and the dependency map are smaller and stay Standard), and a Standard-IA object
-bills a retrieval fee per read.
+version superseded more than 30 days ago is no longer reliably readable,
+however few publishes followed it. Separately, the bucket-wide `transition-to-standard-ia` rule
+moves current objects of 128 KB and up to Standard-IA after 30 days, every
+segment part among them, and a Standard-IA object bills a retrieval fee per
+read.
 
 **Not yet:** public read (#334, an infrastructure change after the account's
 budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
