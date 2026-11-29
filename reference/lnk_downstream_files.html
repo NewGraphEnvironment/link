@@ -88,7 +88,9 @@ dependency map, which errs wide) and the per-group parts holding them.</p>
     <p>A data frame, one row per dependency and table (one row for a
 dependency with nothing to fetch): <code>target</code>, <code>config</code>, <code>wsg</code>, <code>class</code>,
 <code>reason</code>, <code>table</code>, <code>key</code>, <code>href</code>, <code>rows</code>, <code>bytes</code>, <code>md5</code>, <code>version_id</code>
-(the S3 version a publish recorded, fetched as named; NA before it),
+(the S3 version a publish recorded, fetched as named while the bucket
+keeps it, at least 30 days after a republish supersedes it; NA before
+it),
 <code>run_id</code>, <code>config_hash</code>, <code>link_version</code>, <code>link_sha</code>, <code>fwa_url</code>.</p>
     </div>
     <div class="section level2">

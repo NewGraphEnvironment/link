@@ -68,7 +68,10 @@ place they are written, and its <code>href</code> resolves relative to the manif
 <code>code</code>, <code>drainage</code>, <code>wsgs</code>, <code>key</code>, <code>href</code>, <code>rows</code>, <code>bytes</code>, <code>md5</code>, and
 <code>version_id</code> (the S3 object version a publish recorded, NA in a tree
 built locally or published before link#334; <code><a href="lnk_db_load.html">lnk_db_load()</a></code> fetches that
-version, so a reader pinned to a manifest reads the parts it lists).
+version, so a reader pinned to a manifest, and allowed to name versions,
+reads the parts it lists while the bucket keeps them: at least 30 days
+after a republish supersedes them; otherwise a part reads only if its
+content is unchanged).
 Attributes: <code>manifest</code> (where it was read), <code>id</code>, <code>built</code>, <code>provenance</code>,
 <code>datasets</code> (each dataset's column contract as the export wrote it),
 <code>configs</code> (per config: the log rows of each build, config hashes, the
