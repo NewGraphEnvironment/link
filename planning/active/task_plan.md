@@ -33,23 +33,7 @@ made by the planning session (2026-11-29), for the gate and the builder to read.
   historical status and the successor pointer), added above its `Date opened` line. #509 asks for the
   line, and the backlog check asks for the two aged records. The check ages them again in 60 days.
 
-## Open decisions
-
-Raised by the Plan review as the owner's. Each has the option the plan is written for.
-
-1. **One pull request, or split?** The move covers about 20 files and 75,000 words on a model sized for
-   documentation. (a, recommended) one PR, one commit per file, as planned; (b) this PR carries
-   everything but the habitat evidence (Phase 2's `habitat_thresholds.md` split), which is filed as its
-   own issue naming move 24, as the move's body allows.
-2. **Which flags may remain?** (a, recommended) `provincial_parity_2026_05_11.md` stays flagged
-   `sections` (a historical record, not rewritten), and a file outside this plan that ages past 60 days
-   before the merge is listed in the PR, not re-dated; (b) also strip the issue numbers from that
-   record's headings, and re-verify whatever has aged.
-3. **Facts about field scope, model scope and funders come from sources outside this repo.**
-   (a, recommended) leave the published facts as dated, mark them not re-checked, add nothing new, and
-   name no private repo; (b) re-check them against those sources and publish the revised facts here.
-4. **File the draft issue** in `findings.md` (the research check ages historical records) in the skills
-   repository? (a, recommended) yes, after the owner reads it; (b) no. It changes nothing in this build.
+- **Answered at the plan gate (owner, 2026-11-29):** (1) one pull request, one commit per file; (2) `provincial_parity_2026_05_11.md` may stay flagged `sections`, and a file outside this plan that ages before the merge is listed in the PR, not re-dated; (3) facts about field scope, model scope and funders stay as dated, marked not re-checked, no private repo named; (4) file the draft issue after the owner reads it.
 
 ## Rules every phase follows
 
@@ -86,15 +70,15 @@ Raised by the Plan review as the owner's. Each has the option the plan is writte
 
 ## Phase 1: Baseline
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33` (any line but `FREE`: stop, write it under `## Open decisions`)
-- [ ] `git merge origin/main`; re-run `research_check.sh` and update the baseline table in `findings.md`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33` (any line but `FREE`: stop, write it under `## Open decisions`)
+- [x] `git merge origin/main`; re-run `research_check.sh` and update the baseline table in `findings.md`
       (moves 19 to 23 were open beside this one and may have edited `research/` or `RUNBOOK.md`)
-- [ ] Save the citation scan's output (every file → cited heading) to `findings.md`
-- [ ] List citations of a *statement* or a numbered section, not only headings: grep `RUNBOOK.md`,
+- [x] Save the citation scan's output (every file → cited heading) to `findings.md`
+- [x] List citations of a *statement* or a numbered section, not only headings: grep `RUNBOOK.md`,
       `CLAUDE.md`, `R`, `inst`, `tests`, `data-raw` (every `README.md` under it) for each research file name,
       with and without `research/`, and `grep -rnE "§ ?[0-9]|section [0-9]"` (start from findings.md,
       "Content that is cited")
-- [ ] Add to the citation scan's `targets` every new file of Phase 2 and `rule_flexibility`,
+- [x] Add to the citation scan's `targets` every new file of Phase 2 and `rule_flexibility`,
       `dimensions_audit`, `bcfp_view_column_coding`, `provincial_run_runbook`,
       `study_area_scope_and_funders`; the saved pre-edit output is what Phase 5 compares against
 

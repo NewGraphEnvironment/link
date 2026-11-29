@@ -210,3 +210,7 @@ re-verify there is nothing to do for. Seen on two such records in this repo. Opt
 
 | Error | Resolution |
 |-------|------------|
+
+## Phase 1 (2026-11-29, resume)
+
+Main had not moved since the park (`git merge origin/main`: already up to date); `members_check.sh` FREE #508, #509; `research_check.sh` reproduces the baseline table above. The saved pre-edit citation scan is `planning/active/citations_pre.txt` (58 lines; heading, anchor and section citations); Phase 5 compares against it. Ledgers: one file per agent, `planning/active/ledger_*.md`.
