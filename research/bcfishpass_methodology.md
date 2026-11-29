@@ -119,7 +119,7 @@ edge types that reach it are the table above: flow lines, including the construc
 types (1200, 1250, 1300, 1350, 1400, 1450), which are river-polygon centerlines and network
 connectors rather than shorelines or boundaries. Inside lakes, 1450 lines join each tributary mouth to
 the main-flow line and are not flow paths; they stay in the `rearing` flag for connectivity and the
-compare rollups report them apart as `rearing_lake_connection` (see `research/habitat_thresholds.md`,
+compare rollups report them apart as `rearing_lake_connection` (see `research/habitat_rearing_km.md`,
 "Lake connection lines"). The `default` bundle sets `rear_all_edges = no` for BT.
 
 ### 4. `rear_stream_order_bypass` — `yes` for BT, CH, CO, ST and WCT in the `bcfishpass` bundle

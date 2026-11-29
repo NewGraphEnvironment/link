@@ -84,8 +84,8 @@ made by the planning session (2026-11-29), for the gate and the builder to read.
 
 ## Phase 2: Habitat evidence (#508, and the aged files)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33`
-- [ ] Split `habitat_thresholds.md` by this map (source words by the check's count; limit 3,000 each,
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33`
+- [x] Split `habitat_thresholds.md` by this map (source words by the check's count; limit 3,000 each,
       aim 2,800; if one cannot fit without dropping current knowledge, split it once more by topic):
 
       | file | takes these sections | source words |
@@ -98,10 +98,10 @@ made by the planning session (2026-11-29), for the gate and the builder to read.
       | `habitat_rearing_rules.md` | wetland floor, through-wetland lines and the near-river test, order-1 exception | ~1,400 |
       | `habitat_rearing_km.md` | lake and wetland rearing connected to spawning, lake connection lines, "One meaning of `rearing_km`" | ~1,700 |
 
-- [ ] State one verdict table per file for the values in force, checked against
+- [x] State one verdict table per file for the values in force, checked against
       `inst/extdata/configs/{default,default_tuned}/` (`parameters_habitat_thresholds.csv`,
       `parameters_fresh.csv`, `dimensions.csv`, `rules.yaml`)
-- [ ] Keep what is cited, reachable from `habitat_thresholds.md` through its "Moved topics" table: the
+- [x] Keep what is cited, reachable from `habitat_thresholds.md` through its "Moved topics" table: the
       "Scoring design" `data-raw/habitat_variants_score.R` applies (it implements both floors,
       `--floor=found|expected`, so neither pre-registration is merged into the other or rewritten, and the
       #302 underpowered-first-step rule stays), the evidence for every value changed *or kept*
@@ -109,111 +109,111 @@ made by the planning session (2026-11-29), for the gate and the builder to read.
       method (`query_habitat_thresholds_obs.R`), "MAD on wet's discharge", "`cw` against `mad`"
       (`data-raw/habitat_score/README.md`), "Follow-up: spawn gradient minimum design" (a citation of
       `default_vs_bcfishpass.md` inside this file)
-- [ ] `habitat_validation.md`: re-verify against `R/lnk_habitat_validate*.R` and its driver; the baseline
+- [x] `habitat_validation.md`: re-verify against `R/lnk_habitat_validate*.R` and its driver; the baseline
       numbers keep their 2026-09 date; fold its two issue-headed sections into current statements
-- [ ] `species_pooling.md`: re-verify against `species_pooling.csv`, `R/lnk_species_pooling.R`,
+- [x] `species_pooling.md`: re-verify against `species_pooling.csv`, `R/lnk_species_pooling.R`,
       `.lnk_observation_species_map()` (the record rule since 0.84.0 and 0.91.0 postdates the file:
       check every statement about which pipeline reads pooling); keep the Skeena DV figures (86 % and
       85 %) that `species_pooling.csv` cites
-- [ ] `species_presence.md`: under 3,000 words, "The first review" and "Measures before a record counts"
+- [x] `species_presence.md`: under 3,000 words, "The first review" and "Measures before a record counts"
       headings kept; re-verify counts against the committed tracker, overlay and logs
 
 ## Phase 3: Parity and method (#508 and #509)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33`
-- [ ] `bcfishpass_parity.md`: fold the three "What moved at vX" sections into current statements and the
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33`
+- [x] `bcfishpass_parity.md`: fold the three "What moved at vX" sections into current statements and the
       History table; keep "Crossings, and habitat upstream of each crossing" and "Re-scoring"; check the
       re-scoring commands against `study_area_run.sh` and `parity_crosssection.R`
-- [ ] `bcfp_segmentation_parity.md`: under 3,000 words; keep the heading "Measured since #326"
+- [x] `bcfp_segmentation_parity.md`: under 3,000 words; keep the heading "Measured since #326"
       (`bcfp_divergence_taxonomy.yml` and `CLAUDE.md` cite it) and no other issue heading beyond one more;
       check the break sources against `R/lnk_pipeline_prepare.R` and `R/lnk_pipeline_break.R`
-- [ ] `bcfishpass_comparison.md`: becomes how the comparison is made today (`lnk_compare_rollup()`,
+- [x] `bcfishpass_comparison.md`: becomes how the comparison is made today (`lnk_compare_rollup()`,
       `lnk_compare_run()`, predicates, tiers and codes); delete retracted results, `tar_make()` history and
       per-WSG tables that `bcfishpass_parity.md` replaced, with a pointer saying per-group results are there now; keep
       "falls in break_order" findable, and what the bundle READMEs cite it for: DEAD as the end-to-end test
       of the `barriers_definite_control` filter, the pipeline DAG (checked against `data-raw/_targets.R`, or
       said to be retired) and the variant results' whereabouts
-- [ ] `bcfp_compare_mapping_code.md`: becomes how `streams_mapping_code` is compared and diagnosed today
+- [x] `bcfp_compare_mapping_code.md`: becomes how `streams_mapping_code` is compared and diagnosed today
       (`lnk_compare_mapping_code()`, the mapping-code rules CSV of 0.95.0, the diagnostic steps, the
       match convention); delete the learnings log and retired scripts
-- [ ] `bcfishpass_methodology.md`, `bcfp_table_map.md`, `bcfp_view_column_coding.md`: verify each claim
+- [x] `bcfishpass_methodology.md`, `bcfp_table_map.md`, `bcfp_view_column_coding.md`: verify each claim
       against code, bundle CSVs and (read-only) the local `bcfishpass` view; keep the `ON CONFLICT DO
       NOTHING` dedup description (`R/lnk_crossings_union.R` cites it)
-- [ ] `default_vs_bcfishpass.md`: verify each departure against the `default` and `bcfishpass` bundles;
+- [x] `default_vs_bcfishpass.md`: verify each departure against the `default` and `bcfishpass` bundles;
       per-WSG result tables either keep their date and bundle version or go; keep section numbers and
       subjects (§4 is cited by `default/config.yaml`, three bundle READMEs and
       `dictionary_parameters_fresh.csv`; §6 by `bcfp_segmentation_parity.md`), the "Follow-up: spawn
       gradient minimum design" heading, and fix its own dangling "§9"
-- [ ] `accessible_km_divergence.md` and `dimensions_audit.md`: ledger first; where the defect or audit is
+- [x] `accessible_km_divergence.md` and `dimensions_audit.md`: ledger first; where the defect or audit is
       closed (`gradient_barriers_minimal`, `rear_stream_in_waterbody`), mark historical, name the file that
       carries the finding, and keep the ruled-out list and the figure link
 
 ## Phase 4: Runs and scope (#508, #509, and the aged records)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33`
-- [ ] `study_area_run.md`: under 3,000 words as the current runner (command, phases, recompute, gates,
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33`
+- [x] `study_area_run.md`: under 3,000 words as the current runner (command, phases, recompute, gates,
       packing, gotchas that still hold, checked against `data-raw/study_area_*.sh` and `.R`); the per-run
       sections become one runs table (date, run_uid, config, hosts, minutes, verdict, evidence prefix) plus
       the few facts that still guide a run; keep the heading "How hosts are packed"; give "Hosts against
       wall clock" and "Equal packing was right" (bold bullets today) and each cited per-run heading (2026-11-03,
       `default_minimal`, 2026-10-23, 2026-10-17) a "Moved topics" row; keep the relayed-then-direct network
       path fact `RUNBOOK.md` cites; do not duplicate `RUNBOOK.md` §8d, point to it
-- [ ] `provincial_run_runbook.md`: it describes a retired dispatch path (0.89.0); expect HISTORICAL with
+- [x] `provincial_run_runbook.md`: it describes a retired dispatch path (0.89.0); expect HISTORICAL with
       the pointer to `RUNBOOK.md` §8d and `study_area_run.md` (if a manual step it describes is still in
       use, it stays living), keeping "Known measurement asymmetries" if a citer uses it, and restating the
       private-repo and ssh-alias lines (rule 5)
-- [ ] `study_area_scope_and_funders.md`: check closure and modelable counts read-only on the local fwapg;
+- [x] `study_area_scope_and_funders.md`: check closure and modelable counts read-only on the local fwapg;
       field scope, model scope and funders follow open decision 3; restate the private paths in words
-- [ ] `study_areas.md`, in `data-raw/study_area_buckets.R`'s `--write` block: check each `wr()` sentence
+- [x] `study_areas.md`, in `data-raw/study_area_buckets.R`'s `--write` block: check each `wr()` sentence
       against the script and correct it ("equal by default" speeds and the component-atom prose predate the
       learned speed state and `--atom=group`); add the header line so it dates the numbers without claiming
       the prose was re-read on a later run (`**Verified:** <run date> (numbers regenerated; prose checked
       <literal date of this build>) · **Issues:** … · **Produced by:** this script, link and fresh
       versions`); drop the "edited by hand" note
-- [ ] Regenerate from the worktree root:
+- [x] Regenerate from the worktree root:
       `focal=$(Rscript -e 'cat(fresh::frs_wsg_outlets()$watershed_group_code, sep=",")')` (246 codes), then
       `LNK_LOAD=loadall Rscript data-raw/study_area_buckets.R --config=default --hosts=4 --focal="$focal" --speeds-state= --host-names=m4,cloud,cloud,cloud --write`.
       Its queries on the local fwapg are reads. Expect the diff to change more than the header: a `Weights:`
       line the committed file lacks, prose paragraphs, host labels and possibly the assignment. Explain each
       in the ledger. This run is the test of the generator (no `testthat` file sources it)
-- [ ] `rule_flexibility.md`: no re-run (Decided); replace its "How to reproduce" block, which tells a reader
+- [x] `rule_flexibility.md`: no re-run (Decided); replace its "How to reproduce" block, which tells a reader
       to run the demo, with a warning that the demo writes into the local `fresh` persist schema. Check the
       mechanism claims by building each variant's rules with `lnk_rules_build()` under `load_all()` to a
       tempfile (no database). Its two placeholders are consumed, so `rule_flexibility_render.R` stops and
       the file is edited by hand. The mechanism still exists, so keep it living with dated BABL numbers
       unless the ledger shows another file now carries it
-- [ ] `post_compact_provincial_handoff.md` and `run_record_2026_08_31_cypher_pilots.md`: check each
+- [x] `post_compact_provincial_handoff.md` and `run_record_2026_08_31_cypher_pilots.md`: check each
       successor pointer holds, add the `**Verified:**` line (Decided); no other edit
 
 ## Phase 5: Index, citations, final checks
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33`
-- [ ] `git merge origin/main`; resolve any `research/` or `RUNBOOK.md` change from a sibling move into the
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 536 536-backlog-move-24-the-research-files --batch 33`
+- [x] `git merge origin/main`; resolve any `research/` or `RUNBOOK.md` change from a sibling move into the
       current statements
-- [ ] `research/README.md`: rows for the new files, historical files moved under run records, the header
+- [x] `research/README.md`: rows for the new files, historical files moved under run records, the header
       paragraph matching the header rules now in force
-- [ ] Update citations in `CLAUDE.md` (above the soul conventions marker only), `RUNBOOK.md`, `research/`,
+- [x] Update citations in `CLAUDE.md` (above the soul conventions marker only), `RUNBOOK.md`, `research/`,
       `data-raw/habitat_score/README.md` to files and headings that moved
-- [ ] `research_check.sh`: every planned and new file `OK` except `provincial_parity_2026_05_11.md`
+- [x] `research_check.sh`: every planned and new file `OK` except `provincial_parity_2026_05_11.md`
       (`sections`; open decision 2). A file outside the plan that has aged (`upstream_input_provenance.md`
       after 2026-12-12, then `access_columns.md`, `recompute_cost.md`, …) is listed in the PR, not re-dated
-- [ ] Every living file this move touched has `**Verified:**`, `**Issues:**` and `**Produced by:**` under its
+- [x] Every living file this move touched has `**Verified:**`, `**Issues:**` and `**Produced by:**` under its
       H1, `grep -r 'Verification:\*\* none yet' research/` is empty, and each has its ledger and
       deleted-content list in `findings.md`
-- [ ] Every relative link in `research/` resolves, anchors included (the split breaks
+- [x] Every relative link in `research/` resolves, anchors included (the split breaks
       `habitat_thresholds.md`'s `#...` header links: check each anchor against the target's headings); every
       backticked repo path in a non-historical research file exists or is said to be retired
-- [ ] Citation scan: every citation in the **Phase 1 saved list** (not a fresh scan alone) still resolves in
+- [x] Citation scan: every citation in the **Phase 1 saved list** (not a fresh scan alone) still resolves in
       the named file or its "Moved topics" table, `NEWS.md`'s excepted; the numbered sections too
-- [ ] `private_refs.sh` (rule 5) adds none
-- [ ] `git diff --name-only origin/main...HEAD` shows nothing under `R/`, `inst/`, `tests/`, `man/`, and no
+- [x] `private_refs.sh` (rule 5) adds none (its private-repo list reports INCOMPLETE on this machine: missing `mm`; a grep of the diff for private names and paths found none)
+- [x] `git diff --name-only origin/main...HEAD` shows nothing under `R/`, `inst/`, `tests/`, `man/`, and no
       `data-raw/` script but `study_area_buckets.R`
-- [ ] NEWS bullet under the development heading (no version change); PR body carries `Bump: patch`,
+- [x] NEWS bullet under the development heading (no version change); PR body carries `Bump: patch`,
       `Closes #536`, `Closes #508`, `Closes #509`, and the one expected flag
 
 ## Validation
 
-- [ ] Tests pass (`test-lnk_config.R`, `test-dictionaries.R`, `test-lnk_parity_annotate.R`, which reads the
+- [x] Tests pass (`test-lnk_config.R`, `test-dictionaries.R`, `test-lnk_parity_annotate.R`, which reads the
       taxonomy file in `research/`, and `test-study_area_packing.R`)
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
