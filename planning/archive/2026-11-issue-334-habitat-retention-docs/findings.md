@@ -18,7 +18,7 @@ and anomaly alerts. No comments ask for anything (one claim comment).
   `HTTP/1.1 403 Forbidden`.
 - **The bucket policy module** grants a prefix-scoped public statement with `Action = "s3:GetObject"`
   only; fresh-bc's prefixes today: bcfishpass, bcgw, fwapg/extras, discharge, fdis, knowledge and six
-  open trap tables. Adding `s3:GetObjectVersion` to that statement would serve every public prefix's
+  other open table prefixes. Adding `s3:GetObjectVersion` to that statement would serve every public prefix's
   noncurrent versions.
 - **Readers:** `R/lnk_catalog.R` `.lnk_fetch_file()` reads `https://` with `?versionId=` (URL-encoded);
   `R/lnk_db_load.R` `.lnk_part_fetch()` wraps the versioned read in `tryCatch(error =)` and falls back to
