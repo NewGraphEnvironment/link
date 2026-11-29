@@ -1,6 +1,6 @@
-# Enumeration that ends the code-check loop (#533, after round 5)
+# Enumeration that ends the code-check loop (#533, after rounds 5 and 6)
 
-Rounds 2, 3, 4 and 5 each found a gap inside the previous round's fix to the `R/` YAML-reader scan in `tests/testthat/test-yaml_locale.R`. One mechanism throughout: the scan's population (which files, which tokens, which spellings) was taken from a list rather than from what R sources and parses. Round 5's fix replaces the list with one predicate: every name-carrying token is read through the parser (`str2lang()`), and a string's value goes through the same token scan, recursively to depth 5. This file shows by construction that nothing sits outside it. Produced by a script over the parser's own output, 2026-11-29, at the round-5 fix.
+Rounds 2, 3, 4 and 5 each found a gap inside the previous round's fix to the `R/` YAML-reader scan in `tests/testthat/test-yaml_locale.R`. One mechanism throughout: the scan's population (which files, which tokens, which spellings) was taken from a list rather than from what R sources and parses. Round 5's fix replaced the list with one predicate: every name-carrying token read through the parser (`str2lang()`), and a string's value run through the same scan as R code, recursively. Round 6 found that recursive half still short (a long string cut by characters where the parser counts bytes; a code string's parse depending on the locale), so it was cut back to what holds: a string counts when its value is a reader's name, and R code held in a string is a stated exclusion. This file shows by construction that nothing sits outside the predicate as it stands. Produced by a script over the parser's own output, 2026-11-29; round 6 re-derived it from R's grammar and added two rows.
 
 ## Files
 
@@ -14,17 +14,19 @@ Every terminal token type `utils::getParseData()` gives over the 83 files plus a
 |---|---|---|
 | SYMBOL | `conn`, `read_yaml` (as a value, after `$`) | scanned, by the parser's name |
 | SYMBOL_FUNCTION_CALL | `stopifnot`, `read_yaml(` | scanned, by the parser's name |
-| STR_CONST | `"lnk_config"` | scanned: its value, and the same scan over it as R code, depth 5 |
+| STR_CONST | `"lnk_config"` | scanned by value: counts when the value is a reader's name. A string of 1,000+ characters appears as a placeholder that reads NA (it cannot be a 9- or 14-character name). R code held in a string is a stated exclusion |
 | SYMBOL_PACKAGE | `yaml`, `DBI` | a package name, not the reader; the reader after `::` is its own token |
 | SYMBOL_SUB | `call.`, `read_yaml =` in a call | an argument's name, not a reference; stated exclusion |
 | SYMBOL_FORMALS | `conn`, `function(read_yaml)` | a formal's name, not a reference; stated exclusion (a call to it is a SYMBOL_FUNCTION_CALL, scanned) |
 | SLOT | `x@read_yaml` | a slot, not the reader; stated exclusion |
 | SPECIAL | `%in%` | an infix operator name; cannot be the yaml reader |
 | COMMENT | `#' @importFrom ...` | stated exclusion; an import used bare is a SYMBOL_FUNCTION_CALL, scanned |
+| PLACEHOLDER | `_` (the pipe placeholder) | cannot name a reader (round 6) |
+| LINE_DIRECTIVE | `#line N "file"` | cannot name a reader; tokens after it are still scanned (round 6) |
 | NUM_CONST, NULL_CONST, BREAK, ELSE, FOR, FUNCTION, IF, IN, NEXT, REPEAT, WHILE | `TRUE`, `1L`, `NULL`, keywords | carry no user name |
 
-Not caught, by the test comment's stated design: comments, argument and formal names, slots, and a name or code assembled at run time (`paste0("read", "_yaml")`, a file read in).
+Not caught, by the test comment's stated design: comments, argument and formal names, slots, R code held in a string and evaluated later (`eval(str2lang("yaml::read_yaml(p)"))`), and a name or code assembled at run time (`paste0("read", "_yaml")`, a file read in).
 
 ## Fixture and mutants
 
-The fixture block holds 13 caught forms and 2 that must not be (a comment, a sentence string); it passes under `LC_ALL=en_US.UTF-8` and `LC_ALL=C` (6 blocks, 0 failed, 0 warnings, 11 s). Round 5's two mutants planted in `R/zz_mut.R` (`` yaml::`read\x5fyaml`(p) `` and `eval(str2lang("yaml::\"read_yaml\"(p)"))`) each failed the scan; removed. Today's `R/` scans empty.
+After the cut, the fixture block holds 9 caught forms and 3 that must not be (a code string, a comment, a sentence string); the test file passes under `LC_ALL=en_US.UTF-8` and `LC_ALL=C` (6 blocks, 0 failed, 0 warnings). Round 5's mutant `` yaml::`read\x5fyaml`(p) `` planted in `R/zz_mut.R` failed the scan before the cut (and its form is a fixture row after it); its code-string mutant is now inside the stated exclusion. A 1,500-character string after a non-ASCII character on one line no longer errors, and a reader on the next line is still found. Today's `R/` scans empty.
