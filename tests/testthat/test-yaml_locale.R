@@ -68,13 +68,24 @@ test_that(".lnk_yaml_read() names the file in a parse error", {
 # Where a file names a YAML reader that is not locale-safe, as "<file>:<line>
 # <name>". Reads the parser's tokens, so a reference is caught however it is
 # written: called, passed as a function (`lapply(ps, yaml::read_yaml)`,
-# `do.call()`), in a formal's default, or backtick-quoted (the parser keeps a
-# quoted symbol's backticks in its text). Comments and strings are their own
-# tokens and are not, nor is a name built at run time (`get("read_yaml")`).
+# `do.call()`), in a formal's default, or quoted (`` yaml::`read_yaml` ``,
+# `yaml::"read_yaml"`, a raw string). A string whose value is the name
+# counts, which also catches `get("read_yaml")`; its value is read by parsing
+# the token, so every quoting R allows is covered. Comments are their own
+# tokens and are not; nor is a name pasted together at run time.
 yaml_reader_refs <- function(f) {
   pd <- utils::getParseData(parse(f, keep.source = TRUE))
-  hit <- pd$token %in% c("SYMBOL", "SYMBOL_FUNCTION_CALL") &
-    gsub("`", "", pd$text, fixed = TRUE) %in% c("read_yaml", "yaml.load_file")
+  value <- ifelse(pd$token == "STR_CONST", NA_character_,
+                  gsub("`", "", pd$text, fixed = TRUE))
+  is_str <- pd$token == "STR_CONST"
+  # getParseData() shortens a long string to a "[N chars quoted ...]"
+  # placeholder; getParseText() gives the token whole.
+  str_text <- utils::getParseText(pd, pd$id[is_str])
+  value[is_str] <- vapply(str_text, function(t) {
+    as.character(parse(text = t, keep.source = FALSE)[[1]])
+  }, "", USE.NAMES = FALSE)
+  hit <- pd$token %in% c("SYMBOL", "SYMBOL_FUNCTION_CALL", "STR_CONST") &
+    value %in% c("read_yaml", "yaml.load_file")
   sprintf("%s:%d %s", basename(f), pd$line1[hit], pd$text[hit])
 }
 
@@ -82,7 +93,9 @@ test_that("R/ reads YAML only through .lnk_yaml_read()", {
   # Source-tree only: an installed package has no R/.
   root <- testthat::test_path("..", "..")
   skip_if_not(dir.exists(file.path(root, "R")), "source tree not available")
-  files <- list.files(file.path(root, "R"), "\\.R$", full.names = TRUE)
+  # Every file R CMD INSTALL and load_all() source: .R, .r, .S, .s, .q,
+  # and R/unix, R/windows.
+  files <- tools::list_files_with_type(file.path(root, "R"), "code")
   expect_gt(length(files), 0)
   hits <- unlist(lapply(files, yaml_reader_refs))
   expect_identical(as.character(hits), character(0))
@@ -95,11 +108,17 @@ test_that("the R/ scan sees every way of naming a banned reader", {
     "b <- lapply(ps, yaml::read_yaml)",
     "d <- do.call(yaml.load_file, list('x'))",
     "g <- yaml::`read_yaml`('x')",
+    "h <- yaml::\"read_yaml\"('x')",
+    "k <- yaml::'yaml.load_file'('x')",
+    "m <- get(\"read_yaml\", asNamespace(\"yaml\"))",
+    "n <- match.fun(r\"(yaml.load_file)\")",
     "# read_yaml in a comment",
-    "e <- 'read_yaml in a string'"
+    "e <- 'read_yaml in a sentence'"
   ), f)
   expect_identical(yaml_reader_refs(f),
-                   sprintf("%s:%d %s", basename(f), 1:4,
+                   sprintf("%s:%d %s", basename(f), 1:8,
                            c("read_yaml", "read_yaml", "yaml.load_file",
-                             "`read_yaml`")))
+                             "`read_yaml`", "\"read_yaml\"",
+                             "'yaml.load_file'", "\"read_yaml\"",
+                             "r\"(yaml.load_file)\"")))
 })
