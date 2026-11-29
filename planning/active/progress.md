@@ -48,3 +48,15 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-11-29 (UTC)
+
+- Owner's plan-gate answers read from #334 (1a wait, 2a habitat/ only, 3a accept 30 days); Phases 2 and 3
+  are not built on this branch
+- Lifecycle re-read live: `noncurrent-30d-habitat` and `transition-to-standard-ia` unchanged
+- RUNBOOK §6d and three roxygen blocks say how long a superseded version is kept (fb0887d0)
+- https version read and fallback tested in CI, proved by mutation (8db8e12c)
+- #334's body corrected (History bullet, "One related cost"); NEWS (68f6d4a6)
+- /code-check branch: 5 rounds, ended on an enumeration of 45 claims (d90081cd, 3877698d, ec9e66b3,
+  4a2e8d84, f1eb2033); rounds 1 and 2 each found a wrong claim about which objects a lifecycle rule reaches
+- Next: archive, PR with `Bump: patch`; #334 stays open on the public read
