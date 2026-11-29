@@ -1,6 +1,6 @@
 # Does the v0.47.0 orchestration work on a real cypher? — 2026-08-31
 
-**Date opened:** 2026-08-31 · **Status:** HISTORICAL, a dated record kept for its evidence; it is not revised. What is known now is in [`study_area_run.md`](study_area_run.md).
+**Verified:** 2026-11-29 (status and successor pointer only; the measurements keep their 2026-08-31 date and were not re-run) · **Issues:** link#246 · **Produced by:** `data-raw/logs/study_area_run/20260831_*`. **Date opened:** 2026-08-31 · **Status:** HISTORICAL, a dated record kept for its evidence; it is not revised. What is known now is in [`study_area_run.md`](study_area_run.md).
 
 First run record under the shape proposed in
 an internal issue.
@@ -40,7 +40,7 @@ Per-segment modelling rate, measured on identical work:
 
 | host | min / 1000 persisted segments |
 |---|---|
-| dispatcher (m1) | **0.0391** |
+| dispatcher | **0.0391** |
 | cypher | **0.0872** — 2.23× slower |
 
 Recompute: 0.0112 min/1k segments. Persisted/source segment ratio ≈ 3.5
