@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.95.2
 
 - **The research files read as current verdicts**
   ([\#536](https://github.com/NewGraphEnvironment/link/issues/536),
