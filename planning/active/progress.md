@@ -64,3 +64,7 @@ mandate; the merge stays with me.
 ## Phase 2, 2026-11-29
 - `wsg_recompute_one.R` writes `[wsg_recompute_one] <WSG> FAILED (<post-condition|recompute>): <first line>` then the full message (helpers `.lnk_recompute_failure_lines()`, `.lnk_recompute_postcondition()` in `R/lnk_log.R`); the downstream check is wrapped so its failure is named apart. `study_area_finish.sh` prints each failed group's line under the failed-recompute summary (`recompute_failure_lines`).
 - Tests: helper and live script test in `test-driver_config.R`, summary test in `test-study_area_finish.R`. With the old handler and summary restored in a mutant `data-raw/` copy, the live script test and the summary test fail (2 expectations each).
+
+## Phase 3, 2026-11-29
+- `.lnk_mc_compare_species()` (`R/lnk_compare_mapping_code.R`) raises `lnk_compare_no_shared_species` (inherits `error`, carries `link_species`) only for a non-empty link side with no `species =` narrowing; `study_area_compare.R` skips such groups with a NOTE, and exits 0 when every group was skipped that way.
+- Live, read-only on m4's `fresh_default`: SAHD (GR) skipped with the NOTE; LNRS stays a plain error there because that build predates RB's unpause (empty link side).

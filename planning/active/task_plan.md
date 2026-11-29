@@ -38,9 +38,9 @@ The Plan review showed the driver does not lose the error text: `message()` goes
 
 ## Phase 3: The compare skips groups the reference does not model (#527)
 
-- [ ] Pull the species intersection in `R/lnk_compare_mapping_code.R:124-133` into a helper, and test it with no database: the classed condition `lnk_compare_no_shared_species` (inheriting `error`) only when link's active species are non-empty, no `species =` narrowing was given, and none is in the reference; an empty link side (nothing persisted) and a narrowed `species =` stay plain errors
-- [ ] `R/lnk_compare_mapping_code.R`: raise it with the same message. `lnk_compare_run.R:200` and `wsg_vignette_data.R:107` are unaffected, since the class inherits `error`
-- [ ] `data-raw/study_area_compare.R` (which reaches it through `wsg_compare.R:94`): report that class as `NOTE: <n> group(s) with no species the reference models skipped: <WSG> (<species>)`, as the paused skip; other errors unchanged; still `stop()` when no group was compared and none skipped this way
+- [x] Pull the species intersection in `R/lnk_compare_mapping_code.R:124-133` into a helper, and test it with no database: the classed condition `lnk_compare_no_shared_species` (inheriting `error`) only when link's active species are non-empty, no `species =` narrowing was given, and none is in the reference; an empty link side (nothing persisted) and a narrowed `species =` stay plain errors
+- [x] `R/lnk_compare_mapping_code.R`: raise it with the same message. `lnk_compare_run.R:200` and `wsg_vignette_data.R:107` are unaffected, since the class inherits `error`
+- [x] `data-raw/study_area_compare.R` (which reaches it through `wsg_compare.R:94`): report that class as `NOTE: <n> group(s) with no species the reference models skipped: <WSG> (<species>)`, as the paused skip; other errors unchanged; still `stop()` when no group was compared and none skipped this way
 
 ## Phase 4: Runs read every group their walk reads (#522; open decision 1)
 

@@ -95,3 +95,27 @@ test_that("lnk_compare_mapping_code reproduces PARS BT parity tunnel-free", {
   expect_gt(out$total_segs, 40000)        # PARS ~43k segments
   expect_gt(out$match_pct, 95)            # validated ~98.95% tunnel-free
 })
+
+# A group whose modelled species the reference does not model has nothing to
+# compare; the classed condition lets a study-area compare skip it (link#527).
+test_that("no shared species is classed only when link models some and none is narrowed", {
+  f <- link:::.lnk_mc_compare_species
+  ref <- c("BT", "CH", "CO", "ST")
+  expect_identical(f(c("BT", "GR"), ref, NULL, "SAHD"), "BT")
+  expect_identical(f(c("BT", "CH"), ref, "ch", "SAHD"), "CH")
+  e <- tryCatch(f("GR", ref, NULL, "SAHD"), error = function(e) e)
+  expect_s3_class(e, "lnk_compare_no_shared_species")
+  expect_s3_class(e, "error")
+  expect_identical(e$link_species, "GR")
+  expect_match(conditionMessage(e),
+               "no shared mapping_code_<sp> columns to compare for SAHD (link: GR; ref: BT,CH,CO,ST).",
+               fixed = TRUE)
+  # Nothing persisted on the link side: a plain error, not a skip.
+  e <- tryCatch(f(character(0), ref, NULL, "SAHD"), error = function(e) e)
+  expect_false(inherits(e, "lnk_compare_no_shared_species"))
+  expect_s3_class(e, "error")
+  # A narrowing that leaves nothing is the caller's own choice: a plain error.
+  e <- tryCatch(f(c("BT", "GR"), ref, "GR", "SAHD"), error = function(e) e)
+  expect_false(inherits(e, "lnk_compare_no_shared_species"))
+  expect_s3_class(e, "error")
+})
