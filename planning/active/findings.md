@@ -1,0 +1,43 @@
+# Findings — Backlog move 19: Study-area runs at 0.95.0: the recompute, the closure, the working schemas (#531)
+
+## Issue context
+
+**If we do it:** a `study_area_run.sh` run on 0.95.0 gets past recompute and can publish, a closure run models every group its downstream check reads, and finished runs stop filling the database with working schemas. **If we never do:** every scheduled study-area run on 0.95.0 or later stops at recompute and publishes nothing, scratch closure builds need a written override, and leftover schemas fill the disk again.
+
+Move 19 of link's backlog, `planning/backlog.md`. Waits on nothing. It lands before move 17, whose provincial runs go through this driver.
+
+When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 19, and places it nowhere in the backlog file.
+
+### Batch 27: Study-area runs at 0.95.0
+
+**Why here:** one end-to-end `study_area_run.sh` on a small closure proves all three; all edit the driver chain.
+
+**Touches:** `data-raw/wsg_recompute_one.R`, `data-raw/study_area_run.sh`, `data-raw/study_area_compare.R`, `data-raw/study_area_wsgs.R`, `data-raw/wsg_run_one.R`, `R/lnk_pipeline_run.R`, a new `R/lnk_working_schemas.R`.
+
+**Decided at the gate:** #522's option (the line rule, loading from an export, or the documented override); whether a finished run drops its working schemas unless asked to keep them; why the recompute exits 1 (the `tryCatch` at `wsg_recompute_one.R`'s end drops the error text) and whether the compare should skip a group whose species the reference does not model.
+
+| issue | title |
+|---|---|
+| #527 | study_area_run on 0.95.0: 14 of 17 recompute jobs exit 1 with no message |
+| #522 | Closure runs leave out groups that own stretches of the focal groups' lines (0.93.0 guard) |
+| #525 | Runs leave their working schemas behind; nothing removes them |
+
+## Members (2026-11-29)
+
+- #527: run at `8e5facf9` (0.95.0), `--refresh-primitives --buckets-exact --config=default --recompute-jobs=4`, 17 groups on two hosts. 14 recompute jobs rc=1 (KAKC, UPET, TSEA, MUSK, PITR, CHES, SAHD, UTRE, LSAL, SALR, MIDR, LNRS, EUCL, EUCH), log showing only `FAILED for <WSG>`. Compare: `no shared mapping_code_<sp> columns` for LNRS, PITR (RB) and SAHD, TSEA, UPET (GR). Same invocation at `2da2db35` (2026-11-16) completed. Its logs are not on m4.
+- #522: since 0.93.0 the downstream check refuses a group when a modelled group touching a line on its downstream paths holds no barrier rows (`wsgs_unheld`); the driver resolves with the outlet closure, which leaves those groups out. Options: line rule, export load, documented override.
+- #525: about 300 GB of working and test schemas filled the disk on 2026-11-26. Proposed: drop on success and in a `finally` unless `keep =`; a helper lists link-made schemas with age and maker.
+
+## Exploration (at `67e164ae`, 0.95.1)
+
+- `wsg_recompute_one.R`'s handler prints `FAILED for <WSG>` then `message(conditionMessage(e))`; the driver's `recompute_one()` sends stdout and stderr to `<TS>_recompute.d/<WSG>.log`, and `study_area_finish.sh` concatenates those into `<TS>_recompute.log`. So by reading, the error text should be there: why it was not is Phase 1's question.
+- `.lnk_guard_message()` builds a non-empty message for each refusal shape (unheld, unloaded, dams), so an empty `stop()` from the check is not the explanation by reading either.
+- `--buckets-exact` takes each host's list as given (`study_area_wsgs.R --exact`, `lnk_wsg_resolve(expand = FALSE)`), so a 17-group exact run lacks any line-rule group outside it: the 0.93.0 check's `wsgs_unheld` refusal is the likely cause of the 14 failures, which would make #527's recompute half the same defect as #522.
+- `study_area_compare.R` catches each group's error and prints `ERROR:`; the finish phase judges the compare by its exit status only, so those lines did not fail the run. The run exited 1 on the recompute.
+- `wsg_run_one.R:224` passes `cleanup_working = FALSE` (since #206), so every modelled group leaves `working_<wsg>`. `lnk_pipeline_run()` drops it on success when `cleanup_working = TRUE`. `habitat_variants_build.R:777` decides for itself (`cleanup_working = !w %in% focal`).
+- `lnk_pipeline_setup()` creates the schema with no comment; Postgres keeps no creation time for a schema.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
