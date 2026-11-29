@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.95.1
 
 - **How long a pinned build stays readable**
   ([\#334](https://github.com/NewGraphEnvironment/link/issues/334)).

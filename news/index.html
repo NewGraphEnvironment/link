@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.95.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.95.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,11 +32,11 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.95.1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.95.1" id="link-0951">link 0.95.1<a class="anchor" aria-label="anchor" href="#link-0951"></a></h2>
 <ul><li>
 <strong>How long a pinned build stays readable</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/334" class="external-link">#334</a>). <code>habitat/</code> keeps a superseded version for at least 30 days after the republish that replaced it (the bucket’s noncurrent-version rule), not indefinitely: past that, a reader pinned to an older manifest falls back to the current object, which loads only if its md5 still matches. RUNBOOK §6d and the help for <code><a href="../reference/lnk_catalog.html">lnk_catalog()</a></code>, <code><a href="../reference/lnk_db_load.html">lnk_db_load()</a></code> and <code><a href="../reference/lnk_downstream_files.html">lnk_downstream_files()</a></code> now say so, and a consumer that pins a build for longer keeps its own copy of the parts. A test now covers the pinned read over https (the encoded <code>?versionId=</code> URL and the fallback) with no database, so CI runs it. The public read of <code>habitat/</code> stays open on <a href="https://github.com/NewGraphEnvironment/link/issues/334" class="external-link">#334</a>, waiting on the account’s cost guardrails.</li>
 </ul></div>
