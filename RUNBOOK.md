@@ -1676,8 +1676,9 @@ longer (a published floodplain item) keeps its own copy of the parts it
 relies on (owner, 2026-11-29, #334). It is a time rule, not a count: the
 scheduled provincial run republishes, so the last few builds are not kept
 past 30 days. Separately, the bucket-wide `transition-to-standard-ia` rule
-moves current objects of 128 KB and up (every habitat part) to Standard-IA
-after 30 days, which bills a retrieval fee per read.
+moves current objects of 128 KB and up to Standard-IA after 30 days (every
+segment part; per-group barrier and override parts are mostly smaller and stay
+Standard), and a Standard-IA object bills a retrieval fee per read.
 
 **Not yet:** public read (#334, an infrastructure change after the account's
 budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
