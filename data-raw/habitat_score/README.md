@@ -3,7 +3,7 @@
 The inputs for scoring habitat-threshold variants against fish observations (#284 step 5,
 the MAD ranges of #302, `cw` against `mad` in #300, and the through-wetland door and the
 near-river pair in #364).
-The rule and the reasoning behind it are in `research/habitat_thresholds.md`, under
+The rule and the reasoning behind it are in `research/habitat_scoring.md`, under
 "Scoring design". Two scripts use these files:
 
 - `data-raw/habitat_variants_build.R` models every variant on one shared segmentation.
@@ -79,7 +79,7 @@ decision of record is on the size-adjusted ratio. The outputs are `model_bands.c
 `habitat_variants_build.R --step=bundles` writes the variant bundles to `--out` and stops,
 touching no schema. It is how a harness change is checked against a committed build's
 bundles. The rule
-is in `research/habitat_thresholds.md`, "`cw` against `mad`".
+is in `research/habitat_discharge_models.md`, "`cw` against `mad`".
 
 The inputs for #300 are `variants_300.csv` and `wsg_roles_300.csv` (#302's roles plus KO,
 in-sample only).

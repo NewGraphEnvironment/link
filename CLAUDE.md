@@ -732,7 +732,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 
 ## Status (2026-10-16) — `default_tuned` reads wet's discharge; BT's MAD minima 0.043 / 0.043 (#331)
 
-**A bundle picks its discharge with `pipeline: discharge_source: fwapg | wet`.** `default_tuned` reads wet's `discharge.fwa_v1_segment_monthly` (annual pick, 0 read as no value); `default` and `bcfishpass` stay on fwapg. Logged per WSG in `<schema>.log.discharge_source`, named per group in the export manifest (`discharge.source`, with `discharge.wet_load` naming the wet build when a group read wet), checked by `lnk_preflight_discharge()`. Mechanics: RUNBOOK §7. Write-up: `research/habitat_thresholds.md`, "MAD on wet's discharge (#331)".
+**A bundle picks its discharge with `pipeline: discharge_source: fwapg | wet`.** `default_tuned` reads wet's `discharge.fwa_v1_segment_monthly` (annual pick, 0 read as no value); `default` and `bcfishpass` stay on fwapg. Logged per WSG in `<schema>.log.discharge_source`, named per group in the export manifest (`discharge.source`, with `discharge.wet_load` naming the wet build when a group read wet), checked by `lnk_preflight_discharge()`. Mechanics: RUNBOOK §7. Write-up: `research/habitat_discharge.md`, "MAD on wet's discharge (#331)".
 - **BT 0.078 / 0.078 → 0.043 / 0.043.** Rearing scored on held-out groups (P10 → P05 refused). Spawning on any-stage records (operator): the held-out core holds 3 spawning-staged locations.
 - **At these values `mad` is the closer model for BT** (Build B): `cw`-only rearing used at 0.18 of the size-matched core, `mad`-only at 1.64; `mad` keeps −19.8 % rearing against `cw`.
 - **Nothing moves while every group is on `cw`** (NATR: 0 of 189,200 habitat rows).
@@ -829,7 +829,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
   - Cross-section 25/25 pass before and after; FINA BT rearing −393.6 km on both sides.
   - #284's `habitat_change.csv` reproduces 36 / 36.
   - **The #283 baseline flips for BT:** the bcfishpass config's BT cost loses 2,503 km of connection lines (76,872 → 74,369 km), so `default`'s 75,280 km is now ~911 km *more*, not 1,592 km less.
-  - Write-up: `research/habitat_thresholds.md`, "One meaning of `rearing_km` (#319)".
+  - Write-up: `research/habitat_rearing_km.md`, "One meaning of `rearing_km` (#319)".
 
 **Facts not worth re-deriving:**
 - **No #284 / #300 / #302 re-score runs at any HEAD after #307.** The variant bundles `extends: default` by name, and `default`'s thresholds moved, so the score script's guard stops. Check a cost change directly with `lnk_rollup_wsg()` on the `score*` schemas.
@@ -848,7 +848,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
   - ADMS CH vs bcfishpass +91.1 % → +38.9 %; CO +75.0 % → +28.7 %; BT +16.4 % → +2.0 %.
   - SK rearing km fall 55–95 % (seven WSGs), the same on both sides, so SK parity is 0.0 % on six bcfishpass-config WSGs.
   - KO falls 62 % on NATR, with no bcfishpass reference.
-  - Write-up: `research/habitat_thresholds.md`, "Lake connection lines".
+  - Write-up: `research/habitat_rearing_km.md`, "Lake connection lines".
 
 **Facts not worth re-deriving:**
 - **ADMS CH / CO stay above bcfishpass because bcfishpass has no CH / CO lake rearing there.** The residual is lake flow lines, #310's call, not a line-type artifact.
@@ -865,7 +865,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - **Rollups split `rearing` km by polygon** (`rearing_stream` / `rearing_lake` / `rearing_wetland`; the `*_centerline` labels are gone), matched against the polygon tables, not edge type.
 - **Measured on one segmentation** (ADMS, NATR; `data-raw/logs/lake_connected_310/`):
   - Rearing rises 237–525 km per lake species other than SK / KO (0), almost all lake lines. Spawning is unchanged, and SK / KO are row-identical. Buckets move little (NATR BT wetland ha −2 %).
-  - Write-up: `research/habitat_thresholds.md`, "Lake and wetland rearing connected to spawning".
+  - Write-up: `research/habitat_rearing_km.md`, "Lake and wetland rearing connected to spawning".
 - **Open (#317):** Adams Lake alone puts 211.6 km on ADMS CH / CO, 149 km of it 1450 connection lines, which takes ADMS CH to +91 % against bcfishpass.
 
 **Facts not worth re-deriving:**
@@ -885,7 +885,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
   - fresh alone reproduces five of its six published numbers exactly. The sixth, sub-floor wetland-flow km, fresh gives as an upper bound: 26.6 here against ~26.4.
   - The floor removes 198.8 km of rearing. That is sub-floor wetland-flow rearing going to 0, plus rearing that `cluster_rearing` then disconnects (17.4 of BULK ST's 23.8 km).
   - It removes 3 of 2,265 observation species-locations on rearing.
-  - Write-up: `research/habitat_thresholds.md`, "The wetland floor on `rearing`".
+  - Write-up: `research/habitat_rearing_rules.md`, "The wetland floor on `rearing`".
 - **Cyphers must be re-prepped for the new pin** before the next dispatch.
 
 **Facts not worth re-deriving:**
@@ -926,7 +926,7 @@ inside `default` test one stream size two ways.**
 - **`cw` moves nothing** (NATR and ADMS digests match main). Under `mad`, `default`'s two
   models agree to within about 5 % for BT, GR, KO and RB. `default_tuned` keeps the
   observed ranges, so biology and observation stay contrastable.
-- `research/habitat_thresholds.md`, "`default`'s MAD ranges"; evidence in
+- `research/habitat_discharge.md`, "`default`'s minima, converted from its width minima"; evidence in
   `data-raw/logs/habitat_thresholds_307/`.
 
 **Facts not worth re-deriving:**
@@ -964,7 +964,7 @@ RB rearing reads both ways.**
   - #300's `cw`-favouring verdicts were the discharge gap.
 - **Not filled:** 1,862 km of NULL-value rows in 12 northern groups. The tributaries
   there are NULL too.
-- `research/habitat_thresholds.md`, "Filling discharge on river-polygon main stems";
+- `research/habitat_discharge_models.md`, "Filling discharge on river-polygon main stems";
   RUNBOOK §7. Archive: `planning/archive/2026-10-issue-305-discharge-fill/`.
 
 **Facts not worth re-deriving:**
@@ -1001,7 +1001,7 @@ discharge.**
   habitat for BT rearing (0.71) and GR spawning. GR rearing is 0.49, with no size control
   possible (no small-water core). RB rearing reads both ways.
 - **Fill discharge on main stems before any group moves to `mad`.**
-- `research/habitat_thresholds.md`, "`cw` against `mad`"; archive
+- `research/habitat_discharge_models.md`, "`cw` against `mad`"; archive
   `planning/archive/2026-10-issue-300-cw-vs-mad/`.
 
 **Facts not worth re-deriving:**
@@ -1030,8 +1030,8 @@ while every group is on `cw`.**
   every P10 → P05 loosening was refused except RB spawning.
 - **Cost before moving any group to `mad`:** at least −33 % BT and −82 % GR stream
   rearing against `cw` on the held-out WSGs. Stream size and sampling effort are not
-  separated; a size-stratified core is the next tuning. `research/habitat_thresholds.md`,
-  "MAD (discharge)"; archive `planning/archive/2026-10-issue-302-mad-thresholds/`.
+  separated; a size-stratified core is the next tuning. `research/habitat_discharge.md`,
+  "Values in force" (the cost against `cw`: `habitat_discharge_models.md`); archive `planning/archive/2026-10-issue-302-mad-thresholds/`.
 
 **Facts not worth re-deriving:**
 - **The variants harness scores MAD ladders now:** `model` / `set` columns, an anchor
@@ -1100,7 +1100,7 @@ while every group is on `cw`.**
   `lnk_habitat_validate_band()`: locations per km on the segments the step moves,
   against the core every step agrees on. Held-out WSGs decide.
 - Inputs are data (`data-raw/habitat_score/`). Method and results:
-  `research/habitat_thresholds.md`, "Step 5".
+  `research/habitat_scoring.md`, "Step 5".
 
 **Facts not worth re-deriving:**
 - **Power first.** A counts-only check before the build showed the planned held-out set

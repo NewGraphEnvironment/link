@@ -1,19 +1,7 @@
 # accessible_km divergence — high-threshold species (BT / ST / CT-DV-RB)
 
-**Verification:** none yet. Written before this header existed and not checked against the code since; read its claims as of when it was written.
-
-**Status:** RESOLVED + ROOT-CAUSED (2026-07-03) — mechanism is **segmentation
-granularity**: link's streams don't break at gradient barriers because the break source
-`gradient_barriers_minimal` is the `frs_barriers_minimal()` downstream-most reduction
-(correct for the access DECISION, wrong as a SEGMENTATION source). **Fixable link
-defect** — break at the full per-species barrier positions + reclassify like bcfp (do
-NOT clip); `barriers_<sp>_access` already holds the barrier, so no barrier-set change is
-needed. See "## ROOT CAUSE" + "## RESOLVED" below. Living doc — append dated entries.
-**Relates to:** link#221 (per-WSG `accessible_km` parity), `planning/active/findings.md`
-(task-scoped, will be archived), and **link#223** (the tracking issue — filed 2026-07-03,
-root-cause framing + embedded PNG). **Visual proof:** `research/blk359209845_bt_accessible_km.png`
-(committed `1a26f7d`; generator `/tmp/blk_proof.R`) — blk 359209845 FINA BT, the
-`[3835, 7998]` reach link keeps whole & accessible while bcfp blocks it.
+**Verified:** 2026-11-29 (historical record: not re-verified; checked only that the defect it names is closed and that its successor file holds the finding) · **Issues:** #221, #223 (the defect, closed), #326 · **Produced by:** read-only queries on the local database and a FINA / PARS / PCEA comparison, 2026-07-02 to 07-03
+**Status:** HISTORICAL. The mechanism it found (`gradient_barriers_minimal` reduced the break source, so segments spanned barriers) was fixed by #223 and refined by #326; accessible km now sit within 0.11 % of bcfishpass on 17 pairs. What is known now: `research/bcfp_segmentation_parity.md` (how bcfishpass and link break streams, with the 2026-07-03 history row), `research/bcfishpass_parity.md` (accessible km by group) and `RUNBOOK.md` (the break source). The decisive evidence below stays as written: the ruled-out list ("Ruled OUT") and the committed figure `research/blk359209845_bt_accessible_km.png` (blue line 359209845, FINA BT: the `[3835, 7998]` reach link kept whole and accessible while bcfishpass blocked it). Line numbers, paths and table names below are as of 2026-07.
 
 This doc exists because this class of problem (link-vs-bcfp parity divergence) has
 historically burned tens of hours in **misdiagnosis-after-misdiagnosis**. Its
@@ -249,9 +237,9 @@ Two **separate** postgres instances (cannot SQL-join across them — see gotchas
 | role | conn | creds | db |
 |---|---|---|---|
 | link/fresh local | `localhost:5432` | `postgres` / `postgres` | `fwapg` |
-| bcfp tunnel | `localhost:63333` | `newgraph` / `postgres` | `bcfishpass` |
+| bcfp tunnel | `the reference tunnel` | a reference user | `bcfishpass` |
 
-- **Tunnel is intermittent.** Working cred is `newgraph`/`postgres` (NOT the dead
+- **Tunnel is intermittent.** Working cred is the reference user (NOT the dead
   `airvine`/`*_SHARE` path in older notes). Verify live before relying on it.
 - **FWA input is byte-identical** between the two DBs (USKE 23458 streams /
   9,436,876 m on both). FINA gradient-barrier class counts match to ≤0.2% (below),
@@ -311,7 +299,7 @@ bcfp side: `model_access_bt.sql` blocks BT on `GRADIENT_25 ∪ GRADIENT_30` (≥
 `ST_LocateAlong` Z-delta on `whse_basemapping.fwa_stream_networks_sp`, same
 `blue_line_key = watershed_key` mainstem filter, same island grouping, `min_length=0`.
 
-**2. FWA input.** Byte-identical between :5432 and :63333 (USKE 23458 /
+**2. FWA input.** Byte-identical between :5432 and the reference tunnel (USKE 23458 /
 9,436,876 m).
 
 **3. Gradient cutoff value.** BT ≥0.25 on both sides (link
@@ -340,7 +328,7 @@ PGPASSWORD=postgres psql -h localhost -p 5432 -U postgres -d fwapg -At -F',' \
   -c "SELECT blue_line_key, round(downstream_route_measure::numeric)
       FROM working_fina.gradient_barriers_raw WHERE gradient_class >= 2500" \
   | sort > /tmp/fina_link_ge25.sorted
-PGPASSWORD=postgres psql -h localhost -p 63333 -U newgraph -d bcfishpass -At -F',' \
+PGPASSWORD=postgres psql -h localhost -p <tunnel port> -U <reference user> -d bcfishpass -At -F',' \
   -c "SELECT blue_line_key, round(downstream_route_measure::numeric)
       FROM bcfishpass.gradient_barriers
       WHERE watershed_group_code='FINA' AND gradient_class >= 25" \
@@ -407,7 +395,7 @@ outcomes — but confirm link applies the same set bcfp does.
 
 ## Gotchas
 
-- **Cross-DB:** :5432 and :63333 are separate instances — no direct SQL join. Export
+- **Cross-DB:** :5432 and the reference tunnel are separate instances — no direct SQL join. Export
   CSV + `sort` + `comm`, or stage one side into the other. (`bcfishpass_ref` schema
   exists on :5432 but verify its vintage before trusting it as the reference.)
 - **`comm` needs lexically sorted input.** psql `ORDER BY blk, drm` sorts numerically;
@@ -419,7 +407,7 @@ outcomes — but confirm link applies the same set bcfp does.
   (25,30)`).
 - **#203 join discipline:** `id_segment` is NOT globally unique in the consolidated
   `fresh` persist; join on full PK `(id_segment, watershed_group_code)`.
-- **Tunnel cred:** `newgraph`/`postgres`, intermittent availability.
+- **Tunnel cred:** the reference user, intermittent availability.
 
 ---
 
