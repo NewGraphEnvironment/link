@@ -37,3 +37,7 @@ and anomaly alerts. No comments ask for anything (one claim comment).
   `all_storage_classes_128K`) both unchanged since the plan. Also present and bucket-wide:
   `abort-incomplete-multipart-7d`, `expired-object-delete-markers`.
 - No plan file moved on origin/main between the park (8e5facf) and the resume: the plan stood.
+- **The https version read is tested in CI** (`test-lnk_catalog.R`, no database): the versioned URL is
+  `<href>?versionId=a%2Bb%2Fc%3D`, read before the bare URL; the fallback's bytes must match the md5.
+  Mutations, 2026-11-28: dropping `URLencode()` fails the URL assert (1 failure); dropping the `tryCatch`
+  in `.lnk_part_fetch()` fails both cases (2 failures). `fake_response()` moved to `helper-http.R`.

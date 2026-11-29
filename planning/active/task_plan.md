@@ -66,7 +66,7 @@ Decisions made while planning, mechanism only:
 - [x] The same 30-day clause in the roxygen that promises a pinned read: `R/lnk_catalog.R` `@return`
       (`version_id`), `R/lnk_db_load.R` (the `version_id` sentence, lines 13-14), `R/lnk_downstream.R`
       (`version_id`, lines 41-42); `devtools::document()`
-- [ ] Test in `tests/testthat/test-lnk_catalog.R` (no DB, so it runs in CI; `test-lnk_db_load.R` skips
+- [x] Test in `tests/testthat/test-lnk_catalog.R` (no DB, so it runs in CI; `test-lnk_db_load.R` skips
       without Postgres): call `.lnk_part_fetch()` on a tempfile fixture part (real bytes and md5, an
       `https://` href, `version_id = "a+b/c="`, `cache_dir` a `withr::local_tempdir()`), with `GET`,
       `status_code` and `write_disk` mocked (`.package = "httr"`, `write_disk = function(path, overwrite)

@@ -77,3 +77,56 @@ test_that("a bare manifest filename resolves parts beside it", {
   cat <- lnk_catalog("manifest.json")
   expect_true(file.exists(cat$href))
 })
+
+# A pinned part read over https (#334): the version is named in the URL, and
+# a refused versioned read falls back to the current object, which must match
+# the manifest's md5. Runs with no database, so CI exercises it.
+local_https_part <- function(env = parent.frame()) {
+  dir <- withr::local_tempdir(.local_envir = env)
+  src <- file.path(dir, "fixture.parquet")
+  writeBin(as.raw(0:255), src)
+  list(src = src, part = data.frame(
+    key = "segment/config=cfgx/species=BT/part-100.parquet",
+    href = "https://fresh-bc.s3.amazonaws.com/habitat/fwa/v1/segment/config=cfgx/species=BT/part-100.parquet",
+    bytes = file.size(src), md5 = unname(tools::md5sum(src)),
+    version_id = "a+b/c=", stringsAsFactors = FALSE))
+}
+
+mock_https_get <- function(serve, env = parent.frame()) {
+  urls <- character(0)
+  local_mocked_bindings(
+    GET = function(url, path) {
+      urls <<- c(urls, url)
+      if (grepl("?versionId=", url, fixed = TRUE)) return(fake_response(404L))
+      file.copy(serve, path, overwrite = TRUE)
+      fake_response(200L)
+    },
+    write_disk = function(path, overwrite) path,
+    status_code = function(r) r$status_code,
+    .package = "httr", .env = env)
+  function() urls
+}
+
+test_that("a pinned https part names its version, then falls back to the current object", {
+  fx <- local_https_part()
+  urls <- mock_https_get(fx$src)
+  cache <- withr::local_tempdir()
+  expect_message(got <- link:::.lnk_part_fetch(fx$part, cache), "not readable")
+  href <- fx$part$href
+  expect_identical(urls(), c(paste0(href, "?versionId=a%2Bb%2Fc%3D"), href))
+  expect_identical(unname(tools::md5sum(got)), fx$part$md5)
+  expect_identical(got, file.path(cache, fx$part$key))
+})
+
+test_that("a fallback whose bytes differ from the manifest's is refused", {
+  fx <- local_https_part()
+  other <- withr::local_tempfile(fileext = ".parquet")
+  writeBin(as.raw(255:0), other)
+  urls <- mock_https_get(other)
+  cache <- withr::local_tempdir()
+  expect_error(
+    suppressMessages(link:::.lnk_part_fetch(fx$part, cache)),
+    "does not match")
+  expect_length(urls(), 2L)
+  expect_false(file.exists(file.path(cache, fx$part$key)))
+})
