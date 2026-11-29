@@ -71,23 +71,41 @@ test_that(".lnk_yaml_read() names the file in a parse error", {
 # name the parser gives it, so backtick quoting and escapes
 # (`` yaml::`read\x5fyaml` ``) resolve to the reader; a string literal counts
 # when its value is a reader's name (`get("read_yaml")`, `yaml::"read_yaml"`,
-# a raw string). Not caught, by design: comments, argument and formal names,
-# slots (`x@read_yaml`), R code held in a string and evaluated later
-# (`eval(str2lang("yaml::read_yaml(p)"))`), and a name or code assembled at
-# run time (`paste0("read", "_yaml")`, a file read in).
+# a raw string, a string used as an argument name). A string whose source
+# runs past about 1,000 bytes reaches the token list only as a
+# "[N chars quoted ...]" placeholder, so its value is read from the parse
+# tree instead: when any string in the tree is a reader's name, every
+# placeholder in the file is reported (a short one is already a hit, so this
+# adds no report to a clean file). Not caught, by design:
+# comments, symbol argument and formal names, slots (`x@read_yaml`), R code
+# held in a string and evaluated later (`eval(str2lang("yaml::read_yaml(p)"))`),
+# and a name or code assembled at run time (`paste0("read", "_yaml")`, a file
+# read in).
 yaml_reader_refs <- function(f) {
   banned <- c("read_yaml", "yaml.load_file")
-  pd <- utils::getParseData(parse(f, keep.source = TRUE))
+  exprs <- parse(f, keep.source = TRUE)
+  pd <- utils::getParseData(exprs)
   named <- pd$token %in% c("SYMBOL", "SYMBOL_FUNCTION_CALL", "STR_CONST")
-  # The parser's own reading of the token. A string of 1,000 characters or
-  # more appears as a "[N chars quoted ...]" placeholder, which fails to
-  # parse here and reads NA: it cannot be a reader's name.
   value <- rep(NA_character_, nrow(pd))
   value[named] <- vapply(pd$text[named], function(t) {
     v <- tryCatch(str2lang(t), error = function(e) NULL)
     if (is.character(v) || is.name(v)) as.character(v) else NA_character_
   }, "", USE.NAMES = FALSE)
   hit <- named & value %in% banned
+  # Every string constant in the parse tree, placeholders' values included.
+  tree_strings <- function(e) {
+    if (is.character(e)) return(e)
+    if (is.call(e) || is.pairlist(e) || is.expression(e) || is.list(e)) {
+      return(unlist(lapply(as.list(e), function(x) {
+        if (missing(x)) NULL else tree_strings(x)
+      })))
+    }
+    NULL
+  }
+  if (any(tree_strings(exprs) %in% banned)) {
+    hit <- hit | (pd$token == "STR_CONST" & is.na(value) &
+                    startsWith(pd$text, "["))
+  }
   sprintf("%s:%d %s", basename(f), pd$line1[hit], pd$text[hit])
 }
 
@@ -116,15 +134,23 @@ test_that("the R/ scan sees every way of naming a banned reader", {
     "m <- get(\"read_yaml\", asNamespace(\"yaml\"))",
     "n <- match.fun(r\"(yaml.load_file)\")",
     "u <- yaml::`read\\x5fyaml`('x')",
+    "w <- list(\"read_yaml\" = 1)",
+    paste0("y <- get(r\"", strrep("-", 600), "(read_yaml)", strrep("-", 600),
+           "\", asNamespace(\"yaml\"))"),
     "q <- eval(str2lang(\"yaml::read_yaml(p)\"))",
     "# read_yaml in a comment",
-    "e <- 'read_yaml in a sentence'"
+    "e <- 'read_yaml in a sentence'",
+    paste0("s <- '", strrep("a", 1200), "'")
   ), f)
-  expect_identical(yaml_reader_refs(f),
-                   sprintf("%s:%d %s", basename(f), 1:9,
+  refs <- yaml_reader_refs(f)
+  # The raw string's source runs past the token buffer: it, and the file's
+  # other long string, are reported as placeholders on lines 11 and 15.
+  expect_length(grep("^[^:]+:(11|15) \\[[0-9]+ chars quoted", refs), 2L)
+  expect_identical(refs[!grepl("chars quoted", refs, fixed = TRUE)],
+                   sprintf("%s:%d %s", basename(f), 1:10,
                            c("read_yaml", "read_yaml", "yaml.load_file",
                              "`read_yaml`", "\"read_yaml\"",
                              "'yaml.load_file'", "\"read_yaml\"",
                              "r\"(yaml.load_file)\"",
-                             "`read\\x5fyaml`")))
+                             "`read\\x5fyaml`", "\"read_yaml\"")))
 })
