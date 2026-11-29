@@ -40,22 +40,22 @@ No plan gate in this pane: this park was dispatched by a running coordinator, an
 
 ## Phase 3: Verify the persisted placement
 
-- [ ] `data-raw/study_area_verify.sql`: `-v pscis_from=` (default `0.96.0`) and the three checks in "Decided at the gate", printing how many groups were judged; a schema with no `pscis` table is noted, not raised.
-- [ ] `data-raw/study_area_verify_negative.sh`: `PSCIS_FROM` like `HOLDER_FROM` (proof builds pass `0.0.0`); SETUP copies `pscis` and skips the new cases when the source schema has none; one case each that must fail (a deleted placement row, a moved measure, one assessment copied into a second group) and the clean case that must pass. Restore each defect and watch it go red.
+- [x] `data-raw/study_area_verify.sql`: `-v pscis_from=` (default `0.96.0`) and the three checks in "Decided at the gate", printing how many groups were judged; a schema with no `pscis` table is noted, not raised.
+- [x] `data-raw/study_area_verify_negative.sh`: `PSCIS_FROM` like `HOLDER_FROM` (proof builds pass `0.0.0`); SETUP copies `pscis` and skips the new cases when the source schema has none; one case each that must fail (a deleted placement row, a moved measure, one assessment copied into a second group) and the clean case that must pass. Restore each defect and watch it go red.
 
 ## Phase 4: Prove it on three groups
 
-- [ ] On this host's local fwapg, model ADMS, BULK (1,398 xref rows by modelled crossing, 105 by line) and ATNA (a both-ids xref row, and a placement from another group's CSV row) under `default` into two scratch schemas: one from a worktree at `origin/main`, one from this branch at a committed, clean tree. One build at a time, the groups in the same order in both, since both use `working_<wsg>`; no other session building these groups.
-- [ ] Each build with `LNK_RUN_UID` and `LNK_RUN_LABEL` set and the drivers' statement timeout, then `wsg_recompute_one.R` per group, so `study_area_verify.sql` finds the run and its recompute.
-- [ ] Right after each branch build, compare the persisted `pscis` with that group's working `pscis` (before the next build overwrites it): equal rows.
-- [ ] Every persisted table but the new one digests identical between the two schemas (`data-raw/logs/snap_tie_478/compare_builds.R` as the template: `log*` tables and run-stamp columns out); every `xref` row's `stream_crossing_id` is in the bundle's xref CSV and no `snap` row's is; `study_area_verify.sql` passes on the branch schema with `-v pscis_from=0.0.0`, `expected_n=3` and the run's `run_uid`, and prints three groups judged.
-- [ ] Record it in `data-raw/logs/pscis_persist_529/` (scripts, CSVs, a README with the stamps).
+- [x] On this host's local fwapg, model ADMS, BULK (1,398 xref rows by modelled crossing, 105 by line) and ATNA (a both-ids xref row, and a placement from another group's CSV row) under `default` into two scratch schemas: one from a worktree at `origin/main`, one from this branch at a committed, clean tree. One build at a time, the groups in the same order in both, since both use `working_<wsg>`; no other session building these groups.
+- [x] Each build with `LNK_RUN_UID` and `LNK_RUN_LABEL` set and the drivers' statement timeout, then `wsg_recompute_one.R` per group, so `study_area_verify.sql` finds the run and its recompute.
+- [x] Right after each branch build, compare the persisted `pscis` with that group's working `pscis` (before the next build overwrites it): equal rows.
+- [x] Every persisted table but the new one digests identical between the two schemas (`data-raw/logs/snap_tie_478/compare_builds.R` as the template: `log*` tables and run-stamp columns out); every `xref` row's `stream_crossing_id` is in the bundle's xref CSV and no `snap` row's is; `study_area_verify.sql` passes on the branch schema with `-v pscis_from=0.0.0`, `expected_n=3` and the run's `run_uid`, and prints three groups judged.
+- [x] Record it in `data-raw/logs/pscis_persist_529/` (scripts, CSVs, a README with the stamps).
 
 ## Phase 5: Documentation and release notes
 
-- [ ] RUNBOOK: the PSCIS pick paragraph says where the placement is persisted, what `match_source` means, that xref rows carry no scores and can land in another group than their CSV row; the consolidate core list gains it with the old-source caveat; §7 says an old variants base persists `match_source` NULL.
-- [ ] NEWS bullet under the development heading; no version change (the PR body carries `Bump: minor` and says the merge must tag 0.96.0, the verify's default `pscis_from`).
-- [ ] CLAUDE.md status block for the move (what landed, what is owed, facts not worth re-deriving).
+- [x] RUNBOOK: the PSCIS pick paragraph says where the placement is persisted, what `match_source` means, that xref rows carry no scores and can land in another group than their CSV row; the consolidate core list gains it with the old-source caveat; §7 says an old variants base persists `match_source` NULL.
+- [x] NEWS bullet under the development heading; no version change (the PR body carries `Bump: minor` and says the merge must tag 0.96.0, the verify's default `pscis_from`).
+- [x] CLAUDE.md status block for the move (what landed, what is owed, facts not worth re-deriving).
 
 ## Owed at the end (reported, done after merge)
 

@@ -54,3 +54,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-11-29 (resume)
+
+- Resumed: nothing on the plan's files moved on main; the owner answered all three open decisions "a" in #532's body (recorded under the decisions). Members check: `FREE #529`.
+- Phase 1, 2026-11-29: `match_source` on the working table, live test (`3a061e49`).
+- Phase 2, 2026-11-29: `<schema>.pscis` persisted, core lists (`a3233829`, `8972cf25`).
+- Phase 3, 2026-11-29: verify checks and negative cases 6q-6t (`0fcfaeba`).
+- Phase 4, 2026-11-29: ATNA, ADMS, BULK at main and branch on fresh 0.56.0 from a scratch library; 42/42 digests identical, persisted equals working, verify judges 3 groups, each new check proved by its own mutant. `data-raw/logs/pscis_persist_529/`.
+- Phase 5, 2026-11-29: RUNBOOK, NEWS, CLAUDE.md.
+- Next: full suite, check, `/code-check branch`, archive, PR.

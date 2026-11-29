@@ -34,6 +34,12 @@ Keep `<schema>.pscis` (or a `crossings_pscis` beside `barriers_pscis_unified`) i
 - No table named `pscis` or `crossings_pscis` exists in `fresh`, `fresh_default`, `fresh_default_minimal` or the scratch persist schemas on the local fwapg.
 - The knowledge check (closed, outcome in its PR) reads a placement that "reproduces link 0.78.2's PSCIS match", the published build's; whether it reads the database or the export decides whether the export must carry the table (Open decision 3).
 
+## Measured at the proof (2026-11-29)
+
+- The shared R library held fresh 0.57.0 (installed 2026-11-25) against the 0.56.0 pin, and link#533 (fresh 0.57.0) was working on the same machine, so the proof read 0.56.0 from a scratch library.
+- Placement shares: ATNA 2 snap / 2 xref, ADMS 69 / 0, BULK 102 / 1,462. ATNA holds 203324 (both ids) and 203322 (CSV row under BELA).
+- The negative harness exits 1 on a one-host run for 6a and 6c by design (skips counted as failures); every other case answered right.
+
 ## Errors Encountered
 
 | Error | Resolution |

@@ -1,0 +1,98 @@
+
+=== run under verification ===
+  run_uid   |       run_label       | n_attempted | n_completed | n_hosts |   bcfp_reference    | bcfp_pin_source |            started            |           finished            
+------------+-----------------------+-------------+-------------+---------+---------------------+-----------------+-------------------------------+-------------------------------
+ 529_branch | 529_branch_model_BULK |           3 |           3 |       1 | v0.7.15-51-g3bd2824 | ledger          | 2026-11-29 19:18:49.128433+00 | 2026-11-29 19:34:55.887908+00
+(1 row)
+
+ scope_assertion 
+-----------------
+ expected_n = 3
+(1 row)
+
+
+=== 1. Provenance per host ===
+ host | n_wsg | has_link_sha | has_fresh_sha | has_fwapg_sha | has_obs_version | n_finished | has_bcfp_version | n_dirty | n_dirty_unknown |          first_done           |           last_done           
+------+-------+--------------+---------------+---------------+-----------------+------------+------------------+---------+-----------------+-------------------------------+-------------------------------
+ m4   |     3 |            3 |             3 |             3 |               3 |          3 |                3 |       0 |               0 | 2026-11-29 19:21:26.060306+00 | 2026-11-29 19:34:55.887908+00
+(1 row)
+
+
+=== 1b. Provenance verdict (per host) ===
+ host |                         verdict                         
+------+---------------------------------------------------------
+ m4   | NOTE: fresh_dirty NULL -- provenance unknown, not clean
+(1 row)
+
+
+=== 1c. Started but never finished (must be empty, or every row superseded) ===
+ host | watershed_group_code | date_start | notes | superseded 
+------+----------------------+------------+-------+------------
+(0 rows)
+
+
+=== 2. The distinct SHAs -- all hosts must agree ===
+                 link_sha                 |                fresh_sha                 |                fwapg_sha                 | bcfp_model_version  |    bcfp_date_completed    
+------------------------------------------+------------------------------------------+------------------------------------------+---------------------+---------------------------
+ 0fcfaeba3056f80f1df24cd235d458127484534c | 7566f85013d94d4a59a045bd5a857acf975f27b9 | 9d1ed83bb53a75f66214087568bcbec99b8bf8ce | v0.7.15-51-g3bd2824 | 2026-10-28T04:44:44+00:00
+(1 row)
+
+
+=== 2b. Inputs every host must agree on (must be one row) ===
+ n_distinct_input_sets | verdict 
+-----------------------+---------
+                     1 | OK
+(1 row)
+
+
+=== 2c. Loaded inputs every host must agree on (link#451) ===
+           table_name            | n_versions | n_no_version | n_md5 | n_no_md5 |                           verdict                            
+---------------------------------+------------+--------------+-------+----------+--------------------------------------------------------------
+ bcfishobs.observations          |          1 |            0 |     0 |        3 | OK
+ cabd.dams                       |          0 |            3 |     0 |        3 | NOTE: some rows carry no content md5 (loads before link#465)
+ fresh.modelled_stream_crossings |          1 |            0 |     0 |        3 | OK
+ whse_fish.pscis_assessment_svw  |          0 |            3 |     0 |        3 | NOTE: some rows carry no content md5 (loads before link#465)
+(4 rows)
+
+
+=== 3. Coverage: every WSG of this run has streams rows ===
+ wsg  | n_segments 
+------+------------
+ ADMS |      15781
+ ATNA |      19669
+ BULK |      42530
+(3 rows)
+
+
+=== 4. Modelled vs recomputed -- the difference, per WSG ===
+ wsg  | modelled | recomputed |          model_done           |        recompute_done         | state 
+------+----------+------------+-------------------------------+-------------------------------+-------
+ ADMS | t        | t          | 2026-11-29 19:24:51.148756+00 | 2026-11-29 19:35:20.947363+00 | ok
+ ATNA | t        | t          | 2026-11-29 19:21:26.060306+00 | 2026-11-29 19:35:08.992157+00 | ok
+ BULK | t        | t          | 2026-11-29 19:34:55.887908+00 | 2026-11-29 19:35:47.972313+00 | ok
+(3 rows)
+
+
+=== 5. Whole-schema picture: the mixture this run leaves behind ===
+ wsg_in_streams 
+----------------
+              3
+(1 row)
+
+ wsg_with_any_log 
+------------------
+                3
+(1 row)
+
+ runs_ever_labelled 
+--------------------
+                  1
+(1 row)
+
+
+=== 6. ASSERTIONS (raise, so this script can actually fail) ===
+psql:data-raw/study_area_verify.sql:1021: NOTICE:  one holder per position (link#386): judged 3 group(s) built at 0.93.0 or later
+psql:data-raw/study_area_verify.sql:1021: NOTICE:  PSCIS placement (link#529): judged 3 group(s) built at 0.0.0 or later
+psql:data-raw/study_area_verify.sql:1021: NOTICE:  PASS: run 529_branch -- 3 WSG(s), all modelled, recomputed, settled, segmented and provenanced
+
+=== verify: OK ===
