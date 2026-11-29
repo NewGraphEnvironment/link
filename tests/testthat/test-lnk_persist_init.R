@@ -102,8 +102,14 @@ test_that("lnk_persist_init creates schema + streams + per-species habitat table
   # Where link placed each PSCIS assessment (link#529): one row per
   # assessment per group, with whether the snap or the xref placed it.
   expect_match(joined, "CREATE TABLE IF NOT EXISTS fresh\\.pscis \\(")
-  expect_match(joined,
-               "stream_crossing_id integer NOT NULL,\\s+watershed_group_code varchar\\(4\\) NOT NULL,\\s+linear_feature_id bigint,\\s+blue_line_key integer,\\s+downstream_route_measure double precision,\\s+distance_to_stream double precision,\\s+modelled_crossing_id integer,\\s+name_score integer,\\s+width_order_score integer,\\s+match_source text,\\s+PRIMARY KEY \\(stream_crossing_id, watershed_group_code\\)")
+  expect_match(joined, paste0(
+    "stream_crossing_id integer NOT NULL,\\s+",
+    "watershed_group_code varchar\\(4\\) NOT NULL,\\s+",
+    "linear_feature_id bigint,\\s+blue_line_key integer,\\s+",
+    "downstream_route_measure double precision,\\s+",
+    "distance_to_stream double precision,\\s+modelled_crossing_id integer,\\s+",
+    "name_score integer,\\s+width_order_score integer,\\s+match_source text,\\s+",
+    "PRIMARY KEY \\(stream_crossing_id, watershed_group_code\\)"))
   expect_match(joined,
                "CREATE INDEX IF NOT EXISTS pscis_wsg_idx ON fresh\\.pscis \\(watershed_group_code\\)")
 })
