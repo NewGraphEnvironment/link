@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.96.0
 
 **Where link placed each PSCIS assessment is kept in the persist schema** ([#529](https://github.com/NewGraphEnvironment/link/issues/529), backlog move 20, [#532](https://github.com/NewGraphEnvironment/link/issues/532)). A reader joining PSCIS fields to segments now reads link's own placement instead of reproducing `.lnk_pipeline_pscis_build()`'s match. No existing persisted table, token or `config_hash` moves (proof: `data-raw/logs/pscis_persist_529/`).
 
