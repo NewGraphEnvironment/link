@@ -94,9 +94,9 @@ yaml_reader_refs <- function(f) {
   hit <- named & value %in% banned
   # Every string the parse tree holds, placeholders' values included: string
   # constants, a call's argument names (where `c("x" = 1)` keeps "x"), and
-  # symbols, since the parser turns a string into a name after `::`, `$`, `@`,
-  # at a call's head and on the left of `<-`. A reader-named symbol is already
-  # a token hit, so collecting symbols adds no report to a clean file.
+  # symbols, since the parser turns a string at a call's head (`"f"(x)`) into a
+  # name. A reader-named symbol is already a token hit, so collecting symbols
+  # adds no report to a clean file.
   tree_strings <- function(e) {
     if (is.character(e)) return(e)
     if (is.name(e)) return(as.character(e))
