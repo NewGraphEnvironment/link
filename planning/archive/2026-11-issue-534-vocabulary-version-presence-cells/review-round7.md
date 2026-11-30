@@ -1,0 +1,26 @@
+# Review round 7: merge 31cf7a66 (origin/main 0.97.0 into #534), code interactions
+
+## Checklist read
+
+- code-check.md: the prose of all 14 H3s under `## Mechanisms` (evidence tables skimmed, not read row by row); 24 of 38 headings not read (the stand-alone rules, none matching a pattern in this code).
+- code-check-r.md: "A `data-raw/` script must load the source tree, not the installed package"; "`system2(stdout = TRUE)` warns on a non-zero exit instead of raising, …"; "`load_all()` refuses an installed dependency below the `Imports:` floor, …"; "`strsplit()` drops a trailing empty field, …"; "Under `R CMD check`, tests run from a temp dir against the INSTALLED package". 129 of 134 not read.
+- code-check-shell.md: 0 of 75 read (no shell in the code under review).
+- code-check-spatial.md: 0 of 99 read (no spatial code).
+
+index, diff and changed files read from file.
+
+## What was walked
+
+- **Main's YAML scan** (`tests/testthat/test-yaml_locale.R`, `yaml_reader_refs()`): it scans `R/` only, via `tools::list_files_with_type(..., "code")`. The branch's only `R/` change, `R/lnk_vocabulary.R`, names no `read_yaml` / `yaml.load_file` symbol or string (the new `.lnk_vocabulary_fill()` reads with `readBin()` and `.lnk_vocabulary_read_path()`'s `read.csv()`). `data-raw/vocabulary_version_fill.R` and the branch's tests are outside the scan. The scan's C-locale tests call `lnk_config()` and `lnk_vocabulary_resolve()`; the branch's new reader check reads only the ASCII `introduced` / `retired` columns, and `vocabulary.csv` is unchanged on the branch (0 `next` cells in the merged tree). No hit.
+- **Pre-run gate map**: the branch's files under `PRETEST_LINK_PATHS` are `R/lnk_vocabulary.R` (mapped `any`, `pretest_inputs.csv` row 16) and `inst/extdata/configs/default/wsg_species_presence_review.csv` (mapped `none`, row 124). `data-raw/vocabulary_version_fill.R` is outside `PRETEST_LINK_PATHS` (`data-raw/pretest.R:109`), so the gate never sees it; `test-pretest.R`'s "every file in R/ matches a row" and "every file under inst/extdata … matches a row" both pass on the merged tree. Main's two new rows (deleted `R/lnk_(score|source|thresholds).R`, `thresholds_default.csv`) touch nothing the branch changed.
+- **Enumerating tests**: `test-pretest.R`, `test-dictionaries.R`, `test-lnk_vocabulary.R`, `test-lnk_csv_sync.R`, `test-lnk_log.R`, `test-lnk_presence.R`, `test-lnk_habitat_validate.R`; `test-driver_config.R` names its scripts rather than enumerating `data-raw/`. The branch adds no export, NAMESPACE entry or Rd page (only `man/lnk_vocabulary_read.Rd` text), and neither side changed `.Rbuildignore` or NAMESPACE.
+- **DESCRIPTION**: merged Imports/Remotes/Version are main's (0.97.0, fresh >= 0.57.0). The branch's code uses base R only; its tests use `withr`, `tools`, `utils`, all declared.
+- **Ceiling and append-only tests**: the highest version in the merged `vocabulary.csv` is 0.93.0, below 0.97.0; the merged table equals origin/main's (`31cf7a66^2` is `origin/main`), so the append-only test returns `character(0)`.
+- **Fill script at the next release**: `v0.97.0` is tagged. Called with `0.97.0` it refuses (NEWS.md's first heading is `# link (development version)` before the bump; after a bump DESCRIPTION reads 0.98.0; and the tag check refuses `v0.97.0` in any case). Called with `0.98.0` after `/gh-pr-merge` writes `Version: 0.98.0` and `# link 0.98.0`, all three checks pass. In the skill's release worktree (`git worktree add --detach "$REL" origin/main`, under `$TMPDIR`), the relative `DESCRIPTION` / `NEWS.md` / `inst/extdata/vocabulary.csv` paths resolve from the worktree root, `git tag -l` reads the shared refs, and `pkgload::load_all()` loads the worktree's source (helpers define functions only, no top-level side effects).
+
+## Findings
+
+- **[severity: fragile]** data-raw/vocabulary_version_fill.R:56 — the fill loads the whole package with `pkgload::load_all(quiet = TRUE)` to reach two internals (`.lnk_vocabulary_fill()`, `.lnk_vocabulary_read_path()`), so it inherits every `Imports:` floor. The merge brings main's `fresh (>= 0.57.0)` floor, and both CLAUDE.md's #533 status ("Owed: fresh 0.57.0 … into each host's shared library … `load_all()` refuses 0.56.0") and NEWS.md:15 say hosts are not all upgraded. On a host still at fresh 0.56.0, the release step the branch's convention adds (CLAUDE.md "A vocabulary row names its release `next`", run at `/gh-pr-merge` step 7) stops in `load_imports()` before filling anything, mid-release, after DESCRIPTION and NEWS.md are bumped in the release worktree. It fails loud and leaves nothing committed, so it is recoverable, and it does not fire on the review host, which has fresh 0.57.0 installed. But every future floor bump re-arms it for a script that needs no dependency: a release made from a host behind on fresh cannot fill `next`. Either source `R/lnk_vocabulary.R` alone (it uses base R only) or say in the script header and the convention that the release host must satisfy DESCRIPTION's floors.
+  - **Rule:** code-check-r.md "`load_all()` refuses an installed dependency below the `Imports:` floor, so measure old-against-new from a frozen worktree"
+
+No other interaction found: nothing on either side trips a scan, map or enumeration the other side added.

@@ -2,7 +2,7 @@
 
 mode: branch
 ended: enumeration
-rounds: 4
+rounds: 7
 inside-fix: yes
-reviewed: 4521a5b290bf6dc69a26618dd52dd0073de3607f
-set: the 67 checks and claims the diff adds or changes (36 guards and checks, 31 claims)
+reviewed: 31cf7a661c8818d1402c4035f4ef0a4a12b02cec
+set: the 32 lines the merge of origin/main (0.97.0) changes against the branch in NEWS.md, CLAUDE.md and planning/backlog.md, each traced to one parent (rounds 5 and 6)
