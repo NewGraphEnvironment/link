@@ -71,3 +71,14 @@ mandate; the merge stays with me.
 - Phase 3: McPhail and Carveth (1993) and the generalized range layer read; the owner confirmed all six cells as written (CRYL RB kept absent over the proposed add). Filed #542 for a link-owned observations table. Six tracker rows decided; research and evidence written.
 - Phase 4 not needed: no cell or species moved, so no `acc` row.
 - Next: full suite, R CMD check, lintr, `/code-check branch`, archive, PR.
+
+## Review, 2026-11-29 to 30 (`/code-check branch`)
+
+| Round | Findings | Fixed | Inside previous fix? |
+|---|---|---|---|
+| 1 | 3 (append-only check let a hand-written version pass; shipped-table fill test could not fail; evidence README named the wrong source) | 3 (`7f506f64`) | — |
+| 2 | 1 (tag check grepped whole lines) | 1 (`7613a177`) | no |
+| 3 | 2 (tag check read a failed `git show` as 0; a release fill voids a gate record, undocumented) | 2 (`02472e6d`) | yes (round 2's check) |
+| 4 | enumeration of 67 members (36 checks, 31 claims): 1 off its source (the fill script took an already-tagged version) | 1 (`dc7b2e6f`) | no |
+
+Ended by enumeration. main merged twice (0.95.2, 0.96.0); NEWS and CLAUDE.md conflicts were two new blocks each, both kept. `R CMD check` (tests included) at both merged heads, the last `4521a5b2`: 0 errors, 0 warnings, the same 3 notes on files this branch does not touch.
