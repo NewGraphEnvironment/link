@@ -28,11 +28,17 @@
 #' decode. Consumers read this table (or `inst/extdata/vocabulary.csv` at a
 #' release tag) rather than copying it.
 #'
+#' A row added or retired on a branch names the release it ships in as
+#' `next`: the merge cuts the version, and the release writes it into every
+#' `next` before tagging (`data-raw/vocabulary_version_fill.R`), so a release
+#' tag holds versions only.
+#'
 #' @return A data frame, one row per token, with columns `token`, `axis`
 #'   (`cut`, `acc`, `grad` or `flow`), `definition` (prose), `spec` (the
 #'   canonical string or digest [lnk_vocabulary_resolve()] matches),
-#'   `introduced` (the link version that added it) and `retired` (the link
-#'   version that retired it, `NA` while live).
+#'   `introduced` (the link version that added it, or `next` before its
+#'   release) and `retired` (the link version that retired it, `next` before
+#'   that release, `NA` while live).
 #'
 #' @family vocabulary
 #' @export
@@ -65,7 +71,72 @@ lnk_vocabulary_read <- function() {
            paste(bad, collapse = ", "), call. = FALSE)
     }
   }
+  # Any non-NA `retired` retires its token in the resolver, so a typo there
+  # would retire one silently: both columns take a version or `next` (#523).
+  for (col in c("introduced", "retired")) {
+    x <- v[[col]]
+    bad <- which(!is.na(x) & !.lnk_vocabulary_version_ok(x, next_ok = TRUE))
+    if (length(bad) > 0L) {
+      stop("vocabulary.csv: ", col, " must be a version (x.y.z) or next; ",
+           "row(s) ", paste(bad, collapse = ", "), " hold ",
+           paste0("'", x[bad], "'", collapse = ", "), call. = FALSE)
+    }
+  }
   v
+}
+
+.lnk_vocabulary_version_ok <- function(x, next_ok = FALSE) {
+  grepl("^[0-9]+\\.[0-9]+\\.[0-9]+$", x) | (next_ok & x == "next")
+}
+
+# Write `version` into every `next` in the `introduced` and `retired` columns
+# of the vocabulary file at `path`, keeping each cell's quoting and the file's
+# line endings (#523). The release runs it once the version is cut
+# (`data-raw/vocabulary_version_fill.R`). Only the last two fields of a line
+# are rewritten, and the file is re-read afterwards: every other cell must be
+# unchanged and no `next` left, or nothing is written. Returns the number of
+# cells filled; with none the file is not touched.
+.lnk_vocabulary_fill <- function(path, version) {
+  ok <- is.character(version) && length(version) == 1L && !is.na(version) &&
+    .lnk_vocabulary_version_ok(version)
+  if (!ok) {
+    stop("the version to fill must be one string x.y.z; got ",
+         paste(format(version), collapse = ", "), call. = FALSE)
+  }
+  before <- .lnk_vocabulary_read_path(path)
+  is_next <- function(x) !is.na(x) & x == "next"
+  n <- sum(is_next(before$introduced)) + sum(is_next(before$retired))
+  if (n == 0L) return(0L)
+  txt <- rawToChar(readBin(path, "raw", file.size(path)))
+  ends_nl <- endsWith(txt, "\n")
+  lines <- strsplit(txt, "\n", fixed = TRUE)[[1]]
+  fill <- function(f) {
+    ifelse(f == "\"next\"", paste0("\"", version, "\""),
+           ifelse(f == "next", version, f))
+  }
+  pat <- "^(.*,)(\"[^\"]*\"|[^,\"]*),(\"[^\"]*\"|[^,\"]*)(\r?)$"
+  hit <- grepl(pat, lines, perl = TRUE, useBytes = TRUE)
+  parts <- regmatches(lines[hit],
+                      regexec(pat, lines[hit], perl = TRUE, useBytes = TRUE))
+  lines[hit] <- vapply(parts, function(p) {
+    paste0(p[2], fill(p[3]), ",", fill(p[4]), p[5])
+  }, character(1))
+  out <- paste(lines, collapse = "\n")
+  if (ends_nl) out <- paste0(out, "\n")
+  tmp <- tempfile(fileext = ".csv")
+  on.exit(unlink(tmp), add = TRUE)
+  writeBin(charToRaw(out), tmp)
+  after <- .lnk_vocabulary_read_path(tmp)
+  want <- before
+  want$introduced[is_next(want$introduced)] <- version
+  want$retired[is_next(want$retired)] <- version
+  if (!identical(after, want)) {
+    stop("vocabulary fill: re-reading the filled file did not give the ",
+         "table with only its next cells filled; ", path, " is unchanged",
+         call. = FALSE)
+  }
+  writeBin(charToRaw(out), path)
+  n
 }
 
 #' Name a config's output in the vocabulary

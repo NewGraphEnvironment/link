@@ -1,0 +1,36 @@
+"wsg","name","rb_cell","Core","Exotic","Peripheral"
+"BEAV","Beaver River","",0,1,0
+"BLUR","Blue River","",0,1,0
+"COAL","Coal River","",0,1,0
+"CRYL","Cry Lake","",0,1,0
+"DEAL","Dease Lake","",0,0.99,0
+"DEAR","Dease River","",0,1,0
+"DUNE","Dunedin River","t",0,1,0
+"FONT","Fontas River","",0,1,0
+"FROG","Frog River","",0,1,0
+"GATA","Gataga River","",0,1,0
+"KAHN","Kahntah River","",0,1,0
+"LFRT","Lower Fort Nelson River","t",0,1,0
+"LIAR","Liard River","t",0,1,0
+"LKEC","Lower Kechika River","",0,1,0
+"LMUS","Lower Muskwa River","t",0,1,0
+"LPET","Lower Petitot River","",0,1,0
+"LPRO","Lower Prophet River","t",0,1,0
+"LRAN","Little Rancheria River","",0,1,0
+"LSIK","Lower Sikanni Chief River","",0.01,0.99,0
+"MDEA","Middle Dease River","t",0,1,0
+"MFRT","Middle Fort Nelson River","",0,1,0
+"MMUS","Middle Muskwa River","t",0,1,0
+"MPRO","Middle Prophet River","t",0,1,0
+"SAHD","Sahdoanah Creek","",0,1,0
+"SAHT","Sahtaneh River","",0,1,0
+"TOAD","Toad River","",0,1,0
+"TSEA","Tsea River","",0,1,0
+"TURN","Turnagain River","t",0,1,0
+"UFRT","Upper Fort Nelson River","",0,1,0
+"UKEC","Upper Kechika River","t",0,1,0
+"ULRD","Upper Liard River","t",0,1,0
+"UMUS","Upper Muskwa River","t",0,1,0
+"UPET","Upper Petitot River","t",0,1,0
+"UPRO","Upper Prophet River","t",0,1,0
+"USIK","Upper Sikanni Chief River","t",0,1,0
