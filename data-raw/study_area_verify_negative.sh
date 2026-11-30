@@ -29,6 +29,10 @@
 #   6m. one holder judged (groups at HOLDER_FROM)    -> expect PASS (link#386)
 #   6n.  ... a second judged group holds a gradient row -> expect FAIL
 #   6o.  ... an override beside no natural barrier of its own -> expect FAIL
+#   6q. PSCIS placement judged (groups at PSCIS_FROM) -> expect PASS (link#529)
+#   6r.  ... a PSCIS barrier's placement row deleted  -> expect FAIL
+#   6s.  ... a placement row's measure moved          -> expect FAIL
+#   6t.  ... one assessment placed in a second group  -> expect FAIL
 #
 # Nothing durable is mutated: every case runs against a SCRATCH SCHEMA holding a
 # copy of the run's rows, so the real persist is never touched at all. Not a
@@ -42,6 +46,9 @@
 # 0.93.0) is the link version from which the one-holder check judges a group
 # (study_area_verify.sql's -v holder_from); a proof build made before the
 # release passes HOLDER_FROM=0.0.0.
+# PSCIS_FROM (default 0.96.0) is the same for the PSCIS placement checks
+# (-v pscis_from); a proof build made before the release passes
+# PSCIS_FROM=0.0.0.
 
 set -euo pipefail
 
@@ -797,6 +804,138 @@ SQL
 DROP TABLE ${SCRATCH}.barriers;
 DROP TABLE ${SCRATCH}.barrier_overrides;
 DROP TABLE ${SCRATCH}.barrier_override_evidence;
+SQL
+fi
+
+# --- 6q/6r/6s/6t. where link placed each PSCIS assessment (link#529) -------
+# The run's pscis rows and its PSCIS barriers are copied for the groups the
+# check judges: each group's newest finished build of the run at PSCIS_FROM or
+# later. A source schema with no pscis table, or a run with no such group, is
+# skipped (reported, not counted). 6q must PASS and must say it judged at least
+# one group; 6r (a PSCIS barrier's placement row deleted), 6s (a placement's
+# measure moved off its barrier's) and 6t (one assessment placed in a second
+# judged group) must each FAIL on their own check.
+PSCIS_FROM="${PSCIS_FROM:-0.96.0}"
+case "$PSCIS_FROM" in
+  [0-9]*.[0-9]*.[0-9]*) ;;
+  *) echo "FATAL: PSCIS_FROM must be a version a.b.c (got '$PSCIS_FROM')" >&2; exit 1 ;;
+esac
+PJUDGED="SELECT watershed_group_code FROM (
+           SELECT DISTINCT ON (watershed_group_code) watershed_group_code, link_version
+             FROM ${SCRATCH}.log WHERE date_end IS NOT NULL
+            ORDER BY watershed_group_code, date_end DESC) l
+          WHERE (string_to_array(link_version, '.'))[1:3]::int[]
+                >= (string_to_array('${PSCIS_FROM}', '.'))[1:3]::int[]"
+HAS_PSCIS=$("${PSQL[@]}" -c "SELECT to_regclass('${SRC_SCHEMA}.pscis') IS NOT NULL")
+N_PJ=$("${PSQL[@]}" -c "SELECT count(*) FROM (${PJUDGED}) j")
+if [ "$HAS_PSCIS" != "t" ]; then
+  echo "  ⊘ 6q-6t. SKIPPED: ${SRC_SCHEMA} has no pscis table (built before link#529)."
+elif [ "$N_PJ" = "0" ]; then
+  echo "  ⊘ 6q-6t. SKIPPED: no group of run $RUN_UID was built at $PSCIS_FROM or"
+  echo "       later; the check leaves it unjudged (not counted)."
+else
+  # Only PSCIS barriers: the one-holder check then reads no gradient row and
+  # no override, so only the placement checks can fail the run.
+  "${PSQL[@]}" >/dev/null <<SQL
+CREATE TABLE ${SCRATCH}.barriers AS
+  SELECT * FROM ${SRC_SCHEMA}.barriers
+   WHERE barrier_source = 'PSCIS' AND watershed_group_code IN (${PJUDGED});
+CREATE TABLE ${SCRATCH}.pscis AS
+  SELECT * FROM ${SRC_SCHEMA}.pscis
+   WHERE watershed_group_code IN (${PJUDGED});
+SQL
+  if run_verify -v expected_n="$N_WSG" -v pscis_from="$PSCIS_FROM" &&
+     grep -Eq "PSCIS placement \(link#529\): judged [1-9][0-9]* group" "$VERIFY_LOG"; then
+    echo "  ✓ 6q. PSCIS placement judged ($N_PJ group(s)) -> PASS (as expected)"
+  else
+    echo "  ✗ 6q. PSCIS placement judged  -> FAILED or judged nothing, but should have passed."
+    show_verify
+    fails=$((fails + 1))
+  fi
+  P_ROW=$("${PSQL[@]}" -c "SELECT p.stream_crossing_id || '|' || p.watershed_group_code
+                             FROM ${SCRATCH}.pscis p
+                             JOIN ${SCRATCH}.barriers b
+                               ON b.watershed_group_code = p.watershed_group_code
+                              AND b.id_barrier = p.stream_crossing_id::text
+                            ORDER BY 1 LIMIT 1")
+  if [ -z "$P_ROW" ]; then
+    echo "  ⊘ 6r-6s. SKIPPED: no PSCIS barrier in a judged group."
+    fails=$((fails + 1))
+  else
+    IFS='|' read -r P_ID P_W <<< "$P_ROW"
+    "${PSQL[@]}" >/dev/null <<SQL
+CREATE TABLE ${SCRATCH}.pscis_held AS
+  SELECT * FROM ${SCRATCH}.pscis
+   WHERE stream_crossing_id = ${P_ID} AND watershed_group_code = '${P_W}';
+DELETE FROM ${SCRATCH}.pscis
+ WHERE stream_crossing_id = ${P_ID} AND watershed_group_code = '${P_W}';
+SQL
+    if run_verify -v expected_n="$N_WSG" -v pscis_from="$PSCIS_FROM"; then
+      echo "  ✗ 6r. $P_W PSCIS $P_ID placement deleted -> PASSED, but should have FAILED."
+      show_verify
+      fails=$((fails + 1))
+    elif grep -q "with no placement row" "$VERIFY_LOG"; then
+      echo "  ✓ 6r. $P_W PSCIS $P_ID placement deleted -> FAIL (as expected)"
+    else
+      echo "  ✗ 6r. $P_W PSCIS $P_ID placement deleted -> FAILED, but on another check."
+      show_verify
+      fails=$((fails + 1))
+    fi
+    "${PSQL[@]}" >/dev/null <<SQL
+INSERT INTO ${SCRATCH}.pscis SELECT * FROM ${SCRATCH}.pscis_held;
+UPDATE ${SCRATCH}.pscis SET downstream_route_measure = downstream_route_measure + 5
+ WHERE stream_crossing_id = ${P_ID} AND watershed_group_code = '${P_W}';
+SQL
+    if run_verify -v expected_n="$N_WSG" -v pscis_from="$PSCIS_FROM"; then
+      echo "  ✗ 6s. $P_W PSCIS $P_ID measure moved -> PASSED, but should have FAILED."
+      show_verify
+      fails=$((fails + 1))
+    elif grep -q "names another line or measure" "$VERIFY_LOG"; then
+      echo "  ✓ 6s. $P_W PSCIS $P_ID measure moved -> FAIL (as expected)"
+    else
+      echo "  ✗ 6s. $P_W PSCIS $P_ID measure moved -> FAILED, but on another check."
+      show_verify
+      fails=$((fails + 1))
+    fi
+    "${PSQL[@]}" >/dev/null <<SQL
+DELETE FROM ${SCRATCH}.pscis
+ WHERE stream_crossing_id = ${P_ID} AND watershed_group_code = '${P_W}';
+INSERT INTO ${SCRATCH}.pscis SELECT * FROM ${SCRATCH}.pscis_held;
+DROP TABLE ${SCRATCH}.pscis_held;
+SQL
+  fi
+  T_ROW=$("${PSQL[@]}" -c "SELECT p.stream_crossing_id || '|' || p.watershed_group_code || '|' || o.watershed_group_code
+                             FROM ${SCRATCH}.pscis p
+                             JOIN (${PJUDGED}) o ON o.watershed_group_code <> p.watershed_group_code
+                            ORDER BY 1 LIMIT 1")
+  if [ -z "$T_ROW" ]; then
+    echo "  ⊘ 6t. SKIPPED: fewer than two judged groups, or no placement row."
+    fails=$((fails + 1))
+  else
+    IFS='|' read -r T_ID T_FROM T_TO <<< "$T_ROW"
+    "${PSQL[@]}" >/dev/null -c "INSERT INTO ${SCRATCH}.pscis
+        SELECT stream_crossing_id, '${T_TO}', linear_feature_id, blue_line_key,
+               downstream_route_measure, distance_to_stream, modelled_crossing_id,
+               name_score, width_order_score, match_source
+          FROM ${SCRATCH}.pscis
+         WHERE stream_crossing_id = ${T_ID} AND watershed_group_code = '${T_FROM}'"
+    if run_verify -v expected_n="$N_WSG" -v pscis_from="$PSCIS_FROM"; then
+      echo "  ✗ 6t. $T_TO also places $T_FROM's PSCIS $T_ID -> PASSED, but should have FAILED."
+      show_verify
+      fails=$((fails + 1))
+    elif grep -q "placed in more than one judged group" "$VERIFY_LOG"; then
+      echo "  ✓ 6t. $T_TO also places $T_FROM's PSCIS $T_ID -> FAIL (as expected)"
+    else
+      echo "  ✗ 6t. $T_TO also places $T_FROM's PSCIS $T_ID -> FAILED, but on another check."
+      show_verify
+      fails=$((fails + 1))
+    fi
+    "${PSQL[@]}" >/dev/null -c "DELETE FROM ${SCRATCH}.pscis
+        WHERE stream_crossing_id = ${T_ID} AND watershed_group_code = '${T_TO}'"
+  fi
+  "${PSQL[@]}" >/dev/null <<SQL
+DROP TABLE ${SCRATCH}.barriers;
+DROP TABLE ${SCRATCH}.pscis;
 SQL
 fi
 

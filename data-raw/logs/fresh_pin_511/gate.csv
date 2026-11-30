@@ -1,0 +1,7 @@
+"wsg","habitat_gate_n","habitat_gate_km","fresh_version","fresh_sha","config","step"
+"CHWK",695,156.501,"0.56.0","7566f85013d94d4a59a045bd5a857acf975f27b9","default","before"
+"NARC",93,43.809,"0.56.0","7566f85013d94d4a59a045bd5a857acf975f27b9","default","before"
+"CHWK",695,156.501,"0.57.0","cc56d6769d11fb7f1985c073bca2de0b4e7de5d4","default","after"
+"NARC",93,43.809,"0.57.0","cc56d6769d11fb7f1985c073bca2de0b4e7de5d4","default","after"
+"NARC",98,53.639,"0.56.0","7566f85013d94d4a59a045bd5a857acf975f27b9","bcfishpass","before"
+"NARC",98,53.639,"0.57.0","cc56d6769d11fb7f1985c073bca2de0b4e7de5d4","bcfishpass","after"

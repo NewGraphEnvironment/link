@@ -193,6 +193,28 @@ different modelled crossing for 464 PSCIS). Step 3b ports it, with
 (`.lnk_pscis_pick_order`) ends on `snap_at_segment_end, segment_downstream_route_measure
 DESC, linear_feature_id, modelled_xing_dist, modelled_crossing_id`.
 
+**Where each PSCIS is placed is persisted (#529).** `<working>.pscis` carries
+`match_source`: `snap` for a row the pick placed, `xref` for a row Step 5 placed
+from the bundle's `pscis_modelledcrossings_streams_xref.csv` (the snap's row for
+that assessment is deleted first; the xref row leaves `name_score` and
+`width_order_score` NULL). `lnk_persist_write()` copies the group's rows into
+`<schema>.pscis` (`cols_pscis`; key `stream_crossing_id, watershed_group_code`):
+the line, blue line and measure, snap distance, modelled crossing, both scores
+and `match_source`, for every placed assessment, barrier or not. A PSCIS barrier
+(`barriers.id_barrier` is the raw `stream_crossing_id`) is built from that row,
+so the two agree on line and measure, which `study_area_verify.sql` checks from
+`-v pscis_from=` (0.96.0). A reader joining PSCIS fields to segments reads this
+table, not its own copy of the match. Its group is the placement's, not the CSV
+row's: an xref row places an assessment by its modelled crossing's or line's
+group (BELA 203322 is placed in ATNA, measured in `data-raw/logs/pscis_persist_529/`),
+and a join on the CSV's group code misses such rows. A CSV row places an assessment
+only when its modelled crossing or line is in the group being built and exists on the
+host, and the assessment is in the PSCIS source; the line-and-measure dedup after the
+insert can still drop it. So an assessment the CSV names can lose its snap row and get
+no xref row: the table holds where link placed each assessment it placed, not one row
+per CSV entry. No `run_uid` is stored: the group's
+newest `<schema>.log` row names its build, as for every persisted table.
+
 **Snapping and ties (#478).** `lnk_points_snap()` is `fresh::frs_point_snap()`
 with the input's columns kept, so placeholder (`999.*`) streams are never
 candidates (#313; the old guard was `!= '999'`, and 11 provincial PSCIS picks sat
@@ -1981,9 +2003,12 @@ next dispatch.**
   group. `log_input` fingerprints it. Every reader goes through one builder,
   `.lnk_discharge_sql()` (`R/lnk_discharge.R`): prepare, the validator and the
   variants harness. The #302 calibration scripts read the raw table on purpose,
-  because the ranges were set with NULLs excluded. prepare writes `mad_m3s` as
-  `double precision` itself, because `frs_col_join()` types a subquery's columns
-  `text`.
+  because the ranges were set with NULLs excluded. prepare adds `mad_m3s`
+  (`double precision`) and `mad_m3s_source` itself and resets both to NULL for
+  the run's groups before the join writes them, so a re-run on another fill
+  state or source leaves no old value on a line the new one does not value.
+  `frs_col_join()` updates matched rows only; until fresh 0.57.0 it also typed a
+  subquery's columns `text` (#305, #511).
 - **What `mad` changes** (fresh's rules, after bcfishpass): stream rules that
   inherit thresholds test `mad_m3s` against `*_mad_min/max` instead of channel
   width, so species with no MAD thresholds (BT, GR, KO and RB in `bcfishpass`)
@@ -2032,9 +2057,9 @@ next dispatch.**
   - **The spawning anchor is fresh's first rear L or W rule** (`.frs_run_connectivity()`).
     In the additive branch W comes before L. `lnk_rules_build()` refuses connected rearing,
     and an `area_only` anchor, on a species with `spawn_requires_connected = rearing`.
-  - **Reservoirs:** fresh's rule compiler reads `fwa_lakes_poly` + `fwa_manmade_waterbodies_poly`.
-    Its `lake_rearing` bucket reads lakes only (fresh v0.39.0), so reservoir lines rear but
-    are never `lake_rearing`.
+  - **Reservoirs:** fresh's rule compiler reads `fwa_lakes_poly` + `fwa_manmade_waterbodies_poly`,
+    and since fresh 0.57.0 so does its `lake_rearing` bucket, with the rule's `lake_ha_min` on
+    each (link#511). Until 0.57.0 reservoir lines reared but were never `lake_rearing`.
   - **Rollups split `rearing` km by the polygon each line sits in, not by edge type.**
     `rearing_stream` / `rearing_lake` / `rearing_wetland` partition `rearing`.
     - The polygon is matched by `waterbody_key` against those polygon tables, not
@@ -2092,7 +2117,7 @@ next dispatch.**
   is anchored on their lake rearing). All are inert until a group is moved to `mad`. At
   `default_tuned`'s values a `mad` group keeps less stream rearing than `cw`
   (held-out, with the #305 fill: −32 % BT, −76 % GR, −2.8 % RB); at `default`'s,
-  the two models agree within about 5 % (NATR, ADMS; #307). Read `research/habitat_thresholds.md`
+  the two models agree within about 5 % (NATR, ADMS; #307). Read `research/habitat_discharge.md`
   before moving one. link also skips the stream-order rearing bypass
   (`frs_order_child`) for a `mad` group — bcfp applies it in its cw branch only.
   On a `cw` group, a bypass rule carrying `width_known_below_min: true` (written by
@@ -2256,6 +2281,12 @@ thresholds.
   `habitat_variants_build.R` hashes the working rows as whole text
   (`working_habitat_digest`), so a base digest recorded before the pin cannot
   match. Rebuild the bases with `--step=base` after installing fresh 0.55.1.
+- **A variants base from before 0.96.0 persists `match_source` NULL.**
+  `habitat_variants_build.R` re-persists kept `working_<wsg>` schemas through
+  `lnk_persist_write()`, which reads the working `pscis` table's columns from the
+  catalog: a table built before #529 has no `match_source`, so the persisted
+  rows carry it NULL rather than the build failing; any other missing placement
+  column is refused before the group's rows are deleted.
 - **The frozen bundles** (`default_extrabreaks`, `default_rearbreaks`) carry no
   near-river columns. `audit_configs.R` reads that as no pair, not a stale copy,
   and compares their rules with the inert `near_river: false` removed.
@@ -2463,9 +2494,11 @@ guard (`.lnk_fresh_internal_callsites()`) finds every `getFromNamespace()` call 
 in link's namespace and requires the set to equal the pinned list; it refuses a call
 whose `x` or `ns` is not a literal, and does not see `get(…, envir = asNamespace("fresh"))`
 or `asNamespace("fresh")$x`. fresh's contract test of the same internals is
-NewGraphEnvironment/fresh#329. The pin is fresh v0.56.0 since link 0.90.0 (#507): no
-persisted output moves (`data-raw/logs/fresh_pin_507/`), and the pre-run gate owes a run
-on it once the dispatcher's shared library holds 0.56.0.
+NewGraphEnvironment/fresh#329. The pin is fresh v0.57.0 since the link release that closed #511:
+`lake_rearing` gains reservoir lines and nothing else persisted moves
+(`data-raw/logs/fresh_pin_511/`), and the pre-run gate owes a run on it once the
+dispatcher's shared library holds 0.57.0 at the tag. It was v0.56.0 from link 0.90.0
+(#507), when no persisted output moved (`data-raw/logs/fresh_pin_507/`).
 
 ### The pre-run gate (link#372)
 
@@ -3160,6 +3193,14 @@ the same way and burns none.
     schema it would copy only the log tables, report success and delete the
     host's log rows. The driver initialises the dispatcher's persist before
     dispatch so this does not arise.
+  - `pscis` is a core table from 0.96.0 (#529; `consolidate_persist_core` and
+    `_HOSTS_PERSIST_CORE`, held equal by a test). A source initialised before it
+    has none: consolidate skips the table with its NOTE and copies the rest, so
+    the destination's placement rows for those groups stay from an earlier build
+    beside a replaced `barriers`. A driver run cannot reach it (every host is
+    prepared at one commit), and a destination initialised before it refuses a
+    newer source; run `lnk_persist_init()` on a persist schema that takes a
+    consolidate outside a driver run.
   - A dispatcher group can still read a cypher group mid-copy, some tables
     copied and some not. The recompute settles access, mapping code and the
     gated flags whatever it read; the downstream guard's warnings and

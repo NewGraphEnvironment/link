@@ -1,6 +1,6 @@
 # Provincial run runbook
 
-**Verification:** none yet. Written before this header existed and not checked against the code since; read its claims as of when it was written.
+**Verified:** 2026-11-29 (status and successor pointers only; the procedure below was not re-run and is not current) · **Issues:** link#162, link#163 · **Produced by:** reading `data-raw/study_area_run.sh` and `RUNBOOK.md` §8d against this file. **Status:** HISTORICAL, a record of the manual five-host parity run kept for its evidence; it is not revised. The runner now is `data-raw/study_area_run.sh`, described in [`study_area_run.md`](study_area_run.md) and `RUNBOOK.md` §8d.
 
 End-to-end checklist for a 5-host distributed provincial parity run. The
 golden-path sequence is **archive → smoke → full → verify → burn**. Skipping any
@@ -13,7 +13,7 @@ Companion docs:
 
 - `research/provincial_parity_2026_05_12.md` — most recent run results
 - `research/bcfp_divergence_taxonomy.yml` — known divergence patterns
-- `research/bcfp_divergence_investigation.md` — diagnostic recipes
+- diagnostic recipes (the investigation file was retired; `research/bcfp_divergence_taxonomy.yml` and [`bcfishpass_parity.md`](bcfishpass_parity.md) carry the mechanisms)
 - CLAUDE.md `## bcfishpass tunnel rebuild cadence` — timing semantics
 
 ## TL;DR sequence
@@ -28,7 +28,7 @@ The tunnel-side `bcfishpass.*` schema rebuilds Tuesdays around 19:00-23:00 PDT.
 Check current build:
 
 ```sql
--- localhost:63333 / dbname=bcfishpass / user=newgraph
+-- the bcfishpass reference database
 SELECT model_run_id, date_completed, model_version
 FROM bcfishpass.log ORDER BY model_run_id DESC LIMIT 1;
 ```
@@ -43,7 +43,7 @@ Record the SHA — `data-raw/logs/bcfp_baselines.csv` will auto-stamp it at run 
 ### 1.2 Spin cyphers (N workspaces)
 
 ```bash
-cd ~/Projects/repo/rtj/scripts/cypher
+# the infrastructure repository's cypher-up script, one workspace per host
 ./cypher_up.sh --workspace job1 &
 ./cypher_up.sh --workspace job2 &
 ./cypher_up.sh --workspace job3 &
@@ -56,19 +56,17 @@ snapshot. The snapshot has fwapg + bcfishobs + GDAL/bcdata tooling; primitives s
 ### 1.3 Refresh snapshot_bcfp on all hosts
 
 ```bash
-# M4 (local) — only if its PSCIS/CABD/observations are >7 days old
+# the dispatcher (local) — only if its PSCIS/CABD/observations are >7 days old
 PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg \
   bash ~/Projects/repo/link/data-raw/snapshot_bcfp.sh
 
-# M1
-ssh m1 'cd ~/Projects/repo/link/data-raw && \
+# a persistent worker
+ssh <worker> 'cd ~/Projects/repo/link/data-raw && \
   export PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg && \
   bash snapshot_bcfp.sh'
 
 # Each cypher — same env vars
-for IP in $(for w in job1 job2 job3; do
-              cd ~/Projects/repo/rtj/env/do/dev/cypher && TF_WORKSPACE=$w tofu output -raw droplet_ip
-            done); do
+for IP in $CYPHER_IPS; do   # one address per cloud host
   ssh "cypher@$IP" 'cd ~/Projects/repo/link/data-raw && \
     export PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg && \
     bash snapshot_bcfp.sh' &
@@ -91,7 +89,7 @@ Verify row-counts match across hosts AND bcfp tunnel:
 cd ~/Projects/repo/link && git pull --ff-only
 Rscript -e 'pak::local_install(upgrade = FALSE, ask = FALSE)'
 
-for H in m1 cypher@$JOB1_IP cypher@$JOB2_IP cypher@$JOB3_IP; do
+for H in <worker> cypher@$JOB1_IP cypher@$JOB2_IP cypher@$JOB3_IP; do
   ssh $H 'cd ~/Projects/repo/link && git stash --include-untracked >/dev/null 2>&1 || true; \
           git fetch origin && git reset --hard origin/main && \
           Rscript -e "pak::local_install(upgrade = FALSE, ask = FALSE)"' &
@@ -152,7 +150,7 @@ nrow(unexp)
 the investigation toolkit (`research/bcfp_divergence_investigation.md`); add
 taxonomy entries + re-annotate without rerunning the pipeline.
 
-## 5. Consolidate fresh schema (m1 + cyphers → M4)
+## 5. Consolidate fresh schema (worker and cyphers → dispatcher)
 
 ```bash
 cd ~/Projects/repo/link/data-raw
@@ -161,7 +159,7 @@ source("schema_consolidate.R")
 result <- schema_consolidate(
   schema = "fresh",
   sources = list(
-    list(host = "m1",                  via = "docker", bucket = strsplit("WSG1,WSG2,...", ",")[[1]]),
+    list(host = "<worker>",                  via = "docker", bucket = strsplit("WSG1,WSG2,...", ",")[[1]]),
     list(host = "cypher@<JOB1_IP>",    via = "docker", bucket = strsplit("...", ",")[[1]]),
     list(host = "cypher@<JOB2_IP>",    via = "docker", bucket = strsplit("...", ",")[[1]]),
     list(host = "cypher@<JOB3_IP>",    via = "docker", bucket = strsplit("...", ",")[[1]])
@@ -177,23 +175,19 @@ bucket-aware DELETE + pg_restore + pre/post row-count assertion.
 
 ```bash
 for w in job1 job2 job3; do
-  ~/Projects/repo/rtj/scripts/cypher/cypher_down.sh --workspace $w &
+  ./cypher_down.sh --workspace $w &   # the infrastructure repository's script
 done
 wait
 
 # Verify destruction (cross-check via tofu state + doctl)
-for w in job1 job2 job3; do
-  N=$(cd ~/Projects/repo/rtj/env/do/dev/cypher && TF_WORKSPACE=$w tofu state list | wc -l)
-  echo "cy[$w]: $N tofu resources (expect 0)"
-done
+# confirm each workspace holds 0 tofu resources
 doctl compute droplet list --no-header | grep -i cypher || echo "no cypher droplets (clean)"
 ```
 
 Cypher droplets cost ~$0.06/hr each (3 × $0.06 = $0.18/hr). Burn at end of
 EVERY session, regardless of outcome. The 2026-05-12 → 13 incident left them
 running ~10 h unattended because the burn was coupled to a script that
-silently died on an unrelated grep bug — see `planning/active/findings.md`
-for the operational lessons.
+silently died on an unrelated grep bug.
 
 ## 7. Document run
 
@@ -228,5 +222,5 @@ Required sections:
 |---|---|---|
 | `snapshot_bcfp.sh` | Load PSCIS + CABD + bchamp + bcfishobs into local fwapg | ~5-15 min |
 | `cypher_up.sh --workspace <ws>` | Spin DO droplet from `cypher-<date>-warm` snapshot | ~3 min |
-| `schema_consolidate.R` | pg_dump from m1+cyphers → pg_restore on M4 | ~5 min |
+| `schema_consolidate.R` | pg_dump from worker and cyphers → pg_restore on the dispatcher | ~5 min |
 | `cypher_down.sh --workspace <ws>` | Destroy DO droplet (idempotent) | ~30s |

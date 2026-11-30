@@ -1,0 +1,7 @@
+[run] 2026-11-29T19:55:50Z after: link 4fd70c7435578b8e00d0edd639952ae87f972947, fresh 0.57.0 (cc56d6769d11fb7f1985c073bca2de0b4e7de5d4)
+[run] 2026-11-29T19:55:50Z waiting for a quiet database
+[run] 2026-11-29T20:06:51Z gate passed (quiet minutes 5, waited 11 min)
+[run] 2026-11-29T20:09:37Z after default NARC exit=0 (try 1)
+[run] 2026-11-29T20:11:41Z after default CHWK exit=0 (try 1)
+[run] 2026-11-29T20:13:47Z after bcfishpass NARC exit=0 (try 1)
+[run] 2026-11-29T20:13:47Z RUN511_after_DONE

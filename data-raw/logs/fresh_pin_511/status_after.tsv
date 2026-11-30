@@ -1,0 +1,4 @@
+step	config	wsg	start_utc	end_utc	exit	load_start	load_end
+after	default	NARC	2026-11-29T20:06:51Z	2026-11-29T20:09:37Z	0	6.54	4.20
+after	default	CHWK	2026-11-29T20:09:37Z	2026-11-29T20:11:41Z	0	4.20	3.99
+after	bcfishpass	NARC	2026-11-29T20:11:41Z	2026-11-29T20:13:47Z	0	3.99	4.59
