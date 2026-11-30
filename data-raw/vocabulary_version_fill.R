@@ -11,8 +11,11 @@
 # Usage:
 #   Rscript data-raw/vocabulary_version_fill.R <version>
 #
-# <version> must equal DESCRIPTION's Version and NEWS.md's first heading, so a
-# run before the bump refuses rather than filling the old version. Prints
+# <version> must equal DESCRIPTION's Version and NEWS.md's first heading, and
+# must not be tagged yet (`v<version>`), so a run before the bump refuses
+# rather than filling the last release's version: before the bump DESCRIPTION
+# and a NEWS without a development heading both still name a tagged release.
+# The tag check reads local tags, so fetch them first. Prints
 # `FILLED <n> <version>` (n may be 0) and exits non-zero on any refusal. The
 # work is `.lnk_vocabulary_fill()` (R/lnk_vocabulary.R), loaded from the
 # source tree.
@@ -36,6 +39,16 @@ news <- grep("^# ", readLines("NEWS.md", n = 50L), value = TRUE)[1]
 if (!identical(news, paste("# link", version))) {
   stop("NEWS.md's first heading is '", news, "', not '# link ", version,
        "'", call. = FALSE)
+}
+
+tag_args <- c("tag", "-l", paste0("v", version))
+tags <- suppressWarnings(system2("git", tag_args, stdout = TRUE, stderr = TRUE))
+if (!is.null(attr(tags, "status"))) {
+  stop("git tag -l failed: ", paste(tags, collapse = " "), call. = FALSE)
+}
+if (length(tags) > 0L) {
+  stop("v", version, " is already tagged: bump the version first",
+       call. = FALSE)
 }
 
 pkgload::load_all(quiet = TRUE)
