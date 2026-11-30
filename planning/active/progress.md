@@ -79,3 +79,6 @@ mandate; the merge stays with me.
 ## Phase 6, 2026-11-30
 - The vintage gate refused the proof (loads 28 days old, two sources changed upstream); the owner approved reloading the primitives, done with `snapshot_bcfp.sh --with-bcfp-views --force`. Merged origin/main (0.98.0).
 - Negative: `--preflight-only` on #527's 14 refuses, naming 37 groups. Run: KITL,TSAY,SAHD exact into `fresh_531_proof`: KITL and TSAY pass the post-condition with no override, SAHD under the reason; compare skips SAHD with its NOTE; exit 0; no working schema left. Logs: `data-raw/logs/study_area_531/proof_20261130/`. Scratch schema dropped.
+
+## Review, 2026-11-30
+- `/code-check branch`: round 1 four findings (the pre-spend check stood held rows in for the post-condition; a compare skip on an empty reference; an env var checked after the model), all fixed; round 2 one finding inside round 1's fix (a run group with no FWA streams here), fixed; round 3 clean, ending on an enumeration of the check's refusal branches against run membership (22 cells).

@@ -72,8 +72,8 @@ The Plan review showed the driver does not lose the error text: `message()` goes
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] Tests pass (full suite 7,128 passed, 0 failed before the review fixes; touched files after)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`): 3 rounds, ended by enumeration (`review-verdict.md`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
