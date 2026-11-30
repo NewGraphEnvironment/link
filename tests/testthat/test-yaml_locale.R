@@ -75,8 +75,10 @@ test_that(".lnk_yaml_read() names the file in a parse error", {
 # runs past about 1,000 bytes reaches the token list only as a
 # "[N chars quoted ...]" placeholder, so its value is read from the parse
 # tree instead: when any string or name in the tree is a reader's name,
-# every placeholder in the file is reported (a short one is already a token
-# hit, so this adds no report to a clean file). Not caught, by design:
+# every placeholder in the file is reported. A reader's name the token scan
+# already reports adds nothing new; one only in a position it excludes (a
+# slot, a symbol argument name) still reports the file's placeholders, which
+# errs toward refusal. Not caught, by design:
 # comments, symbol argument and formal names, slots (`x@read_yaml`), R code
 # held in a string and evaluated later (`eval(str2lang("yaml::read_yaml(p)"))`),
 # and a name or code assembled at run time (`paste0("read", "_yaml")`, a file
@@ -95,8 +97,9 @@ yaml_reader_refs <- function(f) {
   # Every string the parse tree holds, placeholders' values included: string
   # constants, a call's argument names (where `c("x" = 1)` keeps "x"), and
   # symbols, since the parser turns a string at a call's head (`"f"(x)`) into a
-  # name. A reader-named symbol is already a token hit, so collecting symbols
-  # adds no report to a clean file.
+  # name. A reader-named symbol is usually already a token hit; as a slot or a
+  # symbol argument name it is not, and then the file's placeholders are
+  # reported (a refusal, never a miss).
   tree_strings <- function(e) {
     if (is.character(e)) return(e)
     if (is.name(e)) return(as.character(e))
