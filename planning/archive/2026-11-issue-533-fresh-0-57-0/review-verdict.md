@@ -2,7 +2,7 @@
 
 mode: branch
 ended: enumeration
-rounds: 9
+rounds: 14
 inside-fix: yes
-reviewed: 5688a0f5ae14ed83ff5d091f3eb289a6b414f4af
-set: the 27 positions a string can take in R source and the 22 parser token types (review-enumeration.md), each scanned or a stated exclusion
+reviewed: 7882ba6c7baf029e791314f2bd9505d7269a61f6
+set: rounds 12-13: every line the branch changes in DESCRIPTION, NEWS.md, CLAUDE.md, RUNBOOK.md, test-yaml_locale.R and review-enumeration.md, and every copy of this PR's release version and of the parser claim in the tree and the PR body; round 14 probed the one sentence cut after it (review-round12.md, review-round13.md, review-round14.md)
