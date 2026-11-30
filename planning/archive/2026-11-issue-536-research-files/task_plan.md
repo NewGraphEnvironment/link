@@ -172,7 +172,7 @@ made by the planning session (2026-11-29), for the gate and the builder to read.
       versions`); drop the "edited by hand" note
 - [x] Regenerate from the worktree root:
       `focal=$(Rscript -e 'cat(fresh::frs_wsg_outlets()$watershed_group_code, sep=",")')` (246 codes), then
-      `LNK_LOAD=loadall Rscript data-raw/study_area_buckets.R --config=default --hosts=4 --focal="$focal" --speeds-state= --host-names=m4,cloud,cloud,cloud --write`.
+      `LNK_LOAD=loadall Rscript data-raw/study_area_buckets.R --config=default --hosts=4 --focal="$focal" --speeds-state= --host-names=<dispatcher>,cloud,cloud,cloud --write`.
       Its queries on the local fwapg are reads. Expect the diff to change more than the header: a `Weights:`
       line the committed file lacks, prose paragraphs, host labels and possibly the assignment. Explain each
       in the ledger. This run is the test of the generator (no `testthat` file sources it)
@@ -192,7 +192,7 @@ made by the planning session (2026-11-29), for the gate and the builder to read.
       current statements
 - [x] `research/README.md`: rows for the new files, historical files moved under run records, the header
       paragraph matching the header rules now in force
-- [x] Update citations in `CLAUDE.md` (above the conventions marker only), `RUNBOOK.md`, `research/`,
+- [x] Update citations in `CLAUDE.md` (above the soul conventions marker only), `RUNBOOK.md`, `research/`,
       `data-raw/habitat_score/README.md` to files and headings that moved
 - [x] `research_check.sh`: every planned and new file `OK` except `provincial_parity_2026_05_11.md`
       (`sections`; open decision 2). A file outside the plan that has aged (`upstream_input_provenance.md`
