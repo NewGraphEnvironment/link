@@ -240,7 +240,7 @@ Two **separate** postgres instances (cannot SQL-join across them — see gotchas
 | bcfp tunnel | `the reference tunnel` | a reference user | `bcfishpass` |
 
 - **Tunnel is intermittent.** Working cred is the reference user (NOT the dead
-  `airvine`/`*_SHARE` path in older notes). Verify live before relying on it.
+  personal-login / `*_SHARE` path in older notes). Verify live before relying on it.
 - **FWA input is byte-identical** between the two DBs (USKE 23458 streams /
   9,436,876 m on both). FINA gradient-barrier class counts match to ≤0.2% (below),
   independently reconfirming identical FWA.

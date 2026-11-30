@@ -17,6 +17,17 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-11-29) — vocabulary rows name their release `next`; six presence cells kept; kokanee held (#534)
+
+**Backlog move 22 (#534): #523 and #515 land; #516 left the move.** A row added to `vocabulary.csv` carries `next` in `introduced` (a retirement, in `retired`), the reader refuses anything else there, and the release writes the cut version into every `next` (`data-raw/vocabulary_version_fill.R`; Working Conventions, "A vocabulary row names its release `next`"). The six native-range cells keep the copy's values: RB in CRYL, UFRT, TUTR and ST in TURN absent, CT in CLRH and DUNC present (`research/species_presence.md`, "The six cells left to the literature"). No output token moves. Kokanee waits on a sockeye and kokanee literature review, its questions in #516's body; 138 review rows stay pending.
+
+**Owed:** the fill at each release until `/gh-pr-merge` gains a repo release hook (filed with the release skill); the pre-run gate before the next provincial run (`R/` changed); #542, a link-owned observations table (the Duncan sighting is its first row).
+
+**Facts not worth re-deriving:**
+- **The generalized Provincial Fish Ranges layer reads rainbow trout exotic over all 35 BC Liard groups,** upper and lower, while McPhail and Carveth (1993) call the upper Liard native and bcfishpass's copy marks RB present in 15 of them (`data-raw/logs/presence_range_515/`). Neither the layer nor its watersheds version is independent of the records.
+- **McPhail (2007) is not in the Zotero library;** McPhail and Carveth's *Field Key* (1993) is, with an OCR'd PDF whose distribution tables lost their cells.
+- **bcdata's `filter()` takes its geometry and value lists from variables**, inside `local()`: `!!st_geometry(x)` aborts in dbplyr's partial evaluation.
+
 ## Status (2026-11-29) — fresh 0.57.0: reservoirs in `lake_rearing`; YAML read as UTF-8 (#533)
 
 **Backlog move 21 (#533) lands as one release: #511.** link pins fresh v0.57.0 (floor and `Remotes:`). Its lake bucket reads reservoirs too, so `lake_rearing` gains reservoir lines and nothing else persisted moves: NARC and CHWK under `default`, NARC under `bcfishpass`, built before and after, are identical outside `lake_rearing`, with 132 rows FALSE to TRUE on 5 reservoirs (`data-raw/logs/fresh_pin_511/`). No token moves (owner, plan gate): told apart by `log.fresh_version` and `fresh_sha`. Every YAML read in `R/` goes through `.lnk_yaml_read()` (UTF-8, fresh's form); `test-yaml_locale.R` refuses a bare `read_yaml()`. Mechanics: RUNBOOK §7 (reservoirs, discharge columns), §8d (the pin).
@@ -414,7 +425,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 
 **`data-raw/wsg_species_presence_check.R` judges `default`'s `wsg_species_presence.csv` cell by cell (`.lnk_presence_check()`) and merges each disagreement into `configs/default/wsg_species_presence_review.csv`, with a story drafted from the evidence and decision `pending`.** The rule (operator, 2026-10-30): at least one record dated 1950 or later, releases (tagged as bcfishpass tags them) and `observation_exclusions.csv` out, CT aliases folded, `species_pooling.csv` applied. The first answer was five records, revised before any code: a single fish caught above where the species was recorded before is real evidence. The check never edits the presence table. Mechanics: RUNBOOK §5, "The presence table is checked against the records". Write-up: `research/species_presence.md`. Evidence: `data-raw/logs/presence_check_402/`.
 
-**Owed:** the operator's decision on each of the 351 tracker rows (24 marked present with no counting record, 327 not marked with records), with a `notes` entry naming the rule on each changed cell (#402 stays open for it). Changing cells is its own PR: the presence species columns are in the `acc` token spec, so it needs a new `acc` row and a version bump, and the groups re-model at the next provincial run. The pre-run gate (#372) runs again anyway (`R/lnk_pipeline_prepare.R`, identical SQL, and `pretest_inputs.csv` changed).
+**Owed:** the operator's decision on each of the 351 tracker rows (24 marked present with no counting record, 327 not marked with records), with a `notes` entry naming the rule on each changed cell (#402 stays open for it). Changing cells is its own PR: the presence species columns are in the `acc` token spec, so it needs a new `acc` row and a version bump (since #523 a row naming `next`, filled at the release), and the groups re-model at the next provincial run. The pre-run gate (#372) runs again anyway (`R/lnk_pipeline_prepare.R`, identical SQL, and `pretest_inputs.csv` changed).
 
 **Facts not worth re-deriving:**
 - **The tracker is not declared under `files:`, on purpose.** A d declared file enters `config_hash`, so after a review edit link reads every earlier build as another bundle: `recompute_readers_check.R` refuses to recompute the groups outside a partial run that read it (`config_changed_since_run`; the run's own groups still recompute), and an export of an earlier build ships its habitat without the bundle files ("bundle has changed since the build"). `pretest_inputs.csv` maps it `none`; the dictionary is tested by path.
@@ -435,7 +446,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - **`bcfishpass` parity holds and UPCE BT joins it:** 0.00 km observed for BULK BT, CH, CO, PK, SK, PARS BT and UPCE BT (−0.05 km before, a record in another group); steelhead still apart.
 - **The walk got cheaper, not dearer:** a distinct walk over every group's records costs less than the array walk over the group's own (LFRA 64–65 → 37–39 s, BULK 20.5 → 8, SETN 47–48 → 44–46). One existence walk per species cost 3 to 7 times more and was dropped for the fresh mode. A Fraser main-stem segment in LFRA has about 79,000 records upstream once each is kept by its group's presence (126,371 raw).
 - **A new value of an existing fresh argument is invisible to `lnk_preflight_fresh()`'s formals check;** only the `Imports:` floor guards `"distinct"`.
-- **A release that retires a vocabulary token lands its version bump in the PR.** The new rows name the version they are introduced at (`0.73.0` here), and `/gh-pr-merge` infers a patch for an untitled link PR (its NEWS history ties minor and patch), which would tag a version the rows do not name.
+- **A release that retires a vocabulary token lands its version bump in the PR.** The new rows name the version they are introduced at (`0.73.0` here), and `/gh-pr-merge` infers a patch for an untitled link PR (its NEWS history ties minor and patch), which would tag a version the rows do not name. *Superseded by #523 (Working Conventions, "A vocabulary row names its release `next`"): the PR bumps nothing and states `Bump: minor`.*
 - **A temp view depending on a table blocks that table's `DROP`** (found rebuilding `observations_province` under a measurement script's temp view).
 
 ## Status (2026-10-30, latest) — a fish record at a segment's start is not upstream of it (#399)
@@ -1848,6 +1859,14 @@ The two persist schemas are **not interchangeable**: TABR sits in both at 14,652
 vs 12,948 segments. Explicitly not wanted: a standing "always use X" rule — the
 ask is awareness per run, not a fixed answer. Fix tracked in #278, the fleet
 sweep in soul, and the bug class is now a row in soul's `code-check.md`.
+
+### A vocabulary row names its release `next`; the release fills it
+
+A row added to `inst/extdata/vocabulary.csv` carries `next` in `introduced`, and a token retired on a branch carries `next` in `retired`. The PR changes no version; its body states `Bump: minor` (a token release is minor). At the release, once `/gh-pr-merge` has written the new version into `DESCRIPTION` and `NEWS.md`, the merging session runs `Rscript data-raw/vocabulary_version_fill.R <version>` in the release tree and stages `inst/extdata/vocabulary.csv` with the release commit, so the commit and the tag hold versions only. A merge that cuts no version leaves `next` for the next release (link#523).
+
+**Why:** the merge cuts the version, so a branch cannot know it, and two token releases in flight would each name the same version and collide.
+
+**How to apply:** `.lnk_vocabulary_read_path()` refuses anything in those columns but a version or `next`; the append-only test lets `next` become a version and refuses the reverse ("merge main": the default branch has released the row). Until `/gh-pr-merge` runs a repo's fill itself, run it by hand at step 7 and stage the file at step 8, and check the tag's last two fields, which are `introduced` and `retired` (a definition may say "next"): `f=$(mktemp) && git show v<version>:inst/extdata/vocabulary.csv > "$f" && awk -F, 'NR > 1 && ($NF ~ /next/ || $(NF-1) ~ /next/) { n++ } END { print (NR > 1 ? n + 0 : "EMPTY") }' "$f"` prints `0`; no output (the tag or file is missing), `EMPTY` or any other count is a failure. A release that fills `next` changes `vocabulary.csv`, which the pre-run gate maps to `any`, so it voids a gate record taken before it: run the gate at the release commit (RUNBOOK §8d, "The pre-run gate"). `next` keeps versions apart, not token names: two branches minting `acc-v9` still collide, and the backlog's move order keeps them apart.
 
 ### A bcfishpass file is a verbatim copy; link's changes are an overlay
 

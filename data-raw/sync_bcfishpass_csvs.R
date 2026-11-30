@@ -366,8 +366,8 @@ md_lines <- c(
     "",
     "A run of the bundle below refuses until each item is resolved:",
     "a moved spec needs a row in `inst/extdata/vocabulary.csv` (and the",
-    "row it replaces retired, with a version bump); a bundle that does not",
-    "load needs its overlay fixed.",
+    "row it replaces retired, both naming `next`, which the release fills);",
+    "a bundle that does not load needs its overlay fixed.",
     "",
     paste0("- ", review),
     ""

@@ -1,0 +1,80 @@
+# Task: Backlog move 22: How vocabulary rows name a version, and kokanee and six presence cells in default (#534)
+
+**If we do it:** token releases follow the rule that the merge cuts the version, then `default` models kokanee again and the presence review's last cells are decided, under one `acc` row. **If we never do:** every token release keeps bumping in its PR and two parallel ones collide on the version; kokanee stays paused with 138 review rows pending, and six cells stay as written.
+
+Members: #523 (batch 30), #516 and #515 (batch 31). It lands before move 17 (#502), so its `acc` row does not make the provincial builds stale.
+
+## Decided at the gate
+
+No plan gate ran in this pane (2026-11-29): this park was dispatched by a running coordinator, so its gate is the coordinator's plan gate at the resume, and the owner's answers to the open decisions below reach the build through the issue body. A Plan review ran before the baseline (`review-plan.md`); what it changed is marked "(review)". Decided in the plan (mechanism):
+
+- **One PR for the move, batch 30 first.** Moves land as one PR each (`planning/backlog.md`); the review's proposal to land batch 30 alone was declined (review S1): batch 30 is one PR's work only together with its first use, and under decision 1 (a) this PR's own release is the first fill, which exercises it. Batch 30 decides how `acc-v9`'s `introduced` cell and `acc-v8`'s `retired` cell are written, so Phase 1 lands before Phase 4 writes them.
+- **How option (a) works, if chosen (review B2, G1, G2):** the fill is an internal function in `R/lnk_vocabulary.R` (`.lnk_vocabulary_fill(path, version)`), touching only `introduced` and `retired`, so its tests run under `R CMD check` (`data-raw/` is build-ignored); `data-raw/vocabulary_version_fill.R` is a thin wrapper. At the merge it runs in the release tree after `/gh-pr-merge` step 7 has the new version, `inst/extdata/vocabulary.csv` is staged with the release commit (step 8 stages only `NEWS.md DESCRIPTION` today), and only when a version is cut: a development-NEWS merge leaves `next` for the next release. The reader accepts only a version or `next` in both columns (a typo in `retired` would otherwise retire a token silently, `R/lnk_vocabulary.R:304`). The append-only check lets `next` become a version and refuses the reverse, saying "merge main". The soul issue asks for this hook and links the open soul issue that tracks the merge-cuts-the-version rule.
+- **Only the `acc` axis moves under decision 2 (a)** (review A2): the cut spec's record-rule digest sets every presence column to `t` before hashing (`R/lnk_observation_records.R:264-273`), the cut spec carries no species list, and gradient classes are not per species. One `acc-v9` serves `default`, `default_tuned`, `default_parent` and `default_minimal` (all `extends: default`); `cut-full-top-5`, `cut-min-2`, `grad-seg`, `grad-parent-2`, the flow tokens and `bcfishpass`'s `acc-bcfp-6` stay. Under 2 (b) a pooling row moves the cut digest: `cut-full-top-6` for `default`, `default_tuned`, `default_parent`.
+- **Kokanee comes back the way rainbow trout did in #501:** a record rule, the review rows decided, then `species_modelled.csv`, measured on three states (paused, unpaused on today's presence, shipped) on scratch schemas on this host's local fwapg. The middle state's `acc` spec has no row, so that worktree alone appends a temporary row, as `data-raw/logs/rb_return_501/build.sh` did, with `LNK_GUARD_DOWNSTREAM=warn` (review G6).
+- **Every changed cell is an overlay row**, never an edit to the bcfishpass copy (it has no `ko` column; the overlay adds it). A decision that agrees with the cell as written has no overlay row; removing CARP's KO deletes its existing overlay row (review O3).
+- **Set KO to `t` before the presence re-run** (review O1), so `cells.csv` and the stories describe the state that ships. The KO row in `species_modelled.csv` clears `reason` and `date`, `issue` naming #516 (review O2).
+- **The presence check is re-run** into `data-raw/logs/presence_check_534/` with `--evidence=data-raw/logs/presence_check_402/evidence --seed-tracker` (review G5). It reads `fresh_default.barriers` on this host, so it sees #479's barrier changes only if that schema was rebuilt at 0.93.0 or later: check `fresh_default.log`'s `link_version` and `token_cut` first and say which (review A1). The re-run is still owed for the record vintage and the tracker refresh.
+- **Option (a) fixes version collisions, not `acc-vN` name collisions** (review A3): move 23 also mints an `acc` row, and the backlog's 22 then 23 order is what keeps two `acc-v9` rows apart.
+- **"Provincial Fish Ranges - Watersheds" is not independent of the records** (its codes 1, 2 and 8 are overwritten from them, `research/species_presence.md:98`): say so wherever it is cited. Zotero is read through `/zotero-api`'s web route.
+- **Each batch phase opens with the member re-check.**
+
+### Answered at the plan gate (owner, issue body, 2026-11-29)
+
+1. **#523: (a).** A row carries `next` in `introduced` or `retired` until its release; the release fills it (mechanics above).
+2. **#516, which records count as kokanee: held.** #516 leaves this build and waits on a sockeye/kokanee literature review (owner, split). KO stays paused; `species_modelled.csv` and the 138 KO rows are not touched.
+3. **#516, how the 138 rows are decided: held** with #516.
+4. **#515, the six cells:** the build proposes each from McPhail (2007) and "Provincial Fish Ranges - Watersheds", and the owner confirms each before it lands; the owner's DUNC cutthroat snorkel sighting is recorded as a dated observation (date and place asked of the owner).
+
+What follows from 2 and 3: Phase 2 is not built; Phase 4 has no KO return, so the tests and docs naming the pause stay. Only the six cells can move `acc` (presence species columns are in its spec); if every cell keeps its value as written, no `acc` row is minted.
+
+## Phase 1: Batch 30, how vocabulary rows name a version (#523)
+
+- [x] Before building (`FREE #523`): `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 534 534-backlog-move-22-how-vocabulary-rows-name --batch 30` (`T` from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
+- [x] Read the owner's answers in the issue body's last `### Answered at the plan gate` subsection; record them under "Decided at the gate" and take them out of `## Open decisions` (the last one out takes the heading).
+- [x] Under (a):
+  - [x] Tests first (`tests/testthat/test-lnk_vocabulary.R`): `introduced` and `retired` accept a version or `next` and refuse anything else (the invariant regex `:17` and the `package_version()` ordering `:21-22` skip `next`); the append-only check (`:54-63`) lets `next` become a version in either column and refuses a version becoming `next`, saying "merge main"; `retired = "next"` reads as retired in the resolver; `.lnk_vocabulary_fill()` fills only those two columns, is byte-identical with no `next`, keeps the quoting, and refuses a malformed version.
+  - [x] `.lnk_vocabulary_read_path()` checks both columns; `.lnk_vocabulary_fill()`; `data-raw/vocabulary_version_fill.R` as its wrapper; roxygen of `lnk_vocabulary_read()` (`R/lnk_vocabulary.R:34-35`), `man/lnk_vocabulary_read.Rd` regenerated.
+  - [x] The rule in a current `CLAUDE.md` section (fill at the release in the release tree, stage `vocabulary.csv`, no `next` in the release commit or tag); the old bullets at `CLAUDE.md:414` and `:393` sit in dated status blocks, so each gets a line saying it is superseded. RUNBOOK §6b, "Output vocabulary" (`:1118` names the release that ships it), and the PR body text in `data-raw/sync_bcfishpass_csvs.R:368-369` ("with a version bump") say the same.
+  - [x] File the soul issue (filed with the release skill; private, so not named here) for the release hook (`/gh-pr-merge` step 7 runs a repo's fill once the version is cut, step 8 stages its files), linking the open soul issue on that rule; our repo, so filed, its draft shown in the report.
+- [x] Under (b): not taken. the `CLAUDE.md` bullet kept and moved to a current section as the exception; the shared convention's line drafted as a soul issue beside the open one on that rule.
+- [x] Under (c): not taken. `introduced` dropped and `retired` a state; reader, resolver tests, roxygen, RUNBOOK and `research/output_vocabulary.md` follow; a helper reads introduction and retirement from `git log` for the docs.
+- [x] Restore the old reader and the old append-only check against each new test and see it fail (the old reader already accepts `next` in `introduced`; what goes red is the format check and the append-only rule).
+- [x] Commit with the boxes ticked; `/code-check branch` reviews it with the rest before the PR.
+
+## Phase 2: Batch 31, kokanee (#516): held, not built
+
+- [x] Held by the owner (decisions 2 and 3): #516 left this move and waits on a sockeye/kokanee literature review. Its body carries the review's questions with this plan's measured forks; #534's member table and `planning/backlog.md` batch 31 say it left.
+
+## Phase 3: Batch 31, six cells from the literature (#515)
+
+- [x] Member check: `FREE #515`.
+- [x] Read McPhail and Carveth (1993), *Field Key* (McPhail 2007 is not in the library) and "Provincial Fish Ranges - Generalized" on the public WFS (the watersheds version is download-only); overlaid on each group (`data-raw/logs/presence_range_515/`). The range layer reads rainbow trout exotic over all 35 BC Liard groups, where the key calls the upper Liard native.
+- [x] Proposed each cell; the owner confirmed (2026-11-29): CRYL RB keep absent (the owner chose it over the proposed add), UFRT RB, TUTR RB, TURN ST keep absent, CLRH CT and DUNC CT keep present. No overlay row, no checksum change (the tracker is not a declared file).
+- [x] The DUNC sighting: the owner asked for a link-owned observations table, for this record and for surveys, colleagues' data and literature records; filed as #542 (move 22's split piece, placed in no move). The tracker row and research file name it.
+- [x] The six tracker rows decided; `research/species_presence.md`, "The six cells left to the literature"; evidence README.
+
+## Phase 4: not built
+
+- [x] No cell changed and KO stays paused, so no `acc` row, no token tests or KO docs to change, and no scratch builds. `lnk_vocabulary_resolve()` still gives `acc-v8` for the `default` family and `acc-bcfp-6` for `bcfishpass` (the shipped-config test).
+
+## Phase 5: records and release
+
+- [x] NEWS under `# link (development version)`; `Bump: minor` in the PR body.
+- [x] `CLAUDE.md` status block.
+- [x] Full suite (1,614 tests, 0 failures at `efebeed2`), `R CMD check` (0 errors, 0 warnings, 3 notes on files this branch does not touch, at the merged head), lintr per file against `origin/main` (nothing added).
+
+## Owed at the end (reported, done after merge)
+
+- [ ] At this release, run `Rscript data-raw/vocabulary_version_fill.R <version>` in the release tree after step 7 (it prints `FILLED 0`: this move mints no row) and stage `inst/extdata/vocabulary.csv` if it changed; until the release skill runs it itself.
+- [ ] Run the pre-run gate again before the next provincial run (`R/` changed).
+- [ ] The Duncan sighting's date and place, for #542's first row (the owner).
+
+## Validation
+
+- [x] Tests pass
+- [x] `/code-check branch`: four rounds, ended by enumeration (67 members), verdict at `4521a5b2`
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
+
+Batch 30 is proved by its new tests going red against the old reader's missing format check and the old append-only rule. Batch 31 is proved by: all four `default`-family configs resolving to `acc-v9` with cut, grad and flow unchanged; `bcfishpass` unchanged; `lnk_config("default")$species_paused` empty; no pending row in the tracker; the three-state builds (only KO and KO-only cuts move); and, after the merge, a release commit and tag holding no `next`.

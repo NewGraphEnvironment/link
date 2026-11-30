@@ -66,7 +66,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [ ] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | open: start here | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
-| - [ ] 22 | #534 | 30, 31: how vocabulary rows name a version, kokanee and six presence cells (3 issues) | open | E | — | opus |
+| - [x] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | done: https://github.com/NewGraphEnvironment/link/pull/544 | E | — | opus |
 | - [ ] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | open | E | 22, 24 | fable then opus |
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
 | - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | — | fable |
@@ -117,7 +117,7 @@ built and knowledge#120 reads it.
 | 28 | #532 | the PSCIS placement in the persist schema: #529 | 1 | the table's name and key | one persisted table and its init |
 | 29 | #533 | fresh 0.57.0: #511 | 1 | whether reservoirs in `lake_rearing` need a token | one pin bump and one pre-run gate |
 | 30 | #534 | how vocabulary rows name a version: #523 | 1 | #523's option | it decides how batch 31's and move 23's `acc` rows are written |
-| 31 | #534 | kokanee and six presence cells: #516, #515 | 2 | which records count as kokanee; each of the six cells from the literature | one presence overlay and one `acc` row |
+| 31 | #534 | six presence cells: #515 (#516 left 2026-11-29) | 1 | each of the six cells from the literature | one presence overlay and one `acc` row |
 | 32 | #535 | which crossing and lift rules `default` adopts: #341, #520 | 2 | the values and their sources; adopt or reject the second BT rule | one `acc` row, one write-up in `research/barrier_rules.md` |
 | 33 | #536 | the research files: #508, #509 | 2 | none | one pass over `research/` |
 | 34 | #537 | dams and barrier ingredients: #201, #83 | 2 | the owner's read of #479's draft | one issue replaces both before any code |
@@ -531,7 +531,7 @@ move 17, so the provincial builds run at the pinned fresh.
 
 ### 30. How vocabulary rows name a version
 
-- [ ] Carried by move 22, #534
+- [x] Carried by move 22, #534 (merged in https://github.com/NewGraphEnvironment/link/pull/544)
 
 **Touches:** `inst/extdata/vocabulary.csv`, `R/lnk_vocabulary.R`, `CLAUDE.md`
 
@@ -540,14 +540,15 @@ options. It goes first in its move: it decides how batch 31's `acc` row, and mov
 
 ### 31. Kokanee and six presence cells
 
-- [ ] Carried by move 22, #534
+- [x] Carried by move 22, #534 (merged in https://github.com/NewGraphEnvironment/link/pull/544)
 
 **Touches:** `inst/extdata/configs/default/wsg_species_presence_review.csv`, `inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv`, `inst/extdata/configs/default/species_modelled.csv`, `inst/extdata/configs/default/species_pooling.csv`, `inst/extdata/vocabulary.csv`
 
-#516 (kokanee back in `default`: which records count, the 138 pending review rows, then `species_modelled.csv`),
 #515 (six cells the records cannot settle, decided from the native-range literature). One overlay, one `acc`
-row. Gate: the kokanee record rule; each of the six cells. It lands before move 17, so its `acc` row does not
-make the provincial builds stale.
+row if a cell changes. Gate: each of the six cells. It lands before move 17, so its `acc` row does not
+make the provincial builds stale. #516 (kokanee back in `default`) left this batch on 2026-11-29 (owner, at
+move 22's gate): it waits on a sockeye/kokanee literature review, its questions in its body, and is placed in
+no move until that review exists.
 
 ### 32. Which crossing and lift rules `default` adopts
 

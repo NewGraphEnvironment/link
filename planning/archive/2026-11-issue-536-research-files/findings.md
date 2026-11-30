@@ -112,7 +112,7 @@ Every other file reads OK. The check counts words on lines outside code fences t
 - Two research files are generated. `study_areas.md`: `data-raw/study_area_buckets.R --write` (its `wr()`
   block, about line 630 on; header comment at lines 38 to 83 gives the flags; it connects to the local
   docker fwapg and only reads). Its committed form: 246 focal groups, config `default`, 4 hosts, segment
-  weights, every speed 1.00, dispatcher labelled m1. The speed state `data-raw/logs/host_speeds.tsv` now
+  weights, every speed 1.00, dispatcher labelled by its host name. The speed state `data-raw/logs/host_speeds.tsv` now
   holds m1 1.31, m4 1.18, cloud 0.91, which is why the plan passes an empty `--speeds-state=`.
   `rule_flexibility.md`: `data-raw/rule_flexibility_render.R` replaced its placeholder lines with the
   tables, so a second render should stop on the missing placeholders (not run here; confirm by reading).
