@@ -676,6 +676,8 @@ source "$REPO_ROOT/data-raw/study_area_recompute.sh"
 # (link#376).
 # shellcheck source=study_area_remote.sh
 source "$REPO_ROOT/data-raw/study_area_remote.sh"
+# lines_check: the groups a run leaves out that its recompute reads (link#531).
+source "$REPO_ROOT/data-raw/study_area_lines.sh"
 PHASES_TSV=""
 if [ "$PREFLIGHT_ONLY" = "0" ]; then
   phases_init "$LOG_DIR/${TS}_phases.tsv"
@@ -1737,8 +1739,16 @@ if [ "$PREFLIGHT_ONLY" = "1" ]; then
     (cd "$REPO_ROOT" && LNK_DECISION_FILE="$DECISION_FILE" LNK_LOAD=loadall Rscript data-raw/study_area_wsgs.R \
        ${EXACT_ARG[@]+"${EXACT_ARG[@]}"} "${FOCAL_ARR[0]}" "$CONFIG" >/dev/null) \
       || { echo "FATAL: the dispatcher's --focal could not be resolved" >&2; exit 1; }
+    PF_ALL=""
+    for f in "${FOCAL_ARR[@]}"; do
+      B=$(cd "$REPO_ROOT" && LNK_LOAD=loadall Rscript data-raw/study_area_wsgs.R \
+            ${EXACT_ARG[@]+"${EXACT_ARG[@]}"} "$f" "$CONFIG") \
+        || { echo "FATAL: --focal=$f could not be resolved" >&2; exit 1; }
+      PF_ALL="${PF_ALL:+$PF_ALL,}$(echo "$B" | tr -d '[:space:]')"
+    done
   fi
   print_decisions "$DECISION_FILE"
+  [ -z "${PF_ALL:-}" ] || lines_check "$PF_ALL"
   # Report what was NOT checked. Several gates are gated on N_CY > 0, so a
   # bare --preflight-only silently skips the credential probes — which are
   # the highest-value ones, since an expired token is what motivated them.
@@ -1765,8 +1775,10 @@ fi
 # its drainage closure, DS-first. Exact (--buckets-exact): each list is the
 # host's bucket as given, in its order, less the species-less groups; what a
 # `study_area_buckets.R --atom=group` split prints. The recompute settles
-# access either way; the closure is a speed and guard-noise knob, not a
-# correctness lever (RUNBOOK §8d).
+# access either way, but since 0.93.0 its post-condition passes only when the
+# run, or the schema, holds every group the line rule reads, which the outlet
+# closure does not give (link#522): `lines_check` refuses such a run before
+# spend (link#531; closure mode adding them is link#546).
 if [ "$BUCKETS_EXACT" = "1" ]; then
   BUCKET_MODE=exact; WSGS_FLAG=(--exact)
   echo "=== resolve exact buckets (--buckets-exact; order as given, species filter only) ==="
@@ -1813,6 +1825,9 @@ if [ -n "$DUP" ]; then
 fi
 unset LNK_DECISION_FILE
 print_decisions "$DECISION_FILE"
+RUN_ALL="$DISP_BUCKET"
+for WS in ${HOST_ARR[@]+"${HOST_ARR[@]}"}; do RUN_ALL="$RUN_ALL,${HOST_BUCKET[$WS]}"; done
+lines_check "$RUN_ALL"
 
 # --- record a run made without the pre-run gate (link#372) -----------------
 # After --preflight-only has exited, which promises no writes. The row's

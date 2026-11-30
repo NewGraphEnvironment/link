@@ -468,3 +468,45 @@ test_that("the recompute's post-condition takes the written-reason override (rou
   expect_match(txt, 'Sys.getenv("LNK_GUARD_DOWNSTREAM_NOTE", "")', fixed = TRUE)
   expect_match(txt, "override = if \\(nzchar\\(trimws\\(note\\)\\)\\) note")
 })
+
+# --- the run-level check before spend (link#531) -----------------------------
+
+run_unread_mocks <- function(env, deps, held = character(0), absent = character(0),
+                             modelled = c("A", "B", "C", "D", "E")) {
+  local_mocked_bindings(
+    lnk_wsg_resolve = function(cfg, loaded, wsgs = NULL, ...) modelled,
+    .lnk_wsg_fwa_unloaded = function(conn, wsgs) intersect(wsgs, absent),
+    .lnk_wsg_line_deps = function(conn, aoi) deps[[aoi]],
+    .lnk_wsg_unheld = function(conn, cfg, wsgs) sort(setdiff(wsgs, held)),
+    .env = env
+  )
+}
+
+test_that(".lnk_wsg_run_unread names the line-rule groups a run leaves out and the schema lacks", {
+  run_unread_mocks(environment(), deps = list(A = c("B", "C", "Z"), B = c("A", "D")))
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(), c("a", "B"))
+  # B is in the run; Z is not modelled; C and D are outside and unheld.
+  expect_identical(r$unread, data.frame(wsg = c("A", "B"), groups = c("C", "D")))
+  expect_identical(r$fwa_absent, character(0))
+})
+
+test_that(".lnk_wsg_run_unread passes a group the schema already holds", {
+  run_unread_mocks(environment(), deps = list(A = c("C", "D")), held = c("C", "D"))
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(), "A")
+  expect_identical(nrow(r$unread), 0L)
+})
+
+test_that(".lnk_wsg_run_unread names modelled groups with no FWA, as the check does", {
+  run_unread_mocks(environment(), deps = list(A = c("C", "E")), held = "C", absent = "E")
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(), "A")
+  expect_identical(nrow(r$unread), 0L)
+  expect_identical(r$fwa_absent, "E")
+})
+
+test_that(".lnk_wsg_run_unread asks nothing when the run holds every modelled group", {
+  run_unread_mocks(environment(), deps = list())
+  local_mocked_bindings(.lnk_wsg_line_deps = function(conn, aoi) stop("not asked"))
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(),
+                           c("A", "B", "C", "D", "E"))
+  expect_identical(nrow(r$unread), 0L)
+})

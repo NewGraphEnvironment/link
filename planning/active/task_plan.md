@@ -8,17 +8,10 @@ Batch 27 of `planning/backlog.md`: #527, #522, #525. One end-to-end `study_area_
 
 No plan gate in this pane: the coordinator dispatched this park (`park review`), so its plan gate reads this file. The decisions below are the plan's; the owner's forks are under "Open decisions" below. Decided here: Phase 1's cause is tested from the job logs and the line-rule computation before any modelling; the compare skips a group whose species the reference does not model (Phase 3); the batch stays one PR, and closure mode splits out under the umbrella's rule only if Phase 4's ceiling trips.
 
-## Open decisions
+## Decisions answered by the owner, 2026-11-30 (recorded in #531's body)
 
-1. **#522: how a run gets every group whose barrier rows its walk reads.**
-   (a) **Recommended:** two parts. `study_area_run.sh --buckets-exact` (the mode #527 ran in) checks the union of the hosts' lists against the line rule before any spend and refuses, naming the missing groups, unless `LNK_GUARD_DOWNSTREAM_NOTE` gives a reason; and closure mode adds the line rule's groups transitively and downstream-first, in `study_area_wsgs.R`, behind a ceiling (Phase 4). More groups are modelled.
-   (b) Load the extra groups' rows from a published export (`lnk_downstream_files()` / `lnk_downstream_load()`); needs an export at 0.93.0 or later, which does not exist yet.
-   (c) Keep the outlet closure and document the override as the way to run a scratch closure.
-   Phase 4 builds (a) unless the answer differs.
-2. **#525: does a finished run drop its working schemas unless asked to keep them?**
-   (a) **Recommended:** yes. `wsg_run_one.R` drops `working_<wsg>` once the run's log row is closed, unless `LNK_KEEP_WORKING=1`; `study_area_run.sh --keep-working` sets it on both legs (the remote leg through `remote_leg_cmd`) and prints it in the decisions block. The three research scripts that read `working_<wsg>` after a model (`breaks_diff.R`, `crossings_parity.R`, `exp_gradient_extra_breaks.R`) say in their headers that they need it. `habitat_variants_build.R` keeps its focal schemas itself and is unchanged.
-   (b) No: keep by default, and add `--drop-working` to drop.
-   Phase 5 builds (a) unless the answer differs.
+1. **#522: split.** The transitive line rule reaches 192 to 196 of 241 groups (Phase 4's measurement), so the ceiling trips. This PR carries the pre-spend check, in both bucket modes and under `--preflight-only`; closure mode's half is #546.
+2. **#525: drop by default.** `wsg_run_one.R` drops `working_<wsg>` after the run's log row closes unless `LNK_KEEP_WORKING=1`; `study_area_run.sh --keep-working`; `lnk_working_schemas()`.
 
 ## Phase 1: Name #527's cause, and unblock its job
 
@@ -42,15 +35,15 @@ The Plan review showed the driver does not lose the error text: `message()` goes
 - [x] `R/lnk_compare_mapping_code.R`: raise it with the same message. `lnk_compare_run.R:200` and `wsg_vignette_data.R:107` are unaffected, since the class inherits `error`
 - [x] `data-raw/study_area_compare.R` (which reaches it through `wsg_compare.R:94`): report that class as `NOTE: <n> group(s) with no species the reference models skipped: <WSG> (<species>)`, as the paused skip; other errors unchanged; still `stop()` when no group was compared and none skipped this way
 
-## Phase 4: Runs read every group their walk reads (#522; open decision 1)
+## Phase 4: Runs refuse before spend when they leave out a group their recompute reads (#522; decision 1)
 
 - [x] Measure before changing: for focal sets FINA, PARS+BULK and #527's 17 groups, the groups the outlet closure gives, the groups the transitive line rule adds, and the seconds it takes; write to `findings.md`. **Ceiling, set now:** if the transitive set for any of the three exceeds 40 groups, closure mode adds one level only and the driver writes the override reason for the added groups' recompute itself, or, if one level does not pass either, the closure-mode half becomes its own issue naming move 19 (the umbrella's split rule) and this PR carries the exact-list check alone
-- [ ] Tests: the exact-list check names a missing line-rule group and passes when the schema already holds it; closure mode (live, skips without m4's database) adds a group missing from the outlet closure and keeps downstream-first order
-- [ ] The exact-list check (decision (a)): mirror the guard: line-rule groups intersected with the modelled groups, less every host's list, less the groups the schema already holds (`.lnk_wsg_unheld()`, `lnk_wsg_downstream_check.R:570-573`), so an exact re-run into a populated schema (move 17's) passes. Before any spend and under `--preflight-only` (`study_area_run.sh:1731`): start `recompute_deps.R` before the buckets resolve and wait for it before the spin (`:1909-1925`, `:1972`), walking its `line` rows transitively, or call `.lnk_wsg_line_deps()` per group, whichever the measurement says is cheaper. Refuse naming the missing groups unless `LNK_GUARD_DOWNSTREAM_NOTE` is set
-- [ ] Closure mode (decision (a)): in `study_area_wsgs.R`, or an opt-in argument to `lnk_wsg_resolve()`, never its default (`study_area_buckets.R:303` and `habitat_variants_build.R:736` call closure mode); the decisions block names the groups the line rule added
-- [ ] Named as deferred in the PR: the variants base checks each group in error mode before modelling it (`habitat_variants_build.R:771`), and groups whose lines depend on each other pass in no order, so #522's variants case is not fixed here; per-host closures overlap more, and a shared group is modelled twice (closure mode only warns)
-- [ ] `data-raw/pretest_inputs.csv`: change `R/lnk_wsg_deps.R`'s row from `none` if code `wsg_run_one.R` reaches now calls it (`test-pretest.R:44`)
-- [ ] RUNBOOK §8c and §8d (around the "not a correctness lever" sentence) and the driver comment at `study_area_run.sh:1767-1768`: since 0.93.0 the closure decides whether the recompute's post-condition passes
+- [x] Tests: the check names a missing line-rule group and passes when the schema already holds it (`test-lnk_wsg_downstream_check.R`); the driver's lib refuses, passes, and honours a non-blank reason (`test-study_area_lines.R`); each shown to fail on a mutant (3 of 78, 3 of 15)
+- [x] The pre-spend check (decision 1): `.lnk_wsg_run_unread()`, `data-raw/study_area_lines_check.R`, `lines_check` in `data-raw/study_area_lines.sh`, in both bucket modes and under `--preflight-only`; called per group (4 s for #527's 14). Live on m4: #527's 14 refused into an empty schema naming 37 groups, passed into `fresh_default`. Was: the exact-list check (decision (a)): mirror the guard: line-rule groups intersected with the modelled groups, less every host's list, less the groups the schema already holds (`.lnk_wsg_unheld()`, `lnk_wsg_downstream_check.R:570-573`), so an exact re-run into a populated schema (move 17's) passes. Before any spend and under `--preflight-only` (`study_area_run.sh:1731`): start `recompute_deps.R` before the buckets resolve and wait for it before the spin (`:1909-1925`, `:1972`), walking its `line` rows transitively, or call `.lnk_wsg_line_deps()` per group, whichever the measurement says is cheaper. Refuse naming the missing groups unless `LNK_GUARD_DOWNSTREAM_NOTE` is set
+- [x] (split to #546 by decision 1) Closure mode (decision (a)): in `study_area_wsgs.R`, or an opt-in argument to `lnk_wsg_resolve()`, never its default (`study_area_buckets.R:303` and `habitat_variants_build.R:736` call closure mode); the decisions block names the groups the line rule added
+- [x] Named as deferred in the PR (and in #546): the variants base checks each group in error mode before modelling it (`habitat_variants_build.R:771`), and groups whose lines depend on each other pass in no order, so #522's variants case is not fixed here; per-host closures overlap more, and a shared group is modelled twice (closure mode only warns)
+- [x] (not needed: nothing `wsg_run_one.R` reaches calls it; the new data-raw files sit outside `PRETEST_LINK_PATHS`) `data-raw/pretest_inputs.csv`: change `R/lnk_wsg_deps.R`'s row from `none` if code `wsg_run_one.R` reaches now calls it (`test-pretest.R:44`)
+- [x] RUNBOOK §8c and §8d (around the "not a correctness lever" sentence) and the driver comment at `study_area_run.sh:1767-1768`: since 0.93.0 the closure decides whether the recompute's post-condition passes
 
 ## Phase 5: Runs drop their working schemas; a lister names the rest (#525; open decision 2)
 

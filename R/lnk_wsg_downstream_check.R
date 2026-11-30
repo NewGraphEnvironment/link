@@ -716,6 +716,44 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 }
 
 
+#' The groups a run leaves out that its recompute's downstream check reads
+#'
+#' The check (`lnk_wsg_downstream_check()`) refuses a group when a modelled
+#' group touching a line on its downstream paths (the line rule) holds no
+#' barrier rows in the persist schema, or when a modelled group has no FWA
+#' streams in this database. Before a run spends anything, this asks the same
+#' of the run's whole list: for each group in `wsgs`, the line-rule groups
+#' outside the run that the schema does not hold (link#522, link#531). A
+#' group the schema already holds passes, so an exact re-run into a populated
+#' schema is not refused.
+#'
+#' @param wsgs Every group the run models, on every host.
+#' @return A list: `unread`, a data frame (`wsg`, `groups`) with one row per
+#'   run group that reads an unheld group outside the run, `groups` comma
+#'   joined; `fwa_absent`, the modelled groups with no FWA streams here, which
+#'   every recompute's check names.
+#' @noRd
+.lnk_wsg_run_unread <- function(conn, cfg, loaded, wsgs) {
+  wsgs <- unique(toupper(wsgs))
+  modelled <- suppressMessages(lnk_wsg_resolve(cfg, loaded, wsgs = NULL))
+  none <- data.frame(wsg = character(0), groups = character(0))
+  absent <- sort(.lnk_wsg_fwa_unloaded(conn, modelled))
+  outside <- setdiff(modelled, c(wsgs, absent))
+  if (length(outside) == 0L) return(list(unread = none, fwa_absent = absent))
+  deps <- lapply(stats::setNames(wsgs, wsgs), function(w) {
+    intersect(.lnk_wsg_line_deps(conn, w), outside)
+  })
+  unheld <- .lnk_wsg_unheld(conn, cfg, sort(unique(unlist(deps, use.names = FALSE))))
+  hit <- vapply(deps, function(d) paste(sort(intersect(d, unheld)), collapse = ","),
+                character(1))
+  hit <- hit[nzchar(hit)]
+  list(unread = if (length(hit)) {
+         data.frame(wsg = names(hit), groups = unname(hit))
+       } else none,
+       fwa_absent = absent)
+}
+
+
 #' The groups among `wsgs` holding no rows in the persist schema's barriers
 #'
 #' A schema without the table holds none for any of them.

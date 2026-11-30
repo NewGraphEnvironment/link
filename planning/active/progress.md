@@ -68,3 +68,7 @@ mandate; the merge stays with me.
 ## Phase 3, 2026-11-29
 - `.lnk_mc_compare_species()` (`R/lnk_compare_mapping_code.R`) raises `lnk_compare_no_shared_species` (inherits `error`, carries `link_species`) only for a non-empty link side with no `species =` narrowing; `study_area_compare.R` skips such groups with a NOTE, and exits 0 when every group was skipped that way.
 - Live, read-only on m4's `fresh_default`: SAHD (GR) skipped with the NOTE; LNRS stays a plain error there because that build predates RB's unpause (empty link side).
+
+## Phase 4, 2026-11-30 (resumed on m4, interactive)
+- Merged origin/main (0.97.0) cleanly. Asked decisions 1 and 2: owner chose split and drop-by-default; recorded in #531's body and the plan. Filed #546 for closure mode's half.
+- The pre-spend check: `.lnk_wsg_run_unread()`, `study_area_lines_check.R`, `study_area_lines.sh`, wired in both bucket modes and `--preflight-only`; RUNBOOK §8c and the driver comment say the closure now decides whether the post-condition passes.

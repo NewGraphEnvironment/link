@@ -2346,6 +2346,19 @@ the recompute's post-condition refuses. A deliberate partial build (a scratch se
 passes the post-condition with a written reason, `LNK_GUARD_DOWNSTREAM_NOTE="..."`, recorded as
 at model time.
 
+**`study_area_run.sh` asks this of the whole run before any spend (link#531).** A run that
+leaves such a group out, into a schema that does not hold it, would fail every affected
+recompute after modelling (#527: 14 of 17 groups on an exact list). So after the buckets
+resolve, in either mode and under `--preflight-only`, `data-raw/study_area_lines_check.R`
+(`.lnk_wsg_run_unread()`) takes each run group's line-rule groups, less the run's own groups
+and the groups the schema already holds, and the driver refuses naming them, unless
+`LNK_GUARD_DOWNSTREAM_NOTE` gives the reason the post-condition would accept. It costs 0.1 to
+1.2 s a group. Closure mode does not add those groups: from FINA, from PARS + BULK and from
+#527's groups the line rule applied transitively reaches 192 to 196 of 241 groups
+(`data-raw/logs/study_area_531/closure_line_rule.csv`), so the closure's own half is #546. Since
+0.93.0, then, the closure decides whether the recompute's post-condition passes; before it, it
+was only a speed knob.
+
 `lnk_pipeline_run()` computes accessibility from the **already-persisted**
 barriers of the WSGs downstream. Model a WSG before them and the access query
 finds no downstream dams, marks dammed-off segments accessible, and **exits 0** —
