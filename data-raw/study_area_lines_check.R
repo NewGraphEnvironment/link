@@ -5,10 +5,13 @@
 # From 0.93.0 a gradient barrier is persisted only by the group owning its
 # segment (link#386), so the recompute's post-condition refuses a group when
 # a modelled group touching a line on its downstream paths (the line rule)
-# holds no barrier rows in the persist schema. A run that lists only some
+# holds no barrier rows in the persist schema (and, as before, when a
+# blocking dam downstream is not persisted, or a downstream group has no FWA
+# streams in this database). A run that lists only some
 # groups into a schema that does not hold those groups fails every such
-# recompute after the spend (link#527). This asks the same question of the
-# run's whole list first (link#531), through `.lnk_wsg_run_unread()`.
+# recompute after the spend (link#527). This runs the post-condition's own
+# check, in warn mode, on each run group against the schema as it stands, and
+# keeps what the run cannot supply itself (link#531, `.lnk_wsg_run_unread()`).
 #
 # Usage: LNK_SCHEMA=<schema> [LNK_LOAD=loadall] \
 #          Rscript study_area_lines_check.R <WSG1,WSG2,...> <config>
@@ -47,26 +50,31 @@ cfg$pipeline$schema <- schema
 loaded <- lnk_load_overrides(cfg)
 
 t0 <- proc.time()[["elapsed"]]
-res <- link:::.lnk_wsg_run_unread(conn, cfg, loaded, wsgs)
+res <- suppressMessages(link:::.lnk_wsg_run_unread(conn, cfg, loaded, wsgs))
 DBI::dbDisconnect(conn)
 secs <- proc.time()[["elapsed"]] - t0
 
-u <- res$unread
-if (nrow(u) == 0L && length(res$fwa_absent) == 0L) {
-  cat(sprintf("  line rule: every group the %d run group(s) read is in the run or held in %s (%.1f s)\n",
+if (nrow(res) == 0L) {
+  cat(sprintf("  post-condition: every group the %d run group(s)' recompute checks read is in the run or held in %s (%.1f s)\n",
               length(wsgs), schema, secs))
   quit(status = 0)
 }
-missing <- sort(unique(unlist(strsplit(u$groups, ","), use.names = FALSE)))
-if (length(missing)) {
-  cat(sprintf(paste0("  line rule: %d group(s) the run leaves out and %s does not hold are read by ",
-                     "%d run group(s)' downstream checks (%.1f s):\n"),
-              length(missing), schema, nrow(u), secs))
-  cat(sprintf("    missing: %s\n", paste(missing, collapse = ",")))
-  cat(sprintf("    %s reads %s\n", u$wsg, u$groups), sep = "")
+cat(sprintf("  post-condition: %d run group(s)' recompute check would refuse against %s (%.1f s):\n",
+            nrow(res), schema, secs))
+named <- function(col) sort(unique(unlist(strsplit(res[[col]], ","), use.names = FALSE)))
+for (col in c("unheld", "dams", "unloaded")) {
+  g <- named(col)
+  if (length(g) == 0L) next
+  what <- switch(col,
+    unheld = "line-rule groups the run leaves out holding no barrier rows (or no FWA streams) here",
+    dams = "groups the run leaves out holding a blocking dam not persisted as a barrier",
+    unloaded = "downstream groups with no FWA streams in this database")
+  cat(sprintf("    %s: %s\n", what, paste(g, collapse = ",")))
 }
-if (length(res$fwa_absent)) {
-  cat(sprintf("  modelled group(s) with no FWA streams in this database, which every recompute's check names: %s\n",
-              paste(res$fwa_absent, collapse = ",")))
+for (i in seq_len(nrow(res))) {
+  parts <- c(if (nzchar(res$unheld[i])) paste("reads", res$unheld[i]),
+             if (nzchar(res$dams[i])) paste("dams in", res$dams[i]),
+             if (nzchar(res$unloaded[i])) paste("unloaded", res$unloaded[i]))
+  cat(sprintf("    %s: %s\n", res$wsg[i], paste(parts, collapse = "; ")))
 }
 quit(status = 3)

@@ -2353,10 +2353,13 @@ at model time.
 leaves such a group out, into a schema that does not hold it, would fail every affected
 recompute after modelling (#527: 14 of 17 groups on an exact list). So after the buckets
 resolve, in either mode and under `--preflight-only`, `data-raw/study_area_lines_check.R`
-(`.lnk_wsg_run_unread()`) takes each run group's line-rule groups, less the run's own groups
-and the groups the schema already holds, and the driver refuses naming them, unless
-`LNK_GUARD_DOWNSTREAM_NOTE` gives the reason the post-condition would accept. It costs 0.1 to
-1.2 s a group. Closure mode does not add those groups: from FINA, from PARS + BULK and from
+(`.lnk_wsg_run_unread()`) runs the post-condition's own check, in warn mode, on each run group
+against the schema as it stands, and keeps what the run cannot supply: line-rule groups outside
+the run holding no barrier rows, groups outside the run holding a blocking dam not persisted as a
+barrier (a held group built before a CABD change), and downstream groups with no FWA streams. The
+driver refuses naming them, unless `LNK_GUARD_DOWNSTREAM_NOTE` gives the reason the
+post-condition would accept. It costs about half a second a group (7 s for #527's 14); a run
+holding every modelled group checks only that every group has FWA streams. Closure mode does not add those groups: from FINA, from PARS + BULK and from
 #527's groups the line rule applied transitively reaches 192 to 196 of 241 groups
 (`data-raw/logs/study_area_531/closure_line_rule.csv`), so the closure's own half is #546. Since
 0.93.0, then, the closure decides whether the recompute's post-condition passes; before it, it

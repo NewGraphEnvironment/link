@@ -281,7 +281,8 @@ lnk_compare_mapping_code <- function(conn, aoi, cfg,
 #' classed `lnk_compare_no_shared_species` (inheriting `error`, with the link
 #' species in `link_species`), so a study-area compare can skip such a group
 #' as it skips a paused-only one (link#527). An empty link side (nothing
-#' persisted) and an empty narrowing stay plain errors.
+#' persisted), an empty reference side (a reference holding no mapping code)
+#' and an empty narrowing stay plain errors.
 #' @noRd
 .lnk_mc_compare_species <- function(link_sp, ref_sp, species, aoi) {
   cmp <- intersect(link_sp, ref_sp)
@@ -290,7 +291,7 @@ lnk_compare_mapping_code <- function(conn, aoi, cfg,
   msg <- paste0("no shared mapping_code_<sp> columns to compare for ", aoi,
                 " (link: ", paste(link_sp, collapse = ","),
                 "; ref: ", paste(ref_sp, collapse = ","), ").")
-  if (length(link_sp) > 0L && is.null(species)) {
+  if (length(link_sp) > 0L && length(ref_sp) > 0L && is.null(species)) {
     stop(structure(
       class = c("lnk_compare_no_shared_species", "error", "condition"),
       list(message = msg, call = NULL, aoi = aoi, link_species = link_sp)))

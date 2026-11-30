@@ -114,6 +114,11 @@ test_that("no shared species is classed only when link models some and none is n
   e <- tryCatch(f(character(0), ref, NULL, "SAHD"), error = function(e) e)
   expect_false(inherits(e, "lnk_compare_no_shared_species"))
   expect_s3_class(e, "error")
+  # A reference holding no mapping code at all: a plain error, so a broken
+  # reference fails the compare instead of skipping every group.
+  e <- tryCatch(f("GR", character(0), NULL, "SAHD"), error = function(e) e)
+  expect_false(inherits(e, "lnk_compare_no_shared_species"))
+  expect_s3_class(e, "error")
   # A narrowing that leaves nothing is the caller's own choice: a plain error.
   e <- tryCatch(f(c("BT", "GR"), ref, "GR", "SAHD"), error = function(e) e)
   expect_false(inherits(e, "lnk_compare_no_shared_species"))

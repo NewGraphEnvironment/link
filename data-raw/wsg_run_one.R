@@ -102,6 +102,12 @@ if (length(active) == 0L) {
 # DS-first precondition stated in the header above rather than trusting it.
 #   LNK_GUARD_DOWNSTREAM=error (default) | warn | ignore
 #   LNK_GUARD_DOWNSTREAM_NOTE=<justification>  -> proceed, recorded in the log
+# LNK_KEEP_WORKING (link#525) is read at the end, and checked here, so a typo
+# refuses before the model rather than after it.
+keep_working <- Sys.getenv("LNK_KEEP_WORKING", "0")
+if (!keep_working %in% c("0", "1")) {
+  stop("LNK_KEEP_WORKING must be 0 or 1 (got '", keep_working, "')", call. = FALSE)
+}
 guard_mode <- Sys.getenv("LNK_GUARD_DOWNSTREAM", "error")
 if (!guard_mode %in% c("error", "warn", "ignore")) {
   stop("LNK_GUARD_DOWNSTREAM must be error, warn or ignore (got '",
@@ -239,10 +245,6 @@ cat(sprintf("[wsg_run_one] %s done in %.1f min (persist=%s)\n",
 # research scripts that read `working_<wsg>` after a model (breaks_diff.R,
 # crossings_parity.R, exp_gradient_extra_breaks.R). Its seconds sit outside
 # the "done in" clock, which the pre-run gate reads.
-keep_working <- Sys.getenv("LNK_KEEP_WORKING", "0")
-if (!keep_working %in% c("0", "1")) {
-  stop("LNK_KEEP_WORKING must be 0 or 1 (got '", keep_working, "')", call. = FALSE)
-}
 working <- paste0("working_", tolower(wsg))
 if (identical(keep_working, "1")) {
   cat(sprintf("[wsg_run_one] %s kept %s (LNK_KEEP_WORKING=1)\n", wsg, working))
