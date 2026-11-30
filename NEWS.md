@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.97.0
 
 **link pins fresh 0.57.0: `lake_rearing` counts reservoirs, and YAML is read as UTF-8 whatever the locale** ([#511](https://github.com/NewGraphEnvironment/link/issues/511), backlog move 21). No output token moves.
 
