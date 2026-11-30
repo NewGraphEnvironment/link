@@ -40,7 +40,10 @@ link#177).
 Copies the per-WSG staging tables (\verb{<schema>.streams},
 \verb{<schema>.streams_habitat}) from the working schema into the
 persistent province-wide tables (\verb{<persist_schema>.streams},
-\verb{<persist_schema>.streams_habitat_<sp>}, one per species). Wide-per-
+\verb{<persist_schema>.streams_habitat_<sp>}, one per species), and, where
+the working schema holds them, its barriers, overrides, access,
+mapping-code and near-river tables and its PSCIS placement
+(\verb{<persist_schema>.pscis}, with \code{match_source} \code{snap} or \code{xref}). Wide-per-
 species pivot — fresh's long-format \code{streams_habitat} (one row per
 segment-species) becomes one row per segment in each per-species
 table.

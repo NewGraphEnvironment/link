@@ -501,3 +501,114 @@ test_that("the wide access and mapping-code writes fire only beside their workin
   expect_match(both, "s\\.watershed_group_code")
   expect_match(both, "INSERT INTO fresh\\.streams_mapping_code \\(.*mapping_code_bt.*mapping_code_sk.*\\)")
 })
+
+# The working pscis table's columns, as the catalog lists them; NULL for none.
+mock_dbi_pscis <- function(cols) {
+  list(
+    dbGetQuery = function(conn, sql, ...) {
+      if (grepl("table_name = 'pscis'", sql, fixed = TRUE)) {
+        return(data.frame(column_name = cols))
+      }
+      data.frame(x = integer(0))
+    },
+    dbQuoteString = function(...) DBI::SQL("'working_atna'")
+  )
+}
+
+pscis_cols_working <- c("stream_crossing_id", "watershed_group_code",
+  "linear_feature_id", "blue_line_key", "downstream_route_measure",
+  "distance_to_stream", "modelled_crossing_id", "name_score",
+  "width_order_score", "match_source", "wscode_ltree", "geom_snapped")
+
+test_that("lnk_persist_write replaces the group's PSCIS placement (link#529)", {
+  captured <- character(0)
+  local_mocked_bindings(
+    .lnk_db_execute = function(conn, sql) {
+      captured <<- c(captured, sql); invisible(NULL)
+    }
+  )
+  m <- mock_dbi_pscis(pscis_cols_working)
+  with_mocked_bindings(
+    dbGetQuery = m$dbGetQuery, dbQuoteString = m$dbQuoteString,
+    .package = "DBI",
+    lnk_persist_write(structure(list(), class = "DBIConnection"),
+                      aoi = "ATNA", cfg = lnk_config("default"),
+                      species = "BT")
+  )
+  joined <- paste(captured, collapse = "\n")
+  del <- grep("DELETE FROM fresh\\.pscis WHERE", captured)
+  ins <- grep("INSERT INTO fresh\\.pscis ", captured)
+  expect_length(del, 1L)
+  expect_length(ins, 1L)
+  expect_lt(del, ins)
+  expect_match(captured[del], "watershed_group_code = 'ATNA'")
+  expect_match(joined, paste0(
+    "INSERT INTO fresh\\.pscis \\(stream_crossing_id, watershed_group_code, ",
+    "linear_feature_id, blue_line_key, downstream_route_measure, ",
+    "distance_to_stream, modelled_crossing_id, name_score, width_order_score, ",
+    "match_source\\)\\s+SELECT stream_crossing_id, watershed_group_code, ",
+    "linear_feature_id, blue_line_key, downstream_route_measure, ",
+    "distance_to_stream, modelled_crossing_id, name_score, width_order_score, ",
+    "match_source\\s+FROM working_atna\\.pscis\\s+",
+    "WHERE watershed_group_code = 'ATNA'"))
+})
+
+test_that("a working pscis built before link#529 persists match_source NULL", {
+  captured <- character(0)
+  local_mocked_bindings(
+    .lnk_db_execute = function(conn, sql) {
+      captured <<- c(captured, sql); invisible(NULL)
+    }
+  )
+  m <- mock_dbi_pscis(setdiff(pscis_cols_working, "match_source"))
+  with_mocked_bindings(
+    dbGetQuery = m$dbGetQuery, dbQuoteString = m$dbQuoteString,
+    .package = "DBI",
+    lnk_persist_write(structure(list(), class = "DBIConnection"),
+                      aoi = "ATNA", cfg = lnk_config("default"),
+                      species = "BT")
+  )
+  ins <- grep("INSERT INTO fresh\\.pscis ", captured, value = TRUE)
+  expect_length(ins, 1L)
+  expect_match(ins, "width_order_score, NULL::text AS match_source\\s+FROM")
+})
+
+test_that("a working pscis missing any other placement column fails before any write", {
+  captured <- character(0)
+  local_mocked_bindings(
+    .lnk_db_execute = function(conn, sql) {
+      captured <<- c(captured, sql); invisible(NULL)
+    }
+  )
+  m <- mock_dbi_pscis(setdiff(pscis_cols_working, "name_score"))
+  with_mocked_bindings(
+    dbGetQuery = m$dbGetQuery, dbQuoteString = m$dbQuoteString,
+    .package = "DBI",
+    expect_error(
+      lnk_persist_write(structure(list(), class = "DBIConnection"),
+                        aoi = "ATNA", cfg = lnk_config("default"),
+                        species = "BT"),
+      "name_score")
+  )
+  # Nothing is deleted or written: the group's streams, habitat and barriers
+  # keep their rows (round 1 of the branch review).
+  expect_length(captured, 0L)
+})
+
+test_that("lnk_persist_write leaves the PSCIS placement alone with no working pscis", {
+  captured <- character(0)
+  local_mocked_bindings(
+    .lnk_db_execute = function(conn, sql) {
+      captured <<- c(captured, sql); invisible(NULL)
+    }
+  )
+  m <- mock_dbi_pscis(character(0))
+  with_mocked_bindings(
+    dbGetQuery = m$dbGetQuery, dbQuoteString = m$dbQuoteString,
+    .package = "DBI",
+    lnk_persist_write(structure(list(), class = "DBIConnection"),
+                      aoi = "ATNA", cfg = lnk_config("default"),
+                      species = "BT")
+  )
+  expect_false(any(grepl("fresh.pscis", captured, fixed = TRUE)))
+})
