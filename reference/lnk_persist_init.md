@@ -1,9 +1,12 @@
 # Initialize persistent province-wide habitat tables
 
 Creates `<schema>.streams` and `<schema>.streams_habitat_<sp>` (one per
-species) with `IF NOT EXISTS`. Idempotent — safe to call before every
-per-WSG run, and safe under concurrent first-time provisioning (multiple
-workers can race; only one CREATE wins).
+species) with `IF NOT EXISTS`, beside the barriers, overrides, access,
+mapping-code, near-river and log tables, and `<schema>.pscis`: where
+link placed each PSCIS assessment, and whether the snap or the bundle's
+xref CSV placed it (`match_source`, `snap` or `xref`). Idempotent — safe
+to call before every per-WSG run, and safe under concurrent first-time
+provisioning (multiple workers can race; only one CREATE wins).
 
 ## Usage
 

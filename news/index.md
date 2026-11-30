@@ -1,5 +1,47 @@
 # Changelog
 
+## link (development version)
+
+**Where link placed each PSCIS assessment is kept in the persist
+schema**
+([\#529](https://github.com/NewGraphEnvironment/link/issues/529),
+backlog move 20,
+[\#532](https://github.com/NewGraphEnvironment/link/issues/532)). A
+reader joining PSCIS fields to segments now reads link’s own placement
+instead of reproducing `.lnk_pipeline_pscis_build()`’s match. No
+existing persisted table, token or `config_hash` moves (proof:
+`data-raw/logs/pscis_persist_529/`).
+
+- **`<schema>.pscis`**, keyed
+  `(stream_crossing_id, watershed_group_code)`: the FWA line, blue line
+  and measure each assessment is placed at, its snap distance, the
+  modelled crossing it matched, `name_score`, `width_order_score`, and
+  `match_source`: `snap` for a row the pick placed, `xref` for one the
+  bundle’s `pscis_modelledcrossings_streams_xref.csv` placed, which
+  carries no scores.
+  [`lnk_persist_init()`](https://newgraphenvironment.github.io/link/reference/lnk_persist_init.md)
+  creates it and
+  [`lnk_persist_write()`](https://newgraphenvironment.github.io/link/reference/lnk_persist_write.md)
+  replaces a group’s rows from the working table. A working table built
+  before this release (a kept variants base) persists `match_source`
+  NULL. An xref placement takes its crossing’s or line’s group, which
+  can differ from the CSV row’s (BELA 203322 is placed in ATNA). No
+  `run_uid` column: a group’s newest `log` row names its build, as for
+  every persisted table. The habitat export does not carry the table.
+- **Consolidate and a worker’s partial drop treat it as a core persist
+  table**, so a consolidate copies it and refuses a destination that
+  lacks it.
+- **`study_area_verify.sql -v pscis_from=`** (default 0.96.0) checks,
+  for the run’s groups built at that version or later, that every PSCIS
+  barrier has a placement row at its own line and measure and that no
+  assessment is placed in two groups. `study_area_verify_negative.sh`
+  proves each check fails (`PSCIS_FROM`).
+- **Owed after merge:** the pre-run gate before the next provincial run
+  (`R/` and the drivers changed); persisted groups gain `pscis` rows
+  only when re-modelled, so the next provincial run fills every group;
+  [`lnk_persist_init()`](https://newgraphenvironment.github.io/link/reference/lnk_persist_init.md)
+  on any persist schema that takes a consolidate outside a driver run.
+
 ## link 0.95.2
 
 - **The research files read as current verdicts**

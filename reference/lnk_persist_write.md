@@ -55,9 +55,13 @@ lnk_persist_write(
 Copies the per-WSG staging tables (`<schema>.streams`,
 `<schema>.streams_habitat`) from the working schema into the persistent
 province-wide tables (`<persist_schema>.streams`,
-`<persist_schema>.streams_habitat_<sp>`, one per species). Wide-per-
-species pivot — fresh's long-format `streams_habitat` (one row per
-segment-species) becomes one row per segment in each per-species table.
+`<persist_schema>.streams_habitat_<sp>`, one per species), and, where
+the working schema holds them, its barriers, overrides, access,
+mapping-code and near-river tables and its PSCIS placement
+(`<persist_schema>.pscis`, with `match_source` `snap` or `xref`).
+Wide-per- species pivot — fresh's long-format `streams_habitat` (one row
+per segment-species) becomes one row per segment in each per-species
+table.
 
 Idempotent: each call DELETEs all rows for the given AOI before
 INSERTing the fresh ones, so re-running a WSG cleanly replaces its data

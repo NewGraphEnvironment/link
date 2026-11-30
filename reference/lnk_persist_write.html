@@ -95,7 +95,10 @@ written, and the other tables are replaced as usual.</p></dd>
     <p>Copies the per-WSG staging tables (<code>&lt;schema&gt;.streams</code>,
 <code>&lt;schema&gt;.streams_habitat</code>) from the working schema into the
 persistent province-wide tables (<code>&lt;persist_schema&gt;.streams</code>,
-<code>&lt;persist_schema&gt;.streams_habitat_&lt;sp&gt;</code>, one per species). Wide-per-
+<code>&lt;persist_schema&gt;.streams_habitat_&lt;sp&gt;</code>, one per species), and, where
+the working schema holds them, its barriers, overrides, access,
+mapping-code and near-river tables and its PSCIS placement
+(<code>&lt;persist_schema&gt;.pscis</code>, with <code>match_source</code> <code>snap</code> or <code>xref</code>). Wide-per-
 species pivot — fresh's long-format <code>streams_habitat</code> (one row per
 segment-species) becomes one row per segment in each per-species
 table.</p>
