@@ -62,7 +62,7 @@ The Plan review showed the driver does not lose the error text: `message()` goes
 - [x] Commit the run's logs under `data-raw/logs/study_area_531/`
 - [x] Drop `fresh_531_proof` (and `fresh_531_repro` if Phase 1 made it)
 - [x] `NEWS.md` (development heading), `CLAUDE.md` status block, RUNBOOK; `Bump: minor` in the PR body (new export). The PR says scheduled runs publish again only once the external job runs a complete list or sets the override, rather than claiming #527 fixed by the merge alone
-- [ ] `devtools::document()`, `devtools::test()`, `lintr` per-file against `origin/main`, `devtools::check()`
+- [x] `devtools::document()`, `devtools::test()` (7,128 passed, 0 failed), `lintr` per-file against `origin/main` (only indentation-style lints added), `devtools::check()` (0 errors, 0 warnings, 4 notes, all on main)
 
 ## Owed at the end (reported, done after merge)
 
@@ -74,7 +74,7 @@ The Plan review showed the driver does not lose the error text: `message()` goes
 
 - [x] Tests pass (full suite 7,128 passed, 0 failed before the review fixes; touched files after)
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`): 3 rounds, ended by enumeration (`review-verdict.md`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: Phase 1 reproduces the failure before Phase 2 changes it; each new guard is shown to fail with its fix reverted; Phase 6's end-to-end run on a scratch schema is the acceptance for all three issues, and its logs are committed.
