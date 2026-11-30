@@ -75,10 +75,7 @@ test_that(".lnk_yaml_read() names the file in a parse error", {
 # runs past about 1,000 bytes reaches the token list only as a
 # "[N chars quoted ...]" placeholder, so its value is read from the parse
 # tree instead: when any string or name in the tree is a reader's name,
-# every placeholder in the file is reported. A reader's name the token scan
-# already reports adds nothing new; one only in a position it excludes (a
-# slot, a symbol argument name) still reports the file's placeholders, which
-# errs toward refusal. Not caught, by design:
+# every placeholder in the file is reported. Not caught, by design:
 # comments, symbol argument and formal names, slots (`x@read_yaml`), R code
 # held in a string and evaluated later (`eval(str2lang("yaml::read_yaml(p)"))`),
 # and a name or code assembled at run time (`paste0("read", "_yaml")`, a file
