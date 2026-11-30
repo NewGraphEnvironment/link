@@ -2003,9 +2003,12 @@ next dispatch.**
   group. `log_input` fingerprints it. Every reader goes through one builder,
   `.lnk_discharge_sql()` (`R/lnk_discharge.R`): prepare, the validator and the
   variants harness. The #302 calibration scripts read the raw table on purpose,
-  because the ranges were set with NULLs excluded. prepare writes `mad_m3s` as
-  `double precision` itself, because `frs_col_join()` types a subquery's columns
-  `text`.
+  because the ranges were set with NULLs excluded. prepare adds `mad_m3s`
+  (`double precision`) and `mad_m3s_source` itself and resets both to NULL for
+  the run's groups before the join writes them, so a re-run on another fill
+  state or source leaves no old value on a line the new one does not value.
+  `frs_col_join()` updates matched rows only; until fresh 0.57.0 it also typed a
+  subquery's columns `text` (#305, #511).
 - **What `mad` changes** (fresh's rules, after bcfishpass): stream rules that
   inherit thresholds test `mad_m3s` against `*_mad_min/max` instead of channel
   width, so species with no MAD thresholds (BT, GR, KO and RB in `bcfishpass`)
@@ -2054,9 +2057,9 @@ next dispatch.**
   - **The spawning anchor is fresh's first rear L or W rule** (`.frs_run_connectivity()`).
     In the additive branch W comes before L. `lnk_rules_build()` refuses connected rearing,
     and an `area_only` anchor, on a species with `spawn_requires_connected = rearing`.
-  - **Reservoirs:** fresh's rule compiler reads `fwa_lakes_poly` + `fwa_manmade_waterbodies_poly`.
-    Its `lake_rearing` bucket reads lakes only (fresh v0.39.0), so reservoir lines rear but
-    are never `lake_rearing`.
+  - **Reservoirs:** fresh's rule compiler reads `fwa_lakes_poly` + `fwa_manmade_waterbodies_poly`,
+    and since fresh 0.57.0 so does its `lake_rearing` bucket, with the rule's `lake_ha_min` on
+    each (link#511). Until 0.57.0 reservoir lines reared but were never `lake_rearing`.
   - **Rollups split `rearing` km by the polygon each line sits in, not by edge type.**
     `rearing_stream` / `rearing_lake` / `rearing_wetland` partition `rearing`.
     - The polygon is matched by `waterbody_key` against those polygon tables, not
@@ -2491,9 +2494,11 @@ guard (`.lnk_fresh_internal_callsites()`) finds every `getFromNamespace()` call 
 in link's namespace and requires the set to equal the pinned list; it refuses a call
 whose `x` or `ns` is not a literal, and does not see `get(…, envir = asNamespace("fresh"))`
 or `asNamespace("fresh")$x`. fresh's contract test of the same internals is
-NewGraphEnvironment/fresh#329. The pin is fresh v0.56.0 since link 0.90.0 (#507): no
-persisted output moves (`data-raw/logs/fresh_pin_507/`), and the pre-run gate owes a run
-on it once the dispatcher's shared library holds 0.56.0.
+NewGraphEnvironment/fresh#329. The pin is fresh v0.57.0 since the link release that closed #511:
+`lake_rearing` gains reservoir lines and nothing else persisted moves
+(`data-raw/logs/fresh_pin_511/`), and the pre-run gate owes a run on it once the
+dispatcher's shared library holds 0.57.0 at the tag. It was v0.56.0 from link 0.90.0
+(#507), when no persisted output moved (`data-raw/logs/fresh_pin_507/`).
 
 ### The pre-run gate (link#372)
 

@@ -292,12 +292,12 @@ lnk_rollup_wsg <- function(conn, aoi, species,
 
 #' Lake and reservoir polygons, for lake hectares (#310 decision 5)
 #'
-#' Reservoirs count as lakes. fresh's rule compiler already reads both
-#' tables (`.frs_waterbody_tables("L")`), so reservoir lines reach
-#' `rearing` and `rearing_lake_km`; its `lake_rearing` bucket reads
-#' `fwa_lakes_poly` only (fresh v0.39.0), so until that changes no
-#' reservoir is flagged and this join adds no link-side hectares. The two
-#' tables' waterbody keys do not overlap.
+#' Reservoirs count as lakes. fresh's rule compiler reads both tables
+#' (`.frs_waterbody_tables("L")`), so reservoir lines reach `rearing` and
+#' `rearing_lake_km`, and since fresh 0.57.0 its `lake_rearing` bucket reads
+#' both too, with the rule's `lake_ha_min` on each (link#511), so lake
+#' hectares include reservoirs flagged `lake_rearing`. The two tables'
+#' waterbody keys do not overlap.
 #'
 #' @noRd
 .lnk_sql_lake_polys <- function() {

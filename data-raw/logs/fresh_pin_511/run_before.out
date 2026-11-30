@@ -1,0 +1,7 @@
+[run] 2026-11-29T19:32:07Z before: link 67e164ae6b54e100bd7a8d50d649f3acbd7715c2, fresh 0.56.0 (7566f85013d94d4a59a045bd5a857acf975f27b9)
+[run] 2026-11-29T19:32:07Z waiting for a quiet database
+[run] 2026-11-29T19:49:08Z gate passed (quiet minutes 5, waited 17 min)
+[run] 2026-11-29T19:51:57Z before default NARC exit=0 (try 1)
+[run] 2026-11-29T19:53:38Z before default CHWK exit=0 (try 1)
+[run] 2026-11-29T19:55:50Z before bcfishpass NARC exit=0 (try 1)
+[run] 2026-11-29T19:55:50Z RUN511_before_DONE

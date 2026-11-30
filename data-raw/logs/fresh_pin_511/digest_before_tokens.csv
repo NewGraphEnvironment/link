@@ -1,0 +1,3 @@
+"wsg","token_cut","token_acc","token_grad","token_flow"
+"CHWK","cut-full-top-5","acc-v8","grad-seg","q-fwapg"
+"NARC","cut-full-top-5","acc-v8","grad-seg","q-fwapg"

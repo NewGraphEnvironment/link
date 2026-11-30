@@ -5,6 +5,23 @@
 #' @noRd
 `%||%` <- function(x, y) if (is.null(x)) y else x # nolint: object_name_linter.
 
+#' Read a YAML file as UTF-8, whatever the session's locale
+#'
+#' `yaml::read_yaml()` reads through a connection that converts to the native
+#' encoding, so under `LC_CTYPE=C` a file holding a non-ASCII byte (the
+#' bundles' rules and manifests hold em-dashes) reads as NULL or a truncated
+#' list, with only a warning (link#511). Reading the lines as UTF-8 and
+#' parsing them is fresh's form for its own rules read. Every YAML read in
+#' `R/` goes through here; `test-yaml_locale.R` refuses a bare one.
+#'
+#' @param path Path to a YAML file.
+#' @return The parsed YAML.
+#' @noRd
+.lnk_yaml_read <- function(path) {
+  yaml::yaml.load(readLines(path, encoding = "UTF-8", warn = FALSE),
+                  error.label = path)
+}
+
 #' Quote a literal string for SQL (doubles single-quotes)
 #' @noRd
 .lnk_quote_literal <- function(x) {
