@@ -1,0 +1,7 @@
+  focal KAKC,UPET,TSEA,MUSK,PITR,CHES,SAHD,UTRE,LSAL,SALR,MIDR,LNRS,EUCL,EUCH: 14 kept
+    CO,RB,SK: 1 group (KAKC)
+    GR: 3 groups (UPET,TSEA,SAHD)
+    BT,CH,RB: 5 groups (MUSK,LSAL,SALR,EUCL,EUCH)
+    RB: 2 groups (PITR,LNRS)
+    BT,CH,RB,SK: 2 groups (CHES,MIDR)
+    BT,RB,SK: 1 group (UTRE)

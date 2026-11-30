@@ -55,7 +55,7 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 mandate; the merge stays with me.
 ```
 
-## Phase 1, 2026-11-29 (resumed on m4)
+## Phase 1, 2026-11-29 (resumed)
 - Nothing moved on main since the park; the plan stands. Restored the `## Open decisions` heading, which was folded into a paragraph at the park. The issue body has no answers, so decisions 1 and 2 stay open.
 - All 14 failed groups read line-rule groups outside the run. Commented on #527 with the reading, the interim override and the compare answer, and asked for the job logs.
 - Commits: (this one)
@@ -67,11 +67,15 @@ mandate; the merge stays with me.
 
 ## Phase 3, 2026-11-29
 - `.lnk_mc_compare_species()` (`R/lnk_compare_mapping_code.R`) raises `lnk_compare_no_shared_species` (inherits `error`, carries `link_species`) only for a non-empty link side with no `species =` narrowing; `study_area_compare.R` skips such groups with a NOTE, and exits 0 when every group was skipped that way.
-- Live, read-only on m4's `fresh_default`: SAHD (GR) skipped with the NOTE; LNRS stays a plain error there because that build predates RB's unpause (empty link side).
+- Live, read-only on a local `fresh_default`: SAHD (GR) skipped with the NOTE; LNRS stays a plain error there because that build predates RB's unpause (empty link side).
 
-## Phase 4, 2026-11-30 (resumed on m4, interactive)
+## Phase 4, 2026-11-30 (resumed, interactive)
 - Merged origin/main (0.97.0) cleanly. Asked decisions 1 and 2: owner chose split and drop-by-default; recorded in #531's body and the plan. Filed #546 for closure mode's half.
 - The pre-spend check: `.lnk_wsg_run_unread()`, `study_area_lines_check.R`, `study_area_lines.sh`, wired in both bucket modes and `--preflight-only`; RUNBOOK §8c and the driver comment say the closure now decides whether the post-condition passes.
 
 ## Phase 5, 2026-11-30
 - `lnk_working_schemas()` (exported) lists link-made schemas with size and maker; `lnk_pipeline_run()` stamps its working schema; `wsg_run_one.R` drops `working_<wsg>` after the run unless `LNK_KEEP_WORKING=1`; `study_area_run.sh --keep-working` on both legs and in the decisions block. Tests: `test-lnk_working_schemas.R` (24, one live), `test-study_area_remote.R`.
+
+## Phase 6, 2026-11-30
+- The vintage gate refused the proof (loads 28 days old, two sources changed upstream); the owner approved reloading the primitives, done with `snapshot_bcfp.sh --with-bcfp-views --force`. Merged origin/main (0.98.0).
+- Negative: `--preflight-only` on #527's 14 refuses, naming 37 groups. Run: KITL,TSAY,SAHD exact into `fresh_531_proof`: KITL and TSAY pass the post-condition with no override, SAHD under the reason; compare skips SAHD with its NOTE; exit 0; no working schema left. Logs: `data-raw/logs/study_area_531/proof_20261130/`. Scratch schema dropped.
