@@ -727,7 +727,8 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 #' (`wsgs_missing`). Before a run spends anything, this runs that same check
 #' in warn mode on each group in `wsgs` against the schema as it stands, and
 #' keeps what the run itself cannot supply: unheld and dam-holding groups
-#' outside the run, and every unloaded group (link#522, link#531). So a group
+#' outside the run, every unloaded group, and any group, the run's own
+#' included, with no FWA streams in this database (link#522, link#531). So a group
 #' the schema already holds, with its dams persisted, passes, and an exact
 #' re-run into a populated schema is not refused.
 #'
@@ -756,12 +757,17 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
     return(data.frame(wsg = wsgs, unheld = "", unloaded = collapse(absent),
                       dams = ""))
   }
+  # The run lands its groups' barrier rows, but not their FWA streams: the
+  # check folds a modelled group with no streams here into `wsgs_unheld`, so a
+  # run group with none stays a refusal.
+  run_absent <- .lnk_wsg_fwa_unloaded(conn, wsgs)
   rows <- lapply(wsgs, function(w) {
     g <- suppressWarnings(suppressMessages(
       check(conn, aoi = w, cfg = cfg, loaded = loaded, on_fail = "warn",
             outlets = outlets)))
     data.frame(wsg = w,
-               unheld = collapse(setdiff(g$wsgs_unheld, wsgs)),
+               unheld = collapse(c(setdiff(g$wsgs_unheld, wsgs),
+                                   intersect(g$wsgs_unheld, run_absent))),
                unloaded = collapse(g$wsgs_unloaded),
                dams = collapse(setdiff(g$wsgs_missing, wsgs)))
   })

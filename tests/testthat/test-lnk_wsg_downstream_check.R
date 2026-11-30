@@ -523,6 +523,16 @@ test_that(".lnk_wsg_run_unread names an unheld group outside the run", {
   expect_identical(r$unheld, "C,E")
 })
 
+test_that(".lnk_wsg_run_unread keeps a run group with no FWA streams here", {
+  # The check names a modelled group with no streams in wsgs_unheld; running
+  # it lands its barrier rows, not its streams, so the refusal stays.
+  run_unread_mocks(environment(), absent = "B")
+  chk <- fake_check(list(A = list(unheld = c("B", "C")), B = list()))
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(), c("A", "B"),
+                           check = chk)
+  expect_identical(r$unheld, "B,C")
+})
+
 test_that(".lnk_wsg_run_unread on a run holding every modelled group checks only FWA", {
   run_unread_mocks(environment(), absent = "Q")
   chk <- function(...) stop("not asked")
