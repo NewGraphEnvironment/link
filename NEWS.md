@@ -1,4 +1,4 @@
-# link 0.96.0
+# link (development version)
 
 **link pins fresh 0.57.0: `lake_rearing` counts reservoirs, and YAML is read as UTF-8 whatever the locale** ([#511](https://github.com/NewGraphEnvironment/link/issues/511), backlog move 21). No output token moves.
 
@@ -8,6 +8,19 @@
 - **fresh's stricter rules files refuse nothing link ships or generates** (all 28 rules files in the repo load), and its waterbody-connected spawning floor change moves nothing: every SK and KO rule declares `lake_ha_min: 200`.
 - `.lnk_discharge_join()` keeps adding its own discharge columns, now documented for its per-group reset rather than fresh's old text typing, which 0.57.0 fixed.
 - **Owed after merge:** fresh 0.57.0 at the tag into each host's shared library and a re-prep (`load_all()` refuses 0.56.0 at the new floor); the full pre-run gate before the next provincial run (`R/` and the pin changed); that run re-models every group at 0.57.0.
+
+# link 0.96.0
+
+**Where link placed each PSCIS assessment is kept in the persist schema** ([#529](https://github.com/NewGraphEnvironment/link/issues/529), backlog move 20, [#532](https://github.com/NewGraphEnvironment/link/issues/532)). A reader joining PSCIS fields to segments now reads link's own placement instead of reproducing `.lnk_pipeline_pscis_build()`'s match. No existing persisted table, token or `config_hash` moves (proof: `data-raw/logs/pscis_persist_529/`).
+
+- **`<schema>.pscis`**, keyed `(stream_crossing_id, watershed_group_code)`: the FWA line, blue line and measure each assessment is placed at, its snap distance, the modelled crossing it matched, `name_score`, `width_order_score`, and `match_source`: `snap` for a row the pick placed, `xref` for one the bundle's `pscis_modelledcrossings_streams_xref.csv` placed, which carries no scores. `lnk_persist_init()` creates it and `lnk_persist_write()` replaces a group's rows from the working table. A working table built before this release (a kept variants base) persists `match_source` NULL. An xref placement takes its crossing's or line's group, which can differ from the CSV row's (BELA 203322 is placed in ATNA). No `run_uid` column: a group's newest `log` row names its build, as for every persisted table. The habitat export does not carry the table.
+- **Consolidate and a worker's partial drop treat it as a core persist table**, so a consolidate copies it and refuses a destination that lacks it.
+- **`study_area_verify.sql -v pscis_from=`** (default 0.96.0) checks, for the run's groups built at that version or later, that every PSCIS barrier has a placement row at its own line and measure and that no assessment is placed in two groups. `study_area_verify_negative.sh` proves each check fails (`PSCIS_FROM`).
+- **Owed after merge:** the pre-run gate before the next provincial run (`R/` and the drivers changed); persisted groups gain `pscis` rows only when re-modelled, so the next provincial run fills every group; `lnk_persist_init()` on any persist schema that takes a consolidate outside a driver run.
+
+# link 0.95.2
+
+- **The research files read as current verdicts** ([#536](https://github.com/NewGraphEnvironment/link/issues/536), backlog move 24; [#508](https://github.com/NewGraphEnvironment/link/issues/508), [#509](https://github.com/NewGraphEnvironment/link/issues/509)). 22 files flagged by the research check are consolidated or re-verified against the code, configs and committed logs, each opening with `**Verified:**` (naming what was not re-run). `habitat_thresholds.md` splits into seven topic files with a "Moved topics" table; `study_area_run.md` becomes the current runner with a runs table; `bcfishpass_comparison.md` and `bcfp_compare_mapping_code.md` describe how the comparisons are made today; `dimensions_audit.md`, `accessible_km_divergence.md`, `provincial_run_runbook.md` and two run records are marked historical; `study_areas.md` is regenerated (the generator now writes its date line). Corrections found: BC has 241 modelable groups under `default`; intermittent streams are excluded in neither bundle (the bundle READMEs and `config.yaml` still say otherwise, left for a release that may touch them); `bcfishpass_parity.md`'s table is the 0.78.0 score and a re-score is owed. No `R/`, `inst/` or output change.
 
 # link 0.95.1
 

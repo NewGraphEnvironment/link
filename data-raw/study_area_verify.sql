@@ -94,6 +94,16 @@
 \set holder_from '0.93.0'
 \endif
 
+-- `-v pscis_from=<version>`: the link version from which a group persists where
+-- link placed each PSCIS assessment, <schema>.pscis (link#529). Its checks in
+-- section 6 judge only the run's groups whose newest finished build is at this
+-- version or later, and print how many they judged, as holder_from does. A
+-- proof build made before the release passes `-v pscis_from=0.0.0`.
+\if :{?pscis_from}
+\else
+\set pscis_from '0.96.0'
+\endif
+
 -- Resolve the run. coalesce + a scalar subquery so exactly one row always
 -- comes back: `\gset` against an empty result leaves the variable UNSET, and
 -- every later `:'run_uid'` would then break with an error about syntax rather
@@ -137,7 +147,8 @@ SELECT set_config('lnk.run_uid',     :'run_uid',     false) AS run_uid,
        set_config('lnk.schema',      :'schema',      false) AS schema,
        set_config('lnk.expected_n',  :'expected_n',  false) AS expected_n,
        set_config('lnk.unpinned_ok', :'unpinned_ok', false) AS unpinned_ok,
-       set_config('lnk.holder_from', :'holder_from', false) AS holder_from
+       set_config('lnk.holder_from', :'holder_from', false) AS holder_from,
+       set_config('lnk.pscis_from',  :'pscis_from',  false) AS pscis_from
 \gset assert_
 
 \echo ''
@@ -438,6 +449,7 @@ DECLARE
   -- a bare TRUE for the same reason -- the reason IS the control.
   v_unpin  text := nullif(btrim(current_setting('lnk.unpinned_ok')), '');
   v_hfrom  int[] := (string_to_array(current_setting('lnk.holder_from'), '.'))[1:3]::int[];
+  v_pfrom  int[] := (string_to_array(current_setting('lnk.pscis_from'), '.'))[1:3]::int[];
   n_judged int;
   v_rulecol text;
   n_dup    int;
@@ -905,6 +917,85 @@ BEGIN
       END IF;
     END LOOP;
     DROP TABLE lnk_verify_holders;
+  END IF;
+
+  -- Where link placed each PSCIS assessment (link#529). From `pscis_from` on,
+  -- a group persists its placement in <schema>.pscis, and a PSCIS barrier is
+  -- built from that placement, so among the judged groups (the run's, newest
+  -- finished build at pscis_from or later): every PSCIS barrier has a placement
+  -- row (`id_barrier` is the raw stream_crossing_id), at the barrier's line,
+  -- blue line and measure, and no assessment is placed in two groups (the key
+  -- forbids a repeat within one). An assessment that is not a barrier is
+  -- checked only by the last: no barrier row names it.
+  IF to_regclass(format('%I.pscis', v_sch)) IS NULL
+     OR to_regclass(format('%I.barriers', v_sch)) IS NULL THEN
+    RAISE NOTICE 'NOTE: no pscis or barriers table in %; the PSCIS placement is not checked (link#529)', v_sch;
+  ELSE
+    EXECUTE format(
+      $q$CREATE TEMP TABLE lnk_verify_pscis ON COMMIT DROP AS
+         SELECT watershed_group_code FROM (
+           SELECT DISTINCT ON (watershed_group_code) watershed_group_code, link_version
+             FROM %1$I.log
+            WHERE run_uid = $1 AND date_end IS NOT NULL
+            ORDER BY watershed_group_code, date_end DESC) l
+          WHERE (string_to_array(link_version, '.'))[1:3]::int[] >= $2$q$, v_sch)
+      USING v_run, v_pfrom;
+    SELECT count(*) INTO n_judged FROM lnk_verify_pscis;
+    RAISE NOTICE 'PSCIS placement (link#529): judged % group(s) built at % or later',
+      n_judged, array_to_string(v_pfrom, '.');
+    EXECUTE format(
+      $q$SELECT count(*),
+                coalesce(string_agg(b.watershed_group_code || ' ' || b.id_barrier, ', '
+                                    ORDER BY b.watershed_group_code, b.id_barrier), '')
+           FROM %1$I.barriers b
+          WHERE b.barrier_source = 'PSCIS'
+            AND b.watershed_group_code IN (SELECT * FROM lnk_verify_pscis)
+            AND NOT EXISTS (
+              SELECT 1 FROM %1$I.pscis p
+               WHERE p.watershed_group_code = b.watershed_group_code
+                 AND p.stream_crossing_id::text = b.id_barrier)$q$, v_sch)
+      INTO n_ev, bad;
+    IF n_ev > 0 THEN
+      RAISE EXCEPTION
+        'run %: % PSCIS barrier(s) with no placement row in %.pscis (%). A judged group persists where it placed every assessment (link#529): re-model those groups under this run_uid.',
+        v_run, n_ev, v_sch, left(bad, 500);
+    END IF;
+    EXECUTE format(
+      $q$SELECT count(*),
+                coalesce(string_agg(b.watershed_group_code || ' ' || b.id_barrier, ', '
+                                    ORDER BY b.watershed_group_code, b.id_barrier), '')
+           FROM %1$I.barriers b
+           JOIN %1$I.pscis p
+             ON p.watershed_group_code = b.watershed_group_code
+            AND p.stream_crossing_id::text = b.id_barrier
+          WHERE b.barrier_source = 'PSCIS'
+            AND b.watershed_group_code IN (SELECT * FROM lnk_verify_pscis)
+            AND (p.linear_feature_id IS DISTINCT FROM b.linear_feature_id
+                 OR p.blue_line_key IS DISTINCT FROM b.blue_line_key
+                 OR p.downstream_route_measure IS DISTINCT FROM b.downstream_route_measure)$q$,
+      v_sch) INTO n_ev, bad;
+    IF n_ev > 0 THEN
+      RAISE EXCEPTION
+        'run %: % PSCIS barrier(s) whose placement row names another line or measure (%). A barrier is built from its placement (link#529): re-model those groups under this run_uid.',
+        v_run, n_ev, left(bad, 500);
+    END IF;
+    EXECUTE format(
+      $q$SELECT count(*),
+                coalesce(string_agg(stream_crossing_id || ' ' || groups, ', '
+                                    ORDER BY stream_crossing_id), '')
+           FROM (SELECT stream_crossing_id,
+                        string_agg(watershed_group_code, '/' ORDER BY watershed_group_code) AS groups
+                   FROM %1$I.pscis
+                  WHERE watershed_group_code IN (SELECT * FROM lnk_verify_pscis)
+                  GROUP BY 1
+                 HAVING count(*) > 1) d$q$, v_sch)
+      INTO n_ev, bad;
+    IF n_ev > 0 THEN
+      RAISE EXCEPTION
+        'run %: % PSCIS assessment(s) placed in more than one judged group (%). An assessment is placed once, on one stream (link#529): re-model those groups under this run_uid.',
+        v_run, n_ev, left(bad, 500);
+    END IF;
+    DROP TABLE lnk_verify_pscis;
   END IF;
 
   -- The bcfp pin, with the sanctioned-unpinned escape.

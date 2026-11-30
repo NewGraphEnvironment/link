@@ -17,7 +17,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
-## Status (2026-11-29) — fresh 0.57.0: reservoirs in `lake_rearing`; YAML read as UTF-8 (#533, 0.96.0)
+## Status (2026-11-29) — fresh 0.57.0: reservoirs in `lake_rearing`; YAML read as UTF-8 (#533, 0.97.0)
 
 **Backlog move 21 (#533) lands as one release: #511.** link pins fresh v0.57.0 (floor and `Remotes:`). Its lake bucket reads reservoirs too, so `lake_rearing` gains reservoir lines and nothing else persisted moves: NARC and CHWK under `default`, NARC under `bcfishpass`, built before and after, are identical outside `lake_rearing`, with 132 rows FALSE to TRUE on 5 reservoirs (`data-raw/logs/fresh_pin_511/`). No token moves (owner, plan gate): told apart by `log.fresh_version` and `fresh_sha`. Every YAML read in `R/` goes through `.lnk_yaml_read()` (UTF-8, fresh's form); `test-yaml_locale.R` refuses a bare `read_yaml()`. Mechanics: RUNBOOK §7 (reservoirs, discharge columns), §8d (the pin).
 
@@ -29,6 +29,17 @@ The settled findings behind the methods (what is known, with provenance and the 
 - **`.lnk_discharge_join()` keeps its own `ADD COLUMN`** although fresh 0.57.0's `frs_col_join()` types a subquery's columns from the source: the join resets both columns to NULL for the run's groups before writing, which `frs_col_join()` (matched rows only) does not.
 - **SK's reservoir `lake_rearing` is reachable only in OKAN under `default`** (SK's floor is 200 ha; OKAN's reservoir is 231 ha) and was not measured. NARC holds the province's largest reservoir on a stream line (235.6 ha); CH gains nothing there, having no access on it.
 - **fresh 0.57.0 refuses empty rule keys and reversed or non-finite ranges for every species in a file,** not only those in its thresholds table; all 28 rules files in the repo load. Its waterbody-connected spawning floor is the first rear L/W rule's own key, which every SK and KO rule sets to 200.
+
+## Status (2026-11-29) — where link placed each PSCIS assessment is persisted (#532, #529)
+
+**Backlog move 20 (#532) lands as one release: #529.** `.lnk_pipeline_pscis_build()` writes `match_source` (`snap` / `xref`) on `<working>.pscis`; `lnk_persist_init()` creates `<schema>.pscis` (`cols_pscis`, key `stream_crossing_id, watershed_group_code`, no `run_uid`, no geometry) and `lnk_persist_write()` replaces a group's rows from the working table. It is a core persist table for consolidate and the partial drop. `study_area_verify.sql -v pscis_from=` (default 0.96.0) checks every PSCIS barrier has a placement row at its line and measure and no assessment sits in two groups. The export does not carry it (owner, 2026-11-29). No other persisted table, token or `config_hash` moves (42 of 42 table-group digests, `data-raw/logs/pscis_persist_529/`). Mechanics: RUNBOOK's PSCIS-pick paragraph, §7 (an old variants base), the consolidate notes in §8d.
+
+**Owed:** the merge tags 0.96.0 (the verify's default `pscis_from`; another version moves the default with it); the pre-run gate before the next provincial run (`R/` and the drivers changed); persisted groups gain `pscis` rows only when re-modelled, so the next provincial run fills every group; `lnk_persist_init()` on any persist schema that takes a consolidate outside a driver run; tell the knowledge repository's PSCIS gradient check it can read the table after that run; drop `zz529_main`, `zz529_branch` and the proof worktrees.
+
+**Facts not worth re-deriving:**
+- **An xref placement takes its crossing's or line's group, not its CSV row's:** BELA 203322 is placed in ATNA. A CSV row places nothing when its crossing or line is outside the group or the host, or its assessment is not in the PSCIS source (QUES 17103605 and 17103760 are not in this database's PSCIS), so the table is not one row per CSV entry.
+- **A PSCIS barrier is built from its placement row** (`barriers.id_barrier` is the raw `stream_crossing_id`), so the two agree on line and measure by construction; assessments that are not barriers are placement-only.
+- **The xref rows leave both scores NULL;** BULK holds 1,462 xref and 102 snap rows, so most of its placement is the CSV's.
 
 ## Status (2026-11-27) — the mapping code's barrier token is rules; persist and compare families renamed (#477, 0.95.0)
 
@@ -745,7 +756,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 
 ## Status (2026-10-16) — `default_tuned` reads wet's discharge; BT's MAD minima 0.043 / 0.043 (#331)
 
-**A bundle picks its discharge with `pipeline: discharge_source: fwapg | wet`.** `default_tuned` reads wet's `discharge.fwa_v1_segment_monthly` (annual pick, 0 read as no value); `default` and `bcfishpass` stay on fwapg. Logged per WSG in `<schema>.log.discharge_source`, named per group in the export manifest (`discharge.source`, with `discharge.wet_load` naming the wet build when a group read wet), checked by `lnk_preflight_discharge()`. Mechanics: RUNBOOK §7. Write-up: `research/habitat_thresholds.md`, "MAD on wet's discharge (#331)".
+**A bundle picks its discharge with `pipeline: discharge_source: fwapg | wet`.** `default_tuned` reads wet's `discharge.fwa_v1_segment_monthly` (annual pick, 0 read as no value); `default` and `bcfishpass` stay on fwapg. Logged per WSG in `<schema>.log.discharge_source`, named per group in the export manifest (`discharge.source`, with `discharge.wet_load` naming the wet build when a group read wet), checked by `lnk_preflight_discharge()`. Mechanics: RUNBOOK §7. Write-up: `research/habitat_discharge.md`, "MAD on wet's discharge (#331)".
 - **BT 0.078 / 0.078 → 0.043 / 0.043.** Rearing scored on held-out groups (P10 → P05 refused). Spawning on any-stage records (operator): the held-out core holds 3 spawning-staged locations.
 - **At these values `mad` is the closer model for BT** (Build B): `cw`-only rearing used at 0.18 of the size-matched core, `mad`-only at 1.64; `mad` keeps −19.8 % rearing against `cw`.
 - **Nothing moves while every group is on `cw`** (NATR: 0 of 189,200 habitat rows).
@@ -842,7 +853,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
   - Cross-section 25/25 pass before and after; FINA BT rearing −393.6 km on both sides.
   - #284's `habitat_change.csv` reproduces 36 / 36.
   - **The #283 baseline flips for BT:** the bcfishpass config's BT cost loses 2,503 km of connection lines (76,872 → 74,369 km), so `default`'s 75,280 km is now ~911 km *more*, not 1,592 km less.
-  - Write-up: `research/habitat_thresholds.md`, "One meaning of `rearing_km` (#319)".
+  - Write-up: `research/habitat_rearing_km.md`, "One meaning of `rearing_km` (#319)".
 
 **Facts not worth re-deriving:**
 - **No #284 / #300 / #302 re-score runs at any HEAD after #307.** The variant bundles `extends: default` by name, and `default`'s thresholds moved, so the score script's guard stops. Check a cost change directly with `lnk_rollup_wsg()` on the `score*` schemas.
@@ -861,7 +872,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
   - ADMS CH vs bcfishpass +91.1 % → +38.9 %; CO +75.0 % → +28.7 %; BT +16.4 % → +2.0 %.
   - SK rearing km fall 55–95 % (seven WSGs), the same on both sides, so SK parity is 0.0 % on six bcfishpass-config WSGs.
   - KO falls 62 % on NATR, with no bcfishpass reference.
-  - Write-up: `research/habitat_thresholds.md`, "Lake connection lines".
+  - Write-up: `research/habitat_rearing_km.md`, "Lake connection lines".
 
 **Facts not worth re-deriving:**
 - **ADMS CH / CO stay above bcfishpass because bcfishpass has no CH / CO lake rearing there.** The residual is lake flow lines, #310's call, not a line-type artifact.
@@ -878,7 +889,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - **Rollups split `rearing` km by polygon** (`rearing_stream` / `rearing_lake` / `rearing_wetland`; the `*_centerline` labels are gone), matched against the polygon tables, not edge type.
 - **Measured on one segmentation** (ADMS, NATR; `data-raw/logs/lake_connected_310/`):
   - Rearing rises 237–525 km per lake species other than SK / KO (0), almost all lake lines. Spawning is unchanged, and SK / KO are row-identical. Buckets move little (NATR BT wetland ha −2 %).
-  - Write-up: `research/habitat_thresholds.md`, "Lake and wetland rearing connected to spawning".
+  - Write-up: `research/habitat_rearing_km.md`, "Lake and wetland rearing connected to spawning".
 - **Open (#317):** Adams Lake alone puts 211.6 km on ADMS CH / CO, 149 km of it 1450 connection lines, which takes ADMS CH to +91 % against bcfishpass.
 
 **Facts not worth re-deriving:**
@@ -898,7 +909,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
   - fresh alone reproduces five of its six published numbers exactly. The sixth, sub-floor wetland-flow km, fresh gives as an upper bound: 26.6 here against ~26.4.
   - The floor removes 198.8 km of rearing. That is sub-floor wetland-flow rearing going to 0, plus rearing that `cluster_rearing` then disconnects (17.4 of BULK ST's 23.8 km).
   - It removes 3 of 2,265 observation species-locations on rearing.
-  - Write-up: `research/habitat_thresholds.md`, "The wetland floor on `rearing`".
+  - Write-up: `research/habitat_rearing_rules.md`, "The wetland floor on `rearing`".
 - **Cyphers must be re-prepped for the new pin** before the next dispatch.
 
 **Facts not worth re-deriving:**
@@ -939,7 +950,7 @@ inside `default` test one stream size two ways.**
 - **`cw` moves nothing** (NATR and ADMS digests match main). Under `mad`, `default`'s two
   models agree to within about 5 % for BT, GR, KO and RB. `default_tuned` keeps the
   observed ranges, so biology and observation stay contrastable.
-- `research/habitat_thresholds.md`, "`default`'s MAD ranges"; evidence in
+- `research/habitat_discharge.md`, "`default`'s minima, converted from its width minima"; evidence in
   `data-raw/logs/habitat_thresholds_307/`.
 
 **Facts not worth re-deriving:**
@@ -977,7 +988,7 @@ RB rearing reads both ways.**
   - #300's `cw`-favouring verdicts were the discharge gap.
 - **Not filled:** 1,862 km of NULL-value rows in 12 northern groups. The tributaries
   there are NULL too.
-- `research/habitat_thresholds.md`, "Filling discharge on river-polygon main stems";
+- `research/habitat_discharge_models.md`, "Filling discharge on river-polygon main stems";
   RUNBOOK §7. Archive: `planning/archive/2026-10-issue-305-discharge-fill/`.
 
 **Facts not worth re-deriving:**
@@ -1014,7 +1025,7 @@ discharge.**
   habitat for BT rearing (0.71) and GR spawning. GR rearing is 0.49, with no size control
   possible (no small-water core). RB rearing reads both ways.
 - **Fill discharge on main stems before any group moves to `mad`.**
-- `research/habitat_thresholds.md`, "`cw` against `mad`"; archive
+- `research/habitat_discharge_models.md`, "`cw` against `mad`"; archive
   `planning/archive/2026-10-issue-300-cw-vs-mad/`.
 
 **Facts not worth re-deriving:**
@@ -1043,8 +1054,8 @@ while every group is on `cw`.**
   every P10 → P05 loosening was refused except RB spawning.
 - **Cost before moving any group to `mad`:** at least −33 % BT and −82 % GR stream
   rearing against `cw` on the held-out WSGs. Stream size and sampling effort are not
-  separated; a size-stratified core is the next tuning. `research/habitat_thresholds.md`,
-  "MAD (discharge)"; archive `planning/archive/2026-10-issue-302-mad-thresholds/`.
+  separated; a size-stratified core is the next tuning. `research/habitat_discharge.md`,
+  "Values in force" (the cost against `cw`: `habitat_discharge_models.md`); archive `planning/archive/2026-10-issue-302-mad-thresholds/`.
 
 **Facts not worth re-deriving:**
 - **The variants harness scores MAD ladders now:** `model` / `set` columns, an anchor
@@ -1113,7 +1124,7 @@ while every group is on `cw`.**
   `lnk_habitat_validate_band()`: locations per km on the segments the step moves,
   against the core every step agrees on. Held-out WSGs decide.
 - Inputs are data (`data-raw/habitat_score/`). Method and results:
-  `research/habitat_thresholds.md`, "Step 5".
+  `research/habitat_scoring.md`, "Step 5".
 
 **Facts not worth re-deriving:**
 - **Power first.** A counts-only check before the build showed the planned held-out set
