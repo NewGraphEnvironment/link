@@ -1378,9 +1378,14 @@ same question once, before any spend.
 
 **Adding a token.** Add a row with `token`, `axis`, `definition` (prose
 that still makes sense in years), `spec` (paste the one the error
-printed), `introduced` (the release that ships it) and an empty
-`retired`. Then add a test of the config resolving to it in
-`test-lnk_vocabulary.R`.
+printed), `introduced` ([`next`](https://rdrr.io/r/base/Control.html):
+the merge cuts the version, and the release writes it into every
+[`next`](https://rdrr.io/r/base/Control.html) with
+`data-raw/vocabulary_version_fill.R <version>`, staged with the release
+commit, link#523) and an empty `retired`. A token retired on a branch
+takes [`next`](https://rdrr.io/r/base/Control.html) in `retired` the
+same way. The PR bumps no version. Then add a test of the config
+resolving to it in `test-lnk_vocabulary.R`.
 
 The rules: - Tokens are lowercase, `^[a-z0-9]+(-[a-z0-9]+)*$`. - A token
 is never renamed, never removed and never given a new spec: a changed
@@ -2282,9 +2287,11 @@ specs:
 | `review` | a token spec moved (a presence cell), or the bundle no longer loads (an overlay row whose key upstream dropped) | `token-review` PR, not merged, red run; the body names the axis and the new spec for `vocabulary.csv` |
 | `shape` | a header moved, or a canonical schema refused the file | `schema-drift` PR, not merged, red run |
 
-The worst kind wins. A `review` PR needs the new vocabulary row, the old
-one retired and a version bump before it merges (§6b, “Output
-vocabulary”). The dry run (`--dry-run`) does all of this but the writes.
+The worst kind wins. A `review` PR needs the new vocabulary row and the
+old one retired, both naming
+[`next`](https://rdrr.io/r/base/Control.html), before it merges (§6b,
+“Output vocabulary”). The dry run (`--dry-run`) does all of this but the
+writes.
 
 ### Who owns which `parameters_fresh` column
 
@@ -3119,9 +3126,13 @@ every link SHA the history was built at, DESCRIPTION pins the same fresh
 at its SHA and at HEAD, the gate’s own scripts and map (`PRETEST_RULES`)
 have not changed since, and every file changed between the SHA it
 modelled and HEAD maps to `none`. A version bump or a CITATION commit
-therefore keeps the record; an edit to `R/` voids it.
-`--pretest-note="<why>"` runs without a record, prints an `OVERRIDE:`
-line, and writes an `override` row with the note and the run_uid
+therefore keeps the record; an edit to `R/` voids it. So does a release
+that fills [`next`](https://rdrr.io/r/base/Control.html) in
+`inst/extdata/vocabulary.csv` (§6b, “Output vocabulary”; the table maps
+to `any`), though the fill moves no token: after a token release, run
+the gate at the release commit, not before it. `--pretest-note="<why>"`
+runs without a record, prints an `OVERRIDE:` line, and writes an
+`override` row with the note and the run_uid
 (`data-raw/pretest_override.sql`; not on `--preflight-only`, which
 writes nothing). The check applies to every launch, dispatcher-only
 included; `--recompute-only` runs no pre-flight.

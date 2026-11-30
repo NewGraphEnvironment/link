@@ -21,8 +21,11 @@ A data frame, one row per token, with columns `token`, `axis` (`cut`,
 `acc`, `grad` or `flow`), `definition` (prose), `spec` (the canonical
 string or digest
 [`lnk_vocabulary_resolve()`](https://newgraphenvironment.github.io/link/reference/lnk_vocabulary_resolve.md)
-matches), `introduced` (the link version that added it) and `retired`
-(the link version that retired it, `NA` while live).
+matches), `introduced` (the link version that added it, or
+[`next`](https://rdrr.io/r/base/Control.html) before its release) and
+`retired` (the link version that retired it,
+[`next`](https://rdrr.io/r/base/Control.html) before that release, `NA`
+while live).
 
 ## Details
 
@@ -30,6 +33,13 @@ Tokens are lowercase, never renamed and never reused. A changed
 definition is a new token, and a retired token stays in the table so old
 names still decode. Consumers read this table (or
 `inst/extdata/vocabulary.csv` at a release tag) rather than copying it.
+
+A row added or retired on a branch names the release it ships in as
+[`next`](https://rdrr.io/r/base/Control.html): the merge cuts the
+version, and the release writes it into every
+[`next`](https://rdrr.io/r/base/Control.html) before tagging
+(`data-raw/vocabulary_version_fill.R`), so a release tag holds versions
+only.
 
 ## See also
 

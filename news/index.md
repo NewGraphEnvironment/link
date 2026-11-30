@@ -1,5 +1,38 @@
 # Changelog
 
+## link (development version)
+
+- **A vocabulary row names its release
+  [`next`](https://rdrr.io/r/base/Control.html), and the release fills
+  it** ([\#523](https://github.com/NewGraphEnvironment/link/issues/523),
+  backlog move 22). The merge cuts the version, so a token added or
+  retired on a branch carries
+  [`next`](https://rdrr.io/r/base/Control.html) in `introduced` or
+  `retired`, and `data-raw/vocabulary_version_fill.R <version>` writes
+  the version into every [`next`](https://rdrr.io/r/base/Control.html)
+  at the release, staged with the release commit. A token release no
+  longer bumps its version in the PR, and the vocabulary test refuses a
+  version above the package’s own in either column, so two token
+  releases in flight no longer guess the same version.
+  [`lnk_vocabulary_read()`](https://newgraphenvironment.github.io/link/reference/lnk_vocabulary_read.md)
+  now refuses anything in those two columns but a version or
+  [`next`](https://rdrr.io/r/base/Control.html) (a typo in `retired`
+  would have retired a token silently).
+- **Six presence cells decided on native range, none changed**
+  ([\#515](https://github.com/NewGraphEnvironment/link/issues/515)). RB
+  in CRYL, UFRT and TUTR and ST in TURN stay absent; CT in CLRH and DUNC
+  stays present. Read from McPhail and Carveth (1993) and the
+  generalized Provincial Fish Ranges layer
+  (`data-raw/logs/presence_range_515/`), whose rainbow trout range reads
+  exotic over the whole BC Liard where the field key calls the upper
+  Liard native; `research/species_presence.md` has the reasons. No
+  output token moves. Kokanee’s return
+  ([\#516](https://github.com/NewGraphEnvironment/link/issues/516)) left
+  this move for a sockeye and kokanee literature review, so its 138
+  review rows stay pending and KO stays paused. A link-owned table of
+  fish observations is
+  [\#542](https://github.com/NewGraphEnvironment/link/issues/542).
+
 ## link 0.97.0
 
 **link pins fresh 0.57.0: `lake_rearing` counts reservoirs, and YAML is

@@ -65,8 +65,9 @@ row.</p>
     <p>A data frame, one row per token, with columns <code>token</code>, <code>axis</code>
 (<code>cut</code>, <code>acc</code>, <code>grad</code> or <code>flow</code>), <code>definition</code> (prose), <code>spec</code> (the
 canonical string or digest <code><a href="lnk_vocabulary_resolve.html">lnk_vocabulary_resolve()</a></code> matches),
-<code>introduced</code> (the link version that added it) and <code>retired</code> (the link
-version that retired it, <code>NA</code> while live).</p>
+<code>introduced</code> (the link version that added it, or <code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code> before its
+release) and <code>retired</code> (the link version that retired it, <code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code> before
+that release, <code>NA</code> while live).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -74,6 +75,10 @@ version that retired it, <code>NA</code> while live).</p>
 is a new token, and a retired token stays in the table so old names still
 decode. Consumers read this table (or <code>inst/extdata/vocabulary.csv</code> at a
 release tag) rather than copying it.</p>
+<p>A row added or retired on a branch names the release it ships in as
+<code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code>: the merge cuts the version, and the release writes it into every
+<code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code> before tagging (<code>data-raw/vocabulary_version_fill.R</code>), so a release
+tag holds versions only.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
