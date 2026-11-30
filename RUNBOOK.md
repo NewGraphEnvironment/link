@@ -2565,7 +2565,10 @@ link SHA the history was built at, DESCRIPTION pins the same fresh at its SHA
 and at HEAD, the gate's own scripts and map (`PRETEST_RULES`) have not changed
 since, and every file changed between the SHA it modelled and HEAD maps to
 `none`. A version bump or a
-CITATION commit therefore keeps the record; an edit to `R/` voids it.
+CITATION commit therefore keeps the record; an edit to `R/` voids it. So does a
+release that fills `next` in `inst/extdata/vocabulary.csv` (§6b, "Output vocabulary";
+the table maps to `any`), though the fill moves no token: after a token release, run the
+gate at the release commit, not before it.
 `--pretest-note="<why>"` runs without a record, prints an `OVERRIDE:` line,
 and writes an `override` row with the note and the run_uid
 (`data-raw/pretest_override.sql`; not on `--preflight-only`, which writes

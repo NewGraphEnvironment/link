@@ -62,7 +62,7 @@ What follows from 2 and 3: Phase 2 is not built; Phase 4 has no KO return, so th
 
 - [x] NEWS under `# link (development version)`; `Bump: minor` in the PR body.
 - [x] `CLAUDE.md` status block.
-- [ ] Full suite, `R CMD check`, lintr per file against `origin/main`.
+- [x] Full suite (1,614 tests, 0 failures at `efebeed2`), `R CMD check` (0 errors, 0 warnings, 3 notes on files this branch does not touch, at the merged head), lintr per file against `origin/main` (nothing added).
 
 ## Owed at the end (reported, done after merge)
 
@@ -72,7 +72,7 @@ What follows from 2 and 3: Phase 2 is not built; Phase 4 has no KO return, so th
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
