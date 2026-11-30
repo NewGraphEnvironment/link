@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.96.0
 
 **Where link placed each PSCIS assessment is kept in the persist
 schema**

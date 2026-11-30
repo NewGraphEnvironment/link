@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.95.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.96.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.96.0" id="link-0960">link 0.96.0<a class="anchor" aria-label="anchor" href="#link-0960"></a></h2>
 <p><strong>Where link placed each PSCIS assessment is kept in the persist schema</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/529" class="external-link">#529</a>, backlog move 20, <a href="https://github.com/NewGraphEnvironment/link/issues/532" class="external-link">#532</a>). A reader joining PSCIS fields to segments now reads link’s own placement instead of reproducing <code>.lnk_pipeline_pscis_build()</code>’s match. No existing persisted table, token or <code>config_hash</code> moves (proof: <code>data-raw/logs/pscis_persist_529/</code>).</p>
 <ul><li>
 <strong><code>&lt;schema&gt;.pscis</code></strong>, keyed <code>(stream_crossing_id, watershed_group_code)</code>: the FWA line, blue line and measure each assessment is placed at, its snap distance, the modelled crossing it matched, <code>name_score</code>, <code>width_order_score</code>, and <code>match_source</code>: <code>snap</code> for a row the pick placed, <code>xref</code> for one the bundle’s <code>pscis_modelledcrossings_streams_xref.csv</code> placed, which carries no scores. <code><a href="../reference/lnk_persist_init.html">lnk_persist_init()</a></code> creates it and <code><a href="../reference/lnk_persist_write.html">lnk_persist_write()</a></code> replaces a group’s rows from the working table. A working table built before this release (a kept variants base) persists <code>match_source</code> NULL. An xref placement takes its crossing’s or line’s group, which can differ from the CSV row’s (BELA 203322 is placed in ATNA). No <code>run_uid</code> column: a group’s newest <code>log</code> row names its build, as for every persisted table. The habitat export does not carry the table.</li>
