@@ -2494,7 +2494,7 @@ guard (`.lnk_fresh_internal_callsites()`) finds every `getFromNamespace()` call 
 in link's namespace and requires the set to equal the pinned list; it refuses a call
 whose `x` or `ns` is not a literal, and does not see `get(…, envir = asNamespace("fresh"))`
 or `asNamespace("fresh")$x`. fresh's contract test of the same internals is
-NewGraphEnvironment/fresh#329. The pin is fresh v0.57.0 since link 0.97.0 (#511):
+NewGraphEnvironment/fresh#329. The pin is fresh v0.57.0 since the link release that closed #511:
 `lake_rearing` gains reservoir lines and nothing else persisted moves
 (`data-raw/logs/fresh_pin_511/`), and the pre-run gate owes a run on it once the
 dispatcher's shared library holds 0.57.0 at the tag. It was v0.56.0 from link 0.90.0
