@@ -75,6 +75,6 @@ What follows from 2 and 3: Phase 2 is not built; Phase 4 has no KO return, so th
 - [x] Tests pass
 - [x] `/code-check branch`: four rounds, ended by enumeration (67 members), verdict at `4521a5b2`
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Batch 30 is proved by its new tests going red against the old reader's missing format check and the old append-only rule. Batch 31 is proved by: all four `default`-family configs resolving to `acc-v9` with cut, grad and flow unchanged; `bcfishpass` unchanged; `lnk_config("default")$species_paused` empty; no pending row in the tracker; the three-state builds (only KO and KO-only cuts move); and, after the merge, a release commit and tag holding no `next`.
