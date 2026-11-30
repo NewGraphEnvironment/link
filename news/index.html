@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.97.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.98.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.98.0" id="link-0980">link 0.98.0<a class="anchor" aria-label="anchor" href="#link-0980"></a></h2>
 <ul><li>
 <strong>A vocabulary row names its release <code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code>, and the release fills it</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/523" class="external-link">#523</a>, backlog move 22). The merge cuts the version, so a token added or retired on a branch carries <code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code> in <code>introduced</code> or <code>retired</code>, and <code>data-raw/vocabulary_version_fill.R &lt;version&gt;</code> writes the version into every <code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code> at the release, staged with the release commit. A token release no longer bumps its version in the PR, and the vocabulary test refuses a version above the package’s own in either column, so two token releases in flight no longer guess the same version. <code><a href="../reference/lnk_vocabulary_read.html">lnk_vocabulary_read()</a></code> now refuses anything in those two columns but a version or <code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code> (a typo in <code>retired</code> would have retired a token silently).</li>
 <li>

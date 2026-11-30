@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.98.0
 
 - **A vocabulary row names its release
   [`next`](https://rdrr.io/r/base/Control.html), and the release fills
