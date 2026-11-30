@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.97.0
 
 **link pins fresh 0.57.0: `lake_rearing` counts reservoirs, and YAML is
 read as UTF-8 whatever the locale**

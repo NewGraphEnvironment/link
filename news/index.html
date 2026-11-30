@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.96.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.97.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.97.0" id="link-0970">link 0.97.0<a class="anchor" aria-label="anchor" href="#link-0970"></a></h2>
 <p><strong>link pins fresh 0.57.0: <code>lake_rearing</code> counts reservoirs, and YAML is read as UTF-8 whatever the locale</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/511" class="external-link">#511</a>, backlog move 21). No output token moves.</p>
 <ul><li>
 <strong><code>lake_rearing</code> gains reservoir lines.</strong> fresh 0.57.0’s lake bucket reads reservoirs (<code>fwa_manmade_waterbodies_poly</code>) as well as lakes, each under the rule’s <code>lake_ha_min</code>; its rule compiler already did, so those lines already counted in <code>rearing</code> and <code>rearing_lake_km</code>. Built before and after on NARC and CHWK under <code>default</code> and NARC under <code>bcfishpass</code>: every persisted table’s digest outside <code>lake_rearing</code>, the output tokens and the habitat gate’s counts are identical, and 132 <code>lake_rearing</code> rows go FALSE to TRUE on 5 reservoirs (CHWK BT, CO, RB; NARC BT, CO, RB). Lake hectares rise with them (NARC BT and RB +235.65 ha). <code>data-raw/logs/fresh_pin_511/</code>.</li>
