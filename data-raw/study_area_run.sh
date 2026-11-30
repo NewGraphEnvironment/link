@@ -111,6 +111,10 @@
 #                           load_all; never burned (RUNBOOK §8d, "Persistent
 #                           workers").
 #   --preflight-only        run the local gates and exit (no spend)
+#   --keep-working          keep each group's working_<wsg> after it models
+#                           (LNK_KEEP_WORKING=1 on both legs); by default
+#                           wsg_run_one.R drops it once the group's log row
+#                           is closed (link#525)
 #   --refresh-primitives    snapshot_bcfp.sh --force first (default off)
 #   --auto-install          on a parity mismatch, re-run the cyphers'
 #                           install stage (a worker: install fresh at the
@@ -267,6 +271,8 @@ RUN_UID_ARG=""
 WSGS_ARG=""
 # --buckets-exact: each --focal= list is taken as the host's bucket (link#361).
 BUCKETS_EXACT=0
+# --keep-working: LNK_KEEP_WORKING=1 on both legs (link#525).
+KEEP_WORKING=0
 # --recompute-at-end: the pool after the last consolidate (link#374).
 RECOMPUTE_EARLY=1
 # --workers=: persistent hosts reached by their own ssh targets (link#376).
@@ -277,6 +283,7 @@ for arg in "$@"; do
     --cy-workspaces=*) CY_WS="${arg#--cy-workspaces=}" ;;
     --workers=*)       WORKERS_ARG="${arg#--workers=}" ;;
     --buckets-exact)   BUCKETS_EXACT=1 ;;
+    --keep-working)    KEEP_WORKING=1 ;;
     --recompute-at-end) RECOMPUTE_EARLY=0 ;;
     --config=*)        CONFIG="${arg#--config=}" ;;
     --schema=*)        SCHEMA_OVERRIDE="${arg#--schema=}"
@@ -400,9 +407,10 @@ if [ "$RECOMPUTE_ONLY" = "1" ]; then
     echo "FATAL: --recompute-only needs --run-uid=<uid> of the run to finish" >&2; exit 1; }
   if [ "${#FOCAL_ARR[@]}" -gt 0 ] || [ -n "$CY_WS" ] || [ -n "$WORKERS_ARG" ] || [ "$PREFLIGHT_ONLY" = "1" ] \
      || [ "$REFRESH_PRIMITIVES" = "1" ] || [ "$AUTO_INSTALL" = "1" ] || [ "$BUCKETS_EXACT" = "1" ] \
+     || [ "$KEEP_WORKING" = "1" ] \
      || [ "$STATEMENT_TIMEOUT_SET" = "1" ] || [ "$STALL_AFTER_SET" = "1" ]; then
     echo "FATAL: --recompute-only takes no --focal, --cy-workspaces, --workers, --preflight-only," >&2
-    echo "  --refresh-primitives, --auto-install, --buckets-exact, --statement-timeout or" >&2
+    echo "  --refresh-primitives, --auto-install, --buckets-exact, --keep-working, --statement-timeout or" >&2
     echo "  --stall-sample-after:" >&2
     echo "  it dispatches nothing." >&2
     exit 1
@@ -1728,6 +1736,9 @@ print_decisions() {
   else
     echo "  primitives:   not reloaded; last load not read in this mode"
   fi
+  [ "$KEEP_WORKING" = "1" ] \
+    && echo "  working:      kept (--keep-working; alternative: dropped once each group's log row closes)" \
+    || echo "  working:      each working_<wsg> dropped once its log row closes (alternative: --keep-working)"
 }
 
 if [ "$PREFLIGHT_ONLY" = "1" ]; then
@@ -2181,7 +2192,7 @@ phase_begin model dispatcher
   for w in $(echo "$DISP_BUCKET" | tr ',' ' '); do
     PGOPTIONS="${PGOPTIONS:+$PGOPTIONS }-c statement_timeout=${STATEMENT_TIMEOUT_MIN}min" \
     LNK_STATEMENT_TIMEOUT_MIN="$STATEMENT_TIMEOUT_MIN" LNK_STALL_AFTER_MIN="$STALL_AFTER_MIN" \
-    LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0 \
+    LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0 LNK_KEEP_WORKING="$KEEP_WORKING" \
       Rscript data-raw/wsg_run_one.R "$w" "$CONFIG" \
       || echo "[WARN] dispatcher WSG $w failed (continuing)"
   done ) > "$LOG_DIR/${TS}_run_local.log" 2>&1 || mrc=$?

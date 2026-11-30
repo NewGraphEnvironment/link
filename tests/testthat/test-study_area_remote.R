@@ -157,14 +157,14 @@ test_that("the leg command exports the run's identity and bound", {
   skip_if_no_remote_lib()
   w <- remote_world()
   r <- run_remote(w, c(
-    "SCHEMA=fresh_x; CONFIG=default; RUN_UID=T0-1; RUN_LABEL=lab; STATEMENT_TIMEOUT_MIN=45",
+    "SCHEMA=fresh_x; CONFIG=default; RUN_UID=T0-1; RUN_LABEL=lab; STATEMENT_TIMEOUT_MIN=45; KEEP_WORKING=1",
     "FWAPG_GIT_SHA=f1; BCFISHOBS_GIT_SHA=b1; LNK_BCFP_MODEL_VERSION=v1; LNK_BCFP_DATE_COMPLETED=2026-10-21T04:33:41Z",
     "declare -A HOST_SSH HOST_KIND; HOST_SSH[a]=cypher@ip-a",
     'remote_leg_cmd a "AAAA"'
   ))
   for (s in c(
     "export LNK_SCHEMA='fresh_x'", "export LNK_GUARD_DOWNSTREAM=warn",
-    "export LNK_HABITAT_GATE=0",
+    "export LNK_HABITAT_GATE=0", "export LNK_KEEP_WORKING='1'",
     "export PGOPTIONS='-c statement_timeout=45min'",
     "export LNK_STATEMENT_TIMEOUT_MIN='45'", "export FWAPG_GIT_SHA='f1'",
     "export LNK_RUN_UID='T0-1'",
@@ -264,7 +264,7 @@ test_that("worker prep's environment carries the run, and refuses an origin it c
     "WORKER_PREP_CONFIG='default' WORKER_PREP_SCHEMA='fresh_x' WORKER_PREP_WET_LOAD=''",
     paste0(
       "WORKER_PREP_LEG_VARS='LNK_LOAD LNK_TEST_STALL_WSG LNK_SCHEMA LNK_GUARD_DOWNSTREAM ",
-      "LNK_HABITAT_GATE PGOPTIONS LNK_STATEMENT_TIMEOUT_MIN LNK_STALL_AFTER_MIN FWAPG_GIT_SHA ",
+      "LNK_HABITAT_GATE LNK_KEEP_WORKING PGOPTIONS LNK_STATEMENT_TIMEOUT_MIN LNK_STALL_AFTER_MIN FWAPG_GIT_SHA ",
       "LNK_RUN_UID LNK_RUN_LABEL LNK_BCFP_MODEL_VERSION LNK_BCFP_DATE_COMPLETED'"
     )
   ))

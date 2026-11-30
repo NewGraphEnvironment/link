@@ -3001,6 +3001,26 @@ error, which the path above already handles.
   minute, and the run carries on. The banner prints a `TEST HOOK:` line
   whenever the variable is set. Evidence: `data-raw/logs/statement_timeout_371/`.
 
+### Working schemas are dropped; `lnk_working_schemas()` lists what is left (link#525)
+
+`wsg_run_one.R` models each group in `working_<wsg>` and passes `cleanup_working = FALSE`
+(#206), so until #531 every modelled group left its working schema behind; with test and
+scoring schemas they filled about 300 GB on 2026-11-26. Now `wsg_run_one.R` drops
+`working_<wsg>` itself once `lnk_pipeline_run()` returns, which is after the run's log row
+closes, so a failed drop (a lock, a timeout) warns and cannot leave a persisted group's row
+open for coverage to read as failed. The drop prints `dropped working_<wsg> in <s> s` after the
+`done in` line, outside the clock the pre-run gate reads. `LNK_KEEP_WORKING=1`
+(`study_area_run.sh --keep-working`, on both legs and named in the decisions block) keeps it,
+for `breaks_diff.R` and `crossings_parity.R`, which read a group's working schema after a
+model. `habitat_variants_build.R` keeps its focal schemas itself.
+
+`lnk_pipeline_run()` stamps each working schema with a comment, `link <version>; created
+<UTC>; run <run_uid, else label>`, since Postgres keeps no creation time for a schema.
+`lnk_working_schemas(conn)` lists link-made schemas (`working*`, `zz*`, `lnk_test*`,
+`test<n>*`, `score<n>_*`, `fresh_<n>_*` by default; never a persist schema a shipped config
+names), largest first, with size and, from the stamp or a scratch persist schema's own `log`,
+the version, time and run that made it. It drops nothing: the operator reads it and decides.
+
 ### A stalled statement leaves samples (link#487)
 
 A bound tells a slow statement from a stuck one, and cancels it; a cancelled

@@ -72,3 +72,6 @@ mandate; the merge stays with me.
 ## Phase 4, 2026-11-30 (resumed on m4, interactive)
 - Merged origin/main (0.97.0) cleanly. Asked decisions 1 and 2: owner chose split and drop-by-default; recorded in #531's body and the plan. Filed #546 for closure mode's half.
 - The pre-spend check: `.lnk_wsg_run_unread()`, `study_area_lines_check.R`, `study_area_lines.sh`, wired in both bucket modes and `--preflight-only`; RUNBOOK §8c and the driver comment say the closure now decides whether the post-condition passes.
+
+## Phase 5, 2026-11-30
+- `lnk_working_schemas()` (exported) lists link-made schemas with size and maker; `lnk_pipeline_run()` stamps its working schema; `wsg_run_one.R` drops `working_<wsg>` after the run unless `LNK_KEEP_WORKING=1`; `study_area_run.sh --keep-working` on both legs and in the decisions block. Tests: `test-lnk_working_schemas.R` (24, one live), `test-study_area_remote.R`.
