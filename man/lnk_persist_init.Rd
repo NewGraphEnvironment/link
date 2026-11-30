@@ -33,7 +33,10 @@ persist schema). See link#162 Phase 7 hardening.}
 }
 \description{
 Creates \verb{<schema>.streams} and \verb{<schema>.streams_habitat_<sp>} (one
-per species) with \verb{IF NOT EXISTS}. Idempotent — safe to call before
+per species) with \verb{IF NOT EXISTS}, beside the barriers, overrides,
+access, mapping-code, near-river and log tables, and \verb{<schema>.pscis}:
+where link placed each PSCIS assessment, and whether the snap or the
+bundle's xref CSV placed it (\code{match_source}, \code{snap} or \code{xref}). Idempotent — safe to call before
 every per-WSG run, and safe under concurrent first-time provisioning
 (multiple workers can race; only one CREATE wins).
 }

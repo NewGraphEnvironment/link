@@ -22,19 +22,25 @@
 #'    filter (`name_score != -100 AND width_order_score != -100 AND
 #'    multiple_match_ind IS NULL`) and ORDER BY (`name_score DESC,
 #'    weighted_distance ASC`).
-#' 5. Apply xref overrides — UPDATE `modelled_crossing_id` /
-#'    `linear_feature_id` from `<schema>.pscis_modelledcrossings_streams_xref`
-#'    where the xref CSV defines manual matches. INSERT xref-only PSCIS
-#'    rows that the snap missed entirely (xref `modelled_crossing_id IS
-#'    NULL` rows force-add the PSCIS to the output even when snap rejected
-#'    them).
+#' 5. Apply xref overrides — DELETE every snap row whose
+#'    `stream_crossing_id` the xref CSV names, then INSERT one row per
+#'    assessment from its xref row: by its `modelled_crossing_id`, else by
+#'    its `linear_feature_id`, whether or not the snap placed it. A row is
+#'    inserted only when that crossing or line is in this group and on the
+#'    host and the assessment is in `pscis_table`, and the line-and-measure
+#'    dedup after it can drop it, so an assessment the CSV names can be left
+#'    with no row.
 #'
-#' Output table `<schema>.pscis` mirrors `bcfishpass.pscis` columns:
-#' `stream_crossing_id, modelled_crossing_id, current_barrier_result_code,
-#' current_pscis_status, linear_feature_id, snapped_blue_line_key,
+#' Output table `<schema>.pscis` carries `bcfishpass.pscis`'s columns
+#' (`stream_crossing_id, modelled_crossing_id, current_barrier_result_code,
+#' current_pscis_status, linear_feature_id, blue_line_key,
 #' downstream_route_measure, wscode_ltree, localcode_ltree,
-#' watershed_group_code, geom_snapped`. Consumed downstream by
-#' `.lnk_crossings_union` (PSCIS branch + modelled-branch xref exclusion).
+#' watershed_group_code, geom_snapped`), plus `distance_to_stream`,
+#' `name_score`, `width_order_score` and `match_source`: `snap` for a row
+#' the pick placed (every column of `pscis_streams_150m`), `xref` for a row
+#' Step 5 placed from the xref CSV, which leaves both scores NULL (link#529).
+#' Consumed downstream by `.lnk_crossings_union` (PSCIS branch +
+#' modelled-branch xref exclusion) and persisted by `lnk_persist_write()`.
 #'
 #' @param conn A DBI connection.
 #' @param aoi Watershed group code (e.g. `"ADMS"`).
@@ -318,11 +324,14 @@
   # Step 4b: filter the picked PSCIS to AOI. After per-PSCIS dedup, each
   # PSCIS has been bound to ONE FWA stream — the watershed_group_code of
   # that stream is the canonical PSCIS WSG. Drop rows not in our AOI.
+  # `match_source` records that the snap placed the row; Step 5's xref rows
+  # write 'xref' (link#529).
   # RPostgres requires one statement per dbExecute call.
   .lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS %s.pscis;", s))
   sql_aoi_filter <- sprintf("
     CREATE TABLE %1$s.pscis AS
-    SELECT * FROM %1$s.pscis_picked
+    SELECT *, 'snap'::text AS match_source
+    FROM %1$s.pscis_picked
     WHERE watershed_group_code = %2$s;", s, .lnk_quote_literal(aoi)) # nolint: indentation_linter, line_length_linter
   .lnk_db_execute(conn, sql_aoi_filter)
 
@@ -437,7 +446,7 @@
         blue_line_key, downstream_route_measure, wscode_ltree,
         localcode_ltree, watershed_group_code, distance_to_stream,
         current_barrier_result_code, current_pscis_status,
-        geom_snapped
+        geom_snapped, match_source
       )
       -- One row per stream_crossing_id: an xref row may set BOTH
       -- modelled_crossing_id and linear_feature_id (KITR 203838), and then
@@ -453,7 +462,7 @@
         u.blue_line_key, u.downstream_route_measure, u.wscode_ltree,
         u.localcode_ltree, u.watershed_group_code, u.distance_to_stream,
         u.current_barrier_result_code, u.current_pscis_status,
-        u.geom_snapped
+        u.geom_snapped, 'xref'::text AS match_source
       FROM (
       -- Branch A: xref via modelled_crossing_id
       SELECT

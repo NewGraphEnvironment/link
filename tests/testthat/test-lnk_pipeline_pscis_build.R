@@ -72,6 +72,9 @@ test_that(".lnk_pipeline_pscis_build emits the five-step SQL chain", {
   # Step 4b: AOI filter → <schema>.pscis.
   expect_match(sql, "CREATE TABLE working_adms\\.pscis AS")
   expect_match(sql, "FROM working_adms\\.pscis_picked")
+  # Every snap row records where it came from (link#529).
+  expect_match(sql,
+               "SELECT \\*, 'snap'::text AS match_source\\s+FROM working_adms\\.pscis_picked")
 
   # Step 4c: DBSCAN 5m cluster dedup.
   expect_match(sql, "ST_ClusterDBSCAN\\(geom_snapped, 5, 1\\)")
@@ -97,6 +100,10 @@ test_that(".lnk_pipeline_pscis_build emits the five-step SQL chain", {
   expect_match(sql, "1 AS branch_rank")
   expect_match(sql, "2 AS branch_rank")
   expect_match(sql, "ORDER BY u\\.stream_crossing_id, u\\.branch_rank")
+  # Every xref row records where it came from (link#529): the INSERT names
+  # its columns, so match_source is listed and written as 'xref'.
+  expect_match(sql, "geom_snapped, match_source\\s+\\)")
+  expect_match(sql, "u\\.geom_snapped, 'xref'::text AS match_source")
 })
 
 test_that(".lnk_pipeline_pscis_build skips Step 5 when xref staging table absent", {
@@ -282,4 +289,55 @@ test_that("a tie at a shared vertex goes to the segment starting there (link#478
                segment_downstream_route_measure = c(0, 1021))
   expect_identical(pick(two), 30)
   expect_identical(pick(two[2:1, ]), 30)
+})
+
+test_that("each placed PSCIS records whether the snap or the xref placed it (link#529)", {
+  conn <- skip_if_no_db()
+  s <- "zz_test_pscis529"
+  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)))
+  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
+  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
+  # A small PSCIS source: ADMS's assessments, so the snap is quick.
+  DBI::dbExecute(conn, sprintf("
+    CREATE TABLE %s.pscis_src AS
+    SELECT p.* FROM whse_fish.pscis_assessment_svw p
+    JOIN whse_basemapping.fwa_watershed_groups_poly g
+      ON ST_Intersects(p.geom, g.geom)
+    WHERE g.watershed_group_code = 'ADMS'", s))
+  build <- function(loaded = NULL) {
+    link:::.lnk_pipeline_pscis_build(conn, aoi = "ADMS", schema = s,
+                                     loaded = loaded,
+                                     pscis_table = paste0(s, ".pscis_src"))
+    DBI::dbGetQuery(conn, sprintf(
+      "SELECT stream_crossing_id, modelled_crossing_id, linear_feature_id,
+              match_source, name_score, width_order_score
+       FROM %s.pscis ORDER BY stream_crossing_id", s))
+  }
+
+  snapped <- build()
+  skip_if(sum(!is.na(snapped$modelled_crossing_id)) < 2L,
+          "ADMS has fewer than two PSCIS matched to a modelled crossing here")
+  expect_gt(nrow(snapped), 0L)
+  expect_true(all(snapped$match_source == "snap"))
+
+  # Two xref rows on placed assessments: one by modelled crossing alone, one
+  # setting both ids (Branch A and Branch B both emit it; one row survives).
+  m <- snapped[!is.na(snapped$modelled_crossing_id), ][1:2, ]
+  xref <- data.frame(
+    stream_crossing_id   = m$stream_crossing_id,
+    modelled_crossing_id = m$modelled_crossing_id,
+    linear_feature_id    = c(NA_real_, as.numeric(m$linear_feature_id[2])),
+    watershed_group_code = "ADMS"
+  )
+  DBI::dbExecute(conn, sprintf("DROP TABLE IF EXISTS %s.pscis_modelledcrossings_streams_xref", s))
+  got <- build(list(pscis_modelledcrossings_streams_xref = xref))
+
+  expect_false(anyDuplicated(got$stream_crossing_id) > 0L)
+  is_x <- got$stream_crossing_id %in% xref$stream_crossing_id
+  expect_equal(sum(is_x), 2L)
+  expect_true(all(got$match_source[is_x] == "xref"))
+  expect_true(all(got$match_source[!is_x] == "snap"))
+  # The xref INSERT carries no scores.
+  expect_true(all(is.na(got$name_score[is_x])))
+  expect_true(all(is.na(got$width_order_score[is_x])))
 })
