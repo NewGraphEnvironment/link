@@ -1,0 +1,12 @@
+wsg	inputs	minutes	host	bound	statement_min
+QUES	near_river_conn	20.7928723792157	cypher-job3	62.3786171376471	30
+BULK	crossings	7.36695042278808	cypher-job1	22.1008512683642	23
+SETN	gradient,segments	7.03958926365253	m1	21.1187677909576	22
+LFRA	obs_upstream,observations	6.88743387318883	cypher-job1	20.6623016195665	21
+TOAD	gradient,segments	3.86015074314622	m1	11.5804522294387	12
+OKAN	dams	3.38327790297322	cypher-job2	10.1498337089197	11
+HARR	obs_upstream	3.14789855	m4	9.44369565	10
+TAKL	near_river_conn	3.11556640074789	cypher-job3	9.34669920224367	10
+UPCE	observations	2.49468783734795	cypher-job1	7.48406351204386	8
+HORS	crossings	1.6518083	m4	5	5
+SAJR	dams	1.3218266991237	cypher-job1	5	5

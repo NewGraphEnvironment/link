@@ -65,7 +65,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24 | opus |
 | - [ ] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | open: start here | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
-| - [ ] 21 | #533 | 29: fresh 0.57.0 (1 issue) | open | D | — | opus |
+| - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
 | - [ ] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | open | E | — | opus |
 | - [ ] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | open | E | 22, 24 | fable then opus |
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
@@ -521,7 +521,7 @@ link 0.78.2's match as a stand-in for this. Gate: the table's name and key.
 
 ### 29. fresh 0.57.0
 
-- [ ] Carried by move 21, #533
+- [x] Carried by move 21, #533 (merged in https://github.com/NewGraphEnvironment/link/pull/541)
 
 **Touches:** `DESCRIPTION`, `R/lnk_discharge.R`, `R/lnk_config.R`, `R/lnk_rollup_wsg.R`, `data-raw/pretest_inputs.csv`
 

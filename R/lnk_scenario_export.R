@@ -33,7 +33,7 @@
          " has no ", .lnk_export_spec_path(), "; install crate 0.19.0 or ",
          "later, which registers the habitat export's columns", call. = FALSE)
   }
-  yaml::read_yaml(p)
+  .lnk_yaml_read(p)
 }
 
 #' Where a manifest cites the contract: crate's file at its release tag.

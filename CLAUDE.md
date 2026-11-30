@@ -28,6 +28,19 @@ The settled findings behind the methods (what is known, with provenance and the 
 - **McPhail (2007) is not in the Zotero library;** McPhail and Carveth's *Field Key* (1993) is, with an OCR'd PDF whose distribution tables lost their cells.
 - **bcdata's `filter()` takes its geometry and value lists from variables**, inside `local()`: `!!st_geometry(x)` aborts in dbplyr's partial evaluation.
 
+## Status (2026-11-29) — fresh 0.57.0: reservoirs in `lake_rearing`; YAML read as UTF-8 (#533)
+
+**Backlog move 21 (#533) lands as one release: #511.** link pins fresh v0.57.0 (floor and `Remotes:`). Its lake bucket reads reservoirs too, so `lake_rearing` gains reservoir lines and nothing else persisted moves: NARC and CHWK under `default`, NARC under `bcfishpass`, built before and after, are identical outside `lake_rearing`, with 132 rows FALSE to TRUE on 5 reservoirs (`data-raw/logs/fresh_pin_511/`). No token moves (owner, plan gate): told apart by `log.fresh_version` and `fresh_sha`. Every YAML read in `R/` goes through `.lnk_yaml_read()` (UTF-8, fresh's form); `test-yaml_locale.R` refuses a bare `read_yaml()`. Mechanics: RUNBOOK §7 (reservoirs, discharge columns), §8d (the pin).
+
+**Owed:** fresh 0.57.0 at the tag into each host's shared library and a re-prep (this Mac holds fresh main `a6ef2e89`, code-identical to the tag; `load_all()` refuses 0.56.0); the full pre-run gate before the next provincial run (`R/` and the pin changed); that run (move 17) re-models every group at 0.57.0.
+
+**Facts not worth re-deriving:**
+- **Under `LC_CTYPE=C`, `yaml::read_yaml()` reads a file holding a non-ASCII byte as NULL or as a list truncated at that byte, with only a warning** (its connection converts to the native encoding; the bundles' `rules.yaml` read NULL, five of seven `config.yaml` read truncated, so an `is.null()` check misses it): six bundles failed to load and `default_rearbreaks` loaded with no species and no error. `yaml::yaml.load(readLines(path, encoding = "UTF-8"))` reads the same bytes whatever the locale. `data-raw/` still reads with `read_yaml()` (`pretest.R`'s `extends:` survives under C).
+- **Under C, `yaml::as.yaml()` escapes non-ASCII values as `<U+00E9>`,** so `lnk_rules_build()` run under C would write other bytes for a non-ASCII value. Not changed.
+- **`.lnk_discharge_join()` keeps its own `ADD COLUMN`** although fresh 0.57.0's `frs_col_join()` types a subquery's columns from the source: the join resets both columns to NULL for the run's groups before writing, which `frs_col_join()` (matched rows only) does not.
+- **SK's reservoir `lake_rearing` is reachable only in OKAN under `default`** (SK's floor is 200 ha; OKAN's reservoir is 231 ha) and was not measured. NARC holds the province's largest reservoir on a stream line (235.6 ha); CH gains nothing there, having no access on it.
+- **fresh 0.57.0 refuses empty rule keys and reversed or non-finite ranges for every species in a file,** not only those in its thresholds table; all 28 rules files in the repo load. Its waterbody-connected spawning floor is the first rear L/W rule's own key, which every SK and KO rule sets to 200.
+
 ## Status (2026-11-29) — where link placed each PSCIS assessment is persisted (#532, #529)
 
 **Backlog move 20 (#532) lands as one release: #529.** `.lnk_pipeline_pscis_build()` writes `match_source` (`snap` / `xref`) on `<working>.pscis`; `lnk_persist_init()` creates `<schema>.pscis` (`cols_pscis`, key `stream_crossing_id, watershed_group_code`, no `run_uid`, no geometry) and `lnk_persist_write()` replaces a group's rows from the working table. It is a core persist table for consolidate and the partial drop. `study_area_verify.sql -v pscis_from=` (default 0.96.0) checks every PSCIS barrier has a placement row at its line and measure and no assessment sits in two groups. The export does not carry it (owner, 2026-11-29). No other persisted table, token or `config_hash` moves (42 of 42 table-group digests, `data-raw/logs/pscis_persist_529/`). Mechanics: RUNBOOK's PSCIS-pick paragraph, §7 (an old variants base), the consolidate notes in §8d.
@@ -891,7 +904,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - **Open (#317):** Adams Lake alone puts 211.6 km on ADMS CH / CO, 149 km of it 1450 connection lines, which takes ADMS CH to +91 % against bcfishpass.
 
 **Facts not worth re-deriving:**
-- **fresh's `lake_rearing` bucket reads `fwa_lakes_poly` only**, while its rule compiler also reads reservoirs (fresh v0.39.0 `frs_habitat_predicates.R:205-211`). Reservoir lines rear but are never `lake_rearing` (fresh#250).
+- **Superseded 2026-11-29 (#511): fresh 0.57.0's `lake_rearing` bucket reads lakes and reservoirs**, each under the rule's `lake_ha_min`. What this said then: **fresh's `lake_rearing` bucket reads `fwa_lakes_poly` only**, while its rule compiler also reads reservoirs (fresh v0.39.0 `frs_habitat_predicates.R:205-211`). Reservoir lines rear but are never `lake_rearing` (fresh#250).
 - **`fwa_waterbodies` has no row for ~23,000 km of lines inside lake / wetland / reservoir polygons.** Classify a line by the polygon tables, as fresh does.
 - **CT and DV have no thresholds row, so `default` emits no rules for them**; their dimension cells are inert.
 - **fresh anchors waterbody-connected spawning on the first rear L *or* W rule**, and the additive branch emits W before L.
@@ -995,7 +1008,7 @@ RB rearing reads both ways.**
   table.
   - The Beatton (UBTN) has no row anywhere along its line.
   - A downstream-line fill would have given it the Peace's value.
-- **`frs_col_join()` types a subquery's columns `text`.** prepare adds `mad_m3s` as
+- **Superseded 2026-11-29 (#511): fresh 0.57.0's `frs_col_join()` types a subquery's columns from the source;** `.lnk_discharge_join()` still adds its own columns, for its per-group reset. What this said then: **`frs_col_join()` types a subquery's columns `text`.** prepare adds `mad_m3s` as
   `double precision` itself. Otherwise fresh's `BETWEEN` fails on the first `mad`
   classify.
 - **The fill state is recorded, not re-derived:**

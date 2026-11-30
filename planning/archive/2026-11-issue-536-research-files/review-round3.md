@@ -25,7 +25,7 @@ Enumeration: every `<file>.md` followed by a quoted heading or `§N` in CLAUDE.m
 
 Searched for host names, the tunnel port, the database user, ssh targets, cloud host labels, IPs, the VPN, private repository names and paths, home-directory paths, `.Renviron` and `localhost`. Clean: no host name, tunnel port, database user, IP or private path remains in any changed research file (round 2's private-layout path is gone). Left, and judged acceptable: `localhost:5432` with `postgres` / `postgres` (the public docker defaults; `accessible_km_divergence.md` 102, 239, 327; handoff and runbook files), `<tunnel port>` / `<reference user>` placeholders, `cypher@$IP` and `job1..job3` (flag values of the public `study_area_run.sh`), "the infrastructure repository" in words.
 
-1. **`research/post_compact_provincial_handoff.md` lines 15 and 249** name a machine-local Claude memory path, `~/.claude/projects/-Users-airvine-Projects-repo-link/memory/project_link_state.md`, which encodes the owner's account name and local layout. Pre-existing (two hits at the merge base), but the file's header now says "host names and paths restated in words". Restate as "the session's project memory".
+1. **`research/post_compact_provincial_handoff.md` lines 15 and 249** name a machine-local Claude memory path, which encodes the owner's account name and local layout. Pre-existing (two hits at the merge base), but the file's header now says "host names and paths restated in words". Restate as "the session's project memory".
 
 ## (d) The two files this branch must not edit: 2 files, 0 problems
 

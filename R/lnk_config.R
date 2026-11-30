@@ -123,7 +123,7 @@ lnk_config <- function(name_or_path) {
   }
 
   files <- .lnk_config_resolve_files(manifest$files, dir)
-  rules_species <- names(yaml::read_yaml(rules_path))
+  rules_species <- names(.lnk_yaml_read(rules_path))
   modelled <- .lnk_species_modelled(files$species_modelled$path, rules_species)
 
   out <- list(
@@ -192,7 +192,7 @@ print.lnk_config <- function(x, ...) {
   if (!file.exists(manifest_path)) {
     stop("config.yaml not found in ", dir, call. = FALSE)
   }
-  manifest <- yaml::read_yaml(manifest_path)
+  manifest <- .lnk_yaml_read(manifest_path)
 
   if (is.null(manifest$extends)) {
     return(list(manifest = manifest, dir = dir, chain = dir))

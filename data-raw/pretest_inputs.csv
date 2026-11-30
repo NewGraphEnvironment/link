@@ -191,6 +191,8 @@ link,^inst/extdata/wsg_regions\.csv$,obs_upstream,"pooling regions, which decide
 link,^inst/extdata/vocabulary\.csv$,any,"output vocabulary; every run resolves its tokens before it opens (lnk_vocabulary_resolve), and a row it cannot match refuses the run"
 link,^inst/extdata/configs/dictionary_[a-z_]+\.csv$,none,data dictionaries; no run reads them
 link,^inst/extdata/(crossings_example|overrides_example|parameters_habitat_dimensions)\.csv$,none,"package examples, off the modelling path"
+link,^R/lnk_(score|source|thresholds)\.R$,none,"deleted in 0.93.0 (#341); never reached from wsg_run_one.R's entry points, so a range spanning the deletion models nothing new (#511)"
+link,^inst/extdata/thresholds_default\.csv$,none,"deleted in 0.93.0 (#341) with lnk_thresholds(), its only reader, off the modelling path (#511)"
 link,^inst/extdata/parameters_habitat_rules\.yaml$,none,sample rules for fresh's fallback; a run reads its bundle's rules.yaml
 link,^inst/extdata/parameters_mapping_code_rules\.csv$,none,"fallback for a call without a bundle; a run reads its bundle's own (#197)"
 link,^inst/extdata/schemas/,none,"the export's column contract (lnk_scenario_export); moved to crate in 0.85.0 (#333), kept so a range that spans its removal stays mapped"
