@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.99.0
 
 - **A study-area run refuses before spend when it leaves out a group its
   recompute reads; the recompute’s failure line carries its reason; the
