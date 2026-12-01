@@ -66,3 +66,12 @@ mandate; the merge stays with me.
 - Phase 2: bcfishpass's BT rule counts salmon and steelhead records (one, pooled with BT's own, any date, no control).
 - Phase 3: `province.sql` reproduces the planning probe; the protocol (MoE 2011, Table 2, in Zotero) recomputes the stored scores on all but 2 of 11,963 complete assessments read as the province applies it (1,792 read by the text). Research file and #341 body written.
 - Commits: 5bd0406c, 73235661, cf68bf99.
+
+## Session 2026-12-01, later (m4)
+
+- Phase 1 finished: 241 of 241 groups counted (14:59 to 16:27 UTC); the candidate adds 963 BT lifts, 334 at BT-blocking positions, 123 opening 1,626 km.
+- Phase 2: records read; owner adopted the rule counting salmon only (102 lifts, 1,402 km); field-assessments issue filed as #557.
+- Phase 4a: `default`'s `parameters_barrier_lifts.csv`, `acc-v9` (`next`), tests; proof on ADMS, JERV, LNIC, COWN, PARK, SQAM: 73 lifts, 1,073.10 km against the estimate's 1,073.19, every check of `proof/diff.R` passing.
+- crate 0.23.0 installed (decision 6). Full suite at 7835e8fa: 0 failed, 7,178 passed, 4 skipped.
+- `/code-check branch`: six rounds (four findings, six, four, five, one, clean); every finding a written claim computed over one population and written about another, plus count.R's dead on.exit and a records.R guard; rounds 2 to 5 each found one inside a previous fix; ended on round 5's enumeration of ~60 claims and round 6's check of the final cut. Verdict at bf3a566f.
+- Commits: 55cf8ec4, 09a1367d, 84563f23, f2c2c06d, e34739c5, debb6924, 7835e8fa, 5f268b7a, cb72200f, 4e78e70e, bf3a566f.

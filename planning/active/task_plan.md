@@ -138,14 +138,14 @@ Purpose: the rule in `default` with its token, or the rejection on the record. O
 
 ### 4b. Reject
 
-- [ ] `research/barrier_rules.md` records the rejection with the province-wide counts, the read of the records and the owner's reason. No lift file and no token is written.
-- [ ] Edit #520's body to the decision.
+- [ ] (Not run: the rule was adopted, 4a.) `research/barrier_rules.md` records the rejection with the province-wide counts, the read of the records and the owner's reason. No lift file and no token is written.
+- [ ] (Not run: 4a.) Edit #520's body to the decision.
 
 ## Phase 5: Close out
 
-- [ ] If `R/` or `inst/` changed: a `NEWS.md` bullet under a `# link (development version)` heading (HEAD has none), and `Bump: minor` (a token) or `Bump: patch` in the PR body. Otherwise no `Bump:` line.
-- [ ] Edit #535's body to what landed.
-- [ ] `/code-check branch`, `/planning-archive`, `/gh-pr-push`; the PR body carries `Closes #520` and `Closes #341`.
+- [x] If `R/` or `inst/` changed: a `NEWS.md` bullet under a `# link (development version)` heading (HEAD has none), and `Bump: minor` (a token) or `Bump: patch` in the PR body. Otherwise no `Bump:` line.
+- [x] Edit #535's body to what landed.
+- [x] `/code-check branch` (six rounds, ended on round 5's enumeration; `review-verdict.md`), `/planning-archive`, `/gh-pr-push`; the PR body carries `Closes #520` and `Closes #341`.
 
 ## Owed at the end (reported, done after merge)
 
@@ -153,15 +153,15 @@ Purpose: the rule in `default` with its token, or the rejection on the record. O
 - [ ] Every `default`-family group re-models at the next provincial run (to the new token if the rule is adopted), after the pre-run gate runs again (`inst/extdata/` changed under 4a, or under decision 2 (b) to (d)); then `streams_parent` is rebuilt (`streams_parent_build.R --verify`).
 - [ ] Under 4a: the merging session runs `data-raw/vocabulary_version_fill.R <version>` at the release and stages `vocabulary.csv` with the release commit.
 - [ ] Under 4a: BT accessible km the rule opens province-wide, read from that provincial run against the estimate here.
-- [ ] Under decision 2 (b) to (d): the province-wide table of built crossings by class, from that run.
-- [ ] The protocol document added to the Zotero library, if Phase 3 found it absent.
-- [ ] Decision 5 (a), if the owner has not read the draft by the merge: the field-assessments issue is filed from the archived draft.
+- [ ] (Not owed: decision 2 was (a).) Under decision 2 (b) to (d): the province-wide table of built crossings by class, from that run.
+- [x] The protocol document added to the Zotero library, if Phase 3 found it absent. (Not owed: it is there, `moe2011Fieldassessment`.)
+- [x] (Filed as #557, owner 2026-12-01.) Decision 5 (a), if the owner has not read the draft by the merge: the field-assessments issue is filed from the archived draft.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
