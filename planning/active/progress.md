@@ -62,7 +62,7 @@ mandate; the merge stays with me.
 
 ## Session 2026-12-01 (build)
 
-- Read the owner's answers on #549 (decision 1: file the consolidate issue for `research/accessible_km_divergence.md`; decision 2: leave the 2026-05-11 parity record's header); recorded under the decisions
+- Read the owner's answers on #549 (decision 1: file the consolidate issue for `research/accessible_km_divergence.md`; D2: the research file's header lines stay as they are (b), no issue); recorded under the decisions
 - Phase 1: step 0 (`public`); the frozen set already in the git dir, matching `findings.md`
 - Phase 2: step 5's re-list: 48 open against 48 frozen, no `GO-CLOSED`, `GO-NEW` or `GO-MERGED`; wrote `planning/backlog.md` from the checked draft (the 2026-05-11 parity record named in words); coverage: all 48 placed; step 6: 4 umbrella drafts, the file, the drafts and both research bodies scanned clean
 - Phase 3: filed umbrellas #550 to #553 (moves 26 to 29) and research issues #554, #555; numbers written in; every open move ticks cleanly on a copy; lanes print the report's nine new pairs, each ordered; every model cell in the rubric; `free` offers moves 26 and 27

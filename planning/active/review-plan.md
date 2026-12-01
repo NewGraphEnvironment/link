@@ -21,7 +21,7 @@ A Plan agent read the plan, the draft file, the six issues, the sweep skill's st
 
 - **S1: "the four issues share no files" was wrong** (#542 and #516 share two), and not folding them into move 23 departs from step 3's rule. Folded: the sentence corrected; the departure stated under "Decided at the gate".
 - **R2: the reason for no issue on `provincial_parity_2026_05_11.md` misread the check.** Folded: cites the owner's answer at move 24's gate ("may stay flagged `sections`").
-- **R3 (owner fork): that historical file names a person's laptop and the reference database's tunnel** in this public repo. Probed: lines 6 and 7. Written under `## Open decisions` as a proposed research issue; move 24's rules allow restating such a line.
+- **R3 (owner fork): whether that historical file's header lines get an issue.** Written under `## Open decisions`. D2: the research file's header lines stay as they are (b), no issue.
 - **Owner fork: the consolidate issue for a file four words over the limit.** Written under `## Open decisions`.
 - **O1: "lands before move 23's release" was recorded nowhere.** Folded with G1 (23 waits on 26).
 - **O2: Phase 4 ran step 8's commit before `/code-check`.** Folded: `prwaits`/`unwait`, then `/code-check` on the staged file, then the commit and push. Step 6's re-show rule added to Phase 2.

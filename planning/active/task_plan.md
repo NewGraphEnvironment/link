@@ -19,7 +19,7 @@ No plan gate ran in the pane: a coordinator dispatched this park (the coordinato
 
 - **Owner's answers at the plan gate (issue #549, "Answered at the plan gate, 2026-12-01"):**
   1. File the consolidate issue for `research/accessible_km_divergence.md`, four words over the limit: **(a) file it.**
-  2. The 2026-05-11 parity record's header lines: **(b) leave them, as move 24 did; no issue about them.**
+  2. D2: **the research file's header lines stay as they are (b), no issue.**
 
 ## The report
 
