@@ -1,5 +1,39 @@
 # Changelog
 
+## link (development version)
+
+- **`default` lifts a bull trout barrier where two or more salmon
+  records since 1990 sit upstream; the province’s crossing result stays
+  its one crossing rule**
+  ([\#535](https://github.com/NewGraphEnvironment/link/issues/535),
+  backlog move 23:
+  [\#520](https://github.com/NewGraphEnvironment/link/issues/520),
+  [\#341](https://github.com/NewGraphEnvironment/link/issues/341)).
+  - **The lift rule.** `default`’s new `parameters_barrier_lifts.csv`
+    gives BT a second rule, `salmon`: CH, CM, CO, PK and SK records, two
+    or more since 1990, 20 m, control applied, as `default`’s salmon
+    species lift. `default_tuned`, `default_parent` and
+    `default_minimal` inherit it. Counted over all 241 `default` groups
+    at 0.99.0 (`data-raw/logs/lift_rules_520/`), the rule with steelhead
+    added would open 1,626 km of FWA stream line to BT through 123 lifts
+    in 20 groups. 102 of those lifts rest on two or more salmon records
+    and open 1,402 km. Steelhead are left out: a juvenile steelhead is
+    not told from a rainbow trout in hand, and the 21 lifts resting on
+    steelhead stand on 28 steelhead records, 3 of them adult or spawning
+    by their life stage or activity.
+  - **Tokens.** `acc-v9` replaces `acc-v8` for the four `default`-family
+    bundles; `bcfishpass` keeps `acc-bcfp-6`. Every `default`-family
+    group re-models at the next provincial run.
+  - **Crossings.** The province’s PSCIS result is its fish passage
+    protocol (BC Ministry of Environment 2011, Table 2): recomputed from
+    the measurements, the stored scores match on all but 2 of 11,963
+    complete assessments, read as the province applies the table
+    (`data-raw/logs/barrier_rules_535/`). `default` keeps it as its one
+    crossing rule; unassessed crossings keep their modelled type and
+    `POTENTIAL` stays a status. No crossing rule file changed. Our own
+    field assessments as a rule source are
+    [\#557](https://github.com/NewGraphEnvironment/link/issues/557).
+
 ## link 0.99.0
 
 - **A study-area run refuses before spend when it leaves out a group its

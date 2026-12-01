@@ -83,4 +83,5 @@ v[, c("token", "axis", "introduced")]
 #> 29             acc-v8  acc     0.93.0
 #> 30         acc-bcfp-6  acc     0.93.0
 #> 31      grad-parent-2 grad     0.93.0
+#> 32             acc-v9  acc       next
 ```

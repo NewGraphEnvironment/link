@@ -36,6 +36,18 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong><code>default</code> lifts a bull trout barrier where two or more salmon records since 1990 sit upstream; the province’s crossing result stays its one crossing rule</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/535" class="external-link">#535</a>, backlog move 23: <a href="https://github.com/NewGraphEnvironment/link/issues/520" class="external-link">#520</a>, <a href="https://github.com/NewGraphEnvironment/link/issues/341" class="external-link">#341</a>).
+<ul><li>
+<strong>The lift rule.</strong> <code>default</code>’s new <code>parameters_barrier_lifts.csv</code> gives BT a second rule, <code>salmon</code>: CH, CM, CO, PK and SK records, two or more since 1990, 20 m, control applied, as <code>default</code>’s salmon species lift. <code>default_tuned</code>, <code>default_parent</code> and <code>default_minimal</code> inherit it. Counted over all 241 <code>default</code> groups at 0.99.0 (<code>data-raw/logs/lift_rules_520/</code>), the rule with steelhead added would open 1,626 km of FWA stream line to BT through 123 lifts in 20 groups. 102 of those lifts rest on two or more salmon records and open 1,402 km. Steelhead are left out: a juvenile steelhead is not told from a rainbow trout in hand, and the 21 lifts resting on steelhead stand on 28 steelhead records, 3 of them adult or spawning by their life stage or activity.</li>
+<li>
+<strong>Tokens.</strong> <code>acc-v9</code> replaces <code>acc-v8</code> for the four <code>default</code>-family bundles; <code>bcfishpass</code> keeps <code>acc-bcfp-6</code>. Every <code>default</code>-family group re-models at the next provincial run.</li>
+<li>
+<strong>Crossings.</strong> The province’s PSCIS result is its fish passage protocol (BC Ministry of Environment 2011, Table 2): recomputed from the measurements, the stored scores match on all but 2 of 11,963 complete assessments, read as the province applies the table (<code>data-raw/logs/barrier_rules_535/</code>). <code>default</code> keeps it as its one crossing rule; unassessed crossings keep their modelled type and <code>POTENTIAL</code> stays a status. No crossing rule file changed. Our own field assessments as a rule source are <a href="https://github.com/NewGraphEnvironment/link/issues/557" class="external-link">#557</a>.</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.99.0" id="link-0990">link 0.99.0<a class="anchor" aria-label="anchor" href="#link-0990"></a></h2>
 <ul><li>
 <strong>A study-area run refuses before spend when it leaves out a group its recompute reads; the recompute’s failure line carries its reason; the compare skips groups the reference does not model; runs drop their working schemas</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/531" class="external-link">#531</a>, backlog move 19: <a href="https://github.com/NewGraphEnvironment/link/issues/527" class="external-link">#527</a>, <a href="https://github.com/NewGraphEnvironment/link/issues/522" class="external-link">#522</a>, <a href="https://github.com/NewGraphEnvironment/link/issues/525" class="external-link">#525</a>).
