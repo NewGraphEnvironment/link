@@ -248,7 +248,10 @@
 #' The tiles are built from the parts the catalog lists for the config, which
 #' [lnk_db_load()] checks by md5 into a scratch table this function creates
 #' and drops; the tiles entry names those parts' md5s, so a reader can tell
-#' whether tiles and parts come from the same build. The database must hold
+#' whether the tiles were built from the parts the manifest lists. The lines
+#' come from this database's FWA, which the entry does not compare: its
+#' `features_md5` (the md5 of every feature handed to tippecanoe) tells two
+#' builds from the same input apart from others. The database must hold
 #' the Freshwater Atlas stream network
 #' (`whse_basemapping.fwa_stream_networks_sp`). Features are written by
 #' tippecanoe (2.17 or later, on the PATH).
@@ -267,7 +270,7 @@
 #' @return The tiles entry, a list: `config`, `key`, `bytes`, `md5`,
 #'   `features`, `species`, `sources` (each part's `key` and `md5`) and
 #'   `build` (link's version, sha and dirty flag, tippecanoe's version and
-#'   arguments, the contract's version and md5).
+#'   arguments, the contract's version and md5, `features_md5`).
 #' @family export
 #' @export
 #' @examples
@@ -310,6 +313,7 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   n <- .lnk_tiles_features_write(
     conn, .lnk_tiles_features_sql(conn, table, config, species, ct),
     file.path(work, input))
+  features_md5 <- unname(tools::md5sum(file.path(work, input)))
   args <- .lnk_tippecanoe_args(config, input, output, ct)
   owd <- setwd(work)
   # system2() hands its arguments to the shell as they are: quote each
@@ -340,7 +344,8 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
       tippecanoe = tip,
       tippecanoe_args = I(args),
       contract_version = as.integer(ct$version),
-      contract_md5 = unname(tools::md5sum(contract_path))
+      contract_md5 = unname(tools::md5sum(contract_path)),
+      features_md5 = features_md5
     )
   )
 }
@@ -370,15 +375,45 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   out
 }
 
-#' Configs whose live tiles a new manifest would drop.
+#' Live tiles keys a new manifest would drop, for the configs given.
+#'
+#' By key, not by config: tiles at `tiles/v2/` do not stand in for a map
+#' still reading `tiles/v1/`.
 #' @noRd
 .lnk_manifest_tiles_lost <- function(old, new, configs) {
-  has <- function(m, cf) {
-    any(vapply(m$tiles, function(e) identical(e$config, cf), logical(1)))
+  keys <- function(m) {
+    k <- vapply(m$tiles, function(e) paste(e$config, e$key, sep = "\r"),
+                character(1))
+    k[vapply(m$tiles, function(e) e$config %in% configs, logical(1))]
   }
-  lost <- Filter(function(cf) has(old, cf) && !has(new, cf), configs)
+  lost <- setdiff(keys(old), keys(new))
   if (length(lost) == 0L) return(character(0))
-  sprintf("config '%s' drops its tiles (rebuild them: --tiles)", lost)
+  sprintf("config '%s' drops its tiles %s (rebuild them: --tiles)",
+          sub("\r.*$", "", lost), sub("^.*\r", "", lost))
+}
+
+#' Tiles at this contract version's key built under another contract.
+#'
+#' A tiles entry at `tiles/v<n>/` must have been built under this link's
+#' contract for version n; one built under an earlier copy of it (another
+#' column, another band) would be served at the same key with other
+#' contents. Entries at another version's key are left alone.
+#' @noRd
+.lnk_manifest_tiles_contract_stale <- function(tiles,
+                                               path = .lnk_tiles_contract_path()) {
+  ct <- .lnk_tiles_contract(path)
+  now <- unname(tools::md5sum(path))
+  pre <- sprintf("tiles/v%d/", as.integer(ct$version))
+  out <- character(0)
+  for (e in tiles) {
+    if (!startsWith(as.character(e$key), pre)) next
+    if (!identical(as.character(e$build$contract_md5 %||% NA), now)) {
+      out <- c(out, sprintf(
+        "config '%s': %s was built under another tiles contract (rebuild them: --tiles)",
+        e$config, e$key))
+    }
+  }
+  out
 }
 
 #' Put configs' tiles entries into a built root's manifest.

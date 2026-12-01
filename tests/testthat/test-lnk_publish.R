@@ -299,7 +299,8 @@ test_that("tiles from a dirty tree, or from other parts, are refused", {
   m$parts <- list(list(config = "default", md5 = "m1"))
   m$tiles <- list(list(config = "default", key = "tiles/v1/config=default.pmtiles",
                        sources = list(list(md5 = "m1")),
-                       build = list(link_dirty = FALSE)))
+                       build = list(link_dirty = FALSE, contract_md5 = unname(
+                         tools::md5sum(.lnk_tiles_contract_path())))))
   expect_identical(.lnk_publish_refusals(m, tempdir()), character(0))
   m$tiles[[1]]$build$link_dirty <- TRUE
   expect_identical(.lnk_publish_refusals(m, tempdir()),
@@ -311,6 +312,10 @@ test_that("tiles from a dirty tree, or from other parts, are refused", {
   m$tiles[[1]]$sources[[1]]$md5 <- "m0"
   expect_match(.lnk_publish_refusals(m, tempdir()),
                "built from other parts than the manifest lists")
+  m$tiles[[1]]$sources[[1]]$md5 <- "m1"
+  m$tiles[[1]]$build$contract_md5 <- strrep("0", 32)
+  expect_match(.lnk_publish_refusals(m, tempdir()),
+               "under another tiles contract")
 })
 
 # publish_tree() plus a stand-in tiles file for cfgx, built from its parts

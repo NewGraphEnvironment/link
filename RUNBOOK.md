@@ -1735,8 +1735,11 @@ first appears at, 5 to 14); a change to it is a new version and a new key,
   as newline-delimited GeoJSON built in SQL; tippecanoe (2.17 or later)
   must be on the PATH of the host that builds (owner, 2026-12-01: every
   building host, the cloud image included).
-- **Same parts, same bytes.** tippecanoe writes the same file twice from the
-  same input. It also writes its command line into the file's metadata, so
+- **Same input, same bytes.** tippecanoe writes the same file twice from the
+  same input, which `build$features_md5` names (the md5 of every feature
+  handed to it: the parts' values and this database's FWA lines). Nothing
+  compares FWA between builds; two builds with one `features_md5` read the
+  same lines. It also writes its command line into the file's metadata, so
   the builder runs it with relative names: an absolute path would put the
   building machine in a published file. PUBLISH skips a tiles file whose
   ETag is already its md5, as it does per-group parts.
@@ -1744,14 +1747,19 @@ first appears at, 5 to 14); a change to it is a new version and a new key,
   builds each exported config's tiles after the export and lists them in the
   manifest (`tiles[]`: config, key, bytes, md5, features, species, sources,
   and `build`: link version, sha, dirty, tippecanoe version and arguments,
-  contract version and md5; `version_id` after PUBLISH). An export drops the
+  contract version and md5, `features_md5`; `version_id` after PUBLISH). An export drops the
   tiles of each config it names, file too (they came from the parts it
   replaced),
-  and carries the others forward while the file holds its md5 and its
-  sources are still the config's parts. PUBLISH refuses a root that would
-  drop a config's live tiles (`.lnk_manifest_tiles_lost()`, past
-  `LNK_PUBLISH_REPLACE=1`) and, past `LNK_PUBLISH_ALLOW`, tiles built from a
-  dirty tree or from other parts than the manifest lists. `lnk_catalog()`
+  and carries the others forward while the file holds its md5, its sources
+  are still the config's parts, and tiles at this version's key were built
+  under this link's copy of the contract (`contract_md5`). PUBLISH refuses a
+  root that would drop a live tiles key (`.lnk_manifest_tiles_lost()`, by
+  key, so a `tiles/v2/` file does not stand in for the `v1` a map reads;
+  past `LNK_PUBLISH_REPLACE=1`) and, past `LNK_PUBLISH_ALLOW`, tiles built
+  from a dirty tree, from other parts than the manifest lists, or under
+  another copy of their version's contract. A change to the cut or pivot SQL
+  changes what the key holds as much as a contract edit does: bump the
+  contract version with it. `lnk_catalog()`
   returns the entries as its `tiles` attribute.
 - **Who can read them.** The prefix is private until #548, so until then a
   map reads with credentials. The bucket's `transition-to-standard-ia` rule

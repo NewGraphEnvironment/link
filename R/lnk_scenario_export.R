@@ -1508,8 +1508,9 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
 
 #' The tiles a re-export keeps: those of the configs it does not name.
 #'
-#' Each must still be on disk with its md5, and built from the parts the
-#' manifest keeps for its config; a config the export names loses its tiles,
+#' Each must still be on disk with its md5, built from the parts the manifest
+#' keeps for its config, and under this link's tiles contract for its key's
+#' version; a config the export names loses its tiles,
 #' which were built from the parts it replaces (link#335).
 #' @noRd
 .lnk_manifest_previous_tiles <- function(root, m, configs) {
@@ -1522,7 +1523,8 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
            "from an empty root", call. = FALSE)
     }
   }
-  stale <- .lnk_manifest_tiles_stale(list(parts = m$parts, tiles = keep))
+  stale <- c(.lnk_manifest_tiles_stale(list(parts = m$parts, tiles = keep)),
+             .lnk_manifest_tiles_contract_stale(keep))
   if (length(stale) > 0L) {
     stop("the manifest in ", root, ": ", paste(stale, collapse = "; "),
          call. = FALSE)

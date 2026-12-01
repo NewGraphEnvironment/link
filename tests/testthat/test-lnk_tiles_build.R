@@ -209,6 +209,9 @@ test_that("a config's tiles hold every segment with its rows' values (live)", {
   expect_equal(e$features, nrow(tr$fwa))
   expect_equal(as.character(e$species), c("BT", "CH"))
   expect_setequal(vapply(e$sources, `[[`, "", "md5"), cat$md5)
+  expect_match(e$build$features_md5, "^[0-9a-f]{32}$")
+  expect_equal(e$build$contract_md5,
+               unname(tools::md5sum(.lnk_tiles_contract_path())))
   expect_false(.lnk_table_exists(conn, tbl))
   ct <- .lnk_tiles_contract()
   dec <- system2("tippecanoe-decode",

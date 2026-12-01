@@ -12,8 +12,9 @@
 #'
 #' or in which a recompute that rewrote its access has no `run_uid` or ran
 #' from a dirty tree, or a config was exported from a dirty link tree, or a
-#' config's tiles were built from a dirty link tree or from other parts than
-#' the manifest lists (link#335).
+#' config's tiles were built from a dirty link tree, from other parts than
+#' the manifest lists, or under another tiles contract at their key's version
+#' (link#335).
 #' Builds are read from the manifest's `configs[].runs`, which every part and
 #' per-group part of the config comes from; recomputes from the
 #' `provenance/recompute_id=<id>/log_recompute.parquet` files the runs name.
@@ -59,7 +60,8 @@
                             e$config))
     }
   }
-  out <- c(out, .lnk_manifest_tiles_stale(m))
+  out <- c(out, .lnk_manifest_tiles_stale(m),
+           .lnk_manifest_tiles_contract_stale(m$tiles))
   unique(out)
 }
 
