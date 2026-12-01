@@ -201,7 +201,7 @@ provenance:
   parameters_barrier_lifts.csv:
     source: link (hand-authored; link#520, link#535). Further observation-lift rules per species; not csv-synced
     synced: '2026-12-01'
-    checksum: sha256:b292521e5381bf307bdad9e2655a529f8f0d919f7f468f853232cbb3bbaf604f
+    checksum: sha256:fee1b34064323d4ae879b8969f1079aed8277194702ad8a14de9607e5693e0ff
     shape_checksum: sha256:ee4cd351c51dcae48e2d759442d523cc152450e07877c2bed66f7ab42cb83151
   presence_groups.csv:
     source: link (hand-authored; link#292). The species groups lnk_presence() promotes presence by; bcfishpass's wsg_salmon and wsg_ct_dv_rb

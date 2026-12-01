@@ -36,9 +36,11 @@ steelhead <- c("ST", "SST", "WST")
 char_codes <- c("BT", "DV", "ABT", "ADV", "BT/DV", "DV/BT", "DVxBT", "BTxDV")
 rb_codes <- c("RB", "CT/RB", "RB/CT")
 lit <- function(v) paste(sprintf("'%s'", v), collapse = ", ")
+# Adult by the record's own life stage or activity. A summer- or winter-run
+# code (SST, WST) names a run, not a life stage: such records sit at rearing
+# locations too, so the code alone does not make an adult.
 adult_sql <- "coalesce(o.life_stage ILIKE '%adult%' OR o.life_stage ILIKE '%spawn%'
-               OR o.activity ILIKE '%spawn%' OR o.activity ILIKE '%holding%', false)
-               OR o.species_code IN ('SST', 'WST')"
+               OR o.activity ILIKE '%spawn%' OR o.activity ILIKE '%holding%', false)"
 
 # Every counting record under each count-2 lift.
 rec <- q(sprintf(
@@ -80,7 +82,7 @@ per <- Reduce(function(a, b) merge(a, b, by = key), list(
   agg(rec$is_steelhead & rec$adult_or_spawning, "n_steelhead_adult"),
   agg(rec$is_steelhead & rec$stage_unknown & !rec$adult_or_spawning,
       "n_steelhead_stage_unknown")))
-per$n_steelhead_juvenile <- per$n_steelhead - per$n_steelhead_adult -
+per$n_steelhead_juvenile_or_other <- per$n_steelhead - per$n_steelhead_adult -
   per$n_steelhead_stage_unknown
 per$rests_on <- ifelse(per$n_salmon >= 2, "salmon",
                        ifelse(per$n_salmon + per$n_steelhead_adult >= 2,
@@ -177,7 +179,7 @@ wcsv(split_tab("rests_on"), "split_rests_on.csv")
 ctx <- q(sprintf(
   "SELECT CASE WHEN species_code IN (%s) THEN 'steelhead' ELSE 'rainbow trout' END AS species,
           CASE WHEN (%s) THEN 'adult or spawning'
-               WHEN o.life_stage IS NULL OR o.life_stage IN ('', 'Unknown') THEN 'unknown'
+                      WHEN o.life_stage IS NULL OR o.life_stage IN ('', 'Unknown') THEN 'unknown'
                ELSE 'juvenile or other' END AS stage,
           count(*) AS n
      FROM bcfishobs.observations o

@@ -17,7 +17,7 @@
 #                        <run_uid> <WSG,WSG,...>
 #   code dir   a git worktree at the commit to build (load_all()ed)
 # Writes a line per group to stdout; the log rows carry <run_uid> and the label
-# `link479-proof`.
+# `link535-proof`.
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 6L) {
   stop("usage: build.R <code dir> <config> <persist schema> <working prefix> ",

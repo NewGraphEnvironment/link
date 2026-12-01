@@ -25,7 +25,7 @@ Results:
   41 join. Added to the result: 41 join. Score 20 or more only: 1,667 leave.
 
 Decided 2026-12-01 (owner, #535): `default` keeps the province's result as its
-one crossing rule. No bundle file changed. Write-up: `research/barrier_rules.md`,
+one crossing rule. No crossing rule file changed. Write-up: `research/barrier_rules.md`,
 "Which crossings are human-made barriers".
 
 Usage: `psql -h localhost -U postgres -d fwapg -f province.sql > province.out`,

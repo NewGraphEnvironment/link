@@ -1,4 +1,4 @@
-"wsg","blue_line_key","downstream_route_measure","held_as","stream_name","n_records","n_salmon","n_steelhead","n_steelhead_adult","n_steelhead_stage_unknown","n_steelhead_juvenile","rests_on","record_count_class","barrier_kind","n_char_upstream","n_rb_upstream","n_steelhead_upstream_raw","n_rb_same_point","n_rb_same_waterbody","salmon_own_lifts","opened_groups","salmon_st_present_where_opened","added_km","opens_bt_water","bt_present_in_holder"
+"wsg","blue_line_key","downstream_route_measure","held_as","stream_name","n_records","n_salmon","n_steelhead","n_steelhead_adult","n_steelhead_stage_unknown","n_steelhead_juvenile_or_other","rests_on","record_count_class","barrier_kind","n_char_upstream","n_rb_upstream","n_steelhead_upstream_raw","n_rb_same_point","n_rb_same_waterbody","salmon_own_lifts","opened_groups","salmon_st_present_where_opened","added_km","opens_bt_water","bt_present_in_holder"
 "LNIC",356362373,4062,"FALLS:falls","Clapperton Creek",3,3,0,0,0,0,"salmon","three_or_more","falls",0,63,0,0,0,"CH;CM;CO;PK;SK","LNIC","CH;CM;CO;PK;SK;ST",309.856,TRUE,TRUE
 "LNIC",356362373,8938,"FALLS:falls","Clapperton Creek",2,2,0,0,0,0,"salmon","two","falls",0,58,0,0,0,"CH;CM;CO;PK;SK","LNIC","CH;CM;CO;PK;SK;ST",302.303,TRUE,TRUE
 "LNIC",356362373,8950,"FALLS:falls","Clapperton Creek",2,2,0,0,0,0,"salmon","two","falls",0,58,0,0,0,"CH;CM;CO;PK;SK","LNIC","CH;CM;CO;PK;SK;ST",302.303,TRUE,TRUE
@@ -8,8 +8,6 @@
 "SQAM",360875983,5925,"GRADIENT:2500","Capilano River",875,526,349,0,30,319,"salmon","three_or_more","gradient",66,8,352,4,18,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",124.326,TRUE,TRUE
 "SQAM",360875983,5941,"GRADIENT:3000","Capilano River",875,526,349,0,30,319,"salmon","three_or_more","gradient",66,8,352,4,18,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",124.326,TRUE,TRUE
 "KITR",360886382,19,"FALLS:falls","Jesse Creek",2,2,0,0,0,0,"salmon","two","falls",11,0,0,0,0,"CH;CM;CO;PK;SK","KITR","CH;CM;CO;PK;SK;ST",92.258,TRUE,TRUE
-"SQAM",360854359,4895,"FALLS:falls","Ashlu Creek",4,1,3,1,2,0,"steelhead_adults","three_or_more","falls",0,123,3,1,253,NA,"SQAM","CH;CM;CO;PK;SK;ST",73.436,TRUE,TRUE
-"SQAM",360854359,6807,"FALLS:falls","Ashlu Creek",4,1,3,1,2,0,"steelhead_adults","three_or_more","falls",0,123,3,1,253,NA,"SQAM","CH;CM;CO;PK;SK;ST",71.546,TRUE,TRUE
 "BRKS",354153302,856,"GRADIENT:3000","Raging River",6,4,2,0,2,0,"salmon","three_or_more","gradient",17,3,2,0,3,"CH;CM;CO;PK;SK","BRKS","CH;CM;CO;PK;SK;ST",64.712,TRUE,TRUE
 "PARK",354149879,3560,"FALLS:falls","Millstone River",11,6,5,1,0,4,"salmon","three_or_more","falls",0,819,10,386,402,"CH;CM;CO;PK;SK","PARK","CH;CM;CO;PK;SK;ST",64.473,TRUE,TRUE
 "PARK",354149879,3729,"FALLS:falls","Millstone River",11,6,5,1,0,4,"salmon","three_or_more","falls",0,819,10,386,402,"CH;CM;CO;PK;SK","PARK","CH;CM;CO;PK;SK;ST",63.969,TRUE,TRUE
@@ -37,10 +35,6 @@
 "SHUL",356359202,10647,"GRADIENT:2500","McNomee Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",2.652,TRUE,TRUE
 "SHUL",356359202,10663,"GRADIENT:3000","McNomee Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",2.652,TRUE,TRUE
 "SHUL",356359202,10814,"GRADIENT:2500","McNomee Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",2.293,TRUE,TRUE
-"HOMA",360886250,110,"GRADIENT:2500",NA,2,0,2,2,0,0,"steelhead_adults","two","gradient",0,0,2,0,0,NA,"HOMA","CH;CM;CO;PK;SK;ST",2.134,TRUE,TRUE
-"HOMA",360886250,147,"GRADIENT:3000",NA,2,0,2,2,0,0,"steelhead_adults","two","gradient",0,0,2,0,0,NA,"HOMA","CH;CM;CO;PK;SK;ST",2.134,TRUE,TRUE
-"HOMA",360886250,503,"GRADIENT:2500",NA,2,0,2,2,0,0,"steelhead_adults","two","gradient",0,0,2,0,0,NA,"HOMA","CH;CM;CO;PK;SK;ST",2.134,TRUE,TRUE
-"HOMA",360886250,521,"GRADIENT:3000",NA,2,0,2,2,0,0,"steelhead_adults","two","gradient",0,0,2,0,0,NA,"HOMA","CH;CM;CO;PK;SK;ST",2.134,TRUE,TRUE
 "HOMA",360809896,121,"GRADIENT:2500",NA,3,3,0,0,0,0,"salmon","three_or_more","gradient",3,3,0,0,0,"CH;CM;CO;PK;SK","HOMA","CH;CM;CO;PK;SK;ST",1.999,TRUE,TRUE
 "HOMA",360809896,174,"GRADIENT:3000",NA,3,3,0,0,0,0,"salmon","three_or_more","gradient",3,3,0,0,0,"CH;CM;CO;PK;SK","HOMA","CH;CM;CO;PK;SK;ST",1.999,TRUE,TRUE
 "JERV",360839601,447,"FALLS:falls","Carlson Creek",12,12,0,0,0,0,"salmon","three_or_more","falls",0,2,0,0,0,"CH;CM;CO;PK;SK","JERV","CH;CM;CO;PK;SK;ST",1.724,TRUE,TRUE
@@ -146,7 +140,6 @@
 "COMX",354149910,0,"GRADIENT:2500",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "COMX",354149910,13,"GRADIENT:3000",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "COMX",354149910,24,"GRADIENT:2500",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
-"GOLD",354149527,5202,"FALLS:falls","Elbow Creek",2,1,1,1,0,0,"steelhead_adults","two","falls",1,1,1,1,7,NA,NA,NA,0,FALSE,FALSE
 "GOLD",354152156,0,"GRADIENT:2500",NA,6,6,0,0,0,0,"salmon","three_or_more","gradient",0,2,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "GRAI",360651604,616,"GRADIENT:2500","Rockrun Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "GRAI",360801600,3857,"FALLS:falls","Ghost Creek",2,2,0,0,0,0,"salmon","two","falls",2,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
@@ -185,7 +178,7 @@
 "KNIG",360865741,9560,"GRADIENT:2500","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "KNIG",360865741,9566,"GRADIENT:3000","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "KNIG",360865741,9601,"GRADIENT:2500","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
-"KNIG",360870027,160,"FALLS:falls","Tom Browne Creek",33,29,4,1,3,0,"salmon","three_or_more","falls",4,4,11,1,1,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360870027,160,"FALLS:falls","Tom Browne Creek",33,29,4,0,4,0,"salmon","three_or_more","falls",4,4,11,1,1,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "KNIG",360870790,1120,"FALLS:falls","Ahta River",2,2,0,0,0,0,"salmon","two","falls",4,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "KNIG",360876801,6057,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "KNIG",360876801,6107,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
@@ -233,7 +226,6 @@
 "SANJ",354152152,2329,"FALLS:falls","Little Nitinat River",16,16,0,0,0,0,"salmon","three_or_more","falls",6,65,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "SANJ",354152152,3539,"GRADIENT:2500","Little Nitinat River",9,9,0,0,0,0,"salmon","three_or_more","gradient",6,25,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "SEYM",360224890,110,"FALLS:falls",NA,2,2,0,0,0,0,"salmon","two","falls",2,1,3,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
-"SEYM",360861422,3633,"GRADIENT:2500","Wahpeeto Creek",2,1,1,1,0,0,"steelhead_adults","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "SEYM",360866489,1311,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "SEYM",360866489,1383,"GRADIENT:3000",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
 "SEYM",360866489,1495,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE

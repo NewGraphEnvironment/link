@@ -50,8 +50,8 @@ What the 123 rest on (`run/count2_lifts.csv`, `run/added_lifts_records.csv`):
 | rests on | lifts | km opened, alone (`--only=`) |
 |---|---|---|
 | two or more salmon records | 102 | 1,402 |
-| ... and the lifts resting on adult or spawning steelhead | +7 | 1,519 |
-| ... and the lifts resting on juvenile or unstaged steelhead | +14 | 1,626 |
+| ... and the lift resting on adult or spawning steelhead (by life stage or activity) | +1 | 1,443 |
+| ... and the lifts resting on juvenile, other or unstaged steelhead | +20 | 1,626 |
 
 - 105 of the 123 positions are already lifted for a salmon species by its own
   rule: salmon already pass there in `default`.
@@ -59,11 +59,17 @@ What the 123 rest on (`run/count2_lifts.csv`, `run/added_lifts_records.csv`):
   hybrids, excluded records included) upstream in the raw records.
 - 36 of the 123 are falls; 13 of those rest on exactly two records (12 of them
   two salmon records), the case the first presence review does not count.
-- Of the 800 steelhead records under the 123, 16 are adult or spawning, 681
-  juvenile and 103 of no stage. Province-wide, 1,918 of 17,309 steelhead records
-  are adult or spawning and 11,033 carry no stage (`run/context_stage_mix.csv`).
+- Of the 800 steelhead records under the 123, 10 are adult or spawning by their
+  life stage or activity, 681 another stage (juvenile, fry, parr, smolt and the
+  like) and 109 carry no stage; the 21 lifts not resting on salmon stand on 69 of
+  them (6, 31 and 32). A summer- or winter-run code (SST, WST) names a run, not a
+  life stage, so it does not count as adult. Province-wide, 1,586 of 17,309
+  steelhead records are adult or spawning and 11,346 carry no stage
+  (`run/context_stage_mix.csv`).
   The bundle excludes 35 steelhead records as data errors, 20 of whose notes
   name rainbow trout or residents (`run/context_steelhead_exclusions.csv`).
+
+The one lift resting on adult steelhead is on Shakan Creek (LNIC, 41 km).
 
 Per-lift km in `count2_lifts.csv` overlap where lifts nest on one stream, so
 they do not sum to the totals.
