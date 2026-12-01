@@ -74,6 +74,37 @@ The one lift resting on adult steelhead is on Shakan Creek (LNIC, 41 km).
 Per-lift km in `count2_lifts.csv` overlap where lifts nest on one stream, so
 they do not sum to the totals.
 
+## Proof build (`proof/`)
+
+Run decisions, stated before launch: config `default`; persist schemas
+`fresh_535_before` (the frozen tree at `153f6154`, no lift file) and
+`fresh_535_after` (a worktree at `09a1367d`, the salmon rule declared; its
+`notes` cell was reworded after, the rule columns are the same); working
+prefixes `w535b_` and `w535a_`, working schemas kept; groups ADMS and the five
+where the salmon rule opens the most km (JERV, LNIC, COWN, PARK, SQAM; no lift
+opens water across a group boundary), with no downstream closure;
+`mapping_code = TRUE`, `habitat_gate = FALSE`, dams as `build.R` passes them.
+`proof/build.R` is `barrier_copies_386/build.R` recognizing the recompute's
+post-condition in its 0.99.0 wording; ADMS and LNIC end on it (their downstream
+groups are not in the schemas), as `build.R` expects. JERV's first "after"
+attempt hit the 20 min statement bound and its retry finished in 3.3 min
+(`build_after.log`).
+
+`proof/diff.R`, every check passing (`diff.log`):
+
+- BT gains 73 lifts, every added evidence row under rule `salmon`; no lift or
+  evidence row of any species is lost, and no other species' lifts move
+  (`overrides_moved.csv`, `evidence_added.csv`).
+- 10 lines are re-cut; on them no other species' accessible km moves
+  (`recut_lines.csv`). On every segment identical in both builds, no other
+  species' access, habitat or mapping code moves; BT's access moves on 5,237.
+- BT accessible km after less before (`lnk_rollup_wsg()`): ADMS 0, COWN 172.96,
+  JERV 333.09, LNIC 310.16, PARK 130.62, SQAM 126.27; 1,073.10 km in all,
+  against the estimator's 1,073.19 km from each group's own barriers
+  (`bt_accessible_km.csv`).
+- `fresh_535_after.log_parameters_barrier_lifts` holds one row for its
+  `config_hash`.
+
 ## Usage
 
 ```
@@ -82,4 +113,6 @@ Rscript analyze.R run
 Rscript analyze.R <out> --validate=ADMS:fresh_535_before
 Rscript records.R run
 Rscript analyze.R run/subset_salmon --only=run/only_salmon.csv
+Rscript proof/build.R <code dir> default <persist schema> <prefix> <run_uid> ADMS,JERV,LNIC,COWN,PARK,SQAM
+Rscript proof/diff.R proof fresh_535_before fresh_535_after ADMS,JERV,LNIC,COWN,PARK,SQAM
 ```

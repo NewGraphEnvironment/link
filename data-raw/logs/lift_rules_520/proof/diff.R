@@ -47,8 +47,8 @@ check <- function(ok, msg) {
 ov <- q(sprintf(
   "SELECT coalesce(a.watershed_group_code, b.watershed_group_code) AS wsg,
           coalesce(a.species_code, b.species_code) AS species_code,
-          count(*) FILTER (WHERE b.species_code IS NULL) AS added,
-          count(*) FILTER (WHERE a.species_code IS NULL) AS lost
+          count(*) FILTER (WHERE b.species_code IS NULL)::int AS added,
+          count(*) FILTER (WHERE a.species_code IS NULL)::int AS lost
      FROM (SELECT * FROM %1$s.barrier_overrides WHERE watershed_group_code IN (%3$s)) b
      FULL JOIN (SELECT * FROM %2$s.barrier_overrides WHERE watershed_group_code IN (%3$s)) a
        ON a.watershed_group_code = b.watershed_group_code
@@ -59,7 +59,7 @@ ov <- q(sprintf(
 wcsv(ov, "overrides_moved.csv")
 check(all(ov$lost == 0), "no lift of any species is lost")
 check(all(ov$species_code == "BT"), "only BT's lifts move")
-check(sum(ov$added) > 0, sprintf("BT gains %d lifts", sum(ov$added)))
+check(sum(ov$added) > 0, sprintf("BT gains %d lifts", as.integer(sum(ov$added))))
 ev <- q(sprintf(
   "SELECT a.watershed_group_code AS wsg, a.lift_rule, count(*) AS n
      FROM %2$s.barrier_override_evidence a
