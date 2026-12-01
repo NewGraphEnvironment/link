@@ -1,0 +1,103 @@
+NOTICE:  schema "zz535" already exists, skipping
+
+NOTICE:  relation "run" already exists, skipping
+
+NOTICE:  relation "done" already exists, skipping
+
+NOTICE:  schema "w535_albn" does not exist, skipping
+
+NOTICE:  schema "fresh" already exists, skipping
+
+NOTICE:  table "barriers_definite" does not exist, skipping
+
+NOTICE:  table "observations_province" does not exist, skipping
+
+NOTICE:  table "observations" does not exist, skipping
+
+NOTICE:  table "streams_blk" does not exist, skipping
+
+NOTICE:  table "gradient_barriers_raw" does not exist, skipping
+
+NOTICE:  column "wscode_ltree" of relation "gradient_barriers_raw" already exists, skipping
+
+NOTICE:  column "localcode_ltree" of relation "gradient_barriers_raw" already exists, skipping
+
+NOTICE:  table "natural_barriers" does not exist, skipping
+
+NOTICE:  table "lift_own" does not exist, skipping
+
+NOTICE:  table "ev_own" does not exist, skipping
+
+NOTICE:  schema "pg_temp" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lift_cand" does not exist, skipping
+
+NOTICE:  table "ev_cand" does not exist, skipping
+
+NOTICE:  relation "w535_albn_natural_barriers_blue_line_key_idx" already exists, skipping
+
+NOTICE:  relation "w535_albn_natural_barriers_wscode_ltree_idx" already exists, skipping
+
+NOTICE:  relation "w535_albn_natural_barriers_localcode_ltree_idx" already exists, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+
+NOTICE:  drop cascades to 14 other objects
+DETAIL:  drop cascades to table w535_albn.falls
+drop cascades to table w535_albn.barriers_definite
+drop cascades to table w535_albn.barriers_definite_control
+drop cascades to table w535_albn.user_habitat_classification
+drop cascades to table w535_albn.observations_province
+drop cascades to table w535_albn.observations
+drop cascades to table w535_albn.streams_blk
+drop cascades to table w535_albn.gradient_barriers_raw
+drop cascades to table w535_albn.natural_barriers
+drop cascades to table w535_albn.ev_own
+drop cascades to table w535_albn.lift_own
+drop cascades to table w535_albn.ev_cand
+drop cascades to table w535_albn.lift_cand
+drop cascades to table w535_albn.held
+
+[count] ALBN done in 77.6 s
