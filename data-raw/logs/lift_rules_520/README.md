@@ -60,14 +60,13 @@ What the 123 rest on (`run/count2_lifts.csv`, `run/added_lifts_records.csv`):
 - 36 of the 123 are falls; 13 of those rest on exactly two records (12 of them
   two salmon records), the case the first presence review does not count.
 - 402 distinct steelhead records sit under the 123 lifts (a record above nested
-  lifts counts once): 6 adult or spawning by their life stage or activity, 336
-  another stage (juvenile, fry, parr, smolt and the like) and 60 with no stage.
-  The 21 lifts not resting on salmon stand on 28 of them (3, 9 and 16;
-  `run/steelhead_records_distinct.csv`). The per-lift columns of
+  lifts counts once), 6 of them adult or spawning by their life stage or
+  activity. The 21 lifts not resting on salmon stand on 28 of them, 3 adult or
+  spawning (`run/steelhead_records_distinct.csv`). The per-lift columns of
   `count2_lifts.csv` count (lift, record) pairs. A summer- or winter-run code
   (SST, WST) names a run, not a life stage, so it does not count as adult.
-  Province-wide, 1,586 of 17,309 steelhead records are adult or spawning and
-  11,346 carry no stage (`run/context_stage_mix.csv`).
+  Province-wide, 1,586 of 17,309 steelhead records are adult or spawning
+  (`run/context_stage_mix.csv`).
   The bundle excludes 35 steelhead records as data errors, 20 of whose notes
   name rainbow trout or residents (`run/context_steelhead_exclusions.csv`).
 
@@ -98,7 +97,9 @@ attempt hit the 20 min statement bound and its retry finished in 3.3 min
   evidence row of any species is lost, and no other species' lifts move
   (`overrides_moved.csv`, `evidence_added.csv`).
 - 10 lines are re-cut; on them no other species' accessible km moves
-  (`recut_lines.csv`). On every segment identical in both builds, no other
+  (`recut_lines.csv`), and their habitat moves as segmentation moves where a
+  gradient test reads, by up to 1,047 m a species
+  (`recut_habitat_other_species.csv`). On every segment identical in both builds, no other
   species' access, habitat or mapping code moves; BT's access moves on 5,237.
 - BT accessible km after less before (`lnk_rollup_wsg()`): ADMS 0, COWN 172.96,
   JERV 333.09, LNIC 310.16, PARK 130.62, SQAM 126.27; 1,073.10 km in all,

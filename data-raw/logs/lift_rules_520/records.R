@@ -42,6 +42,14 @@ lit <- function(v) paste(sprintf("'%s'", v), collapse = ", ")
 adult_sql <- "coalesce(o.life_stage ILIKE '%adult%' OR o.life_stage ILIKE '%spawn%'
                OR o.activity ILIKE '%spawn%' OR o.activity ILIKE '%holding%', false)"
 
+# analyze.R --only leaves a_count2 holding a subset; read only the full set.
+chk <- q("SELECT (SELECT count(*) FROM ZZ.a_count2)::int AS n2,
+                 (SELECT count(*) FROM ZZ.a_added WHERE blocks_bt)::int AS nb")
+if (chk$n2 != chk$nb) {
+  stop(zz, ".a_count2 holds ", chk$n2, " lifts, not the ", chk$nb,
+       " BT-blocking ones: run analyze.R without --only first", call. = FALSE)
+}
+
 # Every counting record under each count-2 lift.
 rec <- q(sprintf(
   "SELECT c.wsg, c.blue_line_key, c.downstream_route_measure, c.held_as,

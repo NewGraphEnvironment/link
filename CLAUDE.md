@@ -25,9 +25,9 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **A lift row is not a change in access.** The candidate (with steelhead) added 963 BT lifts; 334 sit at a BT-blocking position (gradient 25 % or 30 %, or a falls) and 123 open BT-present water. #479's two ADMS lifts were 15 % and 20 % positions.
-- **A summer- or winter-run code (SST, WST) names a run, not a life stage:** such records sit at rearing locations. Of 17,309 steelhead records, 1,586 are adult or spawning by life stage or activity and 11,346 carry no stage.
+- **A summer- or winter-run code (SST, WST) names a run, not a life stage:** some such records sit at rearing locations. Of 17,309 steelhead records, 1,586 are adult or spawning by life stage or activity.
 - **Per-lift record columns count (lift, record) pairs:** a record above nested lifts counts once per lift (800 pairs, 402 distinct steelhead records under the 123).
-- **The stored PSCIS scores read each class bound into the higher class, and full embedment needs both 30 cm and 20 % of the diameter;** the 2011 text says otherwise on both, and differs on 1,792 of 11,963 complete assessments where the province's reading differs on 2.
+- **The stored PSCIS scores read each class bound into the higher class, and full embedment needs both 30 cm and 20 % of the diameter;** the 2011 text puts the middle class's upper bound (3 %, 30 cm, 30 m, 1.3) in the middle class and full embedment at 30 cm or 20 %, and read that way differs from the stored final score on 1,792 of 11,963 complete assessments, where the province's reading differs on 2.
 - **`barrier_copies_386/build.R` matches only the pre-0.99.0 wording of the recompute's post-condition;** `lift_rules_520/proof/build.R` matches both.
 
 ## Status (2026-11-30) — a study-area run refuses before spend when it leaves out a group its recompute reads; runs drop their working schemas (#531)
