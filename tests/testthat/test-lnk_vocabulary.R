@@ -653,6 +653,9 @@ test_that("the fill script still refuses what it refused (#545)", {
     before <- unname(tools::md5sum(path))
     r <- fill_run(d, "9.9.9")
     expect_gt(r$status, 0L, label = nm)
+    why <- c(notbumped = "bump the version", news = "first heading",
+             tagged = "already tagged")[[nm]]
+    expect_match(paste(r$out, collapse = "\n"), why, info = nm)
     expect_identical(unname(tools::md5sum(path)), before, info = nm)
   }
 })
