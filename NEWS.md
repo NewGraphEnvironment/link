@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.99.0
 
 - **A study-area run refuses before spend when it leaves out a group its recompute reads; the recompute's failure line carries its reason; the compare skips groups the reference does not model; runs drop their working schemas** ([#531](https://github.com/NewGraphEnvironment/link/issues/531), backlog move 19: [#527](https://github.com/NewGraphEnvironment/link/issues/527), [#522](https://github.com/NewGraphEnvironment/link/issues/522), [#525](https://github.com/NewGraphEnvironment/link/issues/525)).
   - **Why #527's recomputes failed.** Since 0.93.0 a gradient barrier is persisted only by the group owning its segment, so the recompute's post-condition refuses a group when a modelled group touching a line on its downstream paths (the line rule) holds no barrier rows in the schema. Each of #527's 14 failed groups reads 5 to 25 such groups outside its 17-group exact list (`data-raw/logs/study_area_531/`). Read from FWA; the run's own job logs were not available.
