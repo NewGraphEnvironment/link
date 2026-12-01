@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.101.0
 
 - **Map tiles of the published habitat: one PMTiles file per config,
   regenerated per build**
