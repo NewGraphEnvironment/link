@@ -610,7 +610,7 @@ bcfishpass.
 reach `.lnk_vocabulary_fill()` and `.lnk_vocabulary_read_path()`, which use base R alone, so on a host with
 a dependency below DESCRIPTION's `Imports:` floors it stops after the release has bumped DESCRIPTION and NEWS).
 No owner gate: sourcing `R/lnk_vocabulary.R` alone, or a convention line, is a mechanism the plan decides. It
-lands before move 23's release, which runs the fill if move 23 writes a vocabulary row: move 23 waits on it, and #535's body says so, since its build was under way when this pass wrote the wait.
+lands before move 23's release, which runs the fill if move 23 writes a vocabulary row. Moves 17, 23, 28 and 29 wait on it, and #535's body says so, since its build was under way when this pass wrote the wait.
 
 ### 36. Closure runs model the groups the line rule reads
 
@@ -624,7 +624,7 @@ transitive line rule reaches 192 to 196 of 241 groups, one level 17 to 44). Spli
 a move of its own. Gate: #546's three options (one level, with the override reason written for the added
 groups and their outputs marked unchecked; the added groups' barriers loaded from a published export at 0.93.0
 or later; a walk limited to what the focal groups' paths reach, not measured); the variants base's error-mode
-check on groups whose lines depend on each other. One small closure run into an empty schema proves it. Moves 12, 17 and 28 wait on it (the variants build; the study-area research file; `RUNBOOK.md`).
+check on groups whose lines depend on each other. One small closure run into an empty schema proves it. Moves 12, 17, 28 and 29 wait on it (the variants build; the study-area research file; `RUNBOOK.md`).
 
 ### 37. A link-owned table of fish observations
 

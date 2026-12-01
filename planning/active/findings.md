@@ -146,3 +146,7 @@ Two findings, both verified and fixed. Move 23 was not parked: its build had com
 ## Code-check round 3 (branch, 2026-12-01)
 
 Mechanism named: every fact about another move was a hand copy from a stand-in (a Touches line from the files an issue names, a state word from a label, a fact fixed in one copy). Seven findings, all fixed: batch 36 gains `RUNBOOK.md` (28 and 29 wait on 27), batch 37 gains `data-raw/snapshot_bcfp.sh` (move 15 waits on 28), #535's header names its wait on move 26 and its Touches the token test, the #335 single says claimed and parked rather than building, #552 lists every move waiting on it, move 29's wait names knowledge#304, and task_plan.md carries a "Changed after the go" paragraph over the report it keeps. Tick, coverage and scan re-run clean; every `lanes` clash is ordered.
+
+## Code-check round 4 (enumeration, 2026-12-01)
+
+The terminal enumeration: 15 `lanes` clashes, all ordered, no cycle; Touches identical across backlog and bodies for batches 32 and 35–38; every state word matches GitHub; no private reference. Three findings on waiter lists, fixed: batch 36 and #551 name move 29 among move 27's waiters; batch 35 names all four of move 26's waiters; #500 and #502 name the waits this pass added. Not changed: #535's "It lands before move 17", which predates this pass (moves 12, 28 and 29 also wait on 23; the Moves table is the record).
