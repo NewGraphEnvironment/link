@@ -545,3 +545,163 @@ test_that(".lnk_wsg_run_unread on a run holding every modelled group checks only
                            c("A", "B", "C", "D", "E"), check = chk)
   expect_identical(nrow(r), 0L)
 })
+
+test_that(".lnk_wsg_run_unread does not check the groups the line rule added (link#546)", {
+  run_unread_mocks(environment())
+  asked <- character(0)
+  chk <- function(conn, aoi, ...) {
+    asked <<- c(asked, aoi)
+    # A reads the added group D (in the run); D itself reads E, outside it.
+    if (aoi == "A") list(wsgs_unheld = "D") else if (aoi == "D") list(wsgs_unheld = "E") else list()
+  }
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(),
+                           c("A", "B", "D"), added = "d", check = chk)
+  expect_identical(nrow(r), 0L)
+  expect_identical(asked, c("A", "B"))
+  # A refusal on a closure group still refuses the run.
+  chk2 <- function(conn, aoi, ...) list(wsgs_unheld = if (aoi == "B") "C" else character(0))
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(),
+                           c("A", "B", "D"), added = "D", check = chk2)
+  expect_identical(r$wsg, "B")
+  expect_identical(r$unheld, "C")
+  # Every group added: nothing is checked.
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(), "D",
+                           added = "D", check = function(...) stop("not asked"))
+  expect_identical(nrow(r), 0L)
+})
+
+# --- the groups one level of the line rule adds (link#546) -------------------
+
+line_added_mocks <- function(env, modelled, held = character(0)) {
+  local_mocked_bindings(
+    lnk_wsg_resolve = function(cfg, loaded, wsgs = NULL, ...) modelled,
+    .lnk_wsg_unheld = function(conn, cfg, wsgs) sort(setdiff(wsgs, held)),
+    .env = env
+  )
+}
+
+fake_deps <- function(map) function(conn, aoi) map[[aoi]] %||% character(0)
+
+test_that(".lnk_wsg_line_added returns one level of the line rule over the closure", {
+  line_added_mocks(environment(), modelled = LETTERS[1:10])
+  deps <- fake_deps(list(A = c("B", "E"), B = c("A", "F"), E = "G", F = "H"))
+  r <- .lnk_wsg_line_added(fake_conn(), lnk_config("default"), list(),
+                           list(c("a", "B")), deps = deps)
+  # E and F are added; G and H (their own line rules) are not: one level.
+  expect_identical(r$wsg, c("E", "F"))
+  expect_identical(r$added_by, c("A", "B"))
+  expect_identical(r$host_index, c(0L, 0L))
+})
+
+test_that(".lnk_wsg_line_added drops unmodelled and held groups", {
+  line_added_mocks(environment(), modelled = c("A", "E", "F", "G"), held = "F")
+  deps <- fake_deps(list(A = c("E", "F", "Z")))
+  r <- .lnk_wsg_line_added(fake_conn(), lnk_config("default"), list(),
+                           list("A"), deps = deps)
+  expect_identical(r$wsg, "E")
+})
+
+test_that(".lnk_wsg_line_added adds nothing to a closure the line rule closes", {
+  # The KITL / TSAY shape: each reads only the other.
+  line_added_mocks(environment(), modelled = c("KITL", "TSAY", "X"))
+  deps <- fake_deps(list(KITL = "TSAY", TSAY = "KITL"))
+  r <- .lnk_wsg_line_added(fake_conn(), lnk_config("default"), list(),
+                           list(c("KITL", "TSAY")), deps = deps)
+  expect_identical(nrow(r), 0L)
+  expect_identical(names(r), c("wsg", "added_by", "host_index"))
+})
+
+test_that(".lnk_wsg_line_added gives each group to the host with the fewest groups", {
+  line_added_mocks(environment(), modelled = LETTERS)
+  # Host 0 has 3 groups, host 1 has 1. P and Q are named by both, R by host 0
+  # only. P goes to host 1 (1 < 3), Q to host 1 (2 < 3), R to host 0 (the only
+  # host naming it), S to host 1 (3 < 4), T to host 0 on a tie at 4 (the
+  # earlier host).
+  deps <- fake_deps(list(A = c("P", "Q", "R"), K = c("P", "Q", "S", "T"),
+                         B = c("S", "T")))
+  r <- .lnk_wsg_line_added(fake_conn(), lnk_config("default"), list(),
+                           list(c("A", "B", "C"), "K"), deps = deps)
+  expect_identical(r$wsg, c("P", "Q", "R", "S", "T"))
+  expect_identical(r$host_index, c(1L, 1L, 0L, 1L, 0L))
+  expect_identical(r$added_by, c("A", "A", "A", "B", "B"))
+})
+
+test_that(".lnk_wsg_line_added reads only the line rules of `from`", {
+  line_added_mocks(environment(), modelled = LETTERS)
+  deps <- fake_deps(list(A = "P", B = "Q"))
+  r <- .lnk_wsg_line_added(fake_conn(), lnk_config("default"), list(),
+                           list(c("A", "B")), from = "B", deps = deps)
+  expect_identical(r$wsg, "Q")
+})
+
+# --- the post-condition for an added group (link#546) ------------------------
+
+added_check <- function(unheld = character(0), missing = character(0),
+                        unloaded = character(0)) {
+  function(conn, aoi, cfg, loaded, on_fail, ...) {
+    stopifnot(identical(on_fail, "warn"))
+    st <- if (length(c(unheld, missing, unloaded))) "warn" else "pass"
+    list(aoi = aoi, status = st,
+         dams = data.frame(watershed_group_code = missing),
+         wsgs_unheld = unheld, wsgs_missing = missing, wsgs_unloaded = unloaded,
+         note = NA_character_)
+  }
+}
+
+test_that(".lnk_wsg_check_added overrides when only groups outside the run are named", {
+  g <- .lnk_wsg_check_added(fake_conn(), "E", lnk_config("default"), list(),
+                            run = c("A", "B", "E"),
+                            check = added_check(unheld = c("G", "H")))
+  expect_identical(g$status, "override")
+  expect_match(g$note, "guard(override)", fixed = TRUE)
+  expect_match(g$note, "link#546")
+  expect_match(g$note, "outside the run (G,H)", fixed = TRUE)
+  expect_match(g$note, "recomputed unchecked")
+})
+
+test_that(".lnk_wsg_check_added passes a group whose check passes", {
+  g <- .lnk_wsg_check_added(fake_conn(), "E", lnk_config("default"), list(),
+                            run = c("A", "E"), check = added_check())
+  expect_identical(g$status, "pass")
+})
+
+test_that(".lnk_wsg_check_added refuses each kind of refusal naming a run group", {
+  cfg <- lnk_config("default")
+  for (chk in list(added_check(unheld = c("B", "G")),
+                   added_check(missing = "B"),
+                   added_check(unloaded = c("G", "B")))) {
+    expect_error(.lnk_wsg_check_added(fake_conn(), "E", cfg, list(),
+                                      run = c("A", "B", "E"), check = chk),
+                 "link#546.*groups of the run itself: B")
+  }
+})
+
+test_that("the recompute takes the narrow check for an added group (link#546)", {
+  f <- testthat::test_path("..", "..", "data-raw", "wsg_recompute_one.R")
+  skip_if_not(file.exists(f), "data-raw not in this tree")
+  txt <- paste(readLines(f), collapse = "\n")
+  expect_match(txt, 'Sys.getenv("LNK_LINE_ADDED"', fixed = TRUE)
+  expect_match(txt, 'Sys.getenv("LNK_RUN_WSGS"', fixed = TRUE)
+  expect_match(txt, ".lnk_wsg_check_added", fixed = TRUE)
+  expect_match(txt, "notes = .rc_note", fixed = TRUE)
+})
+
+test_that("the variants base checks in warn mode, adds one level over the focal groups, and binds after (link#546)", {
+  f <- testthat::test_path("..", "..", "data-raw", "habitat_variants_build.R")
+  skip_if_not(file.exists(f), "data-raw not in this tree")
+  x <- readLines(f)
+  b <- grep("^run_base <- function\\(\\) \\{", x)
+  body <- x[b:(b + which(x[-seq_len(b)] == "}")[1])]
+  added <- grep(".lnk_wsg_line_added(conn, cfg_base, loaded, list(closure),", body, fixed = TRUE)
+  expect_length(added, 1L)
+  expect_match(body[added + 1L], "from = focal)$wsg", fixed = TRUE)
+  expect_length(grep('writeLines(added, file.path(dir_out, "line_added.txt"))', body, fixed = TRUE), 1L)
+  loop <- grep("  for (w in c(closure, added)) {", body, fixed = TRUE)
+  expect_length(loop, 1L)
+  modes <- grep('on_fail = "(warn|error)"', body, value = TRUE)
+  # Before modelling: warn. After the focal re-settle: error, and it binds.
+  expect_length(modes, 2L)
+  expect_match(modes[1], 'on_fail = "warn"', fixed = TRUE)
+  expect_match(modes[2], 'on_fail = "error"', fixed = TRUE)
+  expect_lt(added, loop)
+})

@@ -30,3 +30,9 @@ The one-level count there is taken over the whole closure (`lapply(clo, deps_of)
 - `habitat_variants_build.R` `run_base()`: models the outlet closure DS-first, each group checked in **error** mode before modelling, then re-settles the focal groups with an error-mode check after.
 - `lnk_downstream_files()` / `lnk_downstream_load()` (`R/lnk_downstream.R`) load a target's dependencies' barrier rows from an export; the published export predates 0.93.0 (CLAUDE.md, #473 and #488: the next PUBLISH waits on the operator).
 - `main` held #549's planning files in `planning/active/` after that issue closed; the baseline moves them into its archive.
+
+## The proof's focal set (2026-12-01)
+
+`data-raw/logs/closure_line_546/pick.R` over every modelled group under `default`, into an empty schema, on this Mac's fwapg (124 `working_*` schemas present): 241 groups, 201 whose closure's one level adds at least one group, 3 of those touching no existing `working_<wsg>`: LDEN (adds UDEN), NECL (adds BELA), TSAY (adds KITL). Line rules: NECL reads BELA; BELA reads ATNA and NECL; TSAY and KITL read each other.
+
+Picked: **NECL**. Closure NECL, added BELA (2 groups). NECL's check reads BELA, in the run, so it should pass; BELA's reads ATNA, outside the run and not held, so BELA's recompute should record an override. TSAY would add KITL, whose check passes, so it would not exercise the override. Expected time from `fresh_default.log`: NECL 3.2 to 4.8 min, BELA 2.6 to 3.9 min, about 10 min with the recompute.

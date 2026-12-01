@@ -136,6 +136,7 @@ cat(sprintf("[wsg_recompute_one] %s prologue %.2f s\n", wsg,
 .gate_overlay <- utils::getFromNamespace(".lnk_habitat_gate_overlay", "link")
 .rc_post <- utils::getFromNamespace(".lnk_recompute_postcondition", "link")
 .rc_lines <- utils::getFromNamespace(".lnk_recompute_failure_lines", "link")
+.check_added <- utils::getFromNamespace(".lnk_wsg_check_added", "link")
 habitat_gate <- NULL
 
 rlog <- if (.rc_log) {
@@ -235,16 +236,33 @@ if (length(active) > 0L) {
   # time: from 0.93.0 the check also names groups on the downstream lines that
   # hold no barrier rows (link#386), which such a run lacks by construction.
   note <- Sys.getenv("LNK_GUARD_DOWNSTREAM_NOTE", "")
+  # A group a closure run added by one level of the line rule (link#546)
+  # reads groups outside the run by construction. Its check refuses only what
+  # names a group of the run itself, and records the rest as an override, so
+  # its log row says it was recomputed unchecked. study_area_run.sh names the
+  # added groups and the run's groups; an operator's written reason above
+  # still applies to every group, added or not.
+  .added <- toupper(strsplit(Sys.getenv("LNK_LINE_ADDED", ""), ",")[[1]])
+  .run   <- toupper(strsplit(Sys.getenv("LNK_RUN_WSGS", ""), ",")[[1]])
   # The check raises a plain error, so it is wrapped to be named apart from
   # the recompute's own failures on the failure line (link#527).
   g <- tryCatch(
-    lnk_wsg_downstream_check(conn, aoi = wsg, cfg = cfg, loaded = loaded,
-                             on_fail = "error",
-                             override = if (nzchar(trimws(note))) note else NA_character_),
+    if (!nzchar(trimws(note)) && wsg %in% .added) {
+      if (!length(.run[nzchar(.run)])) {
+        stop("LNK_LINE_ADDED names ", wsg, " but LNK_RUN_WSGS is empty: ",
+             "the run's groups are needed to check an added group", call. = FALSE)
+      }
+      .check_added(conn, aoi = wsg, cfg = cfg, loaded = loaded, run = .run)
+    } else {
+      lnk_wsg_downstream_check(conn, aoi = wsg, cfg = cfg, loaded = loaded,
+                               on_fail = "error",
+                               override = if (nzchar(trimws(note))) note else NA_character_)
+    },
     error = function(e) stop(.rc_post(e)))
   # The check's own seconds, beside the recompute's (link#461).
   cat(sprintf("[wsg_recompute_one] %s downstream check %s in %.1f s\n",
               wsg, g$status, g$elapsed_s))
+  g
 }
 
 # The post-condition is part of the work, so a failure marks the row the same
@@ -254,8 +272,9 @@ if (length(active) > 0L) {
 # WSG's recompute broke. Stage and reason sit on the prefixed line, so a log
 # view keeping only `[wsg_recompute_one]` lines still shows them (link#527);
 # the full message follows.
+guard <- NULL
 ok <- tryCatch({
-  recompute_wsg()
+  guard <- recompute_wsg()
   TRUE
 }, error = function(e) {
   for (l in .rc_lines(wsg, e)) message(l)
@@ -269,9 +288,13 @@ if (!ok) {
 }
 
 # Closed only after the post-condition passes. `date_end` therefore means
-# "recomputed AND verified", which is what a reader of this table needs.
+# "recomputed AND verified", which is what a reader of this table needs. An
+# override (an operator's reason, or an added group's, link#546) writes its
+# note in the same UPDATE: `guard(override)` on a closed row is a group
+# recomputed without the check passing.
+.rc_note <- if (!is.null(guard) && identical(guard$status, "override")) guard$note else NA_character_
 if (.rc_log) .rc_finish(conn, cfg, rlog$recompute_id, species = active,
-                       habitat_gate = habitat_gate)
+                       habitat_gate = habitat_gate, notes = .rc_note)
 if (!is.null(habitat_gate)) {
   g <- habitat_gate[habitat_gate$flag == "accessible", ]
   lifted <- sum(g$n_lifted_settled, na.rm = TRUE)

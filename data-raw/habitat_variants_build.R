@@ -735,11 +735,24 @@ record_timing <- function(v, w, species, seconds, in_total, load,
 run_base <- function() {
   closure <- lnk_wsg_resolve(cfg_base, loaded, wsgs = focal, expand = TRUE,
                              conn = conn)
-  say("base: %s, %d WSGs (focal %s) into %s", cfg_base$name,
-      length(closure), paste(focal, collapse = ","), cfg_base$pipeline$schema)
+  # The focal groups' access is re-settled below in error mode, and from
+  # 0.93.0 that check refuses where a modelled group the line rule names for a
+  # focal group holds no barrier rows here (link#386). The outlet closure
+  # leaves those out, so one level of the line rule over the focal groups is
+  # modelled after the closure (link#546; the owner's choice at #551's gate:
+  # over the focal groups only, since variants read only them). Held groups
+  # (any barrier rows in the schema) are not re-modelled.
+  added <- .lnk_wsg_line_added(conn, cfg_base, loaded, list(closure),
+                               from = focal)$wsg
+  say("base: %s, %d WSGs (focal %s)%s into %s", cfg_base$name,
+      length(closure), paste(focal, collapse = ","),
+      if (length(added)) sprintf(", plus %d the line rule adds (%s)",
+                                 length(added), paste(added, collapse = ","))
+      else "", cfg_base$pipeline$schema)
   writeLines(closure, file.path(dir_out, "closure.txt"))
+  writeLines(added, file.path(dir_out, "line_added.txt"))
   sch <- cfg_base$pipeline$schema
-  for (w in closure) {
+  for (w in c(closure, added)) {
     # Paused species count (#432): a group where only they are present is
     # built for its barriers, which the focal groups' access reads.
     active <- lnk_pipeline_species(cfg_base, loaded, w, paused = TRUE)
@@ -768,8 +781,13 @@ run_base <- function() {
       say("base %s: already persisted, skipped", w)
       next
     }
+    # Warn mode (link#546, #551's gate): groups whose lines read each other
+    # pass in no order under error mode, and only the focal groups' access is
+    # read, which the error-mode check after the re-settle below binds. What
+    # this gives up is the DS-first dam check (#227) for the other groups,
+    # whose access the base never reads; the note is recorded as before.
     guard <- lnk_wsg_downstream_check(conn, aoi = w, cfg = cfg_base,
-                                      loaded = loaded, on_fail = "error")
+                                      loaded = loaded, on_fail = "warn")
     load <- load_1min()
     t0 <- Sys.time()
     lnk_pipeline_run(conn, aoi = w, cfg = cfg_base, loaded = loaded,

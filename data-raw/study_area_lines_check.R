@@ -13,8 +13,12 @@
 # check, in warn mode, on each run group against the schema as it stands, and
 # keeps what the run cannot supply itself (link#531, `.lnk_wsg_run_unread()`).
 #
+# A closure run's added groups (link#546, the third argument) are in the run,
+# so the other groups' checks may read them, and are not checked: each one's
+# recompute is recorded unchecked under the driver's reason.
+#
 # Usage: LNK_SCHEMA=<schema> [LNK_LOAD=loadall] \
-#          Rscript study_area_lines_check.R <WSG1,WSG2,...> <config>
+#          Rscript study_area_lines_check.R <WSG1,WSG2,...> <config> [<ADDED1,ADDED2,...>]
 #
 # Exit 0: nothing missing. Exit 3: groups missing, named on stdout (the
 # driver refuses unless LNK_GUARD_DOWNSTREAM_NOTE gives a reason). Any other
@@ -28,6 +32,13 @@ if (length(args) < 2L || !nzchar(args[1]) || !nzchar(args[2])) {
 wsgs   <- toupper(strsplit(args[1], ",")[[1]])
 wsgs   <- wsgs[nzchar(wsgs)]
 config <- args[2]
+added  <- if (length(args) >= 3L) toupper(strsplit(args[3], ",")[[1]]) else character(0)
+added  <- added[nzchar(added)]
+if (length(setdiff(added, wsgs))) {
+  message("study_area_lines_check.R: added groups not in the run: ",
+          paste(setdiff(added, wsgs), collapse = ","))
+  quit(status = 2)
+}
 schema <- Sys.getenv("LNK_SCHEMA")
 if (!nzchar(schema)) {
   message("study_area_lines_check.R: LNK_SCHEMA is required (the run's persist schema).")
@@ -50,13 +61,20 @@ cfg$pipeline$schema <- schema
 loaded <- lnk_load_overrides(cfg)
 
 t0 <- proc.time()[["elapsed"]]
-res <- suppressMessages(link:::.lnk_wsg_run_unread(conn, cfg, loaded, wsgs))
+# getFromNamespace, not link:::, so a load_all run calls the source tree's.
+run_unread <- utils::getFromNamespace(".lnk_wsg_run_unread", "link")
+res <- suppressMessages(run_unread(conn, cfg, loaded, wsgs, added = added))
 DBI::dbDisconnect(conn)
 secs <- proc.time()[["elapsed"]] - t0
+n_checked <- length(setdiff(wsgs, added))
+if (length(added)) {
+  cat(sprintf("  added by the line rule (link#546), recomputed under the driver's reason, unchecked: %s\n",
+              paste(added, collapse = ",")))
+}
 
 if (nrow(res) == 0L) {
-  cat(sprintf("  post-condition: every group the %d run group(s)' recompute checks read is in the run or held in %s (%.1f s)\n",
-              length(wsgs), schema, secs))
+  cat(sprintf("  post-condition: every group the %d checked run group(s)' recompute checks read is in the run or held in %s (%.1f s)\n",
+              n_checked, schema, secs))
   quit(status = 0)
 }
 cat(sprintf("  post-condition: %d run group(s)' recompute check would refuse against %s (%.1f s):\n",

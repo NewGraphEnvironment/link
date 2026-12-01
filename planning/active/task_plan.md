@@ -34,41 +34,26 @@ No plan gate in this pane: a coordinator-dispatched `park review`, gated at the 
 - **`--recompute-only` reads `<TS>_line_added.tsv` in both forms**, bare and `--wsgs=`, and validates its `run_uid` column as `run_expected_from_file` does (`study_area_finish.sh:120-136`). The finish hints that print hand commands (`study_area_finish.sh:898, 962, 1029-1035`) point to `--recompute-only` for an added group rather than a bare `wsg_recompute_one.R`.
 - **Exact mode is unchanged.** `--buckets-exact` lists are the operator's, and `lines_check` keeps refusing them as #531 built it.
 - **`R/lnk_downstream.R` is not edited under the recommended option.** It is on the Touches line for the export option only.
+- **Answered at the plan gate, 2026-12-01 (#551's body, OWNER):**
+  - 1, #546's option: **(a) one level.** The closure plus the groups the line rule names for it are modelled; the added groups are recomputed under the narrow check and recorded as unchecked. The export (b) can follow once an export at 0.93.0 or later is published; (c) is not built.
+  - 2, the variants base's check: **(a) warn mode, one level over the focal groups only.** `habitat_variants_build.R`'s base checks each group in warn mode before modelling it (recording the note as today), adds one level of the line rule over the focal groups, and keeps the error-mode check on the focal re-settle (`:830`). What warn mode gives up is the DS-first dam check (#227) for non-focal closure groups, harmless because the base never reads their access. The added groups are written beside `closure.txt`; a resumed base reads "held" as any barrier rows.
+- **Where the build differs from the plan (mechanism, decided while building):**
+  - `LNK_SCHEMA` goes only to the `--line-added` call. The other `study_area_wsgs.R` calls resolve closures and species, which read no persist schema; the line-added lookup is the one that reads `barriers`, and it refuses to run without `LNK_SCHEMA`.
+  - The line-rule lookup is injected into `.lnk_wsg_line_added(deps =)`, not added to `.lnk_wsg_line_deps()` as `fwa =`.
+  - `recompute_one` passes `LNK_LINE_ADDED` and `LNK_RUN_WSGS` from the shell globals `LINE_ADDED` and `LINE_RUN`, set when the buckets resolve. The early scheduler is a subshell started later and inherits them, so `study_area_recompute.sh` needed no change.
+  - Unchecked groups are named from each recompute's printed status (`downstream check override` in its job log), which is the status the row records.
+  - Under `--recompute-only`, a `line_added.tsv` that is not this run's refuses in both forms (bare and `--wsgs=`): without it an added group would take the full check and fail.
+  - The variants base's two-group fixture is replaced by a structural test of `run_base()` plus the helper's mutual-dependency test (the KITL / TSAY shape): the base's model loop needs a database.
 - **Assumptions the build relies on:**
   - Every modelled group, closure or added, persists at least one `barriers` row. "Held" means any row (`.lnk_wsg_unheld()`), which is #531's rule.
   - `wsg_run_one.R:93` skips with `paused = TRUE`, which matches `lnk_wsg_resolve()`, so no added group is skipped.
   - The `fwa_absent` fold would refuse every group on a database holding only some groups' FWA. That is unchanged here.
 
-## Open decisions
-
-1. **#546's option.** This is the issue's own fork, reserved for the gate in `planning/backlog.md`. Recommended option first:
-   - **(a) One level (recommended).** Model the closure plus the groups the line rule names for it. The added groups are recomputed under the narrow check above and recorded as unchecked.
-     - Measured on FWA under `default` (`data-raw/logs/study_area_531/closure_line_rule.csv`): FINA's closure of 5 adds 17; PARS + BULK's closure of 9 adds 18; the closure of 35 for #527's 14 groups adds 44.
-     - Buildable now. The focal and closure groups' access is computed on every barrier their walk reads.
-   - **(b) Load the added groups' barrier rows from a published export** (`lnk_downstream_files()` / `lnk_downstream_load()`) instead of modelling them.
-     - Cheaper per run, and no outputs are written for them, so none need marking unchecked.
-     - Needs a published export built at 0.93.0 or later. The bucket's export predates that, and the next PUBLISH waits on the operator's word.
-     - Could follow (a) as a fallback once such an export exists.
-   - **(c) A walk that reads only what the focal groups' paths reach**, so the added set is smaller.
-     - Not measured.
-     - It leaves the problem (a) and (b) answer for whatever it adds: those groups' own recompute reads groups outside the run.
-
-   Phase 1 is written for (a). Under (b), the helper and driver change stand, and modelling the added groups becomes a load step in `R/lnk_downstream.R`. Under (c), the helper's rule changes and a measurement step comes first.
-2. **The variants base's check**, which #551's body reserves for the gate. Under error mode, groups whose lines depend on each other pass in no order. Recommended option first:
-   - **(a) Warn mode, one level over the focal groups only (recommended).**
-     - `habitat_variants_build.R`'s base checks each group in warn mode before modelling it, recording the note as today.
-     - It adds one level of the line rule over the **focal** groups only. Variants read only the focal groups (`:803, 1090-1091`), and only the focal groups are re-settled.
-     - The error-mode check on the focal re-settle (`:830`) stays, and it binds.
-     - What warn mode gives up: the DS-first dam check (#227) for non-focal closure groups. That is harmless only because the base never reads their access.
-   - **(b) One level over the whole closure**, as the driver does. More model time for nothing the base reads.
-
-   Either way, the added groups are written beside `closure.txt`. A resumed base reads "held" as any barrier rows. So a group that persisted its barriers and then crashed before writing its access drops out of the added set. That is acceptable because the focal walk reads only barrier rows.
-
 ## Phase 1: Batch 36, closure runs model the groups the line rule reads (#546)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 551 <branch> --batch 36` (`T` from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
-- [ ] Read the owner's answers in #551's body (`### Answered at the plan gate`) first. Record them under "Decided at the gate" and take them out of `## Open decisions`; the last one out takes the heading with it.
-- [ ] Tests first:
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 551 <branch> --batch 36` (`T` from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
+- [x] Read the owner's answers in #551's body (`### Answered at the plan gate`) first. Record them under "Decided at the gate" and take them out of `## Open decisions`; the last one out takes the heading with it.
+- [x] Tests first:
   - The helper, on an injected line-rule lookup:
     - it returns one level over the closure;
     - it drops unmodelled and held groups;
@@ -84,14 +69,14 @@ No plan gate in this pane: a coordinator-dispatched `park review`, gated at the 
     - the driver writes `<TS>_line_added.tsv` and passes `LNK_SCHEMA` to the bucket calls;
     - `recompute_one` works with and without the added-group variables;
     - `--recompute-only` reads the file in both forms.
-- [ ] `R/lnk_wsg_downstream_check.R`:
+- [x] `R/lnk_wsg_downstream_check.R`:
   - the added-groups helper;
   - the narrow check for an added group;
   - `.lnk_wsg_run_unread()` takes the added groups.
 
   `R/lnk_log.R`: `.lnk_log_recompute_finish(notes =)`.
-- [ ] `data-raw/study_area_wsgs.R`: the `--line-added` mode, with TSV out and `LNK_SCHEMA` read.
-- [ ] `data-raw/study_area_run.sh`, closure mode only:
+- [x] `data-raw/study_area_wsgs.R`: the `--line-added` mode, with TSV out and `LNK_SCHEMA` read.
+- [x] `data-raw/study_area_run.sh`, closure mode only:
   - pass `LNK_SCHEMA` to every `study_area_wsgs.R` call;
   - make one `--line-added` call after the buckets resolve;
   - assign each added group by bucket size;
@@ -103,19 +88,19 @@ No plan gate in this pane: a coordinator-dispatched `park review`, gated at the 
   - read the file in `--recompute-only` in both forms.
 
   Also revise the header and help (`:20-30, 42-46`) and the bucket comment (`:1784-1792`).
-- [ ] `data-raw/study_area_finish.sh` and `data-raw/study_area_recompute.sh`:
+- [x] `data-raw/study_area_finish.sh` and `data-raw/study_area_recompute.sh`:
   - leave the added groups out of `CMP_WSGS`;
   - name unchecked groups by their recorded status;
   - make the hand-command hints point to `--recompute-only`;
   - export the variables before `recompute_scheduler &`.
-- [ ] `data-raw/study_area_lines.sh` and `data-raw/study_area_lines_check.R`: take the added groups as an argument, check the rest, and print the added ones as recomputed unchecked.
-- [ ] `data-raw/wsg_recompute_one.R`:
+- [x] `data-raw/study_area_lines.sh` and `data-raw/study_area_lines_check.R`: take the added groups as an argument, check the rest, and print the added ones as recomputed unchecked.
+- [x] `data-raw/wsg_recompute_one.R`:
   - return `g` out of `recompute_wsg()`;
   - use the narrow check for an added group;
   - pass the override note to `.rc_finish()` and `.lnk_log_recompute_finish(notes =)`.
-- [ ] `data-raw/study_area_verify.sql`: a NOTE naming the run's groups whose newest finished recompute row carries `guard(override)`.
-- [ ] `data-raw/habitat_variants_build.R`: as the owner decides open decision 2. Write the added groups beside `closure.txt`.
-- [ ] Commit the code. The proof needs a clean, committed tree: `preflight_local` and `recompute_readers_check.R` refuse a dirty one.
+- [x] `data-raw/study_area_verify.sql`: a NOTE naming the run's groups whose newest finished recompute row carries `guard(override)`.
+- [x] `data-raw/habitat_variants_build.R`: as the owner decides open decision 2. Write the added groups beside `closure.txt`.
+- [x] Commit the code. The proof needs a clean, committed tree: `preflight_local` and `recompute_readers_check.R` refuse a dirty one.
 - [ ] Proof, on this Mac's local fwapg:
   - **Choose the focal set by timing candidates on FWA:** the smallest focal set whose closure's one level adds at least one group, and whose closure ∪ added touches **no existing `working_<wsg>` schema**. This Mac holds 124 of them, and `wsg_run_one.R:248-262` drops `working_<wsg>` whatever made it.
     - Record the set, its size and the expected minutes (about 3.6 min a group) before running.

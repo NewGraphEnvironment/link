@@ -26,6 +26,17 @@
 # so a WSG's downstream dam barriers are persisted before its access /
 # mapping_code is computed. One study area (closed) per host.
 #
+# Closure mode also adds the groups one level of the line rule names for the
+# closure groups (link#546): from 0.93.0 each recompute's post-condition
+# refuses a group when a modelled group touching a line on its downstream
+# paths holds no barrier rows in the schema, and the outlet closure leaves
+# those groups out. Each added group goes to one host's bucket (the one with
+# the fewest groups among the hosts whose closures name it), is listed in
+# <TS>_line_added.tsv before any spend, and is recomputed with the run under a
+# narrow check: its own recompute reads groups outside the run, so it is
+# recorded unchecked (`guard(override)` in log_recompute.notes) unless its
+# check names a group of the run itself, which fails it.
+#
 # Usage:
 #   bash data-raw/study_area_run.sh \
 #     [--workers=<ssh target>,...] \
@@ -47,7 +58,10 @@
 # habitat flags whatever host modelled which group (the split test of
 # 2026-10-23, data-raw/logs/provincial_361/split_verdict.md). An overlap
 # between hosts' lists is FATAL in this mode: it is operator error, not a
-# closure property. Without the flag the closure buckets below apply.
+# closure property. No line-rule groups are added in this mode (the lists are
+# the operator's): a list leaving out a group its recompute reads is refused
+# before spend unless LNK_GUARD_DOWNSTREAM_NOTE gives a reason (link#531).
+# Without the flag the closure buckets below apply.
 #
 # The number of --focal flags MUST equal 1 (dispatcher) + N workers + N
 # cyphers, in order: first --focal -> dispatcher, then the workers in
@@ -191,7 +205,10 @@
 #                           link#358). Like a run, it also recomputes the
 #                           groups outside the run that read it and may be
 #                           recomputed now, and names the rest (link#274,
-#                           <TS>_outside_readers.tsv).
+#                           <TS>_outside_readers.tsv). The groups the run's
+#                           <TS>_line_added.tsv names (link#546) are
+#                           recomputed under their narrow check, with or
+#                           without --wsgs=.
 #
 # Run identity (link#262). Three levels, and only the middle one is new:
 #
@@ -684,8 +701,17 @@ source "$REPO_ROOT/data-raw/study_area_recompute.sh"
 # (link#376).
 # shellcheck source=study_area_remote.sh
 source "$REPO_ROOT/data-raw/study_area_remote.sh"
-# lines_check: the groups a run leaves out that its recompute reads (link#531).
+# lines_check: the groups a run leaves out that its recompute reads (link#531);
+# line_added: the groups one level of the line rule adds to a closure run
+# (link#546).
 source "$REPO_ROOT/data-raw/study_area_lines.sh"
+# The added groups (CSV, and line_added's TSV rows) and every group the run
+# models, which recompute_one passes to wsg_recompute_one.R (link#546). Set
+# when the buckets resolve, or from <TS>_line_added.tsv under
+# --recompute-only; empty in exact mode and before link#546.
+LINE_ADDED=""
+LINE_ADDED_ROWS=""
+LINE_RUN=""
 PHASES_TSV=""
 if [ "$PREFLIGHT_ONLY" = "0" ]; then
   phases_init "$LOG_DIR/${TS}_phases.tsv"
@@ -799,10 +825,16 @@ csv_count() { csv_lines "${1:-}" | wc -l | tr -d ' '; }
 # one `find -exec cat` with no basename loop. It is also written LAST, so a
 # job killed partway leaves no row and is judged "never reported" rather than
 # silently counted as fine.
+#
+# LNK_LINE_ADDED / LNK_RUN_WSGS (link#546): a closure run's added groups and
+# every group it models, so wsg_recompute_one.R checks an added group
+# narrowly. Read with defaults: recompute_parity.sh and recompute_sweep.sh
+# eval a copy of this function under `set -u` with neither set.
 recompute_one() {   # $1 = WSG
   local w="$1" rc=0
   ( cd "$REPO_ROOT"
     LNK_LOAD=loadall LNK_VIEWS_PREBUILT=1 \
+      LNK_LINE_ADDED="${LINE_ADDED:-}" LNK_RUN_WSGS="${LINE_RUN:-}" \
       Rscript data-raw/wsg_recompute_one.R "$w" "$CONFIG"
   ) > "$RC_DIR/$w.log" 2>&1 || rc=$?
   [ "$rc" = "0" ] || echo "[WARN] recompute WSG $w failed (rc=$rc; continuing)" \
@@ -982,6 +1014,19 @@ if [ "$RECOMPUTE_ONLY" = "1" ]; then
   RC_DEPS_PID=$!
   # The run's run_wsgs.tsv and its log rows, or --wsgs= (link#358).
   run_expected_recompute_only "$WSGS_ARG" || exit 1
+  # The groups the run added by the line rule (link#546), whichever form:
+  # each is recomputed under its narrow check, which needs the run's groups.
+  # A file that is not this run's refuses: without it an added group's
+  # recompute would run the full check and fail.
+  LA_FILE="$LOG_DIR/${RUN_UID%-*}_line_added.tsv"
+  la_rc=0
+  LINE_ADDED=$(line_added_from_file "$LA_FILE") || la_rc=$?
+  case "$la_rc" in
+    0) [ -z "$LINE_ADDED" ] || echo "  added by the line rule (link#546; recomputed under the narrow check): $LINE_ADDED" ;;
+    2) LINE_ADDED="" ;;
+    *) echo "FATAL: $LA_FILE is not this run's record of the groups the line rule added (above)"; exit 1 ;;
+  esac
+  LINE_RUN=$(.hosts_union "$RO_RUN_ALL" "$LINE_ADDED")
   phase_end prep "" "$(.hosts_n "$RO_EXPECT")" ok
   run_finish "$RO_EXPECT" "" "$RO_EXCLUDED"
   exit 0
@@ -1729,6 +1774,16 @@ print_decisions() {
   else
     echo "  focal/closure/species: not resolved (no --focal given)"
   fi
+  if [ "$BUCKETS_EXACT" = "1" ]; then
+    echo "  line rule:    no groups added (--buckets-exact lists are the operator's; alternative: closure mode adds them, link#546)"
+  elif [ -n "$LINE_ADDED_ROWS" ]; then
+    echo "  line rule:    $(.hosts_n "$LINE_ADDED") group(s) added, read by the closure groups' recompute checks and recomputed unchecked (link#546):"
+    printf '%s\n' "$LINE_ADDED_ROWS" | while IFS=$'\t' read -r w by hi; do
+      echo "    $w (read by $by) -> $(line_added_host "$hi")"
+    done
+  elif [ -n "$1" ] && [ -s "$1" ]; then
+    echo "  line rule:    no groups added (every group the closure groups' line rule names is in the run or held in $SCHEMA)"
+  fi
   if [ "$REFRESH_PRIMITIVES" = "1" ]; then
     echo "  primitives:   reloaded in this dispatch (--refresh-primitives)"
   elif [ -n "$VINT_OUT" ]; then
@@ -1750,16 +1805,24 @@ if [ "$PREFLIGHT_ONLY" = "1" ]; then
     (cd "$REPO_ROOT" && LNK_DECISION_FILE="$DECISION_FILE" LNK_LOAD=loadall Rscript data-raw/study_area_wsgs.R \
        ${EXACT_ARG[@]+"${EXACT_ARG[@]}"} "${FOCAL_ARR[0]}" "$CONFIG" >/dev/null) \
       || { echo "FATAL: the dispatcher's --focal could not be resolved" >&2; exit 1; }
-    PF_ALL=""
+    PF_ALL=""; PF_CLOSURES=()
     for f in "${FOCAL_ARR[@]}"; do
       B=$(cd "$REPO_ROOT" && LNK_LOAD=loadall Rscript data-raw/study_area_wsgs.R \
             ${EXACT_ARG[@]+"${EXACT_ARG[@]}"} "$f" "$CONFIG") \
         || { echo "FATAL: --focal=$f could not be resolved" >&2; exit 1; }
-      PF_ALL="${PF_ALL:+$PF_ALL,}$(echo "$B" | tr -d '[:space:]')"
+      B=$(echo "$B" | tr -d '[:space:]')
+      PF_CLOSURES+=("$B")
+      PF_ALL="${PF_ALL:+$PF_ALL,}$B"
     done
+    # As a run would: the groups the line rule adds in closure mode (link#546).
+    if [ "$BUCKETS_EXACT" = "0" ]; then
+      LINE_ADDED_ROWS=$(line_added "${PF_CLOSURES[@]}")
+      LINE_ADDED=$(printf '%s\n' "$LINE_ADDED_ROWS" | cut -f1 | .hosts_csv)
+      [ -z "$LINE_ADDED" ] || PF_ALL="$PF_ALL,$LINE_ADDED"
+    fi
   fi
   print_decisions "$DECISION_FILE"
-  [ -z "${PF_ALL:-}" ] || lines_check "$PF_ALL"
+  [ -z "${PF_ALL:-}" ] || lines_check "$PF_ALL" "$LINE_ADDED"
   # Report what was NOT checked. Several gates are gated on N_CY > 0, so a
   # bare --preflight-only silently skips the credential probes — which are
   # the highest-value ones, since an expired token is what motivated them.
@@ -1788,8 +1851,9 @@ fi
 # `study_area_buckets.R --atom=group` split prints. The recompute settles
 # access either way, but since 0.93.0 its post-condition passes only when the
 # run, or the schema, holds every group the line rule reads, which the outlet
-# closure does not give (link#522): `lines_check` refuses such a run before
-# spend (link#531; closure mode adding them is link#546).
+# closure does not give (link#522): closure mode adds the groups one level of
+# the line rule names (link#546, below), and `lines_check` refuses a run that
+# still leaves one out before spend (link#531).
 if [ "$BUCKETS_EXACT" = "1" ]; then
   BUCKET_MODE=exact; WSGS_FLAG=(--exact)
   echo "=== resolve exact buckets (--buckets-exact; order as given, species filter only) ==="
@@ -1835,10 +1899,34 @@ if [ -n "$DUP" ]; then
   echo "  WARN: buckets overlap on: $DUP (computed on multiple hosts; consolidate last-writer-wins)"
 fi
 unset LNK_DECISION_FILE
+# Closure mode: the groups one level of the line rule names for the closure
+# groups, outside the run and not held in $SCHEMA, each appended to one
+# host's bucket (link#546). They never overlap a closure bucket, so the
+# overlap check above stands. Exact mode adds none.
+if [ "$BUCKETS_EXACT" = "0" ]; then
+  LA_ARGS=("$DISP_BUCKET")
+  for WS in ${HOST_ARR[@]+"${HOST_ARR[@]}"}; do LA_ARGS+=("${HOST_BUCKET[$WS]}"); done
+  LINE_ADDED_ROWS=$(line_added "${LA_ARGS[@]}")
+  if [ -n "$LINE_ADDED_ROWS" ]; then
+    while IFS=$'\t' read -r w by hi; do
+      case "$hi" in ''|*[!0-9]*) echo "FATAL: line_added gave no host for $w ('$hi')" >&2; exit 1 ;; esac
+      if [ "$hi" = "0" ]; then
+        DISP_BUCKET="$DISP_BUCKET,$w"
+      else
+        [ "$hi" -le "${#HOST_ARR[@]}" ] || { echo "FATAL: line_added gave host $hi for $w; there are ${#HOST_ARR[@]} remote hosts" >&2; exit 1; }
+        WS="${HOST_ARR[$((hi - 1))]}"
+        HOST_BUCKET[$WS]="${HOST_BUCKET[$WS]},$w"
+      fi
+    done <<< "$LINE_ADDED_ROWS"
+    LINE_ADDED=$(printf '%s\n' "$LINE_ADDED_ROWS" | cut -f1 | .hosts_csv)
+    echo "  added by the line rule (link#546): $LINE_ADDED"
+  fi
+fi
 print_decisions "$DECISION_FILE"
 RUN_ALL="$DISP_BUCKET"
 for WS in ${HOST_ARR[@]+"${HOST_ARR[@]}"}; do RUN_ALL="$RUN_ALL,${HOST_BUCKET[$WS]}"; done
-lines_check "$RUN_ALL"
+LINE_RUN="$RUN_ALL"
+lines_check "$RUN_ALL" "$LINE_ADDED"
 
 # --- record a run made without the pre-run gate (link#372) -----------------
 # After --preflight-only has exited, which promises no writes. The row's
@@ -1866,6 +1954,12 @@ fi
 RUN_WSGS_TSV="$LOG_DIR/${TS}_run_wsgs.tsv"
 run_wsgs_write "$RUN_WSGS_TSV"
 echo "  run groups: $RUN_WSGS_TSV"
+# Closure mode, even with none added: --recompute-only reads which groups it
+# recomputes under the narrow check (link#546).
+if [ "$BUCKETS_EXACT" = "0" ]; then
+  line_added_write "$LOG_DIR/${TS}_line_added.tsv" "$LINE_ADDED_ROWS"
+  echo "  line-rule groups: $LOG_DIR/${TS}_line_added.tsv"
+fi
 
 # --- the dispatcher's persist, and the run's one backup (link#369) ---------
 # Each cypher is consolidated as soon as its own leg ends, possibly before the

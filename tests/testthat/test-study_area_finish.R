@@ -1327,3 +1327,69 @@ test_that("a failed recompute's summary prints each failed group's failure line"
                              "lines holding no barrier rows"), fixed = TRUE)
   expect_match(r$out, "    AAAA: no failure line in ", fixed = TRUE)
 })
+
+# --- the groups the line rule added to a closure run (link#546) --------------
+
+test_that("recompute_one hands the recompute the added groups and the run's groups, with defaults", {
+  skip_if_no_finish_lib()
+  conn <- skip_if_no_db()
+  sc <- finish_fixture(conn)
+  w <- finish_world()
+  writeLines(c("#!/bin/sh",
+               sprintf('echo "$2 added=[$LNK_LINE_ADDED] run=[$LNK_RUN_WSGS]" >> "%s/rscript_calls"', w),
+               "exit 0"), file.path(w, "bin", "Rscript"))
+  r <- run_finish_sh(w, sc, c(
+    'RC_DIR="$LOG_DIR/rc"; mkdir -p "$RC_DIR"',
+    "LINE_ADDED=BBBB; LINE_RUN=AAAA,BBBB; recompute_one BBBB",
+    # Unset under set -u, as recompute_parity.sh and recompute_sweep.sh eval it.
+    "unset LINE_ADDED LINE_RUN; recompute_one AAAA"))
+  expect_equal(r$status, 0L, info = r$out)
+  expect_identical(rscript_calls(w), c("BBBB added=[BBBB] run=[AAAA,BBBB]",
+                                       "AAAA added=[] run=[]"))
+})
+
+test_that("an added group is recomputed but left out of the compare", {
+  skip_if_no_finish_lib()
+  conn <- skip_if_no_db()
+  sc <- finish_fixture(conn)
+  w <- finish_world()
+  r <- run_finish_sh(w, sc, "LINE_ADDED=BBBB; LINE_RUN=AAAA,BBBB; run_finish AAAA,BBBB ''")
+  expect_equal(r$status, 0L, info = r$out)
+  calls <- rscript_calls(w)
+  expect_length(grep("wsg_recompute_one", calls), 2L)
+  cmp <- grep("study_area_compare.R", calls, value = TRUE)
+  expect_length(cmp, 1L)
+  expect_match(cmp, " AAAA default$")
+})
+
+test_that("--recompute-only knows every group of the run, for an added group's check, in either form", {
+  skip_if_no_finish_lib()
+  conn <- skip_if_no_db()
+  sc <- finish_fixture(conn)
+  w <- finish_world()
+  writeLines(c("wsg\thost\tskip\trun_uid",
+               sprintf("GGGG\tjob1\tno\t%s", finish_uid)), ro_file(w))
+  r <- run_finish_sh(w, sc, c(
+    "run_expected_recompute_only AAAA; echo \"ALL=$RO_RUN_ALL\"",
+    "run_expected_recompute_only ''; echo \"BARE=$RO_RUN_ALL\""))
+  expect_equal(r$status, 0L, info = r$out)
+  expect_identical(printed(r, "ALL"), "AAAA,BBBB,CCCC,EEEE,GGGG,HHHH,IIII")
+  expect_identical(printed(r, "BARE"), "AAAA,BBBB,CCCC,EEEE,GGGG,HHHH,IIII")
+})
+
+test_that("the summary names the groups recomputed unchecked by what each recompute recorded", {
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  rc <- file.path(w, "logs", "rc")
+  dir.create(rc)
+  writeLines("[wsg_recompute_one] AAAA downstream check override in 0.5 s", file.path(rc, "AAAA.log"))
+  # An added group whose check passed is checked, not unchecked.
+  writeLines("[wsg_recompute_one] BBBB downstream check pass in 0.5 s", file.path(rc, "BBBB.log"))
+  r <- run_finish_sh(w, "zz", c(sprintf("RC_DIR=%s", shQuote(rc)),
+                                "LINE_ADDED=AAAA,BBBB; run_unchecked_report"))
+  expect_equal(r$status, 0L, info = r$out)
+  expect_match(r$out, "recomputed unchecked (post-condition overridden; reason in zz.log_recompute.notes): AAAA",
+               fixed = TRUE)
+  expect_match(r$out, "of the groups the line rule added (link#546): AAAA", fixed = TRUE)
+  expect_no_match(r$out, "BBBB")
+})
