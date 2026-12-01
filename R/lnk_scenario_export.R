@@ -740,7 +740,7 @@
 #' @noRd
 .lnk_manifest_write <- function(root, parts, files, configs,
                                 built = Sys.time(), group_parts = NULL,
-                                dependencies = NULL) {
+                                dependencies = NULL, tiles = NULL) {
   m <- list(
     manifest_version = 1L,
     id = sub("/segment$", "", .lnk_export_dataset()),
@@ -767,6 +767,8 @@
     parts = parts,
     group_parts = if (is.null(group_parts)) list() else group_parts,
     dependencies = dependencies,
+    # one PMTiles file per config, built after the export (link#335)
+    tiles = if (is.null(tiles)) list() else tiles,
     files = files
   )
   path <- file.path(root, "manifest.json")
@@ -1175,6 +1177,9 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
            call. = FALSE)
     }
     .lnk_export_group_swap(root, stage, cf)
+    # its tiles were built from the parts just replaced (link#335)
+    unlink(Sys.glob(file.path(root, "tiles", "v*",
+                              paste0("config=", cf, ".pmtiles"))))
   }
   .lnk_export_dependencies_swap(root, stage)
   parts <- do.call(rbind, parts)
@@ -1186,9 +1191,12 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
   group_parts <- group_parts[order(group_parts$key, method = "radix"), ,
                              drop = FALSE]
   cfg_entries <- unname(cfg_entries[order(names(cfg_entries), method = "radix")])
+  # a config it names loses its tiles, built from the parts it replaced;
+  # BUILD's --tiles makes them again (link#335)
   invisible(.lnk_manifest_write(root, parts, files, cfg_entries, built,
                                 group_parts = group_parts,
-                                dependencies = dependencies))
+                                dependencies = dependencies,
+                                tiles = prev$tiles))
 }
 
 #' Groups the export asked for and no schema of the config exported, one
@@ -1445,7 +1453,7 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
 .lnk_manifest_previous <- function(root, configs) {
   path <- file.path(root, "manifest.json")
   empty <- list(parts = NULL, files = NULL, group_parts = NULL,
-                configs = list())
+                configs = list(), tiles = NULL)
   if (!file.exists(path)) return(empty)
   m <- jsonlite::fromJSON(path, simplifyVector = FALSE)
   keep_parts <- Filter(function(p) !p$config %in% configs, m$parts)
@@ -1494,6 +1502,31 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
   names(keep_cfg) <- vapply(keep_cfg, function(x) x$config, character(1))
   list(parts = parts, files = files,
        group_parts = .lnk_manifest_previous_groups(root, m, configs),
-       configs = keep_cfg)
+       configs = keep_cfg,
+       tiles = .lnk_manifest_previous_tiles(root, m, configs))
+}
+
+#' The tiles a re-export keeps: those of the configs it does not name.
+#'
+#' Each must still be on disk with its md5, and built from the parts the
+#' manifest keeps for its config; a config the export names loses its tiles,
+#' which were built from the parts it replaces (link#335).
+#' @noRd
+.lnk_manifest_previous_tiles <- function(root, m, configs) {
+  keep <- Filter(function(e) !e$config %in% configs, m$tiles)
+  for (e in keep) {
+    f <- file.path(root, e$key)
+    if (!file.exists(f) || !identical(unname(tools::md5sum(f)), e$md5)) {
+      stop("the manifest in ", root, " lists ", e$key, ", which is missing ",
+           "or changed; rebuild the tiles of config '", e$config, "' or start ",
+           "from an empty root", call. = FALSE)
+    }
+  }
+  stale <- .lnk_manifest_tiles_stale(list(parts = m$parts, tiles = keep))
+  if (length(stale) > 0L) {
+    stop("the manifest in ", root, ": ", paste(stale, collapse = "; "),
+         call. = FALSE)
+  }
+  if (length(keep) == 0L) NULL else keep
 }
 # nolint end: indentation_linter

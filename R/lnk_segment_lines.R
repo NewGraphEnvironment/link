@@ -17,7 +17,7 @@
 #' holds no feature by that id), `parts` (the cut has more than one part) or
 #' `not_line` (the cut is not a line, as a zero-length segment gives).
 #' `geom` is NULL on every such row, so a caller refuses on
-#' [.lnk_segment_lines_refuse()] rather than writing a feature with no line.
+#' `.lnk_segment_lines_refuse()` rather than writing a feature with no line.
 #'
 #' @param rel SQL text of the relation holding the segment rows, aliased `s`
 #'   here: a `schema.table` name (validated) or a parenthesised subquery the
@@ -55,7 +55,7 @@
 
 #' Refuse rows the cut gave no line.
 #'
-#' @param status A `line_status` vector from [.lnk_segment_lines_sql()], or a
+#' @param status A `line_status` vector from `.lnk_segment_lines_sql()`, or a
 #'   named count of its values.
 #' @param what Words naming the rows, for the message.
 #' @return Invisibly `TRUE` when every row is `ok`; otherwise an error naming

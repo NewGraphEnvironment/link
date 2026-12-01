@@ -64,3 +64,10 @@ mandate; the merge stays with me.
 - tippecanoe is deterministic from one input when the output name is the same; it writes its command line into the metadata, so the builder runs it with relative names.
 - Found: `system2()` does not quote arguments (the `-N` description split), and tippecanoe skips a missing input file with only a warning.
 - Verdict: the drafted contract (zooms 5 to 14, stream-order bands z5 to z12, no dropping options) stands.
+
+## Phases 3 and 4, 2026-12-01
+
+- `lnk_tiles_build()` (exported) and its helpers in `R/lnk_tiles_build.R`; contract `inst/extdata/tiles_habitat_v1.yaml`. Refuses without tippecanoe 2.17+, an existing scratch table, a config with no parts, NULL lines and segment columns that differ by species; each refusal goes red when removed. `system2()` arguments are `shQuote()`d (the spike's `-N` split).
+- Export: `.lnk_manifest_write(tiles =)`, `.lnk_manifest_previous_tiles()` (carry forward unnamed configs' tiles while their file and sources hold; a named config's entry and file go). `.lnk_manifest_tiles_set()`, `.lnk_manifest_tiles_stale()`, `.lnk_manifest_tiles_lost()`. `lnk_catalog()` returns `attr(, "tiles")`.
+- Driver: BUILD `--tiles`; PUBLISH verifies, refuses lost tiles (past `LNK_PUBLISH_REPLACE`), refuses dirty or stale tiles (past `LNK_PUBLISH_ALLOW`), puts tiles on the pool as `application/vnd.pmtiles` unless the ETag is their md5, records their versions, keeps them from the stale delete (which now covers `tiles/`) and reads them back. Stub tests for each; the stub logs each put's content type.
+- Mutation table: 6 Phase 4 guards and 4 Phase 3 refusals, each red when removed.

@@ -85,3 +85,197 @@ test_that("the source loader loads one config and returns its parts' md5s", {
   expect_error(.lnk_tiles_source_load(NULL, cat, "c", "zz.t", tempdir()),
                "no parts for config c")
 })
+
+test_that("tippecanoe's arguments are relative and carry the contract's zooms", {
+  ct <- .lnk_tiles_contract()
+  a <- .lnk_tippecanoe_args("default", "features.geojsonseq",
+                            "config=default.pmtiles", ct)
+  expect_equal(a[1:2], c("-o", "config=default.pmtiles"))
+  expect_equal(a[length(a)], "features.geojsonseq")
+  expect_false(any(grepl("/", a)))
+  expect_equal(a[which(a == "-Z") + 1], as.character(ct$minzoom))
+  expect_equal(a[which(a == "-z") + 1], as.character(ct$maxzoom))
+  expect_equal(a[which(a == "-l") + 1], ct$layer)
+})
+
+test_that("tippecanoe tiles a feature fixture that reads back with its attributes", {
+  skip_if(!nzchar(Sys.which("tippecanoe")) || !nzchar(Sys.which("tippecanoe-decode")),
+          "tippecanoe not installed")
+  ct <- .lnk_tiles_contract()
+  work <- withr::local_tempdir()
+  feat <- function(blk, drm, order, coords, props) {
+    jsonlite::toJSON(list(
+      type = "Feature",
+      tippecanoe = list(layer = ct$layer, minzoom = 12L),
+      properties = c(list(blue_line_key = blk, downstream_route_measure = drm,
+                          stream_order = order), props),
+      geometry = list(type = "LineString", coordinates = coords)),
+      auto_unbox = TRUE, digits = NA)
+  }
+  writeLines(c(
+    feat(1L, 0, 3L, rbind(c(-127.05, 54.19), c(-127.04, 54.20)),
+         list(bt_access = 2L, bt_rearing = 1L)),
+    feat(1L, 1500.5, 3L, rbind(c(-127.04, 54.20), c(-127.03, 54.21)),
+         list(bt_access = 0L, bt_rearing = 0L)),
+    feat(2L, 0, 1L, rbind(c(-127.10, 54.15), c(-127.09, 54.16)),
+         list(bt_access = 1L, bt_rearing = 1L, ch_access = 1L))),
+    file.path(work, "features.geojsonseq"))
+  args <- .lnk_tippecanoe_args("fx", "features.geojsonseq", "config=fx.pmtiles", ct)
+  rc <- withr::with_dir(work, system2("tippecanoe", shQuote(args),
+                                      stdout = FALSE, stderr = FALSE))
+  expect_equal(rc, 0L)
+  dec <- system2("tippecanoe-decode",
+                 c("-Z", ct$maxzoom, "-z", ct$maxzoom,
+                   shQuote(file.path(work, "config=fx.pmtiles"))), stdout = TRUE)
+  fc <- jsonlite::fromJSON(paste(dec, collapse = "\n"), simplifyVector = FALSE)
+  props <- unlist(lapply(fc$features, function(tile) {
+    lapply(tile$features[[1]]$features, `[[`, "properties")
+  }), recursive = FALSE)
+  key <- vapply(props, function(p) {
+    paste(p$blue_line_key, p$downstream_route_measure)
+  }, "")
+  expect_setequal(unique(key), c("1 0", "1 1500.5", "2 0"))
+  p2 <- props[[match("1 1500.5", key)]]
+  expect_equal(p2$bt_access, 0L)
+  expect_null(p2$ch_access)
+  p3 <- props[[match("2 0", key)]]
+  expect_equal(p3$ch_access, 1L)
+  expect_equal(fc$properties$description, "link habitat, config fx")
+})
+
+test_that("the builder refuses without tippecanoe", {
+  expect_error(.lnk_tippecanoe_version("no_such_tippecanoe_binary"),
+               "needs tippecanoe")
+})
+
+# A two-species export of real BULK features: BT on every segment, CH on the
+# first half (so CH is absent, never 0, on the rest).
+local_tiles_tree <- function(conn, env = parent.frame(), n = 40L) {
+  root <- withr::local_tempdir(.local_envir = env)
+  fwa <- DBI::dbGetQuery(conn, sprintf("
+    SELECT blue_line_key, downstream_route_measure, upstream_route_measure,
+           linear_feature_id::integer AS linear_feature_id,
+           watershed_group_code, stream_order, edge_type, length_metre
+      FROM whse_basemapping.fwa_stream_networks_sp
+     WHERE watershed_group_code = 'BULK' AND edge_type = 1000
+     ORDER BY linear_feature_id LIMIT %d", n))
+  cols <- link:::.lnk_export_cols()
+  mk <- function(rows, sp) {
+    out <- as.data.frame(lapply(cols, function(t) {
+      switch(t, integer = rep(1L, nrow(rows)), double = rep(1, nrow(rows)),
+             string = rep("x", nrow(rows)),
+             logical = rep(FALSE, nrow(rows)))
+    }), stringsAsFactors = FALSE)
+    names(out) <- names(cols)
+    for (n in names(fwa)) out[[n]] <- rows[[n]]
+    out$stream_order <- as.integer(out$stream_order)
+    out$edge_type <- as.integer(out$edge_type)
+    out$access <- if (sp == "BT") 2L else 1L
+    out$spawning <- sp == "CH"
+    out$rearing <- seq_len(nrow(rows)) %% 2L == 0L
+    out
+  }
+  parts <- do.call(rbind, lapply(c("BT", "CH"), function(sp) {
+    rows <- if (sp == "BT") fwa else fwa[seq_len(n / 2), ]
+    key <- sprintf("segment/config=cfgt/species=%s/part-400.parquet", sp)
+    link:::.lnk_parquet_write(mk(rows, sp), file.path(root, key))
+    e <- link:::.lnk_file_entry(root, key)
+    data.frame(key = key, dataset = "habitat/fwa/v1/segment", config = "cfgt",
+               species = sp, code = "400", drainage = "Skeena", wsgs = "BULK",
+               rows = nrow(rows), bytes = e$bytes, md5 = e$md5,
+               stringsAsFactors = FALSE)
+  }))
+  link:::.lnk_manifest_write(root, parts, NULL,
+                             list(list(config = "cfgt", runs = list())))
+  list(root = root, fwa = fwa)
+}
+
+test_that("a config's tiles hold every segment with its rows' values (live)", {
+  skip_if_not_installed("duckdb")
+  skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
+  conn <- local_fwapg()
+  tr <- local_tiles_tree(conn)
+  cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
+  out_root <- withr::local_tempdir()
+  tbl <- sprintf("zz_lnk_tiles_test.seg_%d", Sys.getpid())
+  withr::defer(DBI::dbExecute(conn,
+                              "DROP SCHEMA IF EXISTS zz_lnk_tiles_test CASCADE"))
+  e <- lnk_tiles_build(conn, cat, "cfgt", out_root, table = tbl,
+                       cache_dir = withr::local_tempdir())
+  expect_equal(e$key, "tiles/v1/config=cfgt.pmtiles")
+  path <- file.path(out_root, e$key)
+  expect_true(file.exists(path))
+  expect_equal(e$md5, unname(tools::md5sum(path)))
+  expect_equal(e$features, nrow(tr$fwa))
+  expect_equal(as.character(e$species), c("BT", "CH"))
+  expect_setequal(vapply(e$sources, `[[`, "", "md5"), cat$md5)
+  expect_false(.lnk_table_exists(conn, tbl))
+  ct <- .lnk_tiles_contract()
+  dec <- system2("tippecanoe-decode",
+                 c("-Z", ct$maxzoom, "-z", ct$maxzoom, shQuote(path)),
+                 stdout = TRUE)
+  fc <- jsonlite::fromJSON(paste(dec, collapse = "\n"), simplifyVector = FALSE)
+  # no machine path in the published file's metadata
+  expect_equal(fc$properties$description, "link habitat, config cfgt")
+  expect_match(fc$properties$generator_options, "config=cfgt.pmtiles",
+               fixed = TRUE)
+  expect_false(grepl("/", fc$properties$generator_options, fixed = TRUE))
+  props <- unlist(lapply(fc$features, function(tile) {
+    lapply(tile$features[[1]]$features, `[[`, "properties")
+  }), recursive = FALSE)
+  key <- vapply(props, function(p) {
+    sprintf("%d_%.6f", p$blue_line_key, p$downstream_route_measure)
+  }, "")
+  want <- sprintf("%d_%.6f", tr$fwa$blue_line_key,
+                  tr$fwa$downstream_route_measure)
+  expect_setequal(unique(key), want)
+  # three named segments: a CH one, a BT-only one, an even (rearing) one
+  for (i in c(1L, 2L, nrow(tr$fwa))) {
+    p <- props[[match(want[i], key)]]
+    expect_equal(p$bt_access, 2L)
+    expect_equal(p$bt_spawning, 0L)
+    expect_equal(p$bt_rearing, as.integer(i %% 2L == 0L))
+    expect_equal(p$stream_order, tr$fwa$stream_order[i])
+    expect_equal(p$watershed_group_code, "BULK")
+    if (i <= nrow(tr$fwa) / 2) {
+      expect_equal(p$ch_access, 1L)
+      expect_equal(p$ch_spawning, 1L)
+    } else {
+      expect_null(p$ch_access)
+      expect_null(p$ch_spawning)
+    }
+  }
+  # the scratch table must not exist beforehand
+  DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS zz_lnk_tiles_test")
+  DBI::dbExecute(conn, sprintf("CREATE TABLE %s (x int)", tbl))
+  expect_error(lnk_tiles_build(conn, cat, "cfgt", out_root, table = tbl),
+               "exists")
+})
+
+test_that("the feature writer refuses rows it cannot tile, leaving no file (live)", {
+  conn <- local_fwapg()
+  f <- withr::local_tempfile(fileext = ".geojsonseq")
+  q <- function(rows) {
+    paste("SELECT * FROM (VALUES", rows,
+          ") v(feature, line_status, n_variants)")
+  }
+  n <- .lnk_tiles_features_write(conn, q("('{\"a\":1}', 'ok', 1), ('{\"a\":2}', 'ok', 1)"), f)
+  expect_equal(n, 2)
+  expect_equal(readLines(f), c("{\"a\":1}", "{\"a\":2}"))
+
+  expect_error(.lnk_tiles_features_write(
+    conn, q("('x', 'ok', 1), ('y', 'ok', 2), ('z', 'ok', 3)"), f),
+    "2 segments carry different segment columns")
+  expect_false(file.exists(f))
+  expect_error(.lnk_tiles_features_write(
+    conn, q("('x', 'ok', 1), (NULL, 'no_feature', 1), (NULL, 'parts', 1)"), f),
+    "1 no_feature, 1 parts")
+  expect_false(file.exists(f))
+  expect_error(.lnk_tiles_features_write(
+    conn, paste(q("('x', 'ok', 1)"), "WHERE false"), f), "no segments")
+  expect_false(file.exists(f))
+  # several chunks count across chunk boundaries
+  expect_error(.lnk_tiles_features_write(
+    conn, q("('x', 'ok', 1), (NULL, 'parts', 1), ('y', 'ok', 1), (NULL, 'parts', 1)"),
+    f, chunk = 1), "2 parts")
+})

@@ -45,18 +45,18 @@ Mechanism that follows from 5, decided here: features go to tippecanoe as newlin
 
 ## Phase 3: The tile builder
 
-- [ ] Contract `inst/extdata/tiles_habitat_v1.yaml` from Phase 2's verdict (layer, column pattern, zoom bands, tippecanoe options), with a DB-free test holding the builder's columns to it
-- [ ] `lnk_tiles_build(conn, catalog, config, to, ...)` in `R/lnk_tiles_build.R`, exported, `@examples` in `\dontrun` as `lnk_db_load()`'s are: loads the config (Phase 1), writes the GeoJSONSeq and runs tippecanoe, returns the tiles entry with its sources and build record (link version, sha, dirty, tippecanoe version, options, contract md5); refuses without tippecanoe on PATH, on an empty config, on a segment key whose segment columns differ between species (measured 0 such keys today), on any NULL line
-- [ ] DB-free tests: the SQL text and the tippecanoe arguments; a small GeoJSONSeq fixture written to PMTiles and read back with `tippecanoe-decode` (attributes of named segments equal their rows), skipped where tippecanoe is absent; each refusal fires (restore the bug and watch it go red)
-- [ ] A live test on a fixture in the caller's connection
+- [x] Contract `inst/extdata/tiles_habitat_v1.yaml` from Phase 2's verdict (layer, column pattern, zoom bands, tippecanoe options), with a DB-free test holding the builder's columns to it
+- [x] `lnk_tiles_build(conn, catalog, config, to, ...)` in `R/lnk_tiles_build.R`, exported, `@examples` in `\dontrun` as `lnk_db_load()`'s are: loads the config (Phase 1), writes the GeoJSONSeq and runs tippecanoe, returns the tiles entry with its sources and build record (link version, sha, dirty, tippecanoe version, options, contract md5); refuses without tippecanoe on PATH, on an empty config, on a segment key whose segment columns differ between species (measured 0 such keys today), on any NULL line
+- [x] DB-free tests: the SQL text and the tippecanoe arguments; a small GeoJSONSeq fixture written to PMTiles and read back with `tippecanoe-decode` (attributes of named segments equal their rows), skipped where tippecanoe is absent; each refusal fires (restore the bug and watch it go red)
+- [x] A live test on a fixture in the caller's connection
 
 ## Phase 4: Regenerated per build, at a fixed key
 
-- [ ] `R/lnk_scenario_export.R`: `.lnk_manifest_write()` takes `tiles`; `.lnk_manifest_previous()` keeps a config's tiles when the export does not name it, the file is present and its sources match the config's parts, and drops them for a config it names; `.lnk_manifest_regressions()` refuses a manifest that drops a config's live tiles, and tiles whose sources do not match their config's parts
-- [ ] BUILD (`data-raw/habitat_publish.R`), behind `--tiles` so a parts-only BUILD keeps its header true: after the export, build each exported config's tiles at the decided key and write them into the manifest
-- [ ] PUBLISH: tiles in `verify_tree`, the put calls (pool, `--content-md5`, a content type for PMTiles), the version loop and the read-back; skip an unchanged tile by ETag as `gp_same` does for group parts, if Phase 2 found tippecanoe's output reproducible; the tiles directory in the stale delete only with the tiles keys in `named`; refusals for stale sources and for tiles built from a dirty tree, past `LNK_PUBLISH_ALLOW` as the others are
-- [ ] `lnk_catalog()` returns the tiles entries (an attribute, as it reads only segments), so a consumer finds the key and version from the manifest
-- [ ] Tests: in `test-lnk_scenario_export.R`, a carried-forward config keeps its tiles, a named config drops them, mismatched sources refuse; on the stub `aws`, the manifest put starts after the tiles put ends, stale delete leaves the tiles just put, mismatched sources refuse
+- [x] `R/lnk_scenario_export.R`: `.lnk_manifest_write()` takes `tiles`; `.lnk_manifest_previous()` keeps a config's tiles when the export does not name it, the file is present and its sources match the config's parts, and drops them for a config it names; `.lnk_manifest_regressions()` refuses a manifest that drops a config's live tiles, and tiles whose sources do not match their config's parts
+- [x] BUILD (`data-raw/habitat_publish.R`), behind `--tiles` so a parts-only BUILD keeps its header true: after the export, build each exported config's tiles at the decided key and write them into the manifest
+- [x] PUBLISH: tiles in `verify_tree`, the put calls (pool, `--content-md5`, a content type for PMTiles), the version loop and the read-back; skip an unchanged tile by ETag as `gp_same` does for group parts, if Phase 2 found tippecanoe's output reproducible; the tiles directory in the stale delete only with the tiles keys in `named`; refusals for stale sources and for tiles built from a dirty tree, past `LNK_PUBLISH_ALLOW` as the others are
+- [x] `lnk_catalog()` returns the tiles entries (an attribute, as it reads only segments), so a consumer finds the key and version from the manifest
+- [x] Tests: in `test-lnk_scenario_export.R`, a carried-forward config keeps its tiles, a named config drops them, mismatched sources refuse; on the stub `aws`, the manifest put starts after the tiles put ends, stale delete leaves the tiles just put, mismatched sources refuse
 
 ## Phase 5: Documentation
 

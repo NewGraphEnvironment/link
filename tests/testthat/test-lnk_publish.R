@@ -104,7 +104,7 @@ stub_log <- function(d) {
     x <- jsonlite::fromJSON(l)
     data.frame(op = x$op, key = x$key %||% NA_character_, start = x$start,
                end = x$end, rc = x$rc, inflight = x$inflight %||% NA_integer_,
-               stringsAsFactors = FALSE)
+               type = x$type %||% NA_character_, stringsAsFactors = FALSE)
   }))
 }
 
@@ -247,7 +247,7 @@ test_that("PUBLISH puts every part on the pool and the manifest only after them 
   for (p in c(pub$parts, pub$group_parts)) {
     expect_identical(p$version_id, versions[[paste0("habitat/fwa/v1/", p$key)]], info = p$key)
   }
-  expect_match(r$out, "put 0 new files, 6 parts, 4 of 4 per-group parts \\(2 at once\\)")
+  expect_match(r$out, "put 0 new files, 6 parts, 4 of 4 per-group parts, 0 of 0 tiles \\(2 at once\\)")
   expect_match(r$out, "min in all")
 })
 
@@ -290,4 +290,102 @@ test_that("a put answered with no VersionId stops PUBLISH before the manifest", 
   expect_false(r$status == 0L)
   expect_match(r$out, "G2/part.parquet has no VersionId")
   expect_false(file.exists(file.path(d, "store", "habitat/fwa/v1/manifest.json")))
+})
+
+# ---- Tiles (link#335) --------------------------------------------------------
+
+test_that("tiles from a dirty tree, or from other parts, are refused", {
+  m <- clean_manifest()
+  m$parts <- list(list(config = "default", md5 = "m1"))
+  m$tiles <- list(list(config = "default", key = "tiles/v1/config=default.pmtiles",
+                       sources = list(list(md5 = "m1")),
+                       build = list(link_dirty = FALSE)))
+  expect_identical(.lnk_publish_refusals(m, tempdir()), character(0))
+  m$tiles[[1]]$build$link_dirty <- TRUE
+  expect_identical(.lnk_publish_refusals(m, tempdir()),
+                   "default: tiles built from a dirty link tree")
+  m$tiles[[1]]$build$link_dirty <- NULL
+  expect_identical(.lnk_publish_refusals(m, tempdir()),
+                   "default: tiles built from a dirty link tree")
+  m$tiles[[1]]$build$link_dirty <- FALSE
+  m$tiles[[1]]$sources[[1]]$md5 <- "m0"
+  expect_match(.lnk_publish_refusals(m, tempdir()),
+               "built from other parts than the manifest lists")
+})
+
+# publish_tree() plus a stand-in tiles file for cfgx, built from its parts
+publish_tree_tiles <- function(env = parent.frame()) {
+  root <- publish_tree(env = env)
+  mp <- file.path(root, "manifest.json")
+  m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
+  key <- "tiles/v1/config=cfgx.pmtiles"
+  dir.create(file.path(root, "tiles", "v1"), recursive = TRUE)
+  writeLines("pmtiles stand-in", file.path(root, key))
+  m$tiles <- list(list(
+    config = "cfgx", key = key, bytes = file.size(file.path(root, key)),
+    md5 = unname(tools::md5sum(file.path(root, key))),
+    sources = lapply(m$parts, function(p) list(key = p$key, md5 = p$md5)),
+    build = list(link_dirty = FALSE)))
+  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  root
+}
+
+test_that("PUBLISH puts tiles before the manifest and keeps them from the stale delete", {
+  publish_script()
+  d <- stub_aws(sleep = "0.2")
+  root <- publish_tree_tiles()
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  lg <- stub_log(d)
+  puts <- lg[lg$op == "put-object", ]
+  tl <- puts[puts$key == "habitat/fwa/v1/tiles/v1/config=cfgx.pmtiles", ]
+  man <- puts[puts$key == "habitat/fwa/v1/manifest.json", ]
+  expect_identical(nrow(tl), 1L)
+  expect_identical(tl$type, "application/vnd.pmtiles")
+  expect_gt(man$start, tl$end)
+  expect_match(r$out, "1 of 1 tiles")
+  versions <- jsonlite::fromJSON(file.path(d, "versions.json"))
+  pub <- jsonlite::fromJSON(file.path(d, "store", "habitat/fwa/v1/manifest.json"),
+                            simplifyVector = FALSE)
+  expect_identical(pub$tiles[[1]]$version_id,
+                   versions[["habitat/fwa/v1/tiles/v1/config=cfgx.pmtiles"]])
+
+  # a tiles key the manifest no longer names is stale; unchanged tiles are
+  # not put again, and keep their version from a listing
+  gone <- "habitat/fwa/v1/tiles/v1/config=gone.pmtiles"
+  writeLines("old", file.path(d, "store", gone))
+  v <- jsonlite::fromJSON(file.path(d, "versions.json"))
+  v[[gone]] <- "v9"
+  jsonlite::write_json(v, file.path(d, "versions.json"), auto_unbox = TRUE)
+  unlink(file.path(d, "log.jsonl"))
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  lg <- stub_log(d)
+  expect_false(any(grepl("^habitat/fwa/v1/tiles/", lg$key[lg$op == "put-object"])))
+  expect_true(gone %in% lg$key[lg$op == "delete-object"])
+  expect_false(file.exists(file.path(d, "store", gone)))
+  expect_true(file.exists(file.path(d, "store",
+                                    "habitat/fwa/v1/tiles/v1/config=cfgx.pmtiles")))
+  pub <- jsonlite::fromJSON(file.path(d, "store", "habitat/fwa/v1/manifest.json"),
+                            simplifyVector = FALSE)
+  expect_identical(pub$tiles[[1]]$version_id,
+                   versions[["habitat/fwa/v1/tiles/v1/config=cfgx.pmtiles"]])
+})
+
+test_that("PUBLISH refuses a root that would drop a config's live tiles", {
+  publish_script()
+  d <- stub_aws()
+  root <- publish_tree_tiles()
+  expect_equal(run_publish(root)$status, 0L)
+  mp <- file.path(root, "manifest.json")
+  m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
+  m$tiles <- list()
+  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  unlink(file.path(d, "log.jsonl"))
+  r <- run_publish(root)
+  expect_false(r$status == 0L)
+  expect_match(r$out, "config 'cfgx' drops its tiles")
+  expect_false(any(stub_log(d)$op == "put-object"))
 })

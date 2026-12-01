@@ -37,6 +37,7 @@ rec = {"op": op, "key": key, "start": t0}
 rc = 0
 if op == "put-object":
     body = opt("--body")
+    rec["type"] = opt("--content-type")
     infl = os.path.join(D, "inflight")
     os.makedirs(infl, exist_ok=True)
     mine = os.path.join(infl, str(os.getpid()))

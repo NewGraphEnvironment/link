@@ -95,7 +95,7 @@
 
 #' One newline-delimited GeoJSON feature per segment: as SQL.
 #'
-#' Each feature is the segment's line ([.lnk_segment_lines_sql()]) in WGS84,
+#' Each feature is the segment's line (`.lnk_segment_lines_sql()`) in WGS84,
 #' its contract columns as properties (nulls left out, so a species not
 #' modelled reads absent), and tippecanoe's per-feature `layer` and `minzoom`
 #' from its stream order band. `line_status` and `n_variants` come with each
@@ -195,4 +195,228 @@
   parts <- parts[order(parts$key), c("key", "species", "rows", "md5")]
   rownames(parts) <- NULL
   parts
+}
+
+#' tippecanoe's version, refusing where it is not installed.
+#' @noRd
+.lnk_tippecanoe_version <- function(bin = "tippecanoe") {
+  if (!nzchar(Sys.which(bin))) {
+    stop("lnk_tiles_build() needs tippecanoe (2.17 or later, which writes ",
+         "PMTiles) on the PATH", call. = FALSE)
+  }
+  out <- suppressWarnings(system2(bin, "--version", stdout = TRUE,
+                                  stderr = TRUE))
+  v <- regmatches(out, regexpr("v[0-9]+\\.[0-9]+\\.[0-9]+", out))
+  if (length(v) != 1L) {
+    stop("could not read tippecanoe's version from: ",
+         paste(out, collapse = " "), call. = FALSE)
+  }
+  if (utils::compareVersion(sub("^v", "", v), "2.17.0") < 0) {
+    stop("tippecanoe ", v, " cannot write PMTiles; 2.17 or later is needed",
+         call. = FALSE)
+  }
+  v
+}
+
+#' tippecanoe's arguments for a config's tiles, with relative file names.
+#'
+#' tippecanoe writes its own command line into the file's metadata
+#' (`generator_options`), so the names are relative to the directory it runs
+#' in: an absolute path would put the builder's machine in a published file
+#' and make the same input give different bytes.
+#' @noRd
+.lnk_tippecanoe_args <- function(config, input, output,
+                                 contract = .lnk_tiles_contract()) {
+  # warnings stay on (a tile it had to thin), the progress bar off
+  c("-o", output, "--force", "--read-parallel", "--no-progress-indicator",
+    "-n", contract$layer, "-N", sprintf("link habitat, config %s", config),
+    "-l", contract$layer,
+    "-Z", as.integer(contract$minzoom), "-z", as.integer(contract$maxzoom),
+    unlist(contract$tippecanoe), input)
+}
+
+#' Build a config's habitat tiles from a published export
+#'
+#' Writes one PMTiles file for one config of a habitat export: each segment's
+#' line, cut from its Freshwater Atlas feature, with its segment columns and,
+#' per species, `<species>_access`, `_spawning`, `_rearing`, `_lake_rearing`
+#' and `_wetland_rearing`. The columns, the layer and the zoom a segment
+#' first appears at (by stream order) are link's tiles contract,
+#' `inst/extdata/tiles_habitat_v1.yaml`. The file lands at
+#' `<root>/tiles/v1/config=<config>.pmtiles`, the key a map reads; a change
+#' to the contract moves to a new version's key.
+#'
+#' The tiles are built from the parts the catalog lists for the config, which
+#' [lnk_db_load()] checks by md5 into a scratch table this function creates
+#' and drops; the tiles entry names those parts' md5s, so a reader can tell
+#' whether tiles and parts come from the same build. The database must hold
+#' the Freshwater Atlas stream network
+#' (`whse_basemapping.fwa_stream_networks_sp`). Features are written by
+#' tippecanoe (2.17 or later, on the PATH).
+#'
+#' It refuses a segment whose FWA feature this database lacks, or whose cut
+#' is not one line, and a segment whose segment columns differ between
+#' species, rather than write tiles that leave segments out.
+#'
+#' @param conn A DBI connection to PostgreSQL with the FWA stream network.
+#' @param catalog A catalog from [lnk_catalog()].
+#' @param config The config to tile.
+#' @param root The export's root directory; the file is written under it.
+#' @param table The scratch table the parts are loaded into, `schema.table`.
+#'   It must not exist; it is dropped when the build ends.
+#' @param cache_dir Where downloaded parts are kept (see [lnk_db_load()]).
+#' @return The tiles entry, a list: `config`, `key`, `bytes`, `md5`,
+#'   `features`, `species`, `sources` (each part's `key` and `md5`) and
+#'   `build` (link's version, sha and dirty flag, tippecanoe's version and
+#'   arguments, the contract's version and md5).
+#' @family export
+#' @export
+#' @examples
+#' \dontrun{
+#' conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
+#'                     user = "postgres", password = "postgres")
+#' cat <- lnk_catalog("s3://fresh-bc/habitat/fwa/v1/manifest.json")
+#' entry <- lnk_tiles_build(conn, cat, "default", root = "habitat_v1")
+#' entry$key
+#' #> "tiles/v1/config=default.pmtiles"
+#' }
+lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
+                            cache_dir = tools::R_user_dir("link", "cache")) {
+  stopifnot(inherits(conn, "DBIConnection"), is.data.frame(catalog),
+            is.character(config), length(config) == 1L,
+            is.character(root), length(root) == 1L, nzchar(root))
+  contract_path <- .lnk_tiles_contract_path()
+  ct <- .lnk_tiles_contract(contract_path)
+  tip <- .lnk_tippecanoe_version()
+  key <- .lnk_tiles_key(config, ct)
+  if (is.null(table)) {
+    table <- sprintf("zz_lnk_tiles.seg_%s_%d", tolower(config), Sys.getpid())
+  }
+  .lnk_validate_identifier(table, "table")
+  if (.lnk_table_exists(conn, table)) {
+    stop(table, " exists: lnk_tiles_build() loads into a table of its own ",
+         "and drops it after", call. = FALSE)
+  }
+  on.exit(DBI::dbExecute(conn, sprintf("DROP TABLE IF EXISTS %s",
+                                       .lnk_quote_table(conn, table))),
+          add = TRUE)
+  src <- .lnk_tiles_source_load(conn, catalog, config, table, cache_dir)
+  species <- sort(unique(src$species), method = "radix")
+
+  work <- tempfile("lnk_tiles_")
+  dir.create(work)
+  on.exit(unlink(work, recursive = TRUE), add = TRUE)
+  input <- "features.geojsonseq"
+  output <- basename(key)
+  n <- .lnk_tiles_features_write(
+    conn, .lnk_tiles_features_sql(conn, table, config, species, ct),
+    file.path(work, input))
+  args <- .lnk_tippecanoe_args(config, input, output, ct)
+  owd <- setwd(work)
+  # system2() hands its arguments to the shell as they are: quote each
+  rc <- tryCatch(system2("tippecanoe", shQuote(args)), finally = setwd(owd))
+  if (!identical(as.integer(rc), 0L) ||
+      !file.exists(file.path(work, output))) {
+    stop("tippecanoe failed (exit ", rc, ") on config ", config,
+         call. = FALSE)
+  }
+  dest <- file.path(root, key)
+  dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
+  if (!file.copy(file.path(work, output), dest, overwrite = TRUE)) {
+    stop("could not write ", dest, call. = FALSE)
+  }
+  list(
+    config = config, key = key,
+    bytes = as.numeric(file.size(dest)),
+    md5 = unname(tools::md5sum(dest)),
+    features = n,
+    species = I(species),
+    sources = lapply(seq_len(nrow(src)), function(i) {
+      list(key = src$key[i], md5 = src$md5[i])
+    }),
+    build = list(
+      link_version = as.character(utils::packageVersion("link")),
+      link_sha = .lnk_pkg_git_sha("link"),
+      link_dirty = .lnk_pkg_git_dirty("link"),
+      tippecanoe = tip,
+      tippecanoe_args = I(args),
+      contract_version = as.integer(ct$version),
+      contract_md5 = unname(tools::md5sum(contract_path))
+    )
+  )
+}
+
+#' Tiles whose sources are not their config's parts in this manifest.
+#'
+#' A tiles entry names the md5s of the parts it was built from; it belongs in
+#' a manifest only beside exactly those parts, or a map would draw another
+#' build than the parquet holds.
+#' @param m A manifest as a list.
+#' @return Character, one line per stale tiles entry.
+#' @noRd
+.lnk_manifest_tiles_stale <- function(m) {
+  out <- character(0)
+  for (e in m$tiles) {
+    parts <- Filter(function(p) identical(p$config, e$config), m$parts)
+    have <- sort(vapply(parts, function(p) as.character(p$md5), character(1)),
+                 method = "radix")
+    built <- sort(vapply(e$sources, function(s) as.character(s$md5),
+                         character(1)), method = "radix")
+    if (!identical(have, built)) {
+      out <- c(out, sprintf(
+        "config '%s': %s was built from other parts than the manifest lists",
+        e$config, e$key))
+    }
+  }
+  out
+}
+
+#' Configs whose live tiles a new manifest would drop.
+#' @noRd
+.lnk_manifest_tiles_lost <- function(old, new, configs) {
+  has <- function(m, cf) {
+    any(vapply(m$tiles, function(e) identical(e$config, cf), logical(1)))
+  }
+  lost <- Filter(function(cf) has(old, cf) && !has(new, cf), configs)
+  if (length(lost) == 0L) return(character(0))
+  sprintf("config '%s' drops its tiles (rebuild them: --tiles)", lost)
+}
+
+#' Put configs' tiles entries into a built root's manifest.
+#'
+#' Replaces the entries for the configs given and keeps the others. Each
+#' entry's file must be on disk with its md5, and its sources must be its
+#' config's parts as the manifest lists them now; the manifest is rewritten
+#' atomically.
+#' @noRd
+.lnk_manifest_tiles_set <- function(root, entries) {
+  path <- file.path(root, "manifest.json")
+  m <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+  for (e in entries) {
+    f <- file.path(root, e$key)
+    if (!file.exists(f) || !identical(unname(tools::md5sum(f)), e$md5)) {
+      stop(e$key, " is missing or not the file its entry describes",
+           call. = FALSE)
+    }
+  }
+  cfs <- vapply(entries, function(e) e$config, character(1))
+  keep <- Filter(function(e) !e$config %in% cfs, m$tiles)
+  # through JSON, so the entries read as the kept ones do
+  new <- jsonlite::fromJSON(jsonlite::toJSON(entries, auto_unbox = TRUE,
+                                             digits = NA, null = "null",
+                                             na = "null"),
+                            simplifyVector = FALSE)
+  m$tiles <- c(keep, new)
+  m$tiles <- m$tiles[order(vapply(m$tiles, function(e) e$key, character(1)),
+                           method = "radix")]
+  stale <- .lnk_manifest_tiles_stale(m)
+  if (length(stale) > 0L) stop(paste(stale, collapse = "; "), call. = FALSE)
+  tmp <- tempfile(tmpdir = root, fileext = ".json")
+  jsonlite::write_json(m, tmp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  if (!file.rename(tmp, path)) {
+    unlink(tmp)
+    stop("could not move the manifest into place", call. = FALSE)
+  }
+  invisible(path)
 }
