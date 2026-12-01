@@ -716,6 +716,69 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 }
 
 
+#' The refusals a run's recompute post-condition would raise, before it runs
+#'
+#' The recompute's post-condition (`lnk_wsg_downstream_check()` in error
+#' mode) refuses a group for any of three reasons: a modelled group touching
+#' a line on its downstream paths (the line rule) holds no barrier rows in
+#' the persist schema, or has no FWA streams here (`wsgs_unheld`); a group on
+#' its downstream path has no FWA streams loaded (`wsgs_unloaded`); or a
+#' blocking dam in a downstream group is not persisted as a barrier
+#' (`wsgs_missing`). Before a run spends anything, this runs that same check
+#' in warn mode on each group in `wsgs` against the schema as it stands, and
+#' keeps what the run itself cannot supply: unheld and dam-holding groups
+#' outside the run, every unloaded group, and any group, the run's own
+#' included, with no FWA streams in this database (link#522, link#531). So a group
+#' the schema already holds, with its dams persisted, passes, and an exact
+#' re-run into a populated schema is not refused.
+#'
+#' When the run holds every modelled group, no unheld or dam-holding group
+#' can lie outside it, and the only refusal left is a group with no FWA
+#' streams here; then every group the outlets name is checked for streams
+#' instead of each run group's path (wider, and a fraction of the cost).
+#'
+#' @param wsgs Every group the run models, on every host.
+#' @param check The check to run, for tests.
+#' @return A data frame, one row per run group the post-condition would
+#'   refuse: `wsg`, then `unheld`, `unloaded` and `dams`, each the comma-joined
+#'   groups behind that refusal (empty when none).
+#' @noRd
+.lnk_wsg_run_unread <- function(conn, cfg, loaded, wsgs,
+                                check = lnk_wsg_downstream_check) {
+  wsgs <- unique(toupper(wsgs))
+  none <- data.frame(wsg = character(0), unheld = character(0),
+                     unloaded = character(0), dams = character(0))
+  collapse <- function(x) paste(sort(unique(x)), collapse = ",")
+  modelled <- suppressMessages(lnk_wsg_resolve(cfg, loaded, wsgs = NULL))
+  outlets <- fresh::frs_wsg_outlets()
+  if (length(setdiff(modelled, wsgs)) == 0L) {
+    absent <- .lnk_wsg_fwa_unloaded(conn, unique(outlets$watershed_group_code))
+    if (length(absent) == 0L) return(none)
+    return(data.frame(wsg = wsgs, unheld = "", unloaded = collapse(absent),
+                      dams = ""))
+  }
+  # The run lands its groups' barrier rows, but not their FWA streams: the
+  # check folds a modelled group with no streams here into `wsgs_unheld`, so a
+  # run group with none stays a refusal.
+  run_absent <- .lnk_wsg_fwa_unloaded(conn, wsgs)
+  rows <- lapply(wsgs, function(w) {
+    g <- suppressWarnings(suppressMessages(
+      check(conn, aoi = w, cfg = cfg, loaded = loaded, on_fail = "warn",
+            outlets = outlets)))
+    data.frame(wsg = w,
+               unheld = collapse(c(setdiff(g$wsgs_unheld, wsgs),
+                                   intersect(g$wsgs_unheld, run_absent))),
+               unloaded = collapse(g$wsgs_unloaded),
+               dams = collapse(setdiff(g$wsgs_missing, wsgs)))
+  })
+  out <- do.call(rbind, rows)
+  out <- out[nzchar(out$unheld) | nzchar(out$unloaded) | nzchar(out$dams), ,
+             drop = FALSE]
+  rownames(out) <- NULL
+  if (nrow(out) == 0L) none else out
+}
+
+
 #' The groups among `wsgs` holding no rows in the persist schema's barriers
 #'
 #' A schema without the table holds none for any of them.

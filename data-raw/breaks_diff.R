@@ -17,6 +17,8 @@
 #     observation or a crossing;
 #   - FWA_BASE_SEGMENT: the start of a whole fwa_stream_networks_sp line;
 #   - none: an observation, crossing or habitat endpoint.
+# `data-raw/wsg_run_one.R` keeps the working schema only under
+# LNK_KEEP_WORKING=1 (`study_area_run.sh --keep-working`; link#525).
 # With no working schema (dropped), or one whose streams are another config's
 # build of the group, the MINIMAL / NON_MINIMAL split is skipped and positions
 # are labelled by barrier class alone, as #324's census did.

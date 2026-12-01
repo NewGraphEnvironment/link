@@ -1303,3 +1303,27 @@ test_that("every recomputing mode computes the map, and only the early one waits
   expect_lt(chk, uni)
   expect_lt(uni, rec)
 })
+
+test_that("a failed recompute's summary prints each failed group's failure line", {
+  skip_if_no_finish_lib()
+  conn <- skip_if_no_db()
+  sc <- finish_fixture(conn)
+  w <- finish_world()
+  # BBBB's job fails with the prefixed line; AAAA's dies with none.
+  writeLines(c(
+    "#!/bin/sh", sprintf('echo "$*" >> "%s/rscript_calls"', w),
+    'case "$*" in',
+    '  *wsg_recompute_one*BBBB*) echo "[wsg_recompute_one] BBBB prologue 1 s"',
+    '    echo "[wsg_recompute_one] BBBB FAILED (post-condition): BBBB: 1 group(s) on its lines holding no barrier rows" >&2',
+    '    echo "the full message" >&2; exit 1 ;;',
+    '  *wsg_recompute_one*AAAA*) exit 1 ;;',
+    '  *fanout_judge*) exit 1 ;;',
+    "esac", "exit 0"
+  ), file.path(w, "bin", "Rscript"))
+  r <- run_finish_sh(w, sc, "run_finish AAAA,BBBB ''")
+  expect_equal(r$status, 1L, info = r$out)
+  expect_match(r$out, "recompute incomplete", fixed = TRUE)
+  expect_match(r$out, paste0("    BBBB FAILED (post-condition): BBBB: 1 group(s) on its ",
+                             "lines holding no barrier rows"), fixed = TRUE)
+  expect_match(r$out, "    AAAA: no failure line in ", fixed = TRUE)
+})

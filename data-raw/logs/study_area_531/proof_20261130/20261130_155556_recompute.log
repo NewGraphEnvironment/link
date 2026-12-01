@@ -1,0 +1,74 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] SAHD prologue 0.93 s
+NOTICE:  table "zz_lnk_access_prior_sahd" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sahd" does not exist, skipping
+
+SAHD BLOCKED (link#386) — 9 modelled group(s) touching a line on SAHD's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: BEAV, COAL, DUNE, LFRT, LIAR, LPET, TSEA, ULRD, UPET.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[guard] OVERRIDE accepted, recorded in the run log: link#531 proof: SAHD (grayling only) is in the run to show the compare skip; its line-rule groups are not modelled
+[wsg_recompute_one] SAHD downstream check override in 0.6 s
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] SAHD habitat gate: 2 segments (1.205 km) settled
+[wsg_recompute_one] SAHD recomputed in 0.07 min (persist=fresh_531_proof)
+[1] 0
+[1] 0
+[wsg_recompute_one] TSAY prologue 1.23 s
+NOTICE:  table "zz_lnk_access_prior_tsay" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tsay" does not exist, skipping
+
+[wsg_recompute_one] TSAY downstream check pass in 1.2 s
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] TSAY habitat gate: 906 segments (321.686 km) settled
+[wsg_recompute_one] TSAY recomputed in 0.32 min (persist=fresh_531_proof)
+[1] 0
+[1] 0
+[wsg_recompute_one] KITL prologue 1.24 s
+NOTICE:  table "zz_lnk_access_prior_kitl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kitl" does not exist, skipping
+
+[wsg_recompute_one] KITL downstream check pass in 2.6 s
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] KITL habitat gate: 2581 segments (1286.193 km) settled
+[wsg_recompute_one] KITL recomputed in 0.45 min (persist=fresh_531_proof)

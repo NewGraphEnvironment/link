@@ -5,7 +5,8 @@
 #   Rscript data-raw/crossings_parity.R --wsgs=ADMS,BULK --out=<dir>
 #
 # Link's side is each group's working schema (`working_<wsg>.crossings`, left
-# by `data-raw/wsg_run_one.R`, which keeps its working schema), on the local
+# by `data-raw/wsg_run_one.R` only under LNK_KEEP_WORKING=1, or
+# `study_area_run.sh --keep-working`: link#525), on the local
 # docker fwapg. bcfishpass's side is `bcfishpass.crossings` on the reference
 # database, whose connection comes only from the LNK_REF_PG* variables. Joined
 # on `aggregated_crossings_id`, which both build the same way (a PSCIS id, a

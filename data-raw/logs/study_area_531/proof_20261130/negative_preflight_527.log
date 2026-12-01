@@ -1,0 +1,63 @@
+=== study_area_run 20261130_155535 ===
+  run_uid:      20261130_155535-16222212
+  run_label:    <none>
+  config:       default
+  branch:       531-backlog-move-19-study-area-runs-at-0-95 (cyphers run this ref)
+  persist:      fresh_531_proof
+  cyphers:      <none> (0)
+  workers:      <none> (0; persistent, never burned)
+  log dir:      <repo>/data-raw/logs/study_area_run
+  vintage max:  7 d
+  recompute -j: 4
+  recompute:    early (each group once it and every group it reads have landed; link#374)
+  statement:    30 min per modelling statement (PGOPTIONS, both legs); recompute 10 min (wsg_recompute_one.R)
+  stall:        samples after 10 (or half the bound, if shorter) min on one statement (LNK_STALL_AFTER_MIN, both legs; <TS>_stall_<WSG>.tsv)
+  buckets:      exact (--buckets-exact; each --focal= list as given; the recompute settles access)
+  MODE:         --preflight-only (no spend; writes only its own logs)
+  OVERRIDE:     no pre-run gate record required — link#531 negative preflight on a scratch schema
+=== pre-flight (local; pre-spend) ===
+  ✓ dispatcher fresh provides what the pipeline calls
+  ✓ output tokens: cut-full-top-5 acc-v8 grad-seg q-fwapg 
+  ✓ fwapg_sha 9d1ed83bb53a (exported to all hosts)
+  ✓ fresh_sha a6ef2e89124d (clean)
+  WARN: pre-run gate not cleared (no gate record (fresh_531_proof.log_pretest does not exist)) — proceeding on --pretest-note
+  ✓ bcfp reference pinned at v0.7.15-52-gc9c26cd, built 2026-11-25T04:14:09Z (exported to all hosts)
+    ok   discharge (fwapg) loaded: whse_basemapping.fwa_stream_networks_discharge
+  ✓ discharge (fwapg) loaded on the dispatcher
+    [preflight] primitive vintage (window 7 d) - OK, oldest 0.0 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, statistics: 0, none: 0]
+  ✓ dispatcher primitives within 7 d
+  ✓ pre-flight clean (tunnel-free)
+=== --preflight-only: local gates passed; exiting before spin ===
+=== decisions for this run ===
+  config:       default (alternative: bcfishpass, the parity bundle)
+  persist:      fresh_531_proof (alternative: fresh, which the bcfishpass build writes)
+  focal / closure / species (config x presence):
+  focal KAKC,UPET,TSEA,MUSK,PITR,CHES,SAHD,UTRE,LSAL,SALR,MIDR,LNRS,EUCL,EUCH: 14 kept
+    CO,RB,SK: 1 group (KAKC)
+    GR: 3 groups (UPET,TSEA,SAHD)
+    BT,CH,RB: 5 groups (MUSK,LSAL,SALR,EUCL,EUCH)
+    RB: 2 groups (PITR,LNRS)
+    BT,CH,RB,SK: 2 groups (CHES,MIDR)
+    BT,RB,SK: 1 group (UTRE)
+  primitives:   not reloaded; [preflight] primitive vintage (window 7 d) - OK, oldest 0.0 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, s
+  working:      each working_<wsg> dropped once its log row closes (alternative: --keep-working)
+  line rule: 37 group(s) the run leaves out and fresh_531_proof does not hold are read by 14 run group(s)' downstream checks (3.7 s):
+    missing: BARR,BBAR,BEAV,BLAR,CHIL,CHWK,COAL,COTR,DOGC,DUNE,FRCN,HARR,LCHL,LEUT,LFRA,LFRT,LIAR,LPET,LSTR,LTRE,MFRA,MORK,MSTR,NARC,NECR,SETN,STIR,STUL,STUR,TABR,TAKL,TWAC,UEUT,UFRA,ULRD,UNRS,USTK
+    KAKC reads BARR,LSTR,MSTR,STIR,USTK
+    UPET reads BEAV,COAL,DUNE,LFRT,LIAR,LPET,ULRD
+    TSEA reads BEAV,COAL,DUNE,LFRT,LIAR,LPET,ULRD
+    MUSK reads BBAR,CHWK,COTR,DOGC,FRCN,HARR,LFRA,MFRA,MORK,NARC,SETN,TABR,TWAC,UFRA
+    PITR reads BARR,LSTR,MSTR,STIR,USTK
+    CHES reads BBAR,CHWK,COTR,DOGC,FRCN,HARR,LCHL,LEUT,LFRA,MFRA,MORK,NARC,NECR,SETN,TABR,TWAC,UFRA,UNRS
+    SAHD reads BEAV,COAL,DUNE,LFRT,LIAR,LPET,ULRD
+    UTRE reads BBAR,CHWK,COTR,DOGC,FRCN,HARR,LCHL,LEUT,LFRA,LTRE,MFRA,MORK,NARC,NECR,SETN,STUL,STUR,TABR,TAKL,TWAC,UFRA,UNRS
+    LSAL reads BBAR,CHWK,COTR,DOGC,FRCN,HARR,LFRA,MFRA,MORK,NARC,SETN,STUR,TABR,TWAC,UFRA
+    SALR reads BBAR,CHWK,COTR,DOGC,FRCN,HARR,LFRA,MFRA,MORK,NARC,SETN,TABR,TWAC,UFRA
+    MIDR reads BBAR,CHWK,COTR,DOGC,FRCN,HARR,LCHL,LEUT,LFRA,LTRE,MFRA,MORK,NARC,NECR,SETN,STUL,STUR,TABR,TAKL,TWAC,UFRA,UNRS
+    LNRS reads BBAR,CHIL,CHWK,COTR,DOGC,FRCN,HARR,LCHL,LEUT,LFRA,MFRA,MORK,NARC,NECR,SETN,TABR,TWAC,UEUT,UFRA,UNRS
+    EUCL reads BBAR,BLAR,CHWK,COTR,DOGC,FRCN,HARR,LFRA,MFRA,MORK,NARC,SETN,TABR,TWAC,UFRA
+    EUCH reads BBAR,BLAR,CHIL,CHWK,COTR,DOGC,FRCN,HARR,LCHL,LEUT,LFRA,MFRA,MORK,NARC,NECR,SETN,TABR,TWAC,UFRA,UNRS
+FATAL: the run leaves out groups its recompute's downstream check reads (above).
+  Add them to a --focal= list, run into a schema that holds them, or give the
+  reason with LNK_GUARD_DOWNSTREAM_NOTE="..." (each recompute records it).
+  ✓ redacted host addresses in 1 log file(s)
