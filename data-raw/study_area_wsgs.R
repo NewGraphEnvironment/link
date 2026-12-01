@@ -47,7 +47,10 @@ if (line_added) {
   } else {
     suppressPackageStartupMessages(library(link))
   }
-  suppressPackageStartupMessages({ library(DBI); library(RPostgres) })
+  suppressPackageStartupMessages({
+    library(DBI)
+    library(RPostgres)
+  })
   conn <- DBI::dbConnect(RPostgres::Postgres(), host = "localhost", port = 5432,
                          dbname = "fwapg", user = "postgres", password = "postgres")
   cfg <- lnk_config(args[length(args)])
@@ -55,8 +58,8 @@ if (line_added) {
   loaded <- lnk_load_overrides(cfg)
   closures <- lapply(args[-length(args)], function(x) strsplit(x, ",")[[1]])
   # getFromNamespace, not link:::, so a load_all run calls the source tree's.
-  added <- utils::getFromNamespace(".lnk_wsg_line_added", "link")(
-    conn, cfg, loaded, closures)
+  line_added_fn <- utils::getFromNamespace(".lnk_wsg_line_added", "link")
+  added <- line_added_fn(conn, cfg, loaded, closures)
   DBI::dbDisconnect(conn)
   if (nrow(added) > 0L) {
     utils::write.table(added, stdout(), sep = "\t", quote = FALSE,

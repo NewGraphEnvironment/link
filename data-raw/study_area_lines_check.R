@@ -73,7 +73,8 @@ if (length(added)) {
 }
 
 if (nrow(res) == 0L) {
-  cat(sprintf("  post-condition: every group the %d checked run group(s)' recompute checks read is in the run or held in %s (%.1f s)\n",
+  cat(sprintf(paste0("  post-condition: every group the %d checked run group(s)' ",
+                     "recompute checks read is in the run or held in %s (%.1f s)\n"),
               n_checked, schema, secs))
   quit(status = 0)
 }
