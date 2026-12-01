@@ -26,6 +26,8 @@ files:
   parameters_barrier_rules:
     path: parameters_barrier_rules.csv
     read_as: text
+  parameters_barrier_lifts:
+    path: parameters_barrier_lifts.csv
   parameters_mapping_code_rules:
     path: parameters_mapping_code_rules.csv
     read_as: text
@@ -196,6 +198,11 @@ provenance:
     synced: '2026-11-24'
     checksum: sha256:68b69ca4a3d8ee4790072b5d6db4227c6483795072b320fa0e989e06750e3a27
     shape_checksum: sha256:51707ff384dd6bacd89913ad3170f547275a23fb2bb00cf031f999a52ac57a37
+  parameters_barrier_lifts.csv:
+    source: link (hand-authored; link#520, link#535). Further observation-lift rules per species; not csv-synced
+    synced: '2026-12-01'
+    checksum: sha256:415f059f8609952b17c93d6fcb84f13cb410e14998f65b66b4be83962b71f1e3
+    shape_checksum: sha256:ee4cd351c51dcae48e2d759442d523cc152450e07877c2bed66f7ab42cb83151
   presence_groups.csv:
     source: link (hand-authored; link#292). The species groups lnk_presence() promotes presence by; bcfishpass's wsg_salmon and wsg_ct_dv_rb
     synced: '2026-11-18'
