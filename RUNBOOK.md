@@ -2840,6 +2840,27 @@ post-condition refuses. A deliberate partial build (a scratch set of
 groups) passes the post-condition with a written reason,
 `LNK_GUARD_DOWNSTREAM_NOTE="..."`, recorded as at model time.
 
+**`study_area_run.sh` asks this of the whole run before any spend
+(link#531).** A run that leaves such a group out, into a schema that
+does not hold it, would fail every affected recompute after modelling
+(#527: 14 of 17 groups on an exact list). So after the buckets resolve,
+in either mode and under `--preflight-only`,
+`data-raw/study_area_lines_check.R` (`.lnk_wsg_run_unread()`) runs the
+post-condition’s own check, in warn mode, on each run group against the
+schema as it stands, and keeps what the run cannot supply: line-rule
+groups outside the run holding no barrier rows, groups outside the run
+holding a blocking dam not persisted as a barrier (a held group built
+before a CABD change), and downstream groups with no FWA streams. The
+driver refuses naming them, unless `LNK_GUARD_DOWNSTREAM_NOTE` gives the
+reason the post-condition would accept. It costs about half a second a
+group (7 s for \#527’s 14); a run holding every modelled group checks
+only that every group has FWA streams. Closure mode does not add those
+groups: from FINA, from PARS + BULK and from \#527’s groups the line
+rule applied transitively reaches 192 to 196 of 241 groups
+(`data-raw/logs/study_area_531/closure_line_rule.csv`), so the closure’s
+own half is \#546. Since 0.93.0, then, the closure decides whether the
+recompute’s post-condition passes; before it, it was only a speed knob.
+
 [`lnk_pipeline_run()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_run.md)
 computes accessibility from the **already-persisted** barriers of the
 WSGs downstream. Model a WSG before them and the access query finds no
@@ -3557,6 +3578,35 @@ handles.
   the group fails after a minute, and the run carries on. The banner
   prints a `TEST HOOK:` line whenever the variable is set. Evidence:
   `data-raw/logs/statement_timeout_371/`.
+
+### Working schemas are dropped; `lnk_working_schemas()` lists what is left (link#525)
+
+`wsg_run_one.R` models each group in `working_<wsg>` and passes
+`cleanup_working = FALSE` (#206), so until \#531 every modelled group
+left its working schema behind; with test and scoring schemas they
+filled about 300 GB on 2026-11-26. Now `wsg_run_one.R` drops
+`working_<wsg>` itself once
+[`lnk_pipeline_run()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_run.md)
+returns, which is after the run’s log row closes, so a failed drop (a
+lock, a timeout) warns and cannot leave a persisted group’s row open for
+coverage to read as failed. The drop prints
+`dropped working_<wsg> in <s> s` after the `done in` line, outside the
+clock the pre-run gate reads. `LNK_KEEP_WORKING=1`
+(`study_area_run.sh --keep-working`, on both legs and named in the
+decisions block) keeps it, for `breaks_diff.R` and `crossings_parity.R`,
+which read a group’s working schema after a model.
+`habitat_variants_build.R` keeps its focal schemas itself.
+
+[`lnk_pipeline_run()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_run.md)
+stamps each working schema with a comment,
+`link <version>; created <UTC>; run <run_uid, else label>`, since
+Postgres keeps no creation time for a schema.
+`lnk_working_schemas(conn)` lists link-made schemas (`working*`, `zz*`,
+`lnk_test*`, `test<n>*`, `score<n>_*`, `fresh_<n>_*` by default; never a
+persist schema a shipped config names), largest first, with size and,
+from the stamp or a scratch persist schema’s own `log`, the version,
+time and run that made it. It drops nothing: the operator reads it and
+decides.
 
 ### A stalled statement leaves samples (link#487)
 

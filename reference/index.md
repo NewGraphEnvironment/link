@@ -207,6 +207,9 @@
 - [`lnk_vocabulary_resolve()`](https://newgraphenvironment.github.io/link/reference/lnk_vocabulary_resolve.md)
   : Name a config's output in the vocabulary
 
+- [`lnk_working_schemas()`](https://newgraphenvironment.github.io/link/reference/lnk_working_schemas.md)
+  : List the working and scratch schemas link leaves in a database
+
 - [`lnk_wsg_downstream_check()`](https://newgraphenvironment.github.io/link/reference/lnk_wsg_downstream_check.md)
   : Verify downstream state before modelling a watershed group
 

@@ -245,7 +245,8 @@ Other pipeline:
 [`lnk_pipeline_prepare()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_prepare.md),
 [`lnk_pipeline_setup()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_setup.md),
 [`lnk_pipeline_species()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_species.md),
-[`lnk_presence()`](https://newgraphenvironment.github.io/link/reference/lnk_presence.md)
+[`lnk_presence()`](https://newgraphenvironment.github.io/link/reference/lnk_presence.md),
+[`lnk_working_schemas()`](https://newgraphenvironment.github.io/link/reference/lnk_working_schemas.md)
 
 ## Examples
 
