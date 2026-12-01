@@ -195,8 +195,15 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     live_names <- vapply(live_cfg, function(x) x$config, character(1))
     lost <- .lnk_manifest_regressions(live_m, m, live_names)
     # tiles lines carry their own remedies (#335)
-    lost_tiles <- c(.lnk_manifest_tiles_lost(live_m, m, live_names),
-                    .lnk_manifest_tiles_redefined(live_m, m))
+    tl_lost <- .lnk_manifest_tiles_lost(live_m, m, live_names)
+    lost_tiles <- c(tl_lost, .lnk_manifest_tiles_redefined(live_m, m))
+    # a later contract version's key, which a newer link published: not this
+    # link's to drop, REPLACE or not
+    later <- tl_lost[attr(tl_lost, "later") %||% logical(0)]
+    if (length(later) > 0L) {
+      stop("this root would drop tiles a newer link published: ",
+           paste(later, collapse = "; "), call. = FALSE)
+    }
     if ((length(lost) + length(lost_tiles)) > 0L &&
         !identical(Sys.getenv("LNK_PUBLISH_REPLACE"), "1")) {
       stop("this root would replace what is published: ",

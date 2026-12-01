@@ -90,26 +90,47 @@
   suppressWarnings(as.integer(ifelse(v == key, NA, v)))
 }
 
-#' What to do about a tiles key that is missing: by its version.
+#' What to do about a tiles key that is missing: by its version and where.
 #'
-#' Only this link's contract version is built; an earlier version's key comes
-#' back only from the bucket, and a later one only from the link that built
-#' it.
+#' Only this link's contract version is built. `where = "export"`: the
+#' manifest in a root lists the key and its file is missing or changed, so the
+#' file comes back from the bucket (or a build, at this version). `where =
+#' "publish"`: the local manifest no longer lists a live key, so an earlier
+#' version's key is dropped only past `LNK_PUBLISH_REPLACE=1`, and a later
+#' one, which a newer link built, is not this link's to drop at all (PUBLISH
+#' refuses it even past REPLACE).
 #' @noRd
-.lnk_tiles_key_remedy <- function(config, key) {
+.lnk_tiles_key_remedy <- function(config, key, where = c("publish", "export")) {
+  where <- match.arg(where)
   now <- as.integer(.lnk_tiles_contract()$version)
   v <- .lnk_tiles_key_version(key)
+  build <- sprintf("BUILD --configs naming '%s', with --tiles", config)
   if (identical(v, now)) {
-    sprintf("build them: BUILD --configs naming '%s', with --tiles", config)
+    if (where == "export") {
+      sprintf("build them again: %s; or start from an empty root", build)
+    } else {
+      sprintf("build them: %s", build)
+    }
+  } else if (where == "export") {
+    sprintf(paste("this link builds only v%d: restore the file from the",
+                  "bucket (aws s3 cp of its key, at its version_id where the",
+                  "entry has one), or name '%s' in the export, which drops",
+                  "the key"), now, config)
   } else if (!is.na(v) && v > now) {
-    sprintf(paste("a later contract version's key, built by a newer link:",
-                  "publish from that link"))
+    paste("a later contract version's key, built by a newer link: publish",
+          "from that link (not even LNK_PUBLISH_REPLACE=1 drops it here)")
   } else {
-    sprintf(paste("an earlier contract version's key no build makes now:",
-                  "restore the file from the bucket at the manifest's",
-                  "version_id, or drop it with LNK_PUBLISH_REPLACE=1 if no",
-                  "map reads it"))
+    sprintf(paste("an earlier contract version's key, which this link (v%d)",
+                  "does not build: only LNK_PUBLISH_REPLACE=1 drops it, and",
+                  "a map still reading it would lose it"), now)
   }
+}
+
+#' Whether a tiles key is a later contract version than this link's.
+#' @noRd
+.lnk_tiles_key_later <- function(key) {
+  v <- .lnk_tiles_key_version(key)
+  !is.na(v) & v > as.integer(.lnk_tiles_contract()$version)
 }
 
 #' The columns a tile feature carries for each species.
@@ -491,8 +512,13 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   cf <- sub("\r.*$", "", lost)
   key <- sub("^.*\r", "", lost)
   # BUILD --tiles makes only this contract version's key
-  sprintf("config '%s' drops its tiles %s (%s)", cf, key,
-          mapply(.lnk_tiles_key_remedy, cf, key, USE.NAMES = FALSE))
+  out <- sprintf("config '%s' drops its tiles %s (%s)", cf, key,
+                 mapply(.lnk_tiles_key_remedy, cf, key,
+                        MoreArgs = list(where = "publish"),
+                        USE.NAMES = FALSE))
+  # a later version's key: PUBLISH refuses it even past REPLACE
+  attr(out, "later") <- .lnk_tiles_key_later(key)
+  out
 }
 
 #' Live tiles keys a new manifest would fill under another contract.

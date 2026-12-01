@@ -303,11 +303,12 @@ test_that("tiles from a dirty tree, or from other parts, are refused", {
                                     contract_fingerprint = .lnk_tiles_fingerprint())))
   expect_identical(.lnk_publish_refusals(m, tempdir()), character(0))
   m$tiles[[1]]$build$link_dirty <- TRUE
-  expect_identical(.lnk_publish_refusals(m, tempdir()),
-                   "default: tiles built from a dirty link tree")
+  r <- .lnk_publish_refusals(m, tempdir())
+  expect_length(r, 1L)
+  expect_match(r, "^default: tiles built from a dirty link tree \\(build them again from a clean checkout: BUILD --configs naming 'default', with --tiles\\)$")
   m$tiles[[1]]$build$link_dirty <- NULL
-  expect_identical(.lnk_publish_refusals(m, tempdir()),
-                   "default: tiles built from a dirty link tree")
+  expect_match(.lnk_publish_refusals(m, tempdir()),
+               "^default: tiles built from a dirty link tree")
   m$tiles[[1]]$build$link_dirty <- FALSE
   m$tiles[[1]]$sources[[1]]$md5 <- "m0"
   expect_match(.lnk_publish_refusals(m, tempdir()),
@@ -412,4 +413,29 @@ test_that("PUBLISH refuses to fill a published tiles key under another contract"
   expect_false(r$status == 0L)
   expect_match(r$out, "would be filled under another tiles contract")
   expect_false(any(stub_log(d)$op == "put-object"))
+})
+
+test_that("PUBLISH will not drop a later contract version's tiles, even past REPLACE", {
+  publish_script()
+  d <- stub_aws()
+  root <- publish_tree_tiles()
+  mp <- file.path(root, "manifest.json")
+  m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
+  later <- "tiles/v9/config=cfgx.pmtiles"
+  dir.create(file.path(root, "tiles", "v9"))
+  file.rename(file.path(root, m$tiles[[1]]$key), file.path(root, later))
+  m$tiles[[1]]$key <- later
+  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  expect_equal(run_publish(root)$status, 0L)
+  m$tiles <- list()
+  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  unlink(file.path(d, "log.jsonl"))
+  withr::local_envvar(LNK_PUBLISH_REPLACE = "1")
+  r <- run_publish(root)
+  expect_false(r$status == 0L)
+  expect_match(r$out, "drop tiles a newer link published")
+  expect_false(any(stub_log(d)$op %in% c("put-object", "delete-object")))
+  expect_true(file.exists(file.path(d, "store", "habitat/fwa/v1", later)))
 })

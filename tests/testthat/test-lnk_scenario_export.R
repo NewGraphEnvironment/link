@@ -436,7 +436,7 @@ test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
   expect_length(link:::.lnk_manifest_tiles_lost(old, old, c("a", "b")), 0L)
   got <- link:::.lnk_manifest_tiles_lost(old, list(tiles = list(tb)),
                                          c("a", "b"))
-  expect_equal(got, paste("config 'a' drops its tiles",
+  expect_equal(as.vector(got), paste("config 'a' drops its tiles",
                           "tiles/v1/config=a.pmtiles (build them: BUILD",
                           "--configs naming 'a', with --tiles)"))
   # an earlier version's key does not come back from a build, and the new
@@ -446,7 +446,13 @@ test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
   got <- link:::.lnk_manifest_tiles_lost(list(tiles = list(t0, tb)),
                                          list(tiles = list(ta, tb)), "a")
   expect_match(got, "tiles/v0/config=a.pmtiles \\(an earlier contract version's key")
-  expect_match(got, "restore the file from the bucket")
+  expect_match(got, "only LNK_PUBLISH_REPLACE=1 drops it")
+  expect_false(attr(got, "later"))
+  # in a root's carry-forward the same key comes back from the bucket
+  expect_match(link:::.lnk_tiles_key_remedy("a", t0$key, "export"),
+               "restore the file from the bucket")
+  expect_match(link:::.lnk_tiles_key_remedy("a", ta$key, "export"),
+               "build them again: BUILD --configs naming 'a', with --tiles")
   # a later version's key, published by a newer link, is not this link's to
   # drop: no REPLACE offered
   t9 <- ta
@@ -454,7 +460,7 @@ test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
   got <- link:::.lnk_manifest_tiles_lost(list(tiles = list(t9, tb)),
                                          list(tiles = list(ta, tb)), "a")
   expect_match(got, "a later contract version's key, built by a newer link")
-  expect_no_match(got, "LNK_PUBLISH_REPLACE")
+  expect_true(attr(got, "later"))
   # only the configs asked about
   expect_length(link:::.lnk_manifest_tiles_lost(old, list(tiles = list(tb)),
                                                 "b"), 0L)

@@ -56,8 +56,10 @@
   }
   for (e in m$tiles) {
     if (flag(e$build$link_dirty)) {
-      out <- c(out, sprintf("%s: tiles built from a dirty link tree",
-                            e$config))
+      out <- c(out, sprintf(paste(
+        "%s: tiles built from a dirty link tree (build them again from a",
+        "clean checkout: BUILD --configs naming '%s', with --tiles)"),
+        e$config, e$config))
     }
   }
   out <- c(out, .lnk_manifest_tiles_stale(m),
@@ -103,7 +105,8 @@
          paste(shown, collapse = "\n  "),
          if (length(refusals) > 20L) sprintf("\n  ... and %d more",
                                              length(refusals) - 20L),
-         "\nRe-model them in a dispatch from a clean tree, or set ",
+         "\nRe-model the builds in a dispatch from a clean tree (a tiles ",
+         "line names its own remedy), or set ",
          "LNK_PUBLISH_ALLOW=\"<reason>\", which the manifest records.",
          call. = FALSE)
   }
