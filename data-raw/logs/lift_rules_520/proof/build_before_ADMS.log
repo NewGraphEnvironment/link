@@ -334,6 +334,6 @@ Warning messages:
 Error: recompute failed for ADMS
 In addition: Warning message:
 In system2("Rscript", c(rc, w, config), env = c("LNK_LOAD=loadall",  :
-  running command 'LNK_LOAD=loadall LNK_SCHEMA=fresh_535_before LNK_RUN_UID=link535-before LNK_RUN_LABEL=link479-proof 'Rscript' /Users/airvine/Projects/repo/link-535-frozen/data-raw/wsg_recompute_one.R ADMS default 2>&1' had status 1
+  running command 'LNK_LOAD=loadall LNK_SCHEMA=fresh_535_before LNK_RUN_UID=link535-before LNK_RUN_LABEL=link479-proof 'Rscript' <repos>/link-535-frozen/data-raw/wsg_recompute_one.R ADMS default 2>&1' had status 1
 Execution halted
 exit=1

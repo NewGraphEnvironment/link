@@ -1245,8 +1245,8 @@ There were 50 or more warnings (use warnings() to see the first 50)
 [build] SQAM recompute done
 Warning messages:
 1: In system2("Rscript", c(rc, w, config), env = c("LNK_LOAD=loadall",  :
-  running command 'LNK_LOAD=loadall LNK_SCHEMA=fresh_535_after LNK_RUN_UID=link535-after LNK_RUN_LABEL=link535-proof 'Rscript' /Users/airvine/Projects/repo/link-535-after/data-raw/wsg_recompute_one.R ADMS default 2>&1' had status 1
+  running command 'LNK_LOAD=loadall LNK_SCHEMA=fresh_535_after LNK_RUN_UID=link535-after LNK_RUN_LABEL=link535-proof 'Rscript' <repos>/link-535-after/data-raw/wsg_recompute_one.R ADMS default 2>&1' had status 1
 2: In system2("Rscript", c(rc, w, config), env = c("LNK_LOAD=loadall",  :
-  running command 'LNK_LOAD=loadall LNK_SCHEMA=fresh_535_after LNK_RUN_UID=link535-after LNK_RUN_LABEL=link535-proof 'Rscript' /Users/airvine/Projects/repo/link-535-after/data-raw/wsg_recompute_one.R LNIC default 2>&1' had status 1
+  running command 'LNK_LOAD=loadall LNK_SCHEMA=fresh_535_after LNK_RUN_UID=link535-after LNK_RUN_LABEL=link535-proof 'Rscript' <repos>/link-535-after/data-raw/wsg_recompute_one.R LNIC default 2>&1' had status 1
 [build] all done 2026-12-01 17:52:29 UTC
 exit=0
