@@ -128,7 +128,6 @@
     DBI::dbQuoteLiteral(conn, contract$layer), minzoom,
     paste0("q.", props, collapse = ", "), lines)
 }
-# nolint end: indentation_linter
 
 #' Stream a features query to a newline-delimited GeoJSON file.
 #'
@@ -420,3 +419,4 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   }
   invisible(path)
 }
+# nolint end: indentation_linter
