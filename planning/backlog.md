@@ -89,7 +89,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, and #548, the public read of `habitat/`, which waits on the owner's word after the account's budget and anomaly alerts; #548 and move 12 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #335, #480 and #490, are placed in their moves and singles) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, and #548, the public read of `habitat/`, which waits on the owner's word after the account's budget and anomaly alerts; #548, #335, #490 and move 12 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #335, #480 and #490, are placed in their moves and singles) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -572,7 +572,7 @@ no move until that review exists.
 
 - [ ] Carried by move 23, #535
 
-**Touches:** `inst/extdata/configs/default/parameters_barrier_rules.csv`, a new `inst/extdata/configs/default/parameters_barrier_lifts.csv`, `research/barrier_rules.md`, `inst/extdata/vocabulary.csv`
+**Touches:** `inst/extdata/configs/default/parameters_barrier_rules.csv`, a new `inst/extdata/configs/default/parameters_barrier_lifts.csv`, `research/barrier_rules.md`, `inst/extdata/vocabulary.csv`, `tests/testthat/test-lnk_vocabulary.R`
 
 #341 (what is left open after 0.93.0: which measured crossing rules `default` starts from and their sources,
 unassessed crossings, POTENTIAL, field assessments as a source), #520 (adopt or reject a second BT lift rule:
@@ -665,7 +665,7 @@ move 17 where it can, so its `acc` row does not make the provincial builds stale
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
 - #130: BULK SK's upstream-spawning over-credit, parked as the only outlier; close as an accepted divergence or measure more groups.
 - #332: a desktop GeoPackage of the export; after move 5, with its QGIS consumer.
-- #335: a webmap of published habitat; after the public read of `habitat/` (#548, on the publish track).
+- #335: a webmap of published habitat; in flight on its own branch (2026-12-01), building the tiles now, and a browser reads them once the public read of `habitat/` lands (#548, on the publish track).
 - #52: channel-class break positions against gradient thresholds; research.
 - #21: growing-season degree days as an intrinsic variable; research, its temperature input is outside link.
 - #20: literature and observation evidence for each departure from bcfishpass; knowledge now holds the literature evidence table.
