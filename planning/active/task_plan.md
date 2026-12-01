@@ -178,7 +178,7 @@ Written from the current `planning/backlog.md` by these edits, each checked on a
    internals, closure runs still resolve the outlet closure while the downstream check reads the line rule
    (`.lnk_wsg_line_deps()`), no link-owned observations file exists, and #540's wait on move 19 is met (PR #547);
    the research check (3 files flagged: `study_area_run.md` and `accessible_km_divergence.md` grown past 3,000
-   words, `provincial_parity_2026_05_11.md` a historical record move 24 left as it is); open issues in the
+   words, and the 2026-05-11 parity record, a historical file move 24 left as it is); open issues in the
    knowledge repository on kokanee and on per-stream record sets (`repo:NewGraphEnvironment/knowledge is:open
    kokanee`, `... observations`) · the pass's own issue, #549 · four umbrellas filed for moves 26 to 29
    ```

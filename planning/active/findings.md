@@ -133,3 +133,4 @@ move 17 where it can, so its `acc` row does not make the provincial builds stale
 
 | Error | Resolution |
 |-------|------------|
+| Step 6's public scan (`public_leak_scan`, class `project_repo`) reads a dated research filename such as the 2026-05-11 parity record's as a private project slug; the draft's `**Verified:**` paragraph tripped it | The paragraph names that file in words; the build writes no dated research filename into `planning/backlog.md` or an umbrella body |
