@@ -1,83 +1,57 @@
-# Plan review of the #549 backlog sweep (2026-12-01)
+# Plan review for #551 (move 27, batch 36: #546), 2026-12-01
 
-Blockers raised: 1
-Owner forks: 2
+Blockers raised: 0
+Owner forks: 1
 
-A Plan agent read the plan, the draft file, the six issues, the sweep skill's steps 3 to 8, PR #547's and PR #517's diffs and move 23's parked plan, and ran the backlog parser's `list`, `lanes`, `unplaced`, `free` and `prwaits` on the draft. Each finding below was probed before it was folded or declined.
+A synchronous Plan review of the drafted plan against #551, #546 and the code at d1972cf9. It found 13 findings: 0 Blockers, 1 Assumption, 1 Acceptance, 8 Gaps, 1 Scope, 1 Ordering and 1 list of assumptions. Each finding was probed or read against the code before it was folded in. All 13 are folded into `task_plan.md`.
 
-## Blocker
+The core claim holds. One level of the line rule over the whole closure makes every closure group's post-condition pass. Dams are read only on the group's own drainage path, which lies inside the closure (`R/lnk_wsg_downstream_check.R:548-553, 583`). No group lacks FWA streams on this Mac.
 
-- **B1 (Ordering): the 12–29 clash was left unordered**, against step 4 ("names each pair and which of the two waits") and step 7 ("a `CLASH` pair runs one after the other"). Folded: move 29 waits on 12 by step 4's default; every clash is now ordered in `waits on`.
+## Findings and verdicts
 
-## Gaps
-
-- **G1: batch 35's Touches lacked `CLAUDE.md`** (#545's option 2 edits the Working Conventions), which hid a clash with move 17; move 23's parked plan edits `tests/testthat/test-lnk_vocabulary.R`, which batch 35 names and batch 32 does not. Folded: `CLAUDE.md` added; 17 waits on 26, and move 23 waits on 26 (ranked first; it should land before move 23's release runs the fill), stated as a changed row in the report.
-- **G2: batch 36's Touches lacked what the move it was split from changed.** Probed: `R/lnk_wsg_downstream_check.R`, `R/lnk_downstream.R`, `data-raw/study_area_lines.sh`, `data-raw/study_area_lines_check.R`, `data-raw/wsg_recompute_one.R` exist and are where #546's options reach. Folded, with `research/study_area_run.md`; 17 waits on 27.
-- **G3: batch 37's Touches lacked `R/lnk_observation_records.R`** (the record rule) and the readers if the table feeds the model. Folded: the record rule, the break and access readers, `R/lnk_vocabulary.R`, the overrides README and `RUNBOOK.md`.
-- **G4: batch 38 copied batch 24's Touches; PR #517, the move it cites as its model, changed more.** Folded: `config.yaml`, `dictionary_species_pooling.csv`, the record rule, the species and presence-measure helpers, `test-lnk_config.R`, `test-lnk_vocabulary.R`, `RUNBOOK.md`. New clash 26–29 ordered (29 waits on 26).
-- **G5: the tracks line named only #540 and #548 on the publish track.** Folded: one clause naming #332, #335, #480 and #490 as placed in their moves and singles.
-
-## Assumptions, scope and ordering
-
-- **S1: "the four issues share no files" was wrong** (#542 and #516 share two), and not folding them into move 23 departs from step 3's rule. Folded: the sentence corrected; the departure stated under "Decided at the gate".
-- **R2: the reason for no issue on `provincial_parity_2026_05_11.md` misread the check.** Folded: cites the owner's answer at move 24's gate ("may stay flagged `sections`").
-- **R3 (owner fork): whether that historical file's header lines get an issue.** Written under `## Open decisions`. D2: the research file's header lines stay as they are (b), no issue.
-- **Owner fork: the consolidate issue for a file four words over the limit.** Written under `## Open decisions`.
-- **O1: "lands before move 23's release" was recorded nowhere.** Folded with G1 (23 waits on 26).
-- **O2: Phase 4 ran step 8's commit before `/code-check`.** Folded: `prwaits`/`unwait`, then `/code-check` on the staged file, then the commit and push. Step 6's re-show rule added to Phase 2.
-
-## Acceptance (facts in text to be published)
-
-- **A1: "one level adds 12 to 13" was wrong.** Probed `data-raw/logs/study_area_531/closure_line_rule.csv`: one level is 17, 18 and 44 groups. Folded: "one level 17 to 44".
-- **A2: "base R and digest" was wrong.** Probed: `digest` is called only at `R/lnk_vocabulary.R:328`, in the `acc` spec. Folded: "base R alone".
-- **A3: the recurrence check read 0.98.0 only.** Probed: the 0.99.0 release commit (de0bc02a) did not change `inst/extdata/vocabulary.csv`. Folded into the ranking's line.
-
-## Confirmed, no change
-
-- The placed count: 48 open, 18 batched, 5 umbrellas, 16 singles, 8 on the tracks line, the sweep's own issue; `unplaced` on the draft prints only #549.
-- The two consolidate issues follow step 1; no duplicate is open.
-- No other repository's issue is named as `<repo>#N` in the plan files; the private repository is described, not named.
+1. **Assumption: the proof would drop other work's `working_*` schemas.** Probed: this Mac holds 124 `working_*` schemas. `wsg_run_one.R:248-262` drops `working_<wsg>` unconditionally, and FINA's closure ∪ added touches at least nine of them. Folded: the proof's focal set must touch no existing `working_<wsg>`, or the owner is asked first.
+2. **Acceptance: the proof commands as drafted did not run.** The `--preflight-only` command had no `--focal=`, and the run had no `--pretest-note`. Read: `study_area_run.sh:1747-1762` and the `PRETEST_NOTE` handling. Folded: `--focal=` on every command, `--pretest-note` on the run, the control as a no-spend `--preflight-only` at `origin/main`, explicit assertions, and time estimated before the run.
+3. **Gap: a blanket override would hide real failures of the added groups.** Read: `wsg_recompute_one.R` passes the note as `override=`, and the check returns `override` for any refusal. Folded: added groups get a narrow check that errors when a refusal names a run group and overrides only for groups outside the run, the same rule as `.lnk_wsg_run_unread()`.
+4. **Gap: a notes write before the finish breaks the log row's three states.** Probed: `.lnk_log_recompute_finish()` takes no notes (`R/lnk_log.R:1629`). Folded: it gains `notes =`, written in the same `UPDATE` as `date_end`. `R/lnk_log.R` joins the touched files.
+5. **Gap: the `--line-added` CLI could not feed the driver, and `study_area_wsgs.R` ignores `LNK_SCHEMA`.** Folded: the mode takes per-host closures and prints TSV rows (`wsg`, `added_by`, `host_index`). It sets the schema from `LNK_SCHEMA`, and the driver passes it.
+6. **Gap: other callers of `recompute_one`.** `recompute_parity.sh` and `recompute_sweep.sh` `eval` a copy of `recompute_one` under `set -u`. The early scheduler runs it in a background subshell. `--recompute-only --wsgs=` and the finish hints also call it. Folded: the variables are read with defaults and exported before the scheduler starts, both `--recompute-only` forms read the file, and the hints are updated.
+7. **Gap: "unchecked" was not visible where outputs are read.** Folded: groups are named unchecked by their recorded status, `study_area_verify.sql` gains a NOTE, and added groups are left out of the compare.
+8. **Scope: the variants base's check is the owner's to decide.** #551's body reserves it for the gate, and one level over the focal groups is enough there. Folded: it moved to `## Open decisions` as item 2 (the owner fork counted above). The recommendation is warn mode with one level over the focal groups; the focal re-settle's error mode is kept.
+9. **Gap (load): giving each added group to the first host that named it loads the dispatcher.** Folded: the group goes to the host with the fewest groups among those whose closures name it. Confirmed sound for consolidate, coverage and the early scheduler. `run_wsgs.tsv` keeps its header.
+10. **Gap: the tests could not be written as described.** `.lnk_wsg_line_deps()` hard-codes the FWA table, and `test-study_area_lines.R:61` asserts the exact `Rscript` arguments. Folded: the line-rule lookup is made injectable and the assertion updated. `.lnk_wsg_run_unread()` does not run the check on added groups at all.
+11. **Ordering.** Folded: code is committed before the proof, docs come after the proof, and the member check and owner's answers come before tests.
+12. **Assumptions to state.** Folded under "Decided at the gate": every modelled group persists a barrier row, `wsg_run_one.R` skips with `paused = TRUE`, and the `fwa_absent` fold applies on partial databases.
+13. **Docs the plan missed.** Folded: the `study_area_run.sh` header, help and bucket comment, `research/study_area_run.md` lines 20 and 34, RUNBOOK near line 2362, `data-raw/logs/study_area_531/README.md`, and the `READERS_PATHS` owed note.
 
 ## Files the plan names
 
-planning/backlog.md
-planning/active/task_plan.md
-planning/active/findings.md
-planning/active/progress.md
-research/study_area_run.md
-research/accessible_km_divergence.md
-research/provincial_parity_2026_05_11.md
-research/species_presence.md
-inst/extdata/vocabulary.csv
-data-raw/vocabulary_version_fill.R
-R/lnk_vocabulary.R
-tests/testthat/test-lnk_vocabulary.R
-CLAUDE.md
-R/lnk_wsg_resolve.R
+```
 R/lnk_wsg_downstream_check.R
+R/lnk_wsg_deps.R
+R/lnk_wsg_resolve.R
+R/lnk_log.R
 R/lnk_downstream.R
 data-raw/study_area_wsgs.R
 data-raw/study_area_run.sh
+data-raw/study_area_finish.sh
+data-raw/study_area_recompute.sh
 data-raw/study_area_lines.sh
 data-raw/study_area_lines_check.R
+data-raw/study_area_verify.sql
 data-raw/wsg_recompute_one.R
+data-raw/wsg_run_one.R
+data-raw/recompute_parity.sh
+data-raw/recompute_sweep.sh
+data-raw/recompute_readers.R
 data-raw/habitat_variants_build.R
 data-raw/logs/study_area_531/closure_line_rule.csv
-inst/extdata/configs/default/overrides/observation_exclusions_link.csv
-inst/extdata/configs/default/overrides/README.md
-inst/extdata/configs/default/config.yaml
-R/lnk_observation_records.R
-R/lnk_presence_check.R
-R/lnk_pipeline_prepare.R
-R/lnk_pipeline_access.R
-R/lnk_pipeline_break.R
-R/lnk_pipeline_species.R
-R/lnk_presence_measures.R
+data-raw/logs/study_area_531/README.md
+data-raw/logs/closure_line_546/README.md
+tests/testthat/test-lnk_wsg_downstream_check.R
+tests/testthat/test-study_area_lines.R
+tests/testthat/test-study_area_recompute.R
+tests/testthat/test-study_area_finish.R
 RUNBOOK.md
-tests/testthat/test-lnk_observation_records.R
-tests/testthat/test-lnk_config.R
-inst/extdata/configs/default/species_modelled.csv
-inst/extdata/configs/default/species_pooling.csv
-inst/extdata/configs/dictionary_species_pooling.csv
-inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv
-inst/extdata/configs/default/wsg_species_presence_review.csv
+research/study_area_run.md
+NEWS.md
+```
