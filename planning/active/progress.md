@@ -57,3 +57,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-01 (resume, m4)
+
+- Merged origin/main (0.99.0): only `R/lnk_log.R` (new recompute-failure helpers), `RUNBOOK.md` and `NEWS.md` moved among the plan's files; none changes a phase. The plan stands.
+- Owner's gate answers (#535, 2026-12-01) recorded: 1 (a) with the salmon/steelhead, adult and steelhead-against-rainbow asks; 2 to 6 (a).
+- Phase 1: `count.R` proved on ADMS (34 own, 2 added) and BULK (200, 0); threshold 99 adds 0 and threshold 1 adds 13 in ADMS. Province launched 14:59 UTC at `--jobs=4` from the frozen tree at `153f6154`. The km estimator validated on ADMS (1,225.52 against the build's 1,226.64 km, -0.09 %).
+- Phase 2: bcfishpass's BT rule counts salmon and steelhead records (one, pooled with BT's own, any date, no control).
+- Phase 3: `province.sql` reproduces the planning probe; the protocol (MoE 2011, Table 2, in Zotero) recomputes the stored scores on all but 2 of 11,963 complete assessments read as the province applies it (1,792 read by the text). Research file and #341 body written.
+- Commits: 5bd0406c, 73235661, cf68bf99.
