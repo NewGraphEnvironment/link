@@ -247,7 +247,7 @@ declaring <- function(stem) {
 
 for (stem in c("species_pooling", "species_groups", "species_modelled",
               "presence_groups", "parameters_barrier_rules",
-              "parameters_mapping_code_rules")) {
+              "parameters_mapping_code_rules", "parameters_barrier_lifts")) {
   test_that(sprintf("dictionary_%s has the expected shape", stem), {
     d <- dict_read(stem)
     expect_true(all(c("column", "type", "group", "owner", "consumed_by",
@@ -407,9 +407,10 @@ test_that("every README cell displays as its dictionary cell (cmark-gfm)", {
 })
 
 # -- dictionary_parameters_barrier_lifts (#236) -------------------------------
-# No shipped bundle declares the lifts table (a header-only file would move
-# config_hash for nothing), so the dictionary is held to the reader's column
-# list and to a table the reader accepts, not to a declaring bundle.
+# `default` declares the lifts table since #535 (BT's `salmon` rule), and the
+# loop above holds every declaring bundle's CSV to the dictionary. Here the
+# dictionary is also held to the reader's column list and to a table the
+# reader accepts.
 
 test_that("dictionary_parameters_barrier_lifts matches the reader's columns", {
   d <- dict_read("parameters_barrier_lifts")

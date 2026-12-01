@@ -77,7 +77,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
 | - [x] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | done: https://github.com/NewGraphEnvironment/link/pull/544 | E | — | opus |
-| - [ ] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | open | E | 22, 24, 26 | fable then opus |
+| - [x] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/558 | E | 22, 24, 26 | fable then opus |
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
 | - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | — | fable |
 | - [ ] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | open: start here | H | — | sonnet |
@@ -570,7 +570,7 @@ no move until that review exists.
 
 ### 32. Which crossing and lift rules `default` adopts
 
-- [ ] Carried by move 23, #535
+- [x] Carried by move 23, #535 (merged in https://github.com/NewGraphEnvironment/link/pull/558)
 
 **Touches:** `inst/extdata/configs/default/parameters_barrier_rules.csv`, a new `inst/extdata/configs/default/parameters_barrier_lifts.csv`, `research/barrier_rules.md`, `inst/extdata/vocabulary.csv`, `tests/testthat/test-lnk_vocabulary.R`
 

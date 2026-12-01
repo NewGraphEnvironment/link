@@ -101,6 +101,7 @@ Other export:
 \code{\link{lnk_catalog}()},
 \code{\link{lnk_db_load}()},
 \code{\link{lnk_downstream_files}()},
-\code{\link{lnk_downstream_load}()}
+\code{\link{lnk_downstream_load}()},
+\code{\link{lnk_tiles_build}()}
 }
 \concept{export}

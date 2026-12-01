@@ -3,9 +3,12 @@
 #'
 #' Fetches the parts a catalog lists, checks each one's size and md5 against
 #' the manifest before reading it, and writes their rows to one table, keyed
-#' `(config, species, blue_line_key, downstream_route_measure)`. Join it to
-#' `whse_basemapping.fwa_stream_networks_sp` by `blue_line_key` and measure to
-#' cut each segment's line.
+#' `(config, species, blue_line_key, downstream_route_measure)`. Each row's
+#' line is its FWA feature's geometry between its two measures: join
+#' `whse_basemapping.fwa_stream_networks_sp` by `linear_feature_id` and cut
+#' with `ST_LocateBetween(geom, downstream_route_measure,
+#' upstream_route_measure)`, never by measure equality (a segment's measures
+#' need not equal its feature's).
 #'
 #' The table holds the column contract this link reads. A tree exported
 #' before a column was added to v1 (`access`, link#423) loads with that column

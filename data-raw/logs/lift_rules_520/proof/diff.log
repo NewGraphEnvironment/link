@@ -1,0 +1,48 @@
+[diff] PASS no lift of any species is lost
+[diff] PASS only BT's lifts move
+[diff] PASS BT gains 73 lifts
+[diff] PASS every added evidence row carries lift_rule salmon
+[diff] PASS no evidence row is lost
+  species spawning_m_before spawning_m_after rearing_m_before rearing_m_after
+1      ch             499.0            315.9            416.0             150
+2      cm            1026.7            760.7              0.0               0
+3      co             544.0            461.1            416.0             150
+4      pk             416.0            150.0              0.0               0
+5      sk             333.1            150.0              0.0               0
+6      st             416.0            150.0            931.1             150
+7     wct               0.0              0.0              0.0               0
+8      rb             416.0            150.0            931.1             150
+9      gr               0.0              0.0              0.0               0
+[diff] re-cut lines: 10; other species' accessible km moved on them: ch 0.000, cm 0.000, co 0.000, pk 0.000, sk 0.000, st 0.000, wct 0.000, rb 0.000, gr 0.000
+[diff] PASS on re-cut lines no other species' accessible km moves
+[diff] PASS identical segments: other species' access unchanged (0 differ)
+[diff] PASS identical segments: other species' mapping codes unchanged (0 differ)
+[diff] PASS identical segments: ch habitat unchanged (0 differ)
+[diff] PASS identical segments: cm habitat unchanged (0 differ)
+[diff] PASS identical segments: co habitat unchanged (0 differ)
+[diff] PASS identical segments: pk habitat unchanged (0 differ)
+[diff] PASS identical segments: sk habitat unchanged (0 differ)
+[diff] PASS identical segments: st habitat unchanged (0 differ)
+[diff] PASS identical segments: wct habitat unchanged (0 differ)
+[diff] PASS identical segments: rb habitat unchanged (0 differ)
+[diff] PASS identical segments: gr habitat unchanged (0 differ)
+[diff] identical segments whose BT access moved: 5237
+   wsg accessible_km_before accessible_km_after measured_km estimate_km
+1 ADMS              1226.64             1226.64        0.00      0.0000
+2 COWN              1784.00             1956.96      172.96    172.9647
+3 JERV              1163.97             1497.06      333.09    333.1822
+4 LNIC              1901.04             2211.20      310.16    310.1588
+5 PARK               712.60              843.22      130.62    130.6236
+6 SQAM              1358.15             1484.42      126.27    126.2651
+  diff_pct
+1     0.00
+2     0.00
+3    -0.03
+4     0.00
+5     0.00
+6     0.00
+[diff] PASS BT accessible km gained 1073.10 against the estimate 1073.19 (within 1 %)
+                                                              config_hash n
+1 sha256:ad90cc61be07cb195a018d84cc285e81955f653960afd4beeef45b7cb17a8d56 1
+[diff] PASS log_parameters_barrier_lifts: one row per config_hash
+[diff] all checks pass
