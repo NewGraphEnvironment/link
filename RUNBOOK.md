@@ -1723,8 +1723,10 @@ first appears at, 5 to 14); a change to it is a new version and a new key,
 `tiles/v2/`, never new contents at `v1`'s. What a key holds is defined by
 the YAML and the code together, so its identity is a fingerprint
 (`.lnk_tiles_fingerprint()`): the md5 of the YAML, the feature SQL the
-builder generates and tippecanoe's arguments. The tiles test pins v1's value,
-so an edit to any of them fails until it moves to a new version.
+builder generates and tippecanoe's arguments. Each released version's value
+is held in `.lnk_tiles_fingerprints`; the builder refuses a checkout that
+computes another, carry-forward and PUBLISH compare entries against it, and
+the tiles test fails until an edit moves to a new version.
 
 - **Built from the published parts, not a database's copy.** The builder
   loads the config's parts with `lnk_db_load()` (md5-checked) into a scratch
@@ -1739,6 +1741,8 @@ so an edit to any of them fails until it moves to a new version.
   as newline-delimited GeoJSON built in SQL; tippecanoe (2.17 or later)
   must be on the PATH of the host that builds (owner, 2026-12-01: every
   building host, the cloud image included).
+- **Sources are compared by key and md5**, so the same bytes under another
+  part key (another species) are other parts.
 - **Same input, same bytes.** tippecanoe writes the same file twice from the
   same input, which `build$features_md5` names (the md5 of every feature
   handed to it: the parts' values and this database's FWA lines). Nothing
@@ -1753,7 +1757,10 @@ so an edit to any of them fails until it moves to a new version.
   and `build`: link version, sha, dirty, tippecanoe version and arguments,
   contract version and fingerprint, `features_md5`; `version_id` after
   PUBLISH). The fingerprint and link's sha are read when the build starts,
-  and a build whose checkout or contract moved by its end is refused. An export drops the
+  and a build whose checkout or contract moved by its end is refused. BUILD
+  reads link's sha and dirty flag before its export writes the root (a root
+  inside the checkout would read dirty after) and hands them to the builder,
+  so the tiles record what the parts' `exported_by` records. An export drops the
   tiles of each config it names, file too (they came from the parts it
   replaced),
   and carries the others forward while the file holds its md5, its sources

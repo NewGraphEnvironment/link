@@ -42,13 +42,34 @@
   sprintf("tiles/v%d/config=%s.pmtiles", as.integer(contract$version), config)
 }
 
+#' Each tiles contract version's fingerprint, as released.
+#'
+#' The reference every judge compares against, held here rather than computed
+#' from the running checkout: a checkout whose YAML, feature SQL or tippecanoe
+#' arguments moved computes another fingerprint, and the builder refuses it.
+#' A new contract version adds a row; a row never changes.
+#' @noRd
+.lnk_tiles_fingerprints <- c(`1` = "2df30b283b50cb8195b64802009a05fa")
+
+#' The released fingerprint of a contract's version.
+#' @noRd
+.lnk_tiles_fingerprint_pinned <- function(ct = .lnk_tiles_contract()) {
+  v <- as.character(as.integer(ct$version))
+  if (!v %in% names(.lnk_tiles_fingerprints)) {
+    stop("tiles contract version ", v, " has no released fingerprint in ",
+         ".lnk_tiles_fingerprints", call. = FALSE)
+  }
+  .lnk_tiles_fingerprints[[v]]
+}
+
 #' What a tiles key's contents are defined by: the contract and the code.
 #'
 #' The md5 of the contract YAML's bytes, the feature SQL the builder
 #' generates (for a fixed table, config and two species) and tippecanoe's
 #' arguments. A change to any of them changes what a key holds, so it is a
-#' new contract version; the tiles test pins this value for version 1, and an
-#' entry records the one it was built under (`contract_fingerprint`).
+#' new contract version: `.lnk_tiles_fingerprints` holds each version's
+#' released value, and an entry records the one it was built under
+#' (`contract_fingerprint`).
 #' tippecanoe's version is recorded, not fingerprinted: it changes bytes, not
 #' columns or bands.
 #' @noRd
@@ -287,6 +308,10 @@
 #' @param table The scratch table the parts are loaded into, `schema.table`.
 #'   It must not exist; it is dropped when the build ends.
 #' @param cache_dir Where downloaded parts are kept (see [lnk_db_load()]).
+#' @param link_state `NULL`, or a list of `sha` and `dirty`: link's checkout
+#'   as read by a caller before it wrote anything (the publish driver passes
+#'   the state it read before its export, whose root can sit in the
+#'   checkout). Otherwise read when the build starts.
 #' @return The tiles entry, a list: `config`, `key`, `bytes`, `md5`,
 #'   `features`, `species`, `sources` (each part's `key` and `md5`) and
 #'   `build` (link's version, sha and dirty flag, tippecanoe's version and
@@ -303,7 +328,8 @@
 #' #> "tiles/v1/config=default.pmtiles"
 #' }
 lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
-                            cache_dir = tools::R_user_dir("link", "cache")) {
+                            cache_dir = tools::R_user_dir("link", "cache"),
+                            link_state = NULL) {
   stopifnot(inherits(conn, "DBIConnection"), is.data.frame(catalog),
             is.character(config), length(config) == 1L,
             is.character(root), length(root) == 1L, nzchar(root))
@@ -314,8 +340,21 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   # a province build takes about 30 minutes, and a checkout that moves in
   # between would leave the entry vouching for code that did not build it
   fingerprint <- .lnk_tiles_fingerprint(contract_path)
+  if (!identical(fingerprint, .lnk_tiles_fingerprint_pinned(ct))) {
+    stop("this link's tiles contract v", ct$version, " (its YAML, feature SQL ",
+         "or tippecanoe arguments) is not the one released as v",
+         ct$version, ": a change to what a key holds is a new contract version",
+         call. = FALSE)
+  }
   link_sha <- .lnk_pkg_git_sha("link")
   link_dirty <- .lnk_pkg_git_dirty("link")
+  if (!is.null(link_state)) {
+    if (!identical(link_state$sha, link_sha)) {
+      stop("link's checkout moved between the caller's read and this build",
+           call. = FALSE)
+    }
+    link_dirty <- link_state$dirty
+  }
   key <- .lnk_tiles_key(config, ct)
   if (is.null(table)) {
     table <- sprintf("zz_lnk_tiles.seg_%s_%d", tolower(config), Sys.getpid())
@@ -354,7 +393,6 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
     stop("link's checkout or its tiles contract changed during the build of ",
          config, "'s tiles; build them again", call. = FALSE)
   }
-  link_dirty <- !isFALSE(link_dirty) || !isFALSE(.lnk_pkg_git_dirty("link"))
   dest <- file.path(root, key)
   dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
   if (!file.copy(file.path(work, output), dest, overwrite = TRUE)) {
@@ -394,9 +432,10 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   out <- character(0)
   for (e in m$tiles) {
     parts <- Filter(function(p) identical(p$config, e$config), m$parts)
-    have <- sort(vapply(parts, function(p) as.character(p$md5), character(1)),
+    # by key and md5: a key names the species its part is read as
+    have <- sort(vapply(parts, function(p) paste(p$key, p$md5), character(1)),
                  method = "radix")
-    built <- sort(vapply(e$sources, function(s) as.character(s$md5),
+    built <- sort(vapply(e$sources, function(s) paste(s$key, s$md5),
                          character(1)), method = "radix")
     if (!identical(have, built)) {
       out <- c(out, sprintf(
@@ -422,15 +461,16 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   if (length(lost) == 0L) return(character(0))
   cf <- sub("\r.*$", "", lost)
   key <- sub("^.*\r", "", lost)
-  has_other <- vapply(cf, function(x) {
-    any(vapply(new$tiles, function(e) identical(e$config, x), logical(1)))
-  }, logical(1), USE.NAMES = FALSE)
-  ifelse(has_other,
-         sprintf(paste("config '%s' drops its tiles %s for another key:",
-                       "a map reading it would lose it, so dropping it is",
-                       "LNK_PUBLISH_REPLACE=1's call"), cf, key),
-         sprintf("config '%s' drops its tiles %s (build them: BUILD --tiles)",
-                 cf, key))
+  # BUILD --tiles makes only this contract version's key
+  current <- vapply(cf, function(x) .lnk_tiles_key(x), character(1),
+                    USE.NAMES = FALSE)
+  ifelse(key == current,
+         sprintf(paste("config '%s' drops its tiles %s (build them: BUILD",
+                       "--configs naming '%s', with --tiles)"), cf, key, cf),
+         sprintf(paste("config '%s' drops its tiles %s, an earlier contract",
+                       "version's key no build makes now: a map reading it",
+                       "would lose it, so dropping it is",
+                       "LNK_PUBLISH_REPLACE=1's call"), cf, key))
 }
 
 #' Live tiles keys a new manifest would fill under another contract.
@@ -459,15 +499,15 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
 
 #' Tiles at this contract version's key built under another contract.
 #'
-#' A tiles entry at `tiles/v<n>/` must have been built under this link's
-#' contract fingerprint for version n; one built under an earlier copy of it
+#' A tiles entry at `tiles/v<n>/` must have been built under version n's
+#' released fingerprint (`.lnk_tiles_fingerprints`); one built under an earlier copy of it
 #' (another column, band or argument) would be served at the same key with
 #' other contents. Entries at another version's key are left alone.
 #' @noRd
 .lnk_manifest_tiles_contract_stale <- function(tiles,
                                                path = .lnk_tiles_contract_path()) {
   ct <- .lnk_tiles_contract(path)
-  now <- .lnk_tiles_fingerprint(path)
+  now <- .lnk_tiles_fingerprint_pinned(ct)
   pre <- sprintf("tiles/v%d/", as.integer(ct$version))
   out <- character(0)
   for (e in tiles) {

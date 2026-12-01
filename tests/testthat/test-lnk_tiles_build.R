@@ -30,7 +30,9 @@ test_that("contract v1's fingerprint is pinned: what a v1 key holds does not mov
   # do not update the literal; move to a new contract version (tiles/v2/,
   # inst/extdata/tiles_habitat_v2.yaml) and pin that one.
   expect_equal(as.integer(.lnk_tiles_contract()$version), 1L)
-  expect_identical(.lnk_tiles_fingerprint(), "2df30b283b50cb8195b64802009a05fa")
+  expect_identical(.lnk_tiles_fingerprints[["1"]],
+                   "2df30b283b50cb8195b64802009a05fa")
+  expect_identical(.lnk_tiles_fingerprint(), .lnk_tiles_fingerprint_pinned())
 
   # each input moves it
   ct <- .lnk_tiles_contract()
@@ -162,6 +164,17 @@ test_that("tippecanoe tiles a feature fixture that reads back with its attribute
   p3 <- props[[match("2 0", key)]]
   expect_equal(p3$ch_access, 1L)
   expect_equal(fc$properties$description, "link habitat, config fx")
+})
+
+test_that("the builder refuses a contract that is not the released one", {
+  skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
+  local_mocked_bindings(.lnk_tiles_fingerprint = function(path) "changed")
+  fake <- structure(list(), class = "DBIConnection")
+  expect_error(lnk_tiles_build(fake, data.frame(), "cfg", tempdir()),
+               "not the one released as v1")
+  y <- .lnk_tiles_contract()
+  y$version <- 7L
+  expect_error(.lnk_tiles_fingerprint_pinned(y), "no released fingerprint")
 })
 
 test_that("the builder refuses without tippecanoe", {
@@ -317,4 +330,25 @@ test_that("a build whose checkout moves while it runs is refused (live)", {
   expect_error(lnk_tiles_build(conn, cat, "cfgt", withr::local_tempdir(),
                                cache_dir = withr::local_tempdir()),
                "changed during the build")
+  # a caller's state read before its export must be this checkout's
+  n <- 1L
+  expect_error(lnk_tiles_build(conn, cat, "cfgt", withr::local_tempdir(),
+                               cache_dir = withr::local_tempdir(),
+                               link_state = list(sha = "zzzz", dirty = FALSE)),
+               "moved between the caller's read")
+})
+
+test_that("the entry records the caller's link state, read before its export (live)", {
+  skip_if_not_installed("duckdb")
+  skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
+  conn <- local_fwapg()
+  tr <- local_tiles_tree(conn, n = 4L)
+  cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
+  local_mocked_bindings(.lnk_pkg_git_sha = function(pkg) "aaaa",
+                        .lnk_pkg_git_dirty = function(pkg) TRUE)
+  e <- lnk_tiles_build(conn, cat, "cfgt", withr::local_tempdir(),
+                       cache_dir = withr::local_tempdir(),
+                       link_state = list(sha = "aaaa", dirty = FALSE))
+  expect_false(e$build$link_dirty)
+  expect_equal(e$build$link_sha, "aaaa")
 })

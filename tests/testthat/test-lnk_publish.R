@@ -296,9 +296,9 @@ test_that("a put answered with no VersionId stops PUBLISH before the manifest", 
 
 test_that("tiles from a dirty tree, or from other parts, are refused", {
   m <- clean_manifest()
-  m$parts <- list(list(config = "default", md5 = "m1"))
+  m$parts <- list(list(config = "default", key = "p1", md5 = "m1"))
   m$tiles <- list(list(config = "default", key = "tiles/v1/config=default.pmtiles",
-                       sources = list(list(md5 = "m1")),
+                       sources = list(list(key = "p1", md5 = "m1")),
                        build = list(link_dirty = FALSE,
                                     contract_fingerprint = .lnk_tiles_fingerprint())))
   expect_identical(.lnk_publish_refusals(m, tempdir()), character(0))
@@ -392,6 +392,8 @@ test_that("PUBLISH refuses a root that would drop a config's live tiles", {
   r <- run_publish(root)
   expect_false(r$status == 0L)
   expect_match(r$out, "config 'cfgx' drops its tiles")
+  expect_match(r$out, "build them: BUILD --configs naming 'cfgx', with --tiles")
+  expect_no_match(r$out, "Seed the root")
   expect_false(any(stub_log(d)$op == "put-object"))
 })
 

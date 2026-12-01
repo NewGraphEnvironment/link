@@ -193,14 +193,19 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
                                                          "/manifest.json")),
                                  simplifyVector = FALSE)
     live_names <- vapply(live_cfg, function(x) x$config, character(1))
-    lost <- c(.lnk_manifest_regressions(live_m, m, live_names),
-              .lnk_manifest_tiles_lost(live_m, m, live_names),
-              .lnk_manifest_tiles_redefined(live_m, m))
-    if (length(lost) > 0L && !identical(Sys.getenv("LNK_PUBLISH_REPLACE"),
-                                        "1")) {
+    lost <- .lnk_manifest_regressions(live_m, m, live_names)
+    # tiles lines carry their own remedies (#335)
+    lost_tiles <- c(.lnk_manifest_tiles_lost(live_m, m, live_names),
+                    .lnk_manifest_tiles_redefined(live_m, m))
+    if ((length(lost) + length(lost_tiles)) > 0L &&
+        !identical(Sys.getenv("LNK_PUBLISH_REPLACE"), "1")) {
       stop("this root would replace what is published: ",
-           paste(lost, collapse = "; "), ". Seed the root from the bucket ",
-           "(aws s3 sync) and re-export, or set LNK_PUBLISH_REPLACE=1.",
+           if (length(lost)) paste0(paste(lost, collapse = "; "),
+                                    ". Seed the root from the bucket (aws s3 ",
+                                    "sync) and re-export"),
+           if (length(lost) && length(lost_tiles)) ". Tiles: ",
+           if (length(lost_tiles)) paste(lost_tiles, collapse = "; "),
+           ". LNK_PUBLISH_REPLACE=1 publishes past all of these.",
            call. = FALSE)
     }
   }
@@ -389,6 +394,10 @@ conn <- lnk_db_conn(
   password = Sys.getenv("LNK_EXPORT_PASSWORD", "postgres"))
 
 t0 <- Sys.time()
+# link's checkout as the export reads it, before the root is written (a root
+# inside the checkout would read dirty afterwards); the tiles record the same
+link_state <- list(sha = .lnk_pkg_git_sha("link"),
+                   dirty = .lnk_pkg_git_dirty("link"))
 stamp("BUILD ", paste(names(configs), configs, sep = ":", collapse = ","),
       " -> ", root)
 lnk_scenario_export(conn, configs, root, wsgs = split_csv(opt("wsgs")),
@@ -400,7 +409,7 @@ if ("--tiles" %in% commandArgs(trailingOnly = TRUE)) {
   cat_built <- lnk_catalog(file.path(root, "manifest.json"))
   tiles <- lapply(unique(names(configs)), function(cf) {
     t1 <- Sys.time()
-    e <- lnk_tiles_build(conn, cat_built, cf, root)
+    e <- lnk_tiles_build(conn, cat_built, cf, root, link_state = link_state)
     stamp(sprintf("tiles %s: %d segments, %.1f MB in %.1f min", e$key,
                   as.integer(e$features), e$bytes / 1e6,
                   as.numeric(difftime(Sys.time(), t1, units = "mins"))))
