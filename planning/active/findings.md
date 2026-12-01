@@ -134,6 +134,19 @@ ST's `parameters_fresh` row lists CH;CM;CO;PK;SK;ST, threshold 2, floor 1990-01-
 
 `lnk_barrier_overrides()` tests every row of `natural_barriers` (all four gradient classes and falls) for every rule of every species, with no presence test, and persist keeps a lift wherever the group holds a natural barrier within 1 m. So "lifts the candidate adds for BT" counts 15 % and 20 % positions, which never block BT, and groups where BT is not marked present (88 of the presence copy's 246 rows, before the overlay). `lift_rules_236/candidate_default.csv`'s counts are of that kind.
 
+## What the build found (2026-12-01, m4, local fwapg)
+
+### bcfishpass's BT rule counts salmon and steelhead records (Phase 2)
+
+`smnorris/bcfishpass@3bd2824`, `model/01_access/sql/model_access_bt.sql`: a BT barrier (gradient 25 % or 30 %, falls, subsurface flow) is dropped where any one record of BT, CH, CM, CO, PK, SK or ST sits upstream (`fwa_upstream(..., false, 20)`, `n_obs >= 1`, no date floor, no control), or where user habitat classification for any of those species sits upstream (200 m tolerance). Its comment: "any features passable by salmon/steelhead should also be passable by BT". The `bcfishpass` bundle's BT row reproduces it (BT;CH;CO;SK;PK;CM;ST, threshold 1, floor 1900-01-01, control not applied). So #520's source holds: bcfishpass counts salmon and steelhead toward BT. The candidate differs from it in three ways: it does not pool salmon records with BT's own toward one count, it needs two, and it applies the control and the 1990 floor, as `default`'s salmon rules do.
+
+### The province's scores are its protocol, read two ways the 2011 text does not say (Phase 3)
+
+`data-raw/logs/barrier_rules_535/protocol.sql`, `protocol.out`. Source: BC Ministry of Environment (2011), *Field assessment for determining fish passage status of closed bottom structures*, section 3.2.4 and Table 2 (in the Zotero library, `moe2011Fieldassessment`). Recomputing the five component scores from the measurements:
+- By the document's text (a bound such as "1-3 %" inclusive, full embedment at over 30 cm **or** over 20 % of the diameter): 1,792 of the 11,963 assessments with every measurement get a different final score (15 %). Every difference is at a class bound (slope exactly 3 %: 1,217; outlet drop exactly 30 cm: 355; length exactly 30 m: 157; width ratio exactly 1.3: 36) or embedment (239 with one of 30 cm and 20 % but not both).
+- By the view's reading (each bound goes to the higher class; full embedment needs **both** 30 cm and 20 %): 2 of 11,963 differ (0.02 %). The final score is the sum of the five component scores wherever all five are stored (11,971 of 12,949); 978 lack one component and still carry a final score.
+- The plan's stop ("more than 1 % disagree") is read as not met: the two readings are named, apply uniformly, and are the province's implementation of its own table, so the result is the protocol as the province applies it. Recorded here and in `research/barrier_rules.md`, so a later rule written on the measurements uses the province's bounds, not the text's.
+
 ## Errors Encountered
 
 | Error | Resolution |

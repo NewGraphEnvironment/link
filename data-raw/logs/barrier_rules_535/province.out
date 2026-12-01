@@ -1,0 +1,54 @@
+== 0. The PSCIS load this reads
+ host | n_rows |       loaded_at        |           content_md5            |              notes              
+------+--------+------------------------+----------------------------------+---------------------------------
+ m4   |  19905 | 2026-11-30 15:40:36+00 | 23b82a50aa0c7beb1b1db5c6151bc9fd | bcdata bc2pg; no version handle
+(1 row)
+
+ assessments | crossings 
+-------------+-----------
+       19905 |     19905
+(1 row)
+
+== 1. Original and current result, by structure, with the final score range
+ original  |  current  | type  |   n   | n_scored | score_min | score_max 
+-----------+-----------+-------+-------+----------+-----------+-----------
+ BARRIER   | BARRIER   | CBS   | 10330 |    10330 |      20.0 |      42.0
+ PASSABLE  | PASSABLE  | OBS   |  5320 |        0 |           |          
+ POTENTIAL | POTENTIAL | CBS   |  1667 |     1667 |      15.0 |      19.0
+ UNKNOWN   | UNKNOWN   | OTHER |  1438 |        0 |           |          
+ PASSABLE  | PASSABLE  | CBS   |   865 |      865 |       0.0 |      14.0
+ UNKNOWN   | UNKNOWN   | CBS   |   195 |        0 |           |          
+ BARRIER   | PASSABLE  | CBS   |    81 |       81 |      21.0 |      39.0
+ POTENTIAL | PASSABLE  | CBS   |     5 |        5 |      16.0 |      19.0
+ UNKNOWN   | PASSABLE  | CBS   |     4 |        1 |      34.0 |      34.0
+(9 rows)
+
+== 2. Scored assessments whose original result is outside its score class
+ barrier_result_code | final_score | current_barrier_result_code | count 
+---------------------+-------------+-----------------------------+-------
+ UNKNOWN             |        34.0 | PASSABLE                    |     1
+(1 row)
+
+== 3. Which measurements are present
+ outlet_drop | culvert_slope | length | width_ratio | neither | neither_in_set 
+-------------+---------------+--------+-------------+---------+----------------
+       13603 |         13509 |  16319 |       12712 |    6227 |             12
+(1 row)
+
+== 4. Remediated or re-assessed: current result differs from original
+ differs | scored_15_plus_now_passable 
+---------+-----------------------------
+      90 |                          87
+(1 row)
+
+== 5. Decision 2 rule sets against today's set (current BARRIER or POTENTIAL)
+       rule_set        | in_set | leave | join_ 
+-----------------------+--------+-------+-------
+ today                 |  11997 |     0 |     0
+ (b) score >= 20       |  10330 |  1667 |     0
+ (c) measured in place |   2609 |  9429 |    41
+ (d) measured added    |  12038 |     0 |    41
+ (c) leave: BARRIER    |   7772 |     0 |     0
+ (c) leave: POTENTIAL  |   1657 |     0 |     0
+(6 rows)
+
