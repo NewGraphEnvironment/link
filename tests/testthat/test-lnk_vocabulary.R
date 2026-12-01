@@ -112,17 +112,20 @@ test_that("a fill with no next leaves the file byte-identical (#523)", {
   expect_identical(link:::.lnk_vocabulary_fill(f, "9.9.9"), 0L)
   expect_identical(unname(tools::md5sum(f)), unname(before))
   # The shipped table with a `next` in each column, filled, keeps every
-  # other cell.
+  # other cell. A branch carrying its own `next` rows (a token in flight)
+  # adds to the count, so it is counted, not assumed.
   w <- lnk_vocabulary_read()
   live <- which(is.na(w$retired))[1]
   w$retired[live] <- "next"
   w$introduced[nrow(w)] <- "next"
+  n_next <- sum(w$retired %in% "next") + sum(w$introduced %in% "next")
+  expect_gte(n_next, 2L)
   g <- withr::local_tempfile(fileext = ".csv")
   utils::write.csv(w, g, row.names = FALSE, na = "", fileEncoding = "UTF-8")
-  expect_identical(link:::.lnk_vocabulary_fill(g, "9.9.9"), 2L)
+  expect_identical(link:::.lnk_vocabulary_fill(g, "9.9.9"), as.integer(n_next))
   want <- w
-  want$retired[live] <- "9.9.9"
-  want$introduced[nrow(w)] <- "9.9.9"
+  want$retired[want$retired %in% "next"] <- "9.9.9"
+  want$introduced[want$introduced %in% "next"] <- "9.9.9"
   expect_identical(link:::.lnk_vocabulary_read_path(g), want)
 })
 
@@ -264,11 +267,11 @@ test_that("the vocabulary only grows against the default branch", {
 test_that("each shipped config resolves to its tokens", {
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default")),
-    c(cut = "cut-full-top-5", acc = "acc-v8", grad = "grad-seg",
+    c(cut = "cut-full-top-5", acc = "acc-v9", grad = "grad-seg",
       flow = "q-fwapg"))
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default_tuned")),
-    c(cut = "cut-full-top-5", acc = "acc-v8", grad = "grad-seg",
+    c(cut = "cut-full-top-5", acc = "acc-v9", grad = "grad-seg",
       flow = "q-wet-fill"))
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("bcfishpass")),

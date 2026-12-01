@@ -757,7 +757,9 @@ refuses a destination that has not been migrated. The reader refuses a duplicate
 named `own`, an unknown species, `barrier_kinds` other than `natural` and, under
 `observation_record_date: lift_floor`, a rule whose listed species' floors differ from its own;
 it is reached from the record rule, so the vocabulary refuses before a run opens. The run log
-snapshots further rules (`log_parameters_barrier_lifts`); the `acc` spec digests them.
+snapshots further rules (`log_parameters_barrier_lifts`); the `acc` spec digests them. `default` declares one (link#535, `acc-v9`): BT rule `salmon`, two or more salmon records
+(CH, CM, CO, PK, SK; steelhead left out) since 1990, control applied, inherited by
+`default_tuned`, `default_parent` and `default_minimal`; `bcfishpass` declares none.
 
 **One holder per position, and controls by position (link#386).** A gradient barrier is found
 by every group scanning its line (`streams_blk`: every line with a non-6010 segment in the
@@ -1724,7 +1726,7 @@ versions a manifest lists, owner 2026-11-29); discharge from wet's `discharge.fw
 | Species residence (resident/anadromous/spawn-only) | `configs/<name>/dimensions.csv` → `residence`, and `rear_no_fw = yes` for spawn-only (#189) → `.lnk_species_residence()` → `.lnk_mapping_code_persist(cfg =)`. The exported `lnk_mapping_code()` / `lnk_pipeline_mapping_code()` read it through `cfg` (#512); a bundle with no `residence` column, or a call with no `cfg`, keeps the sets coded before (CH, CM, CO, PK, SK, ST anadromous) | which mc_barrier flavor + spawn-only token1 of every persisted mapping code (model and recompute) |
 | The mapping code's barrier token | `configs/<name>/parameters_mapping_code_rules.csv` (#197), else `inst/extdata/parameters_mapping_code_rules.csv` → `.lnk_mc_rules()` → `lnk_pipeline_mapping_code()` | token 2 of every mapping code (§4) |
 | Which crossings are human-made barriers | `configs/<name>/parameters_barrier_rules.csv` (#341) → `.lnk_barrier_rules_apply()` → `crossings.barrier_rule_id` | the anthropogenic, PSCIS and dam barrier sets and unify's anthropogenic rows (§2a); never access |
-| Further observation-lift rules per species | `configs/<name>/parameters_barrier_lifts.csv` (#236; no shipped bundle declares one) → `.lnk_lift_rules()` | lifts beside each species' own `parameters_fresh` rule (§5, "Several lift rules per species") |
+| Further observation-lift rules per species | `configs/<name>/parameters_barrier_lifts.csv` (#236; `default` declares BT's `salmon` rule, #535) → `.lnk_lift_rules()` | lifts beside each species' own `parameters_fresh` rule (§5, "Several lift rules per species") |
 | Dam / anthropogenic blocking of a species | **nowhere** — a barrier rule's `outcome` accepts only `barrier` | `blocks_species` (§2a). The split piece of #479 adds `blocks` rows. |
 | Which fish records count, as which species, from which date (the record rule) | `configs/<name>/species_pooling.csv` (aliases and pooling) + `pipeline: observation_record_date:` + `parameters_fresh.csv` → `observation_date_min` (#470) → `.lnk_observation_species_map()` | the observation cuts, code 2 and the lifts' records (§7, "The record rule"); the presence check and measures read its aliases |
 | Which rules species run | `configs/<name>/species_modelled.csv` (#432) → `lnk_config()` → `cfg$species` / `cfg$species_paused` | everything species-keyed: gradient breaks, classify, access, mapping code (§7, "Pausing a species") |
