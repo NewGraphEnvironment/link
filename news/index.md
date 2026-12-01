@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.100.0
 
 - **`default` lifts a bull trout barrier where two or more salmon
   records since 1990 sit upstream; the province’s crossing result stays
