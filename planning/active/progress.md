@@ -57,3 +57,10 @@ mandate; the merge stays with me.
 - BULK and MORR from it (`lines_check.*`): 470,492 rows, all `ok`, length within 2.6e-10 m of `length_metre`; 9,195 rows past their feature's upstream measure by at most 9.1e-13 m cut to one line.
 - `.lnk_tiles_source_load()` returns the config's part md5s; `lnk_db_load()`'s roxygen and #332's body name the `linear_feature_id` join.
 - Drafted ahead of Phase 2: the tiles contract YAML and the pivot / features SQL it exercises.
+
+## Phase 2, 2026-12-01
+
+- Spike on BULK+MORR and the province from the scratch table (`data-raw/logs/tiles_335/`, its README): province 5,457,601 segments, GeoJSONSeq 5.0 min / 6.6 GB, tippecanoe 12.6 min, PMTiles 1,460 MB; at z14 60 segments missing against 131 under one tile unit; largest tile 304 KB (z6), nothing thinned.
+- tippecanoe is deterministic from one input when the output name is the same; it writes its command line into the metadata, so the builder runs it with relative names.
+- Found: `system2()` does not quote arguments (the `-N` description split), and tippecanoe skips a missing input file with only a warning.
+- Verdict: the drafted contract (zooms 5 to 14, stream-order bands z5 to z12, no dropping options) stands.

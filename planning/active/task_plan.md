@@ -37,11 +37,11 @@ Mechanism that follows from 5, decided here: features go to tippecanoe as newlin
 
 ## Phase 2: Province feasibility spike, before any API
 
-- [ ] Ad hoc (a script under `data-raw/logs/tiles_335/`, nothing wired): `default`'s tiles for BULK and MORR, then the province, from the scratch table: GeoJSONSeq built in SQL (species pivoted wide, `tippecanoe.minzoom` per feature by stream order band), then `tippecanoe --read-parallel -o <f>.pmtiles`
-- [ ] Record minutes, file size (against `put-object`'s 5 GB single-put limit), the largest tile per zoom, and whether tippecanoe dropped features to stay under its tile limits, detected by counting, not by its messages
-- [ ] Read back at max zoom with `tippecanoe-decode`: distinct `(blue_line_key, downstream_route_measure)` pairs equal the rows, less the segments shorter than one tile unit at that zoom, counted and reported
-- [ ] Whether tippecanoe writes the same bytes from the same input twice (decides whether PUBLISH can skip unchanged tiles by ETag)
-- [ ] Verdict in the log's README: the zoom range, the bands, the tippecanoe options
+- [x] Ad hoc (a script under `data-raw/logs/tiles_335/`, nothing wired): `default`'s tiles for BULK and MORR, then the province, from the scratch table: GeoJSONSeq built in SQL (species pivoted wide, `tippecanoe.minzoom` per feature by stream order band), then `tippecanoe --read-parallel -o <f>.pmtiles`
+- [x] Record minutes, file size (against `put-object`'s 5 GB single-put limit), the largest tile per zoom, and whether tippecanoe dropped features to stay under its tile limits, detected by counting, not by its messages
+- [x] Read back at max zoom with `tippecanoe-decode`: distinct `(blue_line_key, downstream_route_measure)` pairs equal the rows, less the segments shorter than one tile unit at that zoom, counted and reported
+- [x] Whether tippecanoe writes the same bytes from the same input twice (decides whether PUBLISH can skip unchanged tiles by ETag)
+- [x] Verdict in the log's README: the zoom range, the bands, the tippecanoe options
 
 ## Phase 3: The tile builder
 

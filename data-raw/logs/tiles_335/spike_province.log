@@ -1,0 +1,8 @@
+start 2026-12-01T16:30:31Z
+habitat,: No such file or directory
+config: No such file or directory
+default: No such file or directory
+                              Merging string pool           Merging vertices              Merging nodes                 Merging index                 5457601 features, 973441148 bytes of geometry and attributes, 153664788 bytes of string pool, 0 bytes of vertices, 0 bytes of nodes
+
+province features=5457601 species=BT,CH,CM,CO,GR,PK,SK,ST,WCT write_min=5.0 tippecanoe_min=12.6 geojsonseq_mb=6617 pmtiles_mb=1460.2
+exit 0 2026-12-01T16:48:14Z
