@@ -565,3 +565,94 @@ test_that("a mixed-floor lift rule refuses before a run opens; bcfishpass still 
   # bcfishpass's BT rule mixes floors without lift_floor, and resolves
   expect_no_error(lnk_vocabulary_resolve(lnk_config("bcfishpass")))
 })
+
+# The release fill sources one file and installs nothing (#545).
+fill_script <- function() {
+  d <- testthat::test_path("..", "..", "data-raw", "vocabulary_version_fill.R")
+  testthat::skip_if_not(file.exists(d), "data-raw/vocabulary_version_fill.R absent")
+  normalizePath(d)
+}
+
+fill_repo <- function(script_text = NULL, version = "9.9.9", tag = FALSE,
+                      news_head = NULL, env = parent.frame()) {
+  src <- testthat::test_path("..", "..", "R", "lnk_vocabulary.R")
+  testthat::skip_if_not(file.exists(src), "R/lnk_vocabulary.R absent")
+  testthat::skip_if(Sys.which("git") == "" || Sys.which("Rscript") == "",
+                    "git or Rscript absent")
+  d <- withr::local_tempdir(.local_envir = env)
+  dir.create(file.path(d, "R"))
+  dir.create(file.path(d, "inst", "extdata"), recursive = TRUE)
+  file.copy(src, file.path(d, "R", "lnk_vocabulary.R"))
+  writeLines(c("Package: link", paste("Version:", version)),
+             file.path(d, "DESCRIPTION"))
+  writeLines(c(paste("#", "link", news_head %||% version), "", "- x"),
+             file.path(d, "NEWS.md"))
+  writeLines(c(vocab_header,
+               '"a-1","cut","d","s","0.1.0",',
+               '"a-2","cut","d","s","next",',
+               '"a-0","cut","d","s","0.0.1","next"'),
+             file.path(d, "inst", "extdata", "vocabulary.csv"), useBytes = TRUE)
+  system2("git", c("-C", shQuote(d), "init", "-q"))
+  if (tag) {
+    system2("git", c("-C", shQuote(d), "add", "."))
+    system2("git", c("-C", shQuote(d), "-c", "user.name=t", "-c",
+                     "user.email=t@t", "commit", "-q", "-m", "x"))
+    system2("git", c("-C", shQuote(d), "tag", paste0("v", version)))
+  }
+  d
+}
+
+fill_run <- function(d, version = "9.9.9", loaded = NULL) {
+  script <- fill_script()
+  prof <- withr::local_tempfile(fileext = ".R", .local_envir = parent.frame())
+  hook <- paste0("reg.finalizer(globalenv(), function(e) ",
+                 "writeLines(loadedNamespaces(), '%s'), onexit = TRUE)")
+  writeLines(sprintf(hook, loaded %||% tempfile()), prof)
+  withr::local_dir(d)
+  withr::local_envvar(c(R_PROFILE_USER = prof))
+  out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                                  c(shQuote(script), version),
+                                  stdout = TRUE, stderr = TRUE))
+  list(out = out, status = attr(out, "status") %||% 0L)
+}
+
+test_that("the fill script sources one file and loads no package (#545)", {
+  txt <- readLines(fill_script())
+  code <- txt[!grepl("^\\s*#", txt)]
+  expect_false(any(grepl("load_all|pkgload|library\\(|requireNamespace",
+                         code)))
+  expect_true(any(grepl("lnk_vocabulary\\.R", code)))
+})
+
+test_that("the fill script fills next with no non-base namespace loaded (#545)", {
+  d <- fill_repo()
+  path <- file.path(d, "inst", "extdata", "vocabulary.csv")
+  ns <- withr::local_tempfile()
+  r <- fill_run(d, loaded = ns)
+  expect_identical(r$status, 0L, info = paste(r$out, collapse = "\n"))
+  expect_true(any(grepl("FILLED 2 9.9.9", r$out)))
+  expect_identical(readLines(path),
+                   c(vocab_header,
+                     '"a-1","cut","d","s","0.1.0",',
+                     '"a-2","cut","d","s","9.9.9",',
+                     '"a-0","cut","d","s","0.0.1","9.9.9"'))
+  base_ns <- c("base", "utils", "methods", "stats", "graphics", "grDevices",
+               "datasets", "compiler", "tools")
+  expect_identical(setdiff(readLines(ns), base_ns), character(0))
+})
+
+test_that("the fill script still refuses what it refused (#545)", {
+  cases <- list(
+    notbumped = function(e) fill_repo(version = "9.9.8", env = e),
+    news = function(e) fill_repo(news_head = "9.9.8", env = e),
+    tagged = function(e) fill_repo(tag = TRUE, env = e)
+  )
+  for (nm in names(cases)) {
+    d <- cases[[nm]](environment())
+    path <- file.path(d, "inst", "extdata", "vocabulary.csv")
+    before <- unname(tools::md5sum(path))
+    r <- fill_run(d, "9.9.9")
+    expect_gt(r$status, 0L, label = nm)
+    expect_identical(unname(tools::md5sum(path)), before, info = nm)
+  }
+})

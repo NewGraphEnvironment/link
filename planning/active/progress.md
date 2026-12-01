@@ -48,3 +48,7 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1-3, 2026-12-01
+- Completed: tests (static, end to end, three refusals; fail against main's script), script sources R/lnk_vocabulary.R, CLAUDE.md/RUNBOOK/NEWS words.
+- Next: /code-check branch, archive, PR.

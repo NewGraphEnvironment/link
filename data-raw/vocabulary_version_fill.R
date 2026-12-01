@@ -17,8 +17,10 @@
 # and a NEWS without a development heading both still name a tagged release.
 # The tag check reads local tags, so fetch them first. Prints
 # `FILLED <n> <version>` (n may be 0) and exits non-zero on any refusal. The
-# work is `.lnk_vocabulary_fill()` (R/lnk_vocabulary.R), loaded from the
-# source tree.
+# work is `.lnk_vocabulary_fill()` (R/lnk_vocabulary.R), which this script
+# loads with source() of that one file: base R and utils only, so the release
+# host needs git and R and no installed dependency (no load_all(), so no
+# Imports floor), link#545.
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 1L) {
@@ -51,7 +53,7 @@ if (length(tags) > 0L) {
        call. = FALSE)
 }
 
-pkgload::load_all(quiet = TRUE)
+source(file.path("R", "lnk_vocabulary.R"), local = TRUE)
 path <- file.path("inst", "extdata", "vocabulary.csv")
 n <- .lnk_vocabulary_fill(path, version)
 v <- .lnk_vocabulary_read_path(path)
