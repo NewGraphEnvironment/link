@@ -74,9 +74,9 @@ Mechanism that follows from 5, decided here: features go to tippecanoe as newlin
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: Phase 1's per-row length reconciliation; Phase 2's province read-back by distinct segment keys, with the expected loss of sub-unit segments counted, and its numbers committed; Phase 3's fixture read-back through `tippecanoe-decode` with attributes compared row by row; Phase 4's carry-forward and regression tests in the export suite and the order and stale-delete tests on the stub `aws`. CI has no Postgres (`local_fwapg()` skips on CI), so every guard has a DB-free test where it can. `devtools::test()`, `devtools::check()` and `lintr` per file against `origin/main` before the PR. Bump: minor (a new export).

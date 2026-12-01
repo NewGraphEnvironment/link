@@ -75,3 +75,8 @@ mandate; the merge stays with me.
 ## Phase 5, 2026-12-01
 
 - RUNBOOK §6d: the tree, "The tiles" (key, contract, source, build record, carry-forward, refusals, readers, Standard-IA), stale delete covers four prefixes, "Not yet" names #548 and loses the webmap. NEWS under the development heading; CLAUDE.md status block. `data-raw/pretest_inputs.csv` maps the two new R files and the contract `none`.
+
+## Validation, 2026-12-01
+
+- `devtools::test()` at the final code: 0 failed, 7,317 passed. `devtools::check()`: 0 errors, 0 warnings, 4 notes, none from this branch (timestamps, top-level files, `setNames` / `getFromNamespace` globals, `lnk_rollup_wsg.Rd` widths). lintr: no new lint in the R files; test-file indentation lints match the files' existing style.
+- `/code-check branch`: 5 rounds, ended on an enumeration (`review-round1.md` to `review-round5.md`, `review-enumeration.md`, `review-verdict.md`). Round 1: the tiles tokens covered only the parts, and loss was judged by config. Round 2 (inside round 1's fix): the contract was judged against the running YAML only; remedies wrong; state read late. Fixed with a contract fingerprint over YAML, SQL and arguments. Round 3 (inside round 2's): the pin lived only in a test; made it a package constant. Round 4: Rd not regenerated; remedies wrong for other versions. Round 5: remedies wrong for where they print; a later version's key droppable under REPLACE. Each fix has a test that goes red when it is removed.
