@@ -22,9 +22,18 @@ Mechanism, decided while planning (2026-11-30, the planning session); none of th
 - **#341's "Target shape" text** (a rule that blocks a species; conditions on segment attributes and time) moves into `research/barrier_rules.md` as what is not built, naming #201 and #83, when the PR closes #341.
 - **Notes name no number from another repository;** a gate or rule decided elsewhere is named in words.
 
-## Open decisions
+### Owner's answers (#535's body, "Answered at the plan gate, 2026-12-01")
 
-Each has a recommendation, first. The coordinator's plan gate puts them to the owner.
+- **1 (a): the second BT rule is decided after the count.** The owner adds: we need to know whether the counting records are salmon or steelhead, and whether the steelhead are adults; and whether steelhead can be told from rainbow trout in these records needs exploring, as it seems unreliable. Phase 2 gains steps for each. The adopt-or-reject answer itself is asked once Phase 2 has its numbers.
+- **2 (a):** keep the province's result as the one crossing rule; no file under `inst/extdata/` changes for crossings; the PR closes #341 on the write-up.
+- **3 (a):** unassessed crossings keep their modelled type.
+- **4 (a):** POTENTIAL stays a status.
+- **5 (a):** field assessments split into their own issue, from the draft at the end of this file, filed once the owner has read the draft (listed as owed if not by the PR).
+- **6 (a):** upgrade crate to 0.22.0 on this host before the build's test run.
+
+The options as they were put:
+
+
 
 **1. The second BT lift rule (#520): when is it decided?**
 - (a) **After the count (recommended; it is what the umbrella says).** Phases 1 and 2 measure it province-wide and read the records under each added lift. The build then writes the numbers and its recommendation into #520's body and under this heading, and carries on with Phase 3. If the answer is not in #535's body by the end of Phase 3, it parks (Phase 3's last step). The owner may instead give a condition now ("adopt unless …"), which the build applies without stopping.
@@ -88,6 +97,9 @@ Purpose: #520's second ask, and the decision put to the owner with numbers. *The
 - [ ] Read bcfishpass's BT access SQL at the pinned commit (`smnorris/bcfishpass@3bd2824`, `model/01_access/sql/model_access_bt.sql`) and write what it counts toward BT. If it does not count salmon and steelhead records, say so under decision 1: the rule's source is then the owner's to name.
 - [ ] `added_lifts_records.csv`, for the count-2 lifts: the holding group, the stream's name, the barrier's kind and class, and each counting record's model species, the code it was filed under (`species_code_recorded`), year and source (a join to `bcfishobs.observations` on `observation_key`). Then, per lift: whether any bull trout or char record of any kind sits upstream in the raw `bcfishobs.observations` (BT, DV, `BT/DV`, excluded records, records in groups not marking BT); which of steelhead and the salmon species are marked present where the water opens; and whether a salmon species' own rule, whose list has no ST, also lifts the position.
 - [ ] Split the count-2 lifts by barrier kind (gradient class, falls) and by record count (exactly two, three or more), because a two-record lift over a falls is the case the first presence review does not count.
+- [ ] Owner's ask (decision 1): salmon or steelhead. Split the count-2 lifts by what their counting records are: two or more salmon records (the lift holds without steelhead), or resting on steelhead (fewer than two salmon records). Per lift, the counts of each.
+- [ ] Owner's ask: are the steelhead adults. For every steelhead record counting toward a count-2 lift, its `life_stage` and `activity` and the code it was filed under (`ST`, `SST`, `WST`); how many carry no life stage. Then the lifts that rest on steelhead split by whether two or more of their steelhead records are adults (or spawning), with "unknown" its own class.
+- [ ] Owner's ask: can steelhead be told from rainbow trout in these records. Explore, not settle: per lift resting on steelhead, RB records at the same site or waterbody and upstream; the steelhead records' sources and survey methods (a juvenile caught by electrofishing is not distinguishable in hand from a rainbow); the known misidentifications in `observation_exclusions.csv` (`data_error` steelhead rows that the bundle excludes as likely rainbow). Province-wide context: the life stage mix of steelhead records against rainbow trout records. Written up in `research/barrier_rules.md` as what the records can and cannot say, beside the recommendation.
 - [ ] `research/barrier_rules.md`, "Several lift rules per species", revised in place: the three province-wide counts and the km replace the eleven-group one; the header's `Verified`, `Issues` and `Produced by` updated.
 - [ ] Unless decision 1 was answered (b) or (c): edit #520's body to carry the counts, the read and the build's recommendation, and write the same under "Open decisions". Go on to Phase 3 without waiting.
 
