@@ -461,6 +461,11 @@ test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
                                          list(tiles = list(ta, tb)), "a")
   expect_match(got, "a later contract version's key, built by a newer link")
   expect_true(attr(got, "later"))
+  # in a root's carry-forward, a later key comes back from the bucket or the
+  # newer link, never by naming the config (which PUBLISH would then refuse)
+  r9 <- link:::.lnk_tiles_key_remedy("a", t9$key, "export")
+  expect_match(r9, "restore the file from the bucket")
+  expect_no_match(r9, "name 'a' in the export")
   # only the configs asked about
   expect_length(link:::.lnk_manifest_tiles_lost(old, list(tiles = list(tb)),
                                                 "b"), 0L)

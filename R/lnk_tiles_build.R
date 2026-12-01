@@ -111,6 +111,11 @@
     } else {
       sprintf("build them: %s", build)
     }
+  } else if (where == "export" && !is.na(v) && v > now) {
+    sprintf(paste("a later contract version's key, which this link (v%d)",
+                  "does not build: restore the file from the bucket (aws s3",
+                  "cp of its key), or build it with the newer link that made",
+                  "it"), now)
   } else if (where == "export") {
     sprintf(paste("this link builds only v%d: restore the file from the",
                   "bucket (aws s3 cp of its key, at its version_id where the",
