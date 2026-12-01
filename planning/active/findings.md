@@ -22,3 +22,9 @@ Relates to #308.
 - sf is in link's `Suggests`, not `Imports`.
 - The consumer is the whole-Wedzin Kwa webmap (QWC2 on QGIS Server, in the infrastructure repository), held to a measured response budget; its whole-view render of one theme is over budget, routed to the infrastructure repository's PMTiles publication issue. Tuned chinook habitat goes on that map last.
 - fresh-bc's bucket-wide `transition-to-standard-ia` rule moves current objects of 128 KB and up to Standard-IA after 30 days (RUNBOOK §6d), which bills a retrieval fee per read.
+
+## Resume, 2026-12-01
+
+- The owner answered the five forks in the issue body (1a, 2a, 3a, 4a, 5b: tippecanoe). tippecanoe v2.79.0 installed on m1 by Homebrew (it ships `tile-join` and `tippecanoe-decode`).
+- m1's shared R library holds fresh 0.56.0 and main's floor is 0.57.0, so `load_all()` refuses there. This work runs with fresh v0.57.0 (`cc56d676`) installed alone into a scratch library (`R_LIBS=~/Projects/repo/.rlib-fresh057`); the shared library is left for other sessions.
+- Since the park, main moved only `CLAUDE.md`, `DESCRIPTION`, `NEWS.md` and `RUNBOOK.md` among the plan's files (#531, 0.99.0); all are Phase 5's, merged without conflict.
