@@ -70,7 +70,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 10 | #478 | 14, 15: snapping, habitat upstream of each crossing (6 issues) | done: https://github.com/NewGraphEnvironment/link/pull/518 | C | 3 | opus |
 | - [x] 11 | #479 | 16: what blocks access at a barrier (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/521 | C | 3, 10, 16 | fable then opus |
 | - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | **waiting** on knowledge#139's decision of which method sets link's flow numbers | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
-| - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14 | opus |
+| - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
 | - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
@@ -82,8 +82,8 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | — | fable |
 | - [ ] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | open: start here | H | — | sonnet |
 | - [ ] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | open | C | — | opus |
-| - [ ] 28 | #552 | 37: a link-owned table of fish observations (1 issue) | open | E | 23, 26 | fable then opus |
-| - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records | E | 12, 23, 26, 28 | opus |
+| - [ ] 28 | #552 | 37: a link-owned table of fish observations (1 issue) | open | E | 23, 26, 27 | fable then opus |
+| - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records (knowledge#304) | E | 12, 23, 26, 27, 28 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -616,7 +616,7 @@ lands before move 23's release, which runs the fill if move 23 writes a vocabula
 
 - [ ] Carried by move 27, #551
 
-**Touches:** `R/lnk_wsg_resolve.R`, `R/lnk_wsg_downstream_check.R`, `R/lnk_downstream.R`, `data-raw/study_area_wsgs.R`, `data-raw/study_area_run.sh`, `data-raw/study_area_lines.sh`, `data-raw/study_area_lines_check.R`, `data-raw/wsg_recompute_one.R`, `data-raw/habitat_variants_build.R`, `research/study_area_run.md`
+**Touches:** `R/lnk_wsg_resolve.R`, `R/lnk_wsg_downstream_check.R`, `R/lnk_downstream.R`, `data-raw/study_area_wsgs.R`, `data-raw/study_area_run.sh`, `data-raw/study_area_lines.sh`, `data-raw/study_area_lines_check.R`, `data-raw/wsg_recompute_one.R`, `data-raw/habitat_variants_build.R`, `research/study_area_run.md`, `RUNBOOK.md`
 
 #546 (a closure run resolves the outlet closure, while the recompute's downstream check reads every group the
 line rule names, so a closure run into a schema that lacks them needs `LNK_GUARD_DOWNSTREAM_NOTE`; the
@@ -624,13 +624,13 @@ transitive line rule reaches 192 to 196 of 241 groups, one level 17 to 44). Spli
 a move of its own. Gate: #546's three options (one level, with the override reason written for the added
 groups and their outputs marked unchecked; the added groups' barriers loaded from a published export at 0.93.0
 or later; a walk limited to what the focal groups' paths reach, not measured); the variants base's error-mode
-check on groups whose lines depend on each other. One small closure run into an empty schema proves it. Moves 12 and 17 wait on it (the variants build; the study-area research file).
+check on groups whose lines depend on each other. One small closure run into an empty schema proves it. Moves 12, 17 and 28 wait on it (the variants build; the study-area research file; `RUNBOOK.md`).
 
 ### 37. A link-owned table of fish observations
 
 - [ ] Carried by move 28, #552
 
-**Touches:** a new `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/overrides/README.md`, `inst/extdata/configs/default/config.yaml`, `R/lnk_observation_records.R`, `R/lnk_presence_check.R`, `R/lnk_pipeline_prepare.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_access.R`, `R/lnk_vocabulary.R`, `tests/testthat/test-lnk_observation_records.R`, `tests/testthat/test-lnk_vocabulary.R`, `RUNBOOK.md`, `research/species_presence.md`, `inst/extdata/vocabulary.csv`
+**Touches:** a new `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/overrides/README.md`, `inst/extdata/configs/default/config.yaml`, `R/lnk_observation_records.R`, `R/lnk_presence_check.R`, `R/lnk_pipeline_prepare.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_access.R`, `R/lnk_vocabulary.R`, `data-raw/snapshot_bcfp.sh`, `tests/testthat/test-lnk_observation_records.R`, `tests/testthat/test-lnk_vocabulary.R`, `RUNBOOK.md`, `research/species_presence.md`, `inst/extdata/vocabulary.csv`
 
 #542 (records the provincial database does not hold, our own surveys, colleagues' data and the literature,
 count in link the way bcfishobs records do, each with its source; link can take a record out today, never add
@@ -640,7 +640,7 @@ what it feeds (the presence check only, or also the breaks, code 2 and the lifts
 and place come from the owner. The knowledge repository is building per-stream record sets from the literature
 and from our own eDNA beside the Province's observations (an open-issue search for "observations" there): the
 plan decides whether this table reads them or they read it. Waits on move 23, which writes
-`inst/extdata/vocabulary.csv`, and move 26, which edits the token pins' test.
+`inst/extdata/vocabulary.csv`, move 26, which edits the token pins' test, and move 27 (`RUNBOOK.md`); moves 12, 15 (`data-raw/snapshot_bcfp.sh`, a dataset loaded beside bcfishobs) and 29 wait on it.
 
 ### 38. Kokanee back in `default`
 
@@ -650,7 +650,7 @@ plan decides whether this table reads them or they read it. Waits on move 23, wh
 
 #516 (source kokanee's presence column, decide its 138 review rows, model KO again: a new `acc` row). It waits
 on the knowledge repository's literature review telling kokanee from sockeye records (owner, 2026-11-29, at move
-22's gate), whose answers settle the four questions in #516's body. It also waits on moves 12, 23, 26 and 28, which edit its files. Gate: those four questions. It lands before
+22's gate), whose answers settle the four questions in #516's body. It also waits on moves 12, 23, 26, 27 and 28, which edit its files. Gate: those four questions. It lands before
 move 17 where it can, so its `acc` row does not make the provincial builds stale.
 
 ## Singles
@@ -665,7 +665,7 @@ move 17 where it can, so its `acc` row does not make the provincial builds stale
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
 - #130: BULK SK's upstream-spawning over-credit, parked as the only outlier; close as an accepted divergence or measure more groups.
 - #332: a desktop GeoPackage of the export; after move 5, with its QGIS consumer.
-- #335: a webmap of published habitat; in flight on its own branch (2026-12-01), building the tiles now, and a browser reads them once the public read of `habitat/` lands (#548, on the publish track).
+- #335: a webmap of published habitat; claimed on its own branch (2026-12-01), its plan parked at the plan gate; it builds the tiles, and a browser reads them once the public read of `habitat/` lands (#548, on the publish track).
 - #52: channel-class break positions against gradient thresholds; research.
 - #21: growing-season degree days as an intrinsic variable; research, its temperature input is outside link.
 - #20: literature and observation evidence for each departure from bcfishpass; knowledge now holds the literature evidence table.

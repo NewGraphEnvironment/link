@@ -23,6 +23,10 @@ No plan gate ran in the pane: a coordinator dispatched this park (the coordinato
 
 ## The report
 
+### Changed after the go, by the code-check rounds
+
+The report below is what the owner read at the gate. The three code-check rounds (`review-round1.md` to `review-round3.md`) changed it after the go, and `planning/backlog.md` and the issue bodies are the record: #335's single (claimed, its plan parked); batch 32's Touches gains `tests/testthat/test-lnk_vocabulary.R` (clash 23–26, so move 23 waits on 26 by a lane, not by hand); batch 36's gains `RUNBOOK.md` (clashes 27–28 and 27–29: 28 and 29 wait on 27); batch 37's gains `tests/testthat/test-lnk_vocabulary.R` and `data-raw/snapshot_bcfp.sh` (clashes 26–28 and 15–28: 28 waits on 26, and move 15, waiting on crate, waits on 28); move 29's wait names knowledge#304; the tracks line lists #335 and #490 among the `track:wedzin-webmap` carriers; move 23's release runs the fill only if it writes a vocabulary row ("may be the next"), and since move 23's build was under way, #535's body carries the order (an "Owed at the release" line and the wait in its header). Bodies edited after filing: #535, #550, #551, #552, #553, #554.
+
 ### Proposed closures
 
 None.
