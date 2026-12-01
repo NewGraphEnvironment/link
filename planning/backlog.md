@@ -82,7 +82,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | — | fable |
 | - [ ] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | open: start here | H | — | sonnet |
 | - [ ] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | open | C | — | opus |
-| - [ ] 28 | #552 | 37: a link-owned table of fish observations (1 issue) | open | E | 23 | fable then opus |
+| - [ ] 28 | #552 | 37: a link-owned table of fish observations (1 issue) | open | E | 23, 26 | fable then opus |
 | - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records | E | 12, 23, 26, 28 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 
@@ -135,7 +135,7 @@ built and knowledge#120 reads it.
 | 32 | #535 | which crossing and lift rules `default` adopts: #341, #520 | 2 | the values and their sources; adopt or reject the second BT rule | — | one `acc` row, one write-up in `research/barrier_rules.md` |
 | 33 | #536 | the research files: #508, #509 | 2 | none | — | one pass over `research/` |
 | 34 | #537 | dams and barrier ingredients: #201, #83 | 2 | the owner's read of #479's draft | — | one issue replaces both before any code |
-| 35 | #550 | the vocabulary fill without the Imports floors: #545 | 1 | — | likely | it runs at every token release; move 23's is the next, and waits on it |
+| 35 | #550 | the vocabulary fill without the Imports floors: #545 | 1 | — | likely | it runs at every token release; move 23's may be the next, and waits on it |
 | 36 | #551 | closure runs model the groups the line rule reads: #546 | 1 | #546's option; the variants base's order | — | one small closure run into an empty schema proves it |
 | 37 | #552 | a link-owned table of fish observations: #542 | 1 | its shape and columns; what it feeds; how a source is cited; the first row's date and place | — | one new bundle file and its reader, before any row is added |
 | 38 | #553 | kokanee back in `default`: #516 | 1 | #516's four questions, answered from the literature review | — | one record rule, one overlay, one `acc` row, as rainbow trout's return was |
@@ -610,7 +610,7 @@ bcfishpass.
 reach `.lnk_vocabulary_fill()` and `.lnk_vocabulary_read_path()`, which use base R alone, so on a host with
 a dependency below DESCRIPTION's `Imports:` floors it stops after the release has bumped DESCRIPTION and NEWS).
 No owner gate: sourcing `R/lnk_vocabulary.R` alone, or a convention line, is a mechanism the plan decides. It
-lands before move 23's release, the next to run the fill: move 23 waits on it.
+lands before move 23's release, which runs the fill if move 23 writes a vocabulary row: move 23 waits on it, and #535's body says so, since its build was under way when this pass wrote the wait.
 
 ### 36. Closure runs model the groups the line rule reads
 
@@ -630,7 +630,7 @@ check on groups whose lines depend on each other. One small closure run into an 
 
 - [ ] Carried by move 28, #552
 
-**Touches:** a new `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/overrides/README.md`, `inst/extdata/configs/default/config.yaml`, `R/lnk_observation_records.R`, `R/lnk_presence_check.R`, `R/lnk_pipeline_prepare.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_access.R`, `R/lnk_vocabulary.R`, `tests/testthat/test-lnk_observation_records.R`, `RUNBOOK.md`, `research/species_presence.md`, `inst/extdata/vocabulary.csv`
+**Touches:** a new `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/overrides/README.md`, `inst/extdata/configs/default/config.yaml`, `R/lnk_observation_records.R`, `R/lnk_presence_check.R`, `R/lnk_pipeline_prepare.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_access.R`, `R/lnk_vocabulary.R`, `tests/testthat/test-lnk_observation_records.R`, `tests/testthat/test-lnk_vocabulary.R`, `RUNBOOK.md`, `research/species_presence.md`, `inst/extdata/vocabulary.csv`
 
 #542 (records the provincial database does not hold, our own surveys, colleagues' data and the literature,
 count in link the way bcfishobs records do, each with its source; link can take a record out today, never add
@@ -640,7 +640,7 @@ what it feeds (the presence check only, or also the breaks, code 2 and the lifts
 and place come from the owner. The knowledge repository is building per-stream record sets from the literature
 and from our own eDNA beside the Province's observations (an open-issue search for "observations" there): the
 plan decides whether this table reads them or they read it. Waits on move 23, which writes
-`inst/extdata/vocabulary.csv`.
+`inst/extdata/vocabulary.csv`, and move 26, which edits the token pins' test.
 
 ### 38. Kokanee back in `default`
 

@@ -14,7 +14,7 @@ No plan gate ran in the pane: a coordinator dispatched this park (the coordinato
 - **New moves go after move 25 in the Moves table,** the order to take them; move 26 reads `open: start here`.
 - **Every new lane clash is ordered in `waits on`** (Plan review, B1): a waiting move behind a free one, the open move first where both are open, and a top-three move ahead of an older open one. Move 29 waits on 12 by the default (29 is not in the top three).
 - **`research/provincial_parity_2026_05_11.md` gets no consolidate issue.** The owner answered at move 24's plan gate (2026-11-29): it "may stay flagged `sections`" (`planning/archive/2026-11-issue-536-research-files/task_plan.md`, answers). It is HISTORICAL and not revised.
-- **Nothing is folded into move 23 (#535)**, though #542 and #516 share `inst/extdata/vocabulary.csv` with it, against step 3's "joins the open move whose batches touch its files": move 23's plan is parked and its members are gated, and each move only appends a row to that file. A departure the go approves.
+- **Nothing is folded into move 23 (#535)**, though #542 and #516 share `inst/extdata/vocabulary.csv` with it, against step 3's "joins the open move whose batches touch its files": move 23's build is under way on its own branch and its members are gated, and each move only appends a row to that file. A departure the go approves.
 - **No closures are proposed.** Every unplaced issue has an ask still open. #2 and #20 (literature stores, the evidence table: the knowledge repository holds both now) stay singles, as the last two passes kept them; they close only on the owner's word.
 
 - **Owner's answers at the plan gate (issue #549, "Answered at the plan gate, 2026-12-01"):**
@@ -29,7 +29,7 @@ None.
 
 ### The moves and their batches
 
-Four new moves, each one batch of one issue: the four issues share no build-and-verify cost (#542 and #516 share files, ordered below), so folding any two would only make one wait on the other's gate. Move 23 (#535), the one open move whose release runs the vocabulary fill, is already planned and parked on its own branch, so nothing is folded into it.
+Four new moves, each one batch of one issue: the four issues share no build-and-verify cost (#542 and #516 share files, ordered below), so folding any two would only make one wait on the other's gate. Move 23 (#535), the one open move whose release runs the vocabulary fill, is already planned, its build under way on its own branch, so nothing is folded into it.
 
 | move | batch | issue | gate | model, and the rubric clause |
 |---|---|---|---|---|
@@ -73,7 +73,7 @@ Three existing rows change `waits on`:
 
 - move 12 gains 27 and 28 (`3, 11, 16, 22, 23, 24, 27, 28`);
 - move 17 gains 26 and 27 (`3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27`);
-- **move 23 (#535, in flight, its plan parked) gains 26** (`22, 24, 26`): move 26 is ranked first, its fix should land before move 23's release runs the fill, and move 23's parked plan edits `tests/testthat/test-lnk_vocabulary.R`, which batch 35 edits too. Until move 26 merges, `free` no longer offers move 23.
+- **move 23 (#535, in flight; its build was under way on its own branch when this pass committed, so #535's body carries the order) gains 26** (`22, 24, 26`): move 26 is ranked first, its fix should land before move 23's release runs the fill, and move 23's plan edits `tests/testthat/test-lnk_vocabulary.R`, which batch 35 edits too. Until move 26 merges, `free` no longer offers move 23.
 
 Lanes: 26 `H`, 27 `C`, 28 `E`, 29 `E`. No older batch's Touches line was narrowed; no `UNKNOWN`. `free` on the draft offers moves 26 and 27.
 

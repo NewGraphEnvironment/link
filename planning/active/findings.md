@@ -138,3 +138,7 @@ move 17 where it can, so its `acc` row does not make the provincial builds stale
 ## Code-check round 1 (branch, 2026-12-01)
 
 Four findings, all verified and fixed: #335's single now says it is in flight (its own branch, tiles now, browser reads after #548); batch 32's Touches names `tests/testthat/test-lnk_vocabulary.R`, which move 23's parked plan edits, so `lanes` prints the 23–26 clash the wait rests on; the tracks line names #335 and #490 among the `track:wedzin-webmap` carriers; #554's body names move 27 beside move 17 (edited on GitHub).
+
+## Code-check round 2 (branch, 2026-12-01)
+
+Two findings, both verified and fixed. Move 23 was not parked: its build had committed on `535-backlog-move-23-which-crossing-and-lift` since 07:52 local, so its new wait on move 26 binds nothing it reads; #535's body gained an "Owed at the release" line (fill on a host meeting every Imports floor if it releases a `next` row before #550 merges), #550's body says so, and "parked" is gone from task_plan.md; move 23's release runs the fill only if it writes a row. Batch 37's token option edits the token pins in `tests/testthat/test-lnk_vocabulary.R`: added to its Touches (file and #552), which makes a 26–28 clash, ordered as 28 waits on 23 and 26 (it already ran after 26 through 23). Not fixed: `tests/testthat/test-lnk_log.R` pins a token too and no batch names it; it clashes with nothing.
