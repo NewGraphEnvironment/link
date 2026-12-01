@@ -58,6 +58,7 @@ Other pipeline:
 \code{\link{lnk_pipeline_prepare}()},
 \code{\link{lnk_pipeline_run}()},
 \code{\link{lnk_pipeline_species}()},
-\code{\link{lnk_presence}()}
+\code{\link{lnk_presence}()},
+\code{\link{lnk_working_schemas}()}
 }
 \concept{pipeline}

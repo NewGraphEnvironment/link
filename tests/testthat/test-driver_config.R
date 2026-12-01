@@ -120,3 +120,38 @@ test_that("wsg_run_one.R and wsg_recompute_one.R refuse a standalone run with no
     expect_match(r$out, "needs LNK_RUN_LABEL", info = nm)
   }
 })
+
+# A failed recompute names its stage and reason on the prefixed line, so a log
+# view keeping only `[wsg_recompute_one]` lines still shows why (link#527).
+test_that("the recompute's failure line carries its stage and the message's first line", {
+  plain <- simpleError("relation \"s.streams_access\" does not exist\nCONTEXT: x")
+  out <- link:::.lnk_recompute_failure_lines("DEAD", plain)
+  expect_identical(out[1], paste0("[wsg_recompute_one] DEAD FAILED (recompute): ",
+                                  "relation \"s.streams_access\" does not exist"))
+  expect_identical(out[2], conditionMessage(plain))
+  post <- link:::.lnk_recompute_postcondition(simpleError(
+    "DEAD: 2 group(s) on its lines holding no barrier rows — LFRA, SETN"))
+  expect_s3_class(post, "error")
+  out <- link:::.lnk_recompute_failure_lines("DEAD", post)
+  expect_match(out[1], "^\\[wsg_recompute_one\\] DEAD FAILED \\(post-condition\\): DEAD: 2 group")
+  empty <- link:::.lnk_recompute_failure_lines("DEAD", simpleError(""))
+  expect_match(empty[1], "FAILED \\(recompute\\): \\(no message\\)$")
+})
+
+test_that("wsg_recompute_one.R writes the reason on its prefixed failure line", {
+  conn <- skip_if_no_db()
+  DBI::dbDisconnect(conn)
+  p <- driver_path("wsg_recompute_one.R")
+  # A schema that does not exist: the recompute's first table read fails.
+  sc <- paste0("lnk_test_rc527_", Sys.getpid())
+  out <- withr::with_dir(testthat::test_path("..", ".."), suppressWarnings(system2(
+    file.path(R.home("bin"), "Rscript"), c(shQuote(p), "BULK", "default"),
+    stdout = TRUE, stderr = TRUE,
+    env = c(paste0("LNK_SCHEMA=", sc), "LNK_LOAD=loadall", "LNK_LOG=0",
+            "LNK_RUN_UID=", "LNK_RUN_LABEL=test-527"))))
+  txt <- paste(out, collapse = "\n")
+  expect_identical(attr(out, "status"), 1L, info = txt)
+  hit <- grep("^\\[wsg_recompute_one\\] BULK FAILED \\(recompute\\): ", out, value = TRUE)
+  expect_length(hit, 1L)
+  expect_match(hit, sc, fixed = TRUE)
+})

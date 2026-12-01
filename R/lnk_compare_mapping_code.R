@@ -122,15 +122,7 @@ lnk_compare_mapping_code <- function(conn, aoi, cfg,
     c("bcfishpass", "streams_mapping_code")
   }
   ref_sp <- .lnk_mc_species_cols(ref_conn, ref_schema_table[1], ref_schema_table[2])
-  cmp_species <- intersect(link_sp, ref_sp)
-  if (!is.null(species)) {
-    cmp_species <- intersect(cmp_species, toupper(species))
-  }
-  if (length(cmp_species) == 0L) {
-    stop("no shared mapping_code_<sp> columns to compare for ", aoi,
-         " (link: ", paste(link_sp, collapse = ","),
-         "; ref: ", paste(ref_sp, collapse = ","), ").", call. = FALSE)
-  }
+  cmp_species <- .lnk_mc_compare_species(link_sp, ref_sp, species, aoi)
 
   aoi_lit_link <- DBI::dbQuoteLiteral(conn, aoi)
   aoi_lit_ref  <- DBI::dbQuoteLiteral(ref_conn, aoi)
@@ -278,4 +270,31 @@ lnk_compare_mapping_code <- function(conn, aoi, cfg,
       top_pattern = top_pattern, top_pattern_count = top_pattern_count)
   })
   do.call(rbind, rows)
+}
+
+
+#' The species a mapping-code compare reads: link's active species that the
+#' reference also carries, narrowed by `species`.
+#'
+#' None shared is an error. When link models species in the group, none of
+#' them is in the reference and no `species =` narrowed the set, the error is
+#' classed `lnk_compare_no_shared_species` (inheriting `error`, with the link
+#' species in `link_species`), so a study-area compare can skip such a group
+#' as it skips a paused-only one (link#527). An empty link side (nothing
+#' persisted), an empty reference side (a reference holding no mapping code)
+#' and an empty narrowing stay plain errors.
+#' @noRd
+.lnk_mc_compare_species <- function(link_sp, ref_sp, species, aoi) {
+  cmp <- intersect(link_sp, ref_sp)
+  if (!is.null(species)) cmp <- intersect(cmp, toupper(species))
+  if (length(cmp) > 0L) return(cmp)
+  msg <- paste0("no shared mapping_code_<sp> columns to compare for ", aoi,
+                " (link: ", paste(link_sp, collapse = ","),
+                "; ref: ", paste(ref_sp, collapse = ","), ").")
+  if (length(link_sp) > 0L && length(ref_sp) > 0L && is.null(species)) {
+    stop(structure(
+      class = c("lnk_compare_no_shared_species", "error", "condition"),
+      list(message = msg, call = NULL, aoi = aoi, link_species = link_sp)))
+  }
+  stop(msg, call. = FALSE)
 }

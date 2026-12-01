@@ -1,0 +1,125 @@
+=== study_area_run 20261130_155556 ===
+  run_uid:      20261130_155556-5e7a3482
+  run_label:    <none>
+  config:       default
+  branch:       531-backlog-move-19-study-area-runs-at-0-95 (cyphers run this ref)
+  persist:      fresh_531_proof
+  cyphers:      <none> (0)
+  workers:      <none> (0; persistent, never burned)
+  log dir:      <repo>/data-raw/logs/study_area_run
+  vintage max:  7 d
+  recompute -j: 4
+  recompute:    early (each group once it and every group it reads have landed; link#374)
+  statement:    30 min per modelling statement (PGOPTIONS, both legs); recompute 10 min (wsg_recompute_one.R)
+  stall:        samples after 10 (or half the bound, if shorter) min on one statement (LNK_STALL_AFTER_MIN, both legs; <TS>_stall_<WSG>.tsv)
+  buckets:      exact (--buckets-exact; each --focal= list as given; the recompute settles access)
+  OVERRIDE:     no pre-run gate record required — link#531 end-to-end proof on a scratch schema
+  phases:       <repo>/data-raw/logs/study_area_run/20261130_155556_phases.tsv
+  [phase] refresh skipped
+=== pre-flight (local; pre-spend) ===
+  ✓ dispatcher fresh provides what the pipeline calls
+  ✓ output tokens: cut-full-top-5 acc-v8 grad-seg q-fwapg 
+  ✓ fwapg_sha 9d1ed83bb53a (exported to all hosts)
+  ✓ fresh_sha a6ef2e89124d (clean)
+  WARN: pre-run gate not cleared (no gate record (fresh_531_proof.log_pretest does not exist)) — proceeding on --pretest-note
+  ✓ bcfp reference pinned at v0.7.15-52-gc9c26cd, built 2026-11-25T04:14:09Z (exported to all hosts)
+    ok   discharge (fwapg) loaded: whse_basemapping.fwa_stream_networks_discharge
+  ✓ discharge (fwapg) loaded on the dispatcher
+    [preflight] primitive vintage (window 7 d) - OK, oldest 0.0 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, statistics: 0, none: 0]
+  ✓ dispatcher primitives within 7 d
+  ✓ pre-flight clean (tunnel-free)
+=== resolve exact buckets (--buckets-exact; order as given, species filter only) ===
+  dispatcher (focal=KITL,TSAY,SAHD): KITL,TSAY,SAHD
+=== decisions for this run ===
+  config:       default (alternative: bcfishpass, the parity bundle)
+  persist:      fresh_531_proof (alternative: fresh, which the bcfishpass build writes)
+  focal / closure / species (config x presence):
+  focal KITL,TSAY,SAHD: 3 kept
+    CH,CM,CO,PK,RB,SK,ST: 2 groups (KITL,TSAY)
+    GR: 1 group (SAHD)
+  primitives:   not reloaded; [preflight] primitive vintage (window 7 d) - OK, oldest 0.0 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, s
+  working:      each working_<wsg> dropped once its log row closes (alternative: --keep-working)
+  line rule: 9 group(s) the run leaves out and fresh_531_proof does not hold are read by 1 run group(s)' downstream checks (2.2 s):
+    missing: BEAV,COAL,DUNE,LFRT,LIAR,LPET,TSEA,ULRD,UPET
+    SAHD reads BEAV,COAL,DUNE,LFRT,LIAR,LPET,TSEA,ULRD,UPET
+  WARN: going on under LNK_GUARD_DOWNSTREAM_NOTE: link#531 proof: SAHD (grayling only) is in the run to show the compare skip; its line-rule groups are not modelled
+  recorded --pretest-note in fresh_531_proof.log_pretest (run_uid 20261130_155556-5e7a3482)
+  run groups: <repo>/data-raw/logs/study_area_run/20261130_155556_run_wsgs.tsv
+=== dispatcher persist (fresh_531_proof): init ===
+  ✓ fresh_531_proof initialised (see <repo>/data-raw/logs/study_area_run/20261130_155556_persist_init.log)
+=== early recompute: log tables, barrier views, dependency map ===
+  ✓ log tables present in fresh_531_proof
+  ✓ barrier views built once for fresh_531_proof
+  [phase] views ok 2026-11-30T15:56:10Z -> 2026-11-30T15:56:12Z (0.0 min)
+  ✓ dependency map: 2211 pairs (see <repo>/data-raw/logs/study_area_run/20261130_155556_recompute_deps.log)
+  [phase] prep ok 2026-11-30T15:55:56Z -> 2026-11-30T16:01:14Z (5.3 min, 3 groups)
+=== run buckets (DS-first) ===
+  early recompute scheduler started (-j4; see <repo>/data-raw/logs/study_area_run/20261130_155556_recompute_scheduler.log)
+  [phase] model dispatcher ok 2026-11-30T16:01:14Z -> 2026-11-30T16:10:24Z (9.2 min, 3 groups)
+  ✓ host runs finished (per-WSG soft-fail; gaps surface in compare)
+=== dispatcher completeness (database) ===
+  ✓ dispatcher: 3/3 WSGs accounted for (3 finished, 0 SKIP; database)
+  [phase] account dispatcher ok 2026-11-30T16:10:24Z -> 2026-11-30T16:10:24Z (0.0 min, 3 groups)
+  [phase] consolidate skipped
+  [phase] burn skipped
+=== verify WSG coverage in fresh_531_proof (run_uid 20261130_155556-5e7a3482) ===
+  3/3 run WSGs have rows from a build this run finished
+  classes: <repo>/data-raw/logs/study_area_run/20261130_155556_coverage.tsv
+  [phase] coverage ok 2026-11-30T16:10:24Z -> 2026-11-30T16:10:24Z (0.0 min, 3 groups)
+=== groups outside the run that read it (fresh_531_proof) ===
+  ✓ outside readers: 0 to recompute, 0 named (<repo>/data-raw/logs/study_area_run/20261130_155556_outside_readers.tsv)
+=== post-consolidate recompute (lnk_access, 3 WSGs, -j4) ===
+  2 of 3 group(s) recomputed while the legs ran (see <repo>/data-raw/logs/study_area_run/20261130_155556_recompute_scheduler.log)
+[fanout] recompute - OK: 3/3 job(s) succeeded
+  ✓ recompute: 3/3 WSGs
+  ✓ recompute audit: no group started before a group it reads had landed
+  [phase] recompute ok 2026-11-30T16:09:22Z -> 2026-11-30T16:10:34Z (1.2 min, 3 groups)
+=== compare (tunnel-free) ===
+  ✓ compare CSV: <repo>/data-raw/logs/study_area_run/20261130_155556_compare.csv
+  [phase] compare ok 2026-11-30T16:10:34Z -> 2026-11-30T16:10:58Z (0.4 min, 3 groups)
+=== summary ===
+  phases (<repo>/data-raw/logs/study_area_run/20261130_155556_phases.tsv):
+    phase       host       start_utc            end_utc              minutes groups status
+    refresh                                                                         skipped
+    views                  2026-11-30T15:56:10Z 2026-11-30T15:56:12Z     0.0        ok
+    prep                   2026-11-30T15:55:56Z 2026-11-30T16:01:14Z     5.3      3 ok
+    model       dispatcher 2026-11-30T16:01:14Z 2026-11-30T16:10:24Z     9.2      3 ok
+    account     dispatcher 2026-11-30T16:10:24Z 2026-11-30T16:10:24Z     0.0      3 ok
+    consolidate                                                                     skipped
+    burn                                                                            skipped
+    coverage               2026-11-30T16:10:24Z 2026-11-30T16:10:24Z     0.0      3 ok
+    recompute              2026-11-30T16:09:22Z 2026-11-30T16:10:34Z     1.2      3 ok
+    compare                2026-11-30T16:10:34Z 2026-11-30T16:10:58Z     0.4      3 ok
+  critical path: 15.0 min (first start to last end)
+  longest model leg: 9.2 min (dispatcher)
+  learn host speeds from this run's legs (a plan packed on --minutes-schema):
+    Rscript data-raw/host_speeds_calibrate.R --plan=<study_area_buckets.R --plan-out> \
+      --phases=<repo>/data-raw/logs/study_area_run/20261130_155556_phases.tsv [--skip=<name>:<reason>] [--dry-run]
+  record this run's build minutes for the pre-run gate (then commit the file):
+    Rscript data-raw/build_minutes_append.R --schema=fresh_531_proof --run-uid=20261130_155556-5e7a3482
+  republish the habitat export from this run (barriers a one-group run reads):
+    aws s3 sync s3://fresh-bc/habitat/fwa/v1 <root>
+    Rscript data-raw/habitat_publish.R --root=<root> --configs=default:fresh_531_proof
+    LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R --root=<root>
+  run WSGs:        KITL,SAHD,TSAY
+  recomputed WSGs: KITL,SAHD,TSAY
+  compare CSV: <repo>/data-raw/logs/study_area_run/20261130_155556_compare.csv
+[study_area_compare] NOTE: 1 group(s) with no species the reference models skipped: SAHD (GR)
+[study_area_compare] 12 rows across 2/3 WSGs -> <repo>/data-raw/logs/study_area_run/20261130_155556_compare.csv
+# A tibble: 12 × 7
+   wsg   species total_segs match_pct n_diffs top_pattern      top_pattern_count
+ * <chr> <chr>        <int>     <dbl>   <int> <chr>                        <int>
+ 1 KITL  CH           32854      98.1     611 "REAR;NONE | AC…               515
+ 2 KITL  CM           32854      99.9      46 " | ACCESS;NONE…                17
+ 3 KITL  CO           32854      97.6     782 "REAR;NONE | AC…               641
+ 4 KITL  PK           32854      99.9      45 " | ACCESS;NONE…                17
+ 5 KITL  SK           32854      98.8     390 "SPAWN;NONE | A…               246
+ 6 KITL  ST           32854      98.1     628 "REAR;NONE | AC…               535
+ 7 TSAY  CH           22342      99.3     159 "REAR;NONE | AC…                79
+ 8 TSAY  CM           22342      99.7      62 "SPAWN;NONE | "                 21
+ 9 TSAY  CO           22342      98.7     296 "REAR;NONE | AC…               164
+10 TSAY  PK           22342      99.7      61 "SPAWN;NONE | "                 21
+11 TSAY  SK           22342      99.5     113 "ACCESS;NONE | …                56
+12 TSAY  ST           22342      99.4     126 "REAR;NONE | AC…                67
+=== study_area_run done ===
+  ✓ redacted host addresses in 21 log file(s)

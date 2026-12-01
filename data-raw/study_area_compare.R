@@ -56,17 +56,36 @@ if (length(wsgs) == 0L) {
   quit(status = 0)
 }
 
+# A group whose modelled species the reference does not model (rainbow trout
+# or grayling alone under `default`) has no column pair to compare, so it is
+# skipped and named, as a paused-only group is (link#527). Any other error is
+# reported as before.
 rows <- list()
+no_ref <- character(0)
 for (w in wsgs) {
   r <- tryCatch(
     wsg_compare_mapping_code(wsg = w, config = cfg),
+    lnk_compare_no_shared_species = function(e) {
+      no_ref[[w]] <<- sprintf("%s (%s)", w, paste(e$link_species, collapse = ","))
+      NULL
+    },
     error = function(e) {
       message(sprintf("[study_area_compare] %s ERROR: %s", w, conditionMessage(e)))
       NULL
     })
   if (!is.null(r)) rows[[w]] <- r
 }
-if (length(rows) == 0L) stop("no WSG produced a compare result", call. = FALSE)
+if (length(no_ref) > 0L) {
+  message(sprintf("[study_area_compare] NOTE: %d group(s) with no species the reference models skipped: %s",
+                  length(no_ref), paste(no_ref, collapse = ", ")))
+}
+if (length(rows) == 0L) {
+  if (length(no_ref) == length(wsgs)) {
+    cat("[study_area_compare] no group with a species the reference models; nothing compared\n")
+    quit(status = 0)
+  }
+  stop("no WSG produced a compare result", call. = FALSE)
+}
 res <- do.call(rbind, rows)
 write.csv(res, out_csv, row.names = FALSE)
 cat(sprintf("[study_area_compare] %d rows across %d/%d WSGs -> %s\n",

@@ -134,6 +134,8 @@ cat(sprintf("[wsg_recompute_one] %s prologue %.2f s\n", wsg,
 .rc_fail <- utils::getFromNamespace(".lnk_log_recompute_fail", "link")
 .mc_persist <- utils::getFromNamespace(".lnk_mapping_code_persist", "link")
 .gate_overlay <- utils::getFromNamespace(".lnk_habitat_gate_overlay", "link")
+.rc_post <- utils::getFromNamespace(".lnk_recompute_postcondition", "link")
+.rc_lines <- utils::getFromNamespace(".lnk_recompute_failure_lines", "link")
 habitat_gate <- NULL
 
 rlog <- if (.rc_log) {
@@ -233,24 +235,30 @@ if (length(active) > 0L) {
   # time: from 0.93.0 the check also names groups on the downstream lines that
   # hold no barrier rows (link#386), which such a run lacks by construction.
   note <- Sys.getenv("LNK_GUARD_DOWNSTREAM_NOTE", "")
-  g <- lnk_wsg_downstream_check(conn, aoi = wsg, cfg = cfg, loaded = loaded,
-                                on_fail = "error",
-                                override = if (nzchar(trimws(note))) note else NA_character_)
+  # The check raises a plain error, so it is wrapped to be named apart from
+  # the recompute's own failures on the failure line (link#527).
+  g <- tryCatch(
+    lnk_wsg_downstream_check(conn, aoi = wsg, cfg = cfg, loaded = loaded,
+                             on_fail = "error",
+                             override = if (nzchar(trimws(note))) note else NA_character_),
+    error = function(e) stop(.rc_post(e)))
   # The check's own seconds, beside the recompute's (link#461).
   cat(sprintf("[wsg_recompute_one] %s downstream check %s in %.1f s\n",
               wsg, g$status, g$elapsed_s))
 }
 
 # The post-condition is part of the work, so a failure marks the row the same
-# way any other error does. Distinguished only by its message, because the
-# remedy differs: a post-condition failure means the consolidate dropped a
-# downstream group, not that this WSG's recompute broke.
+# way any other error does. The failure line names which failed, because the
+# remedy differs: a post-condition failure means a group the walk reads holds
+# no rows (a consolidate dropped it, or the run left it out), not that this
+# WSG's recompute broke. Stage and reason sit on the prefixed line, so a log
+# view keeping only `[wsg_recompute_one]` lines still shows them (link#527);
+# the full message follows.
 ok <- tryCatch({
   recompute_wsg()
   TRUE
 }, error = function(e) {
-  message("[wsg_recompute_one] FAILED for ", wsg)
-  message(conditionMessage(e))
+  for (l in .rc_lines(wsg, e)) message(l)
   rc_fail_mark(e)
   FALSE
 })
