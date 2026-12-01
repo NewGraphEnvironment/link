@@ -71,3 +71,7 @@ mandate; the merge stays with me.
 - Export: `.lnk_manifest_write(tiles =)`, `.lnk_manifest_previous_tiles()` (carry forward unnamed configs' tiles while their file and sources hold; a named config's entry and file go). `.lnk_manifest_tiles_set()`, `.lnk_manifest_tiles_stale()`, `.lnk_manifest_tiles_lost()`. `lnk_catalog()` returns `attr(, "tiles")`.
 - Driver: BUILD `--tiles`; PUBLISH verifies, refuses lost tiles (past `LNK_PUBLISH_REPLACE`), refuses dirty or stale tiles (past `LNK_PUBLISH_ALLOW`), puts tiles on the pool as `application/vnd.pmtiles` unless the ETag is their md5, records their versions, keeps them from the stale delete (which now covers `tiles/`) and reads them back. Stub tests for each; the stub logs each put's content type.
 - Mutation table: 6 Phase 4 guards and 4 Phase 3 refusals, each red when removed.
+
+## Phase 5, 2026-12-01
+
+- RUNBOOK §6d: the tree, "The tiles" (key, contract, source, build record, carry-forward, refusals, readers, Standard-IA), stale delete covers four prefixes, "Not yet" names #548 and loses the webmap. NEWS under the development heading; CLAUDE.md status block. `data-raw/pretest_inputs.csv` maps the two new R files and the contract `none`.

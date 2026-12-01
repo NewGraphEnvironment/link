@@ -60,8 +60,8 @@ Mechanism that follows from 5, decided here: features go to tippecanoe as newlin
 
 ## Phase 5: Documentation
 
-- [ ] RUNBOOK §6d: the tiles (key, contract, source, build record, how they are rebuilt and carried forward, what a reader needs: #548 for a browser, credentials until then); the tree diagram; "Not yet" loses the webmap
-- [ ] NEWS bullet under the development heading; `CLAUDE.md` status block; Phase 2's numbers in a research file revised in place, if they settle something lasting
+- [x] RUNBOOK §6d: the tiles (key, contract, source, build record, how they are rebuilt and carried forward, what a reader needs: #548 for a browser, credentials until then); the tree diagram; "Not yet" loses the webmap
+- [x] NEWS bullet under the development heading; `CLAUDE.md` status block; Phase 2's numbers in a research file revised in place, if they settle something lasting: not needed, they are mechanics, kept in `data-raw/logs/tiles_335/README.md` and RUNBOOK §6d
 
 ## Owed at the end (reported, done after merge)
 

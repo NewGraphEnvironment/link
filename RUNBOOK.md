@@ -1437,6 +1437,7 @@ s3://fresh-bc/habitat/fwa/v1/            (private until opened; read with creden
   barriers/config=<config>/part-<WSG>.parquet           one group's persisted barriers (#465)
   barrier_overrides/config=<config>/part-<WSG>.parquet  one group's persisted overrides
   dependencies/rule=line.parquet                        which groups each group's walk reads
+  tiles/v1/config=<config>.pmtiles                      one config's map tiles (#335)
 ```
 
 **The key is FWA position, `(blue_line_key, downstream_route_measure,
@@ -1510,7 +1511,8 @@ since (all NA) is not a change; a different record stops the export (a changed
 record is a changed build). PUBLISH makes every check before its first write
 (the root must not lose anything live, per the judgement below; each
 write-once key absent or already these bytes), then puts new write-once keys with `--if-none-match`
-and deletes only under `segment/`. A root rebuilt on another host re-serialises
+and deletes only under `segment/`, `barriers/`, `barrier_overrides/` and
+`tiles/`. A root rebuilt on another host re-serialises
 provenance to other bytes, so seed it from the bucket (`aws s3 sync`) before
 building; PUBLISH refuses rather than overwrite.
 
@@ -1705,11 +1707,64 @@ moves current objects of 128 KB and up to Standard-IA after 30 days, every
 segment part among them, and a Standard-IA object bills a retrieval fee per
 read.
 
-**Not yet:** public read (#334, an infrastructure change after the account's
+**The tiles (#335).** `lnk_tiles_build()` writes one PMTiles file per config
+at `tiles/v1/config=<config>.pmtiles`, for a map to read by HTTP range
+requests (the whole-Wedzin Kwa webmap in the infrastructure repository draws
+them; link ships no viewer). One layer, `habitat`, one feature per segment:
+its line, and per species the config models `<sp>_access`, `_spawning`,
+`_rearing`, `_lake_rearing`, `_wetland_rearing` (0 or 1; access 0, 1 or 2)
+beside `blue_line_key`, both measures, `watershed_group_code`,
+`stream_order` and `edge_type`, so a click finds the segment's rows in the
+parquet. A species not modelled in a group has no value there (absent, read
+as null), never 0; `access` has none in a tree exported before #423, which
+the root published 2026-11-14 is. The contract is link's,
+`inst/extdata/tiles_habitat_v1.yaml` (columns, the zoom each stream order
+first appears at, 5 to 14); a change to it is a new version and a new key,
+`tiles/v2/`, never new contents at `v1`'s.
+
+- **Built from the published parts, not a database's copy.** The builder
+  loads the config's parts with `lnk_db_load()` (md5-checked) into a scratch
+  table it creates and drops, so the entry's `sources` are those parts' md5s;
+  any other table could vouch for nothing. Each line is the segment's FWA
+  feature joined by `linear_feature_id` and cut with
+  `ST_LocateBetween(geom, downstream_route_measure, upstream_route_measure)`,
+  forced 2D, one part (`.lnk_segment_lines_sql()`, shared with #332); never a
+  join on measure equality. A segment whose feature this database lacks, a
+  cut that is not one line, or segment columns that differ between species
+  refuse the build rather than leave segments out. Features go to tippecanoe
+  as newline-delimited GeoJSON built in SQL; tippecanoe (2.17 or later)
+  must be on the PATH of the host that builds (owner, 2026-12-01: every
+  building host, the cloud image included).
+- **Same parts, same bytes.** tippecanoe writes the same file twice from the
+  same input. It also writes its command line into the file's metadata, so
+  the builder runs it with relative names: an absolute path would put the
+  building machine in a published file. PUBLISH skips a tiles file whose
+  ETag is already its md5, as it does per-group parts.
+- **Regenerated per build, carried forward otherwise.** BUILD's `--tiles`
+  builds each exported config's tiles after the export and lists them in the
+  manifest (`tiles[]`: config, key, bytes, md5, features, species, sources,
+  and `build`: link version, sha, dirty, tippecanoe version and arguments,
+  contract version and md5; `version_id` after PUBLISH). An export drops the
+  tiles of each config it names, file too (they came from the parts it
+  replaced),
+  and carries the others forward while the file holds its md5 and its
+  sources are still the config's parts. PUBLISH refuses a root that would
+  drop a config's live tiles (`.lnk_manifest_tiles_lost()`, past
+  `LNK_PUBLISH_REPLACE=1`) and, past `LNK_PUBLISH_ALLOW`, tiles built from a
+  dirty tree or from other parts than the manifest lists. `lnk_catalog()`
+  returns the entries as its `tiles` attribute.
+- **Who can read them.** The prefix is private until #548, so until then a
+  map reads with credentials. The bucket's `transition-to-standard-ia` rule
+  will move a tiles file to Standard-IA after 30 days, and a map reads one by
+  many range requests, each billed a retrieval fee there; a lifecycle
+  exclusion for `tiles/` is asked of the infrastructure repository before
+  #548 opens it to browsers (owner, 2026-12-01).
+
+**Not yet:** public read (#548, an infrastructure change after the account's
 budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
 `s3:GetObject` on `habitat/` only, so an anonymous reader can name the
 versions a manifest lists, owner 2026-11-29); discharge from wet's `discharge.fwa_v1_segment_monthly`
-(#331); the desktop GeoPackage (#332); the webmap (#335).
+(#331); the desktop GeoPackage (#332).
 
 ## 7. Where every rule lives
 
