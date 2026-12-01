@@ -67,3 +67,5 @@ mandate; the merge stays with me.
 - Phase 2: step 5's re-list: 48 open against 48 frozen, no `GO-CLOSED`, `GO-NEW` or `GO-MERGED`; wrote `planning/backlog.md` from the checked draft (the 2026-05-11 parity record named in words); coverage: all 48 placed; step 6: 4 umbrella drafts, the file, the drafts and both research bodies scanned clean
 - Phase 3: filed umbrellas #550 to #553 (moves 26 to 29) and research issues #554, #555; numbers written in; every open move ticks cleanly on a copy; lanes print the report's nine new pairs, each ordered; every model cell in the rubric; `free` offers moves 26 and 27
 - Phase 4: `prwaits` lists nothing
+- `/code-check branch`: four rounds (review-round1.md to review-round4.md), 16 findings, all fixed; ended on round 4's enumeration (`review-verdict.md`). Issue bodies edited after filing: #500, #502, #535, #550 to #554
+- Owed, reported to the owner: #540's body still says it waits on move 19 (#531), merged in PR #547

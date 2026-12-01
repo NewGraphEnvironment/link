@@ -230,9 +230,9 @@ Written from the current `planning/backlog.md` by these edits, each checked on a
 
 ## Phase 4: Commit
 
-- [ ] Step 8's `prwaits`/`unwait` (opens any move a merged PR frees), then `/code-check` on the staged `planning/backlog.md`, the last edit to it
-- [ ] Step 8's commit and push on this branch, never the default branch
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #549`, outside any code span
+- [x] Step 8's `prwaits`/`unwait` (opens any move a merged PR frees), then `/code-check` on the staged `planning/backlog.md`, the last edit to it
+- [x] Step 8's commit and push on this branch, never the default branch
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #549`, outside any code span
 
 ## Owed at the end (reported, done after merge)
 
@@ -240,9 +240,9 @@ Written from the current `planning/backlog.md` by these edits, each checked on a
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the backlog parser's checks in phases 2 and 3 stand in)
-- [ ] `/code-check` clean (once over the branch)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass (no code changes; the backlog parser's checks in phases 2 and 3 stand in)
+- [x] `/code-check` clean (once over the branch)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 The pass is proved by its own checks: step 5's coverage check (every frozen issue placed), step 7's tick check on a copy (every open move ticks cleanly), the lanes re-check (only the clashes above, each with its wait), the model check, and step 6's public scan of the file and the umbrella drafts.
