@@ -1,0 +1,42 @@
+# link's habitat tiles, contract v1 (link#335).
+#
+# One PMTiles file per config, at <root>/tiles/v1/config=<config>.pmtiles,
+# one layer, one feature per segment: the segment's line, cut from its FWA
+# feature (R/lnk_segment_lines.R), with its segment columns and, per species
+# the config models, the columns below named <species>_<column> in lower case
+# (bt_access, ch_rearing, ...). A species not modelled in a segment's group
+# has no value there (absent, read as null), never 0. Flags are 0 or 1;
+# access is 0, 1 or 2 (no value in a tree exported before link#423).
+# Ratios, widths, discharge and has_barriers_dnstr stay in the parquet: a
+# feature's blue_line_key and downstream_route_measure find its rows there.
+#
+# A change to the layer, the columns, the bands or the zooms is a new
+# contract version and a new key (tiles/v2/), never a change to v1's file.
+version: 1
+layer: habitat
+segment_cols:
+  - blue_line_key
+  - downstream_route_measure
+  - upstream_route_measure
+  - watershed_group_code
+  - stream_order
+  - edge_type
+species_cols:
+  - access
+  - spawning
+  - rearing
+  - lake_rearing
+  - wetland_rearing
+# The zoom a segment first appears at, by its stream order: the first band
+# whose order_min it reaches. Every segment is in every tile at maxzoom.
+bands:
+  - {order_min: 8, minzoom: 5}
+  - {order_min: 7, minzoom: 6}
+  - {order_min: 6, minzoom: 7}
+  - {order_min: 5, minzoom: 8}
+  - {order_min: 4, minzoom: 9}
+  - {order_min: 3, minzoom: 10}
+  - {order_min: 2, minzoom: 11}
+  - {order_min: 1, minzoom: 12}
+minzoom: 5
+maxzoom: 14

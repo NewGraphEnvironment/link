@@ -23,8 +23,11 @@
 #'   Attributes: `manifest` (where it was read), `id`, `built`, `provenance`,
 #'   `datasets` (each dataset's column contract as the export wrote it),
 #'   `configs` (per config: the log rows of each build, config hashes, the
-#'   builds' tokens, discharge, bundles) and `files` (the provenance and
-#'   bundle files).
+#'   builds' tokens, discharge, bundles), `files` (the provenance and
+#'   bundle files) and `tiles` (per config, its PMTiles file from
+#'   [lnk_tiles_build()]: `key`, `md5`, `bytes`, `version_id` once
+#'   published, the md5s of the parts it was built from, and how it was
+#'   built; an empty list in a tree with none).
 #' @family export
 #' @export
 #' @examples
@@ -74,6 +77,7 @@ lnk_catalog <- function(manifest) {
   attr(out, "datasets") <- m$datasets
   attr(out, "configs") <- m$configs
   attr(out, "files") <- m$files
+  attr(out, "tiles") <- m$tiles %||% list()
   out
 }
 

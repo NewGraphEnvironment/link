@@ -8,7 +8,14 @@
 #
 #   Rscript data-raw/habitat_publish.R --root=<dir> \
 #     --configs=default:fresh_default[,bcfishpass:fresh] \
-#     [--wsgs=DUNC,KOTL] [--species=BT,RB] [--replace] [--report=<dir>]
+#     [--wsgs=DUNC,KOTL] [--species=BT,RB] [--replace] [--report=<dir>] \
+#     [--tiles]
+#
+# --tiles: after the export, build each exported config's PMTiles
+# (lnk_tiles_build(), link#335; tippecanoe on the PATH) at
+# tiles/v1/config=<config>.pmtiles and list them in the manifest. Without it
+# an exported config has no tiles: they were built from the parts it
+# replaced, and PUBLISH refuses to drop live tiles.
 #
 # --wsgs / --species into a root that already holds more of a config stop
 # unless --replace: an export replaces each config it names wholesale.
@@ -22,36 +29,41 @@
 #   LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R --root=<dir> \
 #     [--target=s3://fresh-bc/habitat/fwa/v1]
 #
-#   1. The local tree must still match its manifest (every part and file).
+#   1. The local tree must still match its manifest (every part, file and
+#      tiles file).
 #   2. Before anything is written: this root must not lose anything live
-#      (a config, a group:species pair, or a group's newer build;
-#      LNK_PUBLISH_REPLACE=1 to remove or roll back on purpose), and each
+#      (a config, a group:species pair, a group's newer build, or a config's
+#      tiles; LNK_PUBLISH_REPLACE=1 to remove or roll back on purpose), and each
 #      provenance/ and config/ key must be absent or carry the same md5 (its
 #      single-PUT ETag under the bucket's SSE-S3). The current ETags come from
 #      one listing of the prefix (list-objects-v2), not a call per key.
 #   3. Every put goes on one pool of LNK_PUBLISH_JOBS aws processes (default
 #      8; link#488, where one at a time took 53 min for a province): parts,
 #      per-group parts whose ETag is not already their md5 (barriers/,
-#      barrier_overrides/, #465), the dependency map (replaced), and the new
+#      barrier_overrides/, #465), tiles whose ETag is not already their md5
+#      (tiles/, #335), the dependency map (replaced), and the new
 #      provenance/ and config/ keys, which go with --if-none-match, so they are
 #      written once and never deleted. Each put carries --content-md5, so S3
 #      refuses a body that does not hash to the manifest's md5, and answers
 #      with its VersionId. The pool returns only when every put has, and a
 #      failed put stops PUBLISH before the manifest.
-#   4. Each part's VersionId goes into the manifest: from its put, or for an
-#      unchanged per-group part from one list-object-versions of its prefix.
+#   4. Each part's and tiles file's VersionId goes into the manifest: from its
+#      put, or for an unchanged one from one list-object-versions of its
+#      prefix.
 #   5. manifest.json goes up last, no-cache.
-#   6. Keys under segment/, barriers/ and barrier_overrides/ that the manifest
-#      no longer names are deleted (on the pool). Nothing outside them is ever
-#      deleted.
+#   6. Keys under segment/, barriers/, barrier_overrides/ and tiles/ that the
+#      manifest no longer names are deleted (on the pool). Nothing outside
+#      them is ever deleted.
 #   7. The published manifest is read back and must list the same parts,
-#      per-group parts and md5s.
+#      per-group parts, tiles and md5s.
 #
 # Each step prints its seconds, and the end the minutes in all.
 #
 # Before step 2 (link#334): a build in the tree with no run_uid, a dirty
 # link or fresh tree, or no logged thresholds, a recompute with no run_uid or
-# a dirty tree, or a config exported from a dirty tree, refuses the publish
+# a dirty tree, a config exported from a dirty tree, or tiles built from a
+# dirty tree or from other parts than the manifest lists (#335), refuses the
+# publish
 # (.lnk_publish_refusals()). LNK_PUBLISH_ALLOW="<reason>" publishes past it,
 # and the manifest records the reason and the refusals (publish_allowed). The
 # bucket's versioning must be Enabled: each part's and per-group part's S3
@@ -93,7 +105,7 @@ root <- normalizePath(root, mustWork = FALSE)
 verify_tree <- function(root) {
   m <- jsonlite::fromJSON(file.path(root, "manifest.json"),
                           simplifyVector = FALSE)
-  ent <- c(m$parts, m$group_parts, m$files,
+  ent <- c(m$parts, m$group_parts, m$files, m$tiles,
            if (!is.null(m$dependencies)) list(m$dependencies))
   bad <- Filter(Negate(is.null), lapply(ent, function(e) {
     f <- file.path(root, e$key)
@@ -180,13 +192,27 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     live_m <- jsonlite::fromJSON(.lnk_fetch_text(paste0(target,
                                                          "/manifest.json")),
                                  simplifyVector = FALSE)
-    lost <- .lnk_manifest_regressions(
-      live_m, m, vapply(live_cfg, function(x) x$config, character(1)))
-    if (length(lost) > 0L && !identical(Sys.getenv("LNK_PUBLISH_REPLACE"),
-                                        "1")) {
+    live_names <- vapply(live_cfg, function(x) x$config, character(1))
+    lost <- .lnk_manifest_regressions(live_m, m, live_names)
+    # tiles lines carry their own remedies (#335)
+    tl_lost <- .lnk_manifest_tiles_lost(live_m, m, live_names)
+    lost_tiles <- c(tl_lost, .lnk_manifest_tiles_redefined(live_m, m))
+    # a later contract version's key, which a newer link published: not this
+    # link's to drop, REPLACE or not
+    later <- tl_lost[attr(tl_lost, "later") %||% logical(0)]
+    if (length(later) > 0L) {
+      stop("this root would drop tiles a newer link published: ",
+           paste(later, collapse = "; "), call. = FALSE)
+    }
+    if ((length(lost) + length(lost_tiles)) > 0L &&
+        !identical(Sys.getenv("LNK_PUBLISH_REPLACE"), "1")) {
       stop("this root would replace what is published: ",
-           paste(lost, collapse = "; "), ". Seed the root from the bucket ",
-           "(aws s3 sync) and re-export, or set LNK_PUBLISH_REPLACE=1.",
+           if (length(lost)) paste0(paste(lost, collapse = "; "),
+                                    ". Seed the root from the bucket (aws s3 ",
+                                    "sync) and re-export"),
+           if (length(lost) && length(lost_tiles)) ". Tiles: ",
+           if (length(lost_tiles)) paste(lost_tiles, collapse = "; "),
+           ". LNK_PUBLISH_REPLACE=1 publishes past all of these.",
            call. = FALSE)
     }
   }
@@ -209,9 +235,14 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # is already the md5 (a single PUT under SSE-S3) is these bytes
   gp_same <- vapply(m$group_parts, function(p) identical(have(p$key), p$md5),
                     logical(1))
-  step_done(sprintf("checks: %d keys listed, %d of %d files new, %d of %d per-group parts unchanged",
+  # tiles are the same bytes from the same parts (tippecanoe writes the same
+  # file twice from one input, #335), so an ETag already their md5 is them
+  tl_same <- vapply(m$tiles, function(p) identical(have(p$key), p$md5),
+                    logical(1))
+  step_done(sprintf("checks: %d keys listed, %d of %d files new, %d of %d per-group parts and %d of %d tiles unchanged",
                     length(etags), length(new_files), length(m$files),
-                    sum(gp_same), length(m$group_parts)))
+                    sum(gp_same), length(m$group_parts), sum(tl_same),
+                    length(m$tiles)))
 
   # Every put on one pool (LNK_PUBLISH_JOBS at once), each with --content-md5
   # so S3 refuses a body that does not hash to the manifest's md5, and each
@@ -232,14 +263,19 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
            function(p) {
              .lnk_publish_put_call(bucket, paste(prefix, p$key, sep = "/"),
                                    file.path(root, p$key), pq, p$md5)
-           }))
+           }),
+    lapply(m$tiles[!tl_same], function(p) {
+      .lnk_publish_put_call(bucket, paste(prefix, p$key, sep = "/"),
+                            file.path(root, p$key), "application/vnd.pmtiles",
+                            p$md5)
+    }))
   res <- .lnk_publish_run(calls, jobs)
   put_version <- vapply(res, .lnk_publish_put_version, character(1))
   names(put_version) <- vapply(calls, function(x) sub("^put ", "", x$label),
                                character(1))
-  step_done(sprintf("put %d new files, %d parts, %d of %d per-group parts%s (%d at once)",
+  step_done(sprintf("put %d new files, %d parts, %d of %d per-group parts, %d of %d tiles%s (%d at once)",
                     length(new_files), length(m$parts), sum(!gp_same),
-                    length(m$group_parts),
+                    length(m$group_parts), sum(!tl_same), length(m$tiles),
                     if (!is.null(m$dependencies)) ", the dependency map" else "",
                     min(jobs, length(calls))))
 
@@ -249,8 +285,9 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # local copy is what is read back; the manifest cannot name its own version
   # (list-object-versions).
   latest <- character(0)
-  if (any(gp_same)) {
-    dirs <- unique(sub("/.*$", "", vapply(m$group_parts[gp_same],
+  if (any(gp_same) || any(tl_same)) {
+    dirs <- unique(sub("/.*$", "", vapply(c(m$group_parts[gp_same],
+                                            m$tiles[tl_same]),
                                           function(p) p$key, character(1))))
     for (d in dirs) {
       latest <- c(latest, .lnk_publish_list(bucket, paste0(prefix, "/", d, "/"),
@@ -272,6 +309,9 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   for (i in seq_along(m$group_parts)) {
     m$group_parts[[i]]$version_id <- version(m$group_parts[[i]]$key)
   }
+  for (i in seq_along(m$tiles)) {
+    m$tiles[[i]]$version_id <- version(m$tiles[[i]]$key)
+  }
   if (!is.null(m$dependencies)) {
     m$dependencies$version_id <- version(m$dependencies$key)
   }
@@ -284,18 +324,18 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     unlink(tmp_man)
     stop("could not write the versioned manifest", call. = FALSE)
   }
-  step_done(sprintf("versions recorded for %d parts and %d per-group parts",
-                    length(m$parts), length(m$group_parts)))
+  step_done(sprintf("versions recorded for %d parts, %d per-group parts and %d tiles",
+                    length(m$parts), length(m$group_parts), length(m$tiles)))
   .lnk_publish_run(list(.lnk_publish_put_call(
     bucket, paste(prefix, "manifest.json", sep = "/"), f_man,
     "application/json", unname(tools::md5sum(f_man)),
     c("--cache-control", "no-cache"))))
   step_done("put manifest.json")
 
-  named <- paste(prefix, vapply(c(m$parts, m$group_parts), function(p) p$key,
-                                character(1)), sep = "/")
+  named <- paste(prefix, vapply(c(m$parts, m$group_parts, m$tiles),
+                                function(p) p$key, character(1)), sep = "/")
   stale <- character(0)
-  for (d in c("segment", "barriers", "barrier_overrides")) {
+  for (d in c("segment", "barriers", "barrier_overrides", "tiles")) {
     seg <- paste0(prefix, "/", d, "/")
     keys <- names(.lnk_publish_list(bucket, seg, "etag"))
     st <- setdiff(keys, named)
@@ -325,9 +365,16 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     stop("the published manifest does not list the local per-group parts",
          call. = FALSE)
   }
+  tl_keys <- function(mf) {
+    vapply(mf$tiles, function(p) paste(p$key, p$md5), character(1))
+  }
+  if (!identical(tl_keys(pub_m), tl_keys(m))) {
+    stop("the published manifest does not list the local tiles",
+         call. = FALSE)
+  }
   step_done("read back")
-  stamp(sprintf("published %d parts and %d per-group parts; %d stale keys deleted; %.1f min in all",
-                nrow(pub), length(m$group_parts), length(stale),
+  stamp(sprintf("published %d parts, %d per-group parts and %d tiles; %d stale keys deleted; %.1f min in all",
+                nrow(pub), length(m$group_parts), length(m$tiles), length(stale),
                 as.numeric(difftime(Sys.time(), t_all, units = "mins"))))
   quit(save = "no")
 }
@@ -354,11 +401,29 @@ conn <- lnk_db_conn(
   password = Sys.getenv("LNK_EXPORT_PASSWORD", "postgres"))
 
 t0 <- Sys.time()
+# link's checkout as the export reads it, before the root is written (a root
+# inside the checkout would read dirty afterwards); the tiles record the same
+link_state <- list(sha = .lnk_pkg_git_sha("link"),
+                   dirty = .lnk_pkg_git_dirty("link"))
 stamp("BUILD ", paste(names(configs), configs, sep = ":", collapse = ","),
       " -> ", root)
 lnk_scenario_export(conn, configs, root, wsgs = split_csv(opt("wsgs")),
                     species = split_csv(opt("species")),
                     replace = "--replace" %in% commandArgs(trailingOnly = TRUE))
+if ("--tiles" %in% commandArgs(trailingOnly = TRUE)) {
+  # from the parts just written, checked by md5, into a scratch table
+  # lnk_tiles_build() owns and drops (link#335)
+  cat_built <- lnk_catalog(file.path(root, "manifest.json"))
+  tiles <- lapply(unique(names(configs)), function(cf) {
+    t1 <- Sys.time()
+    e <- lnk_tiles_build(conn, cat_built, cf, root, link_state = link_state)
+    stamp(sprintf("tiles %s: %d segments, %.1f MB in %.1f min", e$key,
+                  as.integer(e$features), e$bytes / 1e6,
+                  as.numeric(difftime(Sys.time(), t1, units = "mins"))))
+    e
+  })
+  .lnk_manifest_tiles_set(root, tiles)
+}
 DBI::dbDisconnect(conn)
 
 v <- verify_tree(root)
@@ -367,7 +432,8 @@ if (length(v$bad) > 0L) {
        paste(v$bad, collapse = "; "), call. = FALSE)
 }
 cat_local <- lnk_catalog(file.path(root, "manifest.json"))
-stamp("built ", nrow(cat_local), " parts and ",
+stamp("built ", nrow(cat_local), " parts, ",
+      length(v$manifest$tiles), " tiles and ",
       length(v$manifest$files), " provenance/bundle files in ",
       format(round(difftime(Sys.time(), t0, units = "mins"), 1)),
       "; all verify")

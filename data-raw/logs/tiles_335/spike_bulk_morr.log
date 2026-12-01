@@ -1,0 +1,1 @@
+bulk_morr features=71339 species=BT,CH,CM,CO,PK,SK,ST write_min=0.1 tippecanoe_min=0.1 geojsonseq_mb=97 pmtiles_mb=19.5
