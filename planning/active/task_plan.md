@@ -17,6 +17,10 @@ No plan gate ran in the pane: a coordinator dispatched this park (the coordinato
 - **Nothing is folded into move 23 (#535)**, though #542 and #516 share `inst/extdata/vocabulary.csv` with it, against step 3's "joins the open move whose batches touch its files": move 23's plan is parked and its members are gated, and each move only appends a row to that file. A departure the go approves.
 - **No closures are proposed.** Every unplaced issue has an ask still open. #2 and #20 (literature stores, the evidence table: the knowledge repository holds both now) stay singles, as the last two passes kept them; they close only on the owner's word.
 
+- **Owner's answers at the plan gate (issue #549, "Answered at the plan gate, 2026-12-01"):**
+  1. File the consolidate issue for `research/accessible_km_divergence.md`, four words over the limit: **(a) file it.**
+  2. The 2026-05-11 parity record's header lines: **(b) leave them, as move 24 did; no issue about them.**
+
 ## The report
 
 ### Proposed closures
@@ -89,7 +93,7 @@ The research check flagged three files. Duplicate search: no open issue names an
 >
 > The research check flags it on `words`: 3,004 prose words against 3,000 (`research_check.sh`, 2026-12-01). Move 24 (#536) re-verified and dated it on 2026-11-29. A trim of its longest restated passage settles it.
 
-The second is four words over; see `## Open decisions`.
+The second is four words over; the owner said file it (decision 1).
 
 ### Umbrella drafts (filed at step 7 as shown, changed only where the go changes them)
 
@@ -207,23 +211,18 @@ Written from the current `planning/backlog.md` by these edits, each checked on a
 6. Batch sections 35 to 38 before `## Singles`, each with its carry line, the Touches line from its umbrella, and a paragraph as its umbrella says it (the text is in `findings.md`, "Batch sections as drafted").
 7. `## Singles`: `- #335: a webmap of published habitat; after the public read of `habitat/` (#548, on the publish track).`
 
-## Open decisions
-
-1. **File the consolidate issue for `research/accessible_km_divergence.md`, four words over the 3,000-word limit?** (a) File it, as the research check's rule asks (recommended: one short trim, and the flag stops recurring); (b) decline it at the go, and the file stays flagged every pass.
-2. **`research/provincial_parity_2026_05_11.md` names a person's laptop and the bcfishpass reference database's tunnel in its header (lines 6 and 7), in this public repo.** Move 24's rules allow one edit to a historical file: restating a private-repo or ssh-alias line. (a) File a research issue to restate those two lines in words (recommended); (b) leave them, as move 24 did.
-
 ## Phase 1: Set up the sweep's state
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to `$GD/backlog_frozen.txt` when that file is absent
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to `$GD/backlog_frozen.txt` when that file is absent
 
 ## Phase 2: Write the pass
 
-- [ ] `/backlog-sweep` step 5 (re-list against the frozen set; apply each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as a fact; write the file as above; coverage check with `SWEEP_ISSUE=549`), then step 6 (draft the four umbrella bodies to `umbrella_<n>.md` in the git dir after the go stamp, `UMBRELLAS=4`; scan the file and the drafts)
+- [x] `/backlog-sweep` step 5 (re-list against the frozen set; apply each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as a fact; write the file as above; coverage check with `SWEEP_ISSUE=549`), then step 6 (draft the four umbrella bodies to `umbrella_<n>.md` in the git dir after the go stamp, `UMBRELLAS=4`; scan the file and the drafts)
 
 ## Phase 3: File
 
-- [ ] Step 6's rule: a body the scan makes you rewrite is shown to the owner again before it is filed
-- [ ] Step 7: the Plan review ran before this baseline (`review-plan.md`) and is folded in here; file the four umbrellas and the agreed research issues (the file names the umbrellas), fill their numbers into the Moves table, the `## Order` rows, the batch carry lines and the `**Verified:**` clause; the tick check on a copy, the lanes re-check, the model check. No agreed closures to comment.
+- [x] Step 6's rule: a body the scan makes you rewrite is shown to the owner again before it is filed
+- [x] Step 7: the Plan review ran before this baseline (`review-plan.md`) and is folded in here; file the four umbrellas and the agreed research issues (the file names the umbrellas), fill their numbers into the Moves table, the `## Order` rows, the batch carry lines and the `**Verified:**` clause; the tick check on a copy, the lanes re-check, the model check. No agreed closures to comment.
 
 ## Phase 4: Commit
 

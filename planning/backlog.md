@@ -28,6 +28,16 @@ still says a token release bumps in its PR; #508 and #509 named only in a closur
 research check (22 files flagged, folded into #508 and #509); knowledge#139 still open, knowledge#235 closed on
 its stand-in · the pass's own issue, #528, closes with this commit · seven umbrellas filed for moves 19 to 25 (#531 to #537)
 
+**Verified:** 2026-12-01 against 48 open issues · **Produced by:** a read of the six open issues the
+file did not place (#548, #546, #545, #542, #540, #516) and their comments (none carried any); each premise
+against `origin/main` (153f6154, link 0.99.0): `vocabulary_version_fill.R` still loads the package to reach two
+internals, closure runs still resolve the outlet closure while the downstream check reads the line rule
+(`.lnk_wsg_line_deps()`), no link-owned observations file exists, and #540's wait on move 19 is met (PR #547);
+the research check (3 files flagged: `study_area_run.md` and `accessible_km_divergence.md` grown past 3,000
+words, and the 2026-05-11 parity record, a historical file move 24 left as it is); open issues in the
+knowledge repository on kokanee and on per-stream record sets (`repo:NewGraphEnvironment/knowledge is:open
+kokanee`, `... observations`) · the pass's own issue, #549 · four umbrellas filed for moves 26 to 29 (#550 to #553), and two research issues (#554, #555)
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -59,23 +69,27 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 9 | #477 | 12, 13: mapping codes as rules, the persist and run API (8 issues) | done: https://github.com/NewGraphEnvironment/link/pull/526 | A | 3, 7, 8, 13 | opus |
 | - [x] 10 | #478 | 14, 15: snapping, habitat upstream of each crossing (6 issues) | done: https://github.com/NewGraphEnvironment/link/pull/518 | C | 3 | opus |
 | - [x] 11 | #479 | 16: what blocks access at a barrier (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/521 | C | 3, 10, 16 | fable then opus |
-| - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | **waiting** on knowledge#139's decision of which method sets link's flow numbers | C | 3, 11, 16, 22, 23, 24 | opus |
+| - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | **waiting** on knowledge#139's decision of which method sets link's flow numbers | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
 | - [x] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | done: https://github.com/NewGraphEnvironment/link/pull/544 | E | — | opus |
-| - [ ] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | open | E | 22, 24 | fable then opus |
+| - [ ] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | open | E | 22, 24, 26 | fable then opus |
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
 | - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | — | fable |
+| - [ ] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | open: start here | H | — | sonnet |
+| - [ ] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | open | C | — | opus |
+| - [ ] 28 | #552 | 37: a link-owned table of fish observations (1 issue) | open | E | 23 | fable then opus |
+| - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records | E | 12, 23, 26, 28 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, and #548, the public read of `habitat/`, which waits on the owner's word after the account's budget and anomaly alerts; #548 and move 12 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #335, #480 and #490, are placed in their moves and singles) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -85,42 +99,46 @@ built and knowledge#120 reads it.
 
 ## Order
 
-| # | tracking | batch | issues | gate | why here |
-|---|---|---|---:|---|---|
-| 1 | #469 | parent gradient and grad tokens: #460, #420, #462, #463 | 4 | #462's option; #420 cut to the older builds' tokens | one vocabulary edit and one full-network build under `grad-parent` |
-| 2 | #470 | which records count: #400, #398, #425 | 3 | #400's date and pooling rule; #425's two-way codes | one species-code rule read by the filter, the walk and the checks; one `acc` row |
-| 3 | #470 | what each lift rests on: #434, #426, #427, #236 | 4 | `>=` or `>` at 1990-01-01; #427's threshold; #236 cut or closed | all edit `R/lnk_barrier_overrides.R`; the same `acc` row as batch 2 |
-| 4 | #471 | docs, research files and a check that fails on warnings: #456, #279, #275, #385, #493 | 5 | none | cheap, and every later move is checked on warnings and a green suite |
-| 5 | #472 | presence table as a copy plus an overlay: #402, #431, #436, #292 | 4 | #436's option; UTRE CH and QUES ST; rainbow trout's return | one presence file, one overlay mechanism, one `acc` row |
-| 6 | #473 | the export contract: #423, #333, #334, #465 | 4 | #423's column shape; #334's refusals and the bucket; #466 first or inside | all edit `R/lnk_scenario_export.R`; one crate release and one republish |
-| 7 | #473 | one-group runs that read downstream: #464, #461 | 2 | none | both edit `R/lnk_wsg_downstream_check.R` |
-| 8 | #474 | what a run stamps and checks before launch: #451, #446, #266, #458, #450, #269 | 6 | retire or refill `bcfishobs_sha`; one bcfishpass build rule; #450's range; tag pins or an `Imports:` floor | `R/lnk_log.R` and the driver's pre-flight; one release before the next provincial run |
-| 9 | #474 | how primitives load: #459, #276, #273, #270 | 4 | ETag change or age per table | `snapshot_bcfp.sh` and the vintage gate; one primitives reload proves it |
-| 10 | #475 | drivers: #278, #281, #166, #181, #179, #110 | 6 | retire the legacy `wsgs_*` path | one pass over `data-raw/` argument handling |
-| 11 | #476 | rules builder and `dimensions.csv`: #75, #86, #129, #189, #212, #316, #327 | 7 | #212 to GR only; #316 and #327 adopt or decline; #86 cut | one rules regeneration and diff |
-| 12 | #477 | mapping codes as rules: #197, #153, #191, #351 | 4 | `""` for absent species | one parity run shows the output unchanged |
-| 13 | #477 | the persist and run API: #177, #176, #159, #204 | 4 | shims or hard renames; #204 against #169 | one release carries the deprecations |
-| 14 | #478 | snapping: #313, #314, #383 | 3 | wrap or retire; the tie rule | one re-snap, then a re-model of both configs |
-| 15 | #478 | habitat upstream of each crossing: #321, #232, #356 | 3 | none | one live parity against bcfishpass's crossings |
-| 16 | #479 | what blocks access at a barrier: #201, #83, #341, #386, #236 | 5 | a deliberate departure from bcfishpass; #386's rule | one `acc` row and one provincial re-model |
-| 17 | #480 | thresholds from knowledge's table: #346, #343, #322 | 3 | knowledge#139's flow method; the table version | `default_tuned`'s thresholds file, read from one published table |
-| 18 | #480 | MAD everywhere on wet's flows: #387, #389 | 2 | the same flow decision | one five-group build |
-| 19 | #480 | the PARS vignette: #390, #342 | 2 | none | #342 shows batch 17's values |
-| 20 | #481 | the next fresh pin: #452, #288, #222 | 3 | which variables both connection helpers read | one pin bump and one host re-prep |
-| 21 | #499 | primitive tables in one shape: #494 | 1 | which `cabd.dams` layout is the standard | a run with a new cloud host is refused until it lands |
-| 22 | #499 | publish in parallel, and the public read: #488, #334 | 2 | worker pool or the CLI's parallel copy; whether the public read is ready | both are `habitat_publish.R`'s publish step; one full publish measures it |
-| 23 | #500 | load an export's input snapshots: #491 | 1 | crate#66's contract; the crate release pinned | after batch 21 settles the table layout the loader writes into |
-| 24 | #501 | rainbow trout back in `default`: #497, #402 | 2 | how a rainbow trout record is told from steelhead; the pending rows | one record rule, one overlay, one `acc` row, before the provincial runs |
-| 25 | #502 | province-wide builds at the new tokens: #490, #510 | 2 | the run decisions; whether move 11's `acc` row goes first | the parent-gradient build needs `default` and `default_minimal` at one `acc` |
-| 26 | #507 | fresh's internals by argument: #504 | 1 | formals link passes or full signatures; before or after fresh#329 | one pin bump to fresh 0.56.0 and one pre-run gate pay for both |
-| 27 | #531 | study-area runs at 0.95.0: #527, #522, #525 | 3 | #522's option; whether a finished run drops its working schemas by default | one end-to-end `study_area_run.sh` on a small closure proves all three |
-| 28 | #532 | the PSCIS placement in the persist schema: #529 | 1 | the table's name and key | one persisted table and its init |
-| 29 | #533 | fresh 0.57.0: #511 | 1 | whether reservoirs in `lake_rearing` need a token | one pin bump and one pre-run gate |
-| 30 | #534 | how vocabulary rows name a version: #523 | 1 | #523's option | it decides how batch 31's and move 23's `acc` rows are written |
-| 31 | #534 | six presence cells: #515 (#516 left 2026-11-29) | 1 | each of the six cells from the literature | one presence overlay and one `acc` row |
-| 32 | #535 | which crossing and lift rules `default` adopts: #341, #520 | 2 | the values and their sources; adopt or reject the second BT rule | one `acc` row, one write-up in `research/barrier_rules.md` |
-| 33 | #536 | the research files: #508, #509 | 2 | none | one pass over `research/` |
-| 34 | #537 | dams and barrier ingredients: #201, #83 | 2 | the owner's read of #479's draft | one issue replaces both before any code |
+| # | tracking | batch | issues | gate | headless | why here |
+|---|---|---|---:|---|---|---|
+| 1 | #469 | parent gradient and grad tokens: #460, #420, #462, #463 | 4 | #462's option; #420 cut to the older builds' tokens | — | one vocabulary edit and one full-network build under `grad-parent` |
+| 2 | #470 | which records count: #400, #398, #425 | 3 | #400's date and pooling rule; #425's two-way codes | — | one species-code rule read by the filter, the walk and the checks; one `acc` row |
+| 3 | #470 | what each lift rests on: #434, #426, #427, #236 | 4 | `>=` or `>` at 1990-01-01; #427's threshold; #236 cut or closed | — | all edit `R/lnk_barrier_overrides.R`; the same `acc` row as batch 2 |
+| 4 | #471 | docs, research files and a check that fails on warnings: #456, #279, #275, #385, #493 | 5 | none | — | cheap, and every later move is checked on warnings and a green suite |
+| 5 | #472 | presence table as a copy plus an overlay: #402, #431, #436, #292 | 4 | #436's option; UTRE CH and QUES ST; rainbow trout's return | — | one presence file, one overlay mechanism, one `acc` row |
+| 6 | #473 | the export contract: #423, #333, #334, #465 | 4 | #423's column shape; #334's refusals and the bucket; #466 first or inside | — | all edit `R/lnk_scenario_export.R`; one crate release and one republish |
+| 7 | #473 | one-group runs that read downstream: #464, #461 | 2 | none | — | both edit `R/lnk_wsg_downstream_check.R` |
+| 8 | #474 | what a run stamps and checks before launch: #451, #446, #266, #458, #450, #269 | 6 | retire or refill `bcfishobs_sha`; one bcfishpass build rule; #450's range; tag pins or an `Imports:` floor | — | `R/lnk_log.R` and the driver's pre-flight; one release before the next provincial run |
+| 9 | #474 | how primitives load: #459, #276, #273, #270 | 4 | ETag change or age per table | — | `snapshot_bcfp.sh` and the vintage gate; one primitives reload proves it |
+| 10 | #475 | drivers: #278, #281, #166, #181, #179, #110 | 6 | retire the legacy `wsgs_*` path | — | one pass over `data-raw/` argument handling |
+| 11 | #476 | rules builder and `dimensions.csv`: #75, #86, #129, #189, #212, #316, #327 | 7 | #212 to GR only; #316 and #327 adopt or decline; #86 cut | — | one rules regeneration and diff |
+| 12 | #477 | mapping codes as rules: #197, #153, #191, #351 | 4 | `""` for absent species | — | one parity run shows the output unchanged |
+| 13 | #477 | the persist and run API: #177, #176, #159, #204 | 4 | shims or hard renames; #204 against #169 | — | one release carries the deprecations |
+| 14 | #478 | snapping: #313, #314, #383 | 3 | wrap or retire; the tie rule | — | one re-snap, then a re-model of both configs |
+| 15 | #478 | habitat upstream of each crossing: #321, #232, #356 | 3 | none | — | one live parity against bcfishpass's crossings |
+| 16 | #479 | what blocks access at a barrier: #201, #83, #341, #386, #236 | 5 | a deliberate departure from bcfishpass; #386's rule | — | one `acc` row and one provincial re-model |
+| 17 | #480 | thresholds from knowledge's table: #346, #343, #322 | 3 | knowledge#139's flow method; the table version | — | `default_tuned`'s thresholds file, read from one published table |
+| 18 | #480 | MAD everywhere on wet's flows: #387, #389 | 2 | the same flow decision | — | one five-group build |
+| 19 | #480 | the PARS vignette: #390, #342 | 2 | none | likely | #342 shows batch 17's values |
+| 20 | #481 | the next fresh pin: #452, #288, #222 | 3 | which variables both connection helpers read | — | one pin bump and one host re-prep |
+| 21 | #499 | primitive tables in one shape: #494 | 1 | which `cabd.dams` layout is the standard | — | a run with a new cloud host is refused until it lands |
+| 22 | #499 | publish in parallel, and the public read: #488, #334 | 2 | worker pool or the CLI's parallel copy; whether the public read is ready | — | both are `habitat_publish.R`'s publish step; one full publish measures it |
+| 23 | #500 | load an export's input snapshots: #491 | 1 | crate#66's contract; the crate release pinned | — | after batch 21 settles the table layout the loader writes into |
+| 24 | #501 | rainbow trout back in `default`: #497, #402 | 2 | how a rainbow trout record is told from steelhead; the pending rows | — | one record rule, one overlay, one `acc` row, before the provincial runs |
+| 25 | #502 | province-wide builds at the new tokens: #490, #510 | 2 | the run decisions; whether move 11's `acc` row goes first | — | the parent-gradient build needs `default` and `default_minimal` at one `acc` |
+| 26 | #507 | fresh's internals by argument: #504 | 1 | formals link passes or full signatures; before or after fresh#329 | — | one pin bump to fresh 0.56.0 and one pre-run gate pay for both |
+| 27 | #531 | study-area runs at 0.95.0: #527, #522, #525 | 3 | #522's option; whether a finished run drops its working schemas by default | — | one end-to-end `study_area_run.sh` on a small closure proves all three |
+| 28 | #532 | the PSCIS placement in the persist schema: #529 | 1 | the table's name and key | — | one persisted table and its init |
+| 29 | #533 | fresh 0.57.0: #511 | 1 | whether reservoirs in `lake_rearing` need a token | — | one pin bump and one pre-run gate |
+| 30 | #534 | how vocabulary rows name a version: #523 | 1 | #523's option | — | it decides how batch 31's and move 23's `acc` rows are written |
+| 31 | #534 | six presence cells: #515 (#516 left 2026-11-29) | 1 | each of the six cells from the literature | — | one presence overlay and one `acc` row |
+| 32 | #535 | which crossing and lift rules `default` adopts: #341, #520 | 2 | the values and their sources; adopt or reject the second BT rule | — | one `acc` row, one write-up in `research/barrier_rules.md` |
+| 33 | #536 | the research files: #508, #509 | 2 | none | — | one pass over `research/` |
+| 34 | #537 | dams and barrier ingredients: #201, #83 | 2 | the owner's read of #479's draft | — | one issue replaces both before any code |
+| 35 | #550 | the vocabulary fill without the Imports floors: #545 | 1 | — | likely | it runs at every token release; move 23's is the next, and waits on it |
+| 36 | #551 | closure runs model the groups the line rule reads: #546 | 1 | #546's option; the variants base's order | — | one small closure run into an empty schema proves it |
+| 37 | #552 | a link-owned table of fish observations: #542 | 1 | its shape and columns; what it feeds; how a source is cited; the first row's date and place | — | one new bundle file and its reader, before any row is added |
+| 38 | #553 | kokanee back in `default`: #516 | 1 | #516's four questions, answered from the literature review | — | one record rule, one overlay, one `acc` row, as rainbow trout's return was |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -582,6 +600,59 @@ check flags 22 files: grown (`words` or `sections`) and undated as those issues 
 archived plan, to be filed once the owner has read it. Gate: that read; a deliberate departure from
 bcfishpass.
 
+### 35. The vocabulary fill without the Imports floors
+
+- [ ] Carried by move 26, #550
+
+**Touches:** `data-raw/vocabulary_version_fill.R`, `tests/testthat/test-lnk_vocabulary.R`, `CLAUDE.md`
+
+#545 (the release step that fills `next` in `inst/extdata/vocabulary.csv` calls `pkgload::load_all()` only to
+reach `.lnk_vocabulary_fill()` and `.lnk_vocabulary_read_path()`, which use base R alone, so on a host with
+a dependency below DESCRIPTION's `Imports:` floors it stops after the release has bumped DESCRIPTION and NEWS).
+No owner gate: sourcing `R/lnk_vocabulary.R` alone, or a convention line, is a mechanism the plan decides. It
+lands before move 23's release, the next to run the fill: move 23 waits on it.
+
+### 36. Closure runs model the groups the line rule reads
+
+- [ ] Carried by move 27, #551
+
+**Touches:** `R/lnk_wsg_resolve.R`, `R/lnk_wsg_downstream_check.R`, `R/lnk_downstream.R`, `data-raw/study_area_wsgs.R`, `data-raw/study_area_run.sh`, `data-raw/study_area_lines.sh`, `data-raw/study_area_lines_check.R`, `data-raw/wsg_recompute_one.R`, `data-raw/habitat_variants_build.R`, `research/study_area_run.md`
+
+#546 (a closure run resolves the outlet closure, while the recompute's downstream check reads every group the
+line rule names, so a closure run into a schema that lacks them needs `LNK_GUARD_DOWNSTREAM_NOTE`; the
+transitive line rule reaches 192 to 196 of 241 groups, one level 17 to 44). Split from move 19, so it joins
+a move of its own. Gate: #546's three options (one level, with the override reason written for the added
+groups and their outputs marked unchecked; the added groups' barriers loaded from a published export at 0.93.0
+or later; a walk limited to what the focal groups' paths reach, not measured); the variants base's error-mode
+check on groups whose lines depend on each other. One small closure run into an empty schema proves it. Moves 12 and 17 wait on it (the variants build; the study-area research file).
+
+### 37. A link-owned table of fish observations
+
+- [ ] Carried by move 28, #552
+
+**Touches:** a new `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/overrides/README.md`, `inst/extdata/configs/default/config.yaml`, `R/lnk_observation_records.R`, `R/lnk_presence_check.R`, `R/lnk_pipeline_prepare.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_access.R`, `R/lnk_vocabulary.R`, `tests/testthat/test-lnk_observation_records.R`, `RUNBOOK.md`, `research/species_presence.md`, `inst/extdata/vocabulary.csv`
+
+#542 (records the provincial database does not hold, our own surveys, colleagues' data and the literature,
+count in link the way bcfishobs records do, each with its source; link can take a record out today, never add
+one). Gate: its shape (a bundle file beside the exclusions, or a dataset loaded beside bcfishobs) and columns;
+what it feeds (the presence check only, or also the breaks, code 2 and the lifts, which moves the `cut` and
+`acc` specs with every row); how a source is cited; the first row, the Duncan cutthroat sighting, whose date
+and place come from the owner. The knowledge repository is building per-stream record sets from the literature
+and from our own eDNA beside the Province's observations (an open-issue search for "observations" there): the
+plan decides whether this table reads them or they read it. Waits on move 23, which writes
+`inst/extdata/vocabulary.csv`.
+
+### 38. Kokanee back in `default`
+
+- [ ] Carried by move 29, #553
+
+**Touches:** `inst/extdata/configs/default/species_modelled.csv`, `inst/extdata/configs/default/species_pooling.csv`, `inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv`, `inst/extdata/configs/default/wsg_species_presence_review.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/dictionary_species_pooling.csv`, `R/lnk_observation_records.R`, `R/lnk_pipeline_species.R`, `R/lnk_presence_measures.R`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_vocabulary.R`, `inst/extdata/vocabulary.csv`, `RUNBOOK.md`, `research/species_presence.md`
+
+#516 (source kokanee's presence column, decide its 138 review rows, model KO again: a new `acc` row). It waits
+on the knowledge repository's literature review telling kokanee from sockeye records (owner, 2026-11-29, at move
+22's gate), whose answers settle the four questions in #516's body. It also waits on moves 12, 23, 26 and 28, which edit its files. Gate: those four questions. It lands before
+move 17 where it can, so its `acc` row does not make the provincial builds stale.
+
 ## Singles
 
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key; fresh#231 and fresh#218 hold fresh's half.
@@ -594,7 +665,7 @@ bcfishpass.
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
 - #130: BULK SK's upstream-spawning over-credit, parked as the only outlier; close as an accepted divergence or measure more groups.
 - #332: a desktop GeoPackage of the export; after move 5, with its QGIS consumer.
-- #335: a webmap of published habitat; after #334's public read (move 5).
+- #335: a webmap of published habitat; after the public read of `habitat/` (#548, on the publish track).
 - #52: channel-class break positions against gradient thresholds; research.
 - #21: growing-season degree days as an intrinsic variable; research, its temperature input is outside link.
 - #20: literature and observation evidence for each departure from bcfishpass; knowledge now holds the literature evidence table.
