@@ -3,6 +3,16 @@
 [diff] PASS BT gains 73 lifts
 [diff] PASS every added evidence row carries lift_rule salmon
 [diff] PASS no evidence row is lost
+  species spawning_m_before spawning_m_after rearing_m_before rearing_m_after
+1      ch             499.0            315.9            416.0             150
+2      cm            1026.7            760.7              0.0               0
+3      co             544.0            461.1            416.0             150
+4      pk             416.0            150.0              0.0               0
+5      sk             333.1            150.0              0.0               0
+6      st             416.0            150.0            931.1             150
+7     wct               0.0              0.0              0.0               0
+8      rb             416.0            150.0            931.1             150
+9      gr               0.0              0.0              0.0               0
 [diff] re-cut lines: 10; other species' accessible km moved on them: ch 0.000, cm 0.000, co 0.000, pk 0.000, sk 0.000, st 0.000, wct 0.000, rb 0.000, gr 0.000
 [diff] PASS on re-cut lines no other species' accessible km moves
 [diff] PASS identical segments: other species' access unchanged (0 differ)

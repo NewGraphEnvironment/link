@@ -62,7 +62,8 @@ rec <- q(sprintf(
       AND e.downstream_route_measure = c.downstream_route_measure
       AND e.species_code = 'BT' AND e.lift_rule = 'salmon'
      LEFT JOIN bcfishobs.observations o ON o.observation_key = e.evidence_key
-    ORDER BY c.wsg, c.blue_line_key, c.downstream_route_measure, e.observation_date",
+    ORDER BY c.wsg, c.blue_line_key, c.downstream_route_measure, e.observation_date,
+             e.evidence_key",
   lit(steelhead), adult_sql))
 stopifnot(!anyNA(rec$species_code_raw))
 wcsv(rec, "added_lifts_records.csv")
@@ -166,6 +167,22 @@ lifts <- utils::read.csv(file.path(out, "added_lifts.csv"))
 per <- merge(per, lifts[, c(key, "added_km", "opens_bt_water", "bt_present_in_holder")],
              by = key, all.x = TRUE)
 wcsv(per[order(-per$added_km, per$wsg), ], "count2_lifts.csv")
+
+# Distinct steelhead records (one record can count under several nested lifts,
+# so the per-lift columns above count (lift, record) pairs): under the lifts
+# that open BT water, and under those of them not resting on salmon.
+st_distinct <- function(lifts, set) {
+  m <- merge(rec[rec$is_steelhead, ], lifts[, key], by = key)
+  u <- unique(m[, c("observation_key", "adult_or_spawning", "stage_unknown")])
+  data.frame(set = set, records = nrow(u),
+             adult_or_spawning = sum(u$adult_or_spawning),
+             no_stage = sum(u$stage_unknown & !u$adult_or_spawning),
+             other_stage = sum(!u$adult_or_spawning & !u$stage_unknown))
+}
+op <- per[per$opens_bt_water %in% TRUE, ]
+wcsv(rbind(st_distinct(op, "lifts opening BT water"),
+           st_distinct(op[op$rests_on != "salmon", ], "of those, not resting on salmon")),
+     "steelhead_records_distinct.csv")
 
 split_tab <- function(by) {
   t <- stats::aggregate(list(lifts = rep(1L, nrow(per)), added_km = per$added_km),

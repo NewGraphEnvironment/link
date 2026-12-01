@@ -13,7 +13,8 @@
 #      re-cut ones (where an added lift removes a BT cut or exposes the BT
 #      barriers above it), listed with per-species km before and after;
 #   3. on identical segments, no other species' access, habitat or mapping
-#      code moves; BT's may;
+#      code moves; BT's may; on re-cut lines other species' habitat is
+#      reported (re-segmentation moves where a gradient test reads);
 #   4. BT accessible km after less before (lnk_rollup_wsg()) against the
 #      estimate from analyze.R's restricted S_before and S_after for that group
 #      (run analyze.R with --only=run/only_salmon.csv first, so S_after is the
@@ -129,6 +130,30 @@ coalesce0 <- function(v) ifelse(is.na(v), 0, v)
 moved_other <- vapply(nonbt, function(s) {
   sum(abs(coalesce0(rc[[paste0(s, "_after")]]) - coalesce0(rc[[paste0(s, "_before")]])))
 }, numeric(1))
+# Other species' habitat on the re-cut lines: re-segmentation moves where a
+# gradient test reads, so it can move; reported, not asserted.
+hab_recut <- do.call(rbind, lapply(nonbt, function(s) {
+  t <- paste0("streams_habitat_", s)
+  got <- function(this, other) q(sprintf(
+    "SELECT round(coalesce(sum(st.length_metre) FILTER (WHERE h.spawning), 0)::numeric, 1) AS spawning_m,
+            round(coalesce(sum(st.length_metre) FILTER (WHERE h.rearing), 0)::numeric, 1) AS rearing_m
+       FROM %1$s.streams st
+       JOIN %1$s.%4$s h USING (id_segment, watershed_group_code)
+      WHERE st.watershed_group_code IN (%3$s)
+        AND NOT EXISTS (SELECT 1 FROM %2$s.streams o
+                         WHERE o.watershed_group_code = st.watershed_group_code
+                           AND o.blue_line_key = st.blue_line_key
+                           AND o.downstream_route_measure = st.downstream_route_measure
+                           AND round(o.length_metre::numeric, 3) = round(st.length_metre::numeric, 3))",
+    this, other, W, t))
+  if (!nrow(q(sprintf("SELECT 1 FROM information_schema.tables WHERE table_schema = '%s'
+                         AND table_name = '%s'", sb, t)))) return(NULL)
+  b <- got(sb, sa); a <- got(sa, sb)
+  data.frame(species = s, spawning_m_before = b$spawning_m, spawning_m_after = a$spawning_m,
+             rearing_m_before = b$rearing_m, rearing_m_after = a$rearing_m)
+}))
+wcsv(hab_recut, "recut_habitat_other_species.csv")
+print(hab_recut)
 cat(sprintf("[diff] re-cut lines: %d; other species' accessible km moved on them: %s\n",
             nrow(rc), paste(sprintf("%s %.3f", nonbt, moved_other), collapse = ", ")))
 check(all(moved_other < 0.01), "on re-cut lines no other species' accessible km moves")

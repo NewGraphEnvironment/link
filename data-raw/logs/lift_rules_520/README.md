@@ -59,13 +59,15 @@ What the 123 rest on (`run/count2_lifts.csv`, `run/added_lifts_records.csv`):
   hybrids, excluded records included) upstream in the raw records.
 - 36 of the 123 are falls; 13 of those rest on exactly two records (12 of them
   two salmon records), the case the first presence review does not count.
-- Of the 800 steelhead records under the 123, 10 are adult or spawning by their
-  life stage or activity, 681 another stage (juvenile, fry, parr, smolt and the
-  like) and 109 carry no stage; the 21 lifts not resting on salmon stand on 69 of
-  them (6, 31 and 32). A summer- or winter-run code (SST, WST) names a run, not a
-  life stage, so it does not count as adult. Province-wide, 1,586 of 17,309
-  steelhead records are adult or spawning and 11,346 carry no stage
-  (`run/context_stage_mix.csv`).
+- 402 distinct steelhead records sit under the 123 lifts (a record above nested
+  lifts counts once): 6 adult or spawning by their life stage or activity, 336
+  another stage (juvenile, fry, parr, smolt and the like) and 60 with no stage.
+  The 21 lifts not resting on salmon stand on 28 of them (3, 9 and 16;
+  `run/steelhead_records_distinct.csv`). The per-lift columns of
+  `count2_lifts.csv` count (lift, record) pairs. A summer- or winter-run code
+  (SST, WST) names a run, not a life stage, so it does not count as adult.
+  Province-wide, 1,586 of 17,309 steelhead records are adult or spawning and
+  11,346 carry no stage (`run/context_stage_mix.csv`).
   The bundle excludes 35 steelhead records as data errors, 20 of whose notes
   name rainbow trout or residents (`run/context_steelhead_exclusions.csv`).
 

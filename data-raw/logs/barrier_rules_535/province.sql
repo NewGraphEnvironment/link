@@ -4,8 +4,10 @@
 -- Reads whse_fish.pscis_assessment_svw (one row per assessment) on the local
 -- fwapg. Read-only. Usage:
 --   psql -h localhost -U postgres -d fwapg -f province.sql > province.out
--- The "barrier set" is what default's one rule (the source's own status) puts
--- in it for an assessed crossing: current result BARRIER or POTENTIAL.
+-- The "barrier set" here is the province's current result as published: BARRIER
+-- or POTENTIAL. default's one rule reads the same status after its correction
+-- file (user_pscis_barrier_status.csv), which takes 34 assessed crossings out and
+-- puts 243 in; that file is not applied here.
 
 \echo '== 0. The PSCIS load this reads'
 SELECT host, n_rows, loaded_at, content_md5, notes
