@@ -32,8 +32,13 @@ least 30 days after a republish supersedes them; otherwise a part reads
 only if its content is unchanged). Attributes: `manifest` (where it was
 read), `id`, `built`, `provenance`, `datasets` (each dataset's column
 contract as the export wrote it), `configs` (per config: the log rows of
-each build, config hashes, the builds' tokens, discharge, bundles) and
-`files` (the provenance and bundle files).
+each build, config hashes, the builds' tokens, discharge, bundles),
+`files` (the provenance and bundle files) and `tiles` (per config, its
+PMTiles file from
+[`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md):
+`key`, `md5`, `bytes`, `version_id` once published, the md5s of the
+parts it was built from, and how it was built; an empty list in a tree
+with none).
 
 ## Details
 
@@ -48,7 +53,8 @@ Other export:
 [`lnk_db_load()`](https://newgraphenvironment.github.io/link/reference/lnk_db_load.md),
 [`lnk_downstream_files()`](https://newgraphenvironment.github.io/link/reference/lnk_downstream_files.md),
 [`lnk_downstream_load()`](https://newgraphenvironment.github.io/link/reference/lnk_downstream_load.md),
-[`lnk_scenario_export()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_export.md)
+[`lnk_scenario_export()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_export.md),
+[`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md)
 
 ## Examples
 

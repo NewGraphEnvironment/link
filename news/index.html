@@ -36,6 +36,24 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong>Map tiles of the published habitat: one PMTiles file per config, regenerated per build</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/335" class="external-link">#335</a>).
+<ul><li>
+<strong><code><a href="../reference/lnk_tiles_build.html">lnk_tiles_build()</a></code></strong> (new export) writes <code>tiles/v1/config=&lt;config&gt;.pmtiles</code> under an export’s root: one feature per segment, its line cut from its Freshwater Atlas feature, with <code>blue_line_key</code>, both measures, <code>watershed_group_code</code>, <code>stream_order</code>, <code>edge_type</code> and, per species, <code>&lt;sp&gt;_access</code>, <code>_spawning</code>, <code>_rearing</code>, <code>_lake_rearing</code> and <code>_wetland_rearing</code>. A species not modelled in a group has no value there. The columns, the layer and the zoom each stream order first appears at (5 to 14) are link’s contract, <code>inst/extdata/tiles_habitat_v1.yaml</code>; a change to it moves to <code>tiles/v2/</code>.</li>
+<li>
+<strong>Built from the published parts</strong>, loaded md5-checked into a scratch table the builder drops, so the manifest’s tiles entry names the parts it came from. Written by tippecanoe (2.17 or later on the PATH), which writes the same bytes from the same input; the entry’s <code>features_md5</code> names that input, which also carries the lines this database’s FWA gives. It refuses a segment whose feature the database lacks, a cut that is not one line, and segment columns that differ by species.</li>
+<li>
+<strong>Each segment’s line is its feature joined by <code>linear_feature_id</code></strong> and cut with <code>ST_LocateBetween()</code> between its measures, never joined on measure equality (shared with the desktop GeoPackage, <a href="https://github.com/NewGraphEnvironment/link/issues/332" class="external-link">#332</a>). Every BULK and MORR row of the published <code>default</code> cuts to one line within 2.6e-10 m of its length; <code><a href="../reference/lnk_db_load.html">lnk_db_load()</a></code>’s documentation now says so.</li>
+<li>
+<strong>The manifest lists the tiles</strong> (<code>tiles[]</code>, and <code><a href="../reference/lnk_catalog.html">lnk_catalog()</a></code>’s <code>tiles</code> attribute). An export carries forward the tiles of configs it does not name and drops those of configs it names. <code>habitat_publish.R</code> BUILD gains <code>--tiles</code>; PUBLISH puts, versions and reads back the tiles, keeps them from its stale delete (which now covers <code>tiles/</code>), skips an unchanged file by ETag, and refuses a root that drops a live tiles key, fills a published key under another contract, or holds tiles from a dirty tree, from other parts, or under another contract than their version’s. A contract’s identity is a fingerprint of its YAML, the generated feature SQL and tippecanoe’s arguments; each released version’s value is held in the package, and the builder refuses a checkout that computes another.</li>
+<li>
+<strong>Measured on the province</strong> (m1, the root published 2026-11-14): 5,457,601 segments in 1.46 GB, about 30 min from the parts; at zoom 14 only the 60 segments shorter than a tile unit drop out, and no tile is thinned (<code>data-raw/logs/tiles_335/</code>).</li>
+<li>
+<strong>Owed after merge:</strong> PUBLISH of the tiles (the operator’s word); tippecanoe on the cloud image; a lifecycle exclusion for <code>tiles/</code> before public read (<a href="https://github.com/NewGraphEnvironment/link/issues/548" class="external-link">#548</a>) opens them to browsers. Until then a map reads them with credentials.</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.100.0" id="link-01000">link 0.100.0<a class="anchor" aria-label="anchor" href="#link-01000"></a></h2>
 <ul><li>
 <strong><code>default</code> lifts a bull trout barrier where two or more salmon records since 1990 sit upstream; the province’s crossing result stays its one crossing rule</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/535" class="external-link">#535</a>, backlog move 23: <a href="https://github.com/NewGraphEnvironment/link/issues/520" class="external-link">#520</a>, <a href="https://github.com/NewGraphEnvironment/link/issues/341" class="external-link">#341</a>).

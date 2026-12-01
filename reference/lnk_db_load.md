@@ -3,9 +3,13 @@
 Fetches the parts a catalog lists, checks each one's size and md5
 against the manifest before reading it, and writes their rows to one
 table, keyed
-`(config, species, blue_line_key, downstream_route_measure)`. Join it to
-`whse_basemapping.fwa_stream_networks_sp` by `blue_line_key` and measure
-to cut each segment's line.
+`(config, species, blue_line_key, downstream_route_measure)`. Each row's
+line is its FWA feature's geometry between its two measures: join
+`whse_basemapping.fwa_stream_networks_sp` by `linear_feature_id` and cut
+with
+`ST_LocateBetween(geom, downstream_route_measure, upstream_route_measure)`,
+never by measure equality (a segment's measures need not equal its
+feature's).
 
 ## Usage
 
@@ -74,7 +78,8 @@ Other export:
 [`lnk_catalog()`](https://newgraphenvironment.github.io/link/reference/lnk_catalog.md),
 [`lnk_downstream_files()`](https://newgraphenvironment.github.io/link/reference/lnk_downstream_files.md),
 [`lnk_downstream_load()`](https://newgraphenvironment.github.io/link/reference/lnk_downstream_load.md),
-[`lnk_scenario_export()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_export.md)
+[`lnk_scenario_export()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_export.md),
+[`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md)
 
 ## Examples
 

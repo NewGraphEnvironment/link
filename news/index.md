@@ -1,5 +1,61 @@
 # Changelog
 
+## link (development version)
+
+- **Map tiles of the published habitat: one PMTiles file per config,
+  regenerated per build**
+  ([\#335](https://github.com/NewGraphEnvironment/link/issues/335)).
+  - **[`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md)**
+    (new export) writes `tiles/v1/config=<config>.pmtiles` under an
+    export’s root: one feature per segment, its line cut from its
+    Freshwater Atlas feature, with `blue_line_key`, both measures,
+    `watershed_group_code`, `stream_order`, `edge_type` and, per
+    species, `<sp>_access`, `_spawning`, `_rearing`, `_lake_rearing` and
+    `_wetland_rearing`. A species not modelled in a group has no value
+    there. The columns, the layer and the zoom each stream order first
+    appears at (5 to 14) are link’s contract,
+    `inst/extdata/tiles_habitat_v1.yaml`; a change to it moves to
+    `tiles/v2/`.
+  - **Built from the published parts**, loaded md5-checked into a
+    scratch table the builder drops, so the manifest’s tiles entry names
+    the parts it came from. Written by tippecanoe (2.17 or later on the
+    PATH), which writes the same bytes from the same input; the entry’s
+    `features_md5` names that input, which also carries the lines this
+    database’s FWA gives. It refuses a segment whose feature the
+    database lacks, a cut that is not one line, and segment columns that
+    differ by species.
+  - **Each segment’s line is its feature joined by `linear_feature_id`**
+    and cut with `ST_LocateBetween()` between its measures, never joined
+    on measure equality (shared with the desktop GeoPackage,
+    [\#332](https://github.com/NewGraphEnvironment/link/issues/332)).
+    Every BULK and MORR row of the published `default` cuts to one line
+    within 2.6e-10 m of its length;
+    [`lnk_db_load()`](https://newgraphenvironment.github.io/link/reference/lnk_db_load.md)’s
+    documentation now says so.
+  - **The manifest lists the tiles** (`tiles[]`, and
+    [`lnk_catalog()`](https://newgraphenvironment.github.io/link/reference/lnk_catalog.md)’s
+    `tiles` attribute). An export carries forward the tiles of configs
+    it does not name and drops those of configs it names.
+    `habitat_publish.R` BUILD gains `--tiles`; PUBLISH puts, versions
+    and reads back the tiles, keeps them from its stale delete (which
+    now covers `tiles/`), skips an unchanged file by ETag, and refuses a
+    root that drops a live tiles key, fills a published key under
+    another contract, or holds tiles from a dirty tree, from other
+    parts, or under another contract than their version’s. A contract’s
+    identity is a fingerprint of its YAML, the generated feature SQL and
+    tippecanoe’s arguments; each released version’s value is held in the
+    package, and the builder refuses a checkout that computes another.
+  - **Measured on the province** (m1, the root published 2026-11-14):
+    5,457,601 segments in 1.46 GB, about 30 min from the parts; at zoom
+    14 only the 60 segments shorter than a tile unit drop out, and no
+    tile is thinned (`data-raw/logs/tiles_335/`).
+  - **Owed after merge:** PUBLISH of the tiles (the operator’s word);
+    tippecanoe on the cloud image; a lifecycle exclusion for `tiles/`
+    before public read
+    ([\#548](https://github.com/NewGraphEnvironment/link/issues/548))
+    opens them to browsers. Until then a map reads them with
+    credentials.
+
 ## link 0.100.0
 
 - **`default` lifts a bull trout barrier where two or more salmon

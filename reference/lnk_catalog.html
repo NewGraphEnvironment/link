@@ -75,8 +75,11 @@ content is unchanged).
 Attributes: <code>manifest</code> (where it was read), <code>id</code>, <code>built</code>, <code>provenance</code>,
 <code>datasets</code> (each dataset's column contract as the export wrote it),
 <code>configs</code> (per config: the log rows of each build, config hashes, the
-builds' tokens, discharge, bundles) and <code>files</code> (the provenance and
-bundle files).</p>
+builds' tokens, discharge, bundles), <code>files</code> (the provenance and
+bundle files) and <code>tiles</code> (per config, its PMTiles file from
+<code><a href="lnk_tiles_build.html">lnk_tiles_build()</a></code>: <code>key</code>, <code>md5</code>, <code>bytes</code>, <code>version_id</code> once
+published, the md5s of the parts it was built from, and how it was
+built; an empty list in a tree with none).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -91,7 +94,8 @@ command line with the caller's credentials, which a private prefix needs:
 <code><a href="lnk_db_load.html">lnk_db_load()</a></code>,
 <code><a href="lnk_downstream_files.html">lnk_downstream_files()</a></code>,
 <code><a href="lnk_downstream_load.html">lnk_downstream_load()</a></code>,
-<code><a href="lnk_scenario_export.html">lnk_scenario_export()</a></code></p></div>
+<code><a href="lnk_scenario_export.html">lnk_scenario_export()</a></code>,
+<code><a href="lnk_tiles_build.html">lnk_tiles_build()</a></code></p></div>
     </div>
 
     <div class="section level2">

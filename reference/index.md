@@ -201,6 +201,9 @@
 - [`lnk_streams_parent()`](https://newgraphenvironment.github.io/link/reference/lnk_streams_parent.md)
   : Join each full segment to the minimal segment it was cut from
 
+- [`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md)
+  : Build a config's habitat tiles from a published export
+
 - [`lnk_vocabulary_read()`](https://newgraphenvironment.github.io/link/reference/lnk_vocabulary_read.md)
   : Read link's output vocabulary
 
