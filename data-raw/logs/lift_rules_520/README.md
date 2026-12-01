@@ -1,0 +1,79 @@
+# A second BT lift rule, counted province-wide (link#520, #535)
+
+The candidate: BT also lifts a natural barrier where two or more salmon or
+steelhead records since 1990 sit upstream (rule `salmon`: CH;CM;CO;PK;SK;ST,
+threshold 2, floor 1990-01-01, buffer 20 m, control applied). Its values are
+steelhead's own rule cell for cell, so the positions it lifts for BT are the
+positions steelhead's own observation rule lifts.
+
+Run 2026-12-01 on m4's local fwapg, under `default`, from a frozen worktree at
+link `153f6154` (0.99.0), fresh 0.57.0, observations loaded version
+`1795714122218` (`zz535.run`). 241 of the 241 groups `lnk_wsg_resolve()` gives
+`default`, none failed, 78 to 88 s a group at `--jobs=4`
+(`run/count_seconds.csv`, `run/count_all.log`).
+
+| file | what |
+|---|---|
+| `count.R` | per group, prepare's steps up to the lifts into `w535_<wsg>`, the lifts with and without the candidate, and the natural barriers the group holds, collected into `zz535` |
+| `analyze.R` | the three counts and the km the added lifts open; `--validate=` checks the km estimator against a build; `--only=` measures a subset of lifts |
+| `records.R` | the records under each lift that opens a BT-blocking position: salmon or steelhead, steelhead life stage, rainbow trout and char around them |
+| `validate_ADMS.csv` | the estimator against `fresh_535_before`'s ADMS build |
+| `proof/build_before_ADMS.log` | that build |
+| `run/` | the province-wide results (below) |
+
+## Checks
+
+- On ADMS and BULK the driver gives what #479 measured at 0.93.0 on another
+  host: ADMS 34 own BT lifts and 2 added, BULK 200 and 0. A threshold-99
+  candidate adds 0 lifts in ADMS, a threshold-1 candidate 13.
+- Every held position has one holder: 7,245,091 positions held per group and
+  7,245,091 distinct.
+- Every added lift's candidate evidence is two or more distinct records.
+- The km estimator gives ADMS 1,225.52 km open to BT under S_before (rows ADMS
+  holds), against 1,226.64 km of BT accessible km from `lnk_rollup_wsg()` on the
+  ADMS build (-0.09 %).
+
+## Results (`run/candidate_totals.csv`, `run/candidate_province.csv`)
+
+| count | lifts |
+|---|---|
+| 1. every lift the candidate adds for BT, at the group holding it | 963 |
+| 2. of those, at a position that blocks BT (gradient 25 % or 30 %, or a falls) | 334 |
+| 3. of those, opening stream in BT-present groups that nothing else blocks | 123, in 20 groups |
+
+They open **1,626 km** of FWA stream line to BT (distinct segments, network km,
+not habitat): LNIC 351, JERV 333, PARK 220, SQAM 218, COWN 173, BRKS 102,
+KITR 92, then 13 groups under 42 km each.
+
+What the 123 rest on (`run/count2_lifts.csv`, `run/added_lifts_records.csv`):
+
+| rests on | lifts | km opened, alone (`--only=`) |
+|---|---|---|
+| two or more salmon records | 102 | 1,402 |
+| ... and the lifts resting on adult or spawning steelhead | +7 | 1,519 |
+| ... and the lifts resting on juvenile or unstaged steelhead | +14 | 1,626 |
+
+- 105 of the 123 positions are already lifted for a salmon species by its own
+  rule: salmon already pass there in `default`.
+- 22 of the 123 have any bull trout or char record (BT, DV, their aliases and
+  hybrids, excluded records included) upstream in the raw records.
+- 36 of the 123 are falls; 13 of those rest on exactly two records (12 of them
+  two salmon records), the case the first presence review does not count.
+- Of the 800 steelhead records under the 123, 16 are adult or spawning, 681
+  juvenile and 103 of no stage. Province-wide, 1,918 of 17,309 steelhead records
+  are adult or spawning and 11,033 carry no stage (`run/context_stage_mix.csv`).
+  The bundle excludes 35 steelhead records as data errors, 20 of whose notes
+  name rainbow trout or residents (`run/context_steelhead_exclusions.csv`).
+
+Per-lift km in `count2_lifts.csv` overlap where lifts nest on one stream, so
+they do not sum to the totals.
+
+## Usage
+
+```
+Rscript count.R <code dir> default <out dir> all --jobs=4
+Rscript analyze.R run
+Rscript analyze.R <out> --validate=ADMS:fresh_535_before
+Rscript records.R run
+Rscript analyze.R run/subset_salmon --only=run/only_salmon.csv
+```

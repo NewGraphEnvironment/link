@@ -29,7 +29,12 @@
 # and its own user-definite barriers) with BT's accessible km from
 # `lnk_rollup_wsg()` on a build of that group.
 #
+# `--only=<csv>` keeps only the count-2 lifts listed in a CSV with columns wsg,
+# blue_line_key, downstream_route_measure (records.R's count2_lifts.csv
+# filtered), so the km of a subset is measured without double counting.
+#
 # Usage: Rscript analyze.R <out dir> [--zz=<schema>] [--validate=<WSG>:<schema>]
+#          [--only=<csv>]
 args <- commandArgs(trailingOnly = TRUE)
 opt <- function(name, default = NULL) {
   a <- grep(sprintf("^--%s=", name), args, value = TRUE)
@@ -37,6 +42,7 @@ opt <- function(name, default = NULL) {
 }
 zz <- opt("zz", "zz535")
 validate <- opt("validate")
+only <- opt("only")
 out <- args[!grepl("^--", args)][[1]]
 stopifnot(grepl("^zz535[a-z0-9_]*$", zz))
 suppressPackageStartupMessages(pkgload::load_all(quiet = TRUE))
@@ -195,7 +201,15 @@ if (!is.null(validate)) {
 
 # ---- counts ----
 x("DROP TABLE IF EXISTS ZZ.a_count2;
-   CREATE TABLE ZZ.a_count2 AS SELECT * FROM ZZ.a_added WHERE blocks_bt;
+   CREATE TABLE ZZ.a_count2 AS SELECT * FROM ZZ.a_added WHERE blocks_bt")
+if (!is.null(only)) {
+  keep <- utils::read.csv(only)[, c("wsg", "blue_line_key", "downstream_route_measure")]
+  DBI::dbWriteTable(conn, DBI::Id(schema = zz, table = "a_only"), keep, overwrite = TRUE)
+  x("DELETE FROM ZZ.a_count2 c WHERE NOT EXISTS (SELECT 1 FROM ZZ.a_only o
+       WHERE o.wsg = c.wsg AND o.blue_line_key = c.blue_line_key
+         AND o.downstream_route_measure = c.downstream_route_measure)")
+}
+x("
    DROP TABLE IF EXISTS ZZ.a_s_after;
    CREATE TABLE ZZ.a_s_after AS
    SELECT b.* FROM ZZ.a_s_before b
