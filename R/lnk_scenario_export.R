@@ -1519,8 +1519,8 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
     f <- file.path(root, e$key)
     if (!file.exists(f) || !identical(unname(tools::md5sum(f)), e$md5)) {
       stop("the manifest in ", root, " lists ", e$key, ", which is missing ",
-           "or changed; rebuild the tiles of config '", e$config, "' or start ",
-           "from an empty root", call. = FALSE)
+           "or changed (", .lnk_tiles_key_remedy(e$config, e$key), ")",
+           call. = FALSE)
     }
   }
   stale <- c(.lnk_manifest_tiles_stale(list(parts = m$parts, tiles = keep)),

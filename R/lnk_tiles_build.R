@@ -83,6 +83,35 @@
                  serialize = FALSE)
 }
 
+#' The contract version a tiles key names (`tiles/v<n>/...`), NA otherwise.
+#' @noRd
+.lnk_tiles_key_version <- function(key) {
+  v <- sub("^tiles/v([0-9]+)/.*$", "\\1", key)
+  suppressWarnings(as.integer(ifelse(v == key, NA, v)))
+}
+
+#' What to do about a tiles key that is missing: by its version.
+#'
+#' Only this link's contract version is built; an earlier version's key comes
+#' back only from the bucket, and a later one only from the link that built
+#' it.
+#' @noRd
+.lnk_tiles_key_remedy <- function(config, key) {
+  now <- as.integer(.lnk_tiles_contract()$version)
+  v <- .lnk_tiles_key_version(key)
+  if (identical(v, now)) {
+    sprintf("build them: BUILD --configs naming '%s', with --tiles", config)
+  } else if (!is.na(v) && v > now) {
+    sprintf(paste("a later contract version's key, built by a newer link:",
+                  "publish from that link"))
+  } else {
+    sprintf(paste("an earlier contract version's key no build makes now:",
+                  "restore the file from the bucket at the manifest's",
+                  "version_id, or drop it with LNK_PUBLISH_REPLACE=1 if no",
+                  "map reads it"))
+  }
+}
+
 #' The columns a tile feature carries for each species.
 #' @noRd
 .lnk_tiles_species_cols <- function(species, contract = .lnk_tiles_contract()) {
@@ -462,15 +491,8 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   cf <- sub("\r.*$", "", lost)
   key <- sub("^.*\r", "", lost)
   # BUILD --tiles makes only this contract version's key
-  current <- vapply(cf, function(x) .lnk_tiles_key(x), character(1),
-                    USE.NAMES = FALSE)
-  ifelse(key == current,
-         sprintf(paste("config '%s' drops its tiles %s (build them: BUILD",
-                       "--configs naming '%s', with --tiles)"), cf, key, cf),
-         sprintf(paste("config '%s' drops its tiles %s, an earlier contract",
-                       "version's key no build makes now: a map reading it",
-                       "would lose it, so dropping it is",
-                       "LNK_PUBLISH_REPLACE=1's call"), cf, key))
+  sprintf("config '%s' drops its tiles %s (%s)", cf, key,
+          mapply(.lnk_tiles_key_remedy, cf, key, USE.NAMES = FALSE))
 }
 
 #' Live tiles keys a new manifest would fill under another contract.

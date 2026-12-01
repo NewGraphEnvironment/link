@@ -10,7 +10,8 @@ lnk_tiles_build(
   config,
   root,
   table = NULL,
-  cache_dir = tools::R_user_dir("link", "cache")
+  cache_dir = tools::R_user_dir("link", "cache"),
+  link_state = NULL
 )
 }
 \arguments{
@@ -26,12 +27,17 @@ lnk_tiles_build(
 It must not exist; it is dropped when the build ends.}
 
 \item{cache_dir}{Where downloaded parts are kept (see \code{\link[=lnk_db_load]{lnk_db_load()}}).}
+
+\item{link_state}{\code{NULL}, or a list of \code{sha} and \code{dirty}: link's checkout
+as read by a caller before it wrote anything (the publish driver passes
+the state it read before its export, whose root can sit in the
+checkout). Otherwise read when the build starts.}
 }
 \value{
 The tiles entry, a list: \code{config}, \code{key}, \code{bytes}, \code{md5},
 \code{features}, \code{species}, \code{sources} (each part's \code{key} and \code{md5}) and
 \code{build} (link's version, sha and dirty flag, tippecanoe's version and
-arguments, the contract's version and md5).
+arguments, the contract's version and fingerprint, \code{features_md5}).
 }
 \description{
 Writes one PMTiles file for one config of a habitat export: each segment's
@@ -47,7 +53,10 @@ to the contract moves to a new version's key.
 The tiles are built from the parts the catalog lists for the config, which
 \code{\link[=lnk_db_load]{lnk_db_load()}} checks by md5 into a scratch table this function creates
 and drops; the tiles entry names those parts' md5s, so a reader can tell
-whether tiles and parts come from the same build. The database must hold
+whether the tiles were built from the parts the manifest lists. The lines
+come from this database's FWA, which the entry does not compare: its
+\code{features_md5} (the md5 of every feature handed to tippecanoe) tells two
+builds from the same input apart from others. The database must hold
 the Freshwater Atlas stream network
 (\code{whse_basemapping.fwa_stream_networks_sp}). Features are written by
 tippecanoe (2.17 or later, on the PATH).

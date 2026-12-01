@@ -445,8 +445,16 @@ test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
   t0$key <- "tiles/v0/config=a.pmtiles"
   got <- link:::.lnk_manifest_tiles_lost(list(tiles = list(t0, tb)),
                                          list(tiles = list(ta, tb)), "a")
-  expect_match(got, "tiles/v0/config=a.pmtiles, an earlier contract version's key")
-  expect_match(got, "LNK_PUBLISH_REPLACE=1")
+  expect_match(got, "tiles/v0/config=a.pmtiles \\(an earlier contract version's key")
+  expect_match(got, "restore the file from the bucket")
+  # a later version's key, published by a newer link, is not this link's to
+  # drop: no REPLACE offered
+  t9 <- ta
+  t9$key <- "tiles/v9/config=a.pmtiles"
+  got <- link:::.lnk_manifest_tiles_lost(list(tiles = list(t9, tb)),
+                                         list(tiles = list(ta, tb)), "a")
+  expect_match(got, "a later contract version's key, built by a newer link")
+  expect_no_match(got, "LNK_PUBLISH_REPLACE")
   # only the configs asked about
   expect_length(link:::.lnk_manifest_tiles_lost(old, list(tiles = list(tb)),
                                                 "b"), 0L)
