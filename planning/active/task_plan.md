@@ -28,12 +28,12 @@ Mechanism that follows from 5, decided here: features go to tippecanoe as newlin
 
 ## Phase 1: Segment lines from the published root (shared with #332)
 
-- [ ] `.lnk_segment_lines_sql(table, config, where)` in `R/lnk_segment_lines.R`: each row with its line, `ST_Force2D` of the single part of `ST_LocateBetween(...)` on the FWA feature joined by `linear_feature_id`; a row with no feature, or a cut with several parts, is counted and refused
-- [ ] A loader for the builder: one config's parts from a root's catalog into a scratch table (`lnk_db_load(table = )`), returning that catalog's part md5s
-- [ ] Load the published root's `default` into a scratch table on the local fwapg (a DB write, into a table this work owns; the user's `habitat.fwa_v1_segment` is left as it is)
-- [ ] Live test on BULK and MORR from that scratch table: every row yields one line; the cut length equals `length_metre` within 1e-6 m per row; a row whose upstream measure exceeds its feature's by under 1e-9 still yields a line
-- [ ] DB-free tests of the SQL text (join on `linear_feature_id`, the 2D force, the single-part refusal, no join on measure equality)
-- [ ] Correct #332's body and `lnk_db_load()`'s roxygen to the `linear_feature_id` join
+- [x] `.lnk_segment_lines_sql(table, config, where)` in `R/lnk_segment_lines.R`: each row with its line, `ST_Force2D` of the single part of `ST_LocateBetween(...)` on the FWA feature joined by `linear_feature_id`; a row with no feature, or a cut with several parts, is counted and refused
+- [x] A loader for the builder: one config's parts from a root's catalog into a scratch table (`lnk_db_load(table = )`), returning that catalog's part md5s
+- [x] Load the published root's `default` into a scratch table on the local fwapg (a DB write, into a table this work owns; the user's `habitat.fwa_v1_segment` is left as it is)
+- [x] Live test on BULK and MORR from that scratch table: every row yields one line; the cut length equals `length_metre` within 1e-6 m per row; a row whose upstream measure exceeds its feature's by under 1e-9 still yields a line
+- [x] DB-free tests of the SQL text (join on `linear_feature_id`, the 2D force, the single-part refusal, no join on measure equality)
+- [x] Correct #332's body and `lnk_db_load()`'s roxygen to the `linear_feature_id` join
 
 ## Phase 2: Province feasibility spike, before any API
 

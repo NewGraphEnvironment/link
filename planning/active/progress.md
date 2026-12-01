@@ -48,3 +48,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-01
+
+- Merged origin/main (0.99.0, #531) into the branch: no conflict; only Phase 5's doc files had moved.
+- `.lnk_segment_lines_sql()` / `.lnk_segment_lines_refuse()` (`R/lnk_segment_lines.R`): join on `linear_feature_id`, single 2D part, `line_status` naming `no_feature`, `parts`, `not_line`, `geom` NULL on each. DB-free text tests and a live fixture test; restoring an unconditional `geom` turns both red.
+- Loaded the published root's `default` (built 2026-11-14) into `zz335.fwa_v1_segment` on m1's fwapg: 20,619,892 rows from 108 parts in 12.6 min (`data-raw/logs/tiles_335/load_scratch.*`).
+- BULK and MORR from it (`lines_check.*`): 470,492 rows, all `ok`, length within 2.6e-10 m of `length_metre`; 9,195 rows past their feature's upstream measure by at most 9.1e-13 m cut to one line.
+- `.lnk_tiles_source_load()` returns the config's part md5s; `lnk_db_load()`'s roxygen and #332's body name the `linear_feature_id` join.
+- Drafted ahead of Phase 2: the tiles contract YAML and the pivot / features SQL it exercises.
