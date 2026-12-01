@@ -63,7 +63,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
 | - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24 | opus |
-| - [ ] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | open: start here | A | — | opus |
+| - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
 | - [x] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | done: https://github.com/NewGraphEnvironment/link/pull/544 | E | — | opus |
@@ -497,7 +497,7 @@ bump and one pre-run gate. It lands before move 17, so the provincial builds run
 
 ### 27. Study-area runs at 0.95.0: the recompute, the closure, the working schemas
 
-- [ ] Carried by move 19, #531
+- [x] Carried by move 19, #531 (merged in https://github.com/NewGraphEnvironment/link/pull/547)
 
 **Touches:** `data-raw/wsg_recompute_one.R`, `data-raw/study_area_run.sh`, `data-raw/study_area_compare.R`, `data-raw/study_area_wsgs.R`, `data-raw/wsg_run_one.R`, `R/lnk_pipeline_run.R`, a new `R/lnk_working_schemas.R`
 
