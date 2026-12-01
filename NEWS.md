@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.101.0
 
 - **Map tiles of the published habitat: one PMTiles file per config, regenerated per build** ([#335](https://github.com/NewGraphEnvironment/link/issues/335)).
   - **`lnk_tiles_build()`** (new export) writes `tiles/v1/config=<config>.pmtiles` under an export's root: one feature per segment, its line cut from its Freshwater Atlas feature, with `blue_line_key`, both measures, `watershed_group_code`, `stream_order`, `edge_type` and, per species, `<sp>_access`, `_spawning`, `_rearing`, `_lake_rearing` and `_wetland_rearing`. A species not modelled in a group has no value there. The columns, the layer and the zoom each stream order first appears at (5 to 14) are link's contract, `inst/extdata/tiles_habitat_v1.yaml`; a change to it moves to `tiles/v2/`.
