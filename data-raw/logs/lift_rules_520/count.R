@@ -205,8 +205,8 @@ if (length(todo)) {
   rest <- todo[-1]
   if (length(rest)) {
     if (jobs > 1L) {
+      # Stopped explicitly below: on.exit() at a script's top level never fires.
       cl <- parallel::makeCluster(jobs)
-      on.exit(parallel::stopCluster(cl), add = TRUE)
       parallel::clusterCall(cl, function(d) {
         suppressPackageStartupMessages(pkgload::load_all(d, quiet = TRUE))
         NULL
@@ -219,6 +219,7 @@ if (length(todo)) {
         cat(msg, "\n", sep = "")
         msg
       })
+      parallel::stopCluster(cl)
       if (!is.null(res)) cat(unlist(res), sep = "\n")
     } else {
       for (w in rest) cat(run_safely(w), "\n", sep = "")

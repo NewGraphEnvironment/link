@@ -9,7 +9,7 @@ positions steelhead's own observation rule lifts.
 Run 2026-12-01 on m4's local fwapg, under `default`, from a frozen worktree at
 link `153f6154` (0.99.0), fresh 0.57.0, observations loaded version
 `1795714122218` (`zz535.run`). 241 of the 241 groups `lnk_wsg_resolve()` gives
-`default`, none failed, 78 to 88 s a group at `--jobs=4`
+`default`, none failed, 69 to 125 s a group (median 85) at `--jobs=4`
 (`run/count_seconds.csv`, `run/count_all.log`).
 
 | file | what |
