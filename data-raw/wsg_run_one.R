@@ -36,6 +36,9 @@
 # threshold at or above the bound, or a failed start prints one
 # `stall sampler off` line and the group runs without it.
 #
+# LNK_KEEP_WORKING=1 keeps working_<wsg> after the run; otherwise it is dropped
+# once the run's log row is closed (link#525).
+#
 # Usage: [LNK_LOAD=loadall] Rscript wsg_run_one.R <WSG> <config>
 #   LNK_LOAD=loadall -> pkgload::load_all() (dispatcher dev checkout)
 #   default          -> library(link)       (pak-installed, e.g. cyphers)
@@ -99,6 +102,12 @@ if (length(active) == 0L) {
 # DS-first precondition stated in the header above rather than trusting it.
 #   LNK_GUARD_DOWNSTREAM=error (default) | warn | ignore
 #   LNK_GUARD_DOWNSTREAM_NOTE=<justification>  -> proceed, recorded in the log
+# LNK_KEEP_WORKING (link#525) is read at the end, and checked here, so a typo
+# refuses before the model rather than after it.
+keep_working <- Sys.getenv("LNK_KEEP_WORKING", "0")
+if (!keep_working %in% c("0", "1")) {
+  stop("LNK_KEEP_WORKING must be 0 or 1 (got '", keep_working, "')", call. = FALSE)
+}
 guard_mode <- Sys.getenv("LNK_GUARD_DOWNSTREAM", "error")
 if (!guard_mode %in% c("error", "warn", "ignore")) {
   stop("LNK_GUARD_DOWNSTREAM must be error, warn or ignore (got '",
@@ -229,3 +238,28 @@ withCallingHandlers({
 cat(sprintf("[wsg_run_one] %s done in %.1f min (persist=%s)\n",
             wsg, as.numeric(difftime(Sys.time(), t0, units = "mins")),
             cfg$pipeline$schema))
+
+# The working schema is dropped once the run's log row is closed (link#525),
+# so a failed drop (a lock, a timeout) cannot leave a persisted group's row
+# open for coverage to read as failed. LNK_KEEP_WORKING=1 keeps it, for the
+# research scripts that read `working_<wsg>` after a model (breaks_diff.R,
+# crossings_parity.R, exp_gradient_extra_breaks.R). Its seconds sit outside
+# the "done in" clock, which the pre-run gate reads.
+working <- paste0("working_", tolower(wsg))
+if (identical(keep_working, "1")) {
+  cat(sprintf("[wsg_run_one] %s kept %s (LNK_KEEP_WORKING=1)\n", wsg, working))
+} else {
+  t_drop <- Sys.time()
+  dropped <- tryCatch({
+    DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", working))
+    TRUE
+  }, error = function(e) {
+    warning(sprintf("%s: could not drop %s: %s", wsg, working, conditionMessage(e)),
+            call. = FALSE)
+    FALSE
+  })
+  if (dropped) {
+    cat(sprintf("[wsg_run_one] %s dropped %s in %.1f s\n", wsg, working,
+                as.numeric(difftime(Sys.time(), t_drop, units = "secs"))))
+  }
+}

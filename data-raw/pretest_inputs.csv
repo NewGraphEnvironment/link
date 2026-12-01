@@ -13,6 +13,7 @@ link,^R/lnk_stamp\.R$,any,"runs once per group whatever the group holds (config,
 link,^R/utils\.R$,any,"runs once per group whatever the group holds (config, logging, provenance, orchestration)"
 link,^R/lnk_pipeline_run\.R$,any,"runs once per group whatever the group holds (config, logging, provenance, orchestration)"
 link,^R/lnk_pipeline_setup\.R$,any,"runs once per group whatever the group holds (config, logging, provenance, orchestration)"
+link,^R/lnk_working_schemas\.R$,any,"stamps each group's working schema once whatever the group holds (#525); the lister itself is off the run path"
 link,^R/lnk_vocabulary\.R$,any,"runs once per group whatever the group holds (config, logging, provenance, orchestration)"
 link,^R/lnk_gradient_parent\.R$,any,"the parent gradient (#463): judged once per group and swapped in after break under pipeline: gradient: source: parent; resolves the grad token for every config"
 link,^R/lnk_pipeline_species\.R$,any,"runs once per group whatever the group holds (config, logging, provenance, orchestration)"

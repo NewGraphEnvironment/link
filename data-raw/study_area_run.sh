@@ -111,6 +111,10 @@
 #                           load_all; never burned (RUNBOOK §8d, "Persistent
 #                           workers").
 #   --preflight-only        run the local gates and exit (no spend)
+#   --keep-working          keep each group's working_<wsg> after it models
+#                           (LNK_KEEP_WORKING=1 on both legs); by default
+#                           wsg_run_one.R drops it once the group's log row
+#                           is closed (link#525)
 #   --refresh-primitives    snapshot_bcfp.sh --force first (default off)
 #   --auto-install          on a parity mismatch, re-run the cyphers'
 #                           install stage (a worker: install fresh at the
@@ -267,6 +271,8 @@ RUN_UID_ARG=""
 WSGS_ARG=""
 # --buckets-exact: each --focal= list is taken as the host's bucket (link#361).
 BUCKETS_EXACT=0
+# --keep-working: LNK_KEEP_WORKING=1 on both legs (link#525).
+KEEP_WORKING=0
 # --recompute-at-end: the pool after the last consolidate (link#374).
 RECOMPUTE_EARLY=1
 # --workers=: persistent hosts reached by their own ssh targets (link#376).
@@ -277,6 +283,7 @@ for arg in "$@"; do
     --cy-workspaces=*) CY_WS="${arg#--cy-workspaces=}" ;;
     --workers=*)       WORKERS_ARG="${arg#--workers=}" ;;
     --buckets-exact)   BUCKETS_EXACT=1 ;;
+    --keep-working)    KEEP_WORKING=1 ;;
     --recompute-at-end) RECOMPUTE_EARLY=0 ;;
     --config=*)        CONFIG="${arg#--config=}" ;;
     --schema=*)        SCHEMA_OVERRIDE="${arg#--schema=}"
@@ -400,9 +407,10 @@ if [ "$RECOMPUTE_ONLY" = "1" ]; then
     echo "FATAL: --recompute-only needs --run-uid=<uid> of the run to finish" >&2; exit 1; }
   if [ "${#FOCAL_ARR[@]}" -gt 0 ] || [ -n "$CY_WS" ] || [ -n "$WORKERS_ARG" ] || [ "$PREFLIGHT_ONLY" = "1" ] \
      || [ "$REFRESH_PRIMITIVES" = "1" ] || [ "$AUTO_INSTALL" = "1" ] || [ "$BUCKETS_EXACT" = "1" ] \
+     || [ "$KEEP_WORKING" = "1" ] \
      || [ "$STATEMENT_TIMEOUT_SET" = "1" ] || [ "$STALL_AFTER_SET" = "1" ]; then
     echo "FATAL: --recompute-only takes no --focal, --cy-workspaces, --workers, --preflight-only," >&2
-    echo "  --refresh-primitives, --auto-install, --buckets-exact, --statement-timeout or" >&2
+    echo "  --refresh-primitives, --auto-install, --buckets-exact, --keep-working, --statement-timeout or" >&2
     echo "  --stall-sample-after:" >&2
     echo "  it dispatches nothing." >&2
     exit 1
@@ -676,6 +684,8 @@ source "$REPO_ROOT/data-raw/study_area_recompute.sh"
 # (link#376).
 # shellcheck source=study_area_remote.sh
 source "$REPO_ROOT/data-raw/study_area_remote.sh"
+# lines_check: the groups a run leaves out that its recompute reads (link#531).
+source "$REPO_ROOT/data-raw/study_area_lines.sh"
 PHASES_TSV=""
 if [ "$PREFLIGHT_ONLY" = "0" ]; then
   phases_init "$LOG_DIR/${TS}_phases.tsv"
@@ -1726,6 +1736,9 @@ print_decisions() {
   else
     echo "  primitives:   not reloaded; last load not read in this mode"
   fi
+  [ "$KEEP_WORKING" = "1" ] \
+    && echo "  working:      kept (--keep-working; alternative: dropped once each group's log row closes)" \
+    || echo "  working:      each working_<wsg> dropped once its log row closes (alternative: --keep-working)"
 }
 
 if [ "$PREFLIGHT_ONLY" = "1" ]; then
@@ -1737,8 +1750,16 @@ if [ "$PREFLIGHT_ONLY" = "1" ]; then
     (cd "$REPO_ROOT" && LNK_DECISION_FILE="$DECISION_FILE" LNK_LOAD=loadall Rscript data-raw/study_area_wsgs.R \
        ${EXACT_ARG[@]+"${EXACT_ARG[@]}"} "${FOCAL_ARR[0]}" "$CONFIG" >/dev/null) \
       || { echo "FATAL: the dispatcher's --focal could not be resolved" >&2; exit 1; }
+    PF_ALL=""
+    for f in "${FOCAL_ARR[@]}"; do
+      B=$(cd "$REPO_ROOT" && LNK_LOAD=loadall Rscript data-raw/study_area_wsgs.R \
+            ${EXACT_ARG[@]+"${EXACT_ARG[@]}"} "$f" "$CONFIG") \
+        || { echo "FATAL: --focal=$f could not be resolved" >&2; exit 1; }
+      PF_ALL="${PF_ALL:+$PF_ALL,}$(echo "$B" | tr -d '[:space:]')"
+    done
   fi
   print_decisions "$DECISION_FILE"
+  [ -z "${PF_ALL:-}" ] || lines_check "$PF_ALL"
   # Report what was NOT checked. Several gates are gated on N_CY > 0, so a
   # bare --preflight-only silently skips the credential probes — which are
   # the highest-value ones, since an expired token is what motivated them.
@@ -1765,8 +1786,10 @@ fi
 # its drainage closure, DS-first. Exact (--buckets-exact): each list is the
 # host's bucket as given, in its order, less the species-less groups; what a
 # `study_area_buckets.R --atom=group` split prints. The recompute settles
-# access either way; the closure is a speed and guard-noise knob, not a
-# correctness lever (RUNBOOK §8d).
+# access either way, but since 0.93.0 its post-condition passes only when the
+# run, or the schema, holds every group the line rule reads, which the outlet
+# closure does not give (link#522): `lines_check` refuses such a run before
+# spend (link#531; closure mode adding them is link#546).
 if [ "$BUCKETS_EXACT" = "1" ]; then
   BUCKET_MODE=exact; WSGS_FLAG=(--exact)
   echo "=== resolve exact buckets (--buckets-exact; order as given, species filter only) ==="
@@ -1813,6 +1836,9 @@ if [ -n "$DUP" ]; then
 fi
 unset LNK_DECISION_FILE
 print_decisions "$DECISION_FILE"
+RUN_ALL="$DISP_BUCKET"
+for WS in ${HOST_ARR[@]+"${HOST_ARR[@]}"}; do RUN_ALL="$RUN_ALL,${HOST_BUCKET[$WS]}"; done
+lines_check "$RUN_ALL"
 
 # --- record a run made without the pre-run gate (link#372) -----------------
 # After --preflight-only has exited, which promises no writes. The row's
@@ -2166,7 +2192,7 @@ phase_begin model dispatcher
   for w in $(echo "$DISP_BUCKET" | tr ',' ' '); do
     PGOPTIONS="${PGOPTIONS:+$PGOPTIONS }-c statement_timeout=${STATEMENT_TIMEOUT_MIN}min" \
     LNK_STATEMENT_TIMEOUT_MIN="$STATEMENT_TIMEOUT_MIN" LNK_STALL_AFTER_MIN="$STALL_AFTER_MIN" \
-    LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0 \
+    LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0 LNK_KEEP_WORKING="$KEEP_WORKING" \
       Rscript data-raw/wsg_run_one.R "$w" "$CONFIG" \
       || echo "[WARN] dispatcher WSG $w failed (continuing)"
   done ) > "$LOG_DIR/${TS}_run_local.log" 2>&1 || mrc=$?

@@ -468,3 +468,80 @@ test_that("the recompute's post-condition takes the written-reason override (rou
   expect_match(txt, 'Sys.getenv("LNK_GUARD_DOWNSTREAM_NOTE", "")', fixed = TRUE)
   expect_match(txt, "override = if \\(nzchar\\(trimws\\(note\\)\\)\\) note")
 })
+
+# --- the run-level check before spend (link#531) -----------------------------
+
+# A stand-in for lnk_wsg_downstream_check() in warn mode: `res` gives, per
+# group, the fields the real check returns.
+fake_check <- function(res) {
+  function(conn, aoi, cfg, loaded, on_fail, outlets, ...) {
+    stopifnot(identical(on_fail, "warn"))
+    r <- res[[aoi]]
+    list(wsgs_unheld = r$unheld %||% character(0),
+         wsgs_unloaded = r$unloaded %||% character(0),
+         wsgs_missing = r$dams %||% character(0))
+  }
+}
+
+run_unread_mocks <- function(env, modelled = c("A", "B", "C", "D", "E"),
+                             absent = character(0)) {
+  local_mocked_bindings(
+    lnk_wsg_resolve = function(cfg, loaded, wsgs = NULL, ...) modelled,
+    .lnk_wsg_fwa_unloaded = function(conn, wsgs) intersect(wsgs, absent),
+    .env = env
+  )
+  local_mocked_bindings(
+    frs_wsg_outlets = function(...) data.frame(watershed_group_code = c(modelled, "Q")),
+    .package = "fresh", .env = env
+  )
+}
+
+test_that(".lnk_wsg_run_unread keeps what the run cannot supply, per refusal", {
+  run_unread_mocks(environment())
+  chk <- fake_check(list(
+    A = list(unheld = c("B", "C"), dams = c("A", "D")),   # B, A in the run
+    B = list(unloaded = "Q"),
+    C = list()))
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(),
+                           c("a", "B", "C"), check = chk)
+  expect_identical(r, data.frame(wsg = c("A", "B"), unheld = c("", ""),
+                                 unloaded = c("", "Q"), dams = c("D", "")))
+})
+
+test_that(".lnk_wsg_run_unread passes when the check finds nothing outside the run", {
+  run_unread_mocks(environment())
+  chk <- fake_check(list(A = list(unheld = "B"), B = list()))
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(), c("A", "B"),
+                           check = chk)
+  expect_identical(nrow(r), 0L)
+})
+
+test_that(".lnk_wsg_run_unread names an unheld group outside the run", {
+  run_unread_mocks(environment())
+  chk <- fake_check(list(A = list(unheld = c("C", "E"))))
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(), "A", check = chk)
+  expect_identical(r$unheld, "C,E")
+})
+
+test_that(".lnk_wsg_run_unread keeps a run group with no FWA streams here", {
+  # The check names a modelled group with no streams in wsgs_unheld; running
+  # it lands its barrier rows, not its streams, so the refusal stays.
+  run_unread_mocks(environment(), absent = "B")
+  chk <- fake_check(list(A = list(unheld = c("B", "C")), B = list()))
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(), c("A", "B"),
+                           check = chk)
+  expect_identical(r$unheld, "B,C")
+})
+
+test_that(".lnk_wsg_run_unread on a run holding every modelled group checks only FWA", {
+  run_unread_mocks(environment(), absent = "Q")
+  chk <- function(...) stop("not asked")
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(),
+                           c("A", "B", "C", "D", "E"), check = chk)
+  expect_identical(unique(r$unloaded), "Q")
+  expect_identical(nrow(r), 5L)
+  run_unread_mocks(environment())
+  r <- .lnk_wsg_run_unread(fake_conn(), lnk_config("default"), list(),
+                           c("A", "B", "C", "D", "E"), check = chk)
+  expect_identical(nrow(r), 0L)
+})

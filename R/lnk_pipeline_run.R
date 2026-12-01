@@ -224,6 +224,11 @@ lnk_pipeline_run <- function(conn, aoi, cfg, loaded,
      %1$s.streams_breaks CASCADE", schema))
 
   lnk_pipeline_setup(conn, schema, overwrite = TRUE) # nolint: object_usage_linter
+  # Who made it and when, for lnk_working_schemas() (link#525): Postgres
+  # keeps no creation time for a schema.
+  DBI::dbExecute(conn, sprintf(
+    "COMMENT ON SCHEMA %s IS %s", schema,
+    DBI::dbQuoteString(conn, .lnk_working_stamp(run_uid, run_label))))
   # prepare builds <schema>.observations_province (every group's records) for
   # the barrier lifts and the access walk below. Dropped on exit (return or
   # error), because wsg_run_one.R keeps its working schema and the copy is

@@ -1,0 +1,3 @@
+  focal KITL,TSAY,SAHD: 3 kept
+    CH,CM,CO,PK,RB,SK,ST: 2 groups (KITL,TSAY)
+    GR: 1 group (SAHD)
