@@ -358,6 +358,28 @@ test_that("the lift rules are each species' own row, then its further rules", {
   expect_equal(r0$observation_threshold, c(1, 2, 2))
 })
 
+test_that("default declares BT's salmon rule, and the default family inherits it (#535)", {
+  for (b in c("default", "default_tuned", "default_parent", "default_minimal")) {
+    cfg <- lnk_config(b)
+    ld <- suppressWarnings(lnk_load_overrides(cfg))
+    r <- .lnk_lift_rules(cfg, ld)
+    bt <- r[r$species_code == "BT", ]
+    expect_equal(bt$rule, c("own", "salmon"), info = b)
+    s <- bt[bt$rule == "salmon", ]
+    # salmon only: steelhead is not counted (owner, 2026-12-01)
+    expect_equal(s$observation_species, "CH;CM;CO;PK;SK", info = b)
+    expect_equal(as.numeric(s$observation_threshold), 2, info = b)
+    expect_equal(as.character(s$observation_date_min), "1990-01-01", info = b)
+    expect_true(as.logical(s$observation_control_apply), info = b)
+    # no other species gains a rule
+    expect_equal(sum(r$rule != "own"), 1L, info = b)
+  }
+  # bcfishpass declares none
+  cfg <- lnk_config("bcfishpass")
+  r <- .lnk_lift_rules(cfg, suppressWarnings(lnk_load_overrides(cfg)))
+  expect_true(all(r$rule == "own"))
+})
+
 test_that("a bad lift rule is refused at load (#236)", {
   ld <- function(l) list(parameters_fresh = pf_lift(), parameters_barrier_lifts = l)
   expect_error(.lnk_lift_rules(cfg_rr(), ld(rbind(lifts_rr(), lifts_rr()))),

@@ -11,7 +11,10 @@
 #'   rearing ratios are NA (`thresholds_logged`);
 #'
 #' or in which a recompute that rewrote its access has no `run_uid` or ran
-#' from a dirty tree, or a config was exported from a dirty link tree.
+#' from a dirty tree, or a config was exported from a dirty link tree, or a
+#' config's tiles were built from a dirty link tree, from other parts than
+#' the manifest lists, or under another tiles contract at their key's version
+#' (link#335).
 #' Builds are read from the manifest's `configs[].runs`, which every part and
 #' per-group part of the config comes from; recomputes from the
 #' `provenance/recompute_id=<id>/log_recompute.parquet` files the runs name.
@@ -51,6 +54,16 @@
       }
     }
   }
+  for (e in m$tiles) {
+    if (flag(e$build$link_dirty)) {
+      out <- c(out, sprintf(paste(
+        "%s: tiles built from a dirty link tree (build them again from a",
+        "clean checkout: BUILD --configs naming '%s', with --tiles)"),
+        e$config, e$config))
+    }
+  }
+  out <- c(out, .lnk_manifest_tiles_stale(m),
+           .lnk_manifest_tiles_contract_stale(m$tiles))
   unique(out)
 }
 
@@ -92,7 +105,8 @@
          paste(shown, collapse = "\n  "),
          if (length(refusals) > 20L) sprintf("\n  ... and %d more",
                                              length(refusals) - 20L),
-         "\nRe-model them in a dispatch from a clean tree, or set ",
+         "\nRe-model the builds in a dispatch from a clean tree (a tiles ",
+         "line names its own remedy), or set ",
          "LNK_PUBLISH_ALLOW=\"<reason>\", which the manifest records.",
          call. = FALSE)
   }

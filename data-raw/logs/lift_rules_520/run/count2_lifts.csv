@@ -1,0 +1,335 @@
+"wsg","blue_line_key","downstream_route_measure","held_as","stream_name","n_records","n_salmon","n_steelhead","n_steelhead_adult","n_steelhead_stage_unknown","n_steelhead_juvenile_or_other","rests_on","record_count_class","barrier_kind","n_char_upstream","n_rb_upstream","n_steelhead_upstream_raw","n_rb_same_point","n_rb_same_waterbody","salmon_own_lifts","opened_groups","salmon_st_present_where_opened","added_km","opens_bt_water","bt_present_in_holder"
+"LNIC",356362373,4062,"FALLS:falls","Clapperton Creek",3,3,0,0,0,0,"salmon","three_or_more","falls",0,63,0,0,0,"CH;CM;CO;PK;SK","LNIC","CH;CM;CO;PK;SK;ST",309.856,TRUE,TRUE
+"LNIC",356362373,8938,"FALLS:falls","Clapperton Creek",2,2,0,0,0,0,"salmon","two","falls",0,58,0,0,0,"CH;CM;CO;PK;SK","LNIC","CH;CM;CO;PK;SK;ST",302.303,TRUE,TRUE
+"LNIC",356362373,8950,"FALLS:falls","Clapperton Creek",2,2,0,0,0,0,"salmon","two","falls",0,58,0,0,0,"CH;CM;CO;PK;SK","LNIC","CH;CM;CO;PK;SK;ST",302.303,TRUE,TRUE
+"JERV",360884314,3735,"GRADIENT:3000","Lois River",2,2,0,0,0,0,"salmon","two","gradient",16,14,0,0,0,"CH;CM;CO;PK;SK","JERV","CH;CM;CO;PK;SK;ST",293.521,TRUE,TRUE
+"LNIC",356362373,9612,"FALLS:falls","Clapperton Creek",2,2,0,0,0,0,"salmon","two","falls",0,58,0,0,0,"CH;CM;CO;PK;SK","LNIC","CH;CM;CO;PK;SK;ST",215.793,TRUE,TRUE
+"COWN",354154854,4669,"GRADIENT:2500","South Nanaimo River",4,3,1,0,1,0,"salmon","three_or_more","gradient",8,44,9,0,3,"CH;CM;CO;PK;SK","COWN","CH;CM;CO;PK;SK;ST",155.553,TRUE,TRUE
+"SQAM",360875983,5925,"GRADIENT:2500","Capilano River",875,526,349,0,30,319,"salmon","three_or_more","gradient",66,8,352,4,18,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",124.326,TRUE,TRUE
+"SQAM",360875983,5941,"GRADIENT:3000","Capilano River",875,526,349,0,30,319,"salmon","three_or_more","gradient",66,8,352,4,18,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",124.326,TRUE,TRUE
+"KITR",360886382,19,"FALLS:falls","Jesse Creek",2,2,0,0,0,0,"salmon","two","falls",11,0,0,0,0,"CH;CM;CO;PK;SK","KITR","CH;CM;CO;PK;SK;ST",92.258,TRUE,TRUE
+"SQAM",360854359,4895,"FALLS:falls","Ashlu Creek",4,1,3,0,3,0,"steelhead_other","three_or_more","falls",0,123,3,1,253,NA,"SQAM","CH;CM;CO;PK;SK;ST",73.436,TRUE,TRUE
+"SQAM",360854359,6807,"FALLS:falls","Ashlu Creek",4,1,3,0,3,0,"steelhead_other","three_or_more","falls",0,123,3,1,253,NA,"SQAM","CH;CM;CO;PK;SK;ST",71.546,TRUE,TRUE
+"BRKS",354153302,856,"GRADIENT:3000","Raging River",6,4,2,0,2,0,"salmon","three_or_more","gradient",17,3,2,0,3,"CH;CM;CO;PK;SK","BRKS","CH;CM;CO;PK;SK;ST",64.712,TRUE,TRUE
+"PARK",354149879,3560,"FALLS:falls","Millstone River",11,6,5,1,0,4,"salmon","three_or_more","falls",0,819,10,386,402,"CH;CM;CO;PK;SK","PARK","CH;CM;CO;PK;SK;ST",64.473,TRUE,TRUE
+"PARK",354153615,16057,"FALLS:falls","Englishman River",6,0,6,0,6,0,"steelhead_other","three_or_more","falls",1,18,8,0,32,NA,"PARK","CH;CM;CO;PK;SK;ST",64.324,TRUE,TRUE
+"PARK",354149879,3729,"FALLS:falls","Millstone River",11,6,5,1,0,4,"salmon","three_or_more","falls",0,819,10,386,402,"CH;CM;CO;PK;SK","PARK","CH;CM;CO;PK;SK;ST",63.969,TRUE,TRUE
+"PARK",354152785,10949,"FALLS:falls","Qualicum River",7,2,5,0,1,4,"salmon","three_or_more","falls",0,27,22,19,21,"CH;CM;CO;PK;SK","PARK","CH;CM;CO;PK;SK;ST",50.496,TRUE,TRUE
+"LNIC",356340139,510,"FALLS:falls","Shakan Creek",3,1,2,2,0,0,"steelhead_adults","three_or_more","falls",0,1,3,1,2,NA,"LNIC","CH;CM;CO;PK;SK;ST",41.052,TRUE,TRUE
+"JERV",360802131,449,"FALLS:falls","Roberts Creek",3,2,1,0,1,0,"salmon","three_or_more","falls",6,0,1,0,1,"CH;CM;CO;PK;SK","JERV","CH;CM;CO;PK;SK;ST",37.19,TRUE,TRUE
+"JERV",360802131,490,"FALLS:falls","Roberts Creek",3,2,1,0,1,0,"salmon","three_or_more","falls",6,0,1,0,1,"CH;CM;CO;PK;SK","JERV","CH;CM;CO;PK;SK;ST",37.19,TRUE,TRUE
+"SHUL",356356832,706,"FALLS:falls","Crazy Creek",2,2,0,0,0,0,"salmon","two","falls",0,2,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",35.814,TRUE,TRUE
+"LNAR",360844571,7778,"FALLS:falls","Xnukw",13,13,0,0,0,0,"salmon","three_or_more","falls",15,6,0,0,0,"CH;CM;CO;PK;SK","LNAR","CH;CM;CO;PK;SK;ST",30.123,TRUE,TRUE
+"BRKS",354152813,4344,"FALLS:falls","Klaskish River",4,4,0,0,0,0,"salmon","three_or_more","falls",0,0,2,0,0,"CH;CM;CO;PK;SK","BRKS","CH;CM;CO;PK;SK;ST",20.565,TRUE,TRUE
+"PARK",354151767,6790,"FALLS:falls","Tsable River",2,1,1,0,1,0,"steelhead_other","two","falls",0,7,1,0,5,"CH;CM;CO;PK;SK","PARK","CH;CM;CO;PK;SK;ST",19.922,TRUE,TRUE
+"KLIN",360864088,8481,"FALLS:falls","Devereux Creek",18,15,3,0,3,0,"salmon","three_or_more","falls",3,4,3,0,0,"CH;CM;CO;PK;SK","KLIN","CH;CM;CO;PK;SK;ST",19.335,TRUE,TRUE
+"CHWK",356350643,888,"GRADIENT:2500","Liumchen Creek",3,2,1,1,0,0,"salmon","three_or_more","gradient",0,5,1,1,2,"CH;CM;CO;PK;SK","CHWK","CH;CM;CO;PK;SK;ST",18.44,TRUE,TRUE
+"SQAM",360872270,3972,"FALLS:falls","McNab Creek",6,1,5,0,5,0,"steelhead_other","three_or_more","falls",0,0,7,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",17.897,TRUE,TRUE
+"SQAM",360872270,5113,"FALLS:falls","McNab Creek",6,1,5,0,5,0,"steelhead_other","three_or_more","falls",0,0,5,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",16.347,TRUE,TRUE
+"PARK",354147346,58,"FALLS:falls","Cook Creek",8,6,2,0,2,0,"salmon","three_or_more","falls",0,0,2,0,0,"CH;CM;CO;PK;SK","PARK","CH;CM;CO;PK;SK;ST",14.94,TRUE,TRUE
+"BRKS",354129765,1841,"FALLS:falls","Cayuse Creek",2,2,0,0,0,0,"salmon","two","falls",0,8,0,0,0,"CH;CM;CO;PK;SK","BRKS","CH;CM;CO;PK;SK;ST",11.517,TRUE,TRUE
+"LNAR",360877679,21341,"FALLS:falls","Ksi Gingolx",31,31,0,0,0,0,"salmon","three_or_more","falls",55,10,0,0,0,"CH;CM;CO;PK;SK","LNAR","CH;CM;CO;PK;SK;ST",10.634,TRUE,TRUE
+"COWN",354152590,12,"GRADIENT:3000",NA,7,7,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","COWN","CH;CM;CO;PK;SK;ST",9.449,TRUE,TRUE
+"COWN",354152590,137,"GRADIENT:2500",NA,7,7,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","COWN","CH;CM;CO;PK;SK;ST",9.449,TRUE,TRUE
+"COWN",354152590,0,"GRADIENT:2500",NA,7,7,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","COWN","CH;CM;CO;PK;SK;ST",8.672,TRUE,TRUE
+"COWN",354147978,0,"FALLS:falls","Holland Creek",3,2,1,1,0,0,"salmon","three_or_more","falls",0,46,1,1,2,"CH;CM;CO;PK;SK","COWN","CH;CM;CO;PK;SK;ST",7.678,TRUE,TRUE
+"BRKS",354152965,839,"FALLS:falls",NA,2,2,0,0,0,0,"salmon","two","falls",0,0,0,0,0,"CH;CM;CO;PK;SK","BRKS","CH;CM;CO;PK;SK;ST",4.81,TRUE,TRUE
+"LFRA",356310437,2430,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,2,0,0,0,"CH;CM;CO;PK;SK","LFRA","CH;CM;CO;PK;SK;ST",4.265,TRUE,TRUE
+"BABL",360886269,0,"FALLS:falls","Shass Creek",2,2,0,0,0,0,"salmon","two","falls",0,21,0,0,0,"CH;CM;CO;PK;SK","BABL","CH;CM;CO;PK;SK;ST",2.841,TRUE,TRUE
+"PARK",354123581,1559,"GRADIENT:2500",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,0,6,0,0,NA,"PARK","CH;CM;CO;PK;SK;ST",2.755,TRUE,TRUE
+"PARK",354123581,1590,"GRADIENT:3000",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,0,6,0,0,NA,"PARK","CH;CM;CO;PK;SK;ST",2.755,TRUE,TRUE
+"PARK",354123581,1652,"FALLS:falls",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","falls",0,0,6,0,0,NA,"PARK","CH;CM;CO;PK;SK;ST",2.755,TRUE,TRUE
+"PARK",354123581,1690,"GRADIENT:2500",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,0,6,0,0,NA,"PARK","CH;CM;CO;PK;SK;ST",2.755,TRUE,TRUE
+"PARK",354123581,1810,"FALLS:falls",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","falls",0,0,6,0,0,NA,"PARK","CH;CM;CO;PK;SK;ST",2.755,TRUE,TRUE
+"SHUL",356359202,10297,"GRADIENT:2500","McNomee Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",2.706,TRUE,TRUE
+"SHUL",356359202,10510,"GRADIENT:2500","McNomee Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",2.652,TRUE,TRUE
+"SHUL",356359202,10647,"GRADIENT:2500","McNomee Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",2.652,TRUE,TRUE
+"SHUL",356359202,10663,"GRADIENT:3000","McNomee Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",2.652,TRUE,TRUE
+"PARK",354147148,1176,"GRADIENT:2500","Kammat Creek",3,0,3,0,0,3,"steelhead_other","three_or_more","gradient",0,0,5,0,0,NA,"PARK","CH;CM;CO;PK;SK;ST",2.375,TRUE,TRUE
+"PARK",354147148,1233,"GRADIENT:3000","Kammat Creek",3,0,3,0,0,3,"steelhead_other","three_or_more","gradient",0,0,5,0,0,NA,"PARK","CH;CM;CO;PK;SK;ST",2.375,TRUE,TRUE
+"PARK",354147148,1580,"GRADIENT:2500","Kammat Creek",3,0,3,0,0,3,"steelhead_other","three_or_more","gradient",0,0,5,0,0,NA,"PARK","CH;CM;CO;PK;SK;ST",2.375,TRUE,TRUE
+"SHUL",356359202,10814,"GRADIENT:2500","McNomee Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",2.293,TRUE,TRUE
+"HOMA",360886250,110,"GRADIENT:2500",NA,2,0,2,1,1,0,"steelhead_other","two","gradient",0,0,2,0,0,NA,"HOMA","CH;CM;CO;PK;SK;ST",2.134,TRUE,TRUE
+"HOMA",360886250,147,"GRADIENT:3000",NA,2,0,2,1,1,0,"steelhead_other","two","gradient",0,0,2,0,0,NA,"HOMA","CH;CM;CO;PK;SK;ST",2.134,TRUE,TRUE
+"HOMA",360886250,503,"GRADIENT:2500",NA,2,0,2,1,1,0,"steelhead_other","two","gradient",0,0,2,0,0,NA,"HOMA","CH;CM;CO;PK;SK;ST",2.134,TRUE,TRUE
+"HOMA",360886250,521,"GRADIENT:3000",NA,2,0,2,1,1,0,"steelhead_other","two","gradient",0,0,2,0,0,NA,"HOMA","CH;CM;CO;PK;SK;ST",2.134,TRUE,TRUE
+"HOMA",360809896,121,"GRADIENT:2500",NA,3,3,0,0,0,0,"salmon","three_or_more","gradient",3,3,0,0,0,"CH;CM;CO;PK;SK","HOMA","CH;CM;CO;PK;SK;ST",1.999,TRUE,TRUE
+"HOMA",360809896,174,"GRADIENT:3000",NA,3,3,0,0,0,0,"salmon","three_or_more","gradient",3,3,0,0,0,"CH;CM;CO;PK;SK","HOMA","CH;CM;CO;PK;SK;ST",1.999,TRUE,TRUE
+"JERV",360839601,447,"FALLS:falls","Carlson Creek",12,12,0,0,0,0,"salmon","three_or_more","falls",0,2,0,0,0,"CH;CM;CO;PK;SK","JERV","CH;CM;CO;PK;SK;ST",1.724,TRUE,TRUE
+"SQAM",360774073,1930,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",1.624,TRUE,TRUE
+"SQAM",360774073,1980,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",1.624,TRUE,TRUE
+"SQAM",360774073,2215,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",1.528,TRUE,TRUE
+"CHWK",356295911,307,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","CHWK","CH;CM;CO;PK;SK;ST",1.499,TRUE,TRUE
+"CHWK",356295911,331,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","CHWK","CH;CM;CO;PK;SK;ST",1.499,TRUE,TRUE
+"CHWK",356179650,21,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","CHWK","CH;CM;CO;PK;SK;ST",1.293,TRUE,TRUE
+"SQAM",360774073,2529,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",1.257,TRUE,TRUE
+"SQAM",360774073,2682,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",1.257,TRUE,TRUE
+"SQAM",360883458,191,"FALLS:falls",NA,6,1,5,0,5,0,"steelhead_other","three_or_more","falls",0,0,5,0,0,NA,"SQAM","CH;CM;CO;PK;SK;ST",1.121,TRUE,TRUE
+"ZYMO",360451016,52,"GRADIENT:3000",NA,3,3,0,0,0,0,"salmon","three_or_more","gradient",4,0,0,0,0,"CH;CM;CO;PK;SK","ZYMO","CH;CM;CO;PK;SK;ST",1.039,TRUE,TRUE
+"USHU",356363218,15978,"GRADIENT:2500","Fortune Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,2,0,0,0,"CH;CM;CO;PK;SK","USHU","CH;CM;CO;PK;SK",1.004,TRUE,TRUE
+"USHU",356363218,15997,"GRADIENT:3000","Fortune Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,2,0,0,0,"CH;CM;CO;PK;SK","USHU","CH;CM;CO;PK;SK",1.004,TRUE,TRUE
+"USHU",356363218,16177,"GRADIENT:2500","Fortune Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,2,0,0,0,"CH;CM;CO;PK;SK","USHU","CH;CM;CO;PK;SK",1.004,TRUE,TRUE
+"SETN",356127960,126,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,185,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,271,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,299,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,365,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,383,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,402,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,413,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,452,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,469,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,487,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SETN",356127960,97,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","SETN","CH;CM;CO;PK;SK;ST",0.993,TRUE,TRUE
+"SQAM",360774073,3089,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",0.814,TRUE,TRUE
+"SQAM",360774073,3155,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",0.814,TRUE,TRUE
+"SQAM",360774073,3264,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",0.814,TRUE,TRUE
+"SQAM",360774073,3405,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",0.814,TRUE,TRUE
+"JERV",360881875,765,"GRADIENT:2500","Tsuahdi Creek",4,2,2,0,2,0,"salmon","three_or_more","gradient",2,0,2,0,0,"CH;CM;CO;PK;SK","JERV","CH;CM;CO;PK;SK;ST",0.747,TRUE,TRUE
+"JERV",360881875,810,"GRADIENT:3000","Tsuahdi Creek",4,2,2,0,2,0,"salmon","three_or_more","gradient",2,0,2,0,0,"CH;CM;CO;PK;SK","JERV","CH;CM;CO;PK;SK;ST",0.747,TRUE,TRUE
+"PARK",354124326,439,"FALLS:falls","Departure Creek",2,2,0,0,0,0,"salmon","two","falls",0,0,0,0,0,"CH;CM;CO;PK;SK","PARK","CH;CM;CO;PK;SK;ST",0.714,TRUE,TRUE
+"CHWK",356179650,646,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","CHWK","CH;CM;CO;PK;SK;ST",0.566,TRUE,TRUE
+"CHWK",356179650,693,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","CHWK","CH;CM;CO;PK;SK;ST",0.566,TRUE,TRUE
+"HARR",356193922,2498,"GRADIENT:2500","Lorenzetta Creek",2,2,0,0,0,0,"salmon","two","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK","HARR","CH;CM;CO;PK;SK;ST",0.559,TRUE,TRUE
+"HARR",356193922,2519,"GRADIENT:3000","Lorenzetta Creek",2,2,0,0,0,0,"salmon","two","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK","HARR","CH;CM;CO;PK;SK;ST",0.559,TRUE,TRUE
+"KLIN",360882624,471,"GRADIENT:2500",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","KLIN","CH;CM;CO;PK;SK;ST",0.475,TRUE,TRUE
+"KLIN",360882624,492,"GRADIENT:3000",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","KLIN","CH;CM;CO;PK;SK;ST",0.475,TRUE,TRUE
+"SQAM",360743276,20,"GRADIENT:2500",NA,2,0,2,0,0,2,"steelhead_other","two","gradient",0,23,2,23,23,NA,"SQAM","CH;CM;CO;PK;SK;ST",0.395,TRUE,TRUE
+"NECR",356262524,1191,"GRADIENT:2500",NA,5,5,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","NECR","CH;CM;CO;PK;SK",0.394,TRUE,TRUE
+"LFRA",356303597,652,"GRADIENT:2500","Mantle Creek",4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","LFRA","CH;CM;CO;PK;SK;ST",0.342,TRUE,TRUE
+"LFRA",356303597,667,"GRADIENT:3000","Mantle Creek",4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","LFRA","CH;CM;CO;PK;SK;ST",0.327,TRUE,TRUE
+"SQAM",360853347,483,"FALLS:falls","Ring Creek",2,2,0,0,0,0,"salmon","two","falls",0,1,0,0,0,"CH;CM;CO;PK;SK","SQAM","CH;CM;CO;PK;SK;ST",0.315,TRUE,TRUE
+"LNIC",356351031,2170,"FALLS:falls","Prospect Creek",2,2,0,0,0,0,"salmon","two","falls",0,4,0,0,0,"CH;CM;CO;PK;SK","LNIC","CH;CM;CO;PK;SK;ST",0.303,TRUE,TRUE
+"LFRA",356163114,159,"GRADIENT:2500",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","LFRA","CH;CM;CO;PK;SK;ST",0.288,TRUE,TRUE
+"LFRA",356163114,31,"GRADIENT:2500",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","LFRA","CH;CM;CO;PK;SK;ST",0.288,TRUE,TRUE
+"LFRA",356163114,81,"GRADIENT:3000",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","LFRA","CH;CM;CO;PK;SK;ST",0.288,TRUE,TRUE
+"QUES",356353369,1045,"GRADIENT:2500","Bill Miner Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK","QUES","CH;CM;CO;PK;SK;ST",0.271,TRUE,TRUE
+"QUES",356353369,1137,"GRADIENT:3000","Bill Miner Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK","QUES","CH;CM;CO;PK;SK;ST",0.271,TRUE,TRUE
+"LNAR",360644309,329,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",1,1,0,0,0,"CH;CM;CO;PK;SK","LNAR","CH;CM;CO;PK;SK;ST",0.266,TRUE,TRUE
+"LNAR",360644309,349,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",1,1,0,0,0,"CH;CM;CO;PK;SK","LNAR","CH;CM;CO;PK;SK;ST",0.266,TRUE,TRUE
+"USHU",356336020,1201,"FALLS:falls","Smyth Creek",2,2,0,0,0,0,"salmon","two","falls",0,0,0,0,0,"CH;CM;CO;PK;SK","USHU","CH;CM;CO;PK;SK",0.251,TRUE,TRUE
+"USHU",356336020,1212,"GRADIENT:2500","Smyth Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","USHU","CH;CM;CO;PK;SK",0.251,TRUE,TRUE
+"USHU",356336020,1238,"GRADIENT:3000","Smyth Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","USHU","CH;CM;CO;PK;SK",0.251,TRUE,TRUE
+"USHU",356336020,1280,"GRADIENT:2500","Smyth Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","USHU","CH;CM;CO;PK;SK",0.251,TRUE,TRUE
+"USHU",356363218,16857,"GRADIENT:2500","Fortune Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,2,0,0,0,"CH;CM;CO;PK;SK","USHU","CH;CM;CO;PK;SK",0.181,TRUE,TRUE
+"HOMA",360765520,639,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK","HOMA","CH;CM;CO;PK;SK;ST",0.171,TRUE,TRUE
+"HOMA",360765520,659,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK","HOMA","CH;CM;CO;PK;SK;ST",0.171,TRUE,TRUE
+"COWN",354147743,250,"FALLS:falls","Inwood Creek",3,2,1,0,1,0,"salmon","three_or_more","falls",0,0,1,0,0,"CH;CM;CO;PK;SK","COWN","CH;CM;CO;PK;SK;ST",0.146,TRUE,TRUE
+"SHUL",356354184,1451,"GRADIENT:2500","Sicamous Creek",5,5,0,0,0,0,"salmon","three_or_more","gradient",0,7,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",0.102,TRUE,TRUE
+"SHUL",356354184,1479,"GRADIENT:3000","Sicamous Creek",5,5,0,0,0,0,"salmon","three_or_more","gradient",0,7,0,0,0,"CH;CM;CO;PK;SK","SHUL","CH;CM;CO;PK;SK;ST",0.102,TRUE,TRUE
+"LNAR",360583225,526,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","LNAR","CH;CM;CO;PK;SK;ST",0.091,TRUE,TRUE
+"LFRA",356343336,825,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK","LFRA","CH;CM;CO;PK;SK;ST",0.036,TRUE,TRUE
+"LFRA",356288808,1929,"GRADIENT:2500",NA,3,2,1,0,1,0,"salmon","three_or_more","gradient",0,1,1,1,1,"CH;CM;CO;PK;SK","LFRA","CH;CM;CO;PK;SK;ST",0.035,TRUE,TRUE
+"LNAR",360757109,915,"GRADIENT:2500","Wilyayaanooth Creek",2,2,0,0,0,0,"salmon","two","gradient",1,1,0,0,0,"CH;CM;CO;PK;SK","LNAR","CH;CM;CO;PK;SK;ST",0.026,TRUE,TRUE
+"HARR",356356787,1107,"GRADIENT:2500","Bremner Creek",5,5,0,0,0,0,"salmon","three_or_more","gradient",0,38,0,0,0,"CH;CM;CO;PK;SK","HARR","CH;CM;CO;PK;SK;ST",0.021,TRUE,TRUE
+"ALBN",354147640,0,"GRADIENT:2500",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,11,7,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354147640,153,"GRADIENT:3000",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,11,7,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354147640,188,"GRADIENT:2500",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,11,7,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354147640,203,"GRADIENT:3000",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,11,7,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354147640,27,"GRADIENT:3000",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,11,7,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354147640,315,"GRADIENT:2500",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,11,7,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354147640,341,"GRADIENT:2500",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,11,7,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354147640,64,"GRADIENT:2500",NA,4,0,4,0,0,4,"steelhead_other","three_or_more","gradient",0,11,7,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354147745,2636,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,4,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"ALBN",354153870,2512,"GRADIENT:2500",NA,5,0,5,0,0,5,"steelhead_other","three_or_more","gradient",0,11,8,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354153870,2587,"GRADIENT:2500",NA,5,0,5,0,0,5,"steelhead_other","three_or_more","gradient",0,11,8,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354153870,2647,"GRADIENT:3000",NA,5,0,5,0,0,5,"steelhead_other","three_or_more","gradient",0,11,8,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354153870,2761,"GRADIENT:2500",NA,5,0,5,0,0,5,"steelhead_other","three_or_more","gradient",0,11,8,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354153870,2947,"GRADIENT:2500",NA,5,0,5,0,0,5,"steelhead_other","three_or_more","gradient",0,11,8,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354153870,3567,"GRADIENT:2500",NA,5,0,5,0,0,5,"steelhead_other","three_or_more","gradient",0,11,8,3,11,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354154876,246,"GRADIENT:2500",NA,2,0,2,0,1,1,"steelhead_other","two","gradient",0,34,4,29,29,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354154876,266,"GRADIENT:3000",NA,2,0,2,0,1,1,"steelhead_other","two","gradient",0,34,4,29,29,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354154876,380,"FALLS:falls",NA,2,0,2,0,1,1,"steelhead_other","two","falls",0,34,4,29,29,NA,NA,NA,0,FALSE,FALSE
+"ALBN",354154876,577,"GRADIENT:2500",NA,2,0,2,0,1,1,"steelhead_other","two","gradient",0,34,4,29,29,NA,NA,NA,0,FALSE,FALSE
+"BELA",360507805,506,"FALLS:falls",NA,3,3,0,0,0,0,"salmon","three_or_more","falls",3,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"BELA",360883188,14923,"GRADIENT:2500","Thorsen Creek",6,5,1,0,1,0,"salmon","three_or_more","gradient",1,1,2,1,2,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"BELA",360883188,14955,"GRADIENT:3000","Thorsen Creek",6,5,1,0,1,0,"salmon","three_or_more","gradient",1,1,2,1,2,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"BELA",360883188,15039,"GRADIENT:2500","Thorsen Creek",6,5,1,0,1,0,"salmon","three_or_more","gradient",1,1,2,1,2,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"BELA",360883188,15114,"GRADIENT:3000","Thorsen Creek",6,5,1,0,1,0,"salmon","three_or_more","gradient",1,1,2,1,2,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CAMB",354134764,404,"GRADIENT:2500",NA,6,0,6,0,1,5,"steelhead_other","three_or_more","gradient",0,33,8,33,33,NA,NA,NA,0,FALSE,FALSE
+"CAMB",354154635,17754,"GRADIENT:2500","Campbell River",21,2,19,0,3,16,"salmon","three_or_more","gradient",107,462,22,72,80,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CAMB",354154635,17766,"GRADIENT:3000","Campbell River",21,2,19,0,3,16,"salmon","three_or_more","gradient",107,459,22,72,80,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CAMB",354154635,17798,"GRADIENT:2500","Campbell River",21,2,19,0,3,16,"salmon","three_or_more","gradient",107,459,22,72,80,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CAMB",354155091,41492,"FALLS:falls","Quinsam River",14,10,4,0,4,0,"salmon","three_or_more","falls",1,3,14,2,36,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354115039,1974,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354118620,108,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354118620,175,"GRADIENT:3000",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354118620,206,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354118620,241,"GRADIENT:3000",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354118620,256,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354118936,900,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354123781,592,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",2,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354123781,612,"GRADIENT:3000",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",2,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354123781,702,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",2,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354134488,2093,"FALLS:falls",NA,4,2,2,2,0,0,"salmon","three_or_more","falls",4,0,2,0,1,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354134488,2644,"GRADIENT:2500",NA,2,1,1,1,0,0,"steelhead_adults","two","gradient",4,0,1,0,1,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354143830,118,"GRADIENT:3000",NA,2,1,1,1,0,0,"steelhead_adults","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354143830,288,"GRADIENT:2500",NA,2,1,1,1,0,0,"steelhead_adults","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354143830,441,"GRADIENT:2500",NA,2,1,1,1,0,0,"steelhead_adults","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354143830,496,"GRADIENT:3000",NA,2,1,1,1,0,0,"steelhead_adults","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354143830,99,"GRADIENT:2500",NA,2,1,1,1,0,0,"steelhead_adults","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354146270,1064,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354146270,1444,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354146270,1503,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354146921,0,"FALLS:falls;GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","falls",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354147245,9299,"GRADIENT:2500","Sydney River",3,2,1,0,1,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354149054,10873,"GRADIENT:2500","Clayoquot River",2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354149054,10887,"GRADIENT:3000","Clayoquot River",2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354149054,10891,"FALLS:falls","Clayoquot River",2,1,1,0,1,0,"steelhead_other","two","falls",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354149054,11132,"FALLS:falls","Clayoquot River",2,1,1,0,1,0,"steelhead_other","two","falls",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354149054,11208,"GRADIENT:2500","Clayoquot River",2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"CLAY",354150959,279,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354150959,301,"GRADIENT:3000",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354151994,7631,"GRADIENT:2500","Mooyah River",2,2,0,0,0,0,"salmon","two","gradient",2,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354151994,7654,"GRADIENT:3000","Mooyah River",2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354151994,7841,"GRADIENT:2500","Mooyah River",2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354152655,550,"FALLS:falls",NA,8,8,0,0,0,0,"salmon","three_or_more","falls",0,3,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"CLAY",354154813,1533,"FALLS:falls","Tofino Creek",2,0,2,2,0,0,"steelhead_adults","two","falls",5,10,2,2,10,NA,NA,NA,0,FALSE,FALSE
+"COMX",354126706,3627,"FALLS:falls","Hart Creek",2,1,1,0,1,0,"steelhead_other","two","falls",0,2,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"COMX",354148132,8642,"FALLS:falls","Trent River",3,1,2,1,1,0,"steelhead_adults","three_or_more","falls",0,0,2,0,6,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"COMX",354149910,0,"GRADIENT:2500",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"COMX",354149910,13,"GRADIENT:3000",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"COMX",354149910,24,"GRADIENT:2500",NA,4,4,0,0,0,0,"salmon","three_or_more","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"COMX",354154196,3919,"FALLS:falls","Headquarters Creek",2,1,1,0,1,0,"steelhead_other","two","falls",9,1,2,1,1,NA,NA,NA,0,FALSE,FALSE
+"GOLD",354149527,5202,"FALLS:falls","Elbow Creek",2,1,1,0,1,0,"steelhead_other","two","falls",1,1,1,1,7,NA,NA,NA,0,FALSE,FALSE
+"GOLD",354152156,0,"GRADIENT:2500",NA,6,6,0,0,0,0,"salmon","three_or_more","gradient",0,2,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"GOLD",354153065,8468,"FALLS:falls","Heber River",2,0,2,0,2,0,"steelhead_other","two","falls",15,22,3,0,14,NA,NA,NA,0,FALSE,FALSE
+"GRAI",360651604,616,"GRADIENT:2500","Rockrun Creek",3,3,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"GRAI",360801600,3857,"FALLS:falls","Ghost Creek",2,2,0,0,0,0,"salmon","two","falls",2,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"GRAI",360884776,2846,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"GRAI",360884776,2891,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"GRAI",360884776,2974,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"HARR",356039687,0,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,TRUE
+"HOLB",354138950,0,"FALLS:falls",NA,2,2,0,0,0,0,"salmon","two","falls",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"HOLB",354142491,2013,"GRADIENT:2500","Klayina Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"HOLB",354142491,2035,"GRADIENT:3000","Klayina Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"HOLB",354142491,2246,"GRADIENT:2500","Klayina Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"HOLB",354142491,2455,"GRADIENT:3000","Klayina Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"HOLB",354150648,6303,"GRADIENT:2500","Koprino River",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"HOLB",354150648,6317,"GRADIENT:3000","Koprino River",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"HOLB",354150648,6400,"GRADIENT:2500","Koprino River",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"HOLB",354154442,1,"FALLS:falls","Colony Creek",2,2,0,0,0,0,"salmon","two","falls",2,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KHTZ",360362344,16,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KHTZ",360362344,32,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KHTZ",360362344,99,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KHTZ",360854783,361,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KHTZ",360876982,2482,"FALLS:falls","Barrie Creek",4,4,0,0,0,0,"salmon","three_or_more","falls",9,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KHTZ",360886335,24,"FALLS:falls","Aaltanhash River",2,2,0,0,0,0,"salmon","two","falls",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KHTZ",360886514,178,"FALLS:falls","Triumph River",2,0,2,0,2,0,"steelhead_other","two","falls",4,0,2,0,0,NA,NA,NA,0,FALSE,FALSE
+"KITL",360668494,228,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360598912,1338,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360598912,1421,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360598912,1456,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360598912,1527,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360598912,3226,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,8085,"GRADIENT:2500","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,8102,"GRADIENT:3000","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,8235,"GRADIENT:2500","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,8281,"GRADIENT:3000","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,8289,"GRADIENT:2500","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,8308,"GRADIENT:3000","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,8361,"GRADIENT:2500","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,9560,"GRADIENT:2500","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,9566,"GRADIENT:3000","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360865741,9601,"GRADIENT:2500","Gilford Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360870027,160,"FALLS:falls","Tom Browne Creek",33,29,4,0,4,0,"salmon","three_or_more","falls",4,4,11,1,1,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360870790,1120,"FALLS:falls","Ahta River",2,2,0,0,0,0,"salmon","two","falls",4,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360876801,6057,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360876801,6107,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360876801,6343,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KNIG",360884587,35,"FALLS:falls","Glendale Creek",18,18,0,0,0,0,"salmon","three_or_more","falls",2,2,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KUMR",360472405,59,"FALLS:falls",NA,2,1,1,0,1,0,"steelhead_other","two","falls",0,0,2,0,0,NA,NA,NA,0,FALSE,FALSE
+"KUMR",360835230,4102,"FALLS:falls","Gabion River",2,2,0,0,0,0,"salmon","two","falls",8,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KUMR",360856315,218,"FALLS:falls",NA,4,4,0,0,0,0,"salmon","three_or_more","falls",1,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"KUMR",360875133,2,"FALLS:falls","Kumowdah River",12,12,0,0,0,0,"salmon","three_or_more","falls",6,3,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"LRDO",360725182,398,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"LRDO",360874126,464,"GRADIENT:2500","Whalen Creek",5,5,0,0,0,0,"salmon","three_or_more","gradient",7,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"MORI",360863847,241,"FALLS:falls","Fairfax Creek",5,4,1,0,1,0,"salmon","three_or_more","falls",6,0,3,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"NASC",360820937,7381,"GRADIENT:3000","Martin River",2,1,1,0,1,0,"steelhead_other","two","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"NASC",360820937,7570,"GRADIENT:2500","Martin River",2,1,1,0,1,0,"steelhead_other","two","gradient",1,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"NASC",360849490,0,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"NASC",360883880,152,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,2,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"NIEL",360272506,114,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"NIEL",360272506,74,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"NIEL",360787918,2958,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,1,1,1,1,NA,NA,NA,0,FALSE,FALSE
+"NIEL",360787918,3018,"GRADIENT:3000",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,1,1,1,1,NA,NA,NA,0,FALSE,FALSE
+"NIEL",360787918,3119,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,1,1,1,1,NA,NA,NA,0,FALSE,FALSE
+"NIEL",360861776,501,"GRADIENT:2500","Slousiska Creek",6,6,0,0,0,0,"salmon","three_or_more","gradient",3,5,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,131,"GRADIENT:2500",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,160,"GRADIENT:3000",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,204,"GRADIENT:2500",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,489,"GRADIENT:2500",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,509,"GRADIENT:3000",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,559,"GRADIENT:2500",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,607,"GRADIENT:3000",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,787,"GRADIENT:2500",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,832,"GRADIENT:2500",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360447485,881,"GRADIENT:3000",NA,4,3,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360770448,192,"GRADIENT:2500",NA,6,5,1,0,1,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360770448,218,"GRADIENT:3000",NA,6,5,1,0,1,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360774054,0,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360808920,280,"GRADIENT:2500",NA,3,2,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360808920,401,"GRADIENT:2500",NA,3,2,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360824566,1869,"GRADIENT:3000","Genesee Creek",2,2,0,0,0,0,"salmon","two","gradient",0,2,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360839318,1001,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",1,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"OWIK",360839318,1124,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",1,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"OWIK",360839318,371,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",1,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"OWIK",360839318,392,"GRADIENT:3000",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",1,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"OWIK",360850493,1447,"GRADIENT:2500","Macks Creek",3,2,1,0,1,0,"salmon","three_or_more","gradient",1,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360852613,1025,"GRADIENT:2500",NA,4,2,2,0,2,0,"salmon","three_or_more","gradient",2,0,2,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360852613,1171,"GRADIENT:2500",NA,4,2,2,0,2,0,"salmon","three_or_more","gradient",2,0,2,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360852613,959,"GRADIENT:2500",NA,4,2,2,0,2,0,"salmon","three_or_more","gradient",2,0,2,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360852613,981,"GRADIENT:3000",NA,4,2,2,0,2,0,"salmon","three_or_more","gradient",2,0,2,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360879902,1672,"GRADIENT:2500","Washwash River",4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"OWIK",360884039,20412,"FALLS:falls","Sheemahant River",6,6,0,0,0,0,"salmon","three_or_more","falls",3,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"PORI",360681713,4,"FALLS:falls",NA,4,4,0,0,0,0,"salmon","three_or_more","falls",2,2,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SALM",354152994,39878,"FALLS:falls","Salmon River",95,73,22,5,5,12,"salmon","three_or_more","falls",23,94,27,27,81,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SALM",354154642,913,"FALLS:falls","Memekay River",14,13,1,0,0,1,"salmon","three_or_more","falls",26,25,4,4,11,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SANJ",354135360,1392,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"SANJ",354135360,1429,"GRADIENT:3000",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"SANJ",354135360,1507,"GRADIENT:2500",NA,2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,NA,NA,NA,0,FALSE,FALSE
+"SANJ",354143331,918,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SANJ",354143331,940,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SANJ",354151091,14198,"FALLS:falls","Caycuse River",12,0,12,0,6,6,"steelhead_other","three_or_more","falls",0,23,14,0,8,NA,NA,NA,0,FALSE,FALSE
+"SANJ",354152152,2329,"FALLS:falls","Little Nitinat River",16,16,0,0,0,0,"salmon","three_or_more","falls",6,65,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SANJ",354152152,3539,"GRADIENT:2500","Little Nitinat River",9,9,0,0,0,0,"salmon","three_or_more","gradient",6,25,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SANJ",354152256,39,"FALLS:falls","Hatton Creek",3,1,2,0,2,0,"steelhead_other","three_or_more","falls",0,7,2,0,5,NA,NA,NA,0,FALSE,FALSE
+"SANJ",354153927,7386,"FALLS:falls","Sooke River",2,0,2,0,0,2,"steelhead_other","two","falls",3,222,4,5,56,NA,NA,NA,0,FALSE,FALSE
+"SEYM",360224890,110,"FALLS:falls",NA,2,2,0,0,0,0,"salmon","two","falls",2,1,3,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360861422,3633,"GRADIENT:2500","Wahpeeto Creek",2,1,1,0,1,0,"steelhead_other","two","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,1311,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,1383,"GRADIENT:3000",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,1495,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,1584,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,1601,"GRADIENT:3000",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,1630,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,1781,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,1832,"GRADIENT:3000",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,1851,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,2152,"GRADIENT:3000",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,2500,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,2526,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,540,"GRADIENT:2500",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360866489,556,"GRADIENT:3000",NA,3,2,1,1,0,0,"salmon","three_or_more","gradient",0,0,1,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"SEYM",360876694,0,"FALLS:falls;GRADIENT:1500","Embley Creek",2,2,0,0,0,0,"salmon","two","falls",2,1,2,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TAHS",354134368,1801,"GRADIENT:2500","Chamiss Creek",4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TAHS",354134368,2886,"GRADIENT:2500","Chamiss Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TAHS",354134368,2918,"GRADIENT:3000","Chamiss Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TAHS",354134368,3051,"GRADIENT:2500","Chamiss Creek",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TATR",360886456,178450,"GRADIENT:2500","Tatshenshini River",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TATR",360886456,178469,"GRADIENT:3000","Tatshenshini River",2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360436234,201,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360837075,1348,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360837075,1386,"GRADIENT:3000",NA,2,2,0,0,0,0,"salmon","two","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360837075,1406,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360837075,2196,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360837075,2947,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360837075,328,"FALLS:falls",NA,2,2,0,0,0,0,"salmon","two","falls",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360837075,4566,"FALLS:falls",NA,2,2,0,0,0,0,"salmon","two","falls",0,1,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360868283,1428,"GRADIENT:2500","Montrose Creek",4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360868283,777,"GRADIENT:3000","Montrose Creek",4,4,0,0,0,0,"salmon","three_or_more","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360876207,23014,"FALLS:falls","Phillips River",6,5,1,1,0,0,"salmon","three_or_more","falls",19,8,10,1,86,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TOBA",360881165,481,"FALLS:falls",NA,2,0,2,0,2,0,"steelhead_other","two","falls",7,8,2,1,10,NA,NA,NA,0,FALSE,FALSE
+"TSAY",360628077,21,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",1,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"TSAY",360762440,0,"GRADIENT:2500",NA,2,2,0,0,0,0,"salmon","two","gradient",0,0,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE
+"VICT",354150349,1308,"FALLS:falls","Cusheon Creek",4,4,0,0,0,0,"salmon","three_or_more","falls",0,7,0,0,0,"CH;CM;CO;PK;SK",NA,NA,0,FALSE,FALSE

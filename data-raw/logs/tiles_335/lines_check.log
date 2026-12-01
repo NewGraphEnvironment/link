@@ -1,0 +1,7 @@
+  watershed_group_code line_status      n max_len_diff past_feature
+1                 BULK          ok 297206 2.568372e-10         5985
+2                 MORR          ok 173286 1.163230e-10         3210
+      max_past
+1 9.094947e-13
+2 9.094947e-13
+rows in BULK+MORR: 470492  cut: 470492 

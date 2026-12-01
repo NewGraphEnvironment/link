@@ -33,9 +33,11 @@ Invisibly, a data frame of \code{key} and \code{rows} loaded.
 \description{
 Fetches the parts a catalog lists, checks each one's size and md5 against
 the manifest before reading it, and writes their rows to one table, keyed
-\verb{(config, species, blue_line_key, downstream_route_measure)}. Join it to
-\code{whse_basemapping.fwa_stream_networks_sp} by \code{blue_line_key} and measure to
-cut each segment's line.
+\verb{(config, species, blue_line_key, downstream_route_measure)}. Each row's
+line is its FWA feature's geometry between its two measures: join
+\code{whse_basemapping.fwa_stream_networks_sp} by \code{linear_feature_id} and cut
+with \code{ST_LocateBetween(geom, downstream_route_measure, upstream_route_measure)}, never by measure equality (a segment's measures
+need not equal its feature's).
 }
 \details{
 The table holds the column contract this link reads. A tree exported
@@ -71,6 +73,7 @@ Other export:
 \code{\link{lnk_catalog}()},
 \code{\link{lnk_downstream_files}()},
 \code{\link{lnk_downstream_load}()},
-\code{\link{lnk_scenario_export}()}
+\code{\link{lnk_scenario_export}()},
+\code{\link{lnk_tiles_build}()}
 }
 \concept{export}

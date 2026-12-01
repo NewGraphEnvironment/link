@@ -1,0 +1,48 @@
+psql:protocol.sql:17: NOTICE:  schema "pg_temp" does not exist, skipping
+DROP TABLE
+SELECT 12949
+== Scored assessments, and each component recomputed against the view
+ scored | od_differs | slope_differs | swr_differs | length_differs | embed_differs 
+--------+------------+---------------+-------------+----------------+---------------
+  12949 |        355 |          1217 |          45 |            157 |           240
+(1 row)
+
+== The final score: the view's components summed, and the components recomputed
+ final_is_sum_of_view_components | a_view_component_null | final_is_sum_recomputed | a_measurement_missing | complete_but_final_differs | result_outside_class 
+---------------------------------+-----------------------+-------------------------+-----------------------+----------------------------+----------------------
+                           11971 |                   978 |                   10171 |                   986 |                       1792 |                    1
+(1 row)
+
+== Where a component differs: the view's value against the recomputed
+    score    | view | recomputed | count 
+-------------+------+------------+-------
+ embed       |  5.0 |          0 |   239
+ embed       |  0.0 |         10 |     1
+ length      |  6.0 |          3 |   157
+ outlet_drop | 10.0 |          5 |   355
+ slope       | 10.0 |          5 |  1217
+ swr         |  6.0 |          3 |    36
+ swr         |  0.0 |            |     9
+(7 rows)
+
+== Would the result class change, recomputing every score we can (missing: the view's)
+ scored | class_differs 
+--------+---------------
+  12949 |           751
+(1 row)
+
+== The view's own reading: each bound goes to the higher class (3 % scores 10,
+== 30 cm 10, 1.3 scores 6, 30 m 6), and full embedment needs both 30 cm and 20 %
+psql:protocol.sql:102: NOTICE:  table "v" does not exist, skipping
+DROP TABLE
+SELECT 12949
+ scored | od_differs | slope_differs | swr_differs | length_differs | embed_differs | complete_but_final_differs | complete 
+--------+------------+---------------+-------------+----------------+---------------+----------------------------+----------
+  12949 |          0 |             0 |           9 |              0 |             2 |                          2 |    11963
+(1 row)
+
+                 what                  | n 
+---------------------------------------+---
+ differs, a component not null in both | 2
+(1 row)
+
