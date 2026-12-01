@@ -362,8 +362,7 @@ test_that("a re-export keeps the tiles of a config it does not name, drops a nam
     list(config = cf, key = key,
          md5 = unname(tools::md5sum(file.path(root, key))),
          sources = lapply(md5s, function(x) list(key = "k", md5 = x)),
-         build = list(contract_md5 = unname(tools::md5sum(
-           link:::.lnk_tiles_contract_path()))))
+         build = list(contract_fingerprint = link:::.lnk_tiles_fingerprint()))
   }
   link:::.lnk_manifest_tiles_set(root, list(entry("cfg2"), entry("testcfg")))
   tl <- attr(lnk_catalog(file.path(root, "manifest.json")), "tiles")
@@ -397,7 +396,7 @@ test_that("a re-export keeps the tiles of a config it does not name, drops a nam
   # tiles at this version's key built under another copy of its contract
   m$tiles[[1]]$sources[[1]]$md5 <- lnk_catalog(mp)$md5[
     lnk_catalog(mp)$config == "cfg2"][1]
-  m$tiles[[1]]$build$contract_md5 <- strrep("e", 32)
+  m$tiles[[1]]$build$contract_fingerprint <- strrep("e", 32)
   jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
                        null = "null", na = "null")
   expect_error(lnk_scenario_export(conn, c(testcfg = schema), root),
@@ -424,29 +423,39 @@ test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
   got <- link:::.lnk_manifest_tiles_lost(old, list(tiles = list(tb)),
                                          c("a", "b"))
   expect_equal(got, paste("config 'a' drops its tiles",
-                          "tiles/v1/config=a.pmtiles (rebuild them: --tiles)"))
-  # a new version's key does not stand in for the old one a map reads
+                          "tiles/v1/config=a.pmtiles (build them: BUILD --tiles)"))
+  # a new version's key does not stand in for the old one a map reads, and
+  # rebuilding cannot bring the old key back: the remedy says so
   ta2 <- ta
   ta2$key <- "tiles/v2/config=a.pmtiles"
-  expect_match(link:::.lnk_manifest_tiles_lost(old, list(tiles = list(ta2, tb)),
-                                               "a"),
-               "tiles/v1/config=a.pmtiles")
+  got <- link:::.lnk_manifest_tiles_lost(old, list(tiles = list(ta2, tb)), "a")
+  expect_match(got, "tiles/v1/config=a.pmtiles for another key")
+  expect_match(got, "LNK_PUBLISH_REPLACE=1")
   # only the configs asked about
   expect_length(link:::.lnk_manifest_tiles_lost(old, list(tiles = list(tb)),
                                                 "b"), 0L)
 
   # tiles at this version's key must carry this contract's md5
-  now <- unname(tools::md5sum(link:::.lnk_tiles_contract_path()))
-  ok <- c(ta, list(build = list(contract_md5 = now)))
+  now <- link:::.lnk_tiles_fingerprint()
+  ok <- c(ta, list(build = list(contract_fingerprint = now)))
   expect_length(link:::.lnk_manifest_tiles_contract_stale(list(ok)), 0L)
-  old_ct <- c(ta, list(build = list(contract_md5 = strrep("0", 32))))
+  old_ct <- c(ta, list(build = list(contract_fingerprint = strrep("0", 32))))
   expect_match(link:::.lnk_manifest_tiles_contract_stale(list(old_ct)),
-               "under another tiles contract")
+               "export config 'a' again with BUILD --tiles")
   expect_match(link:::.lnk_manifest_tiles_contract_stale(list(ta)),
                "under another tiles contract")
   other_ver <- old_ct
   other_ver$key <- "tiles/v9/config=a.pmtiles"
   expect_length(link:::.lnk_manifest_tiles_contract_stale(list(other_ver)), 0L)
+
+  # a published key keeps one contract
+  expect_length(link:::.lnk_manifest_tiles_redefined(
+    list(tiles = list(ok)), list(tiles = list(ok))), 0L)
+  expect_match(link:::.lnk_manifest_tiles_redefined(
+    list(tiles = list(ok)), list(tiles = list(old_ct))),
+    "tiles/v1/config=a.pmtiles would be filled under another tiles contract")
+  expect_length(link:::.lnk_manifest_tiles_redefined(
+    list(tiles = list(ok)), list(tiles = list(tb))), 0L)
   # a manifest from before tiles has none to lose
   expect_length(link:::.lnk_manifest_tiles_lost(list(), list(), "a"), 0L)
 })

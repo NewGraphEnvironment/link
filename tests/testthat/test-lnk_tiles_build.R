@@ -24,6 +24,27 @@ test_that("the tiles contract names only export columns, bands down to order 1",
   expect_error(.lnk_tiles_contract(bad), "minzoom")
 })
 
+test_that("contract v1's fingerprint is pinned: what a v1 key holds does not move", {
+  # The md5 of the contract YAML, the generated feature SQL and tippecanoe's
+  # arguments. If this fails, the tiles a v1 key holds would change meaning:
+  # do not update the literal; move to a new contract version (tiles/v2/,
+  # inst/extdata/tiles_habitat_v2.yaml) and pin that one.
+  expect_equal(as.integer(.lnk_tiles_contract()$version), 1L)
+  expect_identical(.lnk_tiles_fingerprint(), "2df30b283b50cb8195b64802009a05fa")
+
+  # each input moves it
+  ct <- .lnk_tiles_contract()
+  f <- withr::local_tempfile(fileext = ".yaml")
+  y <- ct
+  y$bands[[1]]$minzoom <- 6L
+  yaml::write_yaml(y, f)
+  expect_false(identical(.lnk_tiles_fingerprint(f), .lnk_tiles_fingerprint()))
+  local_mocked_bindings(.lnk_tippecanoe_args = function(config, input, output,
+                                                        contract) "-x")
+  expect_false(identical(.lnk_tiles_fingerprint(),
+                         "2df30b283b50cb8195b64802009a05fa"))
+})
+
 test_that("species columns are <species>_<column>, lower case", {
   ct <- .lnk_tiles_contract()
   cols <- .lnk_tiles_species_cols(c("BT", "CH"), ct)
@@ -210,8 +231,7 @@ test_that("a config's tiles hold every segment with its rows' values (live)", {
   expect_equal(as.character(e$species), c("BT", "CH"))
   expect_setequal(vapply(e$sources, `[[`, "", "md5"), cat$md5)
   expect_match(e$build$features_md5, "^[0-9a-f]{32}$")
-  expect_equal(e$build$contract_md5,
-               unname(tools::md5sum(.lnk_tiles_contract_path())))
+  expect_equal(e$build$contract_fingerprint, .lnk_tiles_fingerprint())
   expect_false(.lnk_table_exists(conn, tbl))
   ct <- .lnk_tiles_contract()
   dec <- system2("tippecanoe-decode",
@@ -281,4 +301,20 @@ test_that("the feature writer refuses rows it cannot tile, leaving no file (live
   expect_error(.lnk_tiles_features_write(
     conn, q("('x', 'ok', 1), (NULL, 'parts', 1), ('y', 'ok', 1), (NULL, 'parts', 1)"),
     f, chunk = 1), "2 parts")
+})
+
+test_that("a build whose checkout moves while it runs is refused (live)", {
+  skip_if_not_installed("duckdb")
+  skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
+  conn <- local_fwapg()
+  tr <- local_tiles_tree(conn, n = 4L)
+  cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
+  n <- 0L
+  local_mocked_bindings(.lnk_pkg_git_sha = function(pkg) {
+    n <<- n + 1L
+    if (n == 1L) "aaaa" else "bbbb"
+  })
+  expect_error(lnk_tiles_build(conn, cat, "cfgt", withr::local_tempdir(),
+                               cache_dir = withr::local_tempdir()),
+               "changed during the build")
 })

@@ -42,6 +42,26 @@
   sprintf("tiles/v%d/config=%s.pmtiles", as.integer(contract$version), config)
 }
 
+#' What a tiles key's contents are defined by: the contract and the code.
+#'
+#' The md5 of the contract YAML's bytes, the feature SQL the builder
+#' generates (for a fixed table, config and two species) and tippecanoe's
+#' arguments. A change to any of them changes what a key holds, so it is a
+#' new contract version; the tiles test pins this value for version 1, and an
+#' entry records the one it was built under (`contract_fingerprint`).
+#' tippecanoe's version is recorded, not fingerprinted: it changes bytes, not
+#' columns or bands.
+#' @noRd
+.lnk_tiles_fingerprint <- function(path = .lnk_tiles_contract_path()) {
+  ct <- .lnk_tiles_contract(path)
+  yaml <- readChar(path, file.size(path), useBytes = TRUE)
+  sql <- .lnk_tiles_features_sql(DBI::ANSI(), "zz.t", "cfg", c("AA", "BB"),
+                                 ct)
+  args <- .lnk_tippecanoe_args("cfg", "in", "out", ct)
+  digest::digest(paste(c(yaml, sql, args), collapse = "\n"), algo = "md5",
+                 serialize = FALSE)
+}
+
 #' The columns a tile feature carries for each species.
 #' @noRd
 .lnk_tiles_species_cols <- function(species, contract = .lnk_tiles_contract()) {
@@ -270,7 +290,7 @@
 #' @return The tiles entry, a list: `config`, `key`, `bytes`, `md5`,
 #'   `features`, `species`, `sources` (each part's `key` and `md5`) and
 #'   `build` (link's version, sha and dirty flag, tippecanoe's version and
-#'   arguments, the contract's version and md5, `features_md5`).
+#'   arguments, the contract's version and fingerprint, `features_md5`).
 #' @family export
 #' @export
 #' @examples
@@ -290,6 +310,12 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   contract_path <- .lnk_tiles_contract_path()
   ct <- .lnk_tiles_contract(contract_path)
   tip <- .lnk_tippecanoe_version()
+  # what the build runs under, read before it starts and checked at the end:
+  # a province build takes about 30 minutes, and a checkout that moves in
+  # between would leave the entry vouching for code that did not build it
+  fingerprint <- .lnk_tiles_fingerprint(contract_path)
+  link_sha <- .lnk_pkg_git_sha("link")
+  link_dirty <- .lnk_pkg_git_dirty("link")
   key <- .lnk_tiles_key(config, ct)
   if (is.null(table)) {
     table <- sprintf("zz_lnk_tiles.seg_%s_%d", tolower(config), Sys.getpid())
@@ -323,6 +349,12 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
     stop("tippecanoe failed (exit ", rc, ") on config ", config,
          call. = FALSE)
   }
+  if (!identical(.lnk_tiles_fingerprint(contract_path), fingerprint) ||
+      !identical(.lnk_pkg_git_sha("link"), link_sha)) {
+    stop("link's checkout or its tiles contract changed during the build of ",
+         config, "'s tiles; build them again", call. = FALSE)
+  }
+  link_dirty <- !isFALSE(link_dirty) || !isFALSE(.lnk_pkg_git_dirty("link"))
   dest <- file.path(root, key)
   dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
   if (!file.copy(file.path(work, output), dest, overwrite = TRUE)) {
@@ -339,12 +371,12 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
     }),
     build = list(
       link_version = as.character(utils::packageVersion("link")),
-      link_sha = .lnk_pkg_git_sha("link"),
-      link_dirty = .lnk_pkg_git_dirty("link"),
+      link_sha = link_sha,
+      link_dirty = link_dirty,
       tippecanoe = tip,
       tippecanoe_args = I(args),
       contract_version = as.integer(ct$version),
-      contract_md5 = unname(tools::md5sum(contract_path)),
+      contract_fingerprint = fingerprint,
       features_md5 = features_md5
     )
   )
@@ -388,29 +420,62 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
   }
   lost <- setdiff(keys(old), keys(new))
   if (length(lost) == 0L) return(character(0))
-  sprintf("config '%s' drops its tiles %s (rebuild them: --tiles)",
-          sub("\r.*$", "", lost), sub("^.*\r", "", lost))
+  cf <- sub("\r.*$", "", lost)
+  key <- sub("^.*\r", "", lost)
+  has_other <- vapply(cf, function(x) {
+    any(vapply(new$tiles, function(e) identical(e$config, x), logical(1)))
+  }, logical(1), USE.NAMES = FALSE)
+  ifelse(has_other,
+         sprintf(paste("config '%s' drops its tiles %s for another key:",
+                       "a map reading it would lose it, so dropping it is",
+                       "LNK_PUBLISH_REPLACE=1's call"), cf, key),
+         sprintf("config '%s' drops its tiles %s (build them: BUILD --tiles)",
+                 cf, key))
+}
+
+#' Live tiles keys a new manifest would fill under another contract.
+#'
+#' A key a map reads keeps one meaning: tiles at the same key built under
+#' another contract fingerprint change what it holds (a contract change is a
+#' new version's key).
+#' @noRd
+.lnk_manifest_tiles_redefined <- function(old, new) {
+  fp <- function(m) {
+    stats::setNames(
+      vapply(m$tiles, function(e) {
+        as.character(e$build$contract_fingerprint %||% NA)
+      }, character(1)),
+      vapply(m$tiles, function(e) as.character(e$key), character(1)))
+  }
+  o <- fp(old)
+  n <- fp(new)
+  both <- intersect(names(o), names(n))
+  bad <- both[!mapply(identical, o[both], n[both])]
+  if (length(bad) == 0L) return(character(0))
+  sprintf(paste("%s would be filled under another tiles contract than the",
+                "published one: a contract change is a new version's key"),
+          bad)
 }
 
 #' Tiles at this contract version's key built under another contract.
 #'
 #' A tiles entry at `tiles/v<n>/` must have been built under this link's
-#' contract for version n; one built under an earlier copy of it (another
-#' column, another band) would be served at the same key with other
-#' contents. Entries at another version's key are left alone.
+#' contract fingerprint for version n; one built under an earlier copy of it
+#' (another column, band or argument) would be served at the same key with
+#' other contents. Entries at another version's key are left alone.
 #' @noRd
 .lnk_manifest_tiles_contract_stale <- function(tiles,
                                                path = .lnk_tiles_contract_path()) {
   ct <- .lnk_tiles_contract(path)
-  now <- unname(tools::md5sum(path))
+  now <- .lnk_tiles_fingerprint(path)
   pre <- sprintf("tiles/v%d/", as.integer(ct$version))
   out <- character(0)
   for (e in tiles) {
     if (!startsWith(as.character(e$key), pre)) next
-    if (!identical(as.character(e$build$contract_md5 %||% NA), now)) {
-      out <- c(out, sprintf(
-        "config '%s': %s was built under another tiles contract (rebuild them: --tiles)",
-        e$config, e$key))
+    if (!identical(as.character(e$build$contract_fingerprint %||% NA), now)) {
+      out <- c(out, sprintf(paste(
+        "config '%s': %s was built under another tiles contract (export",
+        "config '%s' again with BUILD --tiles)"), e$config, e$key, e$config))
     }
   }
   out

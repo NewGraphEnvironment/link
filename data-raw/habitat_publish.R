@@ -194,7 +194,8 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
                                  simplifyVector = FALSE)
     live_names <- vapply(live_cfg, function(x) x$config, character(1))
     lost <- c(.lnk_manifest_regressions(live_m, m, live_names),
-              .lnk_manifest_tiles_lost(live_m, m, live_names))
+              .lnk_manifest_tiles_lost(live_m, m, live_names),
+              .lnk_manifest_tiles_redefined(live_m, m))
     if (length(lost) > 0L && !identical(Sys.getenv("LNK_PUBLISH_REPLACE"),
                                         "1")) {
       stop("this root would replace what is published: ",

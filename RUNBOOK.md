@@ -1720,7 +1720,11 @@ as null), never 0; `access` has none in a tree exported before #423, which
 the root published 2026-11-14 is. The contract is link's,
 `inst/extdata/tiles_habitat_v1.yaml` (columns, the zoom each stream order
 first appears at, 5 to 14); a change to it is a new version and a new key,
-`tiles/v2/`, never new contents at `v1`'s.
+`tiles/v2/`, never new contents at `v1`'s. What a key holds is defined by
+the YAML and the code together, so its identity is a fingerprint
+(`.lnk_tiles_fingerprint()`): the md5 of the YAML, the feature SQL the
+builder generates and tippecanoe's arguments. The tiles test pins v1's value,
+so an edit to any of them fails until it moves to a new version.
 
 - **Built from the published parts, not a database's copy.** The builder
   loads the config's parts with `lnk_db_load()` (md5-checked) into a scratch
@@ -1747,19 +1751,21 @@ first appears at, 5 to 14); a change to it is a new version and a new key,
   builds each exported config's tiles after the export and lists them in the
   manifest (`tiles[]`: config, key, bytes, md5, features, species, sources,
   and `build`: link version, sha, dirty, tippecanoe version and arguments,
-  contract version and md5, `features_md5`; `version_id` after PUBLISH). An export drops the
+  contract version and fingerprint, `features_md5`; `version_id` after
+  PUBLISH). The fingerprint and link's sha are read when the build starts,
+  and a build whose checkout or contract moved by its end is refused. An export drops the
   tiles of each config it names, file too (they came from the parts it
   replaced),
   and carries the others forward while the file holds its md5, its sources
   are still the config's parts, and tiles at this version's key were built
-  under this link's copy of the contract (`contract_md5`). PUBLISH refuses a
-  root that would drop a live tiles key (`.lnk_manifest_tiles_lost()`, by
-  key, so a `tiles/v2/` file does not stand in for the `v1` a map reads;
-  past `LNK_PUBLISH_REPLACE=1`) and, past `LNK_PUBLISH_ALLOW`, tiles built
-  from a dirty tree, from other parts than the manifest lists, or under
-  another copy of their version's contract. A change to the cut or pivot SQL
-  changes what the key holds as much as a contract edit does: bump the
-  contract version with it. `lnk_catalog()`
+  under this link's contract fingerprint. PUBLISH refuses a root that would
+  drop a live tiles key (`.lnk_manifest_tiles_lost()`, by key, so a
+  `tiles/v2/` file does not stand in for the `v1` a map reads) or fill a
+  published key under another fingerprint (`.lnk_manifest_tiles_redefined()`),
+  both past `LNK_PUBLISH_REPLACE=1`, which also lifts the other regression
+  checks and lets the stale delete remove the old key; and, past
+  `LNK_PUBLISH_ALLOW`, tiles built from a dirty tree, from other parts than
+  the manifest lists, or under another fingerprint for their version. `lnk_catalog()`
   returns the entries as its `tiles` attribute.
 - **Who can read them.** The prefix is private until #548, so until then a
   map reads with credentials. The bucket's `transition-to-standard-ia` rule

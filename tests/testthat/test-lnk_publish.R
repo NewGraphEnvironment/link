@@ -299,8 +299,8 @@ test_that("tiles from a dirty tree, or from other parts, are refused", {
   m$parts <- list(list(config = "default", md5 = "m1"))
   m$tiles <- list(list(config = "default", key = "tiles/v1/config=default.pmtiles",
                        sources = list(list(md5 = "m1")),
-                       build = list(link_dirty = FALSE, contract_md5 = unname(
-                         tools::md5sum(.lnk_tiles_contract_path())))))
+                       build = list(link_dirty = FALSE,
+                                    contract_fingerprint = .lnk_tiles_fingerprint())))
   expect_identical(.lnk_publish_refusals(m, tempdir()), character(0))
   m$tiles[[1]]$build$link_dirty <- TRUE
   expect_identical(.lnk_publish_refusals(m, tempdir()),
@@ -313,7 +313,7 @@ test_that("tiles from a dirty tree, or from other parts, are refused", {
   expect_match(.lnk_publish_refusals(m, tempdir()),
                "built from other parts than the manifest lists")
   m$tiles[[1]]$sources[[1]]$md5 <- "m1"
-  m$tiles[[1]]$build$contract_md5 <- strrep("0", 32)
+  m$tiles[[1]]$build$contract_fingerprint <- strrep("0", 32)
   expect_match(.lnk_publish_refusals(m, tempdir()),
                "under another tiles contract")
 })
@@ -392,5 +392,22 @@ test_that("PUBLISH refuses a root that would drop a config's live tiles", {
   r <- run_publish(root)
   expect_false(r$status == 0L)
   expect_match(r$out, "config 'cfgx' drops its tiles")
+  expect_false(any(stub_log(d)$op == "put-object"))
+})
+
+test_that("PUBLISH refuses to fill a published tiles key under another contract", {
+  publish_script()
+  d <- stub_aws()
+  root <- publish_tree_tiles()
+  expect_equal(run_publish(root)$status, 0L)
+  mp <- file.path(root, "manifest.json")
+  m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
+  m$tiles[[1]]$build$contract_fingerprint <- strrep("a", 32)
+  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  unlink(file.path(d, "log.jsonl"))
+  r <- run_publish(root)
+  expect_false(r$status == 0L)
+  expect_match(r$out, "would be filled under another tiles contract")
   expect_false(any(stub_log(d)$op == "put-object"))
 })
