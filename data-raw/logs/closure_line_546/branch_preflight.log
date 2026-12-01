@@ -1,0 +1,50 @@
+=== study_area_run 20261201_235535 ===
+  run_uid:      20261201_235535-73d2214e
+  run_label:    <none>
+  config:       default
+  branch:       551-backlog-move-27-closure-runs-model-the-g (cyphers run this ref)
+  persist:      zz551_closure
+  cyphers:      <none> (0)
+  workers:      <none> (0; persistent, never burned)
+  log dir:      <repo>/link-551/data-raw/logs/study_area_run
+  vintage max:  7 d
+  recompute -j: 4
+  recompute:    early (each group once it and every group it reads have landed; link#374)
+  statement:    30 min per modelling statement (PGOPTIONS, both legs); recompute 10 min (wsg_recompute_one.R)
+  stall:        samples after 10 (or half the bound, if shorter) min on one statement (LNK_STALL_AFTER_MIN, both legs; <TS>_stall_<WSG>.tsv)
+  buckets:      closure (each --focal= expanded to its drainage closure, DS-first)
+  MODE:         --preflight-only (no spend; writes only its own logs)
+  OVERRIDE:     no pre-run gate record required — link#546 proof on a scratch schema
+=== pre-flight (local; pre-spend) ===
+  ✓ dispatcher fresh provides what the pipeline calls
+  ✓ output tokens: cut-full-top-5 acc-v9 grad-seg q-fwapg 
+  ✓ fwapg_sha 9d1ed83bb53a (exported to all hosts)
+  ✓ fresh_sha a6ef2e89124d (clean)
+  WARN: pre-run gate not cleared (no gate record (zz551_closure.log_pretest does not exist)) — proceeding on --pretest-note
+  ✓ bcfp reference pinned at v0.7.15-52-gc9c26cd, built 2026-11-25T04:14:09Z (exported to all hosts)
+    ok   discharge (fwapg) loaded: whse_basemapping.fwa_stream_networks_discharge
+  ✓ discharge (fwapg) loaded on the dispatcher
+    [preflight] primitive vintage (window 7 d) - OK, oldest 0.0 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, statistics: 0, none: 0]
+  ✓ dispatcher primitives within 7 d
+  ✓ pre-flight clean (tunnel-free)
+=== --preflight-only: local gates passed; exiting before spin ===
+=== decisions for this run ===
+  config:       default (alternative: bcfishpass, the parity bundle)
+  persist:      zz551_closure (alternative: fresh, which the bcfishpass build writes)
+  focal / closure / species (config x presence):
+  focal NECL: 1 kept
+    CH,CM,CO,PK,RB,SK,ST: 1 group (NECL)
+  line rule:    1 group(s) added, read by the closure groups' recompute checks and recomputed unchecked (link#546):
+    BELA (read by NECL) -> dispatcher
+  primitives:   not reloaded; [preflight] primitive vintage (window 7 d) - OK, oldest 0.0 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, s
+  working:      each working_<wsg> dropped once its log row closes (alternative: --keep-working)
+  added by the line rule (link#546), recomputed under the driver's reason, unchecked: BELA
+  post-condition: every group the 1 checked run group(s)' recompute checks read is in the run or held in zz551_closure (0.9 s)
+  NOT CHECKED (no --cy-workspaces given, so no cypher gates ran):
+    - doctl credential, tofu do_token, tofu s3 backend
+    - branch-pushed assertion
+    - host parity and cypher primitive vintage (need live cyphers)
+  For the full pre-spend set, pass the workspaces you intend to use:
+    bash data-raw/study_area_run.sh --config=default --preflight-only --cy-workspaces=job1,job2,job3
+  ✓ redacted host addresses in 1 log file(s)
+rc=0
