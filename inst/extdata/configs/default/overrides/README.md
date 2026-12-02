@@ -3,10 +3,13 @@
 The CSVs in this directory are sourced from
 [smnorris/bcfishpass](https://github.com/smnorris/bcfishpass) and
 redistributed under the terms of `LICENSE-bcfishpass` at the root of
-the `link` repository, except two that are link's own:
-`wsg_species_presence_overlay.csv` (link's cells on the presence copy)
-and `observation_exclusions_link.csv` (records link excludes that
-bcfishpass does not list).
+the `link` repository, except three that are link's own:
+`wsg_species_presence_overlay.csv` (link's cells on the presence copy),
+`observation_exclusions_link.csv` (records link excludes that
+bcfishpass does not list) and `observations_link.csv` (fish records the
+provincial database does not hold, from our surveys, colleagues' data
+and the literature, each with its source; columns in
+`../../dictionary_observations_link.csv`).
 
 Provenance (upstream commit SHA, sync date, byte + shape checksums)
 for each file is recorded in `../config.yaml` under the `provenance:`

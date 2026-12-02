@@ -433,3 +433,234 @@ test_that("a further rule's buffer must be a number (enumeration)", {
              parameters_barrier_lifts = lifts_rr(observation_buffer_m = "wide"))
   expect_error(.lnk_lift_rules(cfg_rr(), ld), "observation_buffer_m must be")
 })
+
+# -- a bundle's own fish records (link#542) ----------------------------------
+
+obs_link_row <- function(...) {
+  r <- list(observation_key = "lnk_000001", species_code = "BT",
+            observation_date = "2001-06-01", blue_line_key = "356569776",
+            downstream_route_measure = "8100", watershed_group_code = "DUNC",
+            utm_zone = "", utm_easting = "", utm_northing = "",
+            life_stage = "", activity = "",
+            source = "link survey: dunc-2001", source_ref = "report 1",
+            observer = "", observation_key_province = "",
+            reviewer_name = "", review_date = "", notes = "")
+  over <- list(...)
+  r[names(over)] <- over
+  as.data.frame(r, stringsAsFactors = FALSE)
+}
+
+obs_link_loaded <- function(rows) {
+  list(wsg_species_presence = presence_rr(), species_pooling = tracker_rr(),
+       parameters_fresh = pf_rr(), observations_link = rows)
+}
+
+test_that("a bad link record is refused by name (#542)", {
+  chk <- function(...) .lnk_observations_link(obs_link_loaded(obs_link_row(...)))
+  expect_silent(chk())
+  expect_error(.lnk_observations_link(obs_link_loaded(
+    obs_link_row()[, -2])), "lacks column\\(s\\): species_code")
+  expect_error(chk(observation_key = "0a1b2c3d4e"), "'lnk_' and six digits")
+  expect_error(.lnk_observations_link(obs_link_loaded(
+    rbind(obs_link_row(), obs_link_row()))), "duplicate observation_key")
+  expect_error(chk(observation_date = "2001/06/01"), "observation_date")
+  expect_error(chk(observation_date = "2001-02-30"), "observation_date")
+  expect_error(chk(review_date = "June"), "review_date")
+  expect_error(chk(species_code = "ZZ"), "species_code")
+  expect_silent(chk(species_code = "SST"))
+  expect_error(chk(source = ""), "source must be")
+  expect_error(chk(source = "survey 1"), "source must be")
+  expect_error(chk(source_ref = ""), "source_ref is required")
+  expect_error(chk(downstream_route_measure = "8,100"), "downstream_route_measure")
+  expect_error(chk(blue_line_key = "35.5"), "blue_line_key")
+  expect_error(chk(watershed_group_code = "dunc"), "watershed_group_code")
+  expect_error(chk(utm_zone = "eleven"), "utm_zone")
+  expect_error(chk(observation_key_province = "lnk_000009"),
+               "observation_key_province")
+  expect_error(.lnk_observations_link(obs_link_loaded(rbind(
+    obs_link_row(observation_key_province = "aaaaaaaaaa"),
+    obs_link_row(observation_key = "lnk_000002",
+                 observation_key_province = "aaaaaaaaaa")))),
+    "named by two rows")
+  # typed, with empty text as NA
+  got <- chk(utm_zone = "11")
+  expect_identical(got$utm_zone, 11L)
+  expect_identical(got$observation_date, as.Date("2001-06-01"))
+  expect_true(is.na(got$observation_key_province))
+})
+
+test_that("no file, or a header only, reads as no rows and the plain table (#542)", {
+  expect_identical(nrow(.lnk_observations_link(list())), 0L)
+  expect_identical(nrow(.lnk_observations_link(
+    obs_link_loaded(obs_link_row()[0, ]))), 0L)
+  # no database is reached for a bundle with no row
+  expect_identical(.lnk_observation_source(NULL, "w", "bcfishobs.observations",
+                                           list()), "bcfishobs.observations")
+  expect_identical(.lnk_observation_source(
+    NULL, "w", "bcfishobs.observations",
+    obs_link_loaded(obs_link_row()[0, ])), "bcfishobs.observations")
+})
+
+test_that("every shipped bundle's own records pass their reader (#542)", {
+  for (b in c("default", "default_tuned", "default_parent", "default_minimal",
+              "bcfishpass")) {
+    cfg <- lnk_config(b)
+    ld <- lnk_load_overrides(cfg)
+    expect_s3_class(.lnk_observations_link(ld), "data.frame")
+  }
+  expect_false(is.null(lnk_config("default")$files$observations_link))
+  expect_null(lnk_config("bcfishpass")$files$observations_link)
+})
+
+test_that("a bad link record stops the vocabulary, so a run never opens (#542)", {
+  cfg <- lnk_config("default")
+  ld <- lnk_load_overrides(cfg)
+  ld$observations_link <- obs_link_row(species_code = "ZZ")
+  expect_error(lnk_vocabulary_resolve(cfg, ld), "species_code")
+})
+
+test_that("a link record moves no output token (#542)", {
+  cfg <- lnk_config("default")
+  ld <- lnk_load_overrides(cfg)
+  before <- .lnk_vocabulary_specs(cfg, ld)
+  ld$observations_link <- rbind(
+    obs_link_row(),
+    obs_link_row(observation_key = "lnk_000002", species_code = "CT"))
+  expect_identical(.lnk_vocabulary_specs(cfg, ld), before)
+})
+
+test_that("a link record counts as a provincial one does (#542, DB)", {
+  conn <- local_fwapg()
+  ex <- function(sql) DBI::dbExecute(conn, sql)
+  s <- paste0("zz_lnk_obslink_", Sys.getpid())
+  ex(sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
+  ex(sprintf("CREATE SCHEMA %s", s))
+  withr::defer(ex(sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)))
+  # One DUNC segment: line 356569776, [7953.68, 8192.91).
+  seg <- DBI::dbGetQuery(conn,
+    "SELECT linear_feature_id, wscode_ltree::text AS wscode,
+            localcode_ltree::text AS localcode, downstream_route_measure
+       FROM whse_basemapping.fwa_stream_networks_sp
+      WHERE blue_line_key = 356569776
+        AND 8100 >= downstream_route_measure AND 8100 < upstream_route_measure")
+  skip_if(nrow(seg) != 1L, "the DUNC fixture segment is not in this database")
+  ex(sprintf("CREATE TABLE %s.src (observation_key text,
+        watershed_group_code varchar, species_code varchar,
+        observation_date date, blue_line_key int,
+        downstream_route_measure float8, wscode ltree, localcode ltree,
+        linear_feature_id bigint, geom geometry(PointZ, 3005))", s))
+  ex(sprintf("INSERT INTO %s.src VALUES ('aaaaaaaaaa', 'DUNC', 'BT',
+        '2001-06-01', 356569776, 7000, %s, %s, NULL, NULL)", s,
+        DBI::dbQuoteString(conn, seg$wscode),
+        DBI::dbQuoteString(conn, seg$localcode)))
+  pres <- data.frame(watershed_group_code = "DUNC", bt = "t", ch = "",
+                     cm = "", co = "", ct = "t", dv = "t", pk = "", rb = "",
+                     sk = "", st = "t", wct = "", notes = "",
+                     stringsAsFactors = FALSE)
+  rows <- rbind(
+    obs_link_row(observation_key = "lnk_000001", species_code = "SST"),
+    obs_link_row(observation_key = "lnk_000002", species_code = "CCT",
+                 downstream_route_measure = "8150.7"),
+    obs_link_row(observation_key = "lnk_000003", species_code = "CH"),
+    obs_link_row(observation_key = "lnk_000004", species_code = "ST"),
+    obs_link_row(observation_key = "lnk_000005", species_code = "ST",
+                 observation_date = "1985-06-01"),
+    obs_link_row(observation_key = "lnk_000006", species_code = "BT",
+                 observation_key_province = "aaaaaaaaaa"))
+  ld <- list(wsg_species_presence = pres, species_pooling = tracker_rr(),
+             parameters_fresh = pf_rr(), observations_link = rows,
+             observation_exclusions_link = data.frame(
+               observation_key = "lnk_000004", data_error = "t",
+               release_exclude = "", stringsAsFactors = FALSE))
+  .lnk_pipeline_prep_observations(conn, "DUNC", ld, s,
+                                  observations = paste0(s, ".src"),
+                                  cfg = cfg_rr("lift_floor"))
+  for (t in c("observations", "observations_province")) {
+    got <- DBI::dbGetQuery(conn, sprintf(
+      "SELECT observation_key, species_code, species_code_recorded
+         FROM %s.%s ORDER BY 1", s, t))
+    expect_identical(got$observation_key,
+                     c("aaaaaaaaaa", "lnk_000001", "lnk_000002"), info = t)
+    expect_identical(got$species_code, c("BT", "ST", "CT"), info = t)
+    expect_identical(got$species_code_recorded, c("BT", "SST", "CCT"), info = t)
+  }
+  # placed on its segment, with Z, as the source's column
+  st <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT observation_key, linear_feature_id, wscode::text AS wscode,
+            ST_Z(geom) IS NOT NULL AS has_z,
+            ST_SRID(geom) AS srid
+       FROM %s.observations_link ORDER BY 1", s))
+  expect_identical(st$observation_key, sprintf("lnk_00000%d", 1:5))
+  expect_true(all(st$linear_feature_id == seg$linear_feature_id))
+  expect_true(all(st$wscode == seg$wscode))
+  expect_true(all(st$has_z))
+  expect_true(all(st$srid == 3005L))
+
+  # the record is its line's top break for its species
+  .lnk_pipeline_break_obs(conn, "DUNC", ld, s, mode = "top_per_species")
+  br <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT downstream_route_measure FROM %s.observations_breaks
+      ORDER BY 1", s))$downstream_route_measure
+  expect_identical(br, c(7000, 8100, 8151))
+
+  # code 2 below it; BT's record is below the segment, and the BT row
+  # naming the provincial record counts nowhere
+  ex(sprintf("CREATE TABLE %s.seg (id_segment int, watershed_group_code text,
+        blue_line_key int, downstream_route_measure float8,
+        wscode_ltree ltree, localcode_ltree ltree)", s))
+  ex(sprintf("INSERT INTO %s.seg VALUES (1, 'DUNC', 356569776, %s, %s, %s)",
+             s, seg$downstream_route_measure,
+             DBI::dbQuoteString(conn, seg$wscode),
+             DBI::dbQuoteString(conn, seg$localcode)))
+  ex(sprintf("CREATE TABLE %s.nb (nb_id text, blue_line_key int,
+        downstream_route_measure float8, wscode_ltree ltree,
+        localcode_ltree ltree, label text)", s))
+  a <- withCallingHandlers(
+    lnk_pipeline_access(
+      conn, segments = paste0(s, ".seg"), aoi = "DUNC",
+      barriers_per_sp = list(st = paste0(s, ".nb"), ct = paste0(s, ".nb"),
+                             bt = paste0(s, ".nb")),
+      observations = paste0(s, ".observations_province"),
+      wsg_presence = list(st = TRUE, ct = TRUE, bt = TRUE)),
+    warning = function(w) {
+      if (grepl("simple features geometry column", conditionMessage(w))) {
+        invokeRestart("muffleWarning")
+      }
+    })
+  expect_identical(c(a$access_st, a$access_ct, a$access_bt), c(2L, 2L, 1L))
+
+  # a link record above a natural barrier lifts it, and the evidence names it
+  ex(sprintf("INSERT INTO %s.nb VALUES ('b1', 356569776, 8000, %s, %s, 'x')", s,
+             DBI::dbQuoteString(conn, seg$wscode),
+             DBI::dbQuoteString(conn, seg$localcode)))
+  params <- data.frame(species_code = "ST", observation_threshold = 1L,
+                       observation_date_min = "1990-01-01",
+                       observation_buffer_m = 20, observation_species = "ST",
+                       observation_control_apply = FALSE,
+                       stringsAsFactors = FALSE)
+  lnk_barrier_overrides(conn, barriers = paste0(s, ".nb"),
+                        observations = paste0(s, ".observations_province"),
+                        params = params, to = paste0(s, ".bo"),
+                        evidence = paste0(s, ".ev"), verbose = FALSE)
+  expect_identical(DBI::dbGetQuery(conn, sprintf(
+    "SELECT downstream_route_measure FROM %s.bo", s))$downstream_route_measure,
+    8000)
+  expect_identical(DBI::dbGetQuery(conn, sprintf(
+    "SELECT evidence_key, species_code_recorded FROM %s.ev", s)),
+    data.frame(evidence_key = "lnk_000001", species_code_recorded = "SST"))
+
+  # refusals that need the database
+  src <- paste0(s, ".src")
+  one <- function(...) {
+    l <- ld
+    l$observations_link <- obs_link_row(...)
+    .lnk_observation_source(conn, s, src, l)
+  }
+  expect_error(one(observation_key_province = "bbbbbbbbbb"),
+               "not in .*bbbbbbbbbb")
+  expect_error(one(watershed_group_code = "ADMS"), "not its segment's")
+  expect_error(one(downstream_route_measure = "99999999"),
+               "on no Freshwater Atlas segment")
+  # a row whose provincial key is held is left out: the plain table
+  expect_identical(one(observation_key_province = "aaaaaaaaaa"), src)
+})

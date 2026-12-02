@@ -48,6 +48,31 @@ From `dictionary_dimensions.csv`: 37 columns.
 | residence | character | mapping\_code | both | the sets coded before #189: CH, CM, CO, PK, SK and ST anadromous, every other species resident | resident or anadromous: which barrier token a species' persisted mapping code reads (DAM / barrier class for residents, the anadromous form for the rest), read by .lnk\_species\_residence() (#189). Required for every modelled species once the column is present; a bundle without it keeps the sets coded before #189. Spawn-only species are those with rear\_no\_fw = yes, not a column of their own. | - | rear\_no\_fw |
 | notes | character | free\_form | - | empty | Free-form notes per species - biology references, citations, NGE-vs-bcfishpass deltas, TODO lifelines. Not consumed by lnk\_rules\_build. | - | - |
 
+## `observations_link`
+
+From `dictionary_observations_link.csv`: 18 columns.
+
+| column | type | group | owner | consumed_by | default_when_absent | description | related |
+|---|---|---|---|---|---|---|---|
+| observation\_key | character | key | link | R/lnk\_observation\_records.R | required | link's own key: `lnk_` and six digits, unique. No 10-character hexadecimal provincial key can equal it. Exclusion files (`observation_exclusions_link.csv`) and lift evidence name a record by it. | observation\_key\_province |
+| species\_code | character | record | link | R/lnk\_observation\_records.R | required | The code as recorded: a species column of the presence table, or a code the bundle's pooling tracker names (an alias such as `SST` or `CCT`). The record rule decides which model species it counts as, in its group, as for a provincial record. | watershed\_group\_code |
+| observation\_date | date | record | link | R/lnk\_observation\_records.R | empty: undated | Date of the observation (YYYY-MM-DD). An undated record never counts toward a lift, and under `pipeline: observation_record_date: lift_floor` counts only for a species with no floor. | species\_code |
+| blue\_line\_key | integer | position | link | R/lnk\_observation\_records.R | required | The Freshwater Atlas line the record is on. With downstream\_route\_measure, the position link reads; the segment holding it gives the record's linear\_feature\_id, watershed codes and point. | downstream\_route\_measure |
+| downstream\_route\_measure | numeric | position | link | R/lnk\_observation\_records.R | required | Metres along the line from its mouth. A measure on no segment of the line is refused; where two segments overlap by a millimetre the lower one is taken. | blue\_line\_key |
+| watershed\_group\_code | character | position | link | R/lnk\_observation\_records.R | required | The record's group. Must be its segment's group, checked against the Freshwater Atlas; the group's presence row decides which species it can count as. | species\_code |
+| utm\_zone | integer | position | link | R/lnk\_observation\_records.R | empty | UTM zone of the record as recorded. Kept for the reader; the model reads the line and measure. | utm\_easting |
+| utm\_easting | integer | position | link | R/lnk\_observation\_records.R | empty | UTM easting as recorded, in metres. | utm\_northing |
+| utm\_northing | integer | position | link | R/lnk\_observation\_records.R | empty | UTM northing as recorded, in metres. | utm\_easting |
+| life\_stage | character | record | link | R/lnk\_observation\_records.R | empty | Life stage as recorded (adult, juvenile, fry). | activity |
+| activity | character | record | link | R/lnk\_observation\_records.R | empty | What the fish was doing or how it was found (spawning, snorkel sighting). | life\_stage |
+| source | character | provenance | link | R/lnk\_observation\_records.R | required | `link survey:`, `colleague:` or `literature:`, then a short identifier of the survey, dataset or work. | source\_ref |
+| source\_ref | character | provenance | link | R/lnk\_observation\_records.R | required | Where a reader can check the record: a report or permit for a survey, a named dataset and its date for a colleague's, a Zotero citation key and page for the literature. A literature row waits for its Zotero entry. | source |
+| observer | character | provenance | link |  | empty | Who saw or caught the fish. | source |
+| observation\_key\_province | character | provenance | link | R/lnk\_observation\_records.R | empty: the province does not hold it | The provincial record's `observation_key` once the provincial database holds the same record. Set, the row stops counting, so the record counts once. A key the provincial table does not hold is refused. `data-raw/observations_link_check.R` lists candidates. | observation\_key |
+| reviewer\_name | character | provenance | link |  | empty | Who checked the row before it was merged. | review\_date |
+| review\_date | date | provenance | link | R/lnk\_observation\_records.R | empty | When the row was checked (YYYY-MM-DD). | reviewer\_name |
+| notes | character | provenance | link |  | empty | Anything a reader needs: the place in words, the method, why the record is trusted. |  |
+
 ## `parameters_barrier_lifts`
 
 From `dictionary_parameters_barrier_lifts.csv`: 11 columns.

@@ -59,7 +59,8 @@
 #'   distinction between `1` (modelled) and `2` (observed). The walk
 #'   scopes segments to `aoi`, never these records, so a record in any
 #'   group upstream counts; [lnk_pipeline_run()] passes every group's
-#'   (`<schema>.observations_province`, link#401). Default
+#'   (`<schema>.observations_province`, link#401: bcfishobs's records
+#'   and the bundle's own, link#542). Default
 #'   `NULL` collapses observation-distinguishing logic — every
 #'   accessible segment gets `access_<sp> = 1`. Walked once for the
 #'   distinct species upstream of each segment (fresh's

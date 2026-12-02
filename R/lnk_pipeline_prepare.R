@@ -301,6 +301,11 @@ lnk_pipeline_prepare <- function(conn, aoi, cfg, loaded, schema,
 #' `species_code` holds the model species; `species_code_recorded` the code the
 #' record is filed under.
 #'
+#' The records are bcfishobs's and the bundle's own
+#' (`overrides/observations_link.csv`, link#542), one relation built by
+#' `.lnk_observation_source()`, so a link record cuts, makes code 2 and lifts
+#' as a provincial one does.
+#'
 #' Also builds `<schema>.observations_province`: every group's observations,
 #' each kept when ITS OWN group's presence row admits the species, minus the
 #' same exclusions, indexed on the ltrees. That is the table bcfishpass counts
@@ -345,10 +350,13 @@ lnk_pipeline_prepare <- function(conn, aoi, cfg, loaded, schema,
 
   map <- .lnk_observation_species_map(
     cfg, loaded, loaded$wsg_species_presence$watershed_group_code)
-  .lnk_pipeline_prep_obs_province(conn, schema, observations, map,
+  # The provincial records and the bundle's own (link#542), one relation: the
+  # plain table name when the bundle has no row that counts.
+  src <- .lnk_observation_source(conn, schema, observations, loaded)
+  .lnk_pipeline_prep_obs_province(conn, schema, src, map,
                                   excl_filter)
   .lnk_observation_table_build(
-    conn, paste0(schema, ".observations"), observations,
+    conn, paste0(schema, ".observations"), src,
     map[map$watershed_group_code == toupper(aoi), , drop = FALSE],
     where = sprintf("AND o.watershed_group_code = %s",
                     .lnk_quote_literal(aoi)),

@@ -62,6 +62,9 @@
 #'
 #' @param conn A DBI connection to a database holding `bcfishobs`, FWA and
 #'   `fresh_default.barriers`.
+#' @param observations The records measured: `bcfishobs.observations`, or the
+#'   relation `.lnk_observation_source()` builds of it and the bundle's own
+#'   records (link#542), so a link record is measured as a provincial one.
 #' @param zones Data frame with `species_code` and `code50` (digits,
 #'   trailing zeros trimmed).
 #' @param species_barrier Species whose records are measured against the
@@ -86,7 +89,8 @@
                                    aliases,
                                    barrier_species = NULL,
                                    year_min = 1950L,
-                                   year_now = as.integer(format(Sys.Date(), "%Y"))) {
+                                   year_now = as.integer(format(Sys.Date(), "%Y")),
+                                   observations = "bcfishobs.observations") {
   stopifnot(all(c("species_code", "code50") %in% names(zones)),
             is.list(lift_pools),
             all(species_barrier %in% names(lift_pools)),
@@ -122,7 +126,7 @@
   tmp("pm_sockeye", data.frame(waterbody_poly_id = as.numeric(sockeye_lakes)))
   tmp("pm_excl", data.frame(observation_key = as.character(excl_keys)))
   tmp("pm_incl", data.frame(observation_key = as.character(incl_keys)))
-  for (s in .lnk_presence_measures_sql(year_min, year_now)) {
+  for (s in .lnk_presence_measures_sql(year_min, year_now, observations)) {
     suppressMessages(DBI::dbExecute(conn, s))
   }
   out <- DBI::dbGetQuery(conn, "SELECT * FROM pg_temp.pm_out ORDER BY observation_key")
@@ -199,7 +203,8 @@
 
 #' The statements `.lnk_presence_measures()` runs, in order
 #' @noRd
-.lnk_presence_measures_sql <- function(year_min, year_now) {
+.lnk_presence_measures_sql <- function(year_min, year_now,
+                                       observations = "bcfishobs.observations") {
   year_min <- as.integer(year_min)
   year_now <- as.integer(year_now)
   stopifnot(!is.na(year_min), !is.na(year_now))
@@ -231,7 +236,7 @@ SELECT o.observation_key,
             ELSE 'line:' || o.blue_line_key END AS waterbody,
        o.waterbody_identifier,
        o.blue_line_key, o.downstream_route_measure, o.wscode, o.localcode
-FROM bcfishobs.observations o
+FROM %s o
 LEFT JOIN whse_basemapping.fwa_stream_networks_sp s
   ON s.linear_feature_id = o.linear_feature_id
 LEFT JOIN pg_temp.pm_excl x ON x.observation_key = o.observation_key
@@ -244,7 +249,7 @@ LEFT JOIN pg_temp.pm_alias a
   ON a.watershed_group_code = o.watershed_group_code
  AND a.species_obs = o.species_code
  AND (a.obs_year_max IS NULL
-      OR extract(year FROM o.observation_date) <= a.obs_year_max)", year_min, year_now),
+      OR extract(year FROM o.observation_date) <= a.obs_year_max)", year_min, year_now, observations),
     "CREATE INDEX ON pg_temp.pm_rec (species_code)",
     "CREATE INDEX ON pg_temp.pm_rec USING gist (wscode)",
     "ANALYZE pg_temp.pm_rec",

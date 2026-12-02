@@ -54,6 +54,14 @@ files:
   observation_exclusions_link:
     path: overrides/observation_exclusions_link.csv
     read_as: text
+  # link's own fish records: our surveys, colleagues' data and the
+  # literature, which the provincial records do not hold. Each counts as a
+  # provincial record does (the record rule, presence, exclusions);
+  # .lnk_observations_link() checks the rows and .lnk_observation_source()
+  # stages them beside bcfishobs.observations (#542).
+  observations_link:
+    path: overrides/observations_link.csv
+    read_as: text
   wsg_species_presence:
     path: overrides/wsg_species_presence.csv
     # bcfishpass's table byte for byte; link's cells (the #402 review's
@@ -276,6 +284,11 @@ provenance:
     synced: '2026-11-18'
     checksum: sha256:452232f1d2d8735d988f22a46ab4363eeec07a9ea46edff5571eba9b4fa7c6b4
     shape_checksum: sha256:c0c0c5a6e478bae9d98c0251870fb73ef12ec5033de08589bad08ed03be02a31
+  overrides/observations_link.csv:
+    source: link (hand-authored; link#542). Fish records the provincial database does not hold, each with its source
+    synced: '2026-12-02'
+    checksum: sha256:03c03b4a213b24b6d846f5775806b0621e3040ac0ceb9c206d7d7aa648a0c75a
+    shape_checksum: sha256:e10b1147d9485e68027d2a3892d892da2daf37c6a1a6bedec78f2c2354c877ec
   overrides/wsg_species_presence.csv:
     source: https://github.com/smnorris/bcfishpass
     path: data/wsg_species_presence.csv

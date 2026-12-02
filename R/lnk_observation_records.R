@@ -77,6 +77,9 @@
   # lift_floor among them) reach every reader of the record rule, the
   # vocabulary's included, before a run opens (link#236).
   if (!is.null(loaded$parameters_fresh)) .lnk_lift_rules(cfg, loaded)
+  # So are the bundle's own records' checks (link#542): a bad row stops every
+  # group before a run opens, not each group in prepare.
+  .lnk_observations_link(loaded)
 
   m$date_min <- as.Date(NA)
   if (identical(.lnk_observation_record_date(cfg), "lift_floor")) {
@@ -271,4 +274,249 @@
   m <- .lnk_observation_species_map(cfg, loaded, pres$watershed_group_code)
   paste0("sha256:", digest::digest(.lnk_vocabulary_canonical(m),
                                    algo = "sha256", serialize = FALSE))
+}
+
+
+#' The columns of a bundle's own fish records (link#542)
+#' @noRd
+.lnk_observations_link_cols <- c(
+  "observation_key", "species_code", "observation_date", "blue_line_key",
+  "downstream_route_measure", "watershed_group_code", "utm_zone",
+  "utm_easting", "utm_northing", "life_stage", "activity", "source",
+  "source_ref", "observer", "observation_key_province", "reviewer_name",
+  "review_date", "notes")
+
+#' A bundle's own fish records, checked (link#542)
+#'
+#' `overrides/observations_link.csv`: records the provincial database does
+#' not hold (our surveys, colleagues' data, the literature), each with its
+#' source. A record counts as a bcfishobs record does, under the same record
+#' rule, presence cell and exclusions, once `.lnk_observation_source()` has
+#' placed it on the Freshwater Atlas. These checks need no database, and run
+#' from the record rule, so a bad row stops every reader before a run opens:
+#'
+#' - every column of `.lnk_observations_link_cols`, read as text;
+#' - `observation_key` is link's own, `lnk_` and six digits (no 10-character
+#'   hexadecimal provincial key can equal it), and unique;
+#' - `species_code` is a presence column or a code the pooling tracker names;
+#' - `observation_date` and `review_date` are ISO dates or empty;
+#' - `blue_line_key` a whole number, `downstream_route_measure` a number of 0
+#'   or more, `watershed_group_code` four capital letters;
+#' - `utm_zone`, `utm_easting`, `utm_northing` whole numbers or empty;
+#' - `source` is `link survey:`, `colleague:` or `literature:` and a short
+#'   identifier, and `source_ref` is filled;
+#' - `observation_key_province` is empty or a 10-character hexadecimal key,
+#'   named by one row at most. Set, the provincial table holds the record and
+#'   the row stops counting.
+#'
+#' @param loaded Named list from [lnk_load_overrides()].
+#' @return The rows, typed (`observation_date` and `review_date` as Date, the
+#'   line, measure and UTM columns as numbers, empty text as `NA`); a 0-row
+#'   frame when the bundle declares no file or the file holds a header only.
+#' @noRd
+.lnk_observations_link <- function(loaded) {
+  cols <- .lnk_observations_link_cols
+  t <- loaded[["observations_link"]]
+  if (is.null(t)) t <- as.data.frame(
+    stats::setNames(rep(list(character(0)), length(cols)), cols),
+    stringsAsFactors = FALSE)
+  miss <- setdiff(cols, names(t))
+  if (length(miss) > 0L) {
+    stop("observations_link lacks column(s): ", paste(miss, collapse = ", "),
+         call. = FALSE)
+  }
+  t <- as.data.frame(lapply(t[, cols, drop = FALSE], function(x) {
+    x <- trimws(as.character(x))
+    x[!is.na(x) & !nzchar(x)] <- NA_character_
+    x
+  }), stringsAsFactors = FALSE)
+  bad <- function(ok, what) {
+    ok[is.na(ok)] <- FALSE
+    if (!all(ok)) {
+      stop("observations_link: ", what, ": ",
+           paste(unique(ifelse(is.na(t$observation_key[!ok]), "<no key>",
+                               t$observation_key[!ok])), collapse = ", "),
+           call. = FALSE)
+    }
+  }
+  key <- t$observation_key
+  bad(!is.na(key) & grepl("^lnk_[0-9]{6}$", key),
+      "observation_key must be 'lnk_' and six digits")
+  dup <- unique(key[duplicated(key)])
+  if (length(dup) > 0L) {
+    stop("observations_link: duplicate observation_key: ",
+         paste(dup, collapse = ", "), call. = FALSE)
+  }
+  pres <- loaded$wsg_species_presence
+  codes <- if (is.null(pres)) character(0) else
+    toupper(.lnk_presence_species_cols(pres))
+  pool <- loaded$species_pooling
+  if (!is.null(pool)) {
+    codes <- c(codes, toupper(trimws(as.character(pool$species_obs))),
+               toupper(trimws(as.character(pool$species_code))))
+  }
+  bad(!is.na(t$species_code) & t$species_code %in% codes,
+      "species_code is neither a presence column nor a code the pooling tracker names")
+  iso <- function(x) is.na(x) | (grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", x) &
+                                   !is.na(as.Date(x, optional = TRUE)))
+  bad(iso(t$observation_date), "observation_date must be YYYY-MM-DD or empty")
+  bad(iso(t$review_date), "review_date must be YYYY-MM-DD or empty")
+  whole <- function(x) grepl("^[0-9]+$", x)
+  num <- function(x) grepl("^[0-9]+(\\.[0-9]+)?$", x)
+  bad(!is.na(t$blue_line_key) & whole(t$blue_line_key),
+      "blue_line_key must be a whole number")
+  bad(!is.na(t$downstream_route_measure) & num(t$downstream_route_measure),
+      "downstream_route_measure must be a number of 0 or more")
+  bad(!is.na(t$watershed_group_code) &
+        grepl("^[A-Z]{4}$", t$watershed_group_code),
+      "watershed_group_code must be four capital letters")
+  for (c in c("utm_zone", "utm_easting", "utm_northing")) {
+    bad(is.na(t[[c]]) | whole(t[[c]]),
+        paste0(c, " must be a whole number or empty"))
+  }
+  bad(!is.na(t$source) &
+        grepl("^(link survey|colleague|literature):[[:space:]]*[^[:space:]]",
+              t$source),
+      "source must be 'link survey:', 'colleague:' or 'literature:' and an identifier")
+  bad(!is.na(t$source_ref), "source_ref is required")
+  kp <- t$observation_key_province
+  bad(is.na(kp) | grepl("^[0-9a-f]{10}$", kp),
+      "observation_key_province must be empty or a 10-character hexadecimal key")
+  dkp <- unique(kp[!is.na(kp) & duplicated(kp)])
+  if (length(dkp) > 0L) {
+    stop("observations_link: observation_key_province named by two rows: ",
+         paste(dkp, collapse = ", "), call. = FALSE)
+  }
+  t$observation_date <- as.Date(t$observation_date)
+  t$review_date <- as.Date(t$review_date)
+  for (c in c("blue_line_key", "utm_zone", "utm_easting", "utm_northing")) {
+    t[[c]] <- as.integer(t[[c]])
+  }
+  t$downstream_route_measure <- as.numeric(t$downstream_route_measure)
+  rownames(t) <- NULL
+  t
+}
+
+
+#' The relation the record rule reads: the provincial records and the bundle's
+#' own (link#542)
+#'
+#' With no link row that counts (no file, a header only, or every row naming
+#' a provincial key) this is `observations` itself, so the SQL of a bundle
+#' without rows is what it was. Otherwise the counting rows are placed on the
+#' Freshwater Atlas and staged in `<schema>.observations_link`, created
+#' `LIKE` the source table (writing only the columns it holds), and the
+#' relation is `(SELECT * FROM <observations> UNION ALL SELECT * FROM
+#' <schema>.observations_link)`.
+#'
+#' A row is placed from its line and measure: the segment whose half-open
+#' interval `[downstream, upstream)` holds the measure, the lower one where two
+#' overlap (as gradient positions are, #367); `linear_feature_id`, `wscode` and
+#' `localcode` are that segment's, and the point is its measure on the
+#' segment, with Z, as the source's `geometry(PointZ, 3005)`. Refused, with
+#' every offending key: a row on no segment, a row whose group is not its
+#' segment's, a link key the source table holds, and a row naming an
+#' `observation_key_province` the source table does not hold (a typo, or a
+#' host loaded before the record, would otherwise count it nowhere).
+#'
+#' @param conn DBI connection.
+#' @param schema Schema to stage the rows in (`pg_temp` for a session's own).
+#' @param observations The provincial records table.
+#' @param loaded Named list from [lnk_load_overrides()].
+#' @return The relation, as text to interpolate where a table name goes.
+#' @noRd
+.lnk_observation_source <- function(conn, schema, observations, loaded) {
+  .lnk_validate_identifier(schema, "schema")
+  .lnk_validate_identifier(observations, "observations table")
+  rows <- .lnk_observations_link(loaded)
+  if (nrow(rows) == 0L) return(observations)
+  lit <- function(x) paste(vapply(x, .lnk_quote_literal, character(1)),
+                           collapse = ", ")
+  held <- function(keys) {
+    if (length(keys) == 0L) return(character(0))
+    DBI::dbGetQuery(conn, sprintf(
+      "SELECT DISTINCT observation_key FROM %s WHERE observation_key IN (%s)",
+      observations, lit(keys)))$observation_key
+  }
+  kp <- rows$observation_key_province[!is.na(rows$observation_key_province)]
+  gone <- setdiff(kp, held(kp))
+  if (length(gone) > 0L) {
+    stop("observations_link: observation_key_province not in ", observations,
+         " (a typo, or a host loaded before the record): ",
+         paste(gone, collapse = ", "), call. = FALSE)
+  }
+  clash <- held(rows$observation_key)
+  if (length(clash) > 0L) {
+    stop("observations_link: observation_key already in ", observations, ": ",
+         paste(clash, collapse = ", "), call. = FALSE)
+  }
+  rows <- rows[is.na(rows$observation_key_province), , drop = FALSE]
+  if (nrow(rows) == 0L) return(observations)
+
+  stage <- paste0(schema, ".observations_link")
+  raw <- paste0(schema, ".observations_link_rows")
+  .lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS %s", raw))
+  DBI::dbWriteTable(conn, DBI::Id(schema = schema,
+                                  table = "observations_link_rows"),
+                    rows, temporary = identical(schema, "pg_temp"))
+  placed <- sprintf(
+    "SELECT r.*, s.linear_feature_id AS seg_lfid,
+            s.watershed_group_code AS seg_wsg, s.wscode_ltree AS seg_wscode,
+            s.localcode_ltree AS seg_localcode,
+            ST_Force3DZ(ST_GeometryN(ST_LocateAlong(s.geom,
+              r.downstream_route_measure), 1)) AS seg_geom
+       FROM %s r
+       LEFT JOIN LATERAL (
+         SELECT * FROM whse_basemapping.fwa_stream_networks_sp s
+          WHERE s.blue_line_key = r.blue_line_key
+            AND r.downstream_route_measure >= s.downstream_route_measure
+            AND r.downstream_route_measure < s.upstream_route_measure
+          ORDER BY s.downstream_route_measure
+          LIMIT 1) s ON true", raw)
+  chk <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT observation_key, watershed_group_code, seg_wsg FROM (%s) p",
+    placed))
+  off <- chk$observation_key[is.na(chk$seg_wsg)]
+  if (length(off) > 0L) {
+    stop("observations_link: on no Freshwater Atlas segment (its line and ",
+         "measure): ", paste(off, collapse = ", "), call. = FALSE)
+  }
+  wrong <- chk$observation_key[chk$seg_wsg != chk$watershed_group_code]
+  if (length(wrong) > 0L) {
+    stop("observations_link: watershed_group_code is not its segment's: ",
+         paste(wrong, collapse = ", "), call. = FALSE)
+  }
+  have <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT a.attname FROM pg_attribute a
+      WHERE a.attrelid = %s::regclass AND a.attnum > 0 AND NOT a.attisdropped",
+    DBI::dbQuoteString(conn, observations)))$attname
+  expr <- c(
+    observation_key = "p.observation_key",
+    species_code = "p.species_code",
+    observation_date = "p.observation_date",
+    source = "p.source",
+    source_ref = "p.source_ref",
+    utm_zone = "p.utm_zone",
+    utm_easting = "p.utm_easting",
+    utm_northing = "p.utm_northing",
+    activity = "p.activity",
+    life_stage = "p.life_stage",
+    linear_feature_id = "p.seg_lfid",
+    wscode = "p.seg_wscode",
+    localcode = "p.seg_localcode",
+    blue_line_key = "p.blue_line_key",
+    watershed_group_code = "p.watershed_group_code",
+    downstream_route_measure = "p.downstream_route_measure",
+    match_type = "'link: placed by line and measure'",
+    geom = "p.seg_geom")
+  expr <- expr[names(expr) %in% have]
+  .lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS %s", stage))
+  .lnk_db_execute(conn, sprintf("CREATE TABLE %s (LIKE %s)", stage,
+                                observations))
+  .lnk_db_execute(conn, sprintf(
+    "INSERT INTO %s (%s) SELECT %s FROM (%s) p", stage,
+    paste(names(expr), collapse = ", "), paste(expr, collapse = ", "),
+    placed))
+  .lnk_db_execute(conn, sprintf("DROP TABLE %s", raw))
+  sprintf("(SELECT * FROM %s UNION ALL SELECT * FROM %s)", observations, stage)
 }
