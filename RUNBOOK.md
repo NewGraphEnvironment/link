@@ -1384,11 +1384,12 @@ that still makes sense in years), `spec` (paste the one the error
 printed), `introduced` ([`next`](https://rdrr.io/r/base/Control.html):
 the merge cuts the version, and the release writes it into every
 [`next`](https://rdrr.io/r/base/Control.html) with
-`data-raw/vocabulary_version_fill.R <version>`, staged with the release
-commit, link#523) and an empty `retired`. A token retired on a branch
-takes [`next`](https://rdrr.io/r/base/Control.html) in `retired` the
-same way. The PR bumps no version. Then add a test of the config
-resolving to it in `test-lnk_vocabulary.R`.
+`data-raw/vocabulary_version_fill.R <version>`, which needs git and R
+only, staged with the release commit, link#523) and an empty `retired`.
+A token retired on a branch takes
+[`next`](https://rdrr.io/r/base/Control.html) in `retired` the same way.
+The PR bumps no version. Then add a test of the config resolving to it
+in `test-lnk_vocabulary.R`.
 
 The rules: - Tokens are lowercase, `^[a-z0-9]+(-[a-z0-9]+)*$`. - A token
 is never renamed, never removed and never given a new spec: a changed

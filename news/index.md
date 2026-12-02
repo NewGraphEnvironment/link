@@ -1,5 +1,15 @@
 # Changelog
 
+## link (development version)
+
+- **The vocabulary fill runs with git and R alone**
+  ([\#545](https://github.com/NewGraphEnvironment/link/issues/545),
+  [\#550](https://github.com/NewGraphEnvironment/link/issues/550)):
+  `data-raw/vocabulary_version_fill.R` sources `R/lnk_vocabulary.R` in
+  place of `load_all()`, so a release host below DESCRIPTION’s
+  `Imports:` floors fills [`next`](https://rdrr.io/r/base/Control.html)
+  too. No token moves.
+
 ## link 0.101.0
 
 - **Map tiles of the published habitat: one PMTiles file per config,
