@@ -1,5 +1,17 @@
 # Changelog
 
+## link (development version)
+
+- **Two research files back under the limit**
+  ([\#554](https://github.com/NewGraphEnvironment/link/issues/554),
+  [\#555](https://github.com/NewGraphEnvironment/link/issues/555),
+  backlog move 30,
+  [\#565](https://github.com/NewGraphEnvironment/link/issues/565)).
+  `research/study_area_run.md` goes from 3,241 to 2,489 words and
+  `research/accessible_km_divergence.md` from 3,004 to 1,809 (the
+  research check’s prose count). Every section title other files cite
+  survives. Research text only: no code, config or output moves.
+
 ## link 0.102.0
 
 - **A closure run models the groups its recompute’s downstream check
