@@ -1,0 +1,99 @@
+
+=== run under verification ===
+         run_uid          | run_label | n_attempted | n_completed | n_hosts |   bcfp_reference    | bcfp_pin_source |            started            |           finished            
+--------------------------+-----------+-------------+-------------+---------+---------------------+-----------------+-------------------------------+-------------------------------
+ 20261201_235559-7ba053a8 |           |           2 |           2 |       1 | v0.7.15-52-gc9c26cd | env             | 2026-12-02 00:01:45.133257+00 | 2026-12-02 00:06:54.378316+00
+(1 row)
+
+ scope_assertion 
+-----------------
+ expected_n = 2
+(1 row)
+
+
+=== 1. Provenance per host ===
+ host | n_wsg | has_link_sha | has_fresh_sha | has_fwapg_sha | has_obs_version | n_finished | has_bcfp_version | n_dirty | n_dirty_unknown |          first_done           |           last_done           
+------+-------+--------------+---------------+---------------+-----------------+------------+------------------+---------+-----------------+-------------------------------+-------------------------------
+ m4   |     2 |            2 |             2 |             2 |               2 |          2 |                2 |       0 |               0 | 2026-12-02 00:04:43.703098+00 | 2026-12-02 00:06:54.378316+00
+(1 row)
+
+
+=== 1b. Provenance verdict (per host) ===
+ host | verdict 
+------+---------
+ m4   | OK
+(1 row)
+
+
+=== 1c. Started but never finished (must be empty, or every row superseded) ===
+ host | watershed_group_code | date_start | notes | superseded 
+------+----------------------+------------+-------+------------
+(0 rows)
+
+
+=== 2. The distinct SHAs -- all hosts must agree ===
+                 link_sha                 |                fresh_sha                 |                fwapg_sha                 | bcfp_model_version  |    bcfp_date_completed    
+------------------------------------------+------------------------------------------+------------------------------------------+---------------------+---------------------------
+ 0f4d1e670b33596603ed1224c84e37dc77cbb150 | a6ef2e89124d6b8b6d0c1fec904d3c4d4d6d6ea5 | 9d1ed83bb53a75f66214087568bcbec99b8bf8ce | v0.7.15-52-gc9c26cd | 2026-11-25T04:14:09+00:00
+(1 row)
+
+
+=== 2b. Inputs every host must agree on (must be one row) ===
+ n_distinct_input_sets | verdict 
+-----------------------+---------
+                     1 | OK
+(1 row)
+
+
+=== 2c. Loaded inputs every host must agree on (link#451) ===
+           table_name            | n_versions | n_no_version | n_md5 | n_no_md5 | verdict 
+---------------------------------+------------+--------------+-------+----------+---------
+ bcfishobs.observations          |          1 |            0 |     0 |        2 | OK
+ cabd.dams                       |          0 |            2 |     1 |        0 | OK
+ fresh.modelled_stream_crossings |          1 |            0 |     0 |        2 | OK
+ whse_fish.pscis_assessment_svw  |          0 |            2 |     1 |        0 | OK
+(4 rows)
+
+
+=== 3. Coverage: every WSG of this run has streams rows ===
+ wsg  | n_segments 
+------+------------
+ BELA |      15520
+ NECL |      25622
+(2 rows)
+
+
+=== 4. Modelled vs recomputed -- the difference, per WSG ===
+ wsg  | modelled | recomputed |          model_done           |        recompute_done         | state 
+------+----------+------------+-------------------------------+-------------------------------+-------
+ BELA | t        | t          | 2026-12-02 00:06:54.378316+00 | 2026-12-02 00:07:08.541655+00 | ok
+ NECL | t        | t          | 2026-12-02 00:04:43.703098+00 | 2026-12-02 00:07:12.624947+00 | ok
+(2 rows)
+
+
+=== 5. Whole-schema picture: the mixture this run leaves behind ===
+ wsg_in_streams 
+----------------
+              2
+(1 row)
+
+ wsg_with_any_log 
+------------------
+                2
+(1 row)
+
+ runs_ever_labelled 
+--------------------
+                  1
+(1 row)
+
+
+=== 6. ASSERTIONS (raise, so this script can actually fail) ===
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  NOTE: 1 group(s) recomputed unchecked, the post-condition overridden (reason in zz551_closure.log_recompute.notes; link#546): BELA
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  one holder per position (link#386): judged 2 group(s) built at 0.93.0 or later
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  PSCIS placement (link#529): judged 2 group(s) built at 0.96.0 or later
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  PASS: run 20261201_235559-7ba053a8 -- 2 WSG(s), all modelled, recomputed, settled, segmented and provenanced
+DO
+
+=== verify: OK ===
+verify rc=0

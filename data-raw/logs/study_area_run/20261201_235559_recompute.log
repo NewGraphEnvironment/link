@@ -1,0 +1,46 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] BELA prologue 1.03 s
+NOTICE:  table "zz_lnk_access_prior_bela" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bela" does not exist, skipping
+
+[wsg_recompute_one] BELA downstream check override in 0.6 s
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] BELA habitat gate: 253 segments (76.116 km) settled
+[wsg_recompute_one] BELA recomputed in 0.18 min (persist=zz551_closure)
+[1] 0
+[1] 0
+[wsg_recompute_one] NECL prologue 1.04 s
+NOTICE:  table "zz_lnk_access_prior_necl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_necl" does not exist, skipping
+
+[wsg_recompute_one] NECL downstream check pass in 1.0 s
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] NECL habitat gate: 815 segments (286.073 km) settled
+[wsg_recompute_one] NECL recomputed in 0.25 min (persist=zz551_closure)

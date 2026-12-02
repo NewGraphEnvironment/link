@@ -916,12 +916,14 @@ run_readers_report() {
 # note in log_recompute.notes), not by membership in line_added.tsv: an added
 # group whose check passed is checked (link#546). An operator's
 # LNK_GUARD_DOWNSTREAM_NOTE overrides every group; the line rule's reason
-# only the added ones. Never fatal: it only adds a line to the report.
+# only the added ones. Never fatal: it only adds a line to the report. Read
+# from <TS>_recompute.log, every job's log concatenated: the per-job
+# directory is deleted once the recompute passes, before this report.
 run_unchecked_report() {
   local unchecked
-  [ -n "${RC_DIR:-}" ] && [ -d "$RC_DIR" ] || return 0
-  unchecked=$(find "$RC_DIR" -maxdepth 1 -name '*.log' -exec env LC_ALL=C sed -nE \
-      's/.*\[wsg_recompute_one\] ([A-Z]{4}) downstream check override in .*/\1/p' {} + 2>/dev/null \
+  [ -n "${RECOMPUTE_LOG:-}" ] && [ -f "$RECOMPUTE_LOG" ] || return 0
+  unchecked=$(LC_ALL=C sed -nE \
+      's/.*\[wsg_recompute_one\] ([A-Z]{4}) downstream check override in .*/\1/p' "$RECOMPUTE_LOG" 2>/dev/null \
     | .hosts_csv) || unchecked=""
   [ -n "$unchecked" ] || return 0
   echo "  recomputed unchecked (post-condition overridden; reason in $SCHEMA.log_recompute.notes): $unchecked"

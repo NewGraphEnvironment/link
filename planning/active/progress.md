@@ -54,3 +54,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-01 to 2026-12-02 (resumed from the park)
+- Merged main (0.101.0); the merge dropped this branch's planning files (main had deleted #549's at the same paths), restored in `566f2341`.
+- Owner's answers read from #551's body (1a, 2a) and recorded; member check FREE #546.
+- Built the helper, the narrow check, `lines_check` with added groups, `--line-added`, the driver, finish and verify changes, the variants base (`4a3c2740`, `5f876d36`). Full suite 7,463 pass, 0 fail.
+- Proof (`data-raw/logs/closure_line_546/`): primitives reloaded (ETags moved); control at main refuses BELA; branch passes; run `20261201_235559-7ba053a8` (NECL + BELA) exit 0, NECL pass, BELA override with its note on a closed row, verify PASS with the NOTE naming BELA. The run's summary missed BELA (it read the deleted per-job directory); fixed to read `<TS>_recompute.log`.
+- Guards: 8 of 8 mutations go red.
+- Next: docs, then validation and the PR.

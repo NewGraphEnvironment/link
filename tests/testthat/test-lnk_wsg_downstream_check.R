@@ -683,6 +683,8 @@ test_that("the recompute takes the narrow check for an added group (link#546)", 
   expect_match(txt, 'Sys.getenv("LNK_LINE_ADDED"', fixed = TRUE)
   expect_match(txt, 'Sys.getenv("LNK_RUN_WSGS"', fixed = TRUE)
   expect_match(txt, ".lnk_wsg_check_added", fixed = TRUE)
+  # Only an added group, and only without an operator's reason, takes it.
+  expect_match(txt, "if (!nzchar(trimws(note)) && wsg %in% .added) {", fixed = TRUE)
   expect_match(txt, "notes = .rc_note", fixed = TRUE)
 })
 

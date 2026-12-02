@@ -1,0 +1,7 @@
+"wsg","species","total_segs","match_pct","n_diffs","top_pattern","top_pattern_count"
+"NECL","CH",25524,92.63,1882,"ACCESS;NONE | ",721
+"NECL","CM",25524,97.03,757,"ACCESS;NONE | ",707
+"NECL","CO",25524,90.63,2392,"REAR;NONE | ACCESS;NONE",1578
+"NECL","PK",25524,97.03,759,"ACCESS;NONE | ",707
+"NECL","SK",25524,96.8,817,"ACCESS;NONE | ",731
+"NECL","ST",25524,94.95,1288,"ACCESS;NONE | ",830

@@ -101,7 +101,7 @@ No plan gate in this pane: a coordinator-dispatched `park review`, gated at the 
 - [x] `data-raw/study_area_verify.sql`: a NOTE naming the run's groups whose newest finished recompute row carries `guard(override)`.
 - [x] `data-raw/habitat_variants_build.R`: as the owner decides open decision 2. Write the added groups beside `closure.txt`.
 - [x] Commit the code. The proof needs a clean, committed tree: `preflight_local` and `recompute_readers_check.R` refuse a dirty one.
-- [ ] Proof, on this Mac's local fwapg:
+- [x] Proof, on this Mac's local fwapg:
   - **Choose the focal set by timing candidates on FWA:** the smallest focal set whose closure's one level adds at least one group, and whose closure ∪ added touches **no existing `working_<wsg>` schema**. This Mac holds 124 of them, and `wsg_run_one.R:248-262` drops `working_<wsg>` whatever made it.
     - Record the set, its size and the expected minutes (about 3.6 min a group) before running.
     - If no such set exists, ask the owner before running.
@@ -114,7 +114,7 @@ No plan gate in this pane: a coordinator-dispatched `park review`, gated at the 
     - `study_area_verify.sql -v schema=zz551_closure -v run_uid=<uid>` passes, with `expected_n` equal to |closure ∪ added| and its NOTE naming exactly the added groups.
   - **Evidence** goes in `data-raw/logs/closure_line_546/` with a README.
   - If the primitives' vintage gate refuses (the 7-day window from the 2026-11-30 load), re-snapshot with `PG*` set.
-- [ ] Restore each guard's defect and watch its test go red:
+- [x] Restore each guard's defect and watch its test go red:
   - the added group's reason given to every group;
   - the narrow check accepting a run-group refusal;
   - `lines_check` checking the added groups;

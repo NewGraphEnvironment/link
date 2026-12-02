@@ -1380,12 +1380,13 @@ test_that("--recompute-only knows every group of the run, for an added group's c
 test_that("the summary names the groups recomputed unchecked by what each recompute recorded", {
   skip_if_no_finish_lib()
   w <- finish_world()
-  rc <- file.path(w, "logs", "rc")
-  dir.create(rc)
-  writeLines("[wsg_recompute_one] AAAA downstream check override in 0.5 s", file.path(rc, "AAAA.log"))
-  # An added group whose check passed is checked, not unchecked.
-  writeLines("[wsg_recompute_one] BBBB downstream check pass in 0.5 s", file.path(rc, "BBBB.log"))
-  r <- run_finish_sh(w, "zz", c(sprintf("RC_DIR=%s", shQuote(rc)),
+  # The run's concatenated recompute log: the per-job directory is gone by
+  # the report once the recompute passed (the proof run's first summary).
+  lg <- file.path(w, "logs", "T0_recompute.log")
+  writeLines(c("[wsg_recompute_one] AAAA downstream check override in 0.5 s",
+               # An added group whose check passed is checked, not unchecked.
+               "[wsg_recompute_one] BBBB downstream check pass in 0.5 s"), lg)
+  r <- run_finish_sh(w, "zz", c(sprintf("RECOMPUTE_LOG=%s; RC_DIR=/nonexistent", shQuote(lg)),
                                 "LINE_ADDED=AAAA,BBBB; run_unchecked_report"))
   expect_equal(r$status, 0L, info = r$out)
   expect_match(r$out, "recomputed unchecked (post-condition overridden; reason in zz.log_recompute.notes): AAAA",
