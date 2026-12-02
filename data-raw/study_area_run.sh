@@ -33,9 +33,9 @@
 # those groups out. Each added group goes to one host's bucket (the one with
 # the fewest groups among the hosts whose closures name it), is listed in
 # <TS>_line_added.tsv before any spend, and is recomputed with the run under a
-# narrow check: its own recompute reads groups outside the run, so it is
-# recorded unchecked (`guard(override)` in log_recompute.notes) unless its
-# check names a group of the run itself, which fails it.
+# narrow check: its own recompute can read groups outside the run. A refusal
+# naming only those records it unchecked (`guard(override)` in
+# log_recompute.notes); one naming a group of the run itself fails it.
 #
 # Usage:
 #   bash data-raw/study_area_run.sh \
@@ -1777,7 +1777,7 @@ print_decisions() {
   if [ "$BUCKETS_EXACT" = "1" ]; then
     echo "  line rule:    no groups added (--buckets-exact lists are the operator's; alternative: closure mode adds them, link#546)"
   elif [ -n "$LINE_ADDED_ROWS" ]; then
-    echo "  line rule:    $(.hosts_n "$LINE_ADDED") group(s) added, read by the closure groups' recompute checks and recomputed unchecked (link#546):"
+    echo "  line rule:    $(.hosts_n "$LINE_ADDED") group(s) added, read by the closure groups' recompute checks and recomputed under a narrow check (link#546):"
     printf '%s\n' "$LINE_ADDED_ROWS" | while IFS=$'\t' read -r w by hi; do
       echo "    $w (read by $by) -> $(line_added_host "$hi")"
     done

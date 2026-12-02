@@ -788,7 +788,7 @@ BEGIN
   -- Recomputed unchecked (link#546). A run group whose newest finished
   -- recompute of the run carries `guard(override)` in its notes was
   -- recomputed without its downstream check passing: a group a closure run
-  -- added by the line rule (its own check reads groups outside the run), or
+  -- added by the line rule whose own check read groups outside the run, or
   -- any group under an operator's LNK_GUARD_DOWNSTREAM_NOTE. A NOTE, never a
   -- FAIL: the override is the recorded decision, and the reason is in the row.
   EXECUTE format(

@@ -739,8 +739,8 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 #'
 #' A group a closure run added by the line rule (`added`, link#546) is in
 #' the run, so the others may read it, but is not checked itself: its own
-#' recompute reads groups outside the run by construction, and is recorded
-#' as unchecked (`.lnk_wsg_check_added()`).
+#' recompute can read groups outside the run, and takes a narrow check
+#' (`.lnk_wsg_check_added()`).
 #'
 #' @param wsgs Every group the run models, on every host, added groups
 #'   included.
@@ -871,7 +871,7 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 #'
 #' A group a closure run added by one level of the line rule
 #' (`.lnk_wsg_line_added()`) is recomputed with the run, but its own downstream
-#' check reads groups outside the run by construction. So the check runs in
+#' check can read groups outside the run. So the check runs in
 #' warn mode and refuses only what names a group of the run itself (one that
 #' holds no barrier rows, has no FWA streams, or holds an unmodelled dam: a
 #' run group the run's build or consolidate lost). Unlike

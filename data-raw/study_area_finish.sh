@@ -536,7 +536,7 @@ run_finish() {
   # recompute_readers in study_area_recompute.sh). ALL_WSGS is the recompute
   # set everywhere the pool, the scheduler's final set and the judge read it.
   # A group the line rule added to a closure run (link#546) is recomputed but
-  # left out of the compare: its access reads groups outside the run, so its
+  # left out of the compare: its access can read groups outside the run, so its
   # mapping codes are no parity claim.
   CMP_WSGS=$(.hosts_minus "$COV_RECOMPUTE" "${LINE_ADDED:-}")
   echo "=== groups outside the run that read it ($SCHEMA) ==="
@@ -1121,8 +1121,9 @@ run_finish_report() {
       echo "  Re-run just those, no full run needed:"
       echo "    LNK_RUN_UID=$RUN_UID ${RUN_LABEL:+LNK_RUN_LABEL=$RUN_LABEL }LNK_SCHEMA=$SCHEMA \\"
       echo "      LNK_LOAD=loadall Rscript data-raw/wsg_recompute_one.R <WSG> $CONFIG"
-      # Run bare, an added group takes the full check, which refuses it by
-      # construction (link#546); --recompute-only reads line_added.tsv.
+      # Run bare, an added group takes the full check, which refuses it wherever
+      # it reads a group outside the run (link#546); --recompute-only reads
+      # line_added.tsv.
       [ -z "${LINE_ADDED:-}" ] || {
         echo "  except a group the line rule added ($LINE_ADDED): recompute it with the run:"
         echo "    bash data-raw/study_area_run.sh --recompute-only --run-uid=$RUN_UID \\"

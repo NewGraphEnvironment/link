@@ -14,8 +14,9 @@
 # A closure run adds the groups one level of the line rule names for its
 # closure groups (link#546, line_added below). Those are in the run, so the
 # other groups' checks may read them, and are not checked themselves: their
-# own recomputes read groups outside the run by construction and are recorded
-# unchecked. So a closure run into an empty schema passes here.
+# own recomputes can read groups outside the run, and take a narrow check
+# (recorded unchecked when it refuses on those). So a closure run into an
+# empty schema passes here.
 lines_check() {
   # $1 = every group the run models, comma joined (added groups included)
   # $2 = the groups of $1 the line rule added (link#546), comma joined; may be empty

@@ -2450,7 +2450,8 @@ holds no barrier rows for (FINA's closure of 5 adds 17, PARS + BULK's 9 adds 18,
 into an empty schema). Each goes to one host's bucket, the one with the fewest groups among the
 hosts whose closures name it, appears in the decisions block, and is listed in
 `<TS>_line_added.tsv` before any spend. `lines_check` does not check the added groups. Their own
-recomputes read groups outside the run by construction, so `wsg_recompute_one.R` checks an added
+recomputes can read groups outside the run (BELA's reads ATNA; KITL, added to a TSAY run, reads
+only TSAY under the line rule), so `wsg_recompute_one.R` checks an added
 group narrowly (`.lnk_wsg_check_added()`, from `LNK_LINE_ADDED` and `LNK_RUN_WSGS`): a refusal
 naming a group of the run itself fails it, and one naming only outside groups is recorded as an
 override, its `guard(override)` note written in the same `UPDATE` as `date_end`. The summary names
@@ -3566,7 +3567,7 @@ each run group that reads it (`wsg_recompute_one.R`): the `wsg` of each row of
 (link#374); without that file, every group of the run. A group the line rule
 added (`<TS>_line_added.tsv`) is recomputed with
 `--recompute-only --wsgs=`, never a bare `wsg_recompute_one.R`, whose full
-check refuses it by construction (link#546). If it did not run (no
+check refuses it wherever it reads a group outside the run (link#546). If it did not run (no
 run group had rows from this run), recompute every group of the run; the
 banner says which. A host whose consolidate recorded no outcome keeps its
 groups `in_flight` and out of the recompute (link#369): check what reached the

@@ -237,7 +237,7 @@ if (length(active) > 0L) {
   # hold no barrier rows (link#386), which such a run lacks by construction.
   note <- Sys.getenv("LNK_GUARD_DOWNSTREAM_NOTE", "")
   # A group a closure run added by one level of the line rule (link#546)
-  # reads groups outside the run by construction. Its check refuses only what
+  # can read groups outside the run. Its check refuses only what
   # names a group of the run itself, and records the rest as an override, so
   # its log row says it was recomputed unchecked. study_area_run.sh names the
   # added groups and the run's groups; an operator's written reason above

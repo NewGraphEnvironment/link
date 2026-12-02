@@ -14,8 +14,8 @@
 # keeps what the run cannot supply itself (link#531, `.lnk_wsg_run_unread()`).
 #
 # A closure run's added groups (link#546, the third argument) are in the run,
-# so the other groups' checks may read them, and are not checked: each one's
-# recompute is recorded unchecked under the driver's reason.
+# so the other groups' checks may read them, and are not checked here: each
+# one's recompute takes a narrow check (.lnk_wsg_check_added()).
 #
 # Usage: LNK_SCHEMA=<schema> [LNK_LOAD=loadall] \
 #          Rscript study_area_lines_check.R <WSG1,WSG2,...> <config> [<ADDED1,ADDED2,...>]
@@ -68,7 +68,7 @@ DBI::dbDisconnect(conn)
 secs <- proc.time()[["elapsed"]] - t0
 n_checked <- length(setdiff(wsgs, added))
 if (length(added)) {
-  cat(sprintf("  added by the line rule (link#546), recomputed under the driver's reason, unchecked: %s\n",
+  cat(sprintf("  added by the line rule (link#546), not checked here, recomputed under a narrow check: %s\n",
               paste(added, collapse = ",")))
 }
 
