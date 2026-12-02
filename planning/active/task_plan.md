@@ -119,7 +119,7 @@ No plan gate in this pane: a coordinator-dispatched `park review`, gated at the 
   - the narrow check accepting a run-group refusal;
   - `lines_check` checking the added groups;
   - the finish's notes dropped.
-- [ ] Docs, after the proof (every number from the artifact it describes):
+- [x] Docs, after the proof (every number from the artifact it describes):
   - `RUNBOOK.md` §8c, the paragraph near line 2362 ("Closure mode does not add those groups"), and the closure paragraph of §8d;
   - `research/study_area_run.md` lines 20 and 34, revised in place;
   - `data-raw/logs/study_area_531/README.md`, which points forward to #546;
@@ -133,7 +133,7 @@ No plan gate in this pane: a coordinator-dispatched `park review`, gated at the 
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, with `NOT_CRAN=true` on any single-file re-run).
+- [x] Tests pass (`devtools::test()`, with `NOT_CRAN=true` on any single-file re-run).
 - [ ] `lintr::lint_package()` adds no lint (per file, linter and line, against `origin/main`).
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`).
 - [ ] PWF checkboxes match landed work.
