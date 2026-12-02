@@ -800,10 +800,11 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 #' barrier rows for (held groups pass the check as they stand) unless
 #' `keep_held` is set.
 #'
-#' One level is enough for every closure group's post-condition: dams are read
-#' only on a group's own drainage path among modelled groups, which lies
-#' inside its closure. The added groups' own recomputes read further groups,
-#' and are recorded as unchecked (`.lnk_wsg_check_added()`).
+#' On a database holding every modelled group's FWA, one level is enough for
+#' every closure group's post-condition: dams are read only on a group's own
+#' drainage path among modelled groups, which lies inside its closure. The
+#' added groups' own recomputes can read further groups, and take a narrow
+#' check (`.lnk_wsg_check_added()`).
 #'
 #' Each added group goes to one host: among the hosts whose closures hold a
 #' group that named it, the one with the fewest groups so far (its closure

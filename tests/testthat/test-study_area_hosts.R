@@ -541,7 +541,7 @@ test_that("a kept host's recovery sends a line-rule group to --recompute-only (l
     "burn_cyphers"
   ), cyphers = "a")
   expect_match(r$out, "A group the line rule added (BBBB) is recomputed only with the", fixed = TRUE)
-  expect_match(r$out, "check refuses it wherever it reads a group outside the run (link#546)", fixed = TRUE)
+  expect_match(r$out, "narrow check (link#546)", fixed = TRUE)
 })
 
 test_that("mapping-code rows from the image do not count as finished", {

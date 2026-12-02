@@ -2442,8 +2442,9 @@ holding every modelled group checks only that every group has FWA streams.
 **Closure mode adds one level of the line rule (link#546).** Applied transitively the line rule
 reaches 192 to 196 of 241 groups from FINA, from PARS + BULK and from #527's groups
 (`data-raw/logs/study_area_531/closure_line_rule.csv`), so a closure cannot hold everything its
-recomputes read. One level is enough for every closure group's post-condition: dams are read only
-on a group's own drainage path, which lies inside its closure. So after the buckets resolve, and
+recomputes read. On a database holding every modelled group's FWA, one level is enough for every
+closure group's post-condition: dams are read only on a group's own drainage path, which lies
+inside its closure. So after the buckets resolve, and
 under `--preflight-only`, `study_area_wsgs.R --line-added` (`.lnk_wsg_line_added()`) names, for
 each closure group, the modelled groups its line rule names that the run leaves out and the schema
 holds no barrier rows for (FINA's closure of 5 adds 17, PARS + BULK's 9 adds 18, #527's 35 adds 44,
@@ -3566,8 +3567,8 @@ each run group that reads it (`wsg_recompute_one.R`): the `wsg` of each row of
 "upstream of it", because a group reads every line on its path whole
 (link#374); without that file, every group of the run. A group the line rule
 added (`<TS>_line_added.tsv`) is recomputed with
-`--recompute-only --wsgs=`, never a bare `wsg_recompute_one.R`, whose full
-check refuses it wherever it reads a group outside the run (link#546). If it did not run (no
+`--recompute-only --wsgs=`, which gives it its narrow check, never with a bare
+`wsg_recompute_one.R`, which gives it the full one (link#546). If it did not run (no
 run group had rows from this run), recompute every group of the run; the
 banner says which. A host whose consolidate recorded no outcome keeps its
 groups `in_flight` and out of the recompute (link#369): check what reached the

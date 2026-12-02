@@ -16,7 +16,7 @@
 # other groups' checks may read them, and are not checked themselves: their
 # own recomputes can read groups outside the run, and take a narrow check
 # (recorded unchecked when it refuses on those). So a closure run into an
-# empty schema passes here.
+# empty schema passes here on a database holding every modelled group's FWA.
 lines_check() {
   # $1 = every group the run models, comma joined (added groups included)
   # $2 = the groups of $1 the line rule added (link#546), comma joined; may be empty

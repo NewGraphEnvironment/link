@@ -675,13 +675,12 @@ hosts_kept_report() {
   echo "   --run-uid=$RUN_UID --config=<config> --schema=$SCHEMA${RUN_LABEL:+ --run-label=$RUN_LABEL}"
   echo "   --wsgs=<the run's groups>; one group: LNK_RUN_UID=$RUN_UID ${RUN_LABEL:+LNK_RUN_LABEL=$RUN_LABEL }LNK_SCHEMA=$SCHEMA"
   echo "   LNK_LOAD=loadall Rscript data-raw/wsg_recompute_one.R <WSG> <config>)."
-  # Run bare, an added group takes the full check, which refuses it wherever
-  # it reads a group outside the run (link#546); --recompute-only reads
-  # line_added.tsv.
+  # Run bare, an added group takes the full check; --recompute-only reads
+  # line_added.tsv and gives it the narrow one (link#546).
   [ -z "${LINE_ADDED:-}" ] || {
     echo "  A group the line rule added ($LINE_ADDED) is recomputed only with the"
-    echo "  run (--recompute-only, above, --wsgs=<WSG,...>): run bare, its full"
-    echo "  check refuses it wherever it reads a group outside the run (link#546)."; }
+    echo "  run (--recompute-only, above, --wsgs=<WSG,...>), which gives it its"
+    echo "  narrow check (link#546)."; }
   if [ "$n_cy" -gt 0 ]; then
     echo "  Then burn:"
     for ws in "$@"; do

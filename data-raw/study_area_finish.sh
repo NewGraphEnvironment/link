@@ -1121,9 +1121,8 @@ run_finish_report() {
       echo "  Re-run just those, no full run needed:"
       echo "    LNK_RUN_UID=$RUN_UID ${RUN_LABEL:+LNK_RUN_LABEL=$RUN_LABEL }LNK_SCHEMA=$SCHEMA \\"
       echo "      LNK_LOAD=loadall Rscript data-raw/wsg_recompute_one.R <WSG> $CONFIG"
-      # Run bare, an added group takes the full check, which refuses it wherever
-      # it reads a group outside the run (link#546); --recompute-only reads
-      # line_added.tsv.
+      # Run bare, an added group takes the full check; --recompute-only reads
+      # line_added.tsv and gives it the narrow one (link#546).
       [ -z "${LINE_ADDED:-}" ] || {
         echo "  except a group the line rule added ($LINE_ADDED): recompute it with the run:"
         echo "    bash data-raw/study_area_run.sh --recompute-only --run-uid=$RUN_UID \\"
