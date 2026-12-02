@@ -639,7 +639,7 @@ transitive line rule reaches 192 to 196 of 241 groups, one level 17 to 44). Spli
 a move of its own. Gate: #546's three options (one level, with the override reason written for the added
 groups and their outputs marked unchecked; the added groups' barriers loaded from a published export at 0.93.0
 or later; a walk limited to what the focal groups' paths reach, not measured); the variants base's error-mode
-check on groups whose lines depend on each other. One small closure run into an empty schema proves it. Moves 12, 17, 28 and 29 wait on it (the variants build; the study-area research file; `RUNBOOK.md`).
+check on groups whose lines depend on each other. One small closure run into an empty schema proves it. Moves 12, 17, 28, 29 and 30 wait on it (the variants build; the study-area research file; `RUNBOOK.md`).
 
 ### 37. A link-owned table of fish observations
 
