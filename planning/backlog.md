@@ -93,7 +93,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
 | - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | — | fable |
 | - [x] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/560 | H | — | sonnet |
-| - [ ] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | open | C | — | opus |
+| - [x] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/562 | C | — | opus |
 | - [ ] 30 | #565 | 39: two research files back under the limit (2 issues) | open | C | 27 | sonnet |
 | - [ ] 28 | #552 | 37, 40: a link-owned table of fish observations, and a barrier rule that reads our own field assessments (2 issues) | open | E | 23, 26, 27 | fable then opus |
 | - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records (knowledge#304) | E | 12, 23, 26, 27, 28 | opus |
@@ -629,7 +629,7 @@ lands before move 23's release, which runs the fill if move 23 writes a vocabula
 
 ### 36. Closure runs model the groups the line rule reads
 
-- [ ] Carried by move 27, #551
+- [x] Carried by move 27, #551 (merged in https://github.com/NewGraphEnvironment/link/pull/562)
 
 **Touches:** `R/lnk_wsg_resolve.R`, `R/lnk_wsg_downstream_check.R`, `R/lnk_downstream.R`, `data-raw/study_area_wsgs.R`, `data-raw/study_area_run.sh`, `data-raw/study_area_lines.sh`, `data-raw/study_area_lines_check.R`, `data-raw/wsg_recompute_one.R`, `data-raw/habitat_variants_build.R`, `research/study_area_run.md`, `RUNBOOK.md`
 
