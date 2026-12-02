@@ -1,0 +1,5 @@
+## Outcome
+
+The 2026-12-02 backlog pass placed the three open issues the file did not: #554 and #555 in batch 39, carried by a new move 30 (#565), which waits on move 27 and comes before move 17; #557 in batch 40 of move 28 (#552), since batch 37 decides the shape of a link-owned record table, #557's first question. #335 (closed by PR #559) moved to "Closed and transferred", and the tiles PUBLISH PR #559 left owed became #566 on the publish track (owner's answers at the plan gate). Umbrellas #552, #502 and #551 and member issues #554 and #557 were edited to match. The Plan review ran before the park (`review-plan.md`); four code-check rounds each found one place a changed fact was stated the old way (batch 36's dependents line, #557's and #554's placement lines, #552's opening), and the loop ended on round 4's enumeration of the 42 places those facts are recorded. #564, filed after the report, is left for the next pass.
+
+Closed by: the pull request for branch 561-backlog-sweep-2026-12-02
