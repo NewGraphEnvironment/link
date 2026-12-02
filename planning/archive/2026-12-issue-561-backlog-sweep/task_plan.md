@@ -108,14 +108,14 @@ public repo: the file and the umbrella body will be scanned before writing.
 - [x] Step 7: file move 30's umbrella with the `umbrella` label (and move 31's, or the tiles issue, if the owner chose them); write its number into the Moves table and batch 39; edit #552, #502 and #551 as above; no closure comments (none agreed)
 - [x] Step 7's tick check on a copy, `lanes` again (a clash the report did not name goes to the owner), and the model check
 - [x] `/code-check` on the diff to `planning/backlog.md`, before step 8 deletes the frozen set
-- [ ] Step 8 on this branch, never the default branch
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #561` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes: the backlog checks of steps 5 and 7 stand in)
+- [x] Tests pass (no code changes: the backlog checks of steps 5 and 7 stand in, all clean)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`): four rounds, ended on round 4's enumeration
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: step 5's coverage check (`backlog_moves.sh unplaced` against the frozen set) prints only #561 (it does on the draft); step 7's tick check passes on a copy for every open move; `lanes` prints no `UNKNOWN`; step 6's scan is clean.
