@@ -291,9 +291,9 @@ provenance:
   overrides/user_modelled_crossing_fixes.csv:
     source: https://github.com/smnorris/bcfishpass
     path: data/user_modelled_crossing_fixes.csv
-    upstream_sha: c9c26cd
-    synced: 2026-11-25
-    checksum: sha256:c15d8b6714086a5c54fba1e35de55caf47247076cd7dbb851c2a5101345aa658
+    upstream_sha: 7bafb95
+    synced: 2026-12-02
+    checksum: sha256:65d1f45c110f199fae768ea295f31fd0782e14e3d7ef101115482ccc11387684
     shape_checksum: sha256:acbddab3bd06ac4790eb129201198e614c1d4c08b83cd18ee94e4cdfafa09ab2
   overrides/user_pscis_barrier_status.csv:
     source: https://github.com/smnorris/bcfishpass
@@ -333,9 +333,9 @@ provenance:
   overrides/cabd_additions.csv:
     source: https://github.com/smnorris/bcfishpass
     path: data/cabd_additions.csv
-    upstream_sha: 3bd2824
-    synced: '2026-10-31'
-    checksum: sha256:75022b62d83d8a3dafd3d19e7cc8871948818e4b75e84af8e775b1199786e930
+    upstream_sha: 7bafb95
+    synced: 2026-12-02
+    checksum: sha256:798681d5582c250a1cb974d5a54f8bd02c0c1f64f97c802b89a6434df9851e8a
     shape_checksum: sha256:cca1f4ecdd08ae9acfaa968767f2d911ce23115500ea2aa595b393c0e76b2cb9
   overrides/cabd_blkey_xref.csv:
     source: https://github.com/smnorris/bcfishpass
