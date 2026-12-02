@@ -645,7 +645,7 @@ check on groups whose lines depend on each other. One small closure run into an 
 
 - [ ] Carried by move 28, #552
 
-**Touches:** a new `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/overrides/README.md`, `inst/extdata/configs/default/config.yaml`, `R/lnk_observation_records.R`, `R/lnk_presence_check.R`, `R/lnk_pipeline_prepare.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_access.R`, `R/lnk_vocabulary.R`, `data-raw/snapshot_bcfp.sh`, `tests/testthat/test-lnk_observation_records.R`, `tests/testthat/test-lnk_vocabulary.R`, `RUNBOOK.md`, `research/species_presence.md`, `inst/extdata/vocabulary.csv`
+**Touches:** a new `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/overrides/README.md`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, a new `inst/extdata/configs/dictionary_observations_link.csv`, `inst/extdata/configs/README.md`, `R/lnk_observation_records.R`, `R/lnk_presence_check.R`, `R/lnk_presence_measures.R`, `R/lnk_pipeline_prepare.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_access.R`, `data-raw/regen_provenance.R`, `data-raw/pretest_inputs.csv`, `data-raw/wsg_species_presence_check.R`, a new `data-raw/observations_link_check.R`, `tests/testthat/test-lnk_observation_records.R`, `tests/testthat/test-lnk_presence_check.R`, `tests/testthat/test-lnk_presence_measures.R`, `tests/testthat/test-dictionaries.R`, `RUNBOOK.md`, `research/species_presence.md`
 
 #542 (records the provincial database does not hold, our own surveys, colleagues' data and the literature,
 count in link the way bcfishobs records do, each with its source; link can take a record out today, never add
@@ -655,7 +655,7 @@ what it feeds (the presence check only, or also the breaks, code 2 and the lifts
 and place come from the owner. The knowledge repository is building per-stream record sets from the literature
 and from our own eDNA beside the Province's observations (an open-issue search for "observations" there): the
 plan decides whether this table reads them or they read it. Waits on move 23, which writes
-`inst/extdata/vocabulary.csv`, move 26, which edits the token pins' test, and move 27 (`RUNBOOK.md`); moves 12, 15 (`data-raw/snapshot_bcfp.sh`, a dataset loaded beside bcfishobs) and 29 wait on it.
+`inst/extdata/vocabulary.csv`, move 26, which edits the token pins' test, and move 27 (`RUNBOOK.md`); move 29 waits on it. Moves 12 and 15 waited on it only for `data-raw/snapshot_bcfp.sh`, which the bundle-file answer (owner, 2026-12-02) does not touch, so they no longer wait.
 
 ### 38. Kokanee back in `default`
 
@@ -688,7 +688,7 @@ open batch.
 
 - [ ] Carried by move 28, #552
 
-**Touches:** `R/lnk_barrier_rules.R`, `R/lnk_pipeline_crossings.R`, `R/lnk_pipeline_load.R`, `tests/testthat/test-lnk_barrier_rules.R`, `tests/testthat/test-lnk_pipeline_load.R`, `inst/extdata/configs/dictionary_parameters_barrier_rules.csv`, `inst/extdata/configs/default/parameters_barrier_rules.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default/overrides/README.md`, a new `inst/extdata/configs/default/overrides/crossing_assessments_link.csv`, `data-raw/pretest_inputs.csv`, `data-raw/regen_provenance.R`, `RUNBOOK.md`, `research/barrier_rules.md`
+**Touches:** `R/lnk_barrier_rules.R`, `R/lnk_pipeline_crossings.R`, `R/lnk_pipeline_load.R`, `tests/testthat/test-lnk_barrier_rules.R`, `tests/testthat/test-lnk_pipeline_load.R`, `tests/testthat/test-dictionaries.R`, `inst/extdata/configs/dictionary_parameters_barrier_rules.csv`, a new `inst/extdata/configs/dictionary_crossing_assessments_link.csv`, `inst/extdata/configs/README.md`, `inst/extdata/configs/default/parameters_barrier_rules.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default/overrides/README.md`, a new `inst/extdata/configs/default/overrides/crossing_assessments_link.csv`, `data-raw/pretest_inputs.csv`, `data-raw/regen_provenance.R`, a new `data-raw/crossing_assessments_link_check.R`, `RUNBOOK.md`, `research/barrier_rules.md`
 
 #557 (a bundle's `parameters_barrier_rules.csv` can count a crossing as a human-made barrier, or not, on what
 our own crews measured there: one more entry in `.lnk_barrier_rule_sources`, scoped so a crossing with no field
