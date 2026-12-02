@@ -135,8 +135,8 @@ No plan gate in this pane: a coordinator-dispatched `park review`, gated at the 
 
 - [x] Tests pass (`devtools::test()`, with `NOT_CRAN=true` on any single-file re-run).
 - [x] `lintr::lint_package()` adds no lint outside the classes main already carries (per file, linter and line, against `origin/main` at `7e254fd8`, 2026-12-02): 17 continuation-indentation lints in the house style and 4 object-usage lints on internals resolved by `load_all()` or testthat helpers.
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`).
-- [ ] PWF checkboxes match landed work.
+- [x] `/code-check branch`: 7 rounds, ended on an enumeration (`review-verdict.md`); a defect was found inside a fix in rounds 4 and 6.
+- [x] PWF checkboxes match landed work.
 - [ ] `/planning-archive` on completion.
 
 How each change is proved:
