@@ -1,0 +1,3 @@
+wsg	dep	dep_host	clock	recompute_start	dep_landed	verdict
+BELA	NECL	dispatcher	database	2026-12-02T00:06:57Z	2026-12-02T00:04:43Z	ok
+NECL	BELA	dispatcher	database	2026-12-02T00:06:57Z	2026-12-02T00:06:54Z	ok

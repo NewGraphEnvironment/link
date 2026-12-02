@@ -1,0 +1,10 @@
+[study_area_compare] 6 rows across 1/1 WSGs -> <repo>/link-551/data-raw/logs/study_area_run/20261201_235559_compare.csv
+# A tibble: 6 × 7
+  wsg   species total_segs match_pct n_diffs top_pattern       top_pattern_count
+* <chr> <chr>        <int>     <dbl>   <int> <chr>                         <int>
+1 NECL  CH           25524      92.6    1882 "ACCESS;NONE | "                721
+2 NECL  CM           25524      97.0     757 "ACCESS;NONE | "                707
+3 NECL  CO           25524      90.6    2392 "REAR;NONE | ACC…              1578
+4 NECL  PK           25524      97.0     759 "ACCESS;NONE | "                707
+5 NECL  SK           25524      96.8     817 "ACCESS;NONE | "                731
+6 NECL  ST           25524      95.0    1288 "ACCESS;NONE | "                830

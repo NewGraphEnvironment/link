@@ -737,31 +737,40 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 #' streams here; then every group the outlets name is checked for streams
 #' instead of each run group's path (wider, and a fraction of the cost).
 #'
-#' @param wsgs Every group the run models, on every host.
+#' A group a closure run added by the line rule (`added`, link#546) is in
+#' the run, so the others may read it, but is not checked itself: its own
+#' recompute can read groups outside the run, and takes a narrow check
+#' (`.lnk_wsg_check_added()`).
+#'
+#' @param wsgs Every group the run models, on every host, added groups
+#'   included.
+#' @param added The groups of `wsgs` the line rule added to a closure run.
 #' @param check The check to run, for tests.
-#' @return A data frame, one row per run group the post-condition would
-#'   refuse: `wsg`, then `unheld`, `unloaded` and `dams`, each the comma-joined
-#'   groups behind that refusal (empty when none).
+#' @return A data frame, one row per checked run group the post-condition
+#'   would refuse: `wsg`, then `unheld`, `unloaded` and `dams`, each the
+#'   comma-joined groups behind that refusal (empty when none).
 #' @noRd
-.lnk_wsg_run_unread <- function(conn, cfg, loaded, wsgs,
+.lnk_wsg_run_unread <- function(conn, cfg, loaded, wsgs, added = character(0),
                                 check = lnk_wsg_downstream_check) {
   wsgs <- unique(toupper(wsgs))
+  checked <- setdiff(wsgs, toupper(added))
   none <- data.frame(wsg = character(0), unheld = character(0),
                      unloaded = character(0), dams = character(0))
+  if (length(checked) == 0L) return(none)
   collapse <- function(x) paste(sort(unique(x)), collapse = ",")
   modelled <- suppressMessages(lnk_wsg_resolve(cfg, loaded, wsgs = NULL))
   outlets <- fresh::frs_wsg_outlets()
   if (length(setdiff(modelled, wsgs)) == 0L) {
     absent <- .lnk_wsg_fwa_unloaded(conn, unique(outlets$watershed_group_code))
     if (length(absent) == 0L) return(none)
-    return(data.frame(wsg = wsgs, unheld = "", unloaded = collapse(absent),
+    return(data.frame(wsg = checked, unheld = "", unloaded = collapse(absent),
                       dams = ""))
   }
   # The run lands its groups' barrier rows, but not their FWA streams: the
   # check folds a modelled group with no streams here into `wsgs_unheld`, so a
   # run group with none stays a refusal.
   run_absent <- .lnk_wsg_fwa_unloaded(conn, wsgs)
-  rows <- lapply(wsgs, function(w) {
+  rows <- lapply(checked, function(w) {
     g <- suppressWarnings(suppressMessages(
       check(conn, aoi = w, cfg = cfg, loaded = loaded, on_fail = "warn",
             outlets = outlets)))
@@ -776,6 +785,136 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
              drop = FALSE]
   rownames(out) <- NULL
   if (nrow(out) == 0L) none else out
+}
+
+
+#' The groups one level of the line rule adds to a closure run (link#546)
+#'
+#' A closure run recomputes every group it models, and from 0.93.0 each
+#' recompute's post-condition refuses a group when a modelled group the line
+#' rule names for it holds no barrier rows in the schema (link#386). The
+#' outlet closure leaves those groups out, so a closure run into a schema that
+#' lacks them could not pass. This names them: for each group in `from` (by
+#' default every group of every closure), the modelled groups its line rule
+#' names, less every group of the run and less those the schema already holds
+#' barrier rows for (held groups pass the check as they stand) unless
+#' `keep_held` is set.
+#'
+#' The added groups' own recomputes can read further groups, and take a
+#' narrow check (`.lnk_wsg_check_added()`).
+#'
+#' Each added group goes to one host: among the hosts whose closures hold a
+#' group that named it, the one with the fewest groups so far (its closure
+#' plus the added groups already given to it), the earlier host on a tie.
+#'
+#' @param closures A list of character vectors, one per host in `--focal=`
+#'   order (the dispatcher first).
+#' @param from The groups whose line rules are read; `NULL` for every group of
+#'   every closure.
+#' @param keep_held Keep groups the schema already holds barrier rows for.
+#'   The variants base sets it, so a resumed base re-models a held group whose
+#'   build is not from this commit with a clean tree, as it does every other
+#'   base group (its resume test), rather than reading stale barriers.
+#' @param deps The line-rule lookup, `function(conn, aoi)`, for tests.
+#' @return A data frame: `wsg`, `added_by` (the first group, in host then
+#'   closure order, whose line rule named it) and `host_index` (0-based, in
+#'   `closures` order), one row per added group, sorted by `wsg`.
+#' @noRd
+.lnk_wsg_line_added <- function(conn, cfg, loaded, closures, from = NULL,
+                                keep_held = FALSE,
+                                deps = .lnk_wsg_line_deps) {
+  none <- data.frame(wsg = character(0), added_by = character(0),
+                     host_index = integer(0))
+  closures <- lapply(closures, function(x) {
+    x <- toupper(trimws(x))
+    unique(x[nzchar(x)])
+  })
+  run <- unique(unlist(closures, use.names = FALSE))
+  if (length(run) == 0L) return(none)
+  from <- if (is.null(from)) run else intersect(unique(toupper(from)), run)
+  modelled <- suppressMessages(lnk_wsg_resolve(cfg, loaded, wsgs = NULL))
+  rows <- list()
+  for (h in seq_along(closures)) {
+    for (r in intersect(closures[[h]], from)) {
+      d <- setdiff(intersect(deps(conn, r), modelled), run)
+      if (length(d)) {
+        rows[[length(rows) + 1L]] <- data.frame(wsg = d, added_by = r, host = h)
+      }
+    }
+  }
+  if (length(rows) == 0L) return(none)
+  cand <- do.call(rbind, rows)
+  if (!isTRUE(keep_held)) {
+    cand <- cand[cand$wsg %in% .lnk_wsg_unheld(conn, cfg, unique(cand$wsg)), ,
+                 drop = FALSE]
+  }
+  if (nrow(cand) == 0L) return(none)
+  size <- lengths(closures)
+  wsg <- sort(unique(cand$wsg), method = "radix")
+  added_by <- character(length(wsg))
+  host_index <- integer(length(wsg))
+  for (i in seq_along(wsg)) {
+    c1 <- cand[cand$wsg == wsg[i], , drop = FALSE]
+    hosts <- sort(unique(c1$host))
+    h <- hosts[which.min(size[hosts])]
+    size[h] <- size[h] + 1L
+    added_by[i] <- c1$added_by[1]
+    host_index[i] <- h - 1L
+  }
+  data.frame(wsg = wsg, added_by = added_by, host_index = host_index)
+}
+
+
+#' The recompute's post-condition for a group the line rule added (link#546)
+#'
+#' A group a closure run added by one level of the line rule
+#' (`.lnk_wsg_line_added()`) is recomputed with the run, but its own downstream
+#' check can read groups outside the run. So the check runs in
+#' warn mode and refuses only what names a group of the run itself (one that
+#' holds no barrier rows, has no FWA streams, or holds an unmodelled dam: a
+#' run group the run's build or consolidate lost). Unlike
+#' `.lnk_wsg_run_unread()`, which runs before the build and so leaves out a
+#' run group's dams (the run will persist them), this runs after it, so a run
+#' group's unpersisted dam refuses too. A refusal naming only groups outside the run is
+#' recorded as an override whose reason names link#546 and those groups, so
+#' the recompute's log row says the group was recomputed unchecked.
+#'
+#' @param run Every group the run models, added groups included.
+#' @param check The check to run, for tests.
+#' @return The check's result, with `status` `"override"` and its `note` when
+#'   the check refused on groups outside the run.
+#' @noRd
+.lnk_wsg_check_added <- function(conn, aoi, cfg, loaded, run,
+                                 check = lnk_wsg_downstream_check) {
+  run <- unique(toupper(run))
+  g <- suppressMessages(check(conn, aoi = aoi, cfg = cfg, loaded = loaded,
+                              on_fail = "warn"))
+  if (identical(g$status, "pass")) return(g)
+  named <- c(g$wsgs_unheld, g$wsgs_missing, g$wsgs_unloaded)
+  inside <- sort(unique(intersect(named, run)))
+  if (length(inside)) {
+    stop(sprintf(paste0(
+      "%s BLOCKED (link#546) \u2014 recomputed as a group the line rule added ",
+      "to the run, but its downstream check names groups of the run itself: %s. ",
+      "A run group it reads holds no barrier rows here, has no FWA streams, or ",
+      "holds a blocking dam not persisted as a barrier, so the run's own build ",
+      "or consolidate lost it."), aoi, paste(inside, collapse = ", ")),
+      call. = FALSE)
+  }
+  outside <- sort(unique(named))
+  dams <- g$dams
+  if (is.null(dams)) dams <- data.frame(watershed_group_code = character(0))
+  reason <- sprintf(paste0(
+    "link#546: added to a closure run by the line rule; its own check reads ",
+    "groups outside the run (%s), so it is recomputed unchecked"),
+    paste(outside, collapse = ","))
+  g$status <- "override"
+  g$note <- sprintf("%s guard(override): %s \u2014 %s",
+                    .lnk_guard_tag(g$wsgs_unloaded, g$wsgs_unheld, nrow(dams) > 0L),
+                    .lnk_guard_brief(dams, g$wsgs_missing, g$wsgs_unloaded,
+                                     unheld = g$wsgs_unheld),
+                    reason)
+  g
 }
 
 

@@ -1,0 +1,18 @@
+NOTICE:  schema "zz551_closure" already exists, skipping
+
+NOTICE:  relation "log" already exists, skipping
+
+NOTICE:  relation "log_recompute" already exists, skipping
+
+NOTICE:  relation "log_input" already exists, skipping
+
+NOTICE:  relation "log_parameters_fresh" already exists, skipping
+
+NOTICE:  relation "log_parameters_habitat_thresholds" already exists, skipping
+
+NOTICE:  relation "log_dimensions" already exists, skipping
+
+NOTICE:  relation "log_parameters_barrier_lifts" already exists, skipping
+
+NOTICE:  relation "log_parameters_barrier_rules" already exists, skipping
+

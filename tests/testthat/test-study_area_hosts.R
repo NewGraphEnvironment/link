@@ -526,6 +526,22 @@ test_that("a settled host's report names partial groups, and the recompute that 
   expect_match(r$out, "partial, do NOT consolidate: BBBB", fixed = TRUE)
   expect_match(r$out, "recompute ran WITHOUT these groups", fixed = TRUE)
   expect_match(r$out, "wsg_recompute_one.R", fixed = TRUE)
+  # No line-rule groups in this run, so no caveat about them.
+  expect_false(grepl("link#546", r$out, fixed = TRUE))
+})
+
+test_that("a kept host's recovery sends a line-rule group to --recompute-only (link#546)", {
+  skip_if_no_hosts_lib()
+  w <- hosts_world()
+  put(w, "ssh_ip-a_streams.out", db_answer(c("AAAA", "BBBB")))
+  put(w, "ssh_ip-a_mc.out", db_answer("AAAA"))
+  r <- run_hosts(w, c(
+    "HOST_HOLD[a]=1; HOST_BUCKET[a]=AAAA,BBBB; HOST_PRE_STATE[a]=known; RECOMPUTE_RAN=1",
+    "LINE_ADDED=BBBB",
+    "burn_cyphers"
+  ), cyphers = "a")
+  expect_match(r$out, "A group the line rule added (BBBB) is recomputed only with the", fixed = TRUE)
+  expect_match(r$out, "narrow check (link#546)", fixed = TRUE)
 })
 
 test_that("mapping-code rows from the image do not count as finished", {

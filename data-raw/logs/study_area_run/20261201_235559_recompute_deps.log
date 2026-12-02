@@ -1,0 +1,14 @@
+NOTICE:  schema "pg_temp" does not exist, skipping
+
+NOTICE:  table "rd_rep" does not exist, skipping
+
+NOTICE:  table "rd_anc" does not exist, skipping
+
+NOTICE:  table "lnk_deps_seg" does not exist, skipping
+
+NOTICE:  table "lnk_deps_anc" does not exist, skipping
+
+NOTICE:  table "lnk_deps_pathblk" does not exist, skipping
+
+[recompute_deps] FWA rules in 322.8 s
+[recompute_deps] line: 2211 pairs over 208 groups (median 9 per group with any)

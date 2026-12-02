@@ -1,0 +1,4 @@
+watershed_group_code	run_uid	link_sha	link_dirty	closed	notes
+BELA	20261201_235559-7ba053a8	0f4d1e670b33596603ed1224c84e37dc77cbb150	f	t	link#386 guard(override): 1 group(s) on its lines holding no barrier rows — ATNA — link#546: added to a closure run by the line rule; its own check reads groups outside the run (ATNA), so it is recomputed unchecked
+NECL	20261201_235559-7ba053a8	0f4d1e670b33596603ed1224c84e37dc77cbb150	f	t	
+(2 rows)

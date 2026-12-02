@@ -1,0 +1,12 @@
+Each guard's defect restored in a detached worktree at 0f4d1e67 (plus the
+tightened recompute structural test), its test file run, then restored
+(/tmp script; 2026-12-02 UTC). "failing tests" counts test_that() blocks.
+
+reason given to every group (wsg_recompute_one.R drops `&& wsg %in% .added`)        failing tests = 1
+narrow check accepts a run-group refusal (`inside <- character(0)`)                 failing tests = 1
+lines_check checks the added groups (`checked <- wsgs`)                              failing tests = 1
+finish drops the note, R (`set_notes <- if (FALSE && ...)`)                          failing tests = 1
+finish drops the note, script (`.rc_finish(..., notes = .rc_note)` removed)          failing tests = 1
+compare keeps the added groups (`CMP_WSGS="$COV_RECOMPUTE"`)                         failing tests = 1
+recompute_one drops LNK_LINE_ADDED / LNK_RUN_WSGS                                    failing tests = 1
+host by first adder (`h <- hosts[1]`)                                                failing tests = 1

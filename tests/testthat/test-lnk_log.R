@@ -836,6 +836,23 @@ test_that(".lnk_log_recompute_finish sets date_end and species", {
   expect_match(upd, "WHERE recompute_id = 'rid-1'")
 })
 
+test_that(".lnk_log_recompute_finish writes a note in the same UPDATE as date_end (link#546)", {
+  cfg <- lnk_config("default")
+  sql <- capture_write(
+    .lnk_log_recompute_finish(fake_conn(), cfg, "rid-1", "BT",
+                              notes = "link#386 guard(override): x \u2014 link#546: y"))
+  upd <- grep("UPDATE .*\\.log_recompute SET", sql, value = TRUE)
+  expect_length(upd, 1L)
+  expect_match(upd, "date_end = now\\(\\)")
+  expect_match(upd, "notes = concat_ws\\('; ', notes, 'link#386 guard\\(override\\)")
+  # No note leaves the row's notes untouched: concat_ws over NULLs is '', not NULL.
+  for (n in list(NA_character_, "", "  ")) {
+    sql <- capture_write(.lnk_log_recompute_finish(fake_conn(), cfg, "rid-1", "BT",
+                                                   notes = n))
+    expect_no_match(grep("UPDATE", sql, value = TRUE), "notes")
+  }
+})
+
 test_that(".lnk_log_recompute_fail appends notes and never sets date_end", {
   # Three-state signal, same as the modelling log: date_end set -> success;
   # NULL + notes -> it ran and errored; NULL + no notes -> the process died.

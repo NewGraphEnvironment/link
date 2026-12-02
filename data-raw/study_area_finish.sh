@@ -348,10 +348,14 @@ run_expected_from_log() {
 # (named), but kept out of the recompute until --wsgs= names them, which is
 # the operator's word that they were. Returns 1, saying why, when the log
 # cannot be read, when either file is not this run's (fatal only without
-# --wsgs=), or when the set is empty. Prints only; never exits.
+# --wsgs=), or when the set is empty. Prints only; never exits. RO_RUN_ALL is
+# every group the run is known to have (log rows, run_wsgs.tsv and the
+# expected set): the run's groups a line-rule group's narrow check reads
+# (link#546), whichever form.
 run_expected_recompute_only() {
   local wsgs="${1:-}" logged file from_file="" rc=0 left state
   RO_EXCLUDED=""
+  RO_RUN_ALL=""
   logged=$(run_expected_from_log) || { echo "FATAL: could not read $SCHEMA.log"; return 1; }
   file="$LOG_DIR/${RUN_UID%-*}_run_wsgs.tsv"
   from_file=$(run_expected_from_file "$file") || rc=$?
@@ -387,6 +391,7 @@ run_expected_recompute_only() {
   [ -n "$RO_EXPECT" ] || {
     echo "FATAL: no group recorded for run_uid $RUN_UID, and no --wsgs=: nothing to recompute"
     return 1; }
+  RO_RUN_ALL=$(.hosts_union "$logged" "$from_file" "$RO_EXPECT")
   [ -z "$wsgs" ] || return 0
   state="$LOG_DIR/${RUN_UID%-*}_consolidate_state.tsv"
   rc=0
@@ -400,6 +405,7 @@ run_expected_recompute_only() {
   # A union: a failed host can have finished a group outside its bucket,
   # which neither the log nor run_wsgs.tsv then names.
   RO_EXPECT=$(.hosts_union "$RO_EXPECT" "$RO_EXCLUDED")
+  RO_RUN_ALL=$(.hosts_union "$RO_RUN_ALL" "$RO_EXCLUDED")
   [ -z "$RO_EXCLUDED" ] || {
     echo "  WARN: the run did not consolidate these from their host (failed, or never finished);"
     echo "        kept out of the recompute until settled per its kept_hosts.tsv and named"
@@ -529,7 +535,10 @@ run_finish() {
   # groups outside the run that read them and may be recomputed now (link#274,
   # recompute_readers in study_area_recompute.sh). ALL_WSGS is the recompute
   # set everywhere the pool, the scheduler's final set and the judge read it.
-  CMP_WSGS="$COV_RECOMPUTE"
+  # A group the line rule added to a closure run (link#546) is recomputed but
+  # left out of the compare: its access can read groups outside the run, so its
+  # mapping codes are no parity claim.
+  CMP_WSGS=$(.hosts_minus "$COV_RECOMPUTE" "${LINE_ADDED:-}")
   echo "=== groups outside the run that read it ($SCHEMA) ==="
   recompute_readers
   ALL_WSGS=$(.hosts_union "$COV_RECOMPUTE" "$READERS_RECOMPUTE")
@@ -820,9 +829,16 @@ run_finish_compare() {
 run_calibrate_hint() {
   [ -n "${PHASES_TSV:-}" ] && [ -s "$PHASES_TSV" ] || return 0
   awk -F'\t' '$2 == "model" { found = 1 } END { exit !found }' "$PHASES_TSV" || return 0
-  echo "  learn host speeds from this run's legs (a plan packed on --minutes-schema):"
-  echo "    Rscript data-raw/host_speeds_calibrate.R --plan=<study_area_buckets.R --plan-out> \\"
-  echo "      --phases=$PHASES_TSV [--skip=<name>:<reason>] [--dry-run]"
+  # The line rule's groups (link#546) joined the hosts' lists after the packer
+  # planned them, so the calibrator refuses the run: say so, not the command.
+  if [ -n "${LINE_ADDED:-}" ]; then
+    echo "  host speeds: not learned from this run (it added $LINE_ADDED by the line"
+    echo "  rule, which the packer's plan never weighed; link#546)"
+  else
+    echo "  learn host speeds from this run's legs (a plan packed on --minutes-schema):"
+    echo "    Rscript data-raw/host_speeds_calibrate.R --plan=<study_area_buckets.R --plan-out> \\"
+    echo "      --phases=$PHASES_TSV [--skip=<name>:<reason>] [--dry-run]"
+  fi
   # The pre-run gate bounds its picks on these minutes (link#450), so a new database
   # or a new bundle gets a real gate without a copied log. Commit the file it writes.
   echo "  record this run's build minutes for the pre-run gate (then commit the file):"
@@ -902,6 +918,25 @@ run_readers_report() {
   fi
 }
 
+# run_unchecked_report: the recomputed groups whose post-condition was
+# overridden, by what each recompute recorded (`downstream check override`, its
+# note in log_recompute.notes), not by membership in line_added.tsv: an added
+# group whose check passed is checked (link#546). An operator's
+# LNK_GUARD_DOWNSTREAM_NOTE overrides every group; the line rule's reason
+# only the added ones. Never fatal: it only adds a line to the report. Read
+# from <TS>_recompute.log, every job's log concatenated: the per-job
+# directory is deleted once the recompute passes, before this report.
+run_unchecked_report() {
+  local unchecked
+  [ -n "${RECOMPUTE_LOG:-}" ] && [ -f "$RECOMPUTE_LOG" ] || return 0
+  unchecked=$(LC_ALL=C sed -nE \
+      's/.*\[wsg_recompute_one\] ([A-Z]{4}) downstream check override in .*/\1/p' "$RECOMPUTE_LOG" 2>/dev/null \
+    | .hosts_csv) || unchecked=""
+  [ -n "$unchecked" ] || return 0
+  echo "  recomputed unchecked (post-condition overridden; reason in $SCHEMA.log_recompute.notes): $unchecked"
+  [ -z "${LINE_ADDED:-}" ] || echo "    of the groups the line rule added (link#546): $(.hosts_inter "$unchecked" "$LINE_ADDED")"
+}
+
 run_finish_report() {
   echo "=== summary ==="
   # Before the INCOMPLETE branch below, which exits (link#375).
@@ -911,6 +946,7 @@ run_finish_report() {
   echo "  run WSGs:        ${RUN_WSGS:-<none>}"
   echo "  recomputed WSGs: ${ALL_WSGS:-<none>}"
   [ -z "${READERS_RECOMPUTE:-}" ] || echo "    of them outside the run (readers of it): $READERS_RECOMPUTE"
+  run_unchecked_report
   # Before the INCOMPLETE branch, which exits; a group can stall past the
   # sampler's threshold and still finish (link#487).
   run_stalls
@@ -1085,6 +1121,12 @@ run_finish_report() {
       echo "  Re-run just those, no full run needed:"
       echo "    LNK_RUN_UID=$RUN_UID ${RUN_LABEL:+LNK_RUN_LABEL=$RUN_LABEL }LNK_SCHEMA=$SCHEMA \\"
       echo "      LNK_LOAD=loadall Rscript data-raw/wsg_recompute_one.R <WSG> $CONFIG"
+      # Run bare, an added group takes the full check; --recompute-only reads
+      # line_added.tsv and gives it the narrow one (link#546).
+      [ -z "${LINE_ADDED:-}" ] || {
+        echo "  except a group the line rule added ($LINE_ADDED): recompute it with the run:"
+        echo "    bash data-raw/study_area_run.sh --recompute-only --run-uid=$RUN_UID \\"
+        echo "      --config=$CONFIG --schema=$SCHEMA${RUN_LABEL:+ --run-label=$RUN_LABEL} --wsgs=<WSG,...>"; }
     fi
     exit 1
   fi

@@ -464,6 +464,7 @@ DECLARE
   n_unset  int  := 0;
   n_stale  int  := 0;
   n_lift   int;
+  n_unchk  int;
   n_ev     int;
   n_evthr  int;
   v_sp     text;
@@ -782,6 +783,29 @@ BEGIN
         'run %: % segment(s) of groups outside the run, recomputed because they read it, were lifted after the habitat gate had blanked them (%). Their habitat stays missing until each is re-modelled (under this run_uid with LNK_HABITAT_GATE=0, then --recompute-only).',
         v_run, n_lift, bad;
     END IF;
+  END IF;
+
+  -- Recomputed unchecked (link#546). A run group whose newest finished
+  -- recompute of the run carries `guard(override)` in its notes was
+  -- recomputed without its downstream check passing: a group a closure run
+  -- added by the line rule whose check refused only on groups outside it, or
+  -- any group under an operator's LNK_GUARD_DOWNSTREAM_NOTE. A NOTE, never a
+  -- FAIL: the override is the recorded decision, and the reason is in the row.
+  EXECUTE format(
+    $q$SELECT count(*), coalesce(string_agg(watershed_group_code, ', '
+                                              ORDER BY watershed_group_code), '')
+         FROM (SELECT DISTINCT ON (watershed_group_code)
+                      watershed_group_code, notes
+                 FROM %I.log_recompute
+                WHERE run_uid = $1 AND date_end IS NOT NULL
+                ORDER BY watershed_group_code, date_start DESC) r
+        WHERE notes LIKE '%%guard(override)%%'
+          AND watershed_group_code IN (SELECT watershed_group_code FROM %I.log
+                                        WHERE run_uid = $1)$q$,
+    v_sch, v_sch) INTO n_unchk, bad USING v_run;
+  IF n_unchk > 0 THEN
+    RAISE NOTICE 'NOTE: % group(s) recomputed unchecked, the post-condition overridden (reason in %.log_recompute.notes; link#546): %',
+      n_unchk, v_sch, bad;
   END IF;
 
   -- What each lift rests on (link#434). For each run group whose newest

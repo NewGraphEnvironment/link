@@ -1625,16 +1625,28 @@ lnk_log_read <- function(conn, cfg, aoi = NULL, latest = TRUE,
 
 
 #' Close a recompute-log row on success. Soft.
+#'
+#' `notes` (the post-condition's `guard(override)` note, link#546) is appended
+#' in the same `UPDATE` that sets `date_end`, so the row never reads "ran and
+#' errored" (notes without `date_end`) between two writes. Left out, the
+#' row's notes are untouched.
 #' @noRd
 .lnk_log_recompute_finish <- function(conn, cfg, recompute_id,
                                       species = character(0),
-                                      habitat_gate = NULL) {
+                                      habitat_gate = NULL,
+                                      notes = NA_character_) {
   ok <- tryCatch({
     schema <- .lnk_table_names(cfg)$schema
+    set_notes <- if (length(notes) == 1L && !is.na(notes) && nzchar(trimws(notes))) {
+      sprintf(", notes = concat_ws('; ', notes, %s)",
+              DBI::dbQuoteLiteral(conn, notes))
+    } else {
+      ""
+    }
     .lnk_db_execute(conn, sprintf(
-      "UPDATE %s.log_recompute SET date_end = now(), species = %s
+      "UPDATE %s.log_recompute SET date_end = now(), species = %s%s
         WHERE recompute_id = %s",
-      schema, .lnk_log_arr(conn, species),
+      schema, .lnk_log_arr(conn, species), set_notes,
       DBI::dbQuoteLiteral(conn, recompute_id)))
     TRUE
   }, error = function(e) {

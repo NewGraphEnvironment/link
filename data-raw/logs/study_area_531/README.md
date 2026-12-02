@@ -2,6 +2,8 @@
 
 Evidence for backlog move 19: #527 (the recompute and the compare), #522 (closure runs and the line rule), #525 (working schemas).
 
+Closure mode now adds the groups one level of the line rule names (#546): `../closure_line_546/`.
+
 ## #527's recompute failures (Phase 1)
 
 `line_deps_527.R` lists, for each of the 14 groups whose recompute exited 1, the modelled groups (`default`, 241) its downstream walk reads under the line rule (`.lnk_wsg_line_deps()`, FWA only), and those outside the 14. Output: `line_deps_527.csv`.

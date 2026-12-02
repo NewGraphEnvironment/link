@@ -2437,9 +2437,29 @@ the run holding no barrier rows, groups outside the run holding a blocking dam n
 barrier (a held group built before a CABD change), and downstream groups with no FWA streams. The
 driver refuses naming them, unless `LNK_GUARD_DOWNSTREAM_NOTE` gives the reason the
 post-condition would accept. It costs about half a second a group (7 s for #527's 14); a run
-holding every modelled group checks only that every group has FWA streams. Closure mode does not add those groups: from FINA, from PARS + BULK and from
-#527's groups the line rule applied transitively reaches 192 to 196 of 241 groups
-(`data-raw/logs/study_area_531/closure_line_rule.csv`), so the closure's own half is #546. Since
+holding every modelled group checks only that every group has FWA streams.
+
+**Closure mode adds one level of the line rule (link#546).** Applied transitively the line rule
+reaches 192 to 196 of 241 groups from FINA, from PARS + BULK and from #527's groups
+(`data-raw/logs/study_area_531/closure_line_rule.csv`), so a closure cannot hold everything its
+recomputes read. Closure mode models one level of it instead: after the buckets resolve, and
+under `--preflight-only`, `study_area_wsgs.R --line-added` (`.lnk_wsg_line_added()`) names, for
+each closure group, the modelled groups its line rule names that the run leaves out and the schema
+holds no barrier rows for (FINA's closure of 5 adds 17, PARS + BULK's 9 adds 18, #527's 35 adds 44,
+into an empty schema). Each goes to one host's bucket, the one with the fewest groups among the
+hosts whose closures name it, appears in the decisions block, and is listed in
+`<TS>_line_added.tsv` before any spend. `lines_check` does not check the added groups. Their own
+recomputes can read groups outside the run (BELA's reads ATNA; KITL, added to a TSAY run, reads
+only TSAY under the line rule), so `wsg_recompute_one.R` checks an added
+group narrowly (`.lnk_wsg_check_added()`, from `LNK_LINE_ADDED` and `LNK_RUN_WSGS`): a refusal
+naming a group of the run itself fails it, and one naming only outside groups is recorded as an
+override, its `guard(override)` note written in the same `UPDATE` as `date_end`. The summary names
+the groups recomputed unchecked (from `<TS>_recompute.log`), `study_area_verify.sql` adds a NOTE
+for them, and the compare leaves the added groups out. `--recompute-only` reads
+`<TS>_line_added.tsv` with or without `--wsgs=`. Exact mode adds nothing: its lists are the
+operator's, and `lines_check` refuses one that leaves a group out. Proved on NECL, whose closure
+run adds BELA (BELA reads ATNA): main refuses it before spend, the branch runs it with no written
+reason, NECL's check passes and BELA's is recorded (`data-raw/logs/closure_line_546/`). Since
 0.93.0, then, the closure decides whether the recompute's post-condition passes; before it, it
 was only a speed knob.
 
@@ -3543,7 +3563,10 @@ run's recompute ran, it ran without the kept groups: recompute each one and
 each run group that reads it (`wsg_recompute_one.R`): the `wsg` of each row of
 `<TS>_recompute_deps.tsv` whose `dep` is a kept group, which is wider than
 "upstream of it", because a group reads every line on its path whole
-(link#374); without that file, every group of the run. If it did not run (no
+(link#374); without that file, every group of the run. A group the line rule
+added (`<TS>_line_added.tsv`) is recomputed with
+`--recompute-only --wsgs=`, which gives it its narrow check, never with a bare
+`wsg_recompute_one.R`, which gives it the full one (link#546). If it did not run (no
 run group had rows from this run), recompute every group of the run; the
 banner says which. A host whose consolidate recorded no outcome keeps its
 groups `in_flight` and out of the recompute (link#369): check what reached the
@@ -3714,7 +3737,9 @@ the run takes them with `study_area_run.sh --buckets-exact`
 (`study_area_wsgs.R --exact`: no closure expansion, the species filter only,
 order kept). In exact mode an overlap between hosts' lists is fatal, the
 banner says `buckets: exact`, and `<TS>_run_wsgs.tsv` carries
-`bucket_mode`. Keep component atoms when fewer guard warnings at open matter
+`bucket_mode`. Closure mode also adds the groups one level of the line rule
+names for the closure groups, each to one host (link#546, §8c); exact mode
+adds none, so an exact list must hold them or run into a schema that does. Keep component atoms when fewer guard warnings at open matter
 more than minutes; at four hosts the two atoms tie on this run's minutes, and
 group atoms pay from five hosts on. Two cautions from the test: a build is
 byte-identical on one host and differs by up to 3.7e-9 m across architectures, so
@@ -3761,7 +3786,10 @@ a run. A worker gets a learned speed only under a name passed in
 calibrator refuse anything with `@`, `:`, `/`, a dot or an address shape. Give
 an alias, never an ssh target.
 
-**After a run.** The summary prints the command, and the operator runs it:
+**After a run.** The summary prints the command, and the operator runs it
+(not after a closure run that added groups by the line rule: the packer never
+weighed them, so the summary says so and the calibrator refuses the run,
+link#546):
 
 ```
 Rscript data-raw/host_speeds_calibrate.R --plan=<the packer's --plan-out> \
