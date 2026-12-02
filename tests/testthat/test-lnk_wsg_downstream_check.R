@@ -601,6 +601,14 @@ test_that(".lnk_wsg_line_added drops unmodelled and held groups", {
   expect_identical(r$wsg, "E")
 })
 
+test_that(".lnk_wsg_line_added keeps held groups under keep_held", {
+  line_added_mocks(environment(), modelled = c("A", "E", "F", "G"), held = "F")
+  deps <- fake_deps(list(A = c("E", "F", "Z")))
+  r <- .lnk_wsg_line_added(fake_conn(), lnk_config("default"), list(),
+                           list("A"), keep_held = TRUE, deps = deps)
+  expect_identical(r$wsg, c("E", "F"))
+})
+
 test_that(".lnk_wsg_line_added adds nothing to a closure the line rule closes", {
   # The KITL / TSAY shape: each reads only the other.
   line_added_mocks(environment(), modelled = c("KITL", "TSAY", "X"))
@@ -696,7 +704,8 @@ test_that("the variants base checks in warn mode, adds one level over the focal 
   body <- x[b:(b + which(x[-seq_len(b)] == "}")[1])]
   added <- grep(".lnk_wsg_line_added(conn, cfg_base, loaded, list(closure),", body, fixed = TRUE)
   expect_length(added, 1L)
-  expect_match(body[added + 1L], "from = focal)$wsg", fixed = TRUE)
+  # keep_held: a resumed base re-models a held group not built at HEAD.
+  expect_match(body[added + 1L], "from = focal, keep_held = TRUE)$wsg", fixed = TRUE)
   expect_length(grep('writeLines(added, file.path(dir_out, "line_added.txt"))', body, fixed = TRUE), 1L)
   loop <- grep("  for (w in c(closure, added)) {", body, fixed = TRUE)
   expect_length(loop, 1L)

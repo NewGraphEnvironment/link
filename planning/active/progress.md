@@ -66,3 +66,7 @@ mandate; the merge stays with me.
 ## Review, 2026-12-02 (stopped on budget)
 - `/code-check branch` round 1 (diff without logs and planning): Clean, with a partial checklist read (the reviewer read one mechanism in full and the rest by index line).
 - Rounds 2 and 3 were not run: the session's USD budget would not cover them. No `review-verdict.md`, so the PR is not opened. Next session: rounds 2 and 3, the verdict, `/planning-archive`, `/gh-pr-push`; the last lint diff showed only continuation-indentation lints in the house style and lints that predate the branch.
+
+## Review resumed, 2026-12-02 (finishing session)
+- Lint against `origin/main` (`7e254fd8`): only the classes main carries (17 continuation-indentation, 4 object-usage on `load_all()` internals and testthat helpers); validation box ticked.
+- `/code-check branch` round 2 (`review-round2.md`): 3 findings, all fixed. The variants base's line-rule groups skipped its resume test (a held group from another commit was read stale, and `line_added.txt` was overwritten empty): `.lnk_wsg_line_added(keep_held =)`, which the base sets; a test and a mutation that goes red. The `.lnk_wsg_check_added()` roxygen claimed `.lnk_wsg_run_unread()`'s rule, which differs on run-group dams: reworded. CLAUDE.md cited `pick.csv` for BELA's override: re-pointed to `log_recompute.tsv`.

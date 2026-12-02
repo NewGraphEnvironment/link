@@ -797,7 +797,8 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 #' lacks them could not pass. This names them: for each group in `from` (by
 #' default every group of every closure), the modelled groups its line rule
 #' names, less every group of the run and less those the schema already holds
-#' barrier rows for (held groups pass the check as they stand).
+#' barrier rows for (held groups pass the check as they stand) unless
+#' `keep_held` is set.
 #'
 #' One level is enough for every closure group's post-condition: dams are read
 #' only on a group's own drainage path among modelled groups, which lies
@@ -812,12 +813,17 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 #'   order (the dispatcher first).
 #' @param from The groups whose line rules are read; `NULL` for every group of
 #'   every closure.
+#' @param keep_held Keep groups the schema already holds barrier rows for.
+#'   The variants base sets it, so a resumed base re-models a held group whose
+#'   build is not from this commit with a clean tree, as it does every other
+#'   base group (its resume test), rather than reading stale barriers.
 #' @param deps The line-rule lookup, `function(conn, aoi)`, for tests.
 #' @return A data frame: `wsg`, `added_by` (the first group, in host then
 #'   closure order, whose line rule named it) and `host_index` (0-based, in
 #'   `closures` order), one row per added group, sorted by `wsg`.
 #' @noRd
 .lnk_wsg_line_added <- function(conn, cfg, loaded, closures, from = NULL,
+                                keep_held = FALSE,
                                 deps = .lnk_wsg_line_deps) {
   none <- data.frame(wsg = character(0), added_by = character(0),
                      host_index = integer(0))
@@ -840,8 +846,10 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
   }
   if (length(rows) == 0L) return(none)
   cand <- do.call(rbind, rows)
-  cand <- cand[cand$wsg %in% .lnk_wsg_unheld(conn, cfg, unique(cand$wsg)), ,
-               drop = FALSE]
+  if (!isTRUE(keep_held)) {
+    cand <- cand[cand$wsg %in% .lnk_wsg_unheld(conn, cfg, unique(cand$wsg)), ,
+                 drop = FALSE]
+  }
   if (nrow(cand) == 0L) return(none)
   size <- lengths(closures)
   wsg <- sort(unique(cand$wsg), method = "radix")
@@ -866,8 +874,10 @@ lnk_wsg_downstream_check <- function(conn, aoi, cfg, loaded,
 #' check reads groups outside the run by construction. So the check runs in
 #' warn mode and refuses only what names a group of the run itself (one that
 #' holds no barrier rows, has no FWA streams, or holds an unmodelled dam: a
-#' run group the run's build or consolidate lost), the same rule as
-#' `.lnk_wsg_run_unread()`. A refusal naming only groups outside the run is
+#' run group the run's build or consolidate lost). Unlike
+#' `.lnk_wsg_run_unread()`, which runs before the build and so leaves out a
+#' run group's dams (the run will persist them), this runs after it, so a run
+#' group's unpersisted dam refuses too. A refusal naming only groups outside the run is
 #' recorded as an override whose reason names link#546 and those groups, so
 #' the recompute's log row says the group was recomputed unchecked.
 #'

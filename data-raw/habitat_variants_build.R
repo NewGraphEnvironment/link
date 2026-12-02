@@ -740,10 +740,12 @@ run_base <- function() {
   # focal group holds no barrier rows here (link#386). The outlet closure
   # leaves those out, so one level of the line rule over the focal groups is
   # modelled after the closure (link#546; the owner's choice at #551's gate:
-  # over the focal groups only, since variants read only them). Held groups
-  # (any barrier rows in the schema) are not re-modelled.
+  # over the focal groups only, since variants read only them). Groups the
+  # schema already holds are kept (keep_held), so the resume test below
+  # decides them as it does every closure group: one built at another commit
+  # or from a dirty tree is re-modelled, not read stale by the re-settle.
   added <- .lnk_wsg_line_added(conn, cfg_base, loaded, list(closure),
-                               from = focal)$wsg
+                               from = focal, keep_held = TRUE)$wsg
   say("base: %s, %d WSGs (focal %s)%s into %s", cfg_base$name,
       length(closure), paste(focal, collapse = ","),
       if (length(added)) sprintf(", plus %d the line rule adds (%s)",
