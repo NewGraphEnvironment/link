@@ -15,8 +15,7 @@
 # closure groups (link#546, line_added below). Those are in the run, so the
 # other groups' checks may read them, and are not checked themselves: their
 # own recomputes can read groups outside the run, and take a narrow check
-# (recorded unchecked when it refuses on those). So a closure run into an
-# empty schema passes here on a database holding every modelled group's FWA.
+# (recorded unchecked when it refuses on those).
 lines_check() {
   # $1 = every group the run models, comma joined (added groups included)
   # $2 = the groups of $1 the line rule added (link#546), comma joined; may be empty
@@ -63,7 +62,7 @@ line_added() {
 
 # line_added_write <path> <rows>: the added groups (link#546) as
 # run_uid, wsg, added_by, host, written before any spend, so --recompute-only
-# knows which groups it recomputes unchecked. Rows are line_added's TSV with
+# knows which groups take the narrow check. Rows are line_added's TSV with
 # host_index mapped to a host key by line_added_host. Temp file and move, as
 # run_wsgs_write does.
 line_added_write() {

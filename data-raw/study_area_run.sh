@@ -1017,7 +1017,7 @@ if [ "$RECOMPUTE_ONLY" = "1" ]; then
   # The groups the run added by the line rule (link#546), whichever form:
   # each is recomputed under its narrow check, which needs the run's groups.
   # A file that is not this run's refuses: without it an added group's
-  # recompute would run the full check and fail.
+  # recompute would run the full check, which can refuse it.
   LA_FILE="$LOG_DIR/${RUN_UID%-*}_line_added.tsv"
   la_rc=0
   LINE_ADDED=$(line_added_from_file "$LA_FILE") || la_rc=$?
