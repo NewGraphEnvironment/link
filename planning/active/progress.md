@@ -53,3 +53,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Build, 2026-12-02 (headless resume)
+
+- Owner's answers read from #561's body (plan gate, 2026-12-02): decision 1 batch 40 in move 28; decision 2 file a tiles PUBLISH issue on the publish track
+- Step 5: re-list found #564 new since the report (left for the next pass); no frozen issue closed; PR #562 still open
+- Wrote the draft into `planning/backlog.md`; coverage: all 49 frozen issues placed
+- Step 6: scan clean on the file, the umbrella body and the tiles issue body
+- Step 7: filed #565 (move 30's umbrella) and #566 (tiles PUBLISH, `track:publish`, `track:wedzin-webmap`); edited #552 (title, batch 40), #502 and #551 (dependents lines); tick check clean on a copy; lanes print only the named pairs (17–30, 27–30) besides existing ones; models in rubric

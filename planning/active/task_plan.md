@@ -8,7 +8,10 @@ Sweep: 1 moves, 2 batches, 0 closures, 49/49 placed
 
 ## Decided at the gate
 
-Nothing yet: parked without a plan gate in this pane, for the coordinator's plan gate, which puts this report to the owner. The Plan review ran before the baseline (`review-plan.md`); what it changed is folded in below. Two choices are under `## Open decisions`.
+The owner answered both open decisions at the plan gate, 2026-12-02 (issue #561's body, "Answered at the plan gate, 2026-12-02"); their yes to the report is the go. The Plan review ran before the baseline (`review-plan.md`); what it changed is folded in below.
+
+1. **#557's place:** batch 40 inside move 28, as drafted, so one gate settles both tables.
+2. **Publishing #335's tiles:** file one issue for it on the publish track at step 7 and name it on the tracks line.
 
 ## The report
 
@@ -97,18 +100,13 @@ Backlog move 30 in `planning/backlog.md`. Run `/planning-init <this issue>`: one
 
 public repo: the file and the umbrella body will be scanned before writing.
 
-## Open decisions
-
-1. **#557's place.** Recommended: batch 40 inside move 28, as drafted, so one gate settles both tables. Alternative: a move 31 of its own, waiting on move 28 (and move 29 then waits on 31, since both edit `config.yaml` and `RUNBOOK.md`); smaller PRs, two gates.
-2. **Publishing #335's tiles.** PR #559 owes a PUBLISH of the tiles on the operator's word, and #335 is closed, so no open issue tracks it (#548 covers only the public read). Recommended: file one issue for it on the publish track at step 7 and name it on the tracks line. Alternative: leave it on `CLAUDE.md`'s #335 status, carried by the next PUBLISH.
-
 ## Build phases (after the owner's go)
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to `$GD/backlog_frozen.txt` when that file is absent
-- [ ] If PR #562 (move 27) has merged: `git merge origin/main`, keeping move 27's tick (its row is not one this pass edits)
-- [ ] `/backlog-sweep` step 5 (re-list; the draft in `findings.md` with the go's and the open decisions' changes; coverage check), then step 6 (the scan; one umbrella draft, or two with a move 31)
-- [ ] Step 7: file move 30's umbrella with the `umbrella` label (and move 31's, or the tiles issue, if the owner chose them); write its number into the Moves table and batch 39; edit #552, #502 and #551 as above; no closure comments (none agreed)
-- [ ] Step 7's tick check on a copy, `lanes` again (a clash the report did not name goes to the owner), and the model check
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to `$GD/backlog_frozen.txt` when that file is absent
+- [x] (PR #562 still open at the build, 2026-12-02 15:49 UTC: no merge) If PR #562 (move 27) has merged: `git merge origin/main`, keeping move 27's tick (its row is not one this pass edits)
+- [x] `/backlog-sweep` step 5 (re-list; the draft in `findings.md` with the go's and the open decisions' changes; coverage check), then step 6 (the scan; one umbrella draft, or two with a move 31)
+- [x] Step 7: file move 30's umbrella with the `umbrella` label (and move 31's, or the tiles issue, if the owner chose them); write its number into the Moves table and batch 39; edit #552, #502 and #551 as above; no closure comments (none agreed)
+- [x] Step 7's tick check on a copy, `lanes` again (a clash the report did not name goes to the owner), and the model check
 - [ ] `/code-check` on the diff to `planning/backlog.md`, before step 8 deletes the frozen set
 - [ ] Step 8 on this branch, never the default branch
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #561` outside any code span
