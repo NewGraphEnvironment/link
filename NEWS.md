@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.102.0
 
 - **A closure run models the groups its recompute's downstream check reads** ([#546](https://github.com/NewGraphEnvironment/link/issues/546), backlog move 27, [#551](https://github.com/NewGraphEnvironment/link/issues/551)).
   - **One level of the line rule is added.** After the buckets resolve, and under `--preflight-only`, `study_area_run.sh` names for each closure group the modelled groups its line rule names that the run leaves out and the schema holds no barrier rows for (`study_area_wsgs.R --line-added`). Each goes to the host with the fewest groups among those whose closures name it, is shown in the decisions block, and is listed in `<TS>_line_added.tsv` before any spend. Into an empty schema FINA's closure of 5 adds 17, PARS + BULK's 9 adds 18, #527's 35 adds 44. Exact mode adds nothing.
@@ -6,6 +6,7 @@
   - **The variants base checks in warn mode** before modelling each group and adds one level over its focal groups, held or not, so a resumed base re-models any of them not built at this commit with a clean tree; the error-mode check after the focal re-settle stays.
   - **Proved on NECL**, whose closure adds BELA: `main` refuses it before spend; this release runs it with no written reason, NECL's check passes and BELA's override is recorded; the verify passes with its NOTE naming BELA (`data-raw/logs/closure_line_546/`). No output token moves.
   - **Owed:** the pre-run gate before the next provincial run (`R/` and the drivers changed); drop `zz551_closure` on m4.
+- **Carries the 2026-12-02 csv-sync** (`smnorris/bcfishpass@7bafb95`): in both the `default` and `bcfishpass` bundles, a waterfalls row in `overrides/cabd_additions.csv` (Burt 2011) and two SANJ rows in `overrides/user_modelled_crossing_fixes.csv` (a mapping error found on a field visit), with the bundles' `config.yaml` checksums, so `config_hash` moves for the `default` family and `bcfishpass`.
 
 # link 0.101.1
 
