@@ -134,6 +134,20 @@ test_that("the calibrator refuses what it cannot compare", {
   expect_match(paste(r$out, collapse = "\n"), "no finished model rows")
 })
 
+test_that("a closure run that added groups by the line rule is not calibrated (link#546)", {
+  w <- cal_world()
+  la <- file.path(w$dir, "20261101_000000_line_added.tsv")
+  # A header alone: nothing was added, so the run calibrates as before.
+  writeLines("run_uid\twsg\tadded_by\thost", la)
+  expect_equal(cal_run(w, "--dry-run")$status, 0L)
+  # One added group: its modelling sits in a leg the plan never weighed.
+  writeLines(c("run_uid\twsg\tadded_by\thost",
+               sprintf("%s\tE\tA\tdispatcher", cal_uid)), la)
+  r <- cal_run(w, "--dry-run")
+  expect_false(r$status == 0L)
+  expect_match(paste(r$out, collapse = "\n"), "added 1 group(s) by the line rule", fixed = TRUE)
+})
+
 test_that("an unnamed worker's leg is recorded but never learned", {
   w <- cal_world()
   p <- readLines(w$plan)

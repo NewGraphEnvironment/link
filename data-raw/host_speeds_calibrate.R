@@ -114,6 +114,19 @@ account <- ph[ph$phase == "account" & nzchar(ph$host), ]
 account <- account[order(account$host, account$end_utc, decreasing = TRUE), ]
 account <- account[!duplicated(account$host), ]
 
+# A closure run adds the groups the line rule names (link#546) to the hosts'
+# lists after the packer wrote its plan, so the legs hold modelling the plan
+# never weighed: such a run is not calibrated.
+la_path <- file.path(run_dir, paste0(ts, "_line_added.tsv"))
+if (file.exists(la_path)) {
+  la <- read_tsv(la_path, "line_added")
+  if (nrow(la)) {
+    stop(sprintf(paste0("the run added %d group(s) by the line rule (%s, link#546) that the ",
+                        "plan did not pack: its legs cannot be projected from the plan"),
+                 nrow(la), la_path), call. = FALSE)
+  }
+}
+
 rw <- read_tsv(file.path(run_dir, paste0(ts, "_run_wsgs.tsv")), "run_wsgs")
 need_cols(rw, c("wsg", "host", "skip", "run_uid"), "run_wsgs")
 if (!all(rw$run_uid == run_uid)) stop("run_wsgs names another run_uid", call. = FALSE)

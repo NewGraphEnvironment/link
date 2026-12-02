@@ -1099,6 +1099,29 @@ test_that("the summary prints the host-speed calibration command after a modelle
   expect_match(r$out, "END")
 })
 
+test_that("the summary does not offer calibration after a run that added line-rule groups (link#546)", {
+  skip_if_no_finish_lib()
+  d <- withr::local_tempdir()
+  ph <- file.path(d, "T0_phases.tsv")
+  writeLines(c("run_uid\tphase\thost\tstart_utc\tend_utc\tminutes\tgroups\tstatus",
+               sprintf("%s\tmodel\tdispatcher\t2026-11-01T01:00:00Z\t2026-11-01T02:00:00Z\t60.0\t3\tok",
+                       finish_uid)), ph)
+  script <- file.path(d, "hint.sh")
+  writeLines(c("set -euo pipefail",
+               sprintf("source %s", shQuote(finish_hosts_lib())),
+               sprintf("source %s", shQuote(finish_lib())),
+               sprintf("PHASES_TSV=%s", shQuote(ph)),
+               "SCHEMA=fresh_x", sprintf("RUN_UID=%s", finish_uid), "LINE_ADDED=BELA",
+               "run_calibrate_hint", "echo END"), script)
+  out <- paste(suppressWarnings(system2(hosts_bash(), script, stdout = TRUE, stderr = TRUE)),
+               collapse = "\n")
+  expect_false(grepl("host_speeds_calibrate.R --plan=", out, fixed = TRUE))
+  expect_match(out, "host speeds: not learned from this run (it added BELA", fixed = TRUE)
+  # The gate's build minutes are still recorded.
+  expect_match(out, "build_minutes_append.R --schema=fresh_x", fixed = TRUE)
+  expect_match(out, "END")
+})
+
 test_that("the summary prints the export commands after a modelled run (#465)", {
   skip_if_no_finish_lib()
   d <- withr::local_tempdir()

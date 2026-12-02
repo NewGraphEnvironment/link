@@ -3563,7 +3563,10 @@ run's recompute ran, it ran without the kept groups: recompute each one and
 each run group that reads it (`wsg_recompute_one.R`): the `wsg` of each row of
 `<TS>_recompute_deps.tsv` whose `dep` is a kept group, which is wider than
 "upstream of it", because a group reads every line on its path whole
-(link#374); without that file, every group of the run. If it did not run (no
+(link#374); without that file, every group of the run. A group the line rule
+added (`<TS>_line_added.tsv`) is recomputed with
+`--recompute-only --wsgs=`, never a bare `wsg_recompute_one.R`, whose full
+check refuses it by construction (link#546). If it did not run (no
 run group had rows from this run), recompute every group of the run; the
 banner says which. A host whose consolidate recorded no outcome keeps its
 groups `in_flight` and out of the recompute (link#369): check what reached the
@@ -3783,7 +3786,10 @@ a run. A worker gets a learned speed only under a name passed in
 calibrator refuse anything with `@`, `:`, `/`, a dot or an address shape. Give
 an alias, never an ssh target.
 
-**After a run.** The summary prints the command, and the operator runs it:
+**After a run.** The summary prints the command, and the operator runs it
+(not after a closure run that added groups by the line rule: the packer never
+weighed them, so the summary says so and the calibrator refuses the run,
+link#546):
 
 ```
 Rscript data-raw/host_speeds_calibrate.R --plan=<the packer's --plan-out> \
