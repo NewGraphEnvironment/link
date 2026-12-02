@@ -28,3 +28,7 @@ Backlog move 30 in `planning/backlog.md`. Run `/planning-init <this issue>`: one
 
 | Error | Resolution |
 |-------|------------|
+
+## Measured (2026-12-02)
+
+Baseline 3,241 and 3,004 words (FLAG). After: study_area_run 2,497, accessible_km_divergence 1,782 (OK). Deleted from accessible_km_divergence: Narrowed hypotheses, Next steps, Session log, the raw-versus-minimal note (misdiagnosis ROOT CAUSE corrects), TL;DR restatements; H1/H3 folded into Ruled OUT #5, FINA-only noted in #4. study_area_run: restated closure rule, #347/#348 lessons (in steps 4, 5, 7), run subsections cut to what table rows lack. All cited titles still resolve.
