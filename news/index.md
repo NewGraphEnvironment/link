@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.101.1
 
 - **The vocabulary fill runs with git and R alone**
   ([\#545](https://github.com/NewGraphEnvironment/link/issues/545),
