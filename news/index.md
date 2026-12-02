@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.102.0
 
 - **A closure run models the groups its recompute’s downstream check
   reads**
@@ -43,6 +43,12 @@
     token moves.
   - **Owed:** the pre-run gate before the next provincial run (`R/` and
     the drivers changed); drop `zz551_closure` on m4.
+- **Carries the 2026-12-02 csv-sync** (`smnorris/bcfishpass@7bafb95`):
+  in both the `default` and `bcfishpass` bundles, a waterfalls row in
+  `overrides/cabd_additions.csv` (Burt 2011) and two SANJ rows in
+  `overrides/user_modelled_crossing_fixes.csv` (a mapping error found on
+  a field visit), with the bundles’ `config.yaml` checksums, so
+  `config_hash` moves for the `default` family and `bcfishpass`.
 
 ## link 0.101.1
 
