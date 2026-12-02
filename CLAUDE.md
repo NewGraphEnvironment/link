@@ -17,6 +17,16 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-01) — the vocabulary fill needs git and R and nothing installed (#550)
+
+**Backlog move 26 (#550): #545 lands.** `data-raw/vocabulary_version_fill.R` loads `R/lnk_vocabulary.R` with `source()` in place of `load_all()`, so a release host with a dependency below DESCRIPTION's `Imports:` floors no longer stops the fill after the release has bumped DESCRIPTION and NEWS. No output token moves. `test-lnk_vocabulary.R` runs the script in a throwaway git repository and checks that no namespace outside base R's loaded, and that the script names no `load_all`, `pkgload`, `library(` or `requireNamespace`.
+
+**Owed:** nothing beyond the merge; move 23's release may fill a `next` row once this has merged.
+
+**Facts not worth re-deriving:**
+- **The two internals the script reaches, `.lnk_vocabulary_fill()` and `.lnk_vocabulary_read_path()` (and `.lnk_vocabulary_version_ok()` beside them), use base R and `utils` only;** the file's one `digest::` call sits inside another function's body, so `source()` never runs it.
+- **The gate does not watch the script:** `data-raw/vocabulary_version_fill.R` is outside `PRETEST_LINK_PATHS`, so no map row is needed.
+
 ## Status (2026-12-01) — map tiles of the published habitat, one PMTiles file per config (#335)
 
 **`lnk_tiles_build()` writes `tiles/v1/config=<config>.pmtiles` from a root's published parts (md5-checked into a scratch table it drops), by tippecanoe; the manifest lists each tiles entry with its sources' md5s and build, the export carries forward unnamed configs' tiles and drops named ones', and `habitat_publish.R` BUILD `--tiles` / PUBLISH handle them.** The owner's gate answers (issue body, 2026-12-01): one tileset per config with species as columns, the per-species flags and access plus six segment columns, tiles only (no viewer), publish now and ask for a lifecycle exclusion, tippecanoe (not GDAL). Each segment's line: `.lnk_segment_lines_sql()` (`R/lnk_segment_lines.R`), its FWA feature by `linear_feature_id`, `ST_LocateBetween` between its measures, one 2D part. Contract: `inst/extdata/tiles_habitat_v1.yaml`. Mechanics: RUNBOOK §6d, "The tiles". Evidence: `data-raw/logs/tiles_335/`.
@@ -1899,7 +1909,7 @@ sweep in soul, and the bug class is now a row in soul's `code-check.md`.
 
 ### A vocabulary row names its release `next`; the release fills it
 
-A row added to `inst/extdata/vocabulary.csv` carries `next` in `introduced`, and a token retired on a branch carries `next` in `retired`. The PR changes no version; its body states `Bump: minor` (a token release is minor). At the release, once `/gh-pr-merge` has written the new version into `DESCRIPTION` and `NEWS.md`, the merging session runs `Rscript data-raw/vocabulary_version_fill.R <version>` in the release tree and stages `inst/extdata/vocabulary.csv` with the release commit, so the commit and the tag hold versions only. A merge that cuts no version leaves `next` for the next release (link#523).
+A row added to `inst/extdata/vocabulary.csv` carries `next` in `introduced`, and a token retired on a branch carries `next` in `retired`. The PR changes no version; its body states `Bump: minor` (a token release is minor). At the release, once `/gh-pr-merge` has written the new version into `DESCRIPTION` and `NEWS.md`, the merging session runs `Rscript data-raw/vocabulary_version_fill.R <version>` in the release tree (it sources `R/lnk_vocabulary.R` alone, so the host needs git and R and no installed dependency, whatever its `Imports:` floors; link#545) and stages `inst/extdata/vocabulary.csv` with the release commit, so the commit and the tag hold versions only. A merge that cuts no version leaves `next` for the next release (link#523).
 
 **Why:** the merge cuts the version, so a branch cannot know it, and two token releases in flight would each name the same version and collide.
 
