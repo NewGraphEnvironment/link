@@ -1141,7 +1141,7 @@ before any spend.
 **Adding a token.** Add a row with `token`, `axis`, `definition` (prose that still makes
 sense in years), `spec` (paste the one the error printed), `introduced` (`next`: the
 merge cuts the version, and the release writes it into every `next` with
-`data-raw/vocabulary_version_fill.R <version>`, staged with the release commit, link#523)
+`data-raw/vocabulary_version_fill.R <version>`, which needs git and R only, staged with the release commit, link#523)
 and an empty `retired`. A token retired on a branch takes `next` in `retired` the same
 way. The PR bumps no version. Then add a test of the config resolving to it in
 `test-lnk_vocabulary.R`.

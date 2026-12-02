@@ -7,6 +7,10 @@
   - **Proved on NECL**, whose closure adds BELA: `main` refuses it before spend; this release runs it with no written reason, NECL's check passes and BELA's override is recorded; the verify passes with its NOTE naming BELA (`data-raw/logs/closure_line_546/`). No output token moves.
   - **Owed:** the pre-run gate before the next provincial run (`R/` and the drivers changed); drop `zz551_closure` on m4.
 
+# link 0.101.1
+
+- **The vocabulary fill runs with git and R alone** ([#545](https://github.com/NewGraphEnvironment/link/issues/545), [#550](https://github.com/NewGraphEnvironment/link/issues/550)): `data-raw/vocabulary_version_fill.R` sources `R/lnk_vocabulary.R` in place of `load_all()`, so a release host below DESCRIPTION's `Imports:` floors fills `next` too. No token moves.
+
 # link 0.101.0
 
 - **Map tiles of the published habitat: one PMTiles file per config, regenerated per build** ([#335](https://github.com/NewGraphEnvironment/link/issues/335)).

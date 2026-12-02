@@ -35,3 +35,4 @@ run_started_pdt,host,run_label,link_schema,bcfp_model_run_id,bcfp_model_version,
 2026-11-25 04:08,runnervm0hi8g,csv-sync-20261125,n/a,,v0.7.15-52-gc9c26cd,2026-11-25T04:14:09Z,auto-append by csv-sync; head_sha=c9c26cd
 2026-11-30 08:55,m4,snapshot-20261130,n/a,,v0.7.15-52-gc9c26cd,2026-11-25T04:14:09Z,manual snapshot via data-raw/snapshot_bcfp.sh; --with-bcfp-views; head_sha=c9c26cd
 2026-12-01 16:55,m4,snapshot-20261201,n/a,,v0.7.15-52-gc9c26cd,2026-11-25T04:14:09Z,manual snapshot via data-raw/snapshot_bcfp.sh; --with-bcfp-views; head_sha=c9c26cd
+2026-12-02 04:10,runnervm3lb7s,csv-sync-20261202,n/a,,v0.7.15-59-g7bafb95,2026-12-02T04:00:11Z,auto-append by csv-sync; head_sha=7bafb95
