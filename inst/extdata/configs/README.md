@@ -4,6 +4,31 @@
 
 Each section documents the columns of one bundle file, from `dictionary_<file>.csv` in this directory. The CSV is the source; this page is rendered from it.
 
+## `crossing_assessments_link`
+
+From `dictionary_crossing_assessments_link.csv`: 18 columns.
+
+| column | type | group | owner | consumed_by | default_when_absent | description | related |
+|---|---|---|---|---|---|---|---|
+| stream\_crossing\_id | integer | key | link | R/lnk\_barrier\_rules.R | empty: modelled\_crossing\_id keys the row | The province's PSCIS crossing id. Where set, it alone keys the row, which rules that PSCIS crossing and no other. One row per crossing. | modelled\_crossing\_id |
+| modelled\_crossing\_id | integer | key | link | R/lnk\_barrier\_rules.R | required when stream\_crossing\_id is empty | The modelled crossing assessed, for a crossing the province has not published. It rules that modelled crossing, or, once the PSCIS build matches a published PSCIS crossing to it, that PSCIS crossing. A row with neither id is refused. | stream\_crossing\_id |
+| assessment\_date | date | record | link | R/lnk\_barrier\_rules.R | required | Date of the field assessment (YYYY-MM-DD). data-raw/crossing\_assessments\_link\_check.R compares it with the province's assessment of the same crossing. | barrier\_result\_code |
+| barrier\_result\_code | character | record | link | R/lnk\_barrier\_rules.R | required | Our crews' result, in the province's codes: BARRIER, POTENTIAL, PASSABLE or UNKNOWN. The column an is\_null rule row reads to tell an assessed crossing from one we have not assessed. | assessment\_date |
+| crossing\_type\_code | character | measurement | link | R/lnk\_barrier\_rules.R | empty | The structure's type, in the province's codes (CBS closed bottom structure, OBS open bottom structure, other). | crossing\_subtype\_code |
+| crossing\_subtype\_code | character | measurement | link | R/lnk\_barrier\_rules.R | empty | The structure's subtype, in the province's codes (ROUND, BOX, BRIDGE, ...). | crossing\_type\_code |
+| diameter\_or\_span | numeric | measurement | link | R/lnk\_barrier\_rules.R | empty | Culvert diameter or span (m). | length\_or\_width |
+| length\_or\_width | numeric | measurement | link | R/lnk\_barrier\_rules.R | empty | Culvert length or structure width (m). With culvert\_slope, the derived slope\_length. | culvert\_slope |
+| outlet\_drop | numeric | measurement | link | R/lnk\_barrier\_rules.R | empty | Drop at the outlet (m). |  |
+| culvert\_slope | numeric | measurement | link | R/lnk\_barrier\_rules.R | empty | Culvert slope (%). | length\_or\_width |
+| stream\_width\_ratio | numeric | measurement | link | R/lnk\_barrier\_rules.R | empty | Stream width over culvert diameter. |  |
+| final\_score | numeric | measurement | link | R/lnk\_barrier\_rules.R | empty | The assessment's score under the province's protocol. | barrier\_result\_code |
+| assessor | character | provenance | link |  | empty | Who assessed the crossing. | source |
+| source | character | provenance | link |  | empty | The survey or project the assessment belongs to. | source\_ref |
+| source\_ref | character | provenance | link | R/lnk\_barrier\_rules.R | required | Where a reader can check the assessment: a report, a field form, a PSCIS submission id. | source |
+| reviewer\_name | character | provenance | link |  | empty | Who checked the row before it was merged. | review\_date |
+| review\_date | date | provenance | link | R/lnk\_barrier\_rules.R | empty | When the row was checked (YYYY-MM-DD). | reviewer\_name |
+| notes | character | provenance | link |  | empty | Anything a reader needs: what was seen, why the result differs from the province's. |  |
+
 ## `dimensions`
 
 From `dictionary_dimensions.csv`: 37 columns.
@@ -99,7 +124,7 @@ From `dictionary_parameters_barrier_rules.csv`: 11 columns.
 |---|---|---|---|---|---|---|---|
 | rule\_id | character | key | link | R/lnk\_barrier\_rules.R | required | The rule's name. Rows sharing a rule\_id are ANDed into one rule; different rule\_ids are ORed, so a crossing is a human-made barrier where any rule matches. Each crossing's matching rule\_ids are written, sorted and joined with ';', to crossings.barrier\_rule\_id. Row order means nothing. | - |
 | applies\_to | semicolon\_list | scope | link | R/lnk\_barrier\_rules.R | required | The crossing sources the row applies to: '\*', or any of PSCIS, CABD, MODELLED\_CROSSINGS. A row matches no crossing outside them, which is how a scenario replaces the province's result for assessed crossings and keeps the modelled type for the rest. | - |
-| source\_table | character | condition | link | R/lnk\_barrier\_rules.R | required | Where the row's column\_name is read: crossings (the crossing row itself) or pscis\_assessment (whse\_fish.pscis\_assessment\_svw, joined on stream\_crossing\_id for a PSCIS crossing; its derived slope\_length is culvert\_slope times length\_or\_width). Any other value is refused. | column\_name |
+| source\_table | character | condition | link | R/lnk\_barrier\_rules.R | required | Where the row's column\_name is read: crossings (the crossing row itself), pscis\_assessment (whse\_fish.pscis\_assessment\_svw, joined on stream\_crossing\_id for a PSCIS crossing; applies\_to PSCIS only) or field\_assessment (the bundle's own overrides/crossing\_assessments\_link.csv: a row with a stream\_crossing\_id joins that PSCIS crossing, a row with only a modelled\_crossing\_id joins that modelled crossing or the PSCIS crossing the build matched to it; applies\_to PSCIS and/or MODELLED\_CROSSINGS, and refused when the bundle declares no such file). Both assessments derive slope\_length, culvert\_slope times length\_or\_width. A crossing with no assessment reads NULL there and matches only is\_null. Any other value is refused. | column\_name |
 | column\_name | character | condition | link | R/lnk\_barrier\_rules.R | required | The column compared. Refused when the source does not carry it. | source\_table |
 | operator | character | condition | link | R/lnk\_barrier\_rules.R | required | One of in, =, \>, \>=, \<, \<=, is\_null, not\_null. A NULL value matches only is\_null. | value |
 | value | character | condition | link | R/lnk\_barrier\_rules.R | required unless is\_null or not\_null | The value compared, typed by the column (a number for a numeric column) and quoted through DBI; for in, a ';'-separated list. | operator |
@@ -116,7 +141,7 @@ From `dictionary_parameters_fresh.csv`: 19 columns.
 | column | type | group | owner | consumed_by | default_when_absent | description | related |
 |---|---|---|---|---|---|---|---|
 | species\_code | character | key | fresh | fresh/R/frs\_habitat\_classify.R:165; fresh/R/frs\_habitat.R:1160; R/lnk\_barrier\_overrides.R:140 | required | Species code matching the bundle's dimensions.csv and fresh's parameters\_habitat\_thresholds.csv. Row key - every consumer subsets parameters\_fresh to a single row by this value before reading any other column. | - |
-| access\_gradient\_max | numeric | access | fresh | R/lnk\_barriers\_unify.R:139; R/lnk\_pipeline\_prepare.R:522; fresh/R/frs\_habitat\_classify.R:169 | required | Maximum stream gradient the species can ascend, as a proportion (0.25 = 25%). Link derives per-species gradient-barrier membership from it - a gradient class blocks species s when class\_value \>= s access\_gradient\_max. Fresh uses it as the access threshold when segmenting. The one column both packages read directly. | - |
+| access\_gradient\_max | numeric | access | fresh | R/lnk\_barriers\_unify.R:139; R/lnk\_pipeline\_prepare.R:530; fresh/R/frs\_habitat\_classify.R:169 | required | Maximum stream gradient the species can ascend, as a proportion (0.25 = 25%). Link derives per-species gradient-barrier membership from it - a gradient class blocks species s when class\_value \>= s access\_gradient\_max. Fresh uses it as the access threshold when segmenting. The one column both packages read directly. | - |
 | spawn\_gradient\_min | numeric | gradient | fresh | fresh/R/frs\_habitat\_classify.R:171; fresh/R/frs\_habitat\_predicates.R:87 | 0 | Lower gradient bound for spawning habitat - excludes depositional reaches. Every shipped bundle uses 0 (no lower bound). A 0.0025 floor was tested in the default bundle and reverted because it over-pruned observed spawning (research/default\_vs\_bcfishpass.md section 4). | - |
 | rear\_gradient\_min | numeric | gradient | fresh | (none - unused) | not read | UNUSED. Present in fresh's canonical header and in every link bundle, but read by no code in either package as of link v0.44.2 / fresh v0.32.0. Retained rather than dropped because fresh owns this schema - removal is a fresh-side decision, not link's. | - |
 | cluster\_rearing | logical | cluster | fresh | fresh/R/frs\_habitat.R:1164 (link passes the frame at R/lnk\_pipeline\_connect.R:107) | FALSE | Enables rearing-cluster connectivity validation. When TRUE fresh calls frs\_cluster() with label\_cluster=rearing and label\_connect=spawning: adjacent rearing segments are grouped, and any cluster with no spawning reachable in the configured direction has rearing set FALSE. A headwater reach with perfect rearing conditions but no reachable spawning is a dead end. | - |
@@ -240,12 +265,12 @@ From `dictionary_wsg_species_presence_review.csv`: 9 columns.
 
 | column | type | group | owner | consumed_by | default_when_absent | description | related |
 |---|---|---|---|---|---|---|---|
-| watershed\_group\_code | character | key | link | R/lnk\_presence\_check.R:446 | required | The group whose presence cell was flagged, as in wsg\_species\_presence.csv. With species\_code, unique. | species\_code |
-| species\_code | character | key | link | R/lnk\_presence\_check.R:447 | required | The species column flagged, upper case (BT, CH, ...). | watershed\_group\_code |
-| flag | character | check | link | R/lnk\_presence\_check.R:448 | required | present\_unsupported: the cell is marked present and fewer records meet the rule than it asks for. absent\_recorded: the cell is not marked present and at least as many do. Refreshed while the row is pending. | rule |
-| rule | character | check | link | R/lnk\_presence\_check.R:449 | required | The rule the flag was judged by, as a sentence (.lnk\_presence\_rule()). A note on a changed presence cell names it. | flag |
-| story | character | record | link | R/lnk\_presence\_check.R:450 | required | What the group's records show for the species, drafted by the check from its evidence (counts, years, sources, releases, pooling, the group's note) and refreshed while pending. The reviewer may rewrite it; a decided row is never changed by the check. | decision |
-| decision | character | record | link | R/lnk\_presence\_check.R:451 | pending | pending (not reviewed), keep (the cell stays as it is), add (mark the species present), or remove (unmark it). An add, a remove, or a keep where bcfishpass's copy differs, is carried out as a row in wsg\_species\_presence\_overlay.csv, whose reason names the decision (#431). | story |
-| reviewer | character | record | link | R/lnk\_presence\_check.R:452 | - | Who made the decision. | review\_date |
-| review\_date | date | record | link | R/lnk\_presence\_check.R:453 | - | Date of the decision (YYYY-MM-DD). | reviewer |
-| issue | character | record | link | R/lnk\_presence\_check.R:454 | - | The link issue the row was raised or last decided under. | - |
+| watershed\_group\_code | character | key | link | R/lnk\_presence\_check.R:450 | required | The group whose presence cell was flagged, as in wsg\_species\_presence.csv. With species\_code, unique. | species\_code |
+| species\_code | character | key | link | R/lnk\_presence\_check.R:451 | required | The species column flagged, upper case (BT, CH, ...). | watershed\_group\_code |
+| flag | character | check | link | R/lnk\_presence\_check.R:452 | required | present\_unsupported: the cell is marked present and fewer records meet the rule than it asks for. absent\_recorded: the cell is not marked present and at least as many do. Refreshed while the row is pending. | rule |
+| rule | character | check | link | R/lnk\_presence\_check.R:453 | required | The rule the flag was judged by, as a sentence (.lnk\_presence\_rule()). A note on a changed presence cell names it. | flag |
+| story | character | record | link | R/lnk\_presence\_check.R:454 | required | What the group's records show for the species, drafted by the check from its evidence (counts, years, sources, releases, pooling, the group's note) and refreshed while pending. The reviewer may rewrite it; a decided row is never changed by the check. | decision |
+| decision | character | record | link | R/lnk\_presence\_check.R:455 | pending | pending (not reviewed), keep (the cell stays as it is), add (mark the species present), or remove (unmark it). An add, a remove, or a keep where bcfishpass's copy differs, is carried out as a row in wsg\_species\_presence\_overlay.csv, whose reason names the decision (#431). | story |
+| reviewer | character | record | link | R/lnk\_presence\_check.R:456 | - | Who made the decision. | review\_date |
+| review\_date | date | record | link | R/lnk\_presence\_check.R:457 | - | Date of the decision (YYYY-MM-DD). | reviewer |
+| issue | character | record | link | R/lnk\_presence\_check.R:458 | - | The link issue the row was raised or last decided under. | - |

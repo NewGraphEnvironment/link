@@ -111,7 +111,9 @@ drifted_files <- c(
   "overrides/wsg_species_presence_overlay.csv",
   "presence_groups.csv",
   "overrides/observation_exclusions_link.csv",
-  "overrides/observations_link.csv"
+  "overrides/observations_link.csv",
+  "overrides/crossing_assessments_link.csv",
+  "parameters_barrier_rules.csv"
 )
 
 for (b in c("bcfishpass", "default", "default_tuned")) {

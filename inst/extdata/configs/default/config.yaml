@@ -62,6 +62,12 @@ files:
   observations_link:
     path: overrides/observations_link.csv
     read_as: text
+  # link's own field assessments of crossings: one row per crossing, our
+  # crews' current result and measurements, in the province's column names;
+  # parameters_barrier_rules.csv reads it as field_assessment (#557).
+  crossing_assessments_link:
+    path: overrides/crossing_assessments_link.csv
+    read_as: text
   wsg_species_presence:
     path: overrides/wsg_species_presence.csv
     # bcfishpass's table byte for byte; link's cells (the #402 review's
@@ -204,7 +210,7 @@ provenance:
   parameters_barrier_rules.csv:
     source: link (hand-authored; link#341). Which crossings are human-made barriers, as rules; not csv-synced
     synced: '2026-11-24'
-    checksum: sha256:68b69ca4a3d8ee4790072b5d6db4227c6483795072b320fa0e989e06750e3a27
+    checksum: sha256:8b9fd53bf4ee4884600e1ee69d8fcc58a74653b5c8b7f34b90c1e1e825e9a585
     shape_checksum: sha256:51707ff384dd6bacd89913ad3170f547275a23fb2bb00cf031f999a52ac57a37
   parameters_barrier_lifts.csv:
     source: link (hand-authored; link#520, link#535). Further observation-lift rules per species; not csv-synced
@@ -284,6 +290,11 @@ provenance:
     synced: '2026-11-18'
     checksum: sha256:452232f1d2d8735d988f22a46ab4363eeec07a9ea46edff5571eba9b4fa7c6b4
     shape_checksum: sha256:c0c0c5a6e478bae9d98c0251870fb73ef12ec5033de08589bad08ed03be02a31
+  overrides/crossing_assessments_link.csv:
+    source: link (hand-authored; link#557). Our crews' field assessments of crossings, each with its source
+    synced: '2026-12-02'
+    checksum: sha256:2c9f813fb55af82c79238c395e1ecace1f040206a521f6a5b72c0bbbe783376d
+    shape_checksum: sha256:d22720d926842d2eb48c75fde5778a40fd22b5316e933e032bc50408d2ee6592
   overrides/observations_link.csv:
     source: link (hand-authored; link#542). Fish records the provincial database does not hold, each with its source
     synced: '2026-12-02'

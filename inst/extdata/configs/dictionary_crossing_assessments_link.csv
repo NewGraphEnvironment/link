@@ -1,0 +1,19 @@
+column,type,group,owner,consumed_by,default_when_absent,description,related
+stream_crossing_id,integer,key,link,R/lnk_barrier_rules.R,"empty: modelled_crossing_id keys the row","The province's PSCIS crossing id. Where set, it alone keys the row, which rules that PSCIS crossing and no other. One row per crossing.",modelled_crossing_id
+modelled_crossing_id,integer,key,link,R/lnk_barrier_rules.R,"required when stream_crossing_id is empty","The modelled crossing assessed, for a crossing the province has not published. It rules that modelled crossing, or, once the PSCIS build matches a published PSCIS crossing to it, that PSCIS crossing. A row with neither id is refused.",stream_crossing_id
+assessment_date,date,record,link,R/lnk_barrier_rules.R,required,"Date of the field assessment (YYYY-MM-DD). data-raw/crossing_assessments_link_check.R compares it with the province's assessment of the same crossing.",barrier_result_code
+barrier_result_code,character,record,link,R/lnk_barrier_rules.R,required,"Our crews' result, in the province's codes: BARRIER, POTENTIAL, PASSABLE or UNKNOWN. The column an is_null rule row reads to tell an assessed crossing from one we have not assessed.",assessment_date
+crossing_type_code,character,measurement,link,R/lnk_barrier_rules.R,empty,"The structure's type, in the province's codes (CBS closed bottom structure, OBS open bottom structure, other).",crossing_subtype_code
+crossing_subtype_code,character,measurement,link,R/lnk_barrier_rules.R,empty,"The structure's subtype, in the province's codes (ROUND, BOX, BRIDGE, ...).",crossing_type_code
+diameter_or_span,numeric,measurement,link,R/lnk_barrier_rules.R,empty,"Culvert diameter or span (m).",length_or_width
+length_or_width,numeric,measurement,link,R/lnk_barrier_rules.R,empty,"Culvert length or structure width (m). With culvert_slope, the derived slope_length.",culvert_slope
+outlet_drop,numeric,measurement,link,R/lnk_barrier_rules.R,empty,"Drop at the outlet (m).",
+culvert_slope,numeric,measurement,link,R/lnk_barrier_rules.R,empty,"Culvert slope (%).",length_or_width
+stream_width_ratio,numeric,measurement,link,R/lnk_barrier_rules.R,empty,"Stream width over culvert diameter.",
+final_score,numeric,measurement,link,R/lnk_barrier_rules.R,empty,"The assessment's score under the province's protocol.",barrier_result_code
+assessor,character,provenance,link,,empty,"Who assessed the crossing.",source
+source,character,provenance,link,,empty,"The survey or project the assessment belongs to.",source_ref
+source_ref,character,provenance,link,R/lnk_barrier_rules.R,required,"Where a reader can check the assessment: a report, a field form, a PSCIS submission id.",source
+reviewer_name,character,provenance,link,,empty,"Who checked the row before it was merged.",review_date
+review_date,date,provenance,link,R/lnk_barrier_rules.R,empty,"When the row was checked (YYYY-MM-DD).",reviewer_name
+notes,character,provenance,link,,empty,"Anything a reader needs: what was seen, why the result differs from the province's.",

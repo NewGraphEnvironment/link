@@ -111,6 +111,7 @@ link,^inst/extdata/configs/{config}/parameters_fresh\.csv$,obs_upstream,"lift da
 link,^inst/extdata/configs/{config}/parameters_barrier_lifts\.csv$,observations,"further observation-lift rules per species (#236)"
 link,^inst/extdata/configs/{config}/parameters_barrier_rules\.csv$,crossings,"which crossings are human-made barriers (#341)"
 link,^inst/extdata/configs/{config}/parameters_barrier_rules\.csv$,dams,"which dams are human-made barriers (#341)"
+link,^inst/extdata/configs/{config}/overrides/crossing_assessments_link\.csv$,crossings,"our own field assessments, which the barrier rules read (#557)"
 link,^inst/extdata/configs/{config}/parameters_mapping_code_rules\.csv$,segments,"the mapping code's barrier token for each segment, as rules (#197)"
 link,^inst/extdata/configs/{config}/config\.yaml$,any,"pipeline knobs (break sources, observation breaks, dams, discharge)"
 link,^inst/extdata/configs/{config}/config\.yaml$,segments,"pipeline knobs (break sources, observation breaks, dams, discharge)"
