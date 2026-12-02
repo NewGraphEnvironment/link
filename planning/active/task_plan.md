@@ -134,7 +134,7 @@ No plan gate in this pane: a coordinator-dispatched `park review`, gated at the 
 ## Validation
 
 - [x] Tests pass (`devtools::test()`, with `NOT_CRAN=true` on any single-file re-run).
-- [ ] `lintr::lint_package()` adds no lint (per file, linter and line, against `origin/main`).
+- [ ] `lintr::lint_package()` adds no lint (two remaining checks; see progress) (per file, linter and line, against `origin/main`).
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`).
 - [ ] PWF checkboxes match landed work.
 - [ ] `/planning-archive` on completion.

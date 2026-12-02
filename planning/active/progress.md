@@ -62,3 +62,7 @@ mandate; the merge stays with me.
 - Proof (`data-raw/logs/closure_line_546/`): primitives reloaded (ETags moved); control at main refuses BELA; branch passes; run `20261201_235559-7ba053a8` (NECL + BELA) exit 0, NECL pass, BELA override with its note on a closed row, verify PASS with the NOTE naming BELA. The run's summary missed BELA (it read the deleted per-job directory); fixed to read `<TS>_recompute.log`.
 - Guards: 8 of 8 mutations go red.
 - Next: docs, then validation and the PR.
+
+## Review, 2026-12-02 (stopped on budget)
+- `/code-check branch` round 1 (diff without logs and planning): Clean, with a partial checklist read (the reviewer read one mechanism in full and the rest by index line).
+- Rounds 2 and 3 were not run: the session's USD budget would not cover them. No `review-verdict.md`, so the PR is not opened. Next session: rounds 2 and 3, the verdict, `/planning-archive`, `/gh-pr-push`; the last lint diff showed only continuation-indentation lints in the house style and lints that predate the branch.
