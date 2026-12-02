@@ -68,3 +68,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-02 (resume, headless)
+
+- Phase 0: owner's six answers read from the issue (decision 6: b); backlog Touches rewritten, `lanes` re-run (moves 12 and 15 no longer wait). Commit 77f3fd68.
+- Phase 1 (#542): reader, source relation, presence check and measures, check script, registrations, tests. Commits 218f0a83, c0e72fd7.
+- Phase 2 (#557): field-assessment reader, stage, join, registry as functions, default's three rules, tests. Commit 8c51bddd.
+- Proof: DUNC and ADMS digests equal to main under both configs; DUNC and ADMS stand-ins built (`data-raw/logs/observations_link_542/README.md`).
+- Stopped short on budget; what is owed is under `## Open decisions` in task_plan.md.

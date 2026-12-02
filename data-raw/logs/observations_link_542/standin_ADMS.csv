@@ -1,0 +1,34 @@
+"table","side","blue_line_key","drm_min","drm_max","n","rows"
+"barrier_override_evidence","standin",NA,NA,NA,28,"(356246598,120,BT,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,salmon,ADMS) | (356246598,120,BT,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,salmon,ADMS) | (356333292,1355,BT,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,salmon,ADMS) | (356333292,1355,BT,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,salmon,ADMS) | (356246598,120,CH,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,CH,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,CH,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,CH,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,CM,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,CM,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,CM,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,CM,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,CO,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,CO,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,CO,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,CO,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,PK,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,PK,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,PK,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,PK,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,SK,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,SK,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,SK,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356333292,1355,SK,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK,20,own,ADMS) | (356246598,120,ST,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK;ST,20,own,ADMS) | (356246598,120,ST,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK;ST,20,own,ADMS) | (356333292,1355,ST,observation,lnk_900002,CH,2020-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK;ST,20,own,ADMS) | (356333292,1355,ST,observation,lnk_900003,CH,2021-08-01,ADMS,2,1990-01-01,CH;CM;CO;PK;SK;ST,20,own,ADMS)"
+"barrier_overrides","standin",NA,NA,NA,7,"(356246598,120,BT,ADMS) | (356246598,120,CH,ADMS) | (356246598,120,CM,ADMS) | (356246598,120,CO,ADMS) | (356246598,120,PK,ADMS) | (356246598,120,SK,ADMS) | (356246598,120,ST,ADMS)"
+"streams","branch",356246598,119.685,119.685,1,NA
+"streams","standin",356246598,119.685,450,2,NA
+"streams_access","branch",355997256,0,0,1,NA
+"streams_access","branch",355997257,0,0,1,NA
+"streams_access","branch",355997329,0,203.021,2,NA
+"streams_access","branch",355999871,0,200.541,3,NA
+"streams_access","branch",356002052,0,127.198,3,NA
+"streams_access","branch",356246598,0,119.685,2,NA
+"streams_access","branch",356333292,0,39965.794,143,NA
+"streams_access","branch",356351651,2961.707,9390,28,NA
+"streams_access","standin",355997256,0,0,1,NA
+"streams_access","standin",355997257,0,0,1,NA
+"streams_access","standin",355997329,0,203.021,2,NA
+"streams_access","standin",355999871,0,200.541,3,NA
+"streams_access","standin",356002052,0,127.198,3,NA
+"streams_access","standin",356246598,0,450,3,NA
+"streams_access","standin",356333292,0,39965.794,143,NA
+"streams_access","standin",356351651,2961.707,9390,28,NA
+"streams_habitat_bt","branch",356246598,119.685,119.685,1,NA
+"streams_habitat_bt","standin",356246598,119.685,450,2,NA
+"streams_habitat_ch","branch",356246598,119.685,119.685,1,NA
+"streams_habitat_ch","standin",356246598,119.685,450,2,NA
+"streams_habitat_co","branch",356246598,119.685,119.685,1,NA
+"streams_habitat_co","standin",356246598,119.685,450,2,NA
+"streams_habitat_pk","branch",356246598,119.685,119.685,1,NA
+"streams_habitat_pk","standin",356246598,119.685,450,2,NA
+"streams_habitat_rb","standin",356246598,450,450,1,NA
+"streams_habitat_sk","branch",356246598,119.685,119.685,1,NA
+"streams_habitat_sk","standin",356246598,119.685,450,2,NA
+"streams_mapping_code","branch",356246598,119.685,119.685,1,NA
+"streams_mapping_code","standin",356246598,119.685,450,2,NA

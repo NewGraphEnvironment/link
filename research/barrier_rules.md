@@ -1,6 +1,6 @@
 # What blocks access at a barrier: copies, lift rules and barrier rules
 
-**Verified:** 2026-11-24 against link 0.93.0 on m1's local fwapg; "Which crossings are human-made barriers" 2026-12-01 against link 0.99.0 on m4 · **Issues:** #479 (backlog move 11), #386, #236, #341, #520, #535 (backlog move 23); split out: #201 and #83 · **Produced by:** `data-raw/logs/barrier_copies_386/`, `data-raw/logs/lift_rules_236/`, `data-raw/logs/barrier_rules_341/`, `data-raw/logs/barrier_rules_535/`
+**Verified:** 2026-11-24 against link 0.93.0 on m1's local fwapg; "Which crossings are human-made barriers" 2026-12-01 against link 0.99.0 on m4 · **Issues:** #479 (backlog move 11), #386, #236, #341, #520, #535 (backlog move 23), #557 (backlog move 28); split out: #201 and #83 · **Produced by:** `data-raw/logs/barrier_copies_386/`, `data-raw/logs/lift_rules_236/`, `data-raw/logs/barrier_rules_341/`, `data-raw/logs/barrier_rules_535/`, `data-raw/logs/field_assessments_557/`
 
 What a barrier does to access is decided in three places. A gradient barrier, its lifts and their evidence are held by one group; a species' barrier is lifted where any of its observation-lift rules is met; and which crossings are human-made barriers is a rules table. Which barriers block which species (a dam for some species and not others) is not built: it is #201 and #83.
 
@@ -47,7 +47,7 @@ Until #535, no shipped bundle declared a further rule. A scratch copy of `defaul
 
 ## Which crossings are human-made barriers
 
-`parameters_barrier_rules.csv` is evaluated once per group into `crossings.barrier_rule_id`. `default` and `bcfishpass` ship one row, the source's own status, which reproduces the barrier set exactly: on the proof builds the marker sits on the status set in every group, and every persisted table equals the build before the rules (`barrier_copies_386/final_equal_*.csv`).
+`parameters_barrier_rules.csv` is evaluated once per group into `crossings.barrier_rule_id`. `bcfishpass` ships one row, the source's own status, and `default` shipped the same until #557's three rules, which select the same set while its field table is empty; the one row reproduces the barrier set exactly: on the proof builds the marker sits on the status set in every group, and every persisted table equals the build before the rules (`barrier_copies_386/final_equal_*.csv`).
 
 A rule moves the barrier-below marks, the mapping code's second token and the per-crossing totals' below-barrier km, never access. Two measured rule sets against the province's result on #321's parity groups, ADMS and BULK, under `bcfishpass` (`barrier_rules_341/`):
 
@@ -68,7 +68,7 @@ What the two thresholds retired in 0.93.0 do province-wide, in place of the resu
 
 **`POTENTIAL` stays a status** (owner, 2026-12-01). For an assessed crossing it is already a condition, the province's score of 15 to 19; for a modelled crossing or a dam it is the source's own type (a closed-bottom crossing; CABD passability code 2).
 
-**Our own field assessments as a rule source** are split out to their own issue (owner, 2026-12-01): link holds no field-assessment table, and the rule source registry (`.lnk_barrier_rule_sources`) needs an entry for one.
+**Our own field assessments are a rule source** (#557, owner's decisions 5 and 6 of #552, 2026-12-02). `default`'s `overrides/crossing_assessments_link.csv` holds one row per crossing, our crews' current result and measurements in the province's column names, keyed by `stream_crossing_id` alone where the province has published the crossing, else by `modelled_crossing_id`; once the PSCIS build matches a published crossing to that modelled crossing the row rules the PSCIS crossing, and where it leaves them unmatched both crossings exist and the row rules the modelled one only. Which assessment wins is three rule ids, not code: `dam_status` for dams, `status_unassessed` (the source's status where no row of ours joins) and `field_assessment` (our BARRIER or POTENTIAL). `default` adopted them with the table empty, so they select exactly the status set: on ADMS and BULK every persisted table digests equal to the build before them (`data-raw/logs/field_assessments_557/`). A row moves the marks, codes and totals of its own crossing and nothing else, never access.
 
 **Not built.** The rule table carries a `species` column (`*` only) and an `outcome` column (`barrier` only), so later axes are new values and rows, not a redesign. Passability by species is #201 and #83. A condition on segment attributes and time (a 2 m pipe at a June to July discharge of 5 m³/s blocks chinook, with discharge per segment and month from wet) is not built: network traversal and aggregation are fresh's, what a barrier is link's, flows and temperature wet's.
 

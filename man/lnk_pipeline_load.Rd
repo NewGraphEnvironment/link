@@ -65,6 +65,10 @@ overridden \code{barrier_status} applied
 when the config bundle has fixes matching this AOI)
 \item \verb{<schema>.pscis_fixes} — PSCIS status overrides for the AOI
 (only when the config bundle has entries matching this AOI)
+\item \verb{<schema>.crossing_assessments_link} — the bundle's own field
+assessments of crossings, typed (whenever the bundle declares
+\code{crossing_assessments_link}, rows or none; link#557), which a barrier
+rule reads as \code{field_assessment}
 }
 }
 \examples{

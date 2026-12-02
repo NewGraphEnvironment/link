@@ -1,0 +1,10 @@
+# link#552 proof builds (batches 37 and 40: #542, #557)
+
+**Environment:** local fwapg on this host (the session's m-series Mac), link `main` at `db120891` (0.102.0, worktree `link-552-main`) against the branch at `8c51bddd` (worktree `link-552-proof`), fresh 0.57.1, `bcfishobs.observations` 375,959 rows; builds by `data-raw/wsg_run_one.R` with `LNK_GUARD_DOWNSTREAM=warn` (the scratch schemas hold no downstream groups), 2026-12-02 22:19 to 23:10 UTC.
+
+**Empty tables change nothing** (`build.sh`, `equal.R`). Into `zz552_<config>_<side>`. DUNC and ADMS under `default` (header-only `observations_link.csv` and `crossing_assessments_link.csv`, and the three barrier rules) and under `bcfishpass`: every persisted table but the log tables digests equal to `main` per group (`equal_default.csv` 38 of 38, `equal_bcfp.csv` 32 of 32). Under `default` the three rules mark exactly the crossings the status predicate selects (DUNC 1,606 of 1,740, ADMS 3,541 of 3,615, 0 disagreeing), named `dam_status` and `status_unassessed`. BULK's builds were still running when this was written (`build_BULK_*.log`); its digests are owed.
+
+**A link record counts as a provincial one** (`standin_diff.R`, against a scratch bundle `extends: default` holding stand-in rows, never committed):
+
+- DUNC, one CT stand-in at 3,400 m on line 356554215 (no record on that line): the only difference is the segment [3,276, 3,515) cut at 3,400 m and the rows of the new piece (`standin_DUNC.csv`). An earlier placement at 8,100 m on line 356569776 cut nothing, correctly: a CT-counting record already sits higher on that line, so it was not CT's top.
+- ADMS, two CH stand-ins at 300 and 450 m on line 356246598 above GRADIENT-13602 (119.7 m, CH water below): the segment above the barrier is cut at 450 m (the CH top), habitat and mapping code move on that line above the barrier (the lift), and `streams_access` moves on the lines below it (code 2 from the new records, 143 segments on line 356333292 among them) (`standin_ADMS.csv`). Not yet traced row by row.
