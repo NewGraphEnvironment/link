@@ -17,8 +17,6 @@ No plan gate ran in this pane: the plan was drafted on 2026-12-02 for the coordi
 
 ## Open decisions
 
-- **Stopped short on budget (2026-12-02, headless run), resumed 2026-12-03:** BULK's empty-table builds had finished (all digests equal); the resumed session committed them, traced ADMS's and BULK's stand-ins, and works Phase 3. None open.
-
 ## Phase 0: The owner's answers, and the lanes
 
 The review moved both boxes here: the answers govern both phases, and the recommended answers already change which files the batches touch.
@@ -100,7 +98,7 @@ The review moved both boxes here: the answers govern both phases, and the recomm
 - [x] Tests pass
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved:
 

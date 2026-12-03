@@ -82,3 +82,6 @@ mandate; the merge stays with me.
 - Code fixes from review: one field row joining two crossings refused (1c27be54); a link record in FWA's millimetre gap placed (cd0346eb); a ten-digit crossing id refused (2b280605); the check script's unknown-id listing (2b280605, b080c5dd).
 - Commits: d53e2604, f7fb947d, dcd0bbdc, 72266af9, 1c27be54, cd0346eb, cb619924, 1deda99c, 03897073, 9545ecb8, bf8cd601, 2b280605, b080c5dd.
 - Next: `/planning-archive`, `/gh-pr-push` with `Bump: minor`.
+
+## Note moved from Open decisions at the archive
+- **Stopped short on budget (2026-12-02, headless run), resumed 2026-12-03:** BULK's empty-table builds had finished (all digests equal); the resumed session committed them, traced ADMS's and BULK's stand-ins, and works Phase 3. None open.
