@@ -1,0 +1,12 @@
+name: default_standin552
+description: Scratch bundle for link#552's proof builds. Never committed. Stand-in rows only, not records.
+extends: default
+files:
+  observations_link:
+    path: observations_link.csv
+    read_as: text
+  crossing_assessments_link:
+    path: crossing_assessments_link.csv
+    read_as: text
+pipeline:
+  schema: zz552_default_standin

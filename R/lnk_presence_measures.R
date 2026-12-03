@@ -64,7 +64,11 @@
 #'   `fresh_default.barriers`.
 #' @param observations The records measured: `bcfishobs.observations`, or the
 #'   relation `.lnk_observation_source()` builds of it and the bundle's own
-#'   records (link#542), so a link record is measured as a provincial one.
+#'   records (link#542). A link record carries no `new_watershed_code`,
+#'   `waterbody_type` or `waterbody_identifier`, so its own-50k-code test,
+#'   historical zone and lake measures are NULL and its waterbody is its
+#'   blue line; its elevation, barrier below and gradient are measured as a
+#'   provincial record's are.
 #' @param zones Data frame with `species_code` and `code50` (digits,
 #'   trailing zeros trimmed).
 #' @param species_barrier Species whose records are measured against the

@@ -1,6 +1,6 @@
 # What blocks access at a barrier: copies, lift rules and barrier rules
 
-**Verified:** 2026-11-24 against link 0.93.0 on m1's local fwapg; "Which crossings are human-made barriers" 2026-12-01 against link 0.99.0 on m4 · **Issues:** #479 (backlog move 11), #386, #236, #341, #520, #535 (backlog move 23), #557 (backlog move 28); split out: #201 and #83 · **Produced by:** `data-raw/logs/barrier_copies_386/`, `data-raw/logs/lift_rules_236/`, `data-raw/logs/barrier_rules_341/`, `data-raw/logs/barrier_rules_535/`, `data-raw/logs/field_assessments_557/`
+**Verified:** 2026-11-24 against link 0.93.0 on m1's local fwapg; "Which crossings are human-made barriers" 2026-12-01 against link 0.99.0 on m4, its field-assessment paragraph 2026-12-03 against the #552 proof builds · **Issues:** #479 (backlog move 11), #386, #236, #341, #520, #535 (backlog move 23), #557 (backlog move 28); split out: #201 and #83 · **Produced by:** `data-raw/logs/barrier_copies_386/`, `data-raw/logs/lift_rules_236/`, `data-raw/logs/barrier_rules_341/`, `data-raw/logs/barrier_rules_535/`, `data-raw/logs/field_assessments_557/`
 
 What a barrier does to access is decided in three places. A gradient barrier, its lifts and their evidence are held by one group; a species' barrier is lifted where any of its observation-lift rules is met; and which crossings are human-made barriers is a rules table. Which barriers block which species (a dam for some species and not others) is not built: it is #201 and #83.
 

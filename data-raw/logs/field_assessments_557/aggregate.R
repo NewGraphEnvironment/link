@@ -63,7 +63,8 @@ moved <- vapply(km, function(k)
   sum(w[[k]] != w[[sub("_branch$", "_standin", k)]]), integer(1))
 print(moved[moved > 0])
 tr <- DBI::dbGetQuery(conn,
-  "SELECT 'segments above' AS what, NULL::text AS id_barrier,
+  "SELECT 'segments above' AS what, NULL::bigint AS blue_line_key,
+          NULL::text AS id_barrier,
           NULL::text AS barrier_source, NULL::text AS passability,
           NULL::numeric AS drm, count(*)::int AS n
      FROM zz552_default_branch.streams s, zz552_default_branch.barriers x
@@ -74,7 +75,8 @@ tr <- DBI::dbGetQuery(conn,
             s.blue_line_key, s.downstream_route_measure, s.wscode_ltree,
             s.localcode_ltree)
    UNION ALL
-   SELECT 'human-made barrier below', b.id_barrier, b.barrier_source,
+   SELECT 'human-made barrier below', b.blue_line_key, b.id_barrier,
+          b.barrier_source,
           b.passability, round(b.downstream_route_measure::numeric, 1), 1
      FROM zz552_default_branch.barriers b, zz552_default_branch.barriers x
     WHERE x.id_barrier = '1001800041' AND x.watershed_group_code = 'BULK'
