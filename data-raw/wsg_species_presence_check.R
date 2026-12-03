@@ -417,7 +417,7 @@ writeLines(c(
           if (is.null(cfg$files$wsg_species_presence$overlay)) "" else
             paste0(" + overlay ", cfg$files$wsg_species_presence$overlay)),
   "db: docker fwapg localhost:5432",
-  sprintf("bcfishobs.observations rows: %d; newest observation_date not after today %s",
+  sprintf("observation records (bcfishobs.observations and link rows): %d; newest observation_date not after today %s",
           nrow(records), format(max(valid_dates))),
   sprintf("rule: %s", rule),
   sprintf("groups: %d; cells: %d; flagged: %d (present_unsupported %d, absent_recorded %d)",
