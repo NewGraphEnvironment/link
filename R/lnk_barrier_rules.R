@@ -349,7 +349,8 @@
 #' key is `stream_crossing_id` where the row has one, and then that alone;
 #' otherwise `modelled_crossing_id`. Checks that need no database, run from
 #' `.lnk_barrier_rules()` so a bad row stops before a run opens: every column;
-#' an id (a whole number) on each row, unique per key; `barrier_result_code`
+#' an id (a whole number under 1,000,000,000, so not link's own id for a
+#' modelled crossing) on each row, unique per key; `barrier_result_code`
 #' one of the province's codes; `assessment_date` an ISO date and
 #' `review_date` one or empty; each measurement a number or empty;
 #' `source_ref` filled.
