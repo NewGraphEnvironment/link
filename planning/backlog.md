@@ -95,7 +95,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/560 | H | — | sonnet |
 | - [x] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/562 | C | — | opus |
 | - [x] 30 | #565 | 39: two research files back under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/568 | C | 27 | sonnet |
-| - [ ] 28 | #552 | 37, 40: a link-owned table of fish observations, and a barrier rule that reads our own field assessments (2 issues) | open | E | 23, 26, 27 | fable then opus |
+| - [x] 28 | #552 | 37, 40: a link-owned table of fish observations, and a barrier rule that reads our own field assessments (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/569 | E | 23, 26, 27 | fable then opus |
 | - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records (knowledge#304) | E | 12, 23, 26, 27, 28 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 
@@ -643,7 +643,7 @@ check on groups whose lines depend on each other. One small closure run into an 
 
 ### 37. A link-owned table of fish observations
 
-- [ ] Carried by move 28, #552
+- [x] Carried by move 28, #552 (merged in https://github.com/NewGraphEnvironment/link/pull/569)
 
 **Touches:** a new `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/overrides/README.md`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, a new `inst/extdata/configs/dictionary_observations_link.csv`, `inst/extdata/configs/README.md`, `R/lnk_observation_records.R`, `R/lnk_presence_check.R`, `R/lnk_presence_measures.R`, `R/lnk_pipeline_prepare.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_access.R`, `data-raw/regen_provenance.R`, `data-raw/pretest_inputs.csv`, `data-raw/wsg_species_presence_check.R`, a new `data-raw/observations_link_check.R`, `tests/testthat/test-lnk_observation_records.R`, `tests/testthat/test-lnk_presence_check.R`, `tests/testthat/test-lnk_presence_measures.R`, `tests/testthat/test-dictionaries.R`, `RUNBOOK.md`, `research/species_presence.md`
 
@@ -686,7 +686,7 @@ open batch.
 
 ### 40. A barrier rule reads our own field assessments
 
-- [ ] Carried by move 28, #552
+- [x] Carried by move 28, #552 (merged in https://github.com/NewGraphEnvironment/link/pull/569)
 
 **Touches:** `R/lnk_barrier_rules.R`, `R/lnk_pipeline_crossings.R`, `R/lnk_pipeline_load.R`, `tests/testthat/test-lnk_barrier_rules.R`, `tests/testthat/test-lnk_pipeline_load.R`, `tests/testthat/test-dictionaries.R`, `inst/extdata/configs/dictionary_parameters_barrier_rules.csv`, a new `inst/extdata/configs/dictionary_crossing_assessments_link.csv`, `inst/extdata/configs/README.md`, `inst/extdata/configs/default/parameters_barrier_rules.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default/overrides/README.md`, a new `inst/extdata/configs/default/overrides/crossing_assessments_link.csv`, `data-raw/pretest_inputs.csv`, `data-raw/regen_provenance.R`, a new `data-raw/crossing_assessments_link_check.R`, `RUNBOOK.md`, `research/barrier_rules.md`
 
