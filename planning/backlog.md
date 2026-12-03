@@ -524,7 +524,9 @@ comes first; then #490 (a provincial `default` run and a provincial `default_min
 one fresh, `streams_parent` rebuilt, then a province-wide `default_parent` build into
 `fresh_default_parent`). Every re-model owed since 0.82.0 rides the `default` run; the pre-run gate runs on
 each bundle first, and every host's primitives are re-snapshotted. Gate: the operator's word, and the run
-decisions stated per run; whether move 11's `acc` row goes in first. knowledge waits on it: knowledge#220
+decisions stated per run; whether move 11's `acc` row goes in first. It waits on move 31 (the fresh pin the
+builds run at) and move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570).
+knowledge waits on it: knowledge#220
 lists this build as member 2 of its publish umbrella.
 
 ### 26. fresh's internals pinned by argument, at fresh 0.56.0
@@ -680,7 +682,7 @@ plan decides whether this table reads them or they read it. Waits on move 23, wh
 
 #516 (source kokanee's presence column, decide its 138 review rows, model KO again: a new `acc` row). It waits
 on the knowledge repository's literature review telling kokanee from sockeye records (owner, 2026-11-29, at move
-22's gate), whose answers settle the four questions in #516's body. It also waits on moves 12, 23, 26, 27 and 28, which edit its files. Gate: those four questions. It lands before
+22's gate), whose answers settle the four questions in #516's body. It also waits on moves 12, 23, 26, 27, 28, 31 and 32, which edit its files. Gate: those four questions. It lands before
 move 17 where it can, so its `acc` row does not make the provincial builds stale.
 
 ### 39. Two research files back under the limit
