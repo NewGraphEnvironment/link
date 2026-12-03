@@ -76,3 +76,9 @@ mandate; the merge stays with me.
 - Phase 2 (#557): field-assessment reader, stage, join, registry as functions, default's three rules, tests. Commit 8c51bddd.
 - Proof: DUNC and ADMS digests equal to main under both configs; DUNC and ADMS stand-ins built (`data-raw/logs/observations_link_542/README.md`).
 - Stopped short on budget; what is owed is under `## Open decisions` in task_plan.md.
+
+## Resume and Phase 3, 2026-12-03
+- Completed: BULK's empty-table builds (finished by the headless run) committed with `equal.R` over DUNC, ADMS and BULK, all equal; ADMS's and BULK's stand-ins traced (`standin_trace.R`, `aggregate.R`); NEWS and the CLAUDE.md status; origin/main merged (docs only); full test suite, lint against main, `devtools::check()`, `pkgdown::check_pkgdown()`; `/code-check branch` in seven rounds, ended by enumeration; empty-table builds rerun after the fixes touched `R/`.
+- Code fixes from review: one field row joining two crossings refused (1c27be54); a link record in FWA's millimetre gap placed (cd0346eb); a ten-digit crossing id refused (2b280605); the check script's unknown-id listing (2b280605, b080c5dd).
+- Commits: d53e2604, f7fb947d, dcd0bbdc, 72266af9, 1c27be54, cd0346eb, cb619924, 1deda99c, 03897073, 9545ecb8, bf8cd601, 2b280605, b080c5dd.
+- Next: `/planning-archive`, `/gh-pr-push` with `Bump: minor`.

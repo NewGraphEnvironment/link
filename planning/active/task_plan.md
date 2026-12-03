@@ -81,9 +81,9 @@ The review moved both boxes here: the answers govern both phases, and the recomm
 
 ## Phase 3: Release notes, the whole-branch review, the PR
 
-- [ ] `devtools::document()`, `lintr::lint_package()` compared per file against `origin/main`, `devtools::test()`, `devtools::check()` (the release bar for a minor bump), `pkgdown::check_pkgdown()`.
+- [x] `devtools::document()`, `lintr::lint_package()` compared per file against `origin/main`, `devtools::test()`, `devtools::check()` (the release bar for a minor bump), `pkgdown::check_pkgdown()`. Done 2026-12-03: document writes nothing; lint adds 123 keys, all in classes main carries; test 7,634 passed, 1 failure from a reviewer's file landing mid-run (`test-pretest.R` re-run clean: 162 passed); check 0 errors, 0 warnings, 3 notes in untouched files (run before round 6's reader fix, whose test file passes alone); pkgdown no problems.
 - [x] `NEWS.md` bullet under a development heading (the file opens at 0.102.0 with none), no version changed; `CLAUDE.md` status block for the move (what landed, what is owed, the facts not worth re-deriving).
-- [ ] `/code-check branch`, its fixes as follow-up commits. If a fix touches `R/`, run both phases' empty-table digests again before the PR.
+- [x] `/code-check branch`, its fixes as follow-up commits. If a fix touches `R/`, run both phases' empty-table digests again before the PR. Seven rounds (1, 1b, 2 to 7), ended by enumeration (`review-verdict.md`); the empty-table builds rerun at `cb619924`, equal to main.
 - [ ] `/planning-archive`, then `/gh-pr-push` with `Bump: minor` on its own line and Phase 0's changed waits in the body.
 
 ## Owed at the end (reported, done after merge)
@@ -97,9 +97,9 @@ The review moved both boxes here: the answers govern both phases, and the recomm
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
