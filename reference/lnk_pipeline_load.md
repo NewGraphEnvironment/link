@@ -85,6 +85,11 @@ Writes to these tables under the caller's working schema:
 - `<schema>.pscis_fixes` — PSCIS status overrides for the AOI (only when
   the config bundle has entries matching this AOI)
 
+- `<schema>.crossing_assessments_link` — the bundle's own field
+  assessments of crossings, typed (whenever the bundle declares
+  `crossing_assessments_link`, rows or none; link#557), which a barrier
+  rule reads as `field_assessment`
+
 ## See also
 
 Other pipeline:

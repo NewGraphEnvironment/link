@@ -114,7 +114,8 @@ the standard FWA keys. When provided, drives the access code
 distinction between <code>1</code> (modelled) and <code>2</code> (observed). The walk
 scopes segments to <code>aoi</code>, never these records, so a record in any
 group upstream counts; <code><a href="lnk_pipeline_run.html">lnk_pipeline_run()</a></code> passes every group's
-(<code>&lt;schema&gt;.observations_province</code>, link#401). Default
+(<code>&lt;schema&gt;.observations_province</code>, link#401: bcfishobs's records
+and the bundle's own, link#542). Default
 <code>NULL</code> collapses observation-distinguishing logic — every
 accessible segment gets <code>access_&lt;sp&gt; = 1</code>. Walked once for the
 distinct species upstream of each segment (fresh's

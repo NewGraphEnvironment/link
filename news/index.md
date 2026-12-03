@@ -2,6 +2,59 @@
 
 ## link (development version)
 
+- **Fish records of link’s own count as provincial ones; a barrier rule
+  reads our own field assessments**
+  ([\#552](https://github.com/NewGraphEnvironment/link/issues/552),
+  backlog move 28:
+  [\#542](https://github.com/NewGraphEnvironment/link/issues/542),
+  [\#557](https://github.com/NewGraphEnvironment/link/issues/557)).
+  - **A table of link’s own fish records.** `default`‘s new
+    `overrides/observations_link.csv` holds records the provincial
+    database does not (our surveys, colleagues’ data, the literature),
+    each with its `source` and `source_ref`. It ships with its header
+    only. A counting row is placed on the Freshwater Atlas from its line
+    and measure and read beside `bcfishobs.observations` as one
+    relation, so in a run it feeds what a provincial record feeds: the
+    observation tables under the record rule, the top-per-species
+    breaks, code 2, the lifts and their evidence; the presence check and
+    its measures read it too, while
+    [`lnk_habitat_validate()`](https://newgraphenvironment.github.io/link/reference/lnk_habitat_validate.md)
+    still reads the provincial table alone. A row naming a provincial
+    key the database holds counts nowhere (the province has it); a
+    malformed row is refused before a run opens, and a row naming a key
+    the database lacks, on no segment or in another group fails each
+    group’s prepare. `data-raw/observations_link_check.R` runs those
+    database refusals before a run, and lists rows the provincial
+    records may now hold.
+  - **Our own field assessments.** `default`’s new
+    `overrides/crossing_assessments_link.csv` (header only) is a
+    barrier-rule source, `field_assessment`. A row rules one crossing:
+    the PSCIS crossing it names, or, with no PSCIS id, the modelled
+    crossing it names, or the PSCIS crossing the build matched to that
+    modelled crossing where there is one (a row that would rule two is
+    refused). `default` (and its family) replaces its one `status` rule
+    with three, `dam_status`, `status_unassessed` and
+    `field_assessment`, so where our crews have assessed a crossing
+    their result decides. `bcfishpass` keeps its one `status` rule.
+    `data-raw/crossing_assessments_link_check.R` lists our rows whose
+    crossing the province has since assessed, and rows naming a crossing
+    the database does not hold.
+  - **No output moves while the tables are empty.** DUNC, ADMS and BULK
+    built under `default` and `bcfishpass` digest equal to 0.102.0 in
+    every persisted table but the log tables (not compared), and under
+    `default` the three rules mark exactly the crossings `status` did,
+    under new names; `default`’s logged rule set and `config_hash`
+    change with its files. No token moves. Stand-in rows in a scratch
+    bundle traced each difference to its row: two chinook records lift a
+    gradient barrier in ADMS and give code 2 below it; a passable
+    assessment in BULK takes one crossing out of the barriers and, of
+    the two crossings measured, moves only the below-barrier totals of
+    the barrier beneath it (`data-raw/logs/observations_link_542/`,
+    `data-raw/logs/field_assessments_557/`).
+  - **Owed:** the pre-run gate before the next provincial run (`R/`,
+    `inst/extdata/` and `data-raw/pretest_inputs.csv` changed); the
+    Duncan cutthroat row once its date, place, observer and method are
+    given; the first field assessment rows.
 - **Two research files back under the limit**
   ([\#554](https://github.com/NewGraphEnvironment/link/issues/554),
   [\#555](https://github.com/NewGraphEnvironment/link/issues/555),

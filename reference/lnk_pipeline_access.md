@@ -71,12 +71,13 @@ lnk_pipeline_access(
   and `2` (observed). The walk scopes segments to `aoi`, never these
   records, so a record in any group upstream counts;
   [`lnk_pipeline_run()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_run.md)
-  passes every group's (`<schema>.observations_province`, link#401).
-  Default `NULL` collapses observation-distinguishing logic — every
-  accessible segment gets `access_<sp> = 1`. Walked once for the
-  distinct species upstream of each segment (fresh's
-  `result = "distinct"`), so a main stem below many groups' records
-  costs one element per species rather than one per record (link#401).
+  passes every group's (`<schema>.observations_province`, link#401:
+  bcfishobs's records and the bundle's own, link#542). Default `NULL`
+  collapses observation-distinguishing logic — every accessible segment
+  gets `access_<sp> = 1`. Walked once for the distinct species upstream
+  of each segment (fresh's `result = "distinct"`), so a main stem below
+  many groups' records costs one element per species rather than one per
+  record (link#401).
 
 - observations_gate:
 

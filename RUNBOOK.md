@@ -147,21 +147,63 @@ in `C` order and joined with `;`, NULL when none
 (`.lnk_barrier_rules_apply()`, `R/lnk_barrier_rules.R`). Rows sharing a
 `rule_id` are ANDed, different `rule_id`s ORed; `applies_to` scopes a
 row to crossing sources; a row reads its `column_name` from the crossing
-itself or from its PSCIS assessment (`whse_fish.pscis_assessment_svw`,
-joined on `stream_crossing_id`, with a derived `slope_length` =
-`culvert_slope * length_or_width`); a NULL value matches only `is_null`.
+itself, from its PSCIS assessment (`whse_fish.pscis_assessment_svw`,
+joined on `stream_crossing_id`, `applies_to` PSCIS only), or from our
+own field assessment (`field_assessment`, below), each assessment with a
+derived `slope_length` = `culvert_slope * length_or_width`; a NULL value
+matches only `is_null`. Each source’s table is a function in
+`.lnk_barrier_rule_sources` of the working schema and the caller’s
+arguments, so no site special-cases one source.
+
+**Our own field assessments are a rule source (link#557).** A bundle’s
+`overrides/crossing_assessments_link.csv` holds one row per crossing:
+our crews’ current result (`barrier_result_code`, required, the
+province’s codes) and measurements under the province’s column names, so
+a rule written for `pscis_assessment` reads ours by changing its
+`source_table`. `.lnk_crossing_assessments_link()` checks it from
+`.lnk_barrier_rules()`, so a bad row stops before a run opens;
+[`lnk_pipeline_load()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_load.md)
+stages it typed in the working schema whenever the bundle declares the
+file, rows or none. At the rules,
+`.lnk_crossing_assessments_link_join()` resolves each row to the one
+crossing it rules: a row with a `stream_crossing_id` rules that PSCIS
+crossing alone; a row with only a `modelled_crossing_id` rules that
+modelled crossing, or, once the PSCIS build matches a published PSCIS
+crossing to it (`<schema>.pscis`), that PSCIS crossing, which stands in
+the modelled one’s place in `crossings`. Where the build leaves the two
+unmatched, both crossings exist and our row rules only the modelled one.
+Two rows joining one crossing are refused, and so is one row joining
+two: the build can match two PSCIS crossings to one modelled crossing
+(an xref row beside a snap), and such a row needs the
+`stream_crossing_id` it assesses. A `field_assessment` row must be
+scoped to PSCIS and/or modelled crossings: a dam never joins, so an
+`is_null` row scoped wider would catch every dam. A crossing with no row
+of ours reads NULL there. Which assessment wins is written in rules.
+`default` (and its family) ships three rule ids since link#557:
+`dam_status` (a dam’s own status), `status_unassessed` (the source’s
+status AND no field row, on PSCIS and modelled crossings) and
+`field_assessment` (our result in BARRIER, POTENTIAL). With the table
+empty they select exactly the crossings `status` did, so no barrier
+moved and no persisted table outside the logs changed;
+`barrier_rule_id`’s names, the logged rule set and `config_hash` did.
+`data-raw/crossing_assessments_link_check.R` lists rows the province has
+since assessed, rows naming a crossing the database does not hold (they
+rule nothing), and rows on modelled crossings no PSCIS crossing is
+matched to. A crossing id of ten digits or more is refused before a run
+opens: it is no crossing’s own id (link’s id for a modelled crossing
+adds 1,000,000,000). Evidence: `data-raw/logs/field_assessments_557/`.
 The four barrier sets (`barriers_anthropogenic`, `_pscis`, `_dams` and
 unify’s anthropogenic source) read one predicate,
 `.lnk_sql_barrier_selected()`; a caller’s own `crossings` without the
 column falls back to `barrier_status IN ('BARRIER','POTENTIAL')`, the
-built-in rule `status`, which `default` and `bcfishpass` also ship as
-their one row. `barrier_status` stays the source’s own status (the
-persisted `passability`), and the remediation set and fresh’s break
-labels still read it. `species` accepts only `*` and `outcome` only
-`barrier`: a rule cannot block a species yet, so a rule change moves the
-barrier-below marks, the mapping code’s second token and the
-per-crossing totals, never access. The run log snapshots the rules
-applied (`log_parameters_barrier_rules`).
+built-in rule `status`, which `bcfishpass` also ships as its one row.
+`barrier_status` stays the source’s own status (the persisted
+`passability`), and the remediation set and fresh’s break labels still
+read it. `species` accepts only `*` and `outcome` only `barrier`: a rule
+cannot block a species yet, so a rule change moves the barrier-below
+marks, the mapping code’s second token and the per-crossing totals,
+never access. The run log snapshots the rules applied
+(`log_parameters_barrier_rules`).
 
 Remediations (PASSABLE) are **not** in `blocks_species`. They flow
 separately via `<schema>.barriers_remediations` for the sequence-aware
@@ -972,8 +1014,12 @@ classification, access and mapping code follow the cell as written
 ([`lnk_pipeline_species()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_species.md)).
 So an unmarked cell silently discards that species’ records for breaks,
 code 2 and every group’s lifts. `data-raw/wsg_species_presence_check.R`
-judges `default`’s table cell by cell (`.lnk_presence_check()`: at least
-one record since 1950, releases tagged as bcfishpass tags them and
+judges `default`’s table cell by cell, on bcfishobs’s records and the
+bundle’s own (`observations_link.csv`, read through the one relation
+`.lnk_observation_source()` builds, which `.lnk_presence_measures()`
+takes as its `observations`; link#542), so a link record supports a cell
+and is named among its sources (`.lnk_presence_check()`: at least one
+record since 1950, releases tagged as bcfishpass tags them and
 `observation_exclusions.csv` out, the tracker’s alias codes read as
 their species, `species_pooling.csv` applied) and merges each
 disagreement into `configs/default/wsg_species_presence_review.csv` as
@@ -1363,7 +1409,9 @@ differently.
 flow: they change flags, not segments, and a tuning chooses them. Data
 vintage: observation records, the bcfishpass correction CSVs,
 `observation_exclusions.csv` and a bundle’s own
-`observation_exclusions_link.csv` (#436), FWA and the discharge loads.
+`observation_exclusions_link.csv` (#436), its own fish records
+(`observations_link.csv`, \#542) and field assessments
+(`crossing_assessments_link.csv`, \#557), FWA and the discharge loads.
 `config_hash` and `log_input` carry those. Barrier rules whose outcome
 is `barrier` (link#341): they move barrier-below marks and per-crossing
 totals, not segments or access, so a scenario bundle that changes only
@@ -2181,6 +2229,7 @@ of the access walk, and the lifts (§5).
   species it reads as: the presence check and `.lnk_presence_measures()`
   give such a record a row per species, and the zones fold an alias into
   every species it counts as in every group. `RB/CT` counts as nothing.
+
 - **Rainbow trout and steelhead** (`default`, link#501). A steelhead
   record (`ST`, `SST`, `WST`) counts as rainbow trout where RB is marked
   present; a rainbow trout record never counts as steelhead, so a
@@ -2199,10 +2248,12 @@ of the access walk, and the lifts (§5).
   already coded `CT` (`smnorris/bcfishpass@3bd2824`; on its output 0 of
   2,004 alias records in SQAM, LFRA and VICT reach its upstream arrays,
   `data-raw/logs/record_rule_470/`).
+
 - **Whose group.** A record counts as what its own group’s presence and
   pooling say, as presence already worked: a DV record in a pooled
   upper-Skeena group counts as BT for every barrier and segment
   downstream of it, in the lower Skeena too.
+
 - **Dates.** `pipeline: observation_record_date:` `any` (when absent;
   `bcfishpass`) counts every record. `lift_floor` (`default`) holds each
   species’ records to its lift floor (`observation_date_min`): salmon,
@@ -2211,8 +2262,42 @@ of the access walk, and the lifts (§5).
   \#470 for that reason; its lift still drops undated records, §5). A
   lift list that mixes floors is refused under `lift_floor`, since the
   stricter would silently win.
+
 - **Year limits.** A tracker row’s `obs_year_max` holds that code to
   records dated in or before the year.
+
+- **Link’s own records (link#542).** A bundle’s
+  `overrides/observations_link.csv` (`default` declares it, header only
+  until its first reviewed row) adds records the provincial database
+  does not hold: our surveys, colleagues’ data, the literature, each
+  with `source` (`link survey:`, `colleague:` or `literature:`) and
+  `source_ref`. They count under this same rule, presence cell and
+  exclusions: `.lnk_observation_source()` places each counting row on
+  the Freshwater Atlas from its line and measure (the segment whose
+  `[downstream, upstream)` holds it, the lower one in a millimetre
+  overlap, its top carried to the next segment’s start across FWA’s
+  millimetre gap; its `linear_feature_id`, codes and point with Z),
+  stages them `LIKE` the provincial table in
+  `<schema>.observations_link`, and gives
+  `.lnk_pipeline_prep_observations()` one relation,
+  `(SELECT * FROM bcfishobs.observations UNION ALL SELECT * FROM <schema>.observations_link)`,
+  so the cuts, code 2, the lifts and their evidence read link rows by
+  their `lnk_` keys. With no counting row the relation is the plain
+  table name and the SQL is what it was. A row whose
+  `observation_key_province` names a record the provincial table holds
+  stops counting (a record counts once); one naming a key the table
+  lacks, a row on no segment or in another group are refused. The checks
+  needing no database (`.lnk_observations_link()`) run from this rule,
+  so they stop the vocabulary before a run opens;
+  `data-raw/observations_link_check.R` runs the database ones before a
+  provincial run and lists rows the provincial records may now hold. The
+  presence check and its measures read the same relation;
+  [`lnk_habitat_validate()`](https://newgraphenvironment.github.io/link/reference/lnk_habitat_validate.md)
+  and the one-off producers under `data-raw/` still read the provincial
+  table. No modelling run reads the knowledge repository’s records: a
+  record judged there enters by a reviewed row here. A row moves no
+  token (records are data, §6b). Evidence:
+  `data-raw/logs/observations_link_542/`.
 
 The cut spec carries a digest of the rule resolved as if every species
 were present, and the acc spec the rule resolved per group (§6b), so a
@@ -2346,14 +2431,17 @@ wsg_species_presence:
   stays is a departure with its reason already written.
 
 **Which files are copies.** In `bcfishpass` and `default`: every CSV
-under `overrides/` except link’s own (the presence overlays, `default`’s
-`observation_exclusions_link.csv`). `test-lnk_csv_sync.R` checks that
-every CSV there has a provenance entry, that every `files:` entry with
-`source: bcfp` is a sync target, and that the fourteen known copies and
-the presence table are targets in both bundles. `default`’s presence
-table became the copy at link#431: its 122 departures (the \#402
-review’s decisions, LARL GR) and the `ko` column are overlay rows, made
-by `data-raw/logs/presence_overlay_431/build_overlay.R`, and the loaded
+under `overrides/` except link’s own (the presence overlays, and
+`default`’s `observation_exclusions_link.csv`, `observations_link.csv`
+(#542) and `crossing_assessments_link.csv` (#557), each provenanced
+`source: link (hand-authored; ...)`, which the sync never selects).
+`test-lnk_csv_sync.R` checks that every CSV there has a provenance
+entry, that every `files:` entry with `source: bcfp` is a sync target,
+and that the fourteen known copies and the presence table are targets in
+both bundles. `default`’s presence table became the copy at link#431:
+its 122 departures (the \#402 review’s decisions, LARL GR) and the `ko`
+column are overlay rows, made by
+`data-raw/logs/presence_overlay_431/build_overlay.R`, and the loaded
 table’s species cells did not move (`default` stayed `acc-v6`). Only
 `notes` moved to the copy’s: link’s notes there had pointed at the
 tracker, and each overlay row carries its own reason. A decision that
