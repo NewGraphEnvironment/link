@@ -7,15 +7,17 @@
 # crossings the status predicate selects, with only their names; those counts
 # go to <out>_marks.csv.
 #
-# Usage: Rscript equal.R <config short: default|bcfp> "<WSG> ..." <out csv>
+# Usage: Rscript equal.R <config short: default|bcfp> "<WSG> ..." <out csv> [side]
+# (side defaults to branch: zz552_<config>_<side> against zz552_<config>_main)
 args <- commandArgs(trailingOnly = TRUE)
-stopifnot(length(args) == 3L)
+stopifnot(length(args) %in% 3:4)
 short <- args[[1]]; groups <- strsplit(args[[2]], " ")[[1]]; out <- args[[3]]
+side <- if (length(args) == 4L) args[[4]] else "branch"
 conn <- DBI::dbConnect(RPostgres::Postgres(), dbname = "fwapg",
                        host = "localhost", port = 5432L, user = "postgres",
                        password = "postgres")
 q <- function(sql) DBI::dbGetQuery(conn, sql)
-sm <- paste0("zz552_", short, "_main"); sb <- paste0("zz552_", short, "_branch")
+sm <- paste0("zz552_", short, "_main"); sb <- paste0("zz552_", short, "_", side)
 tables <- q(sprintf(
   "SELECT table_name FROM information_schema.tables
     WHERE table_schema = '%s' AND table_type = 'BASE TABLE'
@@ -46,7 +48,7 @@ res <- do.call(rbind, rows)
 write.csv(res, out, row.names = FALSE)
 cat(sprintf("%s: %d table-group digests, %d equal, %d rows on the main side\n",
             short, nrow(res), sum(res$equal), sum(res$n_main)))
-if (identical(short, "default")) {
+if (identical(short, "default") && identical(side, "branch")) {
   marks <- list()
   for (w in groups) {
     m <- q(sprintf(
