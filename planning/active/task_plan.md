@@ -82,7 +82,7 @@ The review moved both boxes here: the answers govern both phases, and the recomm
 ## Phase 3: Release notes, the whole-branch review, the PR
 
 - [ ] `devtools::document()`, `lintr::lint_package()` compared per file against `origin/main`, `devtools::test()`, `devtools::check()` (the release bar for a minor bump), `pkgdown::check_pkgdown()`.
-- [ ] `NEWS.md` bullet under a development heading (the file opens at 0.102.0 with none), no version changed; `CLAUDE.md` status block for the move (what landed, what is owed, the facts not worth re-deriving).
+- [x] `NEWS.md` bullet under a development heading (the file opens at 0.102.0 with none), no version changed; `CLAUDE.md` status block for the move (what landed, what is owed, the facts not worth re-deriving).
 - [ ] `/code-check branch`, its fixes as follow-up commits. If a fix touches `R/`, run both phases' empty-table digests again before the PR.
 - [ ] `/planning-archive`, then `/gh-pr-push` with `Bump: minor` on its own line and Phase 0's changed waits in the body.
 
