@@ -270,6 +270,12 @@ test_that("a bad field assessment row is refused before a run opens (#557)", {
                "two rows for one crossing")
   expect_error(chk(fa_row(modelled_crossing_id = "")), "needs a stream_crossing_id")
   expect_error(chk(fa_row(modelled_crossing_id = "1.5")), "whole numbers")
+  # link's aggregated id copied by mistake, and an id past 2^31 (code-check)
+  expect_error(chk(fa_row(modelled_crossing_id = "1001800041")),
+               "own id: modelled_crossing_id 1001800041")
+  expect_error(chk(fa_row(stream_crossing_id = "3000000000")),
+               "not a crossing's own id")
+  expect_no_error(chk(fa_row(modelled_crossing_id = "24764263")))
   expect_error(chk(fa_row(barrier_result_code = "")), "barrier_result_code")
   expect_error(chk(fa_row(barrier_result_code = "blocked")), "barrier_result_code")
   expect_error(chk(fa_row(assessment_date = "")), "assessment_date")

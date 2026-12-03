@@ -11,8 +11,13 @@
 #    to the row's modelled_crossing_id (<schema>.pscis), dated on or after
 #    ours. A person decides whether our row still says something the
 #    province's does not.
-# 3. Rows keyed by a modelled crossing that no PSCIS crossing is matched to
-#    in <schema>.pscis: our row rules the modelled crossing. Where the
+# 3. Rows naming an id this database holds neither as a PSCIS assessment
+#    (whse_fish.pscis_assessment_svw) nor as a modelled crossing
+#    (fresh.modelled_stream_crossings): a typo, or a host loaded before the
+#    crossing; such a row rules nothing.
+# 4. Rows keyed by a modelled crossing that is in the database and that no
+#    PSCIS crossing is matched to in <schema>.pscis: our row rules the
+#    modelled crossing. Where the
 #    province has published that crossing and the build left the two
 #    unmatched, both crossings exist and the PSCIS one is ruled by the
 #    province's assessment.
@@ -68,10 +73,27 @@ if (nrow(later) == 0L) {
               nrow(later)))
   print(later, row.names = FALSE)
 }
+unknown <- DBI::dbGetQuery(conn,
+  "SELECT c.stream_crossing_id, c.modelled_crossing_id
+     FROM pg_temp.cal_rows c
+    WHERE CASE WHEN c.stream_crossing_id IS NOT NULL
+               THEN NOT EXISTS (SELECT 1 FROM whse_fish.pscis_assessment_svw a
+                                 WHERE a.stream_crossing_id = c.stream_crossing_id)
+               ELSE NOT EXISTS (SELECT 1 FROM fresh.modelled_stream_crossings m
+                                 WHERE m.modelled_crossing_id = c.modelled_crossing_id)
+          END
+    ORDER BY 1, 2")
+if (nrow(unknown) > 0L) {
+  cat(sprintf("[crossing_assessments_link] %d row(s) naming a crossing this database does not hold (a typo, or a host loaded before it): such a row rules nothing\n",
+              nrow(unknown)))
+  print(unknown, row.names = FALSE)
+}
 unmatched <- DBI::dbGetQuery(conn, sprintf(
   "SELECT c.modelled_crossing_id
      FROM pg_temp.cal_rows c
     WHERE c.stream_crossing_id IS NULL
+      AND EXISTS (SELECT 1 FROM fresh.modelled_stream_crossings m
+                   WHERE m.modelled_crossing_id = c.modelled_crossing_id)
       AND NOT EXISTS (SELECT 1 FROM %s.pscis p
                        WHERE p.modelled_crossing_id = c.modelled_crossing_id)
     ORDER BY 1", schema))

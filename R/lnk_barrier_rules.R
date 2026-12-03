@@ -389,6 +389,14 @@
       "a row needs a stream_crossing_id or a modelled_crossing_id")
   bad(whole(t$stream_crossing_id) & whole(t$modelled_crossing_id),
       "crossing ids must be whole numbers")
+  # 10 digits or more is no crossing's own id: link's aggregated id for a
+  # modelled crossing adds 1,000,000,000 (a copied id would join nothing), and
+  # past 2^31 the integer cast below gives NA
+  short <- function(x) is.na(x) | nchar(sub("^0+", "", x)) <= 9L
+  bad(short(t$stream_crossing_id) & short(t$modelled_crossing_id),
+      paste("a crossing id of 1,000,000,000 or more is not a crossing's own",
+            "id (a modelled crossing's id in link's crossings adds",
+            "1,000,000,000): give the PSCIS or modelled crossing's own id"))
   key <- ifelse(!is.na(t$stream_crossing_id), paste0("s", t$stream_crossing_id),
                 paste0("m", t$modelled_crossing_id))
   dup <- unique(id[duplicated(key) | duplicated(key, fromLast = TRUE)])

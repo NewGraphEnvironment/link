@@ -163,8 +163,10 @@ status AND no field row, on PSCIS and modelled crossings) and `field_assessment`
 BARRIER, POTENTIAL). With the table empty they select exactly the crossings `status` did, so no
 barrier moved and no persisted table outside the logs changed; `barrier_rule_id`'s names, the
 logged rule set and `config_hash` did.
-`data-raw/crossing_assessments_link_check.R` lists rows the province has since assessed and rows
-on modelled crossings no PSCIS crossing is matched to. Evidence:
+`data-raw/crossing_assessments_link_check.R` lists rows the province has since assessed, rows
+naming a crossing the database does not hold (they rule nothing), and rows on modelled crossings
+no PSCIS crossing is matched to. A crossing id of ten digits or more is refused before a run
+opens: it is no crossing's own id (link's id for a modelled crossing adds 1,000,000,000). Evidence:
 `data-raw/logs/field_assessments_557/`.
 The four barrier sets (`barriers_anthropogenic`, `_pscis`, `_dams` and unify's
 anthropogenic source) read one predicate, `.lnk_sql_barrier_selected()`; a caller's own
