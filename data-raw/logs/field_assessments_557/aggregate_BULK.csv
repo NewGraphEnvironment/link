@@ -1,0 +1,12 @@
+"crossing_id","config","species_code","spawning_km_branch","rearing_km_branch","rearing_stream_km_branch","rearing_lake_km_branch","rearing_wetland_km_branch","rearing_lake_connection_km_branch","spawning_belowupstrbarriers_km_branch","rearing_belowupstrbarriers_km_branch","rearing_stream_belowupstrbarriers_km_branch","rearing_lake_belowupstrbarriers_km_branch","rearing_wetland_belowupstrbarriers_km_branch","rearing_lake_connection_belowupstrbarriers_km_branch","spawning_km_standin","rearing_km_standin","rearing_stream_km_standin","rearing_lake_km_standin","rearing_wetland_km_standin","rearing_lake_connection_km_standin","spawning_belowupstrbarriers_km_standin","rearing_belowupstrbarriers_km_standin","rearing_stream_belowupstrbarriers_km_standin","rearing_lake_belowupstrbarriers_km_standin","rearing_wetland_belowupstrbarriers_km_standin","rearing_lake_connection_belowupstrbarriers_km_standin"
+"57793","default","BT",8.706,14.611,12.113,0.487,2.011,0.419,5.599,5.812,5.599,0,0.213,0,8.706,14.611,12.113,0.487,2.011,0.419,6.322,8.257,6.627,0,1.63,0
+"57793","default","CH",1.778,13.709,11.698,0,2.011,0,1.778,5.812,5.599,0,0.213,0,1.778,13.709,11.698,0,2.011,0,1.778,8.257,6.627,0,1.63,0
+"57793","default","CM",8.036,0,0,0,0,0,5.599,0,0,0,0,0,8.036,0,0,0,0,0,6.322,0,0,0,0,0
+"57793","default","CO",8.706,15.255,11.806,1.438,2.011,0.454,5.599,6.205,5.599,0.393,0.213,0,8.706,15.255,11.806,1.438,2.011,0.454,6.322,9.208,6.627,0.951,1.63,0.035
+"57793","default","GR",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"57793","default","KO",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"57793","default","PK",8.036,0,0,0,0,0,5.599,0,0,0,0,0,8.036,0,0,0,0,0,6.322,0,0,0,0,0
+"57793","default","RB",8.706,14.611,12.113,0.487,2.011,0.419,5.599,5.812,5.599,0,0.213,0,8.706,14.611,12.113,0.487,2.011,0.419,6.322,8.257,6.627,0,1.63,0
+"57793","default","SK",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"57793","default","ST",1.778,13.709,11.698,0,2.011,0,1.778,5.812,5.599,0,0.213,0,1.778,13.709,11.698,0,2.011,0,1.778,8.257,6.627,0,1.63,0
+"57793","default","WCT",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
