@@ -170,7 +170,8 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 # only the Imports floor guards it. So is a change in what a function does:
 # frs_aggregate() places each point on one segment since fresh 0.57.2, with
 # no formal moving, and lnk_aggregate() relies on it (#564), so the 0.58.0
-# floor is what refuses a fresh that would double a crossing at an overlap.
+# floor is what refuses a fresh that would walk upstream from both segments
+# at an overlap (doubling a crossing's totals where the two share codes).
 .lnk_fresh_required_formals <- function() {
   list(frs_db_conn = "connect_timeout",
        frs_habitat_classify = "params_method",
