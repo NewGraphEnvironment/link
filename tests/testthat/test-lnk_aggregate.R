@@ -166,6 +166,8 @@ test_that("a crossing where two FWA segments overlap is counted once (#478)", {
   conn <- skip_if_no_db()
   # A blue line where a segment starts before the one below it ends: a point
   # at that start lies in both segments' [downstream, upstream) ranges.
+  # fresh's frs_aggregate() places the point on one of them (0.57.2, #564);
+  # this test is the guard on that, and fails if the point is counted twice.
   o <- DBI::dbGetQuery(conn, "
     SELECT b.blue_line_key, b.linear_feature_id AS lfid_below,
            a.linear_feature_id AS lfid_at, a.downstream_route_measure AS m

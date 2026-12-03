@@ -28,6 +28,17 @@ Backlog move 31 in `planning/backlog.md`. Run `/planning-init <this issue>`: one
 - link passes `to` to `frs_point_snap()`, `frs_break_find()` and `frs_barriers_minimal()`; no `frs_habitat()` call in `R/`.
 - The four pinned internals' leading formals are identical at v0.57.0 and v0.58.0.
 
+## Phase 1 measured (2026-12-03, this Mac)
+
+Scratch libraries, each holding fresh alone (`R CMD INSTALL -l` from a worktree of the tag): `~/Projects/repo/.rlib-564-v0570` (v0.57.0, `cc56d6769d11fb7f1985c073bca2de0b4e7de5d4`) and `~/Projects/repo/.rlib-564-v0580` (v0.58.0, `6b13be42bf7850cdafc7be2c54db7ac6724a4047`). Link worktrees at `5c714fef`: `link-564-base` (as is) and `link-564-patched` (only `ref.linear_feature_id = p.ref_lfid AND` removed).
+
+- **Red:** the overlap test from `link-564-patched` on fresh 0.57.0 fails at `tests/testthat/test-lnk_aggregate.R:219`: `got` 0.100 km, `want` 0.050 km (the point's upstream counted twice). The other 4 tests in the file pass (27 expectations).
+- **Green:** the same test on this branch on fresh 0.58.0: 2 expectations, 2 passed, 0 skipped.
+- **Floor proof:** (1) branch, fresh 0.58.0: `lnk_preflight_fresh()` `version` "0.58.0", `version_ok` TRUE, `ok` TRUE; (2) branch `load_all()` on fresh 0.57.0: `The package "fresh" (>= 0.58.0) is required.`; (3) `link-564-base` on fresh 0.57.0, `lnk_preflight_fresh(min_version = "0.58.0", quiet = TRUE)$version_ok`: FALSE.
+- **Suite, branch on fresh 0.58.0** (`testthat::test_local()`, `NOT_CRAN=true`): 1723 tests, 0 failing, 11 skipped (3 in `test-lnk_fwapg_gate.R`, 6 in `test-lnk_pkg_git_state.R`, 2 in `test-pretest.R`, none of them the `none` re-check). "no fresh file mapped none is reached at the fresh DESCRIPTION pins" ran at the v0.58.0 pin: 2 passed.
+- **Lint** on the three changed R files: 26 lints on each side, identical by file, linter and line text; none new.
+- **`devtools::document()`:** no `man/` or `NAMESPACE` change.
+
 ## Errors Encountered
 
 | Error | Resolution |
