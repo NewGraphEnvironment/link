@@ -740,13 +740,14 @@ It lands before move 17, so the provincial builds run at the pinned fresh, and b
 
 **Touches:** `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/wsg_species_presence_review.csv`, `research/species_presence.md`, `RUNBOOK.md`, `CLAUDE.md`, a new `data-raw/logs/presence_check_542/`
 
-#542's last ask: the Duncan cutthroat sighting (the owner's snorkel survey, about 15 years ago) as one reviewed
+#542's last ask: the Duncan cutthroat sighting (the owner's snorkel survey, February 2009 by their estimate) as one reviewed
 row of `default`'s `overrides/observations_link.csv`, placed by line and measure as RUNBOOK §7 "The record
 rule" says; its checksum and shape checksum written into `default`'s `config.yaml` directly, as #472's release
 did (`data-raw/regen_provenance.R` rebuilds and dates both bundles' `rules.yaml` and rewrites three bundles'
 checksums, which would move `bcfishpass`'s `config_hash` too);
 `data-raw/observations_link_check.R` run on it; then `data-raw/wsg_species_presence_check.R` with
-`--out=data-raw/logs/presence_check_542`, so the 2026-10-31 record in `presence_check_402/` stays as dated, and
+`--out=data-raw/logs/presence_check_542 --evidence=data-raw/logs/presence_check_402/evidence` (the evidence
+directory defaults to one under `--out`, and the script stops without it), so the 2026-10-31 record in `presence_check_402/` stays as dated, and
 the DUNC story in the review tracker edited by hand (the check leaves decided rows alone). PR #569 settled the
 table's shape, what it feeds and how a source is cited. The owner gave the sighting's date, place, observer and
 method at #570's plan gate; the umbrella carries them. Gate: the row's species code. The owner identified the fish
