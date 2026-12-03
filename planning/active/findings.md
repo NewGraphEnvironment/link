@@ -50,6 +50,14 @@ Evidence and re-run command: `data-raw/logs/fresh_pin_564/README.md`.
 - The before step's quiet gate passed at 22:20:50 UTC, in the base suite's last idle minutes (it ended about 22:22); builds are deterministic, and the arms ran after.
 - `compare.R` counts came back as `integer64` and read as raw bits; cast to `int` in SQL before the compare ran.
 
+## Pre-run gate pick at the reviewed head (2026-12-03 23:27 UTC)
+
+`R_LIBS=<v0.58.0 scratch lib> bash data-raw/pretest_run.sh --config=default --schema=fresh_default --pick-only` (bash 5; macOS bash 3.2 is refused) exited 0 with no unmapped file across `4dfbfa49..HEAD` (137 changed files; inputs crossings, dams, gradient, near_river_conn, obs_upstream, observations, segments). Pick: QUES, BULK, SETN, LFRA, TOAD, OKAN, HARR, TAKL, UPCE, HORS, SAJR (the same eleven as at 0.90.0 and 0.97.0). Changed and not exercised: `data-raw/schema_consolidate.R`, `data-raw/study_area_run.sh`, `data-raw/wsg_recompute_one.R`, `R/lnk_access.R`. The full gate stays owed to move 17's launch.
+
+`test-pretest.R` re-run on the clean tree: 36 tests, 0 failing; "pretest_check.R clears a run only on a passing record…" (skipped on the dirty tree in Phase 1) ran; the one skip is "the launch check asks an every-input history…", which skipped on base too.
+
+Code-check: 3 rounds, ended by round 3's enumeration of the 65 sentences the branch wrote or changed. Round 3's two fixes (the preflight comment, BBAR's tie-break) were checked against round 3's own evidence, not by a fourth reviewer.
+
 ## Errors Encountered
 
 | Error | Resolution |

@@ -60,7 +60,7 @@ Decided while planning (mechanism, one line of why each):
 - [x] `RUNBOOK.md`: only §8d's pin paragraph (RUNBOOK.md:2674-2678) names v0.58.0; no RUNBOOK passage names link's own segment pick for the aggregate.
 - [x] `CLAUDE.md` status block for this move (what landed, Owed, facts not worth re-deriving). Mark the 2026-11-24 block's "Resolve once, highest start" fact "**Superseded 2026-MM-DD (#564):**" in the file's form: fresh resolves it since 0.57.2. The 2026-11-29 block's Owed line for fresh 0.57.0 on hosts (and its stale `a6ef2e89` for this Mac) is superseded by this block's 0.58.0 line.
 - [x] Edit #564's body if the work moved anything it says.
-- [ ] Last, after the final `/code-check` fix: `R_LIBS=<v0.58.0 scratch lib> bash data-raw/pretest_run.sh --config=default --schema=fresh_default --pick-only` (data-raw/pretest.R:509 runs `load_all()`); no unmapped file across the history range; its pick into the evidence README.
+- [x] Last, after the final `/code-check` fix: `R_LIBS=<v0.58.0 scratch lib> bash data-raw/pretest_run.sh --config=default --schema=fresh_default --pick-only` (data-raw/pretest.R:509 runs `load_all()`); no unmapped file across the history range; its pick into the evidence README.
 
 ## Owed at the end (reported, done after merge)
 
@@ -70,9 +70,9 @@ Decided while planning (mechanism, one line of why each):
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: the overlap test fails with the restriction dropped at fresh 0.57.0 and passes at 0.58.0, both shown to run; Phase 2 proves no persisted digest or token moves at the pin, arms A and B give identical per-crossing rows, and arm C sees the double count at the overlap points; `lnk_preflight_fresh()` passes at 0.58.0 and refuses 0.57.0; `--pick-only` finds no unmapped file.
