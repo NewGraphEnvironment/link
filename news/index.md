@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.103.0
 
 - **Fish records of link’s own count as provincial ones; a barrier rule
   reads our own field assessments**
