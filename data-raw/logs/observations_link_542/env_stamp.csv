@@ -1,0 +1,24 @@
+"schema_persist","watershed_group_code","config_name","link_version","link_sha","link_dirty","fresh_version","fresh_sha","token_cut","token_acc","start_utc","end_utc","bcfishobs_rows_now"
+"zz552_bcfp_branch","DUNC","bcfishpass","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-ssf-all-4","acc-bcfp-6",2026-12-02 22:28:35.462425,2026-12-02 22:31:06.963293,375959
+"zz552_bcfp_branch","ADMS","bcfishpass","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-ssf-all-4","acc-bcfp-6",2026-12-02 22:40:44.430866,2026-12-02 22:44:45.444758,375959
+"zz552_bcfp_branch","BULK","bcfishpass","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-ssf-all-4","acc-bcfp-6",2026-12-02 23:08:08.311603,2026-12-02 23:12:41.182572,375959
+"zz552_bcfp_main","DUNC","bcfishpass","0.102.0","db1208917beb52575ea0f2028f98c8bd439bfe90",FALSE,"0.57.1",NA,"cut-full-ssf-all-4","acc-bcfp-6",2026-12-02 22:25:53.750877,2026-12-02 22:28:31.361271,375959
+"zz552_bcfp_main","ADMS","bcfishpass","0.102.0","db1208917beb52575ea0f2028f98c8bd439bfe90",FALSE,"0.57.1",NA,"cut-full-ssf-all-4","acc-bcfp-6",2026-12-02 22:36:51.562866,2026-12-02 22:40:40.964985,375959
+"zz552_bcfp_main","BULK","bcfishpass","0.102.0","db1208917beb52575ea0f2028f98c8bd439bfe90",FALSE,"0.57.1",NA,"cut-full-ssf-all-4","acc-bcfp-6",2026-12-02 23:03:29.520936,2026-12-02 23:08:04.515384,375959
+"zz552_bcfp_rerun","DUNC","bcfishpass","0.102.0","cb6199244006697e3c2af4c0726c90d8c24be004",FALSE,"0.57.1",NA,"cut-full-ssf-all-4","acc-bcfp-6",2026-12-03 01:59:25.221327,2026-12-03 02:01:50.143929,375959
+"zz552_bcfp_rerun","ADMS","bcfishpass","0.102.0","cb6199244006697e3c2af4c0726c90d8c24be004",FALSE,"0.57.1",NA,"cut-full-ssf-all-4","acc-bcfp-6",2026-12-03 02:04:58.170774,2026-12-03 02:08:44.506424,375959
+"zz552_bcfp_rerun","BULK","bcfishpass","0.102.0","cb6199244006697e3c2af4c0726c90d8c24be004",FALSE,"0.57.1",NA,"cut-full-ssf-all-4","acc-bcfp-6",2026-12-03 02:16:20.338439,2026-12-03 02:23:02.208463,375959
+"zz552_default_branch","DUNC","default","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 22:22:54.936055,2026-12-02 22:25:49.489157,375959
+"zz552_default_branch","ADMS","default","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 22:33:49.656052,2026-12-02 22:36:48.15353,375959
+"zz552_default_branch","BULK","default","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 22:55:40.11555,2026-12-02 23:03:25.278431,375959
+"zz552_default_main","DUNC","default","0.102.0","db1208917beb52575ea0f2028f98c8bd439bfe90",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 22:19:44.813554,2026-12-02 22:22:40.47762,375959
+"zz552_default_main","ADMS","default","0.102.0","db1208917beb52575ea0f2028f98c8bd439bfe90",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 22:31:11.492573,2026-12-02 22:33:45.164763,375959
+"zz552_default_main","BULK","default","0.102.0","db1208917beb52575ea0f2028f98c8bd439bfe90",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 22:44:50.740433,2026-12-02 22:55:35.129762,375959
+"zz552_default_rerun","DUNC","default","0.102.0","cb6199244006697e3c2af4c0726c90d8c24be004",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-03 01:56:25.674317,2026-12-03 01:59:21.28236,375959
+"zz552_default_rerun","ADMS","default","0.102.0","cb6199244006697e3c2af4c0726c90d8c24be004",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-03 02:01:54.494594,2026-12-03 02:04:54.924733,375959
+"zz552_default_rerun","BULK","default","0.102.0","cb6199244006697e3c2af4c0726c90d8c24be004",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-03 02:08:49.247517,2026-12-03 02:16:16.430416,375959
+"zz552_default_standin","DUNC","default_standin552","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 22:39:40.251387,2026-12-02 22:42:55.137104,375959
+"zz552_default_standin","DUNC","default_standin552","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 22:44:28.516603,2026-12-02 22:47:36.066529,375959
+"zz552_default_standin","DUNC","default_standin552","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 22:48:00.45197,2026-12-02 22:51:06.185819,375959
+"zz552_default_standin","ADMS","default_standin552","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 23:01:23.908191,2026-12-02 23:04:48.737741,375959
+"zz552_default_standin","BULK","default_standin552","0.102.0","8c51bddd5225c1048029e1f0aa86ca794dbb7f6c",FALSE,"0.57.1",NA,"cut-full-top-5","acc-v9",2026-12-02 23:13:04.253034,2026-12-02 23:20:52.059578,375959

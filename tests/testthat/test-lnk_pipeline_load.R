@@ -154,3 +154,29 @@ test_that(".lnk_pipeline_apply_pscis is a no-op when no PSCIS fixes match", {
 
   expect_equal(override_calls, 0L)
 })
+
+test_that("the bundle's field assessments are staged typed, rows or none (#557, DB)", {
+  conn <- skip_if_no_db()
+  s <- paste0("zz_lnk_t557_", Sys.getpid())
+  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
+  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
+  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)))
+  cols <- function() DBI::dbGetQuery(conn, sprintf(
+    "SELECT column_name, data_type FROM information_schema.columns
+      WHERE table_schema = %s AND table_name = 'crossing_assessments_link'
+      ORDER BY ordinal_position", DBI::dbQuoteString(conn, s)))
+  # no file declared: nothing staged
+  expect_false(.lnk_crossing_assessments_link_stage(conn, s, list()))
+  expect_identical(nrow(cols()), 0L)
+  # default's header-only file: an empty table with typed columns
+  ld <- lnk_load_overrides(lnk_config("default"))
+  expect_true(.lnk_crossing_assessments_link_stage(conn, s, ld))
+  ct <- cols()
+  expect_identical(ct$column_name, .lnk_crossing_assessments_link_cols)
+  ty <- stats::setNames(ct$data_type, ct$column_name)
+  expect_identical(unname(ty[c("stream_crossing_id", "assessment_date",
+                               "outlet_drop", "barrier_result_code")]),
+                   c("integer", "date", "double precision", "text"))
+  expect_identical(DBI::dbGetQuery(conn, sprintf(
+    "SELECT count(*)::int AS n FROM %s.crossing_assessments_link", s))$n, 0L)
+})

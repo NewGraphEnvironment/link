@@ -32,6 +32,10 @@
 #'     when the config bundle has fixes matching this AOI)
 #'   - `<schema>.pscis_fixes` — PSCIS status overrides for the AOI
 #'     (only when the config bundle has entries matching this AOI)
+#'   - `<schema>.crossing_assessments_link` — the bundle's own field
+#'     assessments of crossings, typed (whenever the bundle declares
+#'     `crossing_assessments_link`, rows or none; link#557), which a barrier
+#'     rule reads as `field_assessment`
 #'
 #' @param conn A [DBI::DBIConnection-class] object (localhost fwapg,
 #'   typically from [lnk_db_conn()]).
@@ -88,6 +92,8 @@ lnk_pipeline_load <- function(conn, aoi, cfg, loaded, schema) {
   crossings <- .lnk_pipeline_load_crossings(conn, aoi, loaded, schema)
   .lnk_pipeline_apply_fixes(conn, aoi, loaded, schema, crossings)
   .lnk_pipeline_apply_pscis(conn, aoi, loaded, schema)
+  # The bundle's own field assessments (link#557), for the barrier rules.
+  .lnk_crossing_assessments_link_stage(conn, schema, loaded)
 
   invisible(conn)
 }

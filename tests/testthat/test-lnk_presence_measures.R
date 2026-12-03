@@ -197,3 +197,12 @@ test_that("the per-record measures keep one row per record, the preferred specie
   expect_equal(nrow(.lnk_measures_per_record(m[0, ], prefer = "ST")), 0L)
   expect_error(.lnk_measures_per_record(m))
 })
+
+test_that("the measures read the relation they are given (#542)", {
+  s <- paste(.lnk_presence_measures_sql(1950L, 2026L), collapse = "\n")
+  expect_match(s, "FROM bcfishobs.observations o", fixed = TRUE)
+  rel <- "(SELECT * FROM bcfishobs.observations UNION ALL SELECT * FROM pg_temp.observations_link)"
+  s2 <- paste(.lnk_presence_measures_sql(1950L, 2026L, rel), collapse = "\n")
+  expect_match(s2, paste0("FROM ", rel, " o"), fixed = TRUE)
+  expect_false(grepl("FROM bcfishobs.observations o", s2, fixed = TRUE))
+})

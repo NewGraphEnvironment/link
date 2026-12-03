@@ -31,7 +31,11 @@
 #'
 #' @param records Data frame of fish records with `observation_key`,
 #'   `watershed_group_code`, `species_code`, `observation_date` (Date),
-#'   `source` and `source_ref`.
+#'   `source` and `source_ref`: bcfishobs's and the bundle's own
+#'   (`overrides/observations_link.csv`, link#542), read by
+#'   `data-raw/wsg_species_presence_check.R` from the relation
+#'   `.lnk_observation_source()` builds, so a link record supports a cell and
+#'   is named among its sources (`link survey`, `colleague`, `literature`).
 #' @param loaded Named list from [lnk_load_overrides()]: uses
 #'   `wsg_species_presence`, `observation_exclusions`, `species_pooling` and
 #'   `species_groups`.

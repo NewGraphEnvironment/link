@@ -90,10 +90,19 @@ regions <- utils::read.csv(.lnk_wsg_regions_path(), stringsAsFactors = FALSE,
 conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
                     user = "postgres", password = "postgres")
 
-records <- dbGetQuery(conn, "
+# The provincial records and the bundle's own (link#542), one relation read at
+# every record query below, so a link record supports a cell as a provincial
+# one does. The plain table when the bundle has no row that counts.
+obs_src <- .lnk_observation_source(conn, "pg_temp", "bcfishobs.observations",
+                                   loaded)
+records <- dbGetQuery(conn, paste0("
   SELECT observation_key, watershed_group_code, species_code,
          observation_date, source, source_ref
-  FROM bcfishobs.observations")
+  FROM ", obs_src, " o"))
+# The cross-checks below are written with __OBS_SRC__ where they read records.
+query_obs <- function(conn, sql) {
+  dbGetQuery(conn, sub("__OBS_SRC__", obs_src, sql, fixed = TRUE))
+}
 stopifnot(inherits(records$observation_date, "Date"))
 
 res <- .lnk_presence_check(records, loaded, n_min = n_min, year_min = year_min,
@@ -126,7 +135,7 @@ meas <- .lnk_presence_measures(
   incl_keys = .lnk_observation_release_include_keys(loaded),
   aliases = .lnk_record_aliases(loaded,
                                 loaded$wsg_species_presence$watershed_group_code),
-  year_min = year_min, year_now = year_now)
+  year_min = year_min, year_now = year_now, observations = obs_src)
 # One row per record and species it reads as: an alias can count as two.
 if (!setequal(meas$observation_key, records$observation_key) ||
     anyDuplicated(meas[, c("observation_key", "species_code")])) {
@@ -161,7 +170,7 @@ pc_alias <- .lnk_record_aliases(loaded, loaded$wsg_species_presence$watershed_gr
 dbWriteTable(conn, "pc_alias", pc_alias, temporary = TRUE, overwrite = TRUE)
 dbWriteTable(conn, "pc_alias_zone", .lnk_record_aliases_everywhere(pc_alias),
              temporary = TRUE, overwrite = TRUE)
-sql <- dbGetQuery(conn, sprintf("
+sql <- query_obs(conn, sprintf("
   WITH o AS (
     SELECT o.watershed_group_code,
            coalesce(a.species_code, o.species_code) AS species_code,
@@ -173,7 +182,7 @@ sql <- dbGetQuery(conn, sprintf("
               OR coalesce(o.source_ref ILIKE '%%STOCKING%%', false)
               OR i.observation_key IS NOT NULL)) AS release,
            extract(year FROM o.observation_date)::int AS yr
-    FROM bcfishobs.observations o
+    FROM __OBS_SRC__ o
     LEFT JOIN pg_temp.pc_excl x ON x.observation_key = o.observation_key
     LEFT JOIN (SELECT DISTINCT observation_key FROM pg_temp.pc_incl) i
       ON i.observation_key = o.observation_key
@@ -213,7 +222,7 @@ n_cmp_records <- sum(cmp$n_records)
 # recounted: main stem, lakes, kokanee lakes, class above, elevation.
 zr <- zones[, c("species_code", "code50")]
 dbWriteTable(conn, "pc_zones_raw", zr, temporary = TRUE, overwrite = TRUE)
-sqm <- dbGetQuery(conn, sprintf("
+sqm <- query_obs(conn, sprintf("
   WITH o AS (
     SELECT o.observation_key, o.watershed_group_code,
            coalesce(a.species_code, o.species_code) AS species_code,
@@ -224,7 +233,7 @@ sqm <- dbGetQuery(conn, sprintf("
                   THEN o.waterbody_identifier
                 ELSE o.blue_line_key::text END AS wb,
            extract(year FROM o.observation_date) AS yr
-    FROM bcfishobs.observations o
+    FROM __OBS_SRC__ o
     LEFT JOIN pg_temp.pc_excl x ON x.observation_key = o.observation_key
     LEFT JOIN (SELECT DISTINCT observation_key FROM pg_temp.pc_incl) i
       ON i.observation_key = o.observation_key
@@ -408,7 +417,7 @@ writeLines(c(
           if (is.null(cfg$files$wsg_species_presence$overlay)) "" else
             paste0(" + overlay ", cfg$files$wsg_species_presence$overlay)),
   "db: docker fwapg localhost:5432",
-  sprintf("bcfishobs.observations rows: %d; newest observation_date not after today %s",
+  sprintf("observation records (bcfishobs.observations and link rows): %d; newest observation_date not after today %s",
           nrow(records), format(max(valid_dates))),
   sprintf("rule: %s", rule),
   sprintf("groups: %d; cells: %d; flagged: %d (present_unsupported %d, absent_recorded %d)",

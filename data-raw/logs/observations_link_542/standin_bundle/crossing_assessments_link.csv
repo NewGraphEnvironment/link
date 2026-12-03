@@ -1,0 +1,2 @@
+stream_crossing_id,modelled_crossing_id,assessment_date,barrier_result_code,crossing_type_code,crossing_subtype_code,diameter_or_span,length_or_width,outlet_drop,culvert_slope,stream_width_ratio,final_score,assessor,source,source_ref,reviewer_name,review_date,notes
+,1800041,2025-08-01,PASSABLE,OBS,BRIDGE,,,,,,,,proof,link#552 proof (not an assessment),,,stand-in row for the proof build only

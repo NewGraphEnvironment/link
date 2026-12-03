@@ -417,3 +417,13 @@ test_that("a record only the bundle's own exclusions list does not count (#436)"
   expect_identical(cell(res, "W2", "CO")$n_kept, 0L)
   expect_true(is.na(cell(res, "W2", "CO")$flag))
 })
+
+test_that("a link record supports its cell and is named among its sources (#542)", {
+  r <- rbind(rec("k1", "W2", "BT", source = "link survey: snorkel 2024",
+                 source_ref = "report 1"))
+  res <- .lnk_presence_check(r, loaded_pc(), n_min = 1L, year_min = 1950L,
+                             year_now = 2026L, regions = regions_pc)
+  c1 <- cell(res, "W2", "BT")
+  expect_identical(c1$flag, "absent_recorded")
+  expect_match(c1$sources, "link survey (1)", fixed = TRUE)
+})

@@ -10,8 +10,12 @@
 #' Rows sharing a `rule_id` are ANDed into one rule, different `rule_id`s are
 #' ORed, a NULL value matches only `is_null`, and row order means nothing.
 #' `applies_to` scopes a row to crossing sources. `column_name` is read from a
-#' source in `.lnk_barrier_rule_sources`: the crossing row itself, or the
-#' crossing's PSCIS assessment. `species` accepts only `*` and `outcome` only
+#' source in `.lnk_barrier_rule_sources`: the crossing row itself, the
+#' crossing's PSCIS assessment, or the bundle's own field assessment
+#' (`overrides/crossing_assessments_link.csv`, link#557). Which assessment
+#' wins where both exist is written in rules: an `is_null` row on the field
+#' assessment ANDed with a rule on the province's says "the province's where
+#' we have none". `species` accepts only `*` and `outcome` only
 #' `barrier`: the columns exist so a later rule that blocks a species adds rows,
 #' not a redesign.
 #'
@@ -76,6 +80,24 @@
   pa_scope <- vapply(scope, function(v) identical(trimws(v), "PSCIS"), logical(1))
   bad(r$source_table != "pscis_assessment" | pa_scope,
       "a pscis_assessment row must have applies_to PSCIS", r$rule_id)
+  # field_assessment joins PSCIS and modelled crossings only: a dam never
+  # joins, so scoped to CABD or `*` an is_null row would catch every dam.
+  fa_scope <- vapply(scope, function(v) {
+    v <- trimws(v)
+    length(v) > 0L && all(v %in% c("PSCIS", "MODELLED_CROSSINGS"))
+  }, logical(1))
+  bad(r$source_table != "field_assessment" | fa_scope,
+      "a field_assessment row must have applies_to PSCIS and/or MODELLED_CROSSINGS",
+      r$rule_id)
+  if (any(r$source_table == "field_assessment") &&
+      is.null(loaded[["crossing_assessments_link"]])) {
+    stop("parameters_barrier_rules: a rule reads field_assessment but the ",
+         "bundle declares no crossing_assessments_link file: ",
+         paste(unique(r$rule_id[r$source_table == "field_assessment"]),
+               collapse = ", "), call. = FALSE)
+  }
+  # The table's own checks, so a bad row stops before a run opens.
+  .lnk_crossing_assessments_link(loaded)
   needs_value <- !r$operator %in% c("is_null", "not_null")
   bad(!needs_value | (!is.na(r$value) & nzchar(r$value)),
       "a value is needed for operator", r$operator)
@@ -100,20 +122,40 @@
 
 #' Where a barrier rule reads its column
 #'
-#' `table` is what the column list is read from (`NULL` for the crossing row);
-#' `alias` names it in the rules' query; `join` joins it to the crossings
-#' alias `c`; `derived` adds columns computed from it.
+#' `table(schema, args)` gives the relation the column list is read from and
+#' joined (`args$pscis_table` the province's view); `alias` names it in the
+#' rules' query; `join` joins it (`%s`) to the crossings alias `c`; `derived`
+#' adds columns computed from it; `prepare(conn, schema, args)`, when set,
+#' builds the relation first.
 #' @noRd
 .lnk_barrier_rule_sources <- list(
-  crossings = list(table = NULL, alias = "c", join = NULL, derived = NULL),
+  crossings = list(
+    table = function(schema, args) paste0(schema, ".crossings"),
+    alias = "c", join = NULL, derived = NULL, prepare = NULL),
   pscis_assessment = list(
-    table = "whse_fish.pscis_assessment_svw", alias = "pa",
+    table = function(schema, args) args$pscis_table, alias = "pa",
     join = paste0(
       "LEFT JOIN %s pa ON c.crossing_source = 'PSCIS' ",
       "AND c.aggregated_crossings_id = pa.stream_crossing_id::text"),
     # The culvert's slope times its length, as the severity thresholds link
     # shipped until 0.93.0 (`thresholds_default.csv`) computed it.
-    derived = c(slope_length = "(pa.culvert_slope * pa.length_or_width)"))
+    derived = c(slope_length = "(pa.culvert_slope * pa.length_or_width)"),
+    prepare = NULL),
+  # The bundle's own field assessments (link#557), staged by
+  # lnk_pipeline_load() and resolved to crossings by
+  # .lnk_crossing_assessments_link_join().
+  field_assessment = list(
+    table = function(schema, args) {
+      paste0(schema, ".crossing_assessments_link_join")
+    },
+    alias = "fa",
+    join = paste0(
+      "LEFT JOIN %s fa ON fa.crossing_source = c.crossing_source ",
+      "AND fa.aggregated_crossings_id = c.aggregated_crossings_id"),
+    derived = c(slope_length = "(fa.culvert_slope * fa.length_or_width)"),
+    prepare = function(conn, schema, args) {
+      .lnk_crossing_assessments_link_join(conn, schema)
+    })
 )
 
 
@@ -128,7 +170,8 @@
 #' A rule's `column_name` is checked against its source's columns, and its value
 #' typed by the column (a number for a numeric column) and quoted through DBI,
 #' so a value cannot inject SQL. A PSCIS source holding two assessments for one
-#' crossing in the table is refused.
+#' crossing in the table is refused, and so is a field assessment table two
+#' of whose rows join one crossing.
 #'
 #' @param conn DBI connection.
 #' @param schema Working schema holding `crossings`.
@@ -141,16 +184,12 @@
   .lnk_validate_identifier(schema, "schema")
   .lnk_validate_identifier(pscis_table, "pscis_table")
   used <- unique(rules$source_table)
+  args <- list(pscis_table = pscis_table)
   types <- list()
   for (src in used) {
     spec <- .lnk_barrier_rule_sources[[src]]
-    tbl <- if (is.null(spec$table)) {
-      paste0(schema, ".crossings")
-    } else if (src == "pscis_assessment") {
-      pscis_table
-    } else {
-      spec$table
-    }
+    if (!is.null(spec$prepare)) spec$prepare(conn, schema, args)
+    tbl <- spec$table(schema, args)
     cols <- DBI::dbGetQuery(conn, sprintf(
       "SELECT a.attname AS column_name, format_type(a.atttypid, a.atttypmod) AS type
          FROM pg_attribute a
@@ -196,9 +235,8 @@
             DBI::dbQuoteString(conn, id))
   }, character(1))
   joins <- vapply(setdiff(used, "crossings"), function(src) {
-    sprintf(.lnk_barrier_rule_sources[[src]]$join,
-            if (src == "pscis_assessment") pscis_table else
-              .lnk_barrier_rule_sources[[src]]$table)
+    spec <- .lnk_barrier_rule_sources[[src]]
+    sprintf(spec$join, spec$table(schema, args))
   }, character(1))
 
   .lnk_db_execute(conn, sprintf(
@@ -283,4 +321,198 @@
   } else {
     paste0(p, "barrier_status IN ('BARRIER', 'POTENTIAL')")
   }
+}
+
+
+#' The columns of a bundle's own field assessments (link#557)
+#'
+#' The measurement columns carry the province's names
+#' (`whse_fish.pscis_assessment_svw`), so a rule written for
+#' `pscis_assessment` reads ours by changing its `source_table`.
+#' @noRd
+.lnk_crossing_assessments_link_cols <- c(
+  "stream_crossing_id", "modelled_crossing_id", "assessment_date",
+  "barrier_result_code", "crossing_type_code", "crossing_subtype_code",
+  "diameter_or_span", "length_or_width", "outlet_drop", "culvert_slope",
+  "stream_width_ratio", "final_score", "assessor", "source", "source_ref",
+  "reviewer_name", "review_date", "notes")
+
+#' @noRd
+.lnk_crossing_assessments_link_num <- c(
+  "diameter_or_span", "length_or_width", "outlet_drop", "culvert_slope",
+  "stream_width_ratio", "final_score")
+
+#' A bundle's own field assessments of crossings, checked (link#557)
+#'
+#' `overrides/crossing_assessments_link.csv`: one row per crossing, its current
+#' field assessment by our crews (an earlier one lives in git history). The
+#' key is `stream_crossing_id` where the row has one, and then that alone;
+#' otherwise `modelled_crossing_id`. Checks that need no database, run from
+#' `.lnk_barrier_rules()` so a bad row stops before a run opens: every column;
+#' an id (a whole number under 1,000,000,000, so not link's own id for a
+#' modelled crossing) on each row, unique per key; `barrier_result_code`
+#' one of the province's codes; `assessment_date` an ISO date and
+#' `review_date` one or empty; each measurement a number or empty;
+#' `source_ref` filled.
+#'
+#' @param loaded Named list from [lnk_load_overrides()].
+#' @return The rows typed (ids integer, dates Date, measurements numeric,
+#'   empty text `NA`), or `NULL` when the bundle declares no file.
+#' @noRd
+.lnk_crossing_assessments_link <- function(loaded) {
+  t <- loaded[["crossing_assessments_link"]]
+  if (is.null(t)) return(NULL)
+  cols <- .lnk_crossing_assessments_link_cols
+  miss <- setdiff(cols, names(t))
+  if (length(miss) > 0L) {
+    stop("crossing_assessments_link lacks column(s): ",
+         paste(miss, collapse = ", "), call. = FALSE)
+  }
+  t <- as.data.frame(lapply(t[, cols, drop = FALSE], function(x) {
+    x <- trimws(as.character(x))
+    x[!is.na(x) & !nzchar(x)] <- NA_character_
+    x
+  }), stringsAsFactors = FALSE)
+  id <- ifelse(!is.na(t$stream_crossing_id),
+               paste0("stream_crossing_id ", t$stream_crossing_id),
+               ifelse(!is.na(t$modelled_crossing_id),
+                      paste0("modelled_crossing_id ", t$modelled_crossing_id),
+                      paste0("row ", seq_len(nrow(t)))))
+  bad <- function(ok, what) {
+    ok[is.na(ok)] <- FALSE
+    if (!all(ok)) {
+      stop("crossing_assessments_link: ", what, ": ",
+           paste(unique(id[!ok]), collapse = ", "), call. = FALSE)
+    }
+  }
+  whole <- function(x) is.na(x) | grepl("^[0-9]+$", x)
+  bad(!is.na(t$stream_crossing_id) | !is.na(t$modelled_crossing_id),
+      "a row needs a stream_crossing_id or a modelled_crossing_id")
+  bad(whole(t$stream_crossing_id) & whole(t$modelled_crossing_id),
+      "crossing ids must be whole numbers")
+  # 10 digits or more is no crossing's own id: link's aggregated id for a
+  # modelled crossing adds 1,000,000,000 (a copied id would join nothing), and
+  # past 2^31 the integer cast below gives NA
+  short <- function(x) is.na(x) | nchar(sub("^0+", "", x)) <= 9L
+  bad(short(t$stream_crossing_id) & short(t$modelled_crossing_id),
+      paste("a crossing id of 1,000,000,000 or more is not a crossing's own",
+            "id (a modelled crossing's id in link's crossings adds",
+            "1,000,000,000): give the PSCIS or modelled crossing's own id"))
+  key <- ifelse(!is.na(t$stream_crossing_id), paste0("s", t$stream_crossing_id),
+                paste0("m", t$modelled_crossing_id))
+  dup <- unique(id[duplicated(key) | duplicated(key, fromLast = TRUE)])
+  if (length(dup) > 0L) {
+    stop("crossing_assessments_link: two rows for one crossing: ",
+         paste(dup, collapse = ", "), call. = FALSE)
+  }
+  bad(t$barrier_result_code %in% c("BARRIER", "POTENTIAL", "PASSABLE",
+                                   "UNKNOWN"),
+      "barrier_result_code must be BARRIER, POTENTIAL, PASSABLE or UNKNOWN")
+  iso <- function(x) grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", x) &
+    !is.na(as.Date(x, optional = TRUE))
+  bad(!is.na(t$assessment_date) & iso(t$assessment_date),
+      "assessment_date must be YYYY-MM-DD")
+  bad(is.na(t$review_date) | iso(t$review_date),
+      "review_date must be YYYY-MM-DD or empty")
+  for (c in .lnk_crossing_assessments_link_num) {
+    bad(is.na(t[[c]]) | grepl("^-?[0-9]+(\\.[0-9]+)?$", t[[c]]),
+        paste0(c, " must be a number or empty"))
+  }
+  bad(!is.na(t$source_ref), "source_ref is required")
+  for (c in c("stream_crossing_id", "modelled_crossing_id")) {
+    t[[c]] <- as.integer(t[[c]])
+  }
+  for (c in .lnk_crossing_assessments_link_num) t[[c]] <- as.numeric(t[[c]])
+  t$assessment_date <- as.Date(t$assessment_date)
+  t$review_date <- as.Date(t$review_date)
+  rownames(t) <- NULL
+  t
+}
+
+
+#' Stage the bundle's field assessments in the working schema (link#557)
+#'
+#' `<schema>.crossing_assessments_link`, typed, whenever the bundle declares
+#' the file, rows or none, so a rule reading `field_assessment` always has a
+#' relation to join. Called by [lnk_pipeline_load()]; nothing between it and
+#' the rules drops it.
+#' @noRd
+.lnk_crossing_assessments_link_stage <- function(conn, schema, loaded) {
+  t <- .lnk_crossing_assessments_link(loaded)
+  if (is.null(t)) return(invisible(FALSE))
+  DBI::dbWriteTable(conn, DBI::Id(schema = schema,
+                                  table = "crossing_assessments_link"),
+                    t, overwrite = TRUE)
+  invisible(TRUE)
+}
+
+
+#' Each field assessment row, resolved to the crossing it rules (link#557)
+#'
+#' `<schema>.crossing_assessments_link_join`: the staged rows with the
+#' crossing's `crossing_source` and `aggregated_crossings_id`. A row with a
+#' `stream_crossing_id` rules that PSCIS crossing alone. A row with only a
+#' `modelled_crossing_id` rules that modelled crossing, or, where the PSCIS
+#' build matched a PSCIS crossing to it (`<schema>.pscis`), that PSCIS
+#' crossing, which then stands in the modelled one's place in `crossings`.
+#' Two rows joining one crossing are refused, and so is one row joining two
+#' (where the build matched two PSCIS crossings to its modelled crossing).
+#' @noRd
+.lnk_crossing_assessments_link_join <- function(conn, schema) {
+  .lnk_validate_identifier(schema, "schema")
+  fa <- paste0(schema, ".crossing_assessments_link")
+  for (tbl in c(fa, paste0(schema, ".pscis"))) {
+    ok <- DBI::dbGetQuery(conn, sprintf("SELECT to_regclass(%s) IS NOT NULL AS ok",
+                                        DBI::dbQuoteString(conn, tbl)))$ok
+    if (!isTRUE(ok)) {
+      stop("a barrier rule reads field_assessment but ", tbl, " does not ",
+           "exist (lnk_pipeline_load() stages the field assessments, ",
+           "lnk_pipeline_crossings() builds pscis)", call. = FALSE)
+    }
+  }
+  to <- paste0(schema, ".crossing_assessments_link_join")
+  .lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS %s", to))
+  .lnk_db_execute(conn, sprintf(
+    "CREATE TABLE %1$s AS
+     SELECT 'PSCIS'::text AS crossing_source,
+            fa.stream_crossing_id::text AS aggregated_crossings_id, fa.*
+       FROM %2$s fa
+      WHERE fa.stream_crossing_id IS NOT NULL
+     UNION ALL
+     SELECT 'MODELLED_CROSSINGS'::text,
+            (fa.modelled_crossing_id::bigint + 1000000000)::text, fa.*
+       FROM %2$s fa
+      WHERE fa.stream_crossing_id IS NULL
+     UNION ALL
+     SELECT 'PSCIS'::text, p.stream_crossing_id::text, fa.*
+       FROM %2$s fa
+       JOIN %3$s.pscis p ON p.modelled_crossing_id = fa.modelled_crossing_id
+      WHERE fa.stream_crossing_id IS NULL",
+    to, fa, schema))
+  dup <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT j.crossing_source, j.aggregated_crossings_id
+       FROM %s j
+       JOIN %s.crossings c USING (crossing_source, aggregated_crossings_id)
+      GROUP BY 1, 2 HAVING count(*) > 1 LIMIT 1", to, schema))
+  if (nrow(dup) > 0L) {
+    stop("crossing_assessments_link: two rows join ", dup$crossing_source[1],
+         " crossing ", dup$aggregated_crossings_id[1],
+         "; a barrier rule cannot tell which to read", call. = FALSE)
+  }
+  # and the converse: the PSCIS build can match two PSCIS crossings to one
+  # modelled crossing (an xref row beside a snap), so a row naming only that
+  # modelled crossing would rule both
+  two <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT j.modelled_crossing_id, count(*)::int AS n
+       FROM %s j
+       JOIN %s.crossings c USING (crossing_source, aggregated_crossings_id)
+      WHERE j.stream_crossing_id IS NULL
+      GROUP BY 1 HAVING count(*) > 1 ORDER BY 1 LIMIT 1", to, schema))
+  if (nrow(two) > 0L) {
+    stop("crossing_assessments_link: the row for modelled crossing ",
+         two$modelled_crossing_id[1], " joins ", two$n[1], " crossings (the ",
+         "PSCIS build matched more than one PSCIS crossing to it); give the ",
+         "row the stream_crossing_id it assesses", call. = FALSE)
+  }
+  invisible(to)
 }

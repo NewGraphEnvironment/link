@@ -111,6 +111,7 @@ link,^inst/extdata/configs/{config}/parameters_fresh\.csv$,obs_upstream,"lift da
 link,^inst/extdata/configs/{config}/parameters_barrier_lifts\.csv$,observations,"further observation-lift rules per species (#236)"
 link,^inst/extdata/configs/{config}/parameters_barrier_rules\.csv$,crossings,"which crossings are human-made barriers (#341)"
 link,^inst/extdata/configs/{config}/parameters_barrier_rules\.csv$,dams,"which dams are human-made barriers (#341)"
+link,^inst/extdata/configs/{config}/overrides/crossing_assessments_link\.csv$,crossings,"our own field assessments, which the barrier rules read (#557)"
 link,^inst/extdata/configs/{config}/parameters_mapping_code_rules\.csv$,segments,"the mapping code's barrier token for each segment, as rules (#197)"
 link,^inst/extdata/configs/{config}/config\.yaml$,any,"pipeline knobs (break sources, observation breaks, dams, discharge)"
 link,^inst/extdata/configs/{config}/config\.yaml$,segments,"pipeline knobs (break sources, observation breaks, dams, discharge)"
@@ -129,6 +130,10 @@ link,^inst/extdata/configs/{config}/overrides/(user_modelled_crossing_fixes[_0-9
 link,^inst/extdata/configs/{config}/overrides/(cabd_[a-z_]+)\.csv$,dams,"dam additions, exclusions and passability"
 link,^inst/extdata/configs/{config}/overrides/(user_barriers_definite|user_barriers_definite_control|observation_exclusions|observation_exclusions_link)\.csv$,observations,barrier controls and observation exclusions
 link,^inst/extdata/configs/{config}/overrides/(user_barriers_definite|user_barriers_definite_control|observation_exclusions|observation_exclusions_link)\.csv$,gradient,barrier controls and observation exclusions
+link,^inst/extdata/configs/{config}/overrides/observations_link\.csv$,observations,"link's own fish records count as provincial ones: breaks, code 2 and the lifts (#542)"
+link,^inst/extdata/configs/{config}/overrides/observations_link\.csv$,obs_upstream,"link's own fish records count as provincial ones: breaks, code 2 and the lifts (#542)"
+link,^inst/extdata/configs/{config}/overrides/observations_link\.csv$,gradient,"link's own fish records count as provincial ones: breaks, code 2 and the lifts (#542)"
+link,^inst/extdata/configs/{config}/overrides/observations_link\.csv$,segments,"link's own fish records count as provincial ones: breaks, code 2 and the lifts (#542)"
 link,^inst/extdata/configs/{config}/overrides/(user_habitat_classification|dfo_known_sockeye_lakes|wsg_species_presence|wsg_species_presence_overlay|wcrp_watersheds)\.csv$,segments,habitat overlays and species presence
 link,^inst/extdata/configs/{config}/overrides/(wsg_species_presence|wsg_species_presence_overlay)\.csv$,observations,"a presence cell decides which records a group reads, as which species (the record rule), and which species' barriers break its streams (#501)"
 link,^inst/extdata/configs/{config}/overrides/(wsg_species_presence|wsg_species_presence_overlay)\.csv$,obs_upstream,"a presence cell decides which records a group reads, as which species (the record rule), and which species' barriers break its streams (#501)"

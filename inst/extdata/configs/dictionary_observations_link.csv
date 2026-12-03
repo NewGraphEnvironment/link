@@ -1,0 +1,19 @@
+column,type,group,owner,consumed_by,default_when_absent,description,related
+observation_key,character,key,link,R/lnk_observation_records.R,required,"link's own key: `lnk_` and six digits, unique. No 10-character hexadecimal provincial key can equal it. Exclusion files (`observation_exclusions_link.csv`) and lift evidence name a record by it.",observation_key_province
+species_code,character,record,link,R/lnk_observation_records.R,required,"The code as recorded: a species column of the presence table, or a code the bundle's pooling tracker names (an alias such as `SST` or `CCT`). The record rule decides which model species it counts as, in its group, as for a provincial record.",watershed_group_code
+observation_date,date,record,link,R/lnk_observation_records.R,"empty: undated","Date of the observation (YYYY-MM-DD). An undated record never counts toward a lift, and under `pipeline: observation_record_date: lift_floor` counts only for a species with no floor.",species_code
+blue_line_key,integer,position,link,R/lnk_observation_records.R,required,"The Freshwater Atlas line the record is on. With downstream_route_measure, the position link reads; the segment holding it gives the record's linear_feature_id, watershed codes and point.",downstream_route_measure
+downstream_route_measure,numeric,position,link,R/lnk_observation_records.R,required,"Metres along the line from its mouth. A measure on no segment of the line is refused; where two segments overlap by a millimetre the lower one is taken.",blue_line_key
+watershed_group_code,character,position,link,R/lnk_observation_records.R,required,"The record's group. Must be its segment's group, checked against the Freshwater Atlas; the group's presence row decides which species it can count as.",species_code
+utm_zone,integer,position,link,R/lnk_observation_records.R,empty,"UTM zone of the record as recorded. Kept for the reader; the model reads the line and measure.",utm_easting
+utm_easting,integer,position,link,R/lnk_observation_records.R,empty,"UTM easting as recorded, in metres.",utm_northing
+utm_northing,integer,position,link,R/lnk_observation_records.R,empty,"UTM northing as recorded, in metres.",utm_easting
+life_stage,character,record,link,R/lnk_observation_records.R,empty,"Life stage as recorded (adult, juvenile, fry).",activity
+activity,character,record,link,R/lnk_observation_records.R,empty,"What the fish was doing or how it was found (spawning, snorkel sighting).",life_stage
+source,character,provenance,link,R/lnk_observation_records.R,required,"`link survey:`, `colleague:` or `literature:`, then a short identifier of the survey, dataset or work.",source_ref
+source_ref,character,provenance,link,R/lnk_observation_records.R,required,"Where a reader can check the record: a report or permit for a survey, a named dataset and its date for a colleague's, a Zotero citation key and page for the literature. A literature row waits for its Zotero entry.",source
+observer,character,provenance,link,,empty,"Who saw or caught the fish.",source
+observation_key_province,character,provenance,link,R/lnk_observation_records.R,"empty: the province does not hold it","The provincial record's `observation_key` once the provincial database holds the same record. Set, the row stops counting, so the record counts once. A key the provincial table does not hold is refused. `data-raw/observations_link_check.R` lists candidates.",observation_key
+reviewer_name,character,provenance,link,,empty,"Who checked the row before it was merged.",review_date
+review_date,date,provenance,link,R/lnk_observation_records.R,empty,"When the row was checked (YYYY-MM-DD).",reviewer_name
+notes,character,provenance,link,,empty,"Anything a reader needs: the place in words, the method, why the record is trusted.",
