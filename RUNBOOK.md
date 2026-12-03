@@ -1904,8 +1904,8 @@ per group:
   opens; `data-raw/observations_link_check.R` runs the database ones before a provincial run and
   lists rows the provincial records may now hold. The presence check and its measures read the
   same relation; `lnk_habitat_validate()` and the one-off producers under `data-raw/` still read
-  the provincial table. Neither the knowledge repository nor link reads the other at run time:
-  a record judged there enters by a reviewed row here. A row moves no token (records are data,
+  the provincial table. No modelling run reads the knowledge repository's records: a record
+  judged there enters by a reviewed row here. A row moves no token (records are data,
   §6b). Evidence: `data-raw/logs/observations_link_542/`.
 
 The cut spec carries a digest of the rule resolved as if every species were present, and the

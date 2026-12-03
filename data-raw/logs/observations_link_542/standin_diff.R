@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # standin_diff.R — one group built from the branch under default against the
-# same group under the scratch bundle holding stand-in rows (never committed;
-# link-552-scratch/standin): which rows of each persisted table differ, keyed
+# same group under the scratch bundle holding stand-in rows (never part of the
+# package; its files are in standin_bundle/): which rows of each persisted table differ, keyed
 # by line and measure rather than id_segment, which a new cut renumbers. Prints
 # per table the rows only on either side with their lines and measure ranges,
 # so each difference can be traced to a stand-in row.

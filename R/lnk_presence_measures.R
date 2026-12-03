@@ -1,7 +1,8 @@
 #' Measure each fish record for the presence review
 #'
 #' Builds session temp tables on `conn` and returns one row per record of
-#' `bcfishobs.observations` and species it reads as (an alias counting as two
+#' `observations` (the provincial records, or those and the bundle's own) and
+#' species it reads as (an alias counting as two
 #' species, `SST` as ST and RB, gives two rows), with the measures an operator reads before a
 #' record counts as evidence for a presence cell (link#402). Nothing here
 #' judges a record: the rules are the operator's, set from these numbers.

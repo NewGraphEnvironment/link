@@ -1,5 +1,5 @@
 name: default_standin552
-description: Scratch bundle for link#552's proof builds. Never committed. Stand-in rows only, not records.
+description: Scratch bundle for link#552's proof builds. Never part of the package. Stand-in rows only, not records.
 extends: default
 files:
   observations_link:
