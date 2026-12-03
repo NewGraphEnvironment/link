@@ -115,7 +115,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the PUBLISH of the habitat map tiles PR #559 built, which waits on the operator's word; #566, #490 and move 12 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the PUBLISH of the habitat map tiles PR #559 built, which waits on the operator's word; #566, #490 and move 12 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -168,7 +168,7 @@ built and knowledge#120 reads it.
 | 39 | #565 | two research files back under the limit: #554, #555 | 2 | — | likely | one research check, one pass; after move 27 merges and before move 17 rewrites the file |
 | 40 | #552 | a barrier rule reads our own field assessments: #557 | 1 | the table and its key to a crossing; how a row is told from the province's; which assessment the rules read | — | batch 37's decision about a link-owned record table settles its first question, and both edit the bundle's override files |
 | 41 | #571 | fresh 0.58.0 and the aggregate's segment pick: #564 | 1 | — | likely | one fresh pin and one pre-run gate; the pin carries the fix #564 waits on |
-| 42 | #572 | the first link-owned observation: #542 | 1 | — | likely | one reviewed row and one presence check; the owner gave the sighting's details at the plan gate |
+| 42 | #572 | the first link-owned observation: #542 | 1 | the row's species code: WCT, as the owner identified the fish, or CT, the cell it was to support | — | one reviewed row and one presence check; the owner gave the sighting's details at the plan gate |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -740,12 +740,17 @@ It lands before move 17, so the provincial builds run at the pinned fresh, and b
 
 #542's last ask: the Duncan cutthroat sighting (the owner's snorkel survey, about 15 years ago) as one reviewed
 row of `default`'s `overrides/observations_link.csv`, placed by line and measure as RUNBOOK §7 "The record
-rule" says; its checksums re-recorded in `config.yaml` (`data-raw/regen_provenance.R`);
+rule" says; its checksum and shape checksum written into `default`'s `config.yaml` directly, as #472's release
+did (`data-raw/regen_provenance.R` rebuilds and dates both bundles' `rules.yaml` and rewrites three bundles'
+checksums, which would move `bcfishpass`'s `config_hash` too);
 `data-raw/observations_link_check.R` run on it; then `data-raw/wsg_species_presence_check.R` with
 `--out=data-raw/logs/presence_check_542`, so the 2026-10-31 record in `presence_check_402/` stays as dated, and
-DUNC CT's story in the review tracker edited by hand (the check leaves decided rows alone). PR #569 settled the
+the DUNC story in the review tracker edited by hand (the check leaves decided rows alone). PR #569 settled the
 table's shape, what it feeds and how a source is cited. The owner gave the sighting's date, place, observer and
-method at #570's plan gate; the umbrella carries them.
+method at #570's plan gate; the umbrella carries them. Gate: the row's species code. The owner identified the fish
+as westslope cutthroat (WCT), while the tracker's DUNC CT row rests on the sighting; `default` marks both WCT and
+CT present in DUNC and folds no WCT record into CT, so a WCT row leaves DUNC CT with no counting record and a CT
+row departs from the identification.
 The row moves the whole `default` family's `config_hash`, so move 17 waits on it and the provincial builds read
 it. It goes before move 29, whose files it shares, and after move 31 (`RUNBOOK.md`).
 
