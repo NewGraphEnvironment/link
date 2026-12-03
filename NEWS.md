@@ -1,3 +1,11 @@
+# link (development version)
+
+- **fresh 0.58.0, and `lnk_aggregate()` leaves each crossing's segment to fresh** ([#564](https://github.com/NewGraphEnvironment/link/issues/564), backlog move 31, [#571](https://github.com/NewGraphEnvironment/link/issues/571)).
+  - **The pin moves to fresh v0.58.0** (the `Imports:` floor and `Remotes:`), so a host needs fresh 0.58.0: `load_all()` and `lnk_preflight_fresh()` refuse anything older.
+  - **`frs_aggregate()` places each point on one segment itself** since fresh 0.57.2, by the rule `lnk_aggregate()` used (the segment holding the point's measure with the highest start, then the lowest id), so `lnk_aggregate()` no longer holds the walk to its own pick. It still resolves each point, for the barrier totals. Where two Freshwater Atlas segments overlap, an older fresh counts a crossing's upstream habitat twice; the floor, not the signature check, refuses one, and the overlap test guards fresh's placement.
+  - **No per-crossing row moves, and nothing persisted moves** (measured, `data-raw/logs/fresh_pin_564/`): on one build each of ADMS, BBAR and BULK under `default` and ADMS under `bcfishpass`, the old code on fresh 0.57.0 and this release on fresh 0.58.0 give identical rows for every crossing and for a point at the start of every overlapping segment (426,821 rows), while dropping the restriction on fresh 0.57.0 moves 33,791 of them, every one at an overlap. Built before and after the pin, the four builds digest equal in every persisted table but the log tables (54 table-group digests), with the same output tokens.
+  - **Owed:** fresh 0.58.0 at the tag into each host's shared library; the pre-run gate before the next provincial run (`R/` and the pin changed).
+
 # link 0.103.0
 
 - **Fish records of link's own count as provincial ones; a barrier rule reads our own field assessments** ([#552](https://github.com/NewGraphEnvironment/link/issues/552), backlog move 28: [#542](https://github.com/NewGraphEnvironment/link/issues/542), [#557](https://github.com/NewGraphEnvironment/link/issues/557)).

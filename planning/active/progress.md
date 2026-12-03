@@ -7,6 +7,14 @@
 - Scaffolded PWF baseline from issue #571 with the drafted phases
 - Next: parked 2026-12-03; paste the block under ### Resume into a fresh session
 
+## Session 2026-12-03 (resume, headless)
+
+- Resumed from the park; nothing moved on main; `members_check` FREE #564; no answers subsection, no open decisions.
+- Phase 1: overlap test red on fresh 0.57.0 with the restriction dropped (0.100 against 0.050 km), green on 0.58.0; pin, restriction drop, comments; floor proof; suite 1723 tests, 0 failing on both sides; lints unchanged. Commit `59028b91`.
+- Phase 2: before/after builds of ADMS, BBAR, BULK (`default`) and ADMS (`bcfishpass`); three aggregate arms; compare passed. Scratch schemas dropped.
+- Phase 3: NEWS, RUNBOOK §8d, CLAUDE.md status block; #564's body needed no edit.
+- Next: /code-check branch, `--pick-only`, re-run `test-pretest.R` on a clean tree, archive, PR.
+
 ### Resume
 
 ```

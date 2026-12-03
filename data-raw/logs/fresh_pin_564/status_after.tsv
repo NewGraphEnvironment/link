@@ -1,0 +1,5 @@
+step	config	wsg	start_utc	end_utc	exit	load_start	load_end
+after	default	ADMS	2026-12-03T22:49:51Z	2026-12-03T22:52:36Z	0	4.46	6.99
+after	default	BBAR	2026-12-03T22:52:36Z	2026-12-03T22:57:00Z	0	6.99	6.07
+after	default	BULK	2026-12-03T22:57:01Z	2026-12-03T23:04:59Z	0	6.07	4.76
+after	bcfishpass	ADMS	2026-12-03T23:04:59Z	2026-12-03T23:08:16Z	0	5.10	4.36
