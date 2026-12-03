@@ -92,7 +92,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 9 | #477 | 12, 13: mapping codes as rules, the persist and run API (8 issues) | done: https://github.com/NewGraphEnvironment/link/pull/526 | A | 3, 7, 8, 13 | opus |
 | - [x] 10 | #478 | 14, 15: snapping, habitat upstream of each crossing (6 issues) | done: https://github.com/NewGraphEnvironment/link/pull/518 | C | 3 | opus |
 | - [x] 11 | #479 | 16: what blocks access at a barrier (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/521 | C | 3, 10, 16 | fable then opus |
-| - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | **waiting** on knowledge#139's decision of which method sets link's flow numbers | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
+| - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | knowledge#139 decided 2026-12-03: knowledge's tuning sets the flow numbers | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
 | - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32 | opus |
@@ -143,8 +143,8 @@ built and knowledge#120 reads it.
 | 14 | #478 | snapping: #313, #314, #383 | 3 | wrap or retire; the tie rule | — | one re-snap, then a re-model of both configs |
 | 15 | #478 | habitat upstream of each crossing: #321, #232, #356 | 3 | none | — | one live parity against bcfishpass's crossings |
 | 16 | #479 | what blocks access at a barrier: #201, #83, #341, #386, #236 | 5 | a deliberate departure from bcfishpass; #386's rule | — | one `acc` row and one provincial re-model |
-| 17 | #480 | thresholds from knowledge's table: #346, #343, #322 | 3 | knowledge#139's flow method; the table version | — | `default_tuned`'s thresholds file, read from one published table |
-| 18 | #480 | MAD everywhere on wet's flows: #387, #389 | 2 | the same flow decision | — | one five-group build |
+| 17 | #480 | thresholds from knowledge's table: #346, #343, #322 | 3 | the table version (flow method decided 2026-12-03) | — | `default_tuned`'s thresholds file, read from one published table |
+| 18 | #480 | MAD everywhere on wet's flows: #387, #389 | 2 | none (flow method decided 2026-12-03; run on today's minima) | — | one five-group build |
 | 19 | #480 | the PARS vignette: #390, #342 | 2 | none | likely | #342 shows batch 17's values |
 | 20 | #481 | the next fresh pin: #452, #288, #222 | 3 | which variables both connection helpers read | — | one pin bump and one host re-prep |
 | 21 | #499 | primitive tables in one shape: #494 | 1 | which `cabd.dams` layout is the standard | — | a run with a new cloud host is refused until it lands |
