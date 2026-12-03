@@ -410,11 +410,14 @@
 #' <schema>.observations_link)`.
 #'
 #' A row is placed from its line and measure: the segment whose half-open
-#' interval `[downstream, upstream)` holds the measure, the lower one where two
-#' overlap (as gradient positions are, #367); `linear_feature_id`, `wscode` and
-#' `localcode` are that segment's, and the point is its measure on the
-#' segment, with Z, as the source's `geometry(PointZ, 3005)`. Refused, with
-#' every offending key: a row on no segment, a row whose group is not its
+#' interval `[downstream, top)` holds the measure, the lower one where two
+#' overlap (as gradient positions are, #367), where `top` is the segment's
+#' upstream measure or, across FWA's millimetre gap before the next segment,
+#' that segment's start; `linear_feature_id`, `wscode` and `localcode` are
+#' that segment's, and the point is its measure on the segment (clamped to
+#' its end in the gap), with Z, as the source's `geometry(PointZ, 3005)`.
+#' Refused, with every offending key: a row on no segment or with no point, a
+#' row whose group is not its
 #' segment's, a link key the source table holds, and a row naming an
 #' `observation_key_province` the source table does not hold (a typo, or a
 #' host loaded before the record, would otherwise count it nowhere).
@@ -464,19 +467,26 @@
             s.watershed_group_code AS seg_wsg, s.wscode_ltree AS seg_wscode,
             s.localcode_ltree AS seg_localcode,
             ST_Force3DZ(ST_GeometryN(ST_LocateAlong(s.geom,
-              r.downstream_route_measure), 1)) AS seg_geom
+              LEAST(r.downstream_route_measure, s.upstream_route_measure)), 1))
+              AS seg_geom
        FROM %s r
        LEFT JOIN LATERAL (
-         SELECT * FROM whse_basemapping.fwa_stream_networks_sp s
-          WHERE s.blue_line_key = r.blue_line_key
-            AND r.downstream_route_measure >= s.downstream_route_measure
-            AND r.downstream_route_measure < s.upstream_route_measure
-          ORDER BY s.downstream_route_measure
+         SELECT * FROM (
+           SELECT s.*, GREATEST(s.upstream_route_measure,
+                    lead(s.downstream_route_measure) OVER (
+                      ORDER BY s.downstream_route_measure,
+                               s.linear_feature_id)) AS seg_top
+             FROM whse_basemapping.fwa_stream_networks_sp s
+            WHERE s.blue_line_key = r.blue_line_key) s
+          WHERE r.downstream_route_measure >= s.downstream_route_measure
+            AND r.downstream_route_measure < s.seg_top
+          ORDER BY s.downstream_route_measure, s.linear_feature_id
           LIMIT 1) s ON true", raw)
   chk <- DBI::dbGetQuery(conn, sprintf(
-    "SELECT observation_key, watershed_group_code, seg_wsg FROM (%s) p",
+    "SELECT observation_key, watershed_group_code, seg_wsg,
+            seg_geom IS NULL AS no_point FROM (%s) p",
     placed))
-  off <- chk$observation_key[is.na(chk$seg_wsg)]
+  off <- chk$observation_key[is.na(chk$seg_wsg) | chk$no_point]
   if (length(off) > 0L) {
     stop("observations_link: on no Freshwater Atlas segment (its line and ",
          "measure): ", paste(off, collapse = ", "), call. = FALSE)

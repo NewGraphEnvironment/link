@@ -663,4 +663,19 @@ test_that("a link record counts as a provincial one does (#542, DB)", {
                "on no Freshwater Atlas segment")
   # a row whose provincial key is held is left out: the plain table
   expect_identical(one(observation_key_province = "aaaaaaaaaa"), src)
+  # a measure in FWA's millimetre gap between two segments (line 356568434:
+  # one segment ends at 1221.9486, the next starts at 1221.9520) is placed on
+  # the lower segment, with a point
+  gap <- DBI::dbGetQuery(conn,
+    "SELECT linear_feature_id, upstream_route_measure
+       FROM whse_basemapping.fwa_stream_networks_sp
+      WHERE blue_line_key = 356568434
+        AND upstream_route_measure BETWEEN 1221.94 AND 1221.95")
+  skip_if(nrow(gap) != 1L, "the DUNC gap fixture is not in this database")
+  one(blue_line_key = "356568434", downstream_route_measure = "1221.95")
+  got <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT linear_feature_id, geom IS NOT NULL AS has_geom
+       FROM %s.observations_link", s))
+  expect_identical(got$linear_feature_id, gap$linear_feature_id)
+  expect_true(got$has_geom)
 })

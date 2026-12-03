@@ -4,7 +4,8 @@
 # tables) digests per group as ROW(columns)::text sorted, on both sides. Under
 # default it also reads the branch's kept working crossings
 # (zz552_marks.crossings_<wsg>): the three barrier rules must mark exactly the
-# crossings the status predicate selects, with only their names.
+# crossings the status predicate selects, with only their names; those counts
+# go to <out>_marks.csv.
 #
 # Usage: Rscript equal.R <config short: default|bcfp> "<WSG> ..." <out csv>
 args <- commandArgs(trailingOnly = TRUE)
@@ -46,6 +47,7 @@ write.csv(res, out, row.names = FALSE)
 cat(sprintf("%s: %d table-group digests, %d equal, %d rows on the main side\n",
             short, nrow(res), sum(res$equal), sum(res$n_main)))
 if (identical(short, "default")) {
+  marks <- list()
   for (w in groups) {
     m <- q(sprintf(
       "SELECT count(*)::int AS crossings,
@@ -56,6 +58,9 @@ if (identical(short, "default")) {
          FROM zz552_marks.crossings_%s", tolower(w)))
     cat(sprintf("%s crossings %d, marked %d, disagreeing with status %d, rules %s\n",
                 w, m$crossings, m$marked, m$disagree, m$names))
+    marks[[w]] <- data.frame(wsg = w, m)
   }
+  write.csv(do.call(rbind, marks), sub("\\.csv$", "_marks.csv", out),
+            row.names = FALSE)
 }
 DBI::dbDisconnect(conn)

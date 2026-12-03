@@ -161,7 +161,8 @@ NULL there. Which assessment wins is written in rules. `default` (and its family
 rule ids since link#557: `dam_status` (a dam's own status), `status_unassessed` (the source's
 status AND no field row, on PSCIS and modelled crossings) and `field_assessment` (our result in
 BARRIER, POTENTIAL). With the table empty they select exactly the crossings `status` did, so no
-barrier moved; only `barrier_rule_id`'s names and the logged rule set changed.
+barrier moved and no persisted table outside the logs changed; `barrier_rule_id`'s names, the
+logged rule set and `config_hash` did.
 `data-raw/crossing_assessments_link_check.R` lists rows the province has since assessed and rows
 on modelled crossings no PSCIS crossing is matched to. Evidence:
 `data-raw/logs/field_assessments_557/`.
@@ -1891,8 +1892,8 @@ per group:
   (`link survey:`, `colleague:` or `literature:`) and `source_ref`. They count under this same
   rule, presence cell and exclusions: `.lnk_observation_source()` places each counting row on
   the Freshwater Atlas from its line and measure (the segment whose `[downstream, upstream)`
-  holds it, the lower one in a millimetre overlap; its `linear_feature_id`, codes and point
-  with Z), stages them `LIKE` the provincial table in `<schema>.observations_link`, and gives
+  holds it, the lower one in a millimetre overlap, its top carried to the next segment's start
+  across FWA's millimetre gap; its `linear_feature_id`, codes and point with Z), stages them `LIKE` the provincial table in `<schema>.observations_link`, and gives
   `.lnk_pipeline_prep_observations()` one relation, `(SELECT * FROM bcfishobs.observations
   UNION ALL SELECT * FROM <schema>.observations_link)`, so the cuts, code 2, the lifts and their
   evidence read link rows by their `lnk_` keys. With no counting row the relation is the plain
