@@ -114,7 +114,7 @@ The full draft sits at `$GD/backlog_draft.md` in the planning worktree; a build 
 - [x] `/backlog-sweep` step 5 (re-list against the frozen set, apply each `GO-` difference, write the edits above into `planning/backlog.md` with stand-in umbrella numbers, coverage check with `SWEEP_ISSUE=570`), then step 6 (draft both umbrella bodies after the go stamp, `UMBRELLAS=2`, scan)
 - [x] Step 7: file the two umbrellas (label `umbrella`; #571 and #572; move 32's title dropped `(waiting)`, as decision 1 gave the sighting) with open decision 1's answer applied, write their numbers into the file, tick check, `lanes`, model check; edit #502's body so its batch 25 Touches line matches the narrowed one; no closures to comment
 - [x] Step 8 on this branch, never the default branch
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #570` outside any code span
 
 ## Validation
@@ -122,6 +122,6 @@ The full draft sits at `$GD/backlog_draft.md` in the planning worktree; a build 
 - [x] Coverage: all 44 frozen issues placed (#570 exempt)
 - [x] Every open move ticks cleanly on a copy
 - [x] The public scan reads `planning/backlog.md` and both umbrella bodies clean
-- [ ] `/code-check` clean
+- [x] `/code-check` clean
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
