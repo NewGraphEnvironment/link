@@ -152,8 +152,10 @@ with a `stream_crossing_id` rules that PSCIS crossing alone; a row with only a
 `modelled_crossing_id` rules that modelled crossing, or, once the PSCIS build matches a
 published PSCIS crossing to it (`<schema>.pscis`), that PSCIS crossing, which stands in the
 modelled one's place in `crossings`. Where the build leaves the two unmatched, both crossings
-exist and our row rules only the modelled one. Two rows joining one crossing are refused, and
-a `field_assessment` row must be scoped to PSCIS and/or modelled crossings: a dam never joins,
+exist and our row rules only the modelled one. Two rows joining one crossing are refused, and so
+is one row joining two: the build can match two PSCIS crossings to one modelled crossing (an
+xref row beside a snap), and such a row needs the `stream_crossing_id` it assesses. A
+`field_assessment` row must be scoped to PSCIS and/or modelled crossings: a dam never joins,
 so an `is_null` row scoped wider would catch every dam. A crossing with no row of ours reads
 NULL there. Which assessment wins is written in rules. `default` (and its family) ships three
 rule ids since link#557: `dam_status` (a dam's own status), `status_unassessed` (the source's

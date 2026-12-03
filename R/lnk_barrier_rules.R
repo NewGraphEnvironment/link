@@ -445,9 +445,9 @@
 #' `stream_crossing_id` rules that PSCIS crossing alone. A row with only a
 #' `modelled_crossing_id` rules that modelled crossing, or, where the PSCIS
 #' build matched a PSCIS crossing to it (`<schema>.pscis`), that PSCIS
-#' crossing, which then stands in the modelled one's place in `crossings`;
-#' so one row never rules two crossings. Two rows joining one crossing are
-#' refused.
+#' crossing, which then stands in the modelled one's place in `crossings`.
+#' Two rows joining one crossing are refused, and so is one row joining two
+#' (where the build matched two PSCIS crossings to its modelled crossing).
 #' @noRd
 .lnk_crossing_assessments_link_join <- function(conn, schema) {
   .lnk_validate_identifier(schema, "schema")
@@ -489,6 +489,21 @@
     stop("crossing_assessments_link: two rows join ", dup$crossing_source[1],
          " crossing ", dup$aggregated_crossings_id[1],
          "; a barrier rule cannot tell which to read", call. = FALSE)
+  }
+  # and the converse: the PSCIS build can match two PSCIS crossings to one
+  # modelled crossing (an xref row beside a snap), so a row naming only that
+  # modelled crossing would rule both
+  two <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT j.modelled_crossing_id, count(*)::int AS n
+       FROM %s j
+       JOIN %s.crossings c USING (crossing_source, aggregated_crossings_id)
+      WHERE j.stream_crossing_id IS NULL
+      GROUP BY 1 HAVING count(*) > 1 ORDER BY 1 LIMIT 1", to, schema))
+  if (nrow(two) > 0L) {
+    stop("crossing_assessments_link: the row for modelled crossing ",
+         two$modelled_crossing_id[1], " joins ", two$n[1], " crossings (the ",
+         "PSCIS build matched more than one PSCIS crossing to it); give the ",
+         "row the stream_crossing_id it assesses", call. = FALSE)
   }
   invisible(to)
 }

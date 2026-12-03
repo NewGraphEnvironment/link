@@ -393,6 +393,19 @@ test_that("two field rows joining one crossing are refused (#557, DB)", {
                "two rows join PSCIS crossing 99")
 })
 
+test_that("one field row joining two crossings is refused (#557, DB)", {
+  # the PSCIS build can match two PSCIS crossings to one modelled crossing
+  # (an xref row beside a snap); a row naming only that modelled crossing
+  # would then rule both
+  conn <- skip_if_no_db()
+  s <- local_crossings_fa(conn, fa_row(modelled_crossing_id = "7"))
+  DBI::dbExecute(conn, sprintf(
+    "UPDATE %s.pscis SET modelled_crossing_id = 7 WHERE stream_crossing_id = 433",
+    s))
+  expect_error(.lnk_barrier_rules_apply(conn, s, rules_field()),
+               "row for modelled crossing 7 joins 2 crossings")
+})
+
 test_that("a rule reading field_assessment needs the staged table (#557, DB)", {
   conn <- skip_if_no_db()
   s <- local_crossings(conn)
