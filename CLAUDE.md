@@ -25,9 +25,9 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **A link row is placed by its line and measure, never by its point:** its segment's `linear_feature_id`, `wscode` and `localcode` (half-open `[downstream, upstream)`, the lower segment in an overlap, the top carried to the next segment's start across FWA's millimetre gap), and `ST_Force3DZ` of PostGIS `ST_LocateAlong()` on that segment (clamped to its end in the gap), never fwapg's `FWA_LocateAlong()`, which drops a measure in the gap, because the provincial `geom` is `PointZ` and the presence measures read its Z as elevation.
-- **A stand-in record joins the evidence of a barrier already lifted below it** (ADMS GRADIENT-22864 gained 14 evidence rows and no lift), so evidence rows are not a count of new lifts.
+- **A stand-in record joins the evidence of a barrier already lifted below it** (ADMS GRADIENT-22864 gained 14 evidence rows and no lift; `data-raw/logs/observations_link_542/standin_ADMS.csv`, `standin_trace_ADMS.csv`), so evidence rows are not a count of new lifts.
 - **One field row rules one crossing:** a `stream_crossing_id` alone, else the modelled crossing and the PSCIS crossing the build matched to it (`<schema>.pscis`); `.lnk_barrier_rules_apply()` refuses two rows joining one crossing, and one row joining two (the PSCIS build can match two PSCIS crossings to one modelled crossing: 2 such ids in BULK, each an xref row beside a snap, `data-raw/logs/field_assessments_557/shared_modelled_ids.csv`). A `field_assessment` rule scoped to `CABD` or `*` is refused (a dam never joins, so `is_null` would catch every one).
-- **A passable assessment moves a barrier-below mark only where its crossing was the lowest human-made barrier:** BULK 1800041 sits above PSCIS 57793, so only 57793's below-next-barrier totals moved.
+- **A passable assessment moves barrier-below marks and per-crossing totals only where its crossing was the next human-made barrier:** BULK 1800041 sits above PSCIS 57793, so no segment's mark moved, and of the two crossings `aggregate.R` measured only 57793's below-next-barrier totals moved; other crossings on that stretch were not measured.
 
 ## Status (2026-12-01) — the vocabulary fill needs git and R and nothing installed (#550)
 
