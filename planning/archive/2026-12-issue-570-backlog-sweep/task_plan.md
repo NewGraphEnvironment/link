@@ -115,7 +115,7 @@ The full draft sits at `$GD/backlog_draft.md` in the planning worktree; a build 
 - [x] Step 7: file the two umbrellas (label `umbrella`; #571 and #572; move 32's title dropped `(waiting)`, as decision 1 gave the sighting) with open decision 1's answer applied, write their numbers into the file, tick check, `lanes`, model check; edit #502's body so its batch 25 Touches line matches the narrowed one; no closures to comment
 - [x] Step 8 on this branch, never the default branch
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #570` outside any code span
+- [x] `/planning-archive`, then `/gh-pr-push` (opened after this archive), the PR body carrying `Closes #570` outside any code span
 
 ## Validation
 
@@ -123,5 +123,5 @@ The full draft sits at `$GD/backlog_draft.md` in the planning worktree; a build 
 - [x] Every open move ticks cleanly on a copy
 - [x] The public scan reads `planning/backlog.md` and both umbrella bodies clean
 - [x] `/code-check` clean
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
