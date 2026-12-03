@@ -13,6 +13,9 @@ A backlog sweep run as planned work: this plan session ran `/backlog-sweep` step
   - Move 17's Touches line is narrowed from `data-raw/logs/` to the paths its runs write: the directory claimed every evidence folder and made both new moves clash with a move that waits on the operator. The build edits #502's body to match, since its plan session reads the body.
   - #548 is recorded under "Closed and transferred" as deleted: it vanished (HTTP 410) between this pass's two listings, and the tracks line no longer names it.
   - No research issue for `research/provincial_parity_2026_05_11.md` (flagged on sections): a historical record, left as it is by move 24 and by the last three passes.
+- Answered at the plan gate in #570's body (owner, 2026-12-03):
+  - 1 (does move 17 wait on move 32): a. The owner also gave the sighting: February 2009 (an estimate), Little Glacier Creek downstream of the falls beside the Duncan Reservoir floodplain, a night snorkel assessment telling westslope cutthroat trout by the red slashes under the jaw, observer Allan Irvine. So move 32 waits on nothing outside the file: its state is `open`, waiting on move 31 alone, its umbrella's title drops `(waiting)` and its body carries the details.
+  - 2 (#548 deleted): a. The `## Closed and transferred` line says its text is kept privately, outside this repository, without naming where.
 - The first message carried no launch context block.
 
 ## The report
@@ -105,25 +108,20 @@ The full draft sits at `$GD/backlog_draft.md` in the planning worktree; a build 
 6. Batch 25's Touches line narrowed as under "Lanes".
 7. The tracks line drops #548 (both mentions); `## Closed and transferred` gains "#548: deleted between this pass's two listings (2026-12-03); it was the public read of `habitat/` for published builds, on the publish track."
 
-## Open decisions
-
-1. **Does the provincial run (move 17) wait on the Duncan row (move 32)?** The row moves the whole `default` family's `config_hash`, so a provincial build made before it reads as another bundle once it lands, until re-modelled. (a, recommended, drafted) Yes: move 17 waits on move 32, and the owner gives the sighting's date, place, observer and method before or with the word for the provincial runs. (b) No: move 17 can go first, and the row lands after it with the `default` builds reading as another bundle until the next re-model. On (b) the build drops 32 from move 17's `waits on` and swaps the clash the other way (move 32 waits on move 17).
-2. **#548 was deleted (HTTP 410) during this pass.** It asked for the public read of `habitat/` for published builds, and `CLAUDE.md`'s tiles status still says the lifecycle exclusion for `tiles/` comes "before #548 opens `habitat/`". (a, recommended) That work lives elsewhere now or is dropped: the build records the deletion only, as drafted. (b) It is still link's: the build files a fresh issue for it and places it on the publish track.
-
 ## Build (after the owner's yes)
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to `$GD/backlog_frozen.txt` when that file is absent
-- [ ] `/backlog-sweep` step 5 (re-list against the frozen set, apply each `GO-` difference, write the edits above into `planning/backlog.md` with stand-in umbrella numbers, coverage check with `SWEEP_ISSUE=570`), then step 6 (draft both umbrella bodies after the go stamp, `UMBRELLAS=2`, scan)
-- [ ] Step 7: file the two umbrellas (label `umbrella`; move 32's title carries `(waiting)`) with open decision 1's answer applied, write their numbers into the file, tick check, `lanes`, model check; edit #502's body so its batch 25 Touches line matches the narrowed one; no closures to comment
-- [ ] Step 8 on this branch, never the default branch
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to `$GD/backlog_frozen.txt` when that file is absent
+- [x] `/backlog-sweep` step 5 (re-list against the frozen set, apply each `GO-` difference, write the edits above into `planning/backlog.md` with stand-in umbrella numbers, coverage check with `SWEEP_ISSUE=570`), then step 6 (draft both umbrella bodies after the go stamp, `UMBRELLAS=2`, scan)
+- [x] Step 7: file the two umbrellas (label `umbrella`; #571 and #572; move 32's title dropped `(waiting)`, as decision 1 gave the sighting) with open decision 1's answer applied, write their numbers into the file, tick check, `lanes`, model check; edit #502's body so its batch 25 Touches line matches the narrowed one; no closures to comment
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #570` outside any code span
 
 ## Validation
 
-- [ ] Coverage: all 44 frozen issues placed (#570 exempt)
-- [ ] Every open move ticks cleanly on a copy
-- [ ] The public scan reads `planning/backlog.md` and both umbrella bodies clean
+- [x] Coverage: all 44 frozen issues placed (#570 exempt)
+- [x] Every open move ticks cleanly on a copy
+- [x] The public scan reads `planning/backlog.md` and both umbrella bodies clean
 - [ ] `/code-check` clean
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

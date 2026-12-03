@@ -50,6 +50,17 @@ still open; an open-issue and pull-request search in the knowledge, fresh and cr
 assessments of crossings (none on this subject) · the pass's own issue, #561 · one umbrella filed for move 30 (#565),
 and one issue for the tiles PUBLISH PR #559 left owed (#566), on the publish track
 
+**Verified:** 2026-12-03 against 44 open issues · **Produced by:** a read of the two open issues the file
+did not place (#564, and #542, left open by move 28's merge for its first row) and their comments (none carried
+any); each premise against `origin/main` (143ab167, link 0.103.0): `R/lnk_aggregate.R` still restricts `ref` to
+`p.ref_lfid`, the pin is fresh v0.57.0 while fresh v0.57.2 (2026-12-02) resolves each point to one segment
+and v0.58.0 (2026-12-03) is the latest, and nothing 0.58.0 changed reaches
+a link call (link passes `to` to `frs_break_find()`, `frs_barriers_minimal()` and `frs_point_snap()`);
+`overrides/observations_link.csv` ships header only; #548 was deleted between this pass's two listings; the
+research check (1 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it
+is) · the pass's own issue, #570, whose body carries the owner's answers at the plan gate (move 17 waits on
+move 32; the Duncan sighting's details, so move 32 is open) · two umbrellas filed for moves 31 and 32
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -84,7 +95,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | **waiting** on knowledge#139's decision of which method sets link's flow numbers | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
@@ -96,13 +107,15 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/562 | C | — | opus |
 | - [x] 30 | #565 | 39: two research files back under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/568 | C | 27 | sonnet |
 | - [x] 28 | #552 | 37, 40: a link-owned table of fish observations, and a barrier rule that reads our own field assessments (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/569 | E | 23, 26, 27 | fable then opus |
-| - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records (knowledge#304) | E | 12, 23, 26, 27, 28 | opus |
+| - [ ] 31 | #571 | 41: fresh 0.58.0, and `lnk_aggregate()` without its own segment pick (1 issue) | open: start here | I | — | opus |
+| - [ ] 32 | #572 | 42: the first row of link's own observations, the Duncan cutthroat (1 issue) | open | E | 31 | sonnet |
+| - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records (knowledge#304) | E | 12, 23, 26, 27, 28, 31, 32 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, and #548, the public read of `habitat/`, which waits on the owner's word after the account's budget and anomaly alerts; #566, the PUBLISH of the habitat map tiles PR #559 built, which waits on the operator's word; #548, #566, #490 and move 12 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the PUBLISH of the habitat map tiles PR #559 built, which waits on the operator's word; #566, #490 and move 12 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -154,6 +167,8 @@ built and knowledge#120 reads it.
 | 38 | #553 | kokanee back in `default`: #516 | 1 | #516's four questions, answered from the literature review | — | one record rule, one overlay, one `acc` row, as rainbow trout's return was |
 | 39 | #565 | two research files back under the limit: #554, #555 | 2 | — | likely | one research check, one pass; after move 27 merges and before move 17 rewrites the file |
 | 40 | #552 | a barrier rule reads our own field assessments: #557 | 1 | the table and its key to a crossing; how a row is told from the province's; which assessment the rules read | — | batch 37's decision about a link-owned record table settles its first question, and both edit the bundle's override files |
+| 41 | #571 | fresh 0.58.0 and the aggregate's segment pick: #564 | 1 | — | likely | one fresh pin and one pre-run gate; the pin carries the fix #564 waits on |
+| 42 | #572 | the first link-owned observation: #542 | 1 | — | likely | one reviewed row and one presence check; the owner gave the sighting's details at the plan gate |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -501,7 +516,7 @@ provincial builds stale.
 
 - [ ] Carried by move 17, #502
 
-**Touches:** `research/study_area_run.md`, `data-raw/logs/`, `CLAUDE.md`
+**Touches:** `research/study_area_run.md`, `data-raw/logs/study_area_run/`, `data-raw/logs/host_speeds.tsv`, `data-raw/logs/build_minutes.csv`, `data-raw/logs/host_speeds_history.tsv`, `data-raw/logs/pretest/`, a new `data-raw/logs/hosts_ready_510/`, a new `data-raw/logs/default_run_502/`, a new `data-raw/logs/streams_parent_502/`, `CLAUDE.md`
 
 #510 (the host steps owed after 0.87.0 and 0.88.0: fresh in each host's library, `lnk_persist_init()` per
 schema at a quiet time, `snapshot_bcfp.sh --force` per host, the variants bases, the next PUBLISH's minutes)
@@ -700,6 +715,40 @@ Touches line is for a bundle-file answer; a table loaded into the database or ba
 it, and the plan runs `lanes` again. A `barrier` rule moves barrier-below marks, mapping codes and per-crossing
 totals, never access, so it moves no `acc` spec and move 17 need not wait on it.
 
+### 41. fresh 0.58.0, and the aggregate's own segment pick
+
+- [ ] Carried by move 31, #571
+
+**Touches:** `DESCRIPTION`, `R/lnk_aggregate.R`, `tests/testthat/test-lnk_aggregate.R`, `R/lnk_preflight_fresh.R`, `tests/testthat/test-lnk_preflight_fresh.R`, `RUNBOOK.md`, `CLAUDE.md`, `NEWS.md`, a new `data-raw/logs/fresh_pin_564/`
+
+#564 (drop `ref.linear_feature_id = p.ref_lfid AND` from `lnk_aggregate()`'s `upstream_where` once link's
+fresh pin carries fresh's own fix for the double count at overlapping segments). fresh v0.57.2 carries it, with
+the segment pick `lnk_agg_pts` already makes (the highest start, then the lowest id), so with the restriction
+dropped the per-crossing rows should not move: a moved row is a defect to find, not a result. v0.57.3 changes
+documentation only; v0.58.0 is the latest (2D readers, the scratch schema settable through
+`options(fresh.schema_working)`, `frs_db_query(params)`), and nothing it changed reaches a link call. So the
+move pins v0.58.0 unless a persisted digest moves, and then v0.57.3: fresh into a scratch library, a few
+groups' persisted tables digested before and after, the overlap test kept as the guard on fresh's resolution,
+the pin in RUNBOOK §8d. The pre-run gate is owed after the merge, before the next provincial run. Gate: none.
+It lands before move 17, so the provincial builds run at the pinned fresh, and before moves 29 and 32.
+
+### 42. The first link-owned observation
+
+- [ ] Carried by move 32, #572
+
+**Touches:** `inst/extdata/configs/default/overrides/observations_link.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/wsg_species_presence_review.csv`, `research/species_presence.md`, `RUNBOOK.md`, `CLAUDE.md`, a new `data-raw/logs/presence_check_542/`
+
+#542's last ask: the Duncan cutthroat sighting (the owner's snorkel survey, about 15 years ago) as one reviewed
+row of `default`'s `overrides/observations_link.csv`, placed by line and measure as RUNBOOK §7 "The record
+rule" says; its checksums re-recorded in `config.yaml` (`data-raw/regen_provenance.R`);
+`data-raw/observations_link_check.R` run on it; then `data-raw/wsg_species_presence_check.R` with
+`--out=data-raw/logs/presence_check_542`, so the 2026-10-31 record in `presence_check_402/` stays as dated, and
+DUNC CT's story in the review tracker edited by hand (the check leaves decided rows alone). PR #569 settled the
+table's shape, what it feeds and how a source is cited. The owner gave the sighting's date, place, observer and
+method at #570's plan gate; the umbrella carries them.
+The row moves the whole `default` family's `config_hash`, so move 17 waits on it and the provincial builds read
+it. It goes before move 29, whose files it shares, and after move 31 (`RUNBOOK.md`).
+
 ## Singles
 
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key; fresh#231 and fresh#218 hold fresh's half.
@@ -720,6 +769,7 @@ totals, never access, so it moves no `acc` spec and move 17 need not wait on it.
 
 ## Closed and transferred
 
+- #548: deleted between this pass's two listings (2026-12-03); it was the public read of `habitat/` for published builds, on the publish track, and its text is kept privately, outside this repository.
 - #335: closed 2026-12-01 by PR #559 (0.101.0), which writes one PMTiles file per config; publishing the tiles is owed on the operator's word, as #566 on the publish track.
 - #279: superseded by #508 (consolidate the six grown research files) and #509 (re-verify and date the ten undated ones), which carry its two open asks; PR #503 (move 3) did the rest; closed 2026-11-23.
 - #474: superseded by PR #485 (0.82.0), move 6's release, which fixed every member but #270 (now a single); closed 2026-11-22.
