@@ -43,7 +43,7 @@ Scratch libraries, each holding fresh alone (`R CMD INSTALL -l` from a worktree 
 
 Evidence and re-run command: `data-raw/logs/fresh_pin_564/README.md`.
 
-- Arms A (`5c714fef`, fresh 0.57.0) and B (`59028b91`, fresh 0.58.0) identical over 426,821 per-point rows (every crossing of ADMS, BBAR, BULK under `default` and ADMS under `bcfishpass`, plus 23,442 synthetic points at overlap starts). Arm B 7.4 to 42.8 s, arm A 17.5 to 47.6 s.
+- Arms A (`5c714fef`, fresh 0.57.0) and B (`59028b91`, fresh 0.58.0) identical over 426,821 per-point rows (every crossing of ADMS, BBAR, BULK under `default` and ADMS under `bcfishpass`, plus 23,442 synthetic points at overlap starts). Arm B 7.4 to 42.8 s, arm A 17.5 to 47.6 s, arm C 9.6 to 68.9 s; one run each in the order A, B, C with no cache control, so only "B no slower than C" holds (review round 2).
 - Arm C (restriction removed, fresh 0.57.0) moved 33,791 rows, all at overlap points, never below A. BBAR's 4 real crossings at an overlap double exactly. 823 rows with an arm-A total of zero gained habitat, and ADMS SK `syn_700262505` did not move despite habitat above it: there the lower segment's `localcode` (…833729) differs from the upper's (…832756), so the extra `ref` row walks another set. The plan's "every overlap point with habitat moves" assumed a pure double; restated in `compare.R`.
 - 54 persisted table-group digests and the output tokens identical before and after the pin.
 - Overlap crossings: the pre-count from fresh's `crossings.csv` (288 in 115 groups; BBAR 5) is a proxy, because `.lnk_crossings_union()` rebuilds `crossings` from the primitives (R/lnk_crossings_union.R:120); the builds hold ADMS 3, BBAR 6, BULK 0. That also settles review finding 19: the `none` row is right in effect.

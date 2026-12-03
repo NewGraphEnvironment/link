@@ -8,10 +8,10 @@
 #
 # 1. Refuses unless the library's fresh is the version the step names, and
 #    unless no working_<wsg> of a group it builds exists (one this run did not
-#    make belongs to someone else); then waits until no other client has run
-#    a query on the database for five consecutive minutes; after
-#    QUIET_MAX_MIN minutes (default 60) without them it builds nothing and
-#    exits 3.
+#    make belongs to someone else); then waits for five probes in a row, a
+#    minute apart, that find no other client running a statement (a statement
+#    that starts and ends between probes is not seen); after QUIET_MAX_MIN
+#    minutes (default 60) without them it builds nothing and exits 3.
 # 2. `default` into fresh_pin564_<step>: ADMS, BBAR, BULK.
 #    `bcfishpass` into fresh_pin564_bcfp_<step>: ADMS.
 # Each group from <worktree> by wsg_run_one.R under load_all with
