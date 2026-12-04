@@ -13,7 +13,7 @@ No plan gate in this pane: the session was dispatched by a running coordinator (
 - New moves are numbered in the order to take them (33, 34, 35) and batches continue the file's sequence (43 to 46); stand-in numbers in this plan and the file are `#9001`, `#9002`, `#9003` (the umbrellas of moves 33 to 35) and `#9004` (the research issue), numeric because `backlog_moves.sh` refuses a non-numeric umbrella; step 7 replaces them with the real numbers.
 - #577 (the province's tiles PUBLISH) carries `track:habitat-map` and `track:wedzin-webmap`, so it is placed on the tracks line, not in a move.
 - #132 leaves `## Singles`: the fresh release it waited on has shipped (fresh v0.59.0, 2026-12-03), and it shares #573's pin, files and known-habitat table.
-- The research issue is placed in move 35 at filing, as the soul rule on issues filed after a pass allows ("join ... when they are filed"), not left for the next pass as move 30's research issues were: it is one file and one check, and move 29 should wait on it.
+- The research issue is placed in move 35 at filing, as the backlog rule for issues filed after a pass allows ("join ... when they are filed"), not left for the next pass as move 30's research issues were: it is one file and one check, and move 29 should wait on it.
 - Batch 44's range rule reaches the habitat gate through `.lnk_habitat_gate_overlay(cfg, loaded)`, which every caller of `lnk_habitat_gate()` already uses, so no caller changes and batch 44 does not touch `data-raw/habitat_variants_build.R` (move 12's file).
 - Three singles whose blockers moved are reworded, none closed: #213 (unblocked since #212 closed 2026-11-23, its compare still unbuilt), #203 (fresh's two id_segment issues closed; its open id_segment-at-assignment move holds fresh's half), #169 (#204, which it pulled against, closed 2026-11-27; it still waits on the infrastructure snapshot).
 - The flagged 2026-05-11 parity record (on sections) stays as it is: a historical dated file, as every pass since move 24 has left it. No issue.
@@ -194,7 +194,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [ ] No closures to comment (none proposed)
 
 ### Phase 4: Commit and open the PR
-- [ ] Step 8 on this branch, never `main`: `prwaits`/`unwait` for any row waiting on a merged PR, commit `Backlog pass: 3 moves, 4 batches, 0 closures`, drop the scratch under the git dir, push the branch (no ledger write: not soul)
+- [ ] Step 8 on this branch, never `main`: `prwaits`/`unwait` for any row waiting on a merged PR, commit `Backlog pass: 3 moves, 4 batches, 0 closures`, drop the scratch under the git dir, push the branch (no answer-ledger write: this repo keeps none)
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #579` outside any code span (no other closures)
 
