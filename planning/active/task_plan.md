@@ -39,28 +39,28 @@ No plan gate in this pane: this park was launched by `/backlog-dispatch` under a
 
 Decisions 1 to 7 above, as answered.
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 480 480-backlog-move-12-thresholds-from-knowledg --batch 17`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 480 480-backlog-move-12-thresholds-from-knowledg --batch 17`
       (`T` from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch:
       write the line under `## Open decisions` and stop
-- [ ] Write `data-raw/thresholds_knowledge_fill.R`: reads `data/thresholds.csv` at the pinned version (decision 1)
+- [x] Write `data-raw/thresholds_knowledge_fill.R`: reads `data/thresholds.csv` at the pinned version (decision 1)
       by URL, refuses a row whose `config` is not `default` or whose `link_parameter` is not a column of
       `parameters_habitat_thresholds.csv`, maps each `fitted` row's `link_parameter` and `value` into
       `default_tuned`'s file (`river_measure` sets `<stage>_river_measure`; `exception_q` and `exception_d` fill
       `<stage>_river_discharge_min` and `<stage>_river_distance_max`), fills only `fitted` rows, clears a pair
       whose exception is NA in a fitted rule, clears `<stage>_river_channel_width_min` where the measure is
       `discharge`, and fills the rest per decision 4
-- [ ] Test it in `tests/testthat/test-thresholds_knowledge_fill.R` on a fixture of the table: a fitted row lands
+- [x] Test it in `tests/testthat/test-thresholds_knowledge_fill.R` on a fixture of the table: a fitted row lands
       in its column, `river_measure` becomes `discharge`, an NA exception in a fitted rule clears the pair, an
       `underpowered` row and a `no_response` row leave `default`'s value (or the kept one), an unknown
       `link_parameter` refuses; restore one defect and see the test go red
-- [ ] Per decisions 2 (b) and 7 (a): `default_tuned/parameters_habitat_method.csv` with `mad` for every group of
+- [x] Per decisions 2 (b) and 7 (a): `default_tuned/parameters_habitat_method.csv` with `mad` for every group of
       the presence table (a test refuses a `cw` fallback); `default_tuned` gets its own `dimensions.csv`
       (`default`'s with the published near-river scope on BT spawning and CH, CO, ST rearing) and `rules.yaml`,
       `rules:` and `dimensions:` entries and provenance in `config.yaml`, a `lnk_rules_build()` call for it in
       `data-raw/build_rules.R`, a test that its `rules.yaml` equals a fresh rebuild, a diff of the rules against
       intent. Update the tests that assume `default_tuned` shares `default`'s rules (`test-lnk_config.R`) and reads
       no discharge on `cw` (`test-lnk_discharge.R`)
-- [ ] Regenerate `default_tuned/parameters_habitat_thresholds.csv`; update `config.yaml`'s description and
+- [x] Regenerate `default_tuned/parameters_habitat_thresholds.csv`; update `config.yaml`'s description and
       provenance (source knowledge; the tag and knowledge commit in `upstream_version` / `upstream_sha`, the
       table's md5 in a note, the fixed fields `lnk_config_verify` checks recomputed) and the bundle `README.md`
 - [ ] Add the bundle variant to `data-raw/habitat_variants_build.R` (`equals_bundle=<bundle>`, no column, set or

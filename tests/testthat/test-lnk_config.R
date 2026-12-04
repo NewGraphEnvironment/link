@@ -311,21 +311,49 @@ test_that(".lnk_habitat_method_read keeps a group coded NA as a code", {
 
 # -- default_tuned: the first shipped thin bundle (#282) ----------------------
 
-test_that("default_tuned extends default and overrides only its thresholds", {
+test_that("default_tuned extends default with its own thresholds, method, dimensions and rules", {
   cfg <- lnk_config("default_tuned")
   def <- lnk_config("default")
 
   expect_identical(cfg$extends, "default")
   expect_identical(cfg$chain, c(cfg$dir, def$dir))
   expect_identical(cfg$pipeline$schema, "fresh_default_tuned")
-  # Its own thresholds, everything else inherited from default.
-  expect_identical(cfg$files$parameters_habitat_thresholds$path,
-                   file.path(cfg$dir, "parameters_habitat_thresholds.csv"))
+  # Its own thresholds, method table, dimensions and rules (link#480);
+  # everything else inherited from default.
+  for (k in c("parameters_habitat_thresholds", "parameters_habitat_method")) {
+    expect_identical(cfg$files[[k]]$path, file.path(cfg$dir, paste0(k, ".csv")), info = k)
+  }
   expect_identical(cfg$files$parameters_fresh$path,
                    def$files$parameters_fresh$path)
-  expect_identical(cfg$rules, def$rules)
+  expect_identical(cfg$rules, file.path(cfg$dir, "rules.yaml"))
+  expect_identical(cfg$dimensions, file.path(cfg$dir, "dimensions.csv"))
   expect_identical(cfg$pipeline$break_order, def$pipeline$break_order)
   expect_setequal(names(cfg$files), names(def$files))
+})
+
+test_that("default_tuned's dimensions are default's but for chinook's near-river scope", {
+  rd <- function(p) utils::read.csv(p, check.names = FALSE, stringsAsFactors = FALSE)
+  tuned <- rd(lnk_config("default_tuned")$dimensions)
+  def <- rd(lnk_config("default")$dimensions)
+  expect_identical(names(tuned), names(def))
+  expect_identical(tuned$rear_near_river[tuned$species == "CH"], "both")
+  def$rear_near_river[def$species == "CH"] <- "both"
+  expect_identical(tuned, def)
+})
+
+test_that("default_tuned puts every group of the presence table on mad", {
+  # An unlisted group falls back to cw, so a group missing here would run the
+  # published MAD floors through width minima nobody tuned (link#480).
+  cfg <- lnk_config("default_tuned")
+  pm <- .lnk_habitat_method_read(cfg$files$parameters_habitat_method$path)
+  pres <- utils::read.csv(lnk_config("default")$files$wsg_species_presence$path,
+                          check.names = FALSE, stringsAsFactors = FALSE)
+  expect_setequal(pm$watershed_group_code, unique(pres$watershed_group_code))
+  expect_true(all(pm$model == "mad"))
+  skip_if_not_installed("fresh")
+  models <- vapply(unique(pres$watershed_group_code),
+                   function(w) .lnk_wsg_model(pm, w), character(1))
+  expect_true(all(models == "mad"))
 })
 
 # -- default_minimal: the same model on a minimal network (#415) --------------
@@ -371,9 +399,11 @@ test_that("a child's break_order: ~ is refused, not read as the default sources"
   expect_identical(lnk_config(ok)$pipeline$break_order, "falls")
 })
 
-test_that("default_tuned differs from default only in the #284 and #302 cells", {
-  # Every other value was examined and kept (research/habitat_thresholds.md);
-  # a cell outside this list changing is an untracked calibration.
+test_that("default_tuned differs from default only in knowledge's fitted cells", {
+  # Every cell knowledge's published table (v0.7.0) fits and the owner took
+  # (link#480); every other cell is default's. A cell outside this list
+  # changing is an untracked calibration: refill with
+  # data-raw/thresholds_knowledge_fill.R.
   rd <- function(cfg) {
     utils::read.csv(cfg$files$parameters_habitat_thresholds$path,
                     check.names = FALSE, stringsAsFactors = FALSE)
@@ -383,28 +413,38 @@ test_that("default_tuned differs from default only in the #284 and #302 cells", 
   expect_identical(names(tuned), names(def))
   expect_identical(tuned$species_code, def$species_code)
 
-  changed <- which(!mapply(identical, tuned, def))
-  diffs <- do.call(rbind, lapply(names(tuned)[changed], function(col) {
-    i <- which(!mapply(identical, tuned[[col]], def[[col]]))
+  chr <- function(x) ifelse(is.na(x), NA_character_, as.character(x))
+  diffs <- do.call(rbind, lapply(names(tuned), function(col) {
+    a <- chr(def[[col]])
+    b <- chr(tuned[[col]])
+    i <- which(!mapply(identical, a, b))
+    if (length(i) == 0L) return(NULL)
     data.frame(species_code = tuned$species_code[i], column = col,
-               default = def[[col]][i], tuned = tuned[[col]][i])
+               default = a[i], tuned = b[i])
   }))
   diffs <- diffs[order(diffs$species_code, diffs$column), ]
   rownames(diffs) <- NULL
-  # #302: observed MAD minima (BT re-set on wet, #331), against default's
-  # width-converted ones (#307).
-  # Both bundles leave the maxima open, so only the minima differ.
-  mad <- data.frame(
-    species_code = c(rep("BT", 2), rep("GR", 2), "KO", rep("RB", 2)),
-    column = c("rear_mad_min", "spawn_mad_min", "rear_mad_min", "spawn_mad_min",
-               "spawn_mad_min", "rear_mad_min", "spawn_mad_min"),
-    default = c(0.021, 0.041, 0.021, 0.2, 0.041, 0.021, 0.041),
-    tuned = c(0.043, 0.043, 0.97, 0.96, 0.57, 0.019, 0.011))
-  want <- rbind(data.frame(species_code = "BT", column = "rear_gradient_max",
-                           default = 0.1049, tuned = 0.1349), mad)
+  want <- utils::read.csv(text = "species_code,column,default,tuned
+BT,rear_mad_min,0.021,0.35
+BT,spawn_river_discharge_min,,1
+BT,spawn_river_distance_max,,500
+BT,spawn_river_measure,,discharge
+CH,rear_gradient_max,0.0549,0.09
+CH,rear_mad_min,0.28,0.75
+CH,rear_river_channel_width_min,15,
+CH,rear_river_measure,model,discharge
+CO,rear_mad_min,0.03,0.1
+CO,rear_river_discharge_min,,3
+CO,rear_river_distance_max,,2000
+CO,rear_river_measure,,discharge
+GR,rear_gradient_max,0.0349,0.0549
+ST,rear_mad_min,0.02,0.5
+ST,rear_river_discharge_min,,1
+ST,rear_river_distance_max,,250
+ST,rear_river_measure,,discharge", colClasses = "character", na.strings = "")
   want <- want[order(want$species_code, want$column), ]
   rownames(want) <- NULL
-  expect_equal(diffs, want)
+  expect_identical(diffs, want)
 })
 
 test_that("default's MAD ranges for BT, GR, KO and RB are its width minima converted (#307)", {
@@ -506,9 +546,11 @@ test_that("a bundle can extend a bundle that itself extends (depth 3)", {
   yaml::write_yaml(list(name = "leaf", extends = "default_tuned"),
                    file.path(leaf, "config.yaml"))
   cfg <- lnk_config(leaf)
-  def <- lnk_config("default")
-  expect_identical(cfg$rules, def$rules)
-  expect_identical(cfg$dimensions, def$dimensions)
+  mid <- lnk_config("default_tuned")
+  # The middle bundle holds its own rules and dimensions (link#480).
+  expect_identical(cfg$rules, mid$rules)
+  expect_identical(cfg$dimensions, mid$dimensions)
+  expect_true(file.exists(cfg$rules))
   expect_length(cfg$chain, 3L)
   expect_identical(cfg$files$parameters_habitat_thresholds$path,
                    lnk_config("default_tuned")$files$parameters_habitat_thresholds$path)

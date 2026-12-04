@@ -192,9 +192,13 @@ test_that("the join writes double precision, and moves between fill states", {
 })
 
 test_that("the fill applies only where something reads discharge", {
-  # No shipped rules set a rule-level `mad`; a custom one does, in any YAML
-  # style fresh parses (round-3 review: flow style beat a text grep).
-  tuned0 <- lnk_config("default_tuned")
+  # default's rules set no rule-level `mad` and measure no pair by discharge;
+  # a custom rule does, in any YAML style fresh parses (round-3 review: flow
+  # style beat a text grep). A filling bundle on default's rules and
+  # thresholds stands in: default_tuned itself reads discharge everywhere
+  # (link#480; its own test below).
+  tuned0 <- lnk_config("default")
+  tuned0$pipeline$discharge_fill <- TRUE
   expect_false(link:::.lnk_discharge_read_rules(tuned0))
   txt <- readLines(tuned0$rules)
   i <- grep("^  - waterbody_type: R$", txt)[1]
@@ -211,8 +215,8 @@ test_that("the fill applies only where something reads discharge", {
   # ...and a filling bundle then fills even an all-cw group.
   expect_true(link:::.lnk_discharge_fill_applied(flow, "ADMS"))
 
-  # default_tuned fills, but every group is cw: nothing is applied.
-  tuned <- lnk_config("default_tuned")
+  # It fills, but every group is cw: nothing is applied.
+  tuned <- tuned0
   expect_false(link:::.lnk_discharge_fill_applied(tuned, c("ADMS", "UBTN")))
   # A group moved to mad is filled; the other group of the same call is not.
   csv <- withr::local_tempfile(fileext = ".csv")
@@ -229,6 +233,16 @@ test_that("the fill applies only where something reads discharge", {
     link:::.lnk_hv_discharge_src("no-conn", "s", "ADMS", tuned),
     link:::.lnk_discharge_sql(fill = FALSE,
                               source = link:::.lnk_discharge_source(tuned)))
+})
+
+test_that("default_tuned reads discharge, and fills, in every group (link#480)", {
+  # Every group is on mad, and its near-river pairs are measured by discharge.
+  tuned <- lnk_config("default_tuned")
+  expect_true(link:::.lnk_discharge_read_rules(tuned))
+  expect_true(all(link:::.lnk_discharge_read_each(tuned, c("ADMS", "UBTN", "PARS"))))
+  expect_true(link:::.lnk_discharge_fill_applied(tuned, "ADMS"))
+  pairs <- link:::.lnk_near_river_pairs(tuned, "mad", link:::.lnk_frs_params(tuned))
+  expect_true(all(pairs$measure == "discharge"))
 })
 
 test_that("a group the discharge table does not cover is never filled", {
