@@ -17,6 +17,18 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-04) — `default` holds its first own fish record, the Duncan westslope cutthroat (#572)
+
+**Backlog move 32 (#572) lands #542's first row.** `default`'s `overrides/observations_link.csv` holds `lnk_000001`: the owner's night snorkel sighting of a westslope cutthroat in Little Glacier Creek (observer Allan Irvine, February 2009, an estimate entered as `2009-02-01`), `blue_line_key` 356561251 at 780 m in DUNC, in the lower reach below the line's first gradient barrier (910 m, from `fresh_default`'s persisted barriers, a 2026-11-03 build). Entered as `WCT` (owner, 2026-12-04), so it counts for WCT and not CT: DUNC's CT presence cell rests on the copy and the literature, and the tracker story says so. The checksum in `default`'s `config.yaml` was rewritten by hand (not `regen_provenance.R`, which would move `bcfishpass`). No output token moves; `config_hash` moves for the `default` family. Mechanics: RUNBOOK §7 ("Link's own records"). Evidence: `data-raw/logs/observations_link_572/`, `data-raw/logs/presence_check_542/`.
+
+**Owed:** the pre-run gate before the next provincial run (move 17; `inst/extdata/` changed), which re-models every `default`-family group at the new `config_hash`; nothing else.
+
+**Facts not worth re-deriving:**
+- **The row cuts one segment and moves one value on DUNC:** the segment [748.7, 801.0) is cut at 780 m (WCT's observation parameters), and WCT access (`access_wct`) changes on the two segments below it (0.780 km, `moved.txt`). No lift or barrier moves, and on every matched segment no habitat flag or mapping code (the new piece [780, 801) was not compared); a second build of main equals the first in all 19 table digests.
+- **Match builds on line and start measure, never on `id_segment` or a loose overlap:** one extra cut renumbers every later `id_segment`, and an overlap join across FWA's millimetre overlaps read BT habitat flips that were not there.
+- **Little Glacier Creek has no falls row** (the falls list holds none on the line); "the falls" is its first steep stretch, gradient barriers from 910 m (955 m blocks every species; from `fresh_default`'s persisted barriers, a 2026-11-03 build), and the lake connector (edge 1450, Duncan Lake) takes its first 749 m (`data-raw/logs/observations_link_572/place.txt`).
+- **The presence check reads the row:** DUNC's WCT cell goes from 9 to 10 counting records (source "link survey (1)").
+
 ## Status (2026-12-03, later) — fresh 0.58.0; `lnk_aggregate()` leaves each crossing's segment to fresh (#571)
 
 **Backlog move 31 (#571) lands #564.** link pins fresh v0.58.0 (floor and `Remotes:`). fresh 0.57.2's `frs_aggregate()` places each point on one segment by the rule link used (highest start, then lowest id), so `upstream_where` in `R/lnk_aggregate.R` drops `ref.linear_feature_id = p.ref_lfid`; `lnk_agg_pts` keeps its resolution, which the barrier pairs read. The 0.58.0 floor is the guard (the formals check cannot see the change), and the overlap test in `test-lnk_aggregate.R` guards fresh's placement: with the restriction dropped on fresh 0.57.0 it fails (0.100 against 0.050 km). No output token moves. Mechanics: RUNBOOK §8d's pin paragraph. Evidence: `data-raw/logs/fresh_pin_564/`.
@@ -2478,6 +2490,14 @@ rather than propose (no imperative, a polite one included), and leave them every
   soul's `research/upstream-projects.md`, revised after every reply.
 
 *37 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+
+### Review and thank outside PRs
+
+Edit the default `CONTRIBUTING.md` in `NewGraphEnvironment/.github`. Review outside pull requests
+as ours, asking for `Assisted-by:` if AI helped; thank the author in `NEWS.md` where kept, and as
+`ctb` if substantial.
+
+*4 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Credit Claude; a session link only on a cloud PR in a private repo
 

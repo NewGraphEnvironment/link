@@ -1,3 +1,10 @@
+# link 0.105.0
+
+- **`default` holds its first record of its own: the Duncan westslope cutthroat** ([#572](https://github.com/NewGraphEnvironment/link/issues/572), backlog move 32, [#542](https://github.com/NewGraphEnvironment/link/issues/542)).
+  - **One reviewed row in `overrides/observations_link.csv`.** The owner's night snorkel sighting of a westslope cutthroat in Little Glacier Creek (observer Allan Irvine, February 2009, an estimate entered as 2009-02-01), in the lower reach beside the Duncan Reservoir floodplain: `blue_line_key` 356561251 at 780 m, below the line's first gradient barrier (910 m in `fresh_default`'s persisted barriers, a 2026-11-03 build). It counts for westslope cutthroat, not cutthroat, so DUNC's CT presence cell still rests on the copy and the literature (the tracker's story says so).
+  - **No output token moves; `config_hash` moves for the `default` family** (the file is declared), so earlier builds read as another bundle until re-modelled. Built on DUNC against main (`data-raw/logs/observations_link_572/`): the row cuts one segment at 780 m and changes westslope cutthroat access (`access_wct`) on the two segments below it (0.780 km); no lift, barrier, other species' access, and on any matched segment habitat flag or mapping code moves, and a second main build equals the first.
+  - **Owed:** the pre-run gate before the next provincial run (`inst/extdata/` changed).
+
 # link 0.104.0
 
 - **fresh 0.58.0, and `lnk_aggregate()` leaves each crossing's segment to fresh** ([#564](https://github.com/NewGraphEnvironment/link/issues/564), backlog move 31, [#571](https://github.com/NewGraphEnvironment/link/issues/571)).
