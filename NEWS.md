@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.104.0
 
 - **fresh 0.58.0, and `lnk_aggregate()` leaves each crossing's segment to fresh** ([#564](https://github.com/NewGraphEnvironment/link/issues/564), backlog move 31, [#571](https://github.com/NewGraphEnvironment/link/issues/571)).
   - **The pin moves to fresh v0.58.0** (the `Imports:` floor and `Remotes:`), so a host needs fresh 0.58.0: `load_all()` and `lnk_preflight_fresh()` refuse anything older.
