@@ -34,4 +34,10 @@ Pager usage is off.
     73
 (1 row)
 
-falls.csv rows on 356561251: 0
+== the lake the 1450 connector sits in
+ waterbody_key | gnis_name_1 | area_ha 
+---------------+-------------+---------
+     329120714 | Duncan Lake |    7299
+(1 row)
+
+falls.csv rows on 356561251: 0 (fresh's falls.csv, grep of the line's key)

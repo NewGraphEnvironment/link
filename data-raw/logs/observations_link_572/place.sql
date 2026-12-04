@@ -10,3 +10,5 @@ SELECT round(downstream_route_measure::numeric,1) ds, round(upstream_route_measu
 SELECT id_barrier, round(downstream_route_measure::numeric) m, blocks_species FROM fresh_default.barriers WHERE blue_line_key = 356561251 ORDER BY downstream_route_measure LIMIT 5;
 \echo == provincial records on the line
 SELECT count(*) FROM bcfishobs.observations WHERE blue_line_key = 356561251;
+\echo == the lake the 1450 connector sits in
+SELECT waterbody_key, gnis_name_1, round(area_ha::numeric) area_ha FROM whse_basemapping.fwa_lakes_poly WHERE waterbody_key = 329120714;

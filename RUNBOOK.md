@@ -1908,7 +1908,7 @@ per group:
   same relation; `lnk_habitat_validate()` and the one-off producers under `data-raw/` still read
   the provincial table. No modelling run reads the knowledge repository's records: a record
   judged there enters by a reviewed row here. A row moves no token (records are data,
-  §6b). The Duncan row, built against main (DUNC under `default`), cuts one segment at its measure and changes WCT access (`access_wct`) on the two segments below it (0.780 km) and nothing else: no lift, barrier, other species' access, habitat flag or mapping code (`data-raw/logs/observations_link_572/`); it counts for WCT and not CT, so DUNC's CT presence cell rests on the copy and the literature. Evidence: `data-raw/logs/observations_link_542/`, `data-raw/logs/observations_link_572/`.
+  §6b). The Duncan row, built against main (DUNC under `default`), cuts one segment at its measure and changes WCT access (`access_wct`) on the two segments below it (0.780 km) and nothing else: no lift, barrier, other species' access, and on every matched segment habitat flag or mapping code (`data-raw/logs/observations_link_572/`); it counts for WCT and not CT, so DUNC's CT presence cell rests on the copy and the literature. Evidence: `data-raw/logs/observations_link_542/`, `data-raw/logs/observations_link_572/`.
 
 The cut spec carries a digest of the rule resolved as if every species were present, and the
 acc spec the rule resolved per group (§6b), so a tracker row, a species group, a region or a
