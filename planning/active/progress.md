@@ -57,3 +57,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-04
+
+- Answers read from the issue (OWNER): species `WCT`, place the lower reach; recorded in task_plan.md
+- Phase 1/2: row `lnk_000001` at 780 m on 356561251; config checksum rewritten by hand; pinning test added (e761eb26)
+- Phase 3: link check and presence check run (`presence_check_542/`); DUNC main-vs-branch built, a second main build equal (`observations_link_572/`)
+- Phase 4: tracker story, research, RUNBOOK, CLAUDE.md, NEWS

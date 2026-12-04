@@ -48,23 +48,23 @@ Touches: the CSV, `default`'s `config.yaml`, `wsg_species_presence_review.csv`,
   species, date and group; the existing `test-lnk_csv_sync.R` and dictionary tests pass
 
 ## Phase 3: Run the checks
-- [ ] `data-raw/observations_link_check.R` on local fwapg (the row places, no provincial key to name)
-- [ ] Confirm `hist_zones.csv` is in the evidence directory, then `data-raw/wsg_species_presence_check.R --out=data-raw/logs/presence_check_542 --evidence=data-raw/logs/presence_check_402/evidence`
-- [ ] Build DUNC under `default` on main and on this branch (two worktrees, scratch schemas; adapt
+- [x] `data-raw/observations_link_check.R` on local fwapg (the row places, no provincial key to name)
+- [x] Confirm `hist_zones.csv` is in the evidence directory, then `data-raw/wsg_species_presence_check.R --out=data-raw/logs/presence_check_542 --evidence=data-raw/logs/presence_check_402/evidence`
+- [x] Build DUNC under `default` on main and on this branch (two worktrees, scratch schemas; adapt
   `data-raw/logs/observations_link_542/build.sh`, which hard-codes its own worktree paths) and
   diff them as `equal.R` does, in a new `data-raw/logs/observations_link_572/`: list the WCT code 2
   rows and cuts the row moves, no lift, no token; the old CT stand-in trace is no baseline (CT has
   no observation parameters)
-- [ ] Run the database-tagged tests once (a `default` load now stages and places the row)
+- [x] Run the database-tagged tests once (a `default` load now stages and places the row)
 
 ## Phase 4: Tracker, research, docs
-- [ ] Edit the DUNC CT story in `wsg_species_presence_review.csv` by hand (the check leaves decided rows
+- [x] Edit the DUNC CT story in `wsg_species_presence_review.csv` by hand (the check leaves decided rows
   alone): the sighting is a record, not a note, and states what counts after decision 1
-- [ ] `research/species_presence.md`: the Duncan paragraph says the row is entered, with its date and
+- [x] `research/species_presence.md`: the Duncan paragraph says the row is entered, with its date and
   place; revise the `**Verified:**` line
-- [ ] `RUNBOOK.md` §7 ("Link's own records") and `CLAUDE.md`: a status block with the row, its date,
+- [x] `RUNBOOK.md` §7 ("Link's own records") and `CLAUDE.md`: a status block with the row, its date,
   and that move 17 reads it; `NEWS.md` bullet; the PR body says `Bump: minor`
-- [ ] `/code-check branch`, `/planning-archive`, `/gh-pr-push` (PR body `Closes #572` and `Closes #542`,
+- [x] `/code-check branch`, `/planning-archive`, `/gh-pr-push` (PR body `Closes #572` and `Closes #542`,
   outside any code span)
 
 ## Owed at the end (reported, done after merge)

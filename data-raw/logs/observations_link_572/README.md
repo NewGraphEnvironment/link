@@ -1,0 +1,10 @@
+# The Duncan westslope cutthroat row, built (link#572)
+
+**Verified:** 2026-12-04 · **Issues:** #572, #542 · **Produced by:** `build.sh`, `equal.R`, `equal_rerun.R`, `moved.sql` on m4, local fwapg, link `origin/main` at `3a0eadca` against the branch head `e761eb26`, fresh 0.58.0 (scratch library).
+
+DUNC under `default`, built from a worktree of main and from the branch (`zz572_default_{main,branch}`; the build logs are `build_DUNC_default_*.log`, 182 to 187 s each; the working schemas were kept as `zz572_work_*` and dropped after).
+
+- **The row places and counts.** `data-raw/observations_link_check.R --config=default`: one row, none naming a provincial record, placed on its segment and group, no provincial record matches it. The presence check (`../presence_check_542/`) reads it: DUNC's WCT cell goes from 9 to 10 counting records (`cells.csv`, source "link survey (1)"); the CT cell is as it was (`present_unsupported`, 1 release).
+- **It cuts one segment and moves one value** (`equal_default_digests.csv`, `moved.txt`). The Little Glacier Creek segment [748.729, 801.0) is cut at 780 m (WCT's observation parameters), so `streams` and the per-segment tables hold one more row. Matched on line and start measure (`id_segment` is renumbered by the extra cut and is no key), the only values that move are the cut segment's own length, gradient and end, and `access_wct` 1 to 2 on the two segments below the record (0.780 km, the lake connector and the reach to 780 m). WCT accessible km: code 2 from 131.765 to 132.545 and code 1 from 989.385 to 988.605. No other species' access, no habitat flag (BT, RB, WCT), no mapping code moves; `barriers`, `barrier_overrides`, `barrier_override_evidence` and `pscis` digest equal, so no lift moves.
+- **Main reproduces itself** (`equal_main_rerun_digests.csv`, a second main build `zz572_default_rerun`): 19 of 19 table digests equal, so the one-segment difference is the row's.
+- **A first read of 15 BT habitat flips was a join artifact:** an overlap join of branch segments to main segments by measure picked the wrong partner where segments overlap by a millimetre; exact line-and-start keys show none.

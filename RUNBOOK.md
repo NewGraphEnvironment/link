@@ -1889,7 +1889,7 @@ per group:
   the year.
 
 - **Link's own records (link#542).** A bundle's `overrides/observations_link.csv` (`default`
-  declares it, header only until its first reviewed row) adds records the provincial database
+  declares it, holding one reviewed row since link#572: `lnk_000001`, the owner's night snorkel sighting of a westslope cutthroat in Little Glacier Creek, DUNC, February 2009 (an estimate, entered as 2009-02-01), at 780 m on `blue_line_key` 356561251, below the line's first gradient barrier at 910 m) adds records the provincial database
   does not hold: our surveys, colleagues' data, the literature, each with `source`
   (`link survey:`, `colleague:` or `literature:`) and `source_ref`. They count under this same
   rule, presence cell and exclusions: `.lnk_observation_source()` places each counting row on
@@ -1908,7 +1908,7 @@ per group:
   same relation; `lnk_habitat_validate()` and the one-off producers under `data-raw/` still read
   the provincial table. No modelling run reads the knowledge repository's records: a record
   judged there enters by a reviewed row here. A row moves no token (records are data,
-  §6b). Evidence: `data-raw/logs/observations_link_542/`.
+  §6b). The Duncan row, built against main (DUNC under `default`), cuts one segment at its measure and moves WCT code 2 on the two segments below it (0.780 km, 1 to 2) and nothing else: no lift, barrier, other species' access, habitat flag or mapping code (`data-raw/logs/observations_link_572/`); it counts for WCT and not CT, so DUNC's CT presence cell rests on the copy and the literature. Evidence: `data-raw/logs/observations_link_542/`, `data-raw/logs/observations_link_572/`.
 
 The cut spec carries a digest of the rule resolved as if every species were present, and the
 acc spec the rule resolved per group (§6b), so a tracker row, a species group, a region or a
