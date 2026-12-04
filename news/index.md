@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.104.0
 
 - **fresh 0.58.0, and
   [`lnk_aggregate()`](https://newgraphenvironment.github.io/link/reference/lnk_aggregate.md)
