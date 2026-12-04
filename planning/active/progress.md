@@ -97,3 +97,24 @@ mandate; the merge stays with me.
   (the one-group check) and the use-rate rows into `research/habitat_thresholds.md`; then retire the ladders,
   rewrite the research file, NEWS; then Phase 2's host readiness and three five-group builds (decision 10 a),
   then Phase 3.
+
+## Session 2026-12-04 (later; taken over on m4 by a second session)
+
+- Owner answered batch 18's line-rule question (decision 11, `bd64ac3f`): seed from `default`.
+- Ladders retired locally (`f17f3ec0`): both harness scripts refuse a ladder row and take their four paths
+  explicitly; held from push until the score runs from the pushed branch head.
+
+### Run decisions, batch 18, build 1 of 3 (stated before launch, 2026-12-04 11:50 MST)
+
+- config `default`, schema `zz480_default` (created first; scratch, never a gate ancestor)
+- focal PARS, ELKR, LNIC, BULK, MORR; closure 19 groups (LARL, LFRA, LPCE, LSKE, HARR, KLUM, KOTL, UPCE, BULL,
+  FRCN, KISP, PCEA, BULK, ELKR, PARA, THOM, LNIC, MORR, PARS) plus the 50 the line rule adds (BBAR … ZYMO,
+  `<TS>_line_added.tsv`), all on the dispatcher (m4), no cyphers or workers
+- species from config × presence; `--refresh-primitives` no (oldest primitive 2.8 d); recompute early, `-j4`
+- pre-run gate overridden: `--pretest-note` naming a five-group proof in scratch schemas
+- code: frozen worktree `../link-480-p2` at `f17f3ec0`, `R_LIBS=~/Projects/repo/.rlib-564-v0580` (fresh 0.58.0),
+  `FRESH_GIT_SHA=6b13be42` (v0.58.0) and `FRESH_GIT_DIRTY=FALSE`, since the scratch library has no `RemoteSha`
+- runs beside the variants build (one modelling job each on one database), so its minutes are not a host-speed
+  calibration
+- builds 2 and 3 (`default_tuned` into `zz480_default_tuned`, `default_mad` into `fresh_default_mad`) follow, each
+  with the 50 line-rule groups' barrier rows loaded from this build (decision 11), so each models only the 19
