@@ -34,6 +34,14 @@ No plan gate in this pane: this park was launched by `/backlog-dispatch` under a
 9. **#342's species:** (a) bull trout, at the stage that moves most in PARS.
 10. **Batch 18 builds:** (a) all three bundles (`default_mad`, `default`, `default_tuned`) on the five groups and
     their closures, with the 240 group-minute stop per bundle.
+11. **Batch 18's line-rule groups** (asked 2026-12-04, when the five groups' 19-group closure plus the 50 groups
+    `study_area_run.sh` adds by the line rule came to about 300 group-minutes a bundle at m4's speed, past the
+    240 stop): **seed from `default`**. Build `default` with its line-rule groups into `zz480_default`; give
+    `default_tuned`'s and `default_mad`'s schemas those groups' barrier rows from it (the three share the `cut`
+    and `acc` tokens), so those two model only the closure. The owner: if it works as expected, it is worth
+    having for cypher runs too, since we will often run several bundles; and it must be findable so it is not
+    reinvented, so the mechanism goes in the RUNBOOK (§8d) and uses what exists (`lnk_scenario_export()` to a
+    local root, `lnk_downstream_files()` / `lnk_downstream_load()`) rather than a new copy path.
 
 ## Phase 1: Batch 17: `default_tuned`'s thresholds from knowledge's table (#346, #343, #322)
 
