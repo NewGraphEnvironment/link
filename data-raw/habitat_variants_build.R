@@ -32,6 +32,14 @@
 # rebuilt from it by lnk_rules_build(). A structure variant (no `column`, on
 # `cw`, stepping from the base, with `dims` and/or `set`) changes the rules or
 # fixes cells without being a ladder rung, and is scored against the base.
+# A bundle variant (link#480: no `column`, species, value, flag, obs_stage,
+# model, set, dims or discharge cells, stepping from the base, with
+# `equals_bundle` naming a shipped bundle) classifies every species with that
+# bundle's own thresholds, rules, method table and discharge, on the base's
+# segmentation. The bundle must model the base's species, read the base's
+# override files and resolve to the base's cut, acc and grad tokens, so its
+# segments and access are the base's; it is scored against the base species
+# by species.
 #
 # Invariants, asserted (the run stops on the first failure):
 #   - every variant schema carries the same streams as the base schema, per
@@ -184,6 +192,20 @@ cols_optional <- c("model", "set", "discharge_source", "discharge_fill",
 for (k in cols_optional) {
   if (!k %in% names(variants)) variants[[k]] <- NA_character_
 }
+# A bundle variant (link#480) takes everything from its bundle, so the row
+# names nothing but the bundle; read before the model's empty-is-cw default.
+bundle_only <- variants$variant[is.na(variants$column) &
+                                  !is.na(variants$equals_bundle) &
+                                  !is.na(variants$step_from)]
+local({
+  r <- variants[variants$variant %in% bundle_only, ]
+  cells <- c("species_code", "value", "flag", "obs_stage", cols_optional)
+  bad <- r$variant[rowSums(!is.na(r[cells])) > 0L]
+  if (length(bad) > 0L) {
+    stop("a bundle variant names only its equals_bundle and step_from: ",
+         paste(bad, collapse = ", "), call. = FALSE)
+  }
+})
 variants$model[is.na(variants$model)] <- "cw"
 stopifnot(
   identical(setdiff(names(variants), cols_optional), cols_variants),
@@ -258,12 +280,14 @@ local({
 # value, flag or set (its bands are both flags, scored against the base).
 model_only <- variants$variant[is.na(variants$column) &
                                  variants$variant != base_variant &
+                                 !variants$variant %in% bundle_only &
                                  variants$model == "mad"]
 # A structure variant (link#364): no column, on cw, from the base, changing
 # the rules (`dims`) and / or fixing cells (`set`), scored against the base
 # as a model-only variant is, never a ladder rung.
 structure_only <- variants$variant[is.na(variants$column) &
                                      variants$variant != base_variant &
+                                     !variants$variant %in% bundle_only &
                                      variants$model == "cw"]
 local({
   r <- variants[variants$variant %in% model_only, ]
@@ -291,12 +315,19 @@ local({
          "flag, obs_stage or equals_bundle): ", paste(bad, collapse = ", "),
          call. = FALSE)
   }
-  # Nothing steps from either: neither is a ladder rung.
+  # Nothing steps from any of them: none is a ladder rung.
   off <- variants$variant[variants$step_from %in% c(model_only,
-                                                     structure_only)]
+                                                     structure_only,
+                                                     bundle_only)]
   if (length(off) > 0L) {
-    stop("no variant may step from a model-only or structure variant: ",
-         paste(off, collapse = ", "), call. = FALSE)
+    stop("no variant may step from a model-only, structure or bundle ",
+         "variant: ", paste(off, collapse = ", "), call. = FALSE)
+  }
+  r <- variants[variants$variant %in% bundle_only, ]
+  bad <- r$variant[r$step_from != base_variant]
+  if (length(bad) > 0L) {
+    stop("a bundle variant steps from ", base_variant, ": ",
+         paste(bad, collapse = ", "), call. = FALSE)
   }
 })
 # The ladders must be well formed before anything runs: every step_from names
@@ -579,6 +610,37 @@ write_bundle <- function(r) {
            r$equals_bundle, " but its thresholds differ", call. = FALSE)
     }
   }
+  cfg
+}
+# A bundle variant's cfg (link#480): the shipped bundle as it is, written into
+# its own schema. Its segments and access must be the base's, or its bands
+# would mix a segmentation difference into a threshold one: the same modelled
+# species, the same override files (thresholds and method table aside), and
+# the same cut, acc and grad tokens.
+bundle_cfg <- function(r) {
+  cfg <- lnk_config(r$equals_bundle)
+  if (!identical(cfg$species, cfg_base$species) ||
+      !identical(cfg$species_paused, cfg_base$species_paused)) {
+    stop("bundle variant ", r$variant, ": ", r$equals_bundle,
+         " models other species than ", base_bundle, call. = FALSE)
+  }
+  tok <- function(x) lnk_vocabulary_resolve(x)[c("cut", "acc", "grad")]
+  if (!identical(tok(cfg), tok(cfg_base))) {
+    stop("bundle variant ", r$variant, ": ", r$equals_bundle, " resolves to ",
+         paste(tok(cfg), collapse = " "), ", not ", base_bundle, "'s ",
+         paste(tok(cfg_base), collapse = " "), call. = FALSE)
+  }
+  loaded_b <- suppressWarnings(lnk_load_overrides(cfg))
+  own <- c("parameters_habitat_thresholds", "parameters_habitat_method")
+  keys <- setdiff(union(names(loaded_b), names(loaded)), own)
+  diff <- keys[!vapply(keys, function(k) identical(loaded_b[[k]], loaded[[k]]),
+                       logical(1))]
+  if (length(diff) > 0L) {
+    stop("bundle variant ", r$variant, ": ", r$equals_bundle, " reads other ",
+         "files than ", base_bundle, ": ", paste(diff, collapse = ", "),
+         call. = FALSE)
+  }
+  cfg$pipeline$schema <- schema_of(r$variant)
   cfg
 }
 # The base re-classify is what licenses every variant (its digest check), so
@@ -912,8 +974,14 @@ copy_access <- function(from, to, wsg) {
 # writes no file: it returns its step seconds, discharge-join seconds, load,
 # working digest and, on failure, the message, and the caller records them.
 # `want` is the base run's habitat digest for w (base pass only, else NA).
-variant_pass <- function(w, v, cfg, sp, want, is_mad, sch_base) {
+variant_pass <- function(w, v, cfg, sp, want, is_mad, sch_base, sp_all = FALSE) {
   sch <- cfg$pipeline$schema
+  # A bundle variant (link#480) classifies and persists every species the
+  # group models under its bundle, and reads discharge where that bundle does.
+  if (sp_all) {
+    sp <- lnk_pipeline_species(cfg, loaded, w)
+    is_mad <- .lnk_discharge_read(cfg, w)
+  }
   out <- list(watershed_group_code = w, error = NA_character_, tm = c(),
               s_join = NA_real_, load = NA_real_, digest = NA_character_,
               finished = NULL)
@@ -1096,7 +1164,10 @@ record_pass <- function(v, sp, r) {
 }
 
 run_variant <- function(v, cl = NULL) {
-  if (!identical(v, base_variant)) {
+  is_bundle <- v %in% bundle_only
+  if (is_bundle) {
+    cfgs[[v]] <<- bundle_cfg(as.list(variants[variants$variant == v, ]))
+  } else if (!identical(v, base_variant)) {
     cfgs[[v]] <<- write_bundle(as.list(variants[variants$variant == v, ]))
   }
   cfg <- cfgs[[v]]
@@ -1107,9 +1178,9 @@ run_variant <- function(v, cl = NULL) {
   # The base re-classifies every species (its digest is the whole table); a
   # variant only its own, in the WSGs where that species has a role.
   is_base <- identical(v, base_variant)
-  wsgs_v <- if (is_base) focal else
+  wsgs_v <- if (is_base || is_bundle) focal else
     intersect(focal, roles$watershed_group_code[roles$species_code == sp_v])
-  sp <- if (is_base) NULL else sp_v
+  sp <- if (is_base || is_bundle) NULL else sp_v
   # The base pass is checked against the base run's digest of each group.
   want <- stats::setNames(rep(NA_character_, length(wsgs_v)), wsgs_v)
   if (is_base) {
@@ -1142,7 +1213,8 @@ run_variant <- function(v, cl = NULL) {
     # Serial: each group is recorded as it finishes, and the first failure
     # stops the build.
     for (w in wsgs_v) {
-      r <- variant_pass(w, v, cfg, sp, want[[w]], is_mad, sch_base)
+      r <- variant_pass(w, v, cfg, sp, want[[w]], is_mad, sch_base,
+                        sp_all = is_bundle)
       if (!is.na(r$error)) stop(r$error, call. = FALSE)
       record_pass(v, sp, r)
     }
@@ -1155,7 +1227,7 @@ run_variant <- function(v, cl = NULL) {
     res <- tryCatch(
       parallel::clusterApplyLB(cl, ord, variant_pass_lb, want = want,
                                v = v, cfg = cfg, sp = sp, is_mad = is_mad,
-                               sch_base = sch_base),
+                               sch_base = sch_base, sp_all = is_bundle),
       error = function(e) {
         stop("variant ", v, ": a worker died (", conditionMessage(e), "). ",
              "Nothing of this variant is recorded. Before relaunching, stop ",
@@ -1222,7 +1294,7 @@ write_stamp <- function() {
 
 t_all <- Sys.time()
 if (identical(step, "bundles")) {
-  for (v in setdiff(run_variants, base_variant)) {
+  for (v in setdiff(run_variants, c(base_variant, bundle_only))) {
     write_bundle(as.list(variants[variants$variant == v, ]))
   }
   say("bundles written to %s", file.path(dir_out, "bundles"))

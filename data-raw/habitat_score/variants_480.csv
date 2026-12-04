@@ -1,0 +1,3 @@
+variant,species_code,column,value,flag,obs_stage,step_from,equals_bundle
+default,,,,,,,default
+default_tuned,,,,,,default,default_tuned

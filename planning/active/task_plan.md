@@ -63,7 +63,7 @@ Decisions 1 to 7 above, as answered.
 - [x] Regenerate `default_tuned/parameters_habitat_thresholds.csv`; update `config.yaml`'s description and
       provenance (source knowledge; the tag and knowledge commit in `upstream_version` / `upstream_sha`, the
       table's md5 in a note, the fixed fields `lnk_config_verify` checks recomputed) and the bundle `README.md`
-- [ ] Add the bundle variant to `data-raw/habitat_variants_build.R` (`equals_bundle=<bundle>`, no column, set or
+- [x] Add the bundle variant to `data-raw/habitat_variants_build.R` (`equals_bundle=<bundle>`, no column, set or
       dims; every species with that bundle's thresholds, rules, method table and discharge) and its score path,
       with a test on a two-group fixture or a dry run; `data-raw/habitat_score/README.md` documents it
 - [ ] Check on PARS and BULK (between them BT, GR, CH, CO, ST): classify the new `default_tuned` as a bundle variant
