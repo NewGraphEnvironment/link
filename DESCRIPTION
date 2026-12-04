@@ -30,7 +30,7 @@ Imports:
     crate (>= 0.0.2),
     DBI,
     digest,
-    fresh (>= 0.57.0),
+    fresh (>= 0.58.0),
     httr,
     jsonlite,
     parallel,
@@ -42,7 +42,7 @@ Imports:
     yaml
 Remotes:
     NewGraphEnvironment/crate,
-    NewGraphEnvironment/fresh@v0.57.0,
+    NewGraphEnvironment/fresh@v0.58.0,
     NewGraphEnvironment/gq,
     NewGraphEnvironment/wet@v0.4.7
 Suggests:

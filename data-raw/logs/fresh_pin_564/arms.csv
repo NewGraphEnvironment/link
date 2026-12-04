@@ -1,0 +1,5 @@
+"config","wsg","rows","points","real_points","overlap_real","overlap_synthetic","ab_rows_differ","c_moved_rows","c_moved_real_points","c_moved_zero_total","c_unmoved_overlap_habitat","c_below_moved_rows","c_below_moved_one_segment"
+"default","ADMS",80388,7308,3615,3,3693,0,4584,0,61,1,4584,0
+"default","BBAR",111881,10171,4545,6,5626,0,4744,4,39,0,4746,13
+"default","BULK",176088,16008,5578,0,10430,0,22032,0,694,0,22032,0
+"bcfishpass","ADMS",58464,7308,3615,3,3693,0,2431,0,29,0,2431,0

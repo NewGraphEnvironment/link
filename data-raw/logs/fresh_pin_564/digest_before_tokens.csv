@@ -1,0 +1,4 @@
+"wsg","token_cut","token_acc","token_grad","token_flow"
+"ADMS","cut-full-top-5","acc-v9","grad-seg","q-fwapg"
+"BBAR","cut-full-top-5","acc-v9","grad-seg","q-fwapg"
+"BULK","cut-full-top-5","acc-v9","grad-seg","q-fwapg"
