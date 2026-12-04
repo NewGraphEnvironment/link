@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.105.0
 
 - **`default` holds its first record of its own: the Duncan westslope
   cutthroat**
