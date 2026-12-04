@@ -356,6 +356,37 @@ test_that("default_tuned puts every group of the presence table on mad", {
   expect_true(all(models == "mad"))
 })
 
+# -- default_mad: default on mad in every group (#389) -------------------------
+
+test_that("default_mad is default on mad everywhere, on wet's filled discharge", {
+  cfg <- lnk_config("default_mad")
+  def <- lnk_config("default")
+  expect_identical(cfg$extends, "default")
+  expect_identical(cfg$pipeline$schema, "fresh_default_mad")
+  expect_identical(.lnk_discharge_source(cfg), "wet")
+  expect_true(.lnk_discharge_fill(cfg))
+  # Only the method table is its own.
+  own <- "parameters_habitat_method"
+  expect_identical(cfg$files[[own]]$path,
+                   file.path(cfg$dir, "parameters_habitat_method.csv"))
+  expect_identical(cfg$files[setdiff(names(cfg$files), own)],
+                   def$files[setdiff(names(def$files), own)])
+  expect_identical(cfg$rules, def$rules)
+  expect_identical(cfg$dimensions, def$dimensions)
+  # Every group of the presence table on mad: an unlisted group falls back
+  # to cw.
+  pm <- .lnk_habitat_method_read(cfg$files$parameters_habitat_method$path)
+  pres <- utils::read.csv(def$files$wsg_species_presence$path,
+                          check.names = FALSE, stringsAsFactors = FALSE)
+  expect_setequal(pm$watershed_group_code, unique(pres$watershed_group_code))
+  expect_true(all(pm$model == "mad"))
+  v <- lnk_config_verify(cfg)
+  expect_false(any(v$byte_drift | v$shape_drift | v$missing))
+  # The vocabulary names no size model: it shares default_tuned's tokens.
+  expect_identical(lnk_vocabulary_resolve(cfg),
+                   lnk_vocabulary_resolve(lnk_config("default_tuned")))
+})
+
 # -- default_minimal: the same model on a minimal network (#415) --------------
 
 test_that("default_minimal extends default and overrides only schema and cuts", {
