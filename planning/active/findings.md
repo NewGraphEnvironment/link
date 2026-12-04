@@ -72,3 +72,31 @@ knowledge waits on it, and it waits on knowledge: knowledge's baselines track de
 | Error | Resolution |
 |-------|------------|
 | Read `river_measure` and `near_river_scope` as blank from a summary that did not print them | Counted them with `collections.Counter`; plan review's finding |
+
+## Draft: knowledge issue taking over link#343 and link#322 (not filed; file on the owner's word)
+
+Title: Tune the rules the published table leaves to link's default: RB, KO, WCT, grayling spawning, BT spawning's gradient
+
+**If we do it:** every species and stage link models has a published rule, so link's `default_tuned`
+reads knowledge's table for all of them and link keeps no calibration of its own. **If we never do:**
+`default_tuned` runs `default`'s values for RB, KO, WCT and grayling spawning, and for BT spawning's
+gradient, beside tuned rules for the rest.
+
+## Problem
+
+At `v0.7.0`, `data/thresholds.csv` fits BT, CH, CO, GR and ST rearing and BT spawning. The rest are not
+`fitted`: RB and KO are `not_modelled` (paused in the build tuned on), WCT rearing is `underpowered`, and
+every spawning stage but BT's is `no_response`. link's `default_tuned` fills only `fitted` rows
+(NewGraphEnvironment/link#480), so those keep link's `default`. BT spawning's gradient pick (0.25) was not
+taken: the owner asked for it to be refit (link#480 plan gate, 2026-12-04), and link keeps 0.0549.
+
+link's own issues for these (link#343: GR, RB and KO MAD minima on wet's discharge; link#322: WCT from
+observations) move here: link reads them from the table once they are fitted.
+
+## Proposed
+
+- [ ] RB and KO: tune once link models them again in the build tuned on (RB is modelled since link 0.91.0; KO waits on link#516).
+- [ ] WCT rearing: more evidence, or a pooled fit, until it is not `underpowered`.
+- [ ] Grayling spawning: whether a spawning response exists at all.
+- [ ] BT spawning's gradient, refit (knowledge#349 tunes on the full network; the pick moved 0.0549 to 0.25).
+- [ ] Publish a new tag; link moves its pinned tag.
