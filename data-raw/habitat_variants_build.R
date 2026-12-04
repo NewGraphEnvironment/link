@@ -62,16 +62,17 @@
 # and recompute per WSG, outside that total.
 #
 #   Rscript data-raw/habitat_variants_build.R --base=<bundle> \
-#     [--variants=data-raw/habitat_score/variants.csv] \
-#     [--roles=data-raw/habitat_score/wsg_roles.csv] \
+#     --variants=data-raw/habitat_score/variants_<n>.csv \
+#     --roles=data-raw/habitat_score/wsg_roles_<n>.csv \
+#     --prefix=score<n>_ --out=data-raw/logs/<dir>   (all four required)
 #     [--wsgs=BULL]            focal subset (pre-flight); default: every
 #                              WSG in --roles
 #     [--only=default,x]       variant subset; default: all
-#     [--step=all|base|variants|bundles] [--prefix=score284_]
+#     [--step=all|base|variants|bundles]
 #                              (bundles: write the variant bundles to --out and
 #                              stop, touching no schema)
 #     [--working-prefix=working_<prefix>]  (working_score_ for score284_)
-#     [--out=data-raw/logs/habitat_score_284] [--allow-dirty]
+#     [--allow-dirty]
 #     [--base=default]         the base bundle; it must be the base row's
 #                              `equals_bundle`
 #     [--jobs=1]               groups of one variant's pass run at once
@@ -122,15 +123,25 @@ say <- function(...) {
   message(format(Sys.time(), "%H:%M:%S "), sprintf(...))
 }
 
-path_variants <- opt("variants", file.path("data-raw", "habitat_score",
-                                           "variants.csv"))
-path_roles <- opt("roles", file.path("data-raw", "habitat_score",
-                                     "wsg_roles.csv"))
+# The bundle the variants are generated from and the base is modelled with
+# (link#300; #284 and #302 used `default`).
+base_bundle <- opt("base", "")
+if (!grepl("^[a-z][a-z0-9_]*$", base_bundle)) {
+  stop("config is required: --base=<bundle> must name a shipped bundle", call. = FALSE)
+}
+# No defaults (link#480): the defaults were #284's ladder, retired with the
+# rest of the per-threshold ladders.
+path_variants <- opt("variants", "")
+path_roles <- opt("roles", "")
+prefix <- opt("prefix", "")
+dir_out <- opt("out", "")
+if (!all(nzchar(c(path_variants, path_roles, prefix, dir_out)))) {
+  stop("--variants, --roles, --prefix and --out are required", call. = FALSE)
+}
 step <- opt("step", "all")
 if (!step %in% c("all", "base", "variants", "bundles")) {
   stop("--step must be all, base, variants or bundles", call. = FALSE)
 }
-prefix <- opt("prefix", "score284_")
 # The working schemas a base run keeps for its focal WSGs. #284's are
 # working_score_<wsg>; a second scoring build needs its own, or its base run
 # overwrites the first build's networks for the WSGs they share.
@@ -144,28 +155,12 @@ if (!grepl("^working_[a-z0-9_]*_$", working_prefix)) {
 if (!grepl("^[a-z][a-z0-9_]*_$", prefix)) {
   stop("--prefix must be lower-case and end in '_'", call. = FALSE)
 }
-dir_out <- opt("out", file.path("data-raw", "logs", "habitat_score_284"))
-# The bundle the variants are generated from and the base is modelled with
-# (link#300; #284 and #302 used `default`).
-base_bundle <- opt("base", "")
-if (!grepl("^[a-z][a-z0-9_]*$", base_bundle)) {
-  stop("config is required: --base=<bundle> must name a shipped bundle", call. = FALSE)
-}
 # Groups of one variant's pass run at once (link#406); 1 is the serial loop.
 jobs <- opt("jobs", "1")
 if (!grepl("^[0-9]{1,2}$", jobs) || !as.integer(jobs) %in% 1:16) {
   stop("--jobs must be a whole number from 1 to 16", call. = FALSE)
 }
 jobs <- as.integer(jobs)
-# The defaults are #284's committed run; another variants file must not build
-# into #284's schemas, working networks or logs.
-if (!identical(path_variants, file.path("data-raw", "habitat_score", "variants.csv")) &&
-    !all(c("prefix", "out") %in% sub("^--([^=]+)=.*", "\\1",
-                                       commandArgs(trailingOnly = TRUE)))) {
-  stop("--variants other than #284's needs an explicit --prefix and --out",
-       call. = FALSE)
-}
-
 # A scored schema must be traceable to committed code and inputs.
 dirty <- system(paste("git status --porcelain -- R inst/extdata/configs",
                       "data-raw/habitat_score data-raw/habitat_variants_build.R"),
@@ -192,6 +187,19 @@ cols_optional <- c("model", "set", "discharge_source", "discharge_fill",
 for (k in cols_optional) {
   if (!k %in% names(variants)) variants[[k]] <- NA_character_
 }
+# Per-threshold ladders (a row with a `column`: one threshold cell stepped
+# out from the base) were retired in link#480: default_tuned's numbers come
+# from knowledge's published thresholds table
+# (data-raw/thresholds_knowledge_fill.R), and link keeps no calibration of its
+# own. Build a ladder from a commit before that release.
+local({
+  ladder <- variants$variant[!is.na(variants$column)]
+  if (length(ladder) > 0L) {
+    stop("per-threshold ladders were retired in link#480 (thresholds come ",
+         "from knowledge's published table); rows with a column: ",
+         paste(ladder, collapse = ", "), call. = FALSE)
+  }
+})
 # A bundle variant (link#480) takes everything from its bundle, so the row
 # names nothing but the bundle; read before the model's empty-is-cw default.
 bundle_only <- variants$variant[is.na(variants$column) &

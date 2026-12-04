@@ -155,3 +155,27 @@ test_that("wsg_recompute_one.R writes the reason on its prefixed failure line", 
   expect_length(hit, 1L)
   expect_match(hit, sc, fixed = TRUE)
 })
+
+test_that("the variants drivers take no default variants file and refuse a ladder row (link#480)", {
+  for (nm in c("habitat_variants_build.R", "habitat_variants_score.R")) {
+    r <- run_r_driver(nm, "--base=default")
+    expect_gt(r$status, 0L, label = nm)
+    expect_match(r$out, "--variants, --roles, --prefix and --out are required",
+                 fixed = TRUE, info = nm)
+  }
+  d <- withr::local_tempdir()
+  v <- file.path(d, "variants.csv")
+  writeLines(c("variant,species_code,column,value,flag,obs_stage,step_from,equals_bundle",
+               "default,,,,,,,default",
+               "bt_rear_x,BT,rear_gradient_max,0.12,rearing,any,default,"), v)
+  ro <- file.path(d, "roles.csv")
+  writeLines(c("watershed_group_code,species_code,role", "PARS,BT,in_sample"), ro)
+  for (nm in c("habitat_variants_build.R", "habitat_variants_score.R")) {
+    r <- run_r_driver(nm, c("--base=default", paste0("--variants=", v),
+                            paste0("--roles=", ro), "--prefix=zz480t_",
+                            paste0("--out=", file.path(d, "out")), "--allow-dirty"))
+    expect_gt(r$status, 0L, label = nm)
+    expect_match(r$out, "per-threshold ladders were retired", fixed = TRUE,
+                 info = nm)
+  }
+})

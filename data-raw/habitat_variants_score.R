@@ -1,22 +1,15 @@
 #!/usr/bin/env Rscript
-# habitat_variants_score.R — score the threshold variants built by
-# habitat_variants_build.R against fish observations, and apply the #284
-# step 5 rule (research/habitat_thresholds.md, "Scoring design").
+# habitat_variants_score.R — score the variants built by
+# habitat_variants_build.R against fish observations.
 #
 # Per variant schema: lnk_habitat_validate() capture and cost, at each buffer.
-# Per ladder step (a variant and its --variants `step_from`):
-# lnk_habitat_validate_band(), the observations per km on the segments the
-# step moves against the core every step of that ladder agrees on.
 #
-# The rule, applied mechanically to the held-out WSGs of the step's species,
-# pooled (in-sample rows are written beside it and never decide):
-#   - a band is habitat when n_band >= 10 and density_ratio >= 0.5;
-#   - a loosening step is taken when its band is habitat, a tightening step
-#     when its band is not; n_band < 10 keeps the value;
-#   - walking out from `default`, the first step not taken stops the ladder;
-#     an underpowered step decides nothing, so a walk that reaches one has no
-#     value and the step 1-4 verdict in the bundle stands.
-# The literature veto is applied by hand in the research doc, not here.
+# Per-threshold ladders were retired in link#480: default_tuned's numbers
+# come from knowledge's published thresholds table, and a variants file with a
+# ladder row (one with a `column`) is refused below. The ladder walk (#284's
+# step 5 rule, research/habitat_scoring.md, "Scoring design") and its outputs
+# (bands, verdict, bridge_band, taper, elevation) are still in this file but
+# no variants file reaches them; build a ladder from a commit before link#480.
 #
 # A model-only variant (link#300) is not a ladder step: it is compared with the
 # base in both flags, its bands read against the core within stream-order
@@ -27,10 +20,10 @@
 # and its model is the one its own method table puts the scored groups on.
 #
 #   Rscript data-raw/habitat_variants_score.R \
-#     [--variants=data-raw/habitat_score/variants.csv] \
-#     [--roles=data-raw/habitat_score/wsg_roles.csv] \
-#     [--wsgs=...] [--buffers=0,100] [--prefix=score284_] \
-#     [--floor=found|expected] [--out=data-raw/logs/habitat_score_284]
+#     --variants=data-raw/habitat_score/variants_<n>.csv \
+#     --roles=data-raw/habitat_score/wsg_roles_<n>.csv \
+#     --prefix=score<n>_ --out=data-raw/logs/<dir> \   (all four required)
+#     [--wsgs=...] [--buffers=0,100] [--floor=found|expected]
 #     --base=<bundle>    (required) the base bundle, as habitat_variants_build.R took it
 #
 # Absences come from knowledge's published FISS site files at a pinned tag,
@@ -87,23 +80,18 @@ split_csv <- function(x) {
 }
 say <- function(...) message(format(Sys.time(), "%H:%M:%S "), sprintf(...))
 
-path_variants <- opt("variants", file.path("data-raw", "habitat_score",
-                                           "variants.csv"))
-path_roles <- opt("roles", file.path("data-raw", "habitat_score",
-                                     "wsg_roles.csv"))
-prefix <- opt("prefix", "score284_")
-dir_out <- opt("out", file.path("data-raw", "logs", "habitat_score_284"))
+# No defaults (link#480): they were #284's ladder, retired with the rest of
+# the per-threshold ladders.
+path_variants <- opt("variants", "")
+path_roles <- opt("roles", "")
+prefix <- opt("prefix", "")
+dir_out <- opt("out", "")
 base_bundle <- opt("base", "")
 if (!nzchar(base_bundle)) {
   stop("config is required: --base=<bundle> must name a shipped bundle", call. = FALSE)
 }
-# The defaults are #284's committed run; another variants file must not
-# score into (and first clear) #284's outputs.
-if (!identical(path_variants, file.path("data-raw", "habitat_score", "variants.csv")) &&
-    !all(c("prefix", "out") %in% sub("^--([^=]+)=.*", "\\1",
-                                       commandArgs(trailingOnly = TRUE)))) {
-  stop("--variants other than #284's needs an explicit --prefix and --out",
-       call. = FALSE)
+if (!all(nzchar(c(path_variants, path_roles, prefix, dir_out)))) {
+  stop("--variants, --roles, --prefix and --out are required", call. = FALSE)
 }
 buffers <- as.numeric(split_csv(opt("buffers", "0,100")))
 if (anyNA(buffers) || !0 %in% buffers) {
@@ -129,6 +117,16 @@ roles <- utils::read.csv(path_roles, colClasses = "character")
 for (k in c("model", "set", "dims")) {
   if (!k %in% names(variants)) variants[[k]] <- NA_character_
 }
+# Per-threshold ladders were retired in link#480, as habitat_variants_build.R
+# refuses them: a row with a `column` is refused here too.
+local({
+  ladder <- variants$variant[!is.na(variants$column)]
+  if (length(ladder) > 0L) {
+    stop("per-threshold ladders were retired in link#480 (thresholds come ",
+         "from knowledge's published table); rows with a column: ",
+         paste(ladder, collapse = ", "), call. = FALSE)
+  }
+})
 # Bundle variants (link#480), as habitat_variants_build.R reads them.
 bundle_only <- variants$variant[is.na(variants$column) &
                                   !is.na(variants$equals_bundle) &

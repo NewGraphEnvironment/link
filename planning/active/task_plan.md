@@ -80,7 +80,7 @@ Decisions 1 to 7 above, as answered.
 - [ ] Link's size-matched use rate beside the table's pick for each filled MAD floor (the check the owner kept),
       from `habitat_variants_score.R` on the held-out roles of #331 (`wsg_roles_331.csv`), into
       `research/habitat_thresholds.md`; done before the ladders retire
-- [ ] Retire the per-threshold ladders in `data-raw/habitat_variants_build.R` and `_score.R` (ladder rows and the
+- [x] Retire the per-threshold ladders in `data-raw/habitat_variants_build.R` and `_score.R` (ladder rows and the
       `variants_*.csv` files that hold only ladders); keep the bundle variant, model-only variants and the roles
       file the use-rate check reads; `README.md` there names what survives
 - [x] `data-raw/habitat_validate.R`, `habitat_validate_inputs.R` and `habitat_variants_score.R` read knowledge's
