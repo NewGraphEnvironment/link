@@ -75,8 +75,8 @@ Touches: the CSV, `default`'s `config.yaml`, `wsg_species_presence_review.csv`,
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
-- [ ] The row is read by a build (DUNC), and the presence check reads it
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
+- [x] The row is read by a build (DUNC), and the presence check reads it
