@@ -1,0 +1,20 @@
+Pager usage is off.
+== the cut: segments with no partner on the other side
+    side     | blue_line_key |   ds    |   us    
+-------------+---------------+---------+---------
+ branch only |     356561251 | 780.000 | 801.000
+(1 row)
+
+SELECT 25993
+== segments matched
+ count 
+-------
+ 25993
+(1 row)
+
+== differing columns per table over matched segments (count, km)
+psql:moved.sql:33: NOTICE:  streams | gradient | 1 segments | 0.031 km
+psql:moved.sql:33: NOTICE:  streams | length_metre | 1 segments | 0.031 km
+psql:moved.sql:33: NOTICE:  streams | upstream_route_measure | 1 segments | 0.031 km
+psql:moved.sql:33: NOTICE:  streams_access | access_wct | 2 segments | 0.780 km
+DO
