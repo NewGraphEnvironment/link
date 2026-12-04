@@ -25,11 +25,11 @@ What exploration found:
 
 ## Phase 1: Build the trial locally
 
-- [ ] `git worktree add --detach ~/Projects/repo/link-566-build origin/main`; the root at `~/Projects/data/link_tiles_trial_566` (new, empty, outside any checkout)
-- [ ] From the build worktree: `Rscript data-raw/habitat_publish.R --root=<root> --configs=default:fresh_default --wsgs=BULK,MORR --tiles --report=<evidence>/report`, output to `data-raw/logs/tiles_trial_566/build.log`
-- [ ] Check the manifest's `tiles[]` entry (key `tiles/v1/config=default.pmtiles`, `features` 71,339, its sources equal to the root's parts, `build.link_dirty` false)
-- [ ] Read it back with GDAL at z14: distinct `(blue_line_key, downstream_route_measure)` against 71,339, with any missing segment shorter than one tile unit; `tippecanoe-decode --stats` for the largest tile
-- [ ] For each species, count `<sp>_access` (0/1/2) and `_spawning` / `_rearing` per group in the tiles against `fresh_default.streams_access` and `streams_habitat_<sp>` for BULK and MORR; they must be equal
+- [x] `git worktree add --detach ~/Projects/repo/link-566-build origin/main`; the root at `~/Projects/data/link_tiles_trial_566` (new, empty, outside any checkout)
+- [x] From the build worktree: `Rscript data-raw/habitat_publish.R --root=<root> --configs=default:fresh_default --wsgs=BULK,MORR --tiles --report=<evidence>/report`, output to `data-raw/logs/tiles_trial_566/build.log`
+- [x] Check the manifest's `tiles[]` entry (key `tiles/v1/config=default.pmtiles`, `features` 71,339, its sources equal to the root's parts, `build.link_dirty` false)
+- [x] Read it back with GDAL at z14: distinct `(blue_line_key, downstream_route_measure)` against 71,339, with any missing segment shorter than one tile unit; `tippecanoe-decode --stats` for the largest tile
+- [x] For each species, count `<sp>_access` (0/1/2) and `_spawning` / `_rearing` per group in the tiles against `fresh_default.streams_access` and `streams_habitat_<sp>` for BULK and MORR; they must be equal
 
 ## Phase 2: Publish to the trial prefix
 
