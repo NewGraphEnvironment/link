@@ -13,13 +13,23 @@
 # pre-knit pattern (which breaks bookdown figure numbering).
 #
 # Produces (inst/vignette-data/):
-#   <stub>.gpkg        layers: aoi (WSG boundary), streams (per-segment
-#                      mapping_code_bt from `fresh` + mapping_code_gr from
-#                      `fresh_default`), waterbodies (lakes + rivers +
-#                      manmade), named_streams, plus the basemapping context
-#                      layers reserves, parks, roads, railways
+#   <stub>.gpkg        layers: aoi (WSG boundary), streams_bt (the bcfishpass
+#                      config's segments carrying a mapping_code_bt, from
+#                      `fresh`), streams_gr (the default config's segments
+#                      carrying a mapping_code_gr, from `fresh_default`),
+#                      waterbodies (lakes + rivers + manmade), named_streams,
+#                      plus the basemapping context layers reserves, parks,
+#                      roads, railways
 #   <stub>_parity.rds  tunnel-free per-species mapping_code parity
 #                      (lnk_compare_mapping_code vs the local bcfp snapshot)
+#   <stub>_overlap.rds km of the grayling network, of the bull-trout network,
+#                      and of grayling network no bull-trout segment overlaps
+#
+# Each config keeps its own segments (link#390): the two schemas break streams
+# at different places once their configs differ, so nothing joins them on
+# id_segment. The one cross-config number, the grayling km with no bull-trout
+# classification, joins by measure overlap per blue_line_key, as
+# data-raw/habitat_diff_segments.R does.
 #
 # TWO data sources (mirrors flooded / the Peace 2025 report appendix):
 #   * MODEL STATE + FWA — local fwapg (localhost:5432). The #175 study-area
@@ -32,9 +42,10 @@
 #     (whse_admin_boundaries), parks (whse_tantalis), roads + railways
 #     (whse_basemapping.transport_line / gba_railway_tracks_sp) are not in
 #     the FWA-only local subset. These are the same `fetch_layer` queries
-#     flooded uses. If the 63333 tunnel is down, those layers are skipped
-#     (the gpkg still builds, just without context). Bring the tunnel up to
-#     ship real context data — see soul/skills/db-newgraph.
+#     flooded uses. If the tunnel is down, the context layers already in
+#     <stub>.gpkg are carried forward unchanged (and said so); with no gpkg
+#     to carry from, they are skipped. Bring the tunnel up to refresh them
+#     — see soul/skills/db-newgraph.
 #
 # Usage: LNK_LOAD=loadall Rscript data-raw/wsg_vignette_data.R
 
@@ -80,28 +91,6 @@ if (!persisted("fresh") || !persisted("fresh_default")) {
        call. = FALSE)
 }
 message("[wsg_vignette_data] authoritative ", aoi, " state present in fresh + fresh_default")
-
-# --- segmentation-parity guard (link#226) ------------------------------------
-# The gpkg's streams layer joins `fresh` geometry + mapping_code_bt to
-# `fresh_default` mapping_code_gr on id_segment, so BOTH configs must sit on the
-# SAME post-#223 segmentation. If one lags (e.g. fresh_default not re-modelled
-# after the #223 access-segmentation fix), the GR token lands on the wrong
-# geometry — refuse to build rather than ship a corrupt grayling map.
-seg_count <- function(schema) DBI::dbGetQuery(conn, sprintf(
-  "SELECT count(*)::int n FROM %s.streams WHERE watershed_group_code = %s",
-  schema, DBI::dbQuoteLiteral(conn, aoi)))$n
-.n_fresh <- seg_count("fresh")
-.n_fdef  <- seg_count("fresh_default")
-if (abs(.n_fresh - .n_fdef) > 0.01 * max(.n_fresh, .n_fdef)) {
-  stop(sprintf(
-    paste0("%s segmentation mismatch: fresh %d vs fresh_default %d segments (>1%%). ",
-           "Re-model the lagging config post-#223 before generating vignette data ",
-           "(link#226) — the gpkg joins fresh geometry to fresh_default ",
-           "mapping_code_gr on id_segment."),
-    aoi, .n_fresh, .n_fdef), call. = FALSE)
-}
-message(sprintf("[wsg_vignette_data] segmentation parity OK: fresh %d / fresh_default %d segments",
-                .n_fresh, .n_fdef))
 
 # --- tunnel-free parity (BT is the only bcfp-config species in the Peace) -----
 parity <- lnk_compare_mapping_code(conn, aoi = aoi, cfg = cfg_bcfp)
@@ -150,31 +139,69 @@ q_boundary <- sprintf(
     WHERE watershed_group_code = %s", aoi_lit)
 boundary <- sf::st_read(conn, query = q_boundary, quiet = TRUE)
 
-# Streams: bcfp-config BT token (`fresh`) + default-config GR token
-# (`fresh_default`), keyed on the persist PK (id_segment, watershed_group_code).
-# Keep only the modelled network (a BT or GR token present).
-q_streams <- sprintf(
-  "SELECT s.id_segment,
-          s.blue_line_key,
-          mc.mapping_code_bt,
-          mcd.mapping_code_gr,
-          s.geom
-     FROM fresh.streams s
-     LEFT JOIN fresh.streams_mapping_code mc
-       ON mc.id_segment = s.id_segment
-      AND mc.watershed_group_code = s.watershed_group_code
-     LEFT JOIN fresh_default.streams_mapping_code mcd
-       ON mcd.id_segment = s.id_segment
-      AND mcd.watershed_group_code = s.watershed_group_code
-    WHERE s.watershed_group_code = %s
-      AND (NULLIF(mc.mapping_code_bt, '') IS NOT NULL
-           OR NULLIF(mcd.mapping_code_gr, '') IS NOT NULL)", aoi_lit)
-streams <- sf::st_read(conn, query = q_streams, quiet = TRUE)
+# Streams, one layer per config, each on its own schema's segments: the
+# bcfishpass config's bull-trout token (`fresh`) and the default config's
+# grayling token (`fresh_default`). Only classified segments are kept.
+streams_of <- function(schema, sp) {
+  col <- paste0("mapping_code_", tolower(sp))
+  q <- sprintf(
+    "SELECT s.id_segment, s.blue_line_key, s.downstream_route_measure,
+            s.length_metre, mc.%1$s, s.geom
+       FROM %2$s.streams s
+       JOIN %2$s.streams_mapping_code mc
+         ON mc.id_segment = s.id_segment
+        AND mc.watershed_group_code = s.watershed_group_code
+      WHERE s.watershed_group_code = %3$s
+        AND NULLIF(mc.%1$s, '') IS NOT NULL", col, schema, aoi_lit)
+  x <- sf::st_read(conn, query = q, quiet = TRUE)
+  # ship-small: drop Z/M, simplify centerlines (~15 m is invisible at WSG scale)
+  x <- sf::st_zm(x, drop = TRUE)
+  x <- sf::st_simplify(x, dTolerance = 15, preserveTopology = FALSE)
+  x[!sf::st_is_empty(x), ]
+}
+streams_bt <- streams_of("fresh", "BT")
+streams_gr <- streams_of("fresh_default", "GR")
 
-# ship-small: drop Z/M, simplify centerlines (~15 m is invisible at WSG scale)
-streams <- sf::st_zm(streams, drop = TRUE)
-streams <- sf::st_simplify(streams, dTolerance = 15, preserveTopology = FALSE)
-streams <- streams[!sf::st_is_empty(streams), ]
+# Grayling km that no bull-trout segment overlaps, by measure overlap per
+# blue_line_key on the full (unsimplified) segments. A piece under 1 cm is
+# dropped: within one schema a segment's top can overshoot the next one's
+# start by a few millimetres (FWA), and the sliver would pair reaches across
+# a break (data-raw/habitat_diff_segments.R).
+overlap <- DBI::dbGetQuery(conn, sprintf(
+  "WITH bt AS (
+     SELECT s.blue_line_key, s.downstream_route_measure AS ds,
+            s.downstream_route_measure + s.length_metre AS us
+       FROM fresh.streams s
+       JOIN fresh.streams_mapping_code mc
+         ON mc.id_segment = s.id_segment
+        AND mc.watershed_group_code = s.watershed_group_code
+      WHERE s.watershed_group_code = %1$s
+        AND NULLIF(mc.mapping_code_bt, '') IS NOT NULL),
+   gr AS (
+     SELECT s.id_segment, s.blue_line_key, s.downstream_route_measure AS ds,
+            s.downstream_route_measure + s.length_metre AS us
+       FROM fresh_default.streams s
+       JOIN fresh_default.streams_mapping_code mc
+         ON mc.id_segment = s.id_segment
+        AND mc.watershed_group_code = s.watershed_group_code
+      WHERE s.watershed_group_code = %1$s
+        AND NULLIF(mc.mapping_code_gr, '') IS NOT NULL),
+   ov AS (
+     SELECT g.id_segment, sum(least(g.us, b.us) - greatest(g.ds, b.ds)) AS m
+       FROM gr g JOIN bt b
+         ON b.blue_line_key = g.blue_line_key
+        AND least(g.us, b.us) - greatest(g.ds, b.ds) >= 0.01
+      GROUP BY g.id_segment)
+   SELECT (SELECT sum(us - ds) FROM gr) / 1000 AS gr_km,
+          (SELECT sum(us - ds) FROM bt) / 1000 AS bt_km,
+          (SELECT sum(greatest(g.us - g.ds - coalesce(ov.m, 0), 0))
+             FROM gr g LEFT JOIN ov USING (id_segment)) / 1000 AS gr_only_km",
+  aoi_lit))
+stopifnot(nrow(overlap) == 1L, overlap$gr_only_km >= 0,
+          overlap$gr_only_km <= overlap$gr_km)
+saveRDS(overlap, file.path(out_dir, paste0(stub, "_overlap.rds")))
+message(sprintf("[wsg_vignette_data] km: grayling %.1f, bull trout %.1f, grayling with no bull trout %.1f",
+                overlap$gr_km, overlap$bt_km, overlap$gr_only_km))
 
 # Waterbodies: lakes + rivers + manmade within the WSG, one layer
 wb_one <- function(tbl) {
@@ -217,10 +244,15 @@ conn_ctx <- if (all(nzchar(share[1:4]))) {
   structure("PG_*_SHARE not set", class = "try-error")
 }
 context_layers <- list()
+ctx_names <- c("reserves", "parks", "roads", "railways")
 if (inherits(conn_ctx, "try-error") || is.null(conn_ctx)) {
+  have <- if (file.exists(gpkg)) intersect(ctx_names, sf::st_layers(gpkg)$name) else character(0)
+  for (nm in have) context_layers[[nm]] <- sf::st_read(gpkg, layer = nm, quiet = TRUE)
   message("[wsg_vignette_data] the PG_*_SHARE tunnel is unavailable — context layers ",
-          "(reserves/parks/roads/railways) skipped. Bring up the 63333 ",
-          "db_newgraph tunnel to ship them (soul/skills/db-newgraph).")
+          if (length(have) > 0L) paste0("carried forward from ", gpkg, ": ",
+                                        paste(have, collapse = ", "))
+          else "(reserves/parks/roads/railways) skipped",
+          ". Bring up the db_newgraph tunnel to refresh them (soul/skills/db-newgraph).")
 } else {
   fetch_ctx <- function(query_sql, label) {
     x <- try(sf::st_read(conn_ctx, query = query_sql, quiet = TRUE), silent = TRUE)
@@ -262,7 +294,8 @@ context_layers <- Filter(Negate(is.null), context_layers)
 # --- write (fresh file; layered) ----------------------------------------------
 if (file.exists(gpkg)) unlink(gpkg)
 sf::st_write(boundary,      gpkg, layer = "aoi",           quiet = TRUE)
-sf::st_write(streams,       gpkg, layer = "streams",       quiet = TRUE, append = TRUE)
+sf::st_write(streams_bt,    gpkg, layer = "streams_bt",    quiet = TRUE, append = TRUE)
+sf::st_write(streams_gr,    gpkg, layer = "streams_gr",    quiet = TRUE, append = TRUE)
 if (nrow(named_streams) > 0L) {
   sf::st_write(named_streams, gpkg, layer = "named_streams", quiet = TRUE, append = TRUE)
 }
@@ -286,7 +319,8 @@ for (f in rownames(sizes)) {
 }
 message("[wsg_vignette_data] gpkg layers: ",
         paste(sf::st_layers(gpkg)$name, collapse = ", "))
-message("[wsg_vignette_data] streams kept: ", nrow(streams),
+message("[wsg_vignette_data] segments kept: bull trout ", nrow(streams_bt),
+        ", grayling ", nrow(streams_gr),
         "; waterbodies: ", nrow(waterbodies),
         "; named_streams: ", nrow(named_streams))
 

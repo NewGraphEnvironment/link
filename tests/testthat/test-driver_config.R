@@ -40,7 +40,8 @@ test_that("each R driver with no config exits non-zero and says the config is re
     list("host_stamp.R", character()),
     list("barriers_views_build.R", character()),
     list("study_area_buckets.R", character()),
-    list("access_disagree_349.R", character())
+    list("access_disagree_349.R", character()),
+    list("barriers_seed.R", character())
   )
   for (cs in cases) {
     r <- run_r_driver(cs[[1]], cs[[2]])

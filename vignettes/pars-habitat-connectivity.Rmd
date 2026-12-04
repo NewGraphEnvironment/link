@@ -129,15 +129,18 @@ vignette only *loads* those artifacts; it never touches a database at build
 time. Direct downloads from the repo (open in QGIS or any GDAL-aware tool):
 
 - [`pars.gpkg`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars.gpkg)
-  — vectors: `aoi` (WSG boundary), `streams` (per-segment `mapping_code_bt`
-  from the bcfishpass config + `mapping_code_gr` from the default config),
-  `waterbodies` (lakes + rivers + manmade), `named_streams`, and basemapping
+  — vectors: `aoi` (WSG boundary), `streams_bt` (per-segment `mapping_code_bt`
+  from the bcfishpass config), `streams_gr` (per-segment `mapping_code_gr` from
+  the default config; each config on its own segments), `waterbodies` (lakes + rivers + manmade), `named_streams`, and basemapping
   context layers `reserves`, `parks`, `roads`, `railways`
 - [`pars_parity.rds`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_parity.rds)
   — per-species `mapping_code` parity tibble
 - [`pars_accessible.rds`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_accessible.rds)
   — bull-trout accessible / spawning / rearing habitat (km), link's roll-up vs
   the local bcfishpass snapshot
+- [`pars_overlap.rds`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_overlap.rds)
+  — km of the grayling and bull-trout networks, and of grayling network that
+  no bull-trout segment overlaps (matched by position along each stream)
 
 ```{r load, include = FALSE}
 library(sf)
@@ -147,6 +150,8 @@ parity <- readRDS(system.file("vignette-data/pars_parity.rds",
                               package = "link", mustWork = TRUE))
 accessible <- readRDS(system.file("vignette-data/pars_accessible.rds",
                                   package = "link", mustWork = TRUE))
+overlap <- readRDS(system.file("vignette-data/pars_overlap.rds",
+                               package = "link", mustWork = TRUE))
 
 present <- sf::st_layers(gpkg)$name
 lyr <- function(name) {
@@ -154,7 +159,8 @@ lyr <- function(name) {
 }
 
 aoi           <- lyr("aoi")
-streams       <- lyr("streams")
+streams_bt    <- lyr("streams_bt")
+streams_gr    <- lyr("streams_gr")
 waterbodies   <- lyr("waterbodies")
 named_streams <- lyr("named_streams")
 reserves      <- lyr("reserves")
@@ -175,13 +181,14 @@ railways <- clip_aoi(railways)
 reserves <- clip_aoi(reserves)
 parks    <- clip_aoi(parks)
 
-# Classified-segment counts for the grayling map captions — derived from the
-# loaded layer so they track the cached artifact, never hand-edited.
-.bt_present <- !is.na(streams$mapping_code_bt) & nzchar(streams$mapping_code_bt)
-.gr_present <- !is.na(streams$mapping_code_gr) & nzchar(streams$mapping_code_gr)
-n_bt     <- sum(.bt_present)
-n_gr     <- sum(.gr_present)
-n_gronly <- sum(.gr_present & !.bt_present)
+# Network lengths for the grayling map captions, read from the cached
+# artifact so they track it, never hand-edited. The two configs break streams
+# at different places, so the grayling km with no bull-trout classification
+# was matched by position along each stream when the data were made.
+km_bt     <- overlap$bt_km
+km_gr     <- overlap$gr_km
+km_gronly <- overlap$gr_only_km
+stopifnot(km_gronly >= 0, km_gronly <= km_gr, km_gr < km_bt)
 ```
 
 The model run itself — shown here for reference, not executed at build time —
@@ -383,7 +390,7 @@ legend_mapping_code <- function(tokens) {
 ```
 
 ```{r map-bt, echo = FALSE, fig.cap = "Bull-trout per-segment mapping_code across the Parsnip River Watershed Group, link's bcfishpass configuration. Stream colours come straight from the bcfishpass symbology registry, so they match a bcfishpass QGIS project exactly. Context: lakes/rivers/manmade waterbodies (light blue), provincial parks (green), First Nations reserves (grey polygon + black diamond + label), resource roads (grey), railways (black dashed); the heavy black line is the watershed-group boundary."}
-bt <- streams[!is.na(streams$mapping_code_bt) & nzchar(streams$mapping_code_bt), ]
+bt <- streams_bt
 bt$col <- cls$values[bt$mapping_code_bt]
 bt$col[is.na(bt$col)] <- "#999999"
 bt$w <- width_for(bt$mapping_code_bt)
@@ -411,8 +418,8 @@ The map below is rendered with the **same** bcfishpass symbology registry — th
 token vocabulary (`ACCESS`/`SPAWN`/`REAR` × `NONE`/`MODELLED`/`ASSESSED`/`DAM`/…)
 is species-agnostic, so one colour lookup styles every species consistently.
 
-```{r map-gr, echo = FALSE, fig.cap = sprintf("Arctic grayling per-segment mapping_code across the Parsnip River Watershed Group, link's default configuration — a species bcfishpass does not yet model. Same symbology registry and context layers as the bull-trout map, so the two are directly comparable. The grayling network is smaller than bull trout's (%s vs %s classified segments), but every grayling segment is net-new output relative to bcfishpass, and %s of them carry no bull-trout classification at all.", format(n_gr, big.mark = ","), format(n_bt, big.mark = ","), format(n_gronly, big.mark = ","))}
-gr <- streams[!is.na(streams$mapping_code_gr) & nzchar(streams$mapping_code_gr), ]
+```{r map-gr, echo = FALSE, fig.cap = sprintf("Arctic grayling per-segment mapping_code across the Parsnip River Watershed Group, link's default configuration — a species bcfishpass does not yet model. Same symbology registry and context layers as the bull-trout map, so the two are directly comparable. The grayling network is shorter than bull trout's (%s km against %s km), but every grayling segment is net-new output relative to bcfishpass, and %s km of it carries no bull-trout classification at all.", format(round(km_gr), big.mark = ","), format(round(km_bt), big.mark = ","), format(round(km_gronly), big.mark = ","))}
+gr <- streams_gr
 gr$col <- cls$values[gr$mapping_code_gr]
 gr$col[is.na(gr$col)] <- "#999999"
 gr$w <- width_for(gr$mapping_code_gr)
@@ -434,7 +441,7 @@ par(op)
 
 The full-watershed views compress a lot of network. Cropping to a sub-reach
 puts bull trout and grayling side by side at full resolution. Grayling's
-modelled network is the smaller of the two overall, but `r format(n_gronly, big.mark = ",")` segments carry a
+modelled network is the smaller of the two overall, but `r format(round(km_gronly), big.mark = ",")` km of it carry a
 grayling classification with no bull-trout classification — the reaches where
 the extension is doing genuinely new work.
 
@@ -454,7 +461,7 @@ crop_sf <- function(x) {
 }
 
 frame <- sf::st_as_sfc(inset_bbox)
-all_d   <- crop_sf(streams)
+all_d   <- crop_sf(rbind(streams_bt[, "id_segment"], streams_gr[, "id_segment"]))
 bt_d    <- crop_sf(bt)
 gr_d    <- crop_sf(gr)
 wb_d    <- crop_sf(waterbodies)

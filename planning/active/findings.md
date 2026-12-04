@@ -100,3 +100,29 @@ observations) move here: link reads them from the table once they are fitted.
 - [ ] Grayling spawning: whether a spawning response exists at all.
 - [ ] BT spawning's gradient, refit (knowledge#349 tunes on the full network; the pick moved 0.0549 to 0.25).
 - [ ] Publish a new tag; link moves its pinned tag.
+
+## Draft: link issue, seed a run's line-rule groups from another build (not filed; file on the owner's word)
+
+Title: A closure run takes its line-rule groups' barriers from another build of the same network
+
+**If we do it:** a second, third or fourth bundle run on the same groups models only its closure, on any host,
+cyphers included, because the line-rule groups' barrier rows come from the first bundle's build. **If we never
+do:** every bundle run on the same groups pays for the line-rule groups again (link#480: 50 groups, 174
+group-minutes beside a 19-group closure of 80), or an operator runs `data-raw/barriers_seed.R` by hand first.
+
+## Problem
+
+`study_area_run.sh` in closure mode adds the groups one level of the line rule names for its closure (link#546),
+because each recompute reads the barrier rows every group on its downstream lines persisted. Bundles that resolve
+to the same `cut` and `acc` tokens persist the same barrier rows, so those groups need building once per network,
+not once per bundle. link#480 proved the mechanism by hand (`data-raw/barriers_seed.R`: `lnk_scenario_export()` of
+the first build's line-rule groups into a local root, then `lnk_downstream_files()` / `lnk_downstream_load()` into
+each other bundle's schema, before its run), RUNBOOK §8c.
+
+## Proposed
+
+- [ ] `study_area_run.sh --seed-from=<config>:<schema>`: before the line-rule step, run the seed for the groups it
+      would add, into the run's schema, refusing on another `cut` or `acc` token; a cloud host reads the export
+      root from the bucket (or a local root copied with the consolidate).
+- [ ] The decisions block names the seeded groups and the build they came from; `<TS>_line_added.tsv` lists
+      only what is still modelled.
