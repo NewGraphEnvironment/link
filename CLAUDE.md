@@ -25,7 +25,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **The row cuts one segment and moves one value on DUNC:** the segment [748.7, 801.0) is cut at 780 m (WCT's observation parameters), and WCT code 2 rises from 1 on the two segments below it (0.780 km). No lift, barrier, habitat flag or mapping code moves; a second build of main equals the first in all 19 table digests.
-- **Match builds on line and start measure, never on `id_segment` or a loose overlap:** one extra cut renumbers every later `id_segment` (5,628 of 25,943 DUNC segments), and an overlap join across FWA's millimetre overlaps read 15 BT habitat flips that were not there.
+- **Match builds on line and start measure, never on `id_segment` or a loose overlap:** one extra cut renumbers every later `id_segment`, and an overlap join across FWA's millimetre overlaps read 15 BT habitat flips that were not there.
 - **Little Glacier Creek has no falls row** (the falls list holds none on the line); "the falls" is its first steep stretch, gradient barriers from 910 m (954 m blocks every species), and the lake connector (edge 1450, Duncan Lake) takes its first 749 m.
 - **The presence check reads the row:** DUNC's WCT cell goes from 9 to 10 counting records (source "link survey (1)").
 
