@@ -45,7 +45,7 @@ What exploration found:
 - [x] RUNBOOK §6d, "The tiles": a short paragraph on a trial (BUILD `--wsgs` into an empty root, PUBLISH to a prefix outside `habitat/`), and why a subset can never go to the published root
 - [x] `CLAUDE.md` status block for #566
 - [x] Rewrite #566's body as the trial (done when: the trial manifest lists the tiles entry; the downloaded file's md5 matches it) and file the province issue (draft below) with `track:habitat-map` and `track:wedzin-webmap`
-- [ ] `/code-check branch`, `/planning-archive`, `/gh-pr-push` (body: `Closes #566`, `Bump: none`)
+- [x] `/code-check branch` (3 rounds and an enumeration of 52 claims); then `/planning-archive`, `/gh-pr-push` (body: `Closes #566`, `Bump: none`)
 
 ### Draft: new issue "Habitat map tiles for the province"
 
@@ -65,9 +65,9 @@ What exploration found:
 
 ## Validation
 
-- [ ] Tests pass (no package code changed; the suite is not re-run unless `/code-check` asks)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (no package code changed; the suite is not re-run unless `/code-check` asks)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each step is proved: the counts in Phase 1 compare the tiles against the database rows the parts came from. Phase 2's read-back compares the bucket's bytes with the manifest. Both results go into the evidence README.

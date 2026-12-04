@@ -18,3 +18,7 @@
 ## Phase 3, 2026-12-04
 - Completed: logs redacted (home and temp paths); evidence README; RUNBOOK §6d paragraph on a trial prefix; CLAUDE.md status block; #566's body rewritten as the trial; the province publish filed as #577 (track:habitat-map, track:wedzin-webmap)
 - Next: /code-check branch, archive, PR
+
+## Code-check, 2026-12-04
+- Round 1: 4 findings fixed (the tiling claim's scope, a token claim, a timing label, check.R's exit). Round 2: 1 (CORS already set). Round 3: 3 (a fix to the issue left unscoped, a presigned URL with no expiry inside round 2's fix, the lifecycle prefix); ended on an enumeration of 52 claims (`review-enumeration.md`), verdict written
+- Next: /planning-archive, /gh-pr-push
