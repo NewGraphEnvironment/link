@@ -75,7 +75,7 @@ Decisions 1 to 7 above, as answered.
 - [ ] Retire the per-threshold ladders in `data-raw/habitat_variants_build.R` and `_score.R` (ladder rows and the
       `variants_*.csv` files that hold only ladders); keep the bundle variant, model-only variants and the roles
       file the use-rate check reads; `README.md` there names what survives
-- [ ] `data-raw/habitat_validate.R`, `habitat_validate_inputs.R` and `habitat_variants_score.R` read knowledge's
+- [x] `data-raw/habitat_validate.R`, `habitat_validate_inputs.R` and `habitat_variants_score.R` read knowledge's
       published absences by URL at the pinned version in place of `LNK_KNOWLEDGE_DIR`, or say why a file has no
       published copy
 - [ ] Rewrite `research/habitat_thresholds.md` as the state now: the values come from knowledge's table at the

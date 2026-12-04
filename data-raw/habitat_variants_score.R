@@ -33,9 +33,9 @@
 #     [--floor=found|expected] [--out=data-raw/logs/habitat_score_284]
 #     --base=<bundle>    (required) the base bundle, as habitat_variants_build.R took it
 #
-# Absences come from LNK_KNOWLEDGE_DIR (the private `knowledge` repo) through
-# data-raw/habitat_validate_inputs.R, as habitat_validate.R reads them; only
-# counts are written. Read-only against docker fwapg: session temp tables.
+# Absences come from knowledge's published FISS site files at a pinned tag,
+# through data-raw/habitat_validate_inputs.R, as habitat_validate.R reads them
+# (link#480); only counts are written. Read-only against docker fwapg: session temp tables.
 #
 # Writes to --out:
 #   summary.csv       lnk_habitat_validate()$summary, every variant x buffer
@@ -641,7 +641,7 @@ write_stamp <- function() {
     sprintf("bcfishobs.observations rows: %s",
             dbGetQuery(conn, "SELECT count(*) FROM bcfishobs.observations")[[1]]),
     if (!is.null(abs_note)) sprintf("absences: none (%s)", abs_note) else
-    if (is.null(absences)) "absences: none (LNK_KNOWLEDGE_DIR unset)" else
+    if (is.null(absences)) "absences: none" else
       sprintf("absences: FISS snapshots %s; knowledge @ %s",
               paste(attr(absences, "covered"), collapse = ","),
               attr(absences, "knowledge_sha"))),
