@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.105.0
 
 - **`default` holds its first record of its own: the Duncan westslope cutthroat** ([#572](https://github.com/NewGraphEnvironment/link/issues/572), backlog move 32, [#542](https://github.com/NewGraphEnvironment/link/issues/542)).
   - **One reviewed row in `overrides/observations_link.csv`.** The owner's night snorkel sighting of a westslope cutthroat in Little Glacier Creek (observer Allan Irvine, February 2009, an estimate entered as 2009-02-01), in the lower reach beside the Duncan Reservoir floodplain: `blue_line_key` 356561251 at 780 m, below the line's first gradient barrier (910 m in `fresh_default`'s persisted barriers, a 2026-11-03 build). It counts for westslope cutthroat, not cutthroat, so DUNC's CT presence cell still rests on the copy and the literature (the tracker's story says so).
