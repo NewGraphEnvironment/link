@@ -298,7 +298,7 @@ provenance:
   overrides/observations_link.csv:
     source: link (hand-authored; link#542). Fish records the provincial database does not hold, each with its source
     synced: '2026-12-02'
-    checksum: sha256:03c03b4a213b24b6d846f5775806b0621e3040ac0ceb9c206d7d7aa648a0c75a
+    checksum: sha256:1dfe0a3e679b1c9f617df2dd732e78334f23f2618363fd6da227f6808e35f2a8
     shape_checksum: sha256:e10b1147d9485e68027d2a3892d892da2daf37c6a1a6bedec78f2c2354c877ec
   overrides/wsg_species_presence.csv:
     source: https://github.com/smnorris/bcfishpass
