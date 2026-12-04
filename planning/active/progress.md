@@ -89,7 +89,7 @@ mandate; the merge stays with me.
   ran 13 min (lateral fill planned per row); materialising the valued lines first takes under 1 s.
 - Running: variants build `default` vs `default_tuned` (bundle variant) from a frozen worktree
   `../link-480-run` at `7ddccb74`, prefix `score480_`, out `data-raw/logs/default_tuned_480/` there, log
-  `../link-480-run/build_480.log`, background shell task. Base: 22 closure + 14 line-rule groups.
+  `../link-480-run/build_480b.log` (relaunched detached with nohup at 10:39 local; the first attempt, `build_480.log`, was stopped after 6 base groups). Base: 22 closure + 14 line-rule groups.
 - Next, in order: when the build ends, check out the branch head in `link-480-run` and run
   `habitat_variants_score.R --base=default --variants=data-raw/habitat_score/variants_480.csv
   --roles=data-raw/habitat_score/wsg_roles_480.csv --prefix=score480_ --out=data-raw/logs/default_tuned_480`;
