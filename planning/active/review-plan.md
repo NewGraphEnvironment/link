@@ -1,14 +1,14 @@
 # Plan review: backlog sweep 2026-12-04 (#579)
 
 Blockers raised: 0
-Owner forks: 3
+Owner forks: 2
 
 Reviewer: a Plan agent, synchronous, 2026-12-04 (about 16:45 to 16:53 UTC), brief: each new batch's Touches against every file its members name, each closure against its asks, the placed count, the lanes, the mechanical checks. Each finding below was probed before it was folded in or declined.
 
 ## Gaps
 
 - **G1. Batch 43 missed `README.md`.** Confirmed: `README.md:38-41` prints GR's row `0.0249 4 0.0349 1.5` as output. Folded: added to batch 43's Touches (no open move touches it).
-- **G2. Batch 43 overlaps move 12 through the PARS vignette.** Confirmed: `vignettes/pars-habitat-connectivity.Rmd:99-100` holds `rear_grad_max` 0.0349 and `spawn_cw_min_m` 4. Folded: the vignette is in batch 43's Touches, `lanes` prints `CLASH 33 12` (batch 19's `vignettes/`), and move 12 waits on move 33; open decision 1 now carries that existing-row change (owner fork).
+- **G2. Batch 43 overlaps move 12 through the PARS vignette.** Confirmed: `vignettes/pars-habitat-connectivity.Rmd:99-100` holds `rear_grad_max` 0.0349 and `spawn_cw_min_m` 4. Folded at first as a vignette edit in batch 43 with move 12 waiting on move 33; corrected after the review: move 12 has been in flight since 2026-12-04 00:54 UTC, and the vignette's table prints "the values in force for this run", its cached run, which move 12's batch 19 rebuilds. So batch 43 leaves the vignette alone, no row changes, and open decision 1 says why.
 - **G3. GR's spawning MAD minimum was converted from the old 4 m width.** Confirmed: `inst/extdata/configs/default/README.md:30`. Folded: a gate item in batch 43 and its umbrella (reconvert from 3 m, or keep #580's placeholder).
 - **G4. Batch 44 missed where a bundle setting is checked and documented.** Confirmed: `.lnk_config_pipeline_check()` at `R/lnk_config.R:422`; `dictionary_parameters_fresh.csv` rows 6-8 cite `R/lnk_pipeline_connect.R:107`. Folded: `R/lnk_config.R`, `tests/testthat/test-lnk_config.R`, the dictionary, `inst/extdata/configs/README.md` and `data-raw/pretest_inputs.csv` added; the gate's callers are left alone by routing the rule through `.lnk_habitat_gate_overlay(cfg, loaded)`, stated in the batch, so batch 44 does not touch move 12's `data-raw/habitat_variants_build.R`. `CLAUDE.md` and `NEWS.md` are not listed, as most batches do not list them.
 - **G5. The stub S3 is a fixture script.** Confirmed: `tests/testthat/fixtures/publish_488/aws`, copied by `stub_aws()`. Folded: added to batch 45; findings corrected.
@@ -45,7 +45,6 @@ inst/extdata/configs/default/parameters_habitat_thresholds.csv
 inst/extdata/configs/default/config.yaml
 inst/extdata/configs/default/README.md
 README.md
-vignettes/pars-habitat-connectivity.Rmd
 DESCRIPTION
 R/lnk_pipeline_classify.R
 R/lnk_pipeline_connect.R

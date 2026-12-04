@@ -73,3 +73,7 @@ Start it with `/planning-init <this issue> park review`.
 
 | Error | Resolution |
 |-------|------------|
+
+## Found at the park's capture (2026-12-04, after the review)
+
+- Move 12 (#480) has been in flight since 2026-12-04 00:54 UTC on branch `480-backlog-move-12-thresholds-from-knowledg` (on origin, no PR yet), so it is not free. The review's proposal that move 12 wait on move 33 was dropped: the PARS vignette's table prints "the values in force for this run", its cached run, which move 12's batch 19 rebuilds, so batch 43 does not touch the vignette and the two moves share no file. The resume block's diff list still names the vignette; a change there needs nothing from this plan.

@@ -20,7 +20,7 @@ No plan gate in this pane: the session was dispatched by a running coordinator (
 
 ## Open decisions
 
-1. **Move 33 (grayling's `default` thresholds) goes first, and move 12 waits on it** (an existing row's `waits on` changes). Move 33 is two cells and one measured build, ready now; `README.md` and the PARS vignette (`vignettes/pars-habitat-connectivity.Rmd`, which move 12's batch 19 rebuilds) print GR's values in force, so `lanes` prints `CLASH 33 12`, and the knowledge repository's grayling retune started from the proposed values, a second reason for batch 17 to follow. Recommended: yes. The alternative keeps move 12 first and makes move 33 wait on it.
+1. **Move 33 (grayling's `default` thresholds) is the first free move**, its row above move 12's. Move 12 has been in flight on its own branch since 2026-12-04 00:54 UTC, so it is not free and nothing here changes its row. Move 33 is two cells and one measured build, ready now, and shares no file with move 12 (the PARS vignette prints the values of its cached run, which move 12's batch 19 rebuilds, so batch 43 leaves it alone). Recommended: yes. The alternative puts move 33 after moves 34 and 35.
 2. **Move 17 waits on moves 33 and 34** (an existing row's `waits on` changes). Move 33 moves the `default` family's `config_hash` and grayling's habitat, as move 32 did. Move 34: fresh v0.59.0 changes nothing for link until link opts in, but v0.60.0 refuses a table holding duplicate keys, and the owner's choice of known spawning in `default`'s connect can move output. Recommended: yes. The alternative is a pin-only move first (fresh v0.60.0 with `frs_habitat_connect(known = NULL)`, no output change) that move 17 waits on instead, leaving #573's and #132's opt-ins and measurements to land after the provincial runs.
 3. **Move 29 (kokanee, waiting) also waits on moves 33, 34 and 35** (an existing row's `waits on` changes): they edit `inst/extdata/configs/default/config.yaml`, `RUNBOOK.md` and `research/species_presence.md`, which move 29 edits too (`lanes` prints the clashes). Recommended: yes; move 29 waits on an outside literature review anyway.
 4. **Move 35 carries two unrelated small batches** (the publish test's flake and the research file), one PR on `sonnet`, so the owner holds one more move rather than two. Recommended: yes. The alternative is two one-batch moves.
@@ -34,11 +34,11 @@ None. No open issue's premise is disproved, superseded or of no consequence on t
 
 ### The moves and their batches
 
-**Move 33, `#9001`: grayling's `default` thresholds from the evidence** (1 issue). Model `opus` (the default: a threshold change whose output must be measured on built groups, not a doc edit). Lane E. Waits on nothing; move 12 waits on it (open decision 1).
+**Move 33, `#9001`: grayling's `default` thresholds from the evidence** (1 issue). Model `opus` (the default: a threshold change whose output must be measured on built groups, not a doc edit). Lane E. Waits on nothing.
 
 - **Batch 43. Grayling's `default` thresholds from the evidence:** #580.
   - **Why here:** one thresholds edit and one measured build, before move 17's provincial runs read `default`.
-  - **Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `README.md`, `vignettes/pars-habitat-connectivity.Rmd`, a new `data-raw/logs/grayling_default_580/`.
+  - **Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `README.md`, a new `data-raw/logs/grayling_default_580/`.
   - **Gate (for the move's own plan):** the owner's yes to the two values (`rear_gradient_max` 0.0349 to 0.0549, `spawn_channel_width_min` 4 to 3; the other four GR values stay); the evidence cited at the knowledge repository's merged commit, not the branch commit the issue names (the knowledge repository's grayling baseline issue closed 2026-12-04); whether `spawn_mad_min`, converted from the old 4 m width (#307), is reconverted from 3 m by `data-raw/query_width_mad_equivalent.R` or kept as #580's placeholder (reconverted, `research/habitat_discharge.md` changes too). Whether to wait on the FISS workbook read is asked at this pass's go (open decision 5).
   - `default_tuned` overrides the whole thresholds file, so the change reaches `default`, `default_minimal` and `default_parent`; `config_hash` moves for those three, and no output token moves (habitat thresholds are in no token spec).
 
@@ -65,17 +65,15 @@ The `## Order` table's `headless` cell: `—` for batches 43 and 44 (each has a 
 
 ### Ranked top three
 
-1. **Move 33** (grayling's `default`): ready, small, and the provincial runs should read it (open decision 1).
-2. **Move 12** (#480): the file's next move today, unchanged.
-3. **Move 34** (known habitat at fresh 0.60.0): the pin move 17 would run at, and the first measure of what known spawning in connect and a range rule recover against bcfishpass (MORR ST rearing, BABL sockeye spawning).
+1. **Move 33** (grayling's `default`): ready, small, and the provincial runs should read it (open decision 1). Move 12 (#480), the file's next move before this pass, is already in flight.
+2. **Move 34** (known habitat at fresh 0.60.0): the pin move 17 would run at, and the first measure of what known spawning in connect and a range rule recover against bcfishpass (MORR ST rearing, BABL sockeye spawning).
+3. **Move 35** (the flake and the research file): free now in its own lane, and move 29 waits on it.
 
 No recurrence promotes anything: #575 flaked once, and no failure an open issue names was seen again.
 
 ### The lanes the pass makes
 
-`lanes` over the draft prints five new clashes, each settled by a `waits on`:
-
-- `CLASH 33 12: vignettes (a directory over vignettes/pars-habitat-connectivity.Rmd)`: move 12 waits on move 33 (open decision 1). Batch 19's Touches keeps `vignettes/`: it adds a vignette (#342), so it edits across the directory.
+`lanes` over the draft prints four new clashes, each settled by a `waits on`:
 
 - `CLASH 33 34: inst/extdata/configs/default/config.yaml`: move 34 waits on move 33.
 - `CLASH 33 29`, `CLASH 34 29` (`config.yaml`, `RUNBOOK.md`, `tests/testthat/test-lnk_config.R`), `CLASH 35 29` (`research/species_presence.md`): move 29 waits on moves 33, 34 and 35 (open decision 3).
@@ -103,8 +101,8 @@ Body:
 > ## Batch 43: Grayling's `default` thresholds from the evidence
 >
 > **Why here:** one thresholds edit and one measured build, before move 17's provincial runs read `default`. `default_tuned` overrides the whole thresholds file, so the change reaches `default`, `default_minimal` and `default_parent`; `config_hash` moves for those three, and no output token moves.
-> **Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `README.md`, `vignettes/pars-habitat-connectivity.Rmd`, a new `data-raw/logs/grayling_default_580/`
-> **Decided at the gate:** the owner's yes to the two values; the evidence cited at the knowledge repository's merged commit, not the branch commit the issue names; whether `spawn_mad_min`, converted from the old 4 m width (#307), is reconverted from 3 m or kept as #580's placeholder. Whether to wait on that repository's open read of grayling's FISS workbook records was answered at the 2026-12-04 pass's go. `README.md` and the PARS vignette print GR's values in force. Moves 12 and 17 wait on this move.
+> **Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `README.md`, a new `data-raw/logs/grayling_default_580/`
+> **Decided at the gate:** the owner's yes to the two values; the evidence cited at the knowledge repository's merged commit, not the branch commit the issue names; whether `spawn_mad_min`, converted from the old 4 m width (#307), is reconverted from 3 m or kept as #580's placeholder. Whether to wait on that repository's open read of grayling's FISS workbook records was answered at the 2026-12-04 pass's go. `README.md` prints GR's values in force; the PARS vignette prints its cached run's, which move 12's batch 19 rebuilds. Move 17 waits on this move.
 >
 > | issue | title |
 > |---|---|
@@ -158,7 +156,7 @@ Body:
 ### What the file gains (step 5)
 
 - A `**Verified:**` block after the 2026-12-03 one: "2026-12-04 against 46 open issues", the read of #580, #577, #575 and #573 (no comments on any), each premise against `origin/main` (b424bbdf, link 0.105.0): the pin is fresh v0.58.0 while fresh v0.59.0 ships what #573 and #132 waited on and v0.60.0 is the latest; `lnk_pipeline_connect()` still reaches `.frs_run_connectivity`; `default`'s GR row still 0.0349 and 4; `default_tuned` overrides the whole thresholds file; the stub S3 inside `tests/testthat/test-lnk_publish.R`; #566 in flight on its own branch; the research check (2 flagged: `species_presence.md` at 3,867 words, the 2026-05-11 parity record on sections); the peer searches in words (`repo:NewGraphEnvironment/knowledge is:open grayling`, `repo:NewGraphEnvironment/fresh is:open known habitat`) · the pass's own issue, #579 · three umbrellas for moves 33 to 35 and one research issue.
-- Moves rows: move 33 (`open: start here`, lane E, `—`, `opus`) above move 12's row; moves 34 (`open`, E, `33`, `opus`) and 35 (`open`, J, `—`, `sonnet`) after it. Move 12's `waits on` gains `33`; move 17's gains `33, 34`; move 29's gains `33, 34, 35` (open decisions 1 to 3).
+- Moves rows: move 33 (`open: start here`, lane E, `—`, `opus`) above move 12's row; moves 34 (`open`, E, `33`, `opus`) and 35 (`open`, J, `—`, `sonnet`) after it. Move 17's `waits on` gains `33, 34`; move 29's gains `33, 34, 35` (open decisions 2 and 3).
 - The tracks line: #566 described as the BULK and MORR tiles trial (in flight), #577 added as the province's tiles PUBLISH (waits on an export carrying `access` and on the operator's word), and #577 added to the issues carrying `track:wedzin-webmap`.
 - The "What knowledge waits on, placed" line gains "grayling's proposed `default` (#580) in batch 43".
 - `## Order` rows 43 to 46 and batch sections 43 to 46, as the umbrella bodies above say, each opening `- [ ] Carried by move <m>, #<umbrella>` with its `**Touches:**` line.
@@ -201,7 +199,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 ## Validation
 
 - [ ] `backlog_moves.sh unplaced` over the written file, fed the frozen set, prints nothing but #579
-- [ ] `backlog_moves.sh next` names move 33's umbrella (or move 12's, if the owner keeps it first)
+- [ ] `backlog_moves.sh next` names move 33's umbrella
 - [ ] The public scan reads clean over the file and every umbrella draft
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
