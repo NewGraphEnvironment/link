@@ -33,9 +33,11 @@ What exploration found:
 
 ## Phase 2: Publish to the trial prefix
 
+- [x] `.lnk_publish_refusals()` on the root, locally, before any aws call: 0 refusals (added by the plan review)
 - [ ] `aws s3 ls s3://fresh-bc/habitat-trial/` shows nothing (no live manifest, so nothing is replaced)
 - [ ] From the build worktree: `LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R --root=<root> --target=s3://fresh-bc/habitat-trial/fwa/v1`, output to `publish.log`. If `.lnk_publish_refusals()` refuses, stop and bring it to the owner (an `LNK_PUBLISH_ALLOW` reason is the owner's to give). If auto mode refuses the command, hand the owner the bare command to run.
 - [ ] Download the published tiles file and check its md5 against the published manifest's entry; check that the published manifest lists the entry with its sources' md5s, its build and a `version_id`
+- [ ] Read the tiles through a presigned URL (`aws s3 presign`) with GDAL's `/vsicurl/`: the layer and its feature count at z14 (added by the plan review; "readable over HTTP" means with a signed request while the prefix is private)
 
 ## Phase 3: Record and hand off
 
@@ -57,8 +59,8 @@ What exploration found:
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] Tell the Wedzin Kwa webmap (infrastructure repository) the trial's key and contract
-- [ ] Delete `s3://fresh-bc/habitat-trial/` when the owner ends the trial
+- [ ] Tell the Wedzin Kwa webmap (infrastructure repository) the trial's key and contract; a browser map also needs CORS on the bucket, which nothing sets yet
+- [ ] Delete `s3://fresh-bc/habitat-trial/` when the owner ends the trial: every object version (a pass over `list-object-versions`), since no noncurrent-expiry rule covers that prefix and `aws s3 rm --recursive` leaves the versions
 - [ ] Drop the `link-566-build` worktree and the trial root on m4
 
 ## Validation
