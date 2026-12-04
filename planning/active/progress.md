@@ -76,3 +76,24 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-04 (resumed on m4, worktree link-480)
+
+- Owner's plan-gate answers recorded (`4e3684bd`); all ten decisions settled, no open decisions.
+- Phase 1: `data-raw/thresholds_knowledge_fill.R` + tests; `default_tuned` on mad everywhere with its own
+  method table, dimensions (CH `rear_near_river` both) and rules (`7729ed77`); harness bundle variant
+  (`7ddccb74`, README follow-up); absences read from knowledge at v0.7.0 (`6018bc4a`); takeover issue
+  drafted in findings. Filed knowledge#348 (retune on wet) and knowledge#349 (tune on full network).
+- Phase 2 code: flow coverage counter, log columns, preflight `aoi=`, `default_mad` (`bc43522f`).
+  BULK coverage: fwapg 26,099 of 26,099 lines without flow; wet 440 of 26,099. A single-statement version
+  ran 13 min (lateral fill planned per row); materialising the valued lines first takes under 1 s.
+- Running: variants build `default` vs `default_tuned` (bundle variant) from a frozen worktree
+  `../link-480-run` at `7ddccb74`, prefix `score480_`, out `data-raw/logs/default_tuned_480/` there, log
+  `../link-480-run/build_480.log`, background shell task. Base: 22 closure + 14 line-rule groups.
+- Next, in order: when the build ends, check out the branch head in `link-480-run` and run
+  `habitat_variants_score.R --base=default --variants=data-raw/habitat_score/variants_480.csv
+  --roles=data-raw/habitat_score/wsg_roles_480.csv --prefix=score480_ --out=data-raw/logs/default_tuned_480`;
+  copy `data-raw/logs/default_tuned_480/` into this worktree; PARS and BULK km per species against default
+  (the one-group check) and the use-rate rows into `research/habitat_thresholds.md`; then retire the ladders,
+  rewrite the research file, NEWS; then Phase 2's host readiness and three five-group builds (decision 10 a),
+  then Phase 3.
