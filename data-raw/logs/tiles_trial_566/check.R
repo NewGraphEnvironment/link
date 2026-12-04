@@ -40,6 +40,8 @@ s <- DBI::dbGetQuery(conn, sprintf(
 s$blue_line_key <- as.numeric(s$blue_line_key)
 
 sp <- tolower(unlist(e$species))
+src_ok <- setequal(vapply(e$sources, function(p) paste(p$key, p$md5), ""),
+                   vapply(m$parts, function(p) paste(p$key, p$md5), ""))
 lines <- c(
   sprintf("tiles entry: key %s, %s bytes, md5 %s, %s features, species %s",
           e$key, e$bytes, e$md5, e$features, paste(sp, collapse = ",")),
@@ -48,9 +50,7 @@ lines <- c(
           e$build$tippecanoe, e$build$contract_version,
           e$build$features_md5),
   sprintf("sources: %d of the root's %d parts, md5s equal: %s",
-          length(e$sources), length(m$parts),
-          setequal(vapply(e$sources, function(p) paste(p$key, p$md5), ""),
-                   vapply(m$parts, function(p) paste(p$key, p$md5), ""))),
+          length(e$sources), length(m$parts), src_ok),
   sprintf("segments in the database: %d; features read back at z14: %d",
           nrow(s), nrow(t)))
 
@@ -101,4 +101,11 @@ for (x in sp) {
 lines <- c(lines, sprintf("differences in all: %d", bad_total))
 writeLines(lines)
 writeLines(lines, file.path(out, "check.txt"))
-if (bad_total > 0L || extra != 0L) quit(status = 1L)
+# every condition printed above fails the check, not only the value compare
+fail <- c(values = bad_total > 0L, unmatched = extra != 0L,
+          missing = nrow(miss) > 0L, sources = !src_ok,
+          features = nrow(s) != as.integer(e$features))
+if (any(fail)) {
+  message("check failed: ", paste(names(fail)[fail], collapse = ", "))
+  quit(status = 1L)
+}

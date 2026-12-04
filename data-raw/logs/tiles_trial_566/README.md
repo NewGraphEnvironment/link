@@ -28,7 +28,7 @@ any province publish.
 | | |
 |---|---:|
 | export (7 parts, 9 provenance and bundle files) and tiles | 2.8 min |
-| tippecanoe alone | 0.3 min |
+| the tiles step (parts into a scratch table, GeoJSONSeq, tippecanoe) | 0.3 min |
 | segments (features) | 71,339 (BULK 42,458, MORR 28,881) |
 | PMTiles | 20.1 MB (20,123,118 bytes) |
 | read back at z14 / missing | 71,339 / 0 |
