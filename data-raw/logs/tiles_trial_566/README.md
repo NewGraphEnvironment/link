@@ -51,8 +51,10 @@ come up short, and the manifest's `id` still reads `habitat/fwa/v1`. Neither
 matters for the tiles.
 
 The prefix is private: a presigned URL reads the file with GDAL's
-`/vsicurl/`, and an unsigned range read gets HTTP 403. Nothing sets CORS, so
-a browser map cannot read it yet.
+`/vsicurl/`, and an unsigned range read gets HTTP 403. The bucket's CORS rule
+already allows GET and HEAD from any origin, so a browser map can read the
+file through a presigned URL; without one it waits on #548's public read,
+which covers `habitat/` only.
 
 ## Not done here
 

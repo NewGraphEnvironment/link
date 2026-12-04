@@ -59,7 +59,7 @@ What exploration found:
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] Tell the Wedzin Kwa webmap (infrastructure repository) the trial's key and contract; a browser map also needs CORS on the bucket, which nothing sets yet
+- [ ] Tell the Wedzin Kwa webmap (infrastructure repository) the trial's key and contract; a browser reads the private prefix through a presigned URL (the bucket's CORS rule already allows GET and HEAD from any origin, code-check round 2)
 - [ ] Delete `s3://fresh-bc/habitat-trial/` when the owner ends the trial: every object version (a pass over `list-object-versions`), since no noncurrent-expiry rule covers that prefix and `aws s3 rm --recursive` leaves the versions
 - [ ] Drop the `link-566-build` worktree and the trial root on m4
 
