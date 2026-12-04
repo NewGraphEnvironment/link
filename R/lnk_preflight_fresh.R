@@ -167,7 +167,11 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 # of fresh 0.47.0 (fresh#281), for every walk read only for membership (#394),
 # and its "distinct" value of 0.48.0 (fresh#284) on the observation walk
 # (#401). A new value of an existing argument is invisible to this check, so
-# only the Imports floor guards it.
+# only the Imports floor guards it. So is a change in what a function does:
+# frs_aggregate() places each point on one segment since fresh 0.57.2, with
+# no formal moving, and lnk_aggregate() relies on it (#564), so the 0.58.0
+# floor is what refuses a fresh that would walk upstream from both segments
+# at an overlap (doubling a crossing's totals where the two share codes).
 .lnk_fresh_required_formals <- function() {
   list(frs_db_conn = "connect_timeout",
        frs_habitat_classify = "params_method",
@@ -205,7 +209,7 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 
 # Non-exported fresh functions link reaches via getFromNamespace(), each
 # with its formals in order (#504). Measured identical at fresh v0.55.1,
-# v0.56.0 and v0.57.0, and link passes every one of them:
+# v0.56.0, v0.57.0 and v0.58.0, and link passes every one of them:
 # - .frs_run_connectivity in lnk_pipeline_connect(), by name.
 # - .frs_habitat_models in .lnk_wsg_model() (R/lnk_config.R, #299),
 #   positionally.

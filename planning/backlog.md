@@ -107,7 +107,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/562 | C | — | opus |
 | - [x] 30 | #565 | 39: two research files back under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/568 | C | 27 | sonnet |
 | - [x] 28 | #552 | 37, 40: a link-owned table of fish observations, and a barrier rule that reads our own field assessments (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/569 | E | 23, 26, 27 | fable then opus |
-| - [ ] 31 | #571 | 41: fresh 0.58.0, and `lnk_aggregate()` without its own segment pick (1 issue) | open: start here | I | — | opus |
+| - [x] 31 | #571 | 41: fresh 0.58.0, and `lnk_aggregate()` without its own segment pick (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/576 | I | — | opus |
 | - [ ] 32 | #572 | 42: the first row of link's own observations, the Duncan cutthroat (1 issue) | open | E | 31 | sonnet |
 | - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records (knowledge#304) | E | 12, 23, 26, 27, 28, 31, 32 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
@@ -719,7 +719,7 @@ totals, never access, so it moves no `acc` spec and move 17 need not wait on it.
 
 ### 41. fresh 0.58.0, and the aggregate's own segment pick
 
-- [ ] Carried by move 31, #571
+- [x] Carried by move 31, #571 (merged in https://github.com/NewGraphEnvironment/link/pull/576)
 
 **Touches:** `DESCRIPTION`, `R/lnk_aggregate.R`, `tests/testthat/test-lnk_aggregate.R`, `R/lnk_preflight_fresh.R`, `tests/testthat/test-lnk_preflight_fresh.R`, `RUNBOOK.md`, `CLAUDE.md`, `NEWS.md`, a new `data-raw/logs/fresh_pin_564/`
 

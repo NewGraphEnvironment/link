@@ -1,0 +1,12 @@
+[run] 2026-12-03T22:07:49Z before: link 5c714fef4e5749064d45098c9d02171e9ceb5475, fresh 0.57.0 (cc56d6769d11fb7f1985c073bca2de0b4e7de5d4)
+[run] 2026-12-03T22:07:49Z waiting for a quiet database
+[run] 2026-12-03T22:20:50Z gate passed (quiet minutes 5, waited 13 min)
+[run] 2026-12-03T22:23:23Z before default ADMS exit=0 (try 1)
+[run] 2026-12-03T22:23:24Z default ADMS: 3615 crossings, 3693 synthetic into zz564_in.default_adms_pts; working_adms dropped
+[run] 2026-12-03T22:27:28Z before default BBAR exit=0 (try 1)
+[run] 2026-12-03T22:27:29Z default BBAR: 4545 crossings, 5626 synthetic into zz564_in.default_bbar_pts; working_bbar dropped
+[run] 2026-12-03T22:37:16Z before default BULK exit=0 (try 1)
+[run] 2026-12-03T22:37:17Z default BULK: 5578 crossings, 10430 synthetic into zz564_in.default_bulk_pts; working_bulk dropped
+[run] 2026-12-03T22:40:34Z before bcfishpass ADMS exit=0 (try 1)
+[run] 2026-12-03T22:40:35Z bcfishpass ADMS: 3615 crossings, 3693 synthetic into zz564_in.bcfishpass_adms_pts; working_adms dropped
+[run] 2026-12-03T22:40:35Z RUN564_before_DONE

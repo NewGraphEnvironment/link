@@ -185,9 +185,10 @@ lnk_aggregate <- function(conn,
   }
   # Each point's segment, resolved once: the one holding its measure
   # ([downstream, upstream)) with the highest start, then the lowest id. FWA
-  # segments can overlap (the next starts before the last ends), and a point
-  # there would match two, doubling everything upstream of it in
-  # frs_aggregate()'s join; the walk is held to this segment through `where`.
+  # segments can overlap (the next starts before the last ends). Since fresh
+  # 0.57.2 frs_aggregate() places each point on one segment itself, by this
+  # same rule (#564), so the walk reads the segment this table names; the
+  # table feeds the barrier pairs, which need the point's codes.
   .lnk_db_execute(conn, sprintf(
     "CREATE TEMP TABLE lnk_agg_pts AS
      SELECT u.*, r.linear_feature_id AS ref_lfid,
@@ -207,10 +208,9 @@ lnk_aggregate <- function(conn,
     stop("`", col_id, "` is not unique in ", crossings, ".", call. = FALSE)
   }
 
-  # Exact upstream test, bcfishpass's: the point's resolved segment (one of
-  # the `ref` rows frs_aggregate() joins) gives its codes.
+  # Exact upstream test, bcfishpass's: the point's one segment (`ref`, which
+  # frs_aggregate() resolves) gives its codes.
   upstream_where <- paste(
-    "ref.linear_feature_id = p.ref_lfid AND",
     "whse_basemapping.fwa_upstream(p.blue_line_key, p.downstream_route_measure,",
     "ref.wscode_ltree, ref.localcode_ltree, f.blue_line_key,",
     "f.downstream_route_measure, f.wscode_ltree, f.localcode_ltree, true, 1)")

@@ -1,0 +1,8 @@
+[run] 2026-12-03T22:45:50Z after: link 59028b9197f86336e265a041b7370f01736982b3, fresh 0.58.0 (6b13be42bf7850cdafc7be2c54db7ac6724a4047)
+[run] 2026-12-03T22:45:51Z waiting for a quiet database
+[run] 2026-12-03T22:49:51Z gate passed (quiet minutes 5, waited 4 min)
+[run] 2026-12-03T22:52:36Z after default ADMS exit=0 (try 1)
+[run] 2026-12-03T22:57:00Z after default BBAR exit=0 (try 1)
+[run] 2026-12-03T23:04:59Z after default BULK exit=0 (try 1)
+[run] 2026-12-03T23:08:16Z after bcfishpass ADMS exit=0 (try 1)
+[run] 2026-12-03T23:08:16Z RUN564_after_DONE
