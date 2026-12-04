@@ -76,6 +76,27 @@ what only `mad` keeps. Each band is read against the core within stream-order cl
 decision of record is on the size-adjusted ratio. The outputs are `model_bands.csv`,
 `model_bands_pooled.csv`, `model_size.csv`, `model_reason.csv` and `model_verdict.csv`.
 
+### Bundle variants (#480)
+
+A row that names only `equals_bundle` (a shipped bundle) and steps from the base, with
+every other cell empty, classifies every species each scored group models with that
+bundle's own thresholds, rules, method table and discharge, on the base's segmentation.
+The bundle must model the base's species, read the base's override files (its thresholds
+and method table aside) and resolve to the base's `cut`, `acc` and `grad` tokens, or the
+build stops: otherwise its segments or access would differ from the base's. No row may
+step from it, and `--step=bundles` writes nothing for it (the bundle ships).
+
+The score compares it with the base once per species with a role, through the
+model-only path above: `added` is what only the bundle keeps, `removed` what only the
+base keeps, each read against the core within stream-order classes. The model it is
+labelled with is the one its method table puts every scored group on; a table splitting
+them stops the score. A flag whose scored groups hold `user_habitat_classification`
+reaches for the species is skipped and written to `model_skipped.csv`, since those
+reaches would sit in the core. The inputs for #480 are `variants_480.csv` and
+`wsg_roles_480.csv`: `default` against `default_tuned` on #331's nine BT groups, plus
+PARS for GR and BULK and MORR for CH, CO and ST. Its BT rows keep #331's roles; the rows
+it adds are `in_sample`: knowledge's table does not say which groups its tuning held out.
+
 `habitat_variants_build.R --step=bundles` writes the variant bundles to `--out` and stops,
 touching no schema. It is how a harness change is checked against a committed build's
 bundles. The rule
