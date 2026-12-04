@@ -1889,7 +1889,7 @@ per group:
   the year.
 
 - **Link's own records (link#542).** A bundle's `overrides/observations_link.csv` (`default`
-  declares it, holding one reviewed row since link#572: `lnk_000001`, the owner's night snorkel sighting of a westslope cutthroat in Little Glacier Creek, DUNC, February 2009 (an estimate, entered as 2009-02-01), at 780 m on `blue_line_key` 356561251, below the line's first gradient barrier at 910 m) adds records the provincial database
+  declares it, holding one reviewed row since link#572: `lnk_000001`, the owner's night snorkel sighting of a westslope cutthroat in Little Glacier Creek, DUNC, February 2009 (an estimate, entered as 2009-02-01), at 780 m on `blue_line_key` 356561251, below the line's first gradient barrier, at 910 m in `fresh_default`'s persisted barriers, a 2026-11-03 build) adds records the provincial database
   does not hold: our surveys, colleagues' data, the literature, each with `source`
   (`link survey:`, `colleague:` or `literature:`) and `source_ref`. They count under this same
   rule, presence cell and exclusions: `.lnk_observation_source()` places each counting row on
