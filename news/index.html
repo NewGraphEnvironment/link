@@ -36,6 +36,20 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong>fresh 0.58.0, and <code><a href="../reference/lnk_aggregate.html">lnk_aggregate()</a></code> leaves each crossing’s segment to fresh</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/564" class="external-link">#564</a>, backlog move 31, <a href="https://github.com/NewGraphEnvironment/link/issues/571" class="external-link">#571</a>).
+<ul><li>
+<strong>The pin moves to fresh v0.58.0</strong> (the <code>Imports:</code> floor and <code>Remotes:</code>), so a host needs fresh 0.58.0: <code>load_all()</code> and <code><a href="../reference/lnk_preflight_fresh.html">lnk_preflight_fresh()</a></code> refuse anything older.</li>
+<li>
+<strong><code>frs_aggregate()</code> places each point on one segment itself</strong> since fresh 0.57.2, by the rule <code><a href="../reference/lnk_aggregate.html">lnk_aggregate()</a></code> used (the segment holding the point’s measure with the highest start, then the lowest id), so <code><a href="../reference/lnk_aggregate.html">lnk_aggregate()</a></code> no longer holds the walk to its own pick. It still resolves each point, for the barrier totals. Where two Freshwater Atlas segments overlap, an older fresh walks upstream from both, counting a crossing’s habitat twice where the two share their codes; the floor, not the signature check, refuses one, and the overlap test guards fresh’s placement.</li>
+<li>
+<strong>No per-crossing row moves, and nothing persisted moves</strong> (measured, <code>data-raw/logs/fresh_pin_564/</code>): on one build each of ADMS, BBAR and BULK under <code>default</code> and ADMS under <code>bcfishpass</code>, the old code on fresh 0.57.0 and this release on fresh 0.58.0 give identical rows for every crossing and for a point at the start of every overlapping segment (426,821 rows), while dropping the restriction on fresh 0.57.0 moves the habitat totals of 33,791 of them, every one at an overlap (and the below-barrier totals of 13 more, through a barrier at an overlap). Built before and after the pin, the four builds digest equal in every persisted table but the log tables (54 table-group digests), with the same output tokens.</li>
+<li>
+<strong>Owed:</strong> fresh 0.58.0 at the tag into each host’s shared library; the pre-run gate before the next provincial run (<code>R/</code> and the pin changed).</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.103.0" id="link-01030">link 0.103.0<a class="anchor" aria-label="anchor" href="#link-01030"></a></h2>
 <ul><li>
 <strong>Fish records of link’s own count as provincial ones; a barrier rule reads our own field assessments</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/552" class="external-link">#552</a>, backlog move 28: <a href="https://github.com/NewGraphEnvironment/link/issues/542" class="external-link">#542</a>, <a href="https://github.com/NewGraphEnvironment/link/issues/557" class="external-link">#557</a>).

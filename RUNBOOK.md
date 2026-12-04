@@ -3240,12 +3240,19 @@ call on fresh in link’s namespace and requires the set to equal the
 pinned list; it refuses a call whose `x` or `ns` is not a literal, and
 does not see `get(…, envir = asNamespace("fresh"))` or
 `asNamespace("fresh")$x`. fresh’s contract test of the same internals is
-NewGraphEnvironment/fresh#329. The pin is fresh v0.57.0 since the link
-release that closed \#511: `lake_rearing` gains reservoir lines and
-nothing else persisted moves (`data-raw/logs/fresh_pin_511/`), and the
-pre-run gate owes a run on it once the dispatcher’s shared library holds
-0.57.0 at the tag. It was v0.56.0 from link 0.90.0 (#507), when no
-persisted output moved (`data-raw/logs/fresh_pin_507/`).
+NewGraphEnvironment/fresh#329. The pin is fresh v0.58.0 since the link
+release that closed \#564: `frs_aggregate()` places each point on one
+segment itself (fresh 0.57.2), so
+[`lnk_aggregate()`](https://newgraphenvironment.github.io/link/reference/lnk_aggregate.md)
+no longer restricts the walk to its own pick, no persisted output moves
+and no per-crossing row moves (`data-raw/logs/fresh_pin_564/`). That
+change is invisible to the formals check, so the `Imports:` floor of
+0.58.0 is what guards it, and the pre-run gate owes a run on it once the
+dispatcher’s shared library holds 0.58.0 at the tag. It was v0.57.0 from
+the release that closed \#511 (`lake_rearing` gained reservoir lines and
+nothing else persisted moved, `data-raw/logs/fresh_pin_511/`), and
+v0.56.0 from link 0.90.0 (#507), when no persisted output moved
+(`data-raw/logs/fresh_pin_507/`).
 
 ### The pre-run gate (link#372)
 
