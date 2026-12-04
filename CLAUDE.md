@@ -24,9 +24,9 @@ The settled findings behind the methods (what is known, with provenance and the 
 **Owed:** the pre-run gate before the next provincial run (move 17; `inst/extdata/` changed), which re-models every `default`-family group at the new `config_hash`; nothing else.
 
 **Facts not worth re-deriving:**
-- **The row cuts one segment and moves one value on DUNC:** the segment [748.7, 801.0) is cut at 780 m (WCT's observation parameters), and WCT code 2 rises from 1 on the two segments below it (0.780 km). No lift, barrier, habitat flag or mapping code moves; a second build of main equals the first in all 19 table digests.
-- **Match builds on line and start measure, never on `id_segment` or a loose overlap:** one extra cut renumbers every later `id_segment`, and an overlap join across FWA's millimetre overlaps read 15 BT habitat flips that were not there.
-- **Little Glacier Creek has no falls row** (the falls list holds none on the line); "the falls" is its first steep stretch, gradient barriers from 910 m (954 m blocks every species), and the lake connector (edge 1450, Duncan Lake) takes its first 749 m.
+- **The row cuts one segment and moves one value on DUNC:** the segment [748.7, 801.0) is cut at 780 m (WCT's observation parameters), and WCT access (`access_wct`) changes on the two segments below it (0.780 km, `moved.txt`). No lift, barrier, habitat flag or mapping code moves; a second build of main equals the first in all 19 table digests.
+- **Match builds on line and start measure, never on `id_segment` or a loose overlap:** one extra cut renumbers every later `id_segment`, and an overlap join across FWA's millimetre overlaps read BT habitat flips that were not there.
+- **Little Glacier Creek has no falls row** (the falls list holds none on the line); "the falls" is its first steep stretch, gradient barriers from 910 m (955 m blocks every species), and the lake connector (edge 1450, Duncan Lake) takes its first 749 m (`data-raw/logs/observations_link_572/place.txt`).
 - **The presence check reads the row:** DUNC's WCT cell goes from 9 to 10 counting records (source "link survey (1)").
 
 ## Status (2026-12-03, later) — fresh 0.58.0; `lnk_aggregate()` leaves each crossing's segment to fresh (#571)

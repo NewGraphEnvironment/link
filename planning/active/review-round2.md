@@ -1,0 +1,18 @@
+## Checklist read
+code-check.md "Verification that reads its own output", "One fact derived twice", "A proxy is not the property" and agent-operations §3 (a number needs its producer). Mechanism behind round 1: a figure written into prose or a README that no committed file produces (the prose came from planning notes or a session's scratch output, not from the evidence directory). Swept every figure in the diff for a committed producer: moved.txt, equal_*_digests.csv, presence_check_{501,542}/cells.csv, the three build logs, the row and the code.
+
+Backed: 25,993/25,994 segments, one branch-only segment [780, 801), access_wct on 2 segments 0.780 km, 19 of 19 rerun digests equal, WCT 9 to 10 (501 vs 542 cells.csv), CT cell unchanged, checksum, the row's fields.
+
+## Findings
+- **[severity: fragile]** CLAUDE.md (new "Little Glacier Creek has no falls row" bullet), RUNBOOK.md (Link's own records), NEWS.md, research/species_presence.md, observations_link.csv notes — "first gradient barrier at 910 m", "954 m blocks every species", "no falls row on the line", "lake connector (edge 1450, Duncan Lake) takes its first 749 m": no committed evidence file holds these (grep of observations_link_572 and observations_link_542 for 910, 954, 749 and falls finds nothing). They live only in `planning/active/findings.md`, which is archived or removed at merge. Same mechanism as round 1: a number whose producer is not in the evidence directory. Add a query output (barrier positions on the line, the falls list for it) to `observations_link_572/`, or cut the figures from the committed prose. The 910 m also sits in the data row's notes, where it cannot be re-derived.
+  - **Rule:** agent-operations §3 "Derive every number in a release note from the artifact it describes" / code-check.md "One fact derived twice".
+- **[severity: fragile]** data-raw/logs/observations_link_572/README.md:5 — "the build logs ... 182 to 187 s each": the logs say "done in 3.0 min / 3.0 / 3.1 min"; the second-level timings were printed by build.sh to the terminal and not committed. Quote the logged minutes.
+  - **Rule:** agent-operations §3 (number with no producer).
+- **[severity: fragile]** README.md:6 (and CLAUDE.md, RUNBOOK, NEWS) — "`data-raw/observations_link_check.R --config=default`: one row, none naming a provincial record, placed on its segment and group, no provincial record matches it": the check's output is not committed anywhere in the diff (build.sh does not run it). Commit its output or cut the sentence.
+  - **Rule:** code-check.md "Verification that reads its own output" (a verification claimed with no kept output).
+- **[severity: fragile]** README.md:7, CLAUDE.md:28 area, RUNBOOK.md, NEWS.md — "WCT code 2 rises 1 to 2": `moved.txt` shows only that `access_wct` differs on 2 segments (0.780 km); the 1-to-2 direction and "the lake connector and the reach to 780 m" are not in it (moved.sql prints no old and new values). Direction is implied by the code but not recorded; add old/new values to moved.sql output.
+  - **Rule:** code-check.md "One fact derived twice".
+- **[severity: fragile]** README.md:9 — "a first read of 15 BT habitat flips was a join artifact": the 15 appears in no committed file. It is narrative about a discarded read, repeated in CLAUDE.md ("read 15 BT habitat flips that were not there"). Harmless but unproduced.
+  - **Rule:** agent-operations §3.
+- **[severity: fragile]** tests/testthat/test-lnk_observation_records.R (new test, last two expectations) — as accepted in round 1, they pass whatever the row is. Not re-raised as a defect; noted only so the "moves no token" test name is not read as pinning the row.
+  - **Rule:** code-check.md "Restore the bug and prove the guard fires".
