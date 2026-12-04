@@ -13,111 +13,31 @@ Members: batch 17 #346, #343, #322; batch 18 #387, #389; batch 19 #390, #342. On
 ## Decided at the gate
 
 No plan gate in this pane: this park was launched by `/backlog-dispatch` under a running coordinator
-(`GATE=coordinator`). Everything below was decided in the plan; the owner's forks are under `## Open decisions`.
+(`GATE=coordinator`). Everything below was decided in the plan; the owner's forks are under `## Answered at the plan gate (the owner, in #480's body, 2026-12-04)
 
-- **The flow method** (the owner, 2026-12-03, in knowledge's baselines review): knowledge's tuning pick sets
-  link's flow numbers; link's size-matched use rate is a check beside it, not a second setter.
-- **Batch 18 runs on today's minima** (the owner, 2026-12-03): `default_mad` extends `default` and reads its
-  thresholds unchanged, so it does not wait on batch 17's values.
-- **What knowledge's table holds, measured 2026-12-03** (tag v0.7.0, `data/thresholds.csv`, 43 rows; corrected by
-  the plan review, which read `river_measure` and `near_river_scope` the planning pass had misread as blank): fitted
-  rules for BT rearing (MAD floor 0.35, gradient 0.1049) and spawning (width 2, gradient 0.25, a near-river pair
-  of 1 m³/s within 500 m), CH rearing (MAD 0.75, gradient 0.09, pair 3 m³/s within 1,000 m), CO rearing (MAD 0.1,
-  gradient 0.0549, pair 3 m³/s within 2,000 m), GR rearing (width 1.5, gradient 0.0549) and ST rearing (MAD 0.5,
-  gradient 0.0849, pair 1 m³/s within 250 m); WCT rearing is `underpowered`; every spawning stage but BT's is
-  `no_response`; RB and KO are `not_modelled` (paused in the build it was tuned on). Every row was tuned on
-  link run `20261102_203300-60ab009d`, tokens `cut-min acc-v5 grad-seg q-fwapg`: the minimal network and
-  fwapg's discharge. Every near-river row (`exception_q`, `exception_d`, 14 rows, NA values included) carries
-  `river_measure = discharge`; BT spawning, CH, CO and ST rearing carry `near_river_scope = both`. An NA
-  exception inside a `fitted` rule (BT and GR rearing) means the rule has no pair (`rule` ends `|none`). Nothing is in the bucket (`s3://fresh-bc/knowledge/` holds `fdis/` and `nuseds/` only).
-- **#343 and #322 cannot be filled from the table** (RB and KO not modelled, WCT underpowered, GR spawning no
-  response). #346's own plan transfers them to knowledge; this move drafts that knowledge issue and closes
-  neither (see Owed).
-- **#342's premise moved:** the table's BT rearing gradient is 0.1049, `default`'s value, so the 0.1049 → 0.1349
-  change #342 was written to show is gone. The vignette shows whichever stage the filled `default_tuned` moves
-  most in PARS, measured (GR rearing's gradient goes 0.0349 → 0.0549 on a `cw` rule, so it is the likely one).
-- **The fill** (mechanism, from the review): only `status = fitted` rows fill (`underpowered` WCT values never do);
-  `<stage>_river_measure` is set to `discharge` as the table gives it (blank means fresh's `model`, which stops
-  `frs_params()` for BT spawning and silently keeps `default`'s 15 m for CH), and the stage's
-  `<stage>_river_channel_width_min` is cleared; an NA exception in a fitted rule clears that stage's pair.
-  Filling a discharge-measured pair makes `.lnk_discharge_read_rules(default_tuned)` true, so wet's discharge and
-  the fill load for every group and `log.discharge_fill` reads true; this is expected and said in the NEWS.
-- **The harness gains a bundle variant** (mechanism, from the review): `habitat_variants_build.R` today varies one
-  species and one column per row, and `set` may name only `*_mad_*` and `*_river_*` cells. Phase 1 adds a row
-  kind, `equals_bundle=<bundle>` with no column, set or dims, that classifies every species with that bundle's own
-  thresholds, rules, method table and discharge, before any ladder retires. Phases 1 to 3 use it.
-- **The coverage counts are one counter** (mechanism, from the review): distinct `linear_feature_id` on edge types
-  1000, 1050, 1100, 1150, 1250, 1350, 2000, 2300 (#387's set), joined to `.lnk_discharge_sql()` with the fill the
-  run would apply, for groups `.lnk_discharge_read_each()` says read flow (method `mad`, a rule-level `mad:`, or a
-  pair measured by discharge). The log row opens before prepare builds the working streams
-  (`R/lnk_pipeline_run.R:203` against `:253`), so the counter reads FWA lines, not working streams, and
-  `lnk_preflight_discharge()` and the log both call it.
-- **No vocabulary row** (mechanism): the flow axis's spec is `discharge_source` and `discharge_fill` only, and the
-  vocabulary's header says threshold tuning and width against flow get no token. So `default_mad` resolves to
-  `default_tuned`'s four tokens and `default_tuned`'s new thresholds move none. Batch 18 checks this with
-  `lnk_vocabulary_resolve()` rather than assuming it. Consequence, said in the research file and the knowledge
-  draft: `default_mad` and `default_tuned` (before and after this move) share all four tokens, so anything keyed by
-  token alone conflates them; `config_name` and `config_hash` tell them apart.
-- **The five-group proof** (from #389's body): PARS, ELKR, LNIC, BULK, MORR, schema `fresh_default_mad`,
-  `discharge_source: wet`, `discharge_fill: true`, a BULK control on fwapg in an uncommitted scratch bundle.
-- **Mechanism:** the comparison against `default` and `default_tuned` is built at this branch's commit into scratch
-  schemas, not read from `fresh_default` (built 2026-11-03 at `acc-v5`; the bundles are at `acc-v9` now).
-
-## Open decisions
-
-Decisions 6 to 10 come from the plan review.
-
-1. **Which version of the table `default_tuned` is pinned to.** (a, recommended) knowledge's tag `v0.7.0`:
-   `data/thresholds.csv` read from the repository at the tag (it is public), its md5 and the tag recorded in the
-   bundle's provenance; (b) wait for knowledge to upload `knowledge/thresholds/v1` to the bucket and pin the
-   manifest's object version. Nothing is uploaded yet, so (b) waits on the owner's word in knowledge.
-2. **How a MAD-fitted rule reaches `default_tuned`, whose every group sizes streams by width.** The table fits BT,
-   CH, CO and ST rearing as MAD floors. link chooses `cw` or `mad` per watershed group, not per species, so a
-   filled `rear_mad_min` moves nothing on a `cw` group. (a) fill the values; the floors stay inert until a group
-   moves to `mad`, and `default_tuned` then differs from `default` only in gradients, widths and near-river
-   pairs (BT rearing would equal `default`); (b) `default_tuned` puts every group on `mad`, as `default_mad`
-   does, so GR rearing (fitted on width) runs on a MAD floor the table does not give; (c, recommended)
-   `lnk_rules_build()` emits a rule-level `mad:` test on each species × stage whose published rule is a MAD
-   floor (fresh already applies one on a `cw` group), with that stage's width minimum cleared, so each rule
-   runs as published. (c) is a rules-builder change and a rules regeneration; (a) is a data edit.
-3. **The discharge the floors are read on.** The table was tuned on fwapg's discharge on the minimal network;
-   `default_tuned` reads wet's, on the full network. (a, recommended) keep wet and say so in the research file:
-   where both value a location they agree (#331: BT P10 0.075 wet, 0.076 fwapg), and the difference was coverage;
-   (b) `default_tuned` reads fwapg, as the table did, and loses flow on the nine Skeena groups fwapg lacks.
-4. **Rows the table does not fit.** (a, recommended) take `default`'s values, so `default_tuned` departs from
-   `default` only where the published tuning does; link's own calibrations (#284, #302, #331: BT 0.1349, the
-   GR, RB and KO MAD minima) retire with the ladders; (b) keep link's calibrated values in those rows.
-5. **Which pick.** (a, recommended) the table's `value` (the one-standard-error pick), with `holds_196` carried
-   into the research file per row; (b) the 1.96 pick (`rule_196`), which keeps `default` for BT spawning, GR and
-   WCT and moves CO to width 1.5 at 4 %.
-
-6. **The network and gradient the rules were tuned on.** Every row was tuned on segment gradients of the minimal
-   network (`cut-min`); `default_tuned` classifies on the full network (`cut-full-top-5`), where a threshold tuned
-   on the minimal network is not tuned (rearing rises there). It matters most for BT spawning's gradient,
-   0.0549 → 0.25. (a, recommended) accept it and say so in the research file and the knowledge draft;
-   (b) `default_tuned` extends `default_parent` (the parent's gradient on the full network), which runs only where
-   `streams_parent` exists; (c) ask knowledge to tune on the full network next and fill nothing until then.
-7. **CH rearing's near-river scope.** The table gives CH (and CO, ST rearing, BT spawning) scope `both`, the pair on
-   every stream line; `default` scopes CH to through-wetland lines (`rear_near_river = wetland_flow`), because
-   `both` added 275.6 km at 5 % of the core rate and was refused in `default` (#364). The scope is a
-   `dimensions.csv` column, so taking it needs `default_tuned`'s own dimensions and rules. (a) take the published
-   scope; (b, recommended) keep `default`'s scope and say the departure in the research file.
-8. **MAD maxima on rule-level floors** (only under decision 2 (c)). The published rules have no maximum; `default`
-   carries `rear_mad_max` CH 100, CO 40, ST 60, which on a `cw` group would be a new cap the width model never had.
-   (a, recommended) emit 9999, as published; (b) keep `default`'s maxima.
-9. **#342's species.** BT spawning moves under every option (gradient 0.25 and a pair), BT rearing moves under
-   decision 2 (c), GR rearing's gradient moves too. (a, recommended) bull trout, as #342 is titled, at the stage
-   that moves most in PARS; (b) whichever species × stage moves most.
-10. **What batch 18 builds.** #389 asks for `default_mad` on five groups (estimated 47 min). Comparing it with
-   `default` and `default_tuned` at this commit means three bundles, each with the five groups' closures and their
-   one-level line-rule groups: about 120 to 160 group-minutes each, 6 to 8 hours serial on the dispatcher.
-   (a, recommended) build all three, in that order, with the 240 group-minute stop per bundle; (b) `default_mad`
-   alone into `fresh_default_mad` and compare against `default` and `default_tuned` classified on its segmentation
-   with the bundle variant (one build, a like-for-like habitat comparison, no second and third closure).
+1. **Table version:** (a) knowledge's tag `v0.7.0`, `data/thresholds.csv` read from the repository at the tag, its
+   md5 and the tag in the bundle's provenance.
+2. **How a MAD-fitted rule reaches `default_tuned`:** (b) `default_tuned` puts every group on `mad` (its own
+   `parameters_habitat_method.csv`, every group of the presence table). No rule-level `mad:` and no rules-builder
+   change for it. GR rearing, fitted on width, runs on `default`'s MAD floor (decision 4).
+3. **Discharge:** (a) keep wet, said in the research file; **and file a knowledge issue** to tune on wet's
+   discharge on the minimal network.
+4. **Rows the table does not fit:** (a) `default`'s values; link's own calibrations (BT 0.1349, the BT, GR, RB and
+   KO MAD minima) retire.
+5. **Which pick:** (a) the table's `value`, `holds_196` per row in the research file; **except BT spawning's
+   gradient, which keeps `default`'s 0.0549** (the 0.25 pick is refit in knowledge).
+6. **Network:** (a) accept the minimal-network tuning and say so; **and file a knowledge issue** to tune on the
+   full network.
+7. **Near-river scope:** (a) take the published scope (`both` for BT spawning and CH, CO, ST rearing), through
+   `default_tuned`'s own `dimensions.csv` and `rules.yaml`.
+8. **MAD maxima on rule-level floors:** moot under 2 (b).
+9. **#342's species:** (a) bull trout, at the stage that moves most in PARS.
+10. **Batch 18 builds:** (a) all three bundles (`default_mad`, `default`, `default_tuned`) on the five groups and
+    their closures, with the 240 group-minute stop per bundle.
 
 ## Phase 1: Batch 17: `default_tuned`'s thresholds from knowledge's table (#346, #343, #322)
 
-Reads Open decisions 1 to 5 from the issue body's `### Answered at the plan gate` first.
+Decisions 1 to 7 above, as answered.
 
 - [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 480 480-backlog-move-12-thresholds-from-knowledg --batch 17`
       (`T` from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch:
@@ -133,17 +53,13 @@ Reads Open decisions 1 to 5 from the issue body's `### Answered at the plan gate
       in its column, `river_measure` becomes `discharge`, an NA exception in a fitted rule clears the pair, an
       `underpowered` row and a `no_response` row leave `default`'s value (or the kept one), an unknown
       `link_parameter` refuses; restore one defect and see the test go red
-- [ ] Per decision 2: (a) nothing more; (b) `default_tuned/parameters_habitat_method.csv` with `mad` for all 241
-      groups; (c) `default_tuned` gets its own `dimensions.csv` (`default`'s plus the new column) and `rules.yaml`,
+- [ ] Per decisions 2 (b) and 7 (a): `default_tuned/parameters_habitat_method.csv` with `mad` for every group of
+      the presence table (a test refuses a `cw` fallback); `default_tuned` gets its own `dimensions.csv`
+      (`default`'s with the published near-river scope on BT spawning and CH, CO, ST rearing) and `rules.yaml`,
       `rules:` and `dimensions:` entries and provenance in `config.yaml`, a `lnk_rules_build()` call for it in
-      `data-raw/build_rules.R`; the builder emits the rule-level `mad:` (maximum per decision 8) on every
-      inheriting rule of the stage, the stream rule and the 1050/1150 rule, never the river-polygon, lake or wetland
-      rules, with a test that checks so and a test that `default_tuned`'s `rules.yaml` equals a fresh rebuild;
-      the dictionary row; a diff of the rules against intent. Decision 7 (a) uses the same machinery for the scope.
-      Update the tests that assume `default_tuned` shares `default`'s rules (`test-lnk_config.R:314-329`) and reads
-      no discharge on `cw` (`test-lnk_discharge.R:194-216`); revisit `.lnk_hv_stage_min()`
-      (`R/lnk_habitat_validate.R:1053-1058`), which relaxes size to the CSV minimum and never a rule-level `mad`;
-      note that the export's `rearing_ratio_cw` goes NULL for a stage with no width minimum
+      `data-raw/build_rules.R`, a test that its `rules.yaml` equals a fresh rebuild, a diff of the rules against
+      intent. Update the tests that assume `default_tuned` shares `default`'s rules (`test-lnk_config.R`) and reads
+      no discharge on `cw` (`test-lnk_discharge.R`)
 - [ ] Regenerate `default_tuned/parameters_habitat_thresholds.csv`; update `config.yaml`'s description and
       provenance (source knowledge; the tag and knowledge commit in `upstream_version` / `upstream_sha`, the
       table's md5 in a note, the fixed fields `lnk_config_verify` checks recomputed) and the bundle `README.md`
@@ -166,7 +82,9 @@ Reads Open decisions 1 to 5 from the issue body's `### Answered at the plan gate
       pinned version, per row `holds_196`, the discharge and network they were tuned on (decisions 3, 6), the
       near-river scope (decision 7), the shared tokens, which link calibrations retired; `research/README.md` row
 - [ ] Draft the knowledge issue that takes over #343 and #322 (RB, KO and WCT, and GR spawning, tuned in a later
-      run, on wet's discharge if decision 3 keeps it) into `findings.md`
+      run) into `findings.md`; file the two knowledge issues the owner asked for (decision 3: tune on wet's
+      discharge on the minimal network; decision 6: tune on the full network), after searching knowledge for
+      existing ones
 - [ ] NEWS bullet under the development heading; `devtools::test()`, `lintr` per file against main,
       `pkgdown::check_pkgdown()` if an export moved; `/code-check`; commit with these ticks
 
