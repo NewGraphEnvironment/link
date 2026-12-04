@@ -18,7 +18,7 @@ What exploration found:
 ## Decided at the gate
 
 - **The trial covers BULK and MORR, built locally on m4 from `fresh_default`, and is then published to a trial prefix** (owner, 2026-12-03, at this gate). That bucket write is on the owner's word, given by choosing this option. The province-wide publish into `habitat/fwa/v1` is not part of this work.
-- **Trial target: `s3://fresh-bc/habitat-trial/fwa/v1`** (mechanism, decided here). It sits outside `habitat/`, so the published manifest, #548's future public grant and the `tiles/` lifecycle exclusion never cover it, and it can be deleted as a whole. Below the prefix it has the published root's layout, so a map uses the same relative keys.
+- **Trial target: `s3://fresh-bc/habitat-trial/fwa/v1`** (mechanism, decided here). It sits outside `habitat/`, so the published manifest, #548's future public grant and the lifecycle exclusion asked for `habitat/fwa/v1/tiles/` never cover it, and it can be deleted as a whole. Below the prefix it has the published root's layout, so a map uses the same relative keys.
 - **Built from a clean worktree at `origin/main`**, never from this branch. PUBLISH refuses an export or tiles built from a dirty tree, and planning files would read dirty. The root sits outside every checkout.
 - **#566's body is rewritten as the trial, and the province publish is filed as a new issue** from the draft below. Approving the plan approves that draft.
 - No package code changes, so the PR states `Bump: none`.
@@ -51,7 +51,7 @@ What exploration found:
 
 > **If we do it:** the published habitat root holds one PMTiles file per config under `tiles/v1/`, listed in the manifest with its sources' md5s and build, so a map reads the province as tiles. **If we never do:** only the BULK and MORR trial (#566) exists, at `s3://fresh-bc/habitat-trial/fwa/v1`.
 >
-> **Before it:** an export that carries `access` (the published root, exported 2026-11-14, predates it; #502's provincial builds or the next scheduled run); tippecanoe on the host that builds (about 30 min and 7 GB of temporary disk for the province); the lifecycle exclusion for `tiles/` from the infrastructure repository (#335's answer 4). A build that does not hold the published root's runs cannot BUILD `--tiles` into it: the export would put older builds in place of newer ones and PUBLISH refuses.
+> **Before it:** an export that carries `access` (the published root, exported 2026-11-14, predates it; #502's provincial builds or the next scheduled run); tippecanoe on the host that builds (about 30 min and 7 GB of temporary disk for the province); the lifecycle exclusion for `habitat/fwa/v1/tiles/` from the infrastructure repository (the bucket's top-level `tiles/` is another prefix) (#335's answer 4). A host whose builds are older than the published root's cannot BUILD `--tiles` into it: the export would put older builds in place of newer ones and PUBLISH refuses.
 >
 > **Done when:** the bucket's manifest lists a tiles entry for each published config; one tiles file read back from the bucket matches its entry's md5.
 >
@@ -59,7 +59,7 @@ What exploration found:
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] Tell the Wedzin Kwa webmap (infrastructure repository) the trial's key and contract; a browser reads the private prefix through a presigned URL (the bucket's CORS rule already allows GET and HEAD from any origin, code-check round 2)
+- [ ] Tell the Wedzin Kwa webmap (infrastructure repository) the trial's key and contract; a browser reads the private prefix only through a presigned URL, which expires in seven days at most (the bucket's CORS rule already allows GET and HEAD from any origin, code-check round 2)
 - [ ] Delete `s3://fresh-bc/habitat-trial/` when the owner ends the trial: every object version (a pass over `list-object-versions`), since no noncurrent-expiry rule covers that prefix and `aws s3 rm --recursive` leaves the versions
 - [ ] Drop the `link-566-build` worktree and the trial root on m4
 
