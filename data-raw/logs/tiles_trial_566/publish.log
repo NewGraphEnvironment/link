@@ -1,6 +1,6 @@
-2026-12-04T00:44:26Z PUBLISH /Users/airvine/Projects/data/link_tiles_trial_566 -> s3://fresh-bc/habitat-trial/fwa/v1
+2026-12-04T00:44:26Z PUBLISH ~/Projects/data/link_tiles_trial_566 -> s3://fresh-bc/habitat-trial/fwa/v1
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpMgV7ht/duckdb
+ℹ <tmp>/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -8,7 +8,7 @@ This is removed when the R session ends.
 ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 ℹ See ?duckdb_storage for details and alternatives.
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpMgV7ht/duckdb
+ℹ <tmp>/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.

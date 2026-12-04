@@ -41,10 +41,10 @@ What exploration found:
 
 ## Phase 3: Record and hand off
 
-- [ ] `data-raw/logs/tiles_trial_566/README.md`: Measurement (minutes, bytes, features, z14 read-back, access counts) and Evidence; home paths in the logs written as `~`
-- [ ] RUNBOOK §6d, "The tiles": a short paragraph on a trial (BUILD `--wsgs` into an empty root, PUBLISH to a prefix outside `habitat/`), and why a subset can never go to the published root
-- [ ] `CLAUDE.md` status block for #566
-- [ ] Rewrite #566's body as the trial (done when: the trial manifest lists the tiles entry; the downloaded file's md5 matches it) and file the province issue (draft below) with `track:habitat-map` and `track:wedzin-webmap`
+- [x] `data-raw/logs/tiles_trial_566/README.md`: Measurement (minutes, bytes, features, z14 read-back, access counts) and Evidence; home paths in the logs written as `~`
+- [x] RUNBOOK §6d, "The tiles": a short paragraph on a trial (BUILD `--wsgs` into an empty root, PUBLISH to a prefix outside `habitat/`), and why a subset can never go to the published root
+- [x] `CLAUDE.md` status block for #566
+- [x] Rewrite #566's body as the trial (done when: the trial manifest lists the tiles entry; the downloaded file's md5 matches it) and file the province issue (draft below) with `track:habitat-map` and `track:wedzin-webmap`
 - [ ] `/code-check branch`, `/planning-archive`, `/gh-pr-push` (body: `Closes #566`, `Bump: none`)
 
 ### Draft: new issue "Habitat map tiles for the province"

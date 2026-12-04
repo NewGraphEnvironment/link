@@ -14,3 +14,7 @@
 ## Phase 2, 2026-12-03
 - Completed: `.lnk_publish_refusals()` 0 on the root; trial prefix empty (no objects, no versions); PUBLISH to `s3://fresh-bc/habitat-trial/fwa/v1` in 0.2 min (9 files, 7 parts, 4 per-group parts, the tiles, the dependency map, the manifest); read back: md5 equal, version id recorded, a presigned GDAL read gives the `habitat` layer, an unsigned read is 403
 - Next: Phase 3, the record
+
+## Phase 3, 2026-12-04
+- Completed: logs redacted (home and temp paths); evidence README; RUNBOOK §6d paragraph on a trial prefix; CLAUDE.md status block; #566's body rewritten as the trial; the province publish filed as #577 (track:habitat-map, track:wedzin-webmap)
+- Next: /code-check branch, archive, PR
