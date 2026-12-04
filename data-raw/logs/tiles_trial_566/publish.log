@@ -1,0 +1,25 @@
+2026-12-04T00:44:26Z PUBLISH ~/Projects/data/link_tiles_trial_566 -> s3://fresh-bc/habitat-trial/fwa/v1
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ <tmp>/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ <tmp>/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+2026-12-04T00:44:27Z checks: 0 keys listed, 9 of 9 files new, 0 of 4 per-group parts and 0 of 1 tiles unchanged in 1.4 s
+2026-12-04T00:44:32Z put 9 new files, 7 parts, 4 of 4 per-group parts, 1 of 1 tiles, the dependency map (8 at once) in 4.9 s
+2026-12-04T00:44:32Z versions recorded for 7 parts, 4 per-group parts and 1 tiles in 0.0 s
+2026-12-04T00:44:33Z put manifest.json in 0.5 s
+2026-12-04T00:44:35Z 0 stale keys deleted in 1.7 s
+2026-12-04T00:44:36Z read back in 1.2 s
+2026-12-04T00:44:36Z published 7 parts, 4 per-group parts and 1 tiles; 0 stale keys deleted; 0.2 min in all
+exit 0
