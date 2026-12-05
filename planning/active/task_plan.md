@@ -74,10 +74,10 @@ Decisions 1 to 7 above, as answered.
 - [x] Add the bundle variant to `data-raw/habitat_variants_build.R` (`equals_bundle=<bundle>`, no column, set or
       dims; every species with that bundle's thresholds, rules, method table and discharge) and its score path,
       with a test on a two-group fixture or a dry run; `data-raw/habitat_score/README.md` documents it
-- [ ] Check on PARS and BULK (between them BT, GR, CH, CO, ST): classify the new `default_tuned` as a bundle variant
+- [x] Check on PARS and BULK (between them BT, GR, CH, CO, ST): classify the new `default_tuned` as a bundle variant
       on `default`'s segmentation, rearing and spawning km per species against `default`, every difference traced
       to a filled row; `habitat_validate.R` on the same builds
-- [ ] Link's size-matched use rate beside the table's pick for each filled MAD floor (the check the owner kept),
+- [x] Link's size-matched use rate beside the table's pick for each filled MAD floor (the check the owner kept),
       from `habitat_variants_score.R` on the held-out roles of #331 (`wsg_roles_331.csv`), into
       `research/habitat_thresholds.md`; done before the ladders retire
 - [x] Retire the per-threshold ladders in `data-raw/habitat_variants_build.R` and `_score.R` (ladder rows and the
@@ -86,7 +86,7 @@ Decisions 1 to 7 above, as answered.
 - [x] `data-raw/habitat_validate.R`, `habitat_validate_inputs.R` and `habitat_variants_score.R` read knowledge's
       published absences by URL at the pinned version in place of `LNK_KNOWLEDGE_DIR`, or say why a file has no
       published copy
-- [ ] Rewrite `research/habitat_thresholds.md` as the state now: the values come from knowledge's table at the
+- [x] Rewrite `research/habitat_thresholds.md` as the state now: the values come from knowledge's table at the
       pinned version, per row `holds_196`, the discharge and network they were tuned on (decisions 3, 6), the
       near-river scope (decision 7), the shared tokens, which link calibrations retired; `research/README.md` row
 - [ ] Draft the knowledge issue that takes over #343 and #322 (RB, KO and WCT, and GR spawning, tuned in a later

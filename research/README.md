@@ -38,7 +38,7 @@ renamed.
 
 | File | Covers |
 |---|---|
-| [`habitat_thresholds.md`](habitat_thresholds.md) | CH and BT gradient and channel-width thresholds: observation evidence, literature, FISS sites, biases, and the `default_tuned` values; its "Moved topics" table says where each older section went |
+| [`habitat_thresholds.md`](habitat_thresholds.md) | What `default_tuned` reads from knowledge's published thresholds table, what each filled row changes, link's use rate beside the picks; and the observation, literature and FISS evidence behind `default`'s CH and BT gradient and width values; its "Moved topics" table says where each older section went |
 | [`habitat_scoring.md`](habitat_scoring.md) | How a threshold change is scored on one shared segmentation: the two pre-registered floors, step 5's results |
 | [`habitat_discharge.md`](habitat_discharge.md) | The MAD (discharge) ranges in force for BT, GR, KO and RB, `default`'s width-converted minima, and MAD on wet's discharge |
 | [`habitat_discharge_scoring.md`](habitat_discharge_scoring.md) | How the MAD ranges were scored: candidates, method, literature, FISS sites, results |
