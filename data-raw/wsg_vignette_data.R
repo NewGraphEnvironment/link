@@ -24,6 +24,17 @@
 #                      (lnk_compare_mapping_code vs the local bcfp snapshot)
 #   <stub>_overlap.rds km of the grayling network, of the bull-trout network,
 #                      and of grayling network no bull-trout segment overlaps
+#   <stub>_tuned.gpkg  bull trout under `default` and `default_tuned` in one
+#                      sub-basin (`tuned_basin`): layers basin (its outline),
+#                      streams (each segment's spawning and rearing flag under
+#                      both bundles), waterbodies
+#   <stub>_tuned.rds   bull-trout spawning and rearing km under both bundles,
+#                      for the group and the sub-basin, with the build they
+#                      came from
+#
+# The `default` / `default_tuned` comparison reads one build that classified
+# both bundles on ONE segmentation (data-raw/habitat_variants_build.R, a
+# bundle variant: `tuned_schemas` below), so its segments match one to one.
 #
 # Each config keeps its own segments (link#390): the two schemas break streams
 # at different places once their configs differ, so nothing joins them on
@@ -128,6 +139,91 @@ saveRDS(accessible, file.path(out_dir, paste0(stub, "_accessible.rds")))
 message("[wsg_vignette_data] accessible km (link|bcfp|diff%): ",
         paste(sprintf("%s %.1f|%.1f|%+.2f", accessible$metric, accessible$link_km,
                       accessible$bcfp_km, accessible$diff_pct), collapse = "  "))
+
+# --- bull trout under default and default_tuned, one segmentation ----------
+# The variants build of link#480 (data-raw/logs/default_tuned_480/): `default`'s
+# base and `default_tuned` classified on its segments. The schemas are scratch;
+# the rds records the build (link sha, schemas) so the cache says where it
+# came from.
+tuned_schemas <- c(default = "score480_default", default_tuned = "score480_default_tuned")
+tuned_basin   <- c(name = "Table River", wscode = "200.948755.936902.444931")
+sp_tuned      <- "bt"
+
+prov <- do.call(rbind, lapply(names(tuned_schemas), function(cf) {
+  x <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT config_name, link_sha, link_version, date_end
+       FROM %s.log WHERE watershed_group_code = %s AND date_end IS NOT NULL
+      ORDER BY date_start DESC LIMIT 1", tuned_schemas[[cf]], DBI::dbQuoteLiteral(conn, aoi)))
+  stopifnot(nrow(x) == 1L, identical(x$config_name, cf))
+  cbind(schema = tuned_schemas[[cf]], x)
+}))
+# one segmentation: the variant's streams are the base's, segment for segment
+n_seg <- vapply(tuned_schemas, function(sc) DBI::dbGetQuery(conn, sprintf(
+  "SELECT count(*)::int n FROM %s.streams WHERE watershed_group_code = %s",
+  sc, DBI::dbQuoteLiteral(conn, aoi)))$n, integer(1))
+stopifnot(length(unique(n_seg)) == 1L)
+
+q_tuned <- sprintf(
+  "SELECT s.id_segment, s.wscode_ltree <@ %3$s::ltree AS in_basin, s.length_metre,
+          a.spawning AS spawn_default, a.rearing AS rear_default,
+          b.spawning AS spawn_tuned,   b.rearing AS rear_tuned, s.geom
+     FROM %1$s.streams s
+     JOIN %1$s.streams_habitat_%4$s a USING (id_segment, watershed_group_code)
+     JOIN %2$s.streams_habitat_%4$s b USING (id_segment, watershed_group_code)
+     JOIN %2$s.streams t USING (id_segment, watershed_group_code)
+    WHERE s.watershed_group_code = %5$s
+      AND t.blue_line_key = s.blue_line_key
+      AND t.downstream_route_measure = s.downstream_route_measure",
+  tuned_schemas[["default"]], tuned_schemas[["default_tuned"]],
+  DBI::dbQuoteLiteral(conn, tuned_basin[["wscode"]]), sp_tuned,
+  DBI::dbQuoteLiteral(conn, aoi))
+tuned <- sf::st_read(conn, query = q_tuned, quiet = TRUE)
+stopifnot(nrow(tuned) == n_seg[[1]])
+km_of <- function(x) {
+  data.frame(
+    spawning_default = sum(x$length_metre[x$spawn_default]) / 1000,
+    spawning_tuned   = sum(x$length_metre[x$spawn_tuned]) / 1000,
+    rearing_default  = sum(x$length_metre[x$rear_default]) / 1000,
+    rearing_tuned    = sum(x$length_metre[x$rear_tuned]) / 1000)
+}
+tuned_km <- rbind(cbind(area = aoi, km_of(tuned)),
+                  cbind(area = tuned_basin[["name"]], km_of(tuned[tuned$in_basin, ])))
+saveRDS(list(km = tuned_km, species = toupper(sp_tuned), basin = tuned_basin,
+             builds = prov),
+        file.path(out_dir, paste0(stub, "_tuned.rds")))
+message("[wsg_vignette_data] ", toupper(sp_tuned), " km default | default_tuned: ",
+        paste(sprintf("%s spawning %.1f|%.1f, rearing %.1f|%.1f", tuned_km$area,
+                      tuned_km$spawning_default, tuned_km$spawning_tuned,
+                      tuned_km$rearing_default, tuned_km$rearing_tuned), collapse = "; "))
+
+basin_streams <- tuned[tuned$in_basin, c("id_segment", "spawn_default", "rear_default",
+                                         "spawn_tuned", "rear_tuned")]
+basin_streams <- sf::st_zm(basin_streams, drop = TRUE)
+basin_streams <- sf::st_simplify(basin_streams, dTolerance = 5, preserveTopology = FALSE)
+basin_streams <- basin_streams[!sf::st_is_empty(basin_streams), ]
+basin <- sf::st_read(conn, query = sprintf(
+  "SELECT %s::text AS name, ST_Union(geom) AS geom
+     FROM whse_basemapping.fwa_watersheds_poly
+    WHERE watershed_group_code = %s AND wscode_ltree <@ %s::ltree",
+  DBI::dbQuoteLiteral(conn, tuned_basin[["name"]]), DBI::dbQuoteLiteral(conn, aoi),
+  DBI::dbQuoteLiteral(conn, tuned_basin[["wscode"]])), quiet = TRUE)
+basin <- sf::st_simplify(sf::st_zm(basin, drop = TRUE), dTolerance = 20)
+basin_wb <- sf::st_read(conn, query = sprintf(
+  "SELECT w.geom FROM whse_basemapping.fwa_lakes_poly w
+    WHERE w.watershed_group_code = %1$s AND w.wscode_ltree <@ %2$s::ltree
+   UNION ALL
+   SELECT w.geom FROM whse_basemapping.fwa_rivers_poly w
+    WHERE w.watershed_group_code = %1$s AND w.wscode_ltree <@ %2$s::ltree",
+  DBI::dbQuoteLiteral(conn, aoi), DBI::dbQuoteLiteral(conn, tuned_basin[["wscode"]])),
+  quiet = TRUE)
+tuned_gpkg <- file.path(out_dir, paste0(stub, "_tuned.gpkg"))
+if (file.exists(tuned_gpkg)) unlink(tuned_gpkg)
+sf::st_write(basin, tuned_gpkg, layer = "basin", quiet = TRUE)
+sf::st_write(basin_streams, tuned_gpkg, layer = "streams", quiet = TRUE, append = TRUE)
+if (nrow(basin_wb) > 0L) {
+  sf::st_write(sf::st_zm(basin_wb, drop = TRUE), tuned_gpkg, layer = "waterbodies",
+               quiet = TRUE, append = TRUE)
+}
 
 # --- spatial layers -----------------------------------------------------------
 aoi_lit <- DBI::dbQuoteLiteral(conn, aoi)

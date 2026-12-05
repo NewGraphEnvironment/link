@@ -89,7 +89,7 @@ Decisions 1 to 7 above, as answered.
 - [x] Rewrite `research/habitat_thresholds.md` as the state now: the values come from knowledge's table at the
       pinned version, per row `holds_196`, the discharge and network they were tuned on (decisions 3, 6), the
       near-river scope (decision 7), the shared tokens, which link calibrations retired; `research/README.md` row
-- [ ] Draft the knowledge issue that takes over #343 and #322 (RB, KO and WCT, and GR spawning, tuned in a later
+- [x] Draft the knowledge issue that takes over #343 and #322 (RB, KO and WCT, and GR spawning, tuned in a later
       run) into `findings.md`; file the two knowledge issues the owner asked for (decision 3: tune on wet's
       discharge on the minimal network; decision 6: tune on the full network), after searching knowledge for
       existing ones
@@ -147,20 +147,20 @@ Decisions 1 to 7 above, as answered.
 
 ## Phase 3: Batch 19: the PARS vignette from each config's own geometry (#390, #342)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 480 480-backlog-move-12-thresholds-from-knowledg --batch 19`;
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 480 480-backlog-move-12-thresholds-from-knowledg --batch 19`;
       on a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under
       `## Open decisions` and stop
-- [ ] `data-raw/wsg_vignette_data.R` reads the grayling layer's geometry from `fresh_default.streams` and keeps
+- [x] `data-raw/wsg_vignette_data.R` reads the grayling layer's geometry from `fresh_default.streams` and keeps
       each config's tokens on its own segments; any cross-config comparison joins on measure overlap per
       `blue_line_key` as `data-raw/habitat_diff_segments.R` does; the segmentation guard goes once nothing joins
       on `id_segment`; the vignette's `n_gronly` count and caption, and `data-raw/readme_figure.R` (which reads
       `layer = "streams"`), move to the split layers, the count from a measure-overlap join cached in `data-raw/`
-- [ ] Classify PARS under `default` and Phase 1's `default_tuned` on one segmentation (the bundle variant), the
+- [x] Classify PARS under `default` and Phase 1's `default_tuned` on one segmentation (the bundle variant), the
       species per decision 9 at the stage that moves most; pick the sub-basin where it reads on a map
-- [ ] The vignette section: the threshold rows that changed (from knowledge's table at the pinned version), maps of
+- [x] The vignette section: the threshold rows that changed (from knowledge's table at the pinned version), maps of
       the sub-basin side by side, the km difference; data cached through `data-raw/` with a `stopifnot()` on
       every number the prose quotes; no issue numbers in the vignette
-- [ ] `data-raw/readme_figure.R` draws the README figure from that cache (two configs side by side), checked at
+- [x] `data-raw/readme_figure.R` draws the README figure from that cache (two configs side by side), checked at
       its published width; the README caption says what it shows
 - [ ] Render the article before and after, diff its text and attributes; install the branch before
       `pkgdown::build_article()`; NEWS bullet; `/code-check`; commit with these ticks
