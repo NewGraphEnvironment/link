@@ -155,3 +155,18 @@ mandate; the merge stays with me.
 - 19:46 MST: the `default` build ended `exit=1` with only BONP missing; BONP re-modelled under the run uid in 3.1 min
   on a quiet database (`../link-480-p2/bonp_remodel.log`); the whole-run `--recompute-only` is running
   (`../link-480-p2/recompute_default.log`, last line `exit=<n>`). Step 2 (seed, then the two builds) follows it.
+
+### Batch 18 builds 2 and 3 (2026-12-04 night to 2026-12-05, MST)
+
+- `default` build recomputed clean (`../link-480-p2/recompute_default.log`).
+- Seeding: `barriers_seed.R` loaded the 50 line-rule groups into `zz480_default_tuned` (7 min with the export) and
+  `fresh_default_mad` (4 min), 2,079,471 barrier rows each, the source's count; fixed on its first real run
+  (tokens read by name; local fwapg, since `~/.Renviron` points PG* at another host) (`d086384c`). Build 2's
+  decisions block read "line rule: no groups added".
+- Build 2 (`default_tuned`, run uid `20261205_031541-40457cd1`): 9 of 19 groups passed the 30 min statement bound
+  in the discharge fill's UPDATE (alone, CPU-bound: a per-row lateral plan), so the other 10 failed their
+  recompute post-condition. Fixed in `.lnk_discharge_join()` (`0c539e27`): same values on BULK, LNIC 6.4 s.
+  `../link-480-p2` moved to `0c539e27`; the nine re-modelling under the run uid, then `--recompute-only`
+  (`~/Projects/repo/link-480-recover_tuned.sh`, logs `../link-480-recompute_tuned.log`).
+- Next: build 3 (`default_mad` into `fresh_default_mad`, same flags), then `data-raw/logs/default_mad_389/km.R`,
+  the log checks, README, research section.
