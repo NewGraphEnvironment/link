@@ -2249,8 +2249,9 @@ next dispatch.**
   `bcfishpass` does not.** `default`'s are its own channel-width minima converted
   to discharge (#307: spawning 2 m → 0.041, GR 4 m → 0.20, rearing 1.5 m → 0.021
   m³/s, the median `mad_m3s` at that modelled width,
-  `data-raw/query_width_mad_equivalent.R`); `default_tuned`'s come from knowledge's published
-  thresholds table since #480 (BT rearing 0.35; link's own #302 calibration retired). Under fresh < 0.37.0 a rear range also gated the
+  `data-raw/query_width_mad_equivalent.R`); `default_tuned` carries the same since #480, but
+  for BT rearing, whose 0.35 comes from knowledge's published thresholds table (link's own
+  #302 calibration retired). Under fresh < 0.37.0 a rear range also gated the
   `lake_rearing` / `wetland_rearing` buckets, so they shrank under `mad`. That was
   an artifact of sizing a polygon by the line through it, and fresh#240 removed it
   (link pins fresh v0.39.0 from #311). Since #310 `default`'s buckets keep
@@ -2539,9 +2540,10 @@ was only a speed knob.
 **Several bundles on the same groups: build the line-rule groups once and seed the rest
 (link#480).** The line-rule groups a closure adds often cost more than the closure itself
 (link#480's five focal groups: a closure of 19, 80 group-minutes, beside 50 added groups at 174, at the last provincial run; `data-raw/logs/default_mad_389/group_minutes.csv`).
-When several bundles are built on the same groups, and they resolve to the same `cut` and `acc`
-tokens (`lnk_vocabulary_resolve()`), those groups' barrier and override rows are the same in every
-build. So build them once, under the first bundle, and load their rows into every other bundle's
+When several bundles are built on the same groups, resolve to the same `cut` and `acc` tokens
+(`lnk_vocabulary_resolve()`) and read the same inputs to those rows (the tokens do not cover the
+barrier rules, field assessments, correction files or record files), those groups' barrier and
+override rows are the same in every build. So build them once, under the first bundle, and load their rows into every other bundle's
 schema before its run:
 
 ```bash
@@ -2551,9 +2553,12 @@ Rscript data-raw/barriers_seed.R --from=default:zz480_default \
   --targets=<the closure groups> --root=<a scratch directory>
 ```
 
-It refuses when the two bundles resolve to another `cut` or `acc` token, or when a source group's
-newest finished build is not the source bundle at those tokens. It exports the groups once into
-`--root` (`lnk_scenario_export()`, reused by a later call whose manifest names them) and loads, per
+It refuses, before writing anything, when the two bundles resolve to another `cut` or `acc` token,
+model other species, read another override file (bar the habitat thresholds and method table) or
+another pipeline key (bar the schema and the discharge source and fill); when a source group's
+newest finished build is not the source bundle as it is now (its tokens, config and `config_hash`);
+and when `--root` holds another build of a group. It exports the groups once into `--root`
+(`lnk_scenario_export()`, reused by a later call whose manifest names them and those builds) and loads, per
 target, the dependencies `lnk_downstream_files()` lists through `lnk_downstream_load()`, which
 records each load in `<schema>.log_downstream_load`: the path a one-group machine uses (§6d, "What
 a one-group run reads from the export"), so the root can as well be the published bucket or one a

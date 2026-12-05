@@ -10,8 +10,9 @@
 # at the last provincial run: data-raw/logs/default_mad_389/group_minutes.csv).
 # When several bundles are built on the same groups, the barrier rows are the
 # same in every build whose bundles share the `cut` and `acc` tokens (the
-# vocabulary keys a network on those two, research/output_vocabulary.md), so
-# the line-rule groups need building once: this loads their rows into the
+# vocabulary keys a network on those two, research/output_vocabulary.md) and
+# read the same inputs to those rows (below), so the line-rule groups need
+# building once: this loads their rows into the
 # other bundles' schemas, after which the run finds them held and adds none.
 #
 # It uses the export path a one-group machine uses (RUNBOOK §6d, "What a
@@ -22,8 +23,11 @@
 # well be the published bucket, or one a cloud host reads.
 #
 # Refuses before writing anything when the two bundles resolve to another
-# `cut` or `acc` token, or when a source group's newest finished build carries
-# other tokens than the source bundle resolves to now.
+# `cut` or `acc` token, model other species, read another override file (bar
+# the habitat thresholds and method table) or another pipeline key (bar the
+# schema and the discharge source and fill); when a source group's newest
+# finished build is not the source bundle as it is now (tokens, config name,
+# config_hash); and when --root holds other builds of a group than that one.
 #
 # Usage:
 #   Rscript data-raw/barriers_seed.R \

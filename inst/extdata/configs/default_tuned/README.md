@@ -19,7 +19,7 @@ knowledge publishes a table of tuned rules, one row per rule component, with a s
 | Species, stage | Filled | Kept at `default`'s |
 |---|---|---|
 | BT rearing | MAD floor 0.35 m³/s, gradient 0.1049, no near-river pair | |
-| BT spawning | width 2 m, near-river pair 1 m³/s within 500 m | gradient 0.0549 (the published 0.25 is to be refit) |
+| BT spawning | width 2 m, near-river pair 1 m³/s within 500 m | gradient 0.0549 (the published 0.25 is to be refit); MAD floor 0.041 m³/s (the rule was fitted on width) |
 | CH rearing | MAD floor 0.75 m³/s, gradient 0.09, near-river pair 3 m³/s within 1,000 m | |
 | CO rearing | MAD floor 0.1 m³/s, gradient 0.0549, near-river pair 3 m³/s within 2,000 m | |
 | GR rearing | width 1.5 m, gradient 0.0549, no near-river pair | MAD floor 0.021 m³/s (the rule was fitted on width) |

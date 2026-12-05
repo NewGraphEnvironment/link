@@ -1781,7 +1781,7 @@ print_decisions() {
     printf '%s\n' "$LINE_ADDED_ROWS" | while IFS=$'\t' read -r w by hi; do
       echo "    $w (read by $by) -> $(line_added_host "$hi")"
     done
-    echo "    (held by another build at this bundle's cut and acc tokens? data-raw/barriers_seed.R loads their rows into $SCHEMA instead; RUNBOOK §8c, link#480)"
+    echo "    (held by another bundle's build with the same barrier inputs? data-raw/barriers_seed.R loads their rows into $SCHEMA instead; RUNBOOK §8c, link#480)"
   elif [ -n "$1" ] && [ -s "$1" ]; then
     echo "  line rule:    no groups added (every group the closure groups' line rule names is in the run or held in $SCHEMA)"
   fi
