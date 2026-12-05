@@ -92,7 +92,9 @@ labelled with is the one its method table puts every scored group on; a table sp
 them stops the score. A flag whose scored groups hold `user_habitat_classification`
 reaches for the species is skipped and written to `model_skipped.csv`, since those
 reaches would sit in the core. The inputs for #480 are `variants_480.csv` and
-`wsg_roles_480.csv`: `default` against `default_tuned` on #331's nine BT groups, plus
+`wsg_roles_480.csv`: `default` against `default_tuned`, and against `default_mad` (every
+group on `mad` at `default`'s thresholds, which parts the model switch from the filled
+rows), on #331's nine BT groups, plus
 PARS for GR and BULK and MORR for CH, CO and ST. Its BT rows keep #331's roles; the rows
 it adds are `in_sample`: knowledge's table does not say which groups its tuning held out.
 
