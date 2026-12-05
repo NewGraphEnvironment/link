@@ -180,3 +180,18 @@ test_that("the variants drivers take no default variants file and refuse a ladde
                  info = nm)
   }
 })
+
+test_that("barriers_seed.R refuses before any database (link#480)", {
+  # A group the next run models cannot also be seeded.
+  r <- run_r_driver("barriers_seed.R", c("--from=default:a", "--to=default_tuned:b",
+                                          "--groups=AAAA,BBBB", "--targets=BBBB",
+                                          "--root=x"))
+  expect_true(r$status != 0L)
+  expect_match(r$out, "cannot be seeded: BBBB", fixed = TRUE)
+  # Bundles at another cut token hold other barrier rows.
+  r <- run_r_driver("barriers_seed.R", c("--from=default:a", "--to=bcfishpass:b",
+                                          "--groups=AAAA", "--targets=BBBB",
+                                          "--root=x"))
+  expect_true(r$status != 0L)
+  expect_match(r$out, "their barrier rows differ", fixed = TRUE)
+})

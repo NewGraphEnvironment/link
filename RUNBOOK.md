@@ -2523,6 +2523,33 @@ reason, NECL's check passes and BELA's is recorded (`data-raw/logs/closure_line_
 0.93.0, then, the closure decides whether the recompute's post-condition passes; before it, it
 was only a speed knob.
 
+**Several bundles on the same groups: build the line-rule groups once and seed the rest
+(link#480).** The line-rule groups a closure adds often cost more than the closure itself
+(link#480's five focal groups: a closure of 19, 80 group-minutes, beside 50 added groups at 174).
+When several bundles are built on the same groups, and they resolve to the same `cut` and `acc`
+tokens (`lnk_vocabulary_resolve()`), those groups' barrier and override rows are the same in every
+build. So build them once, under the first bundle, and load their rows into every other bundle's
+schema before its run:
+
+```bash
+Rscript data-raw/barriers_seed.R --from=default:zz480_default \
+  --to=default_tuned:zz480_default_tuned \
+  --groups=<the wsg column of the first run's <TS>_line_added.tsv> \
+  --targets=<the closure groups> --root=<a scratch directory>
+```
+
+It refuses when the two bundles resolve to another `cut` or `acc` token, or when a source group's
+newest finished build is not the source bundle at those tokens. It exports the groups once into
+`--root` (`lnk_scenario_export()`, reused by a later call whose manifest names them) and loads, per
+target, the dependencies `lnk_downstream_files()` lists through `lnk_downstream_load()`, which
+records each load in `<schema>.log_downstream_load`: the path a one-group machine uses (§6d, "What
+a one-group run reads from the export"), so the root can as well be the published bucket or one a
+cloud host reads. The next run's decisions block then reads `line rule: no groups added (... held
+in <schema>)`, and its downstream post-condition passes on the seeded rows. It connects to the
+local fwapg, as `wsg_run_one.R` does. On link#480 each seed took 4 to 7 minutes (the first
+includes the export) and gave the target schema 2,079,471 barrier rows over 50 groups, the
+source's count for them (`data-raw/logs/default_mad_389/`).
+
 `lnk_pipeline_run()` computes accessibility from the **already-persisted**
 barriers of the WSGs downstream. Model a WSG before them and the access query
 finds no downstream dams, marks dammed-off segments accessible, and **exits 0** —
