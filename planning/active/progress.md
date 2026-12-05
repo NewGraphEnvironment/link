@@ -170,3 +170,18 @@ mandate; the merge stays with me.
   (`~/Projects/repo/link-480-recover_tuned.sh`, logs `../link-480-recompute_tuned.log`).
 - Next: build 3 (`default_mad` into `fresh_default_mad`, same flags), then `data-raw/logs/default_mad_389/km.R`,
   the log checks, README, research section.
+
+### Phase 2 done; /code-check branch under way (2026-12-05, MST)
+
+- Build 2 recovered (nine groups re-modelled at `0c539e27`, recompute clean); build 3 (`default_mad`, run uid
+  `20261205_105224-7f6943fc`) clean in 95 min, no line-rule group added. km and write-up committed
+  (`74dff9b8`; `data-raw/logs/default_mad_389/`, research/habitat_discharge_models.md last section).
+- Full suite at `0e89815a`: 7,867 expectations, 0 failures, 10 skips. Lint: the branch's new lints fixed bar
+  49 indentation lints in SQL strings (main carries 385) and 2 false object_usage on a new internal.
+- Article built with pkgdown against the branch installed in a scratch library; render diff checked.
+- `/code-check branch`: base `origin/main` at `b424bbdf`; review worktree
+  `/private/tmp/claude-501/s/631579208508/scratchpad/review480`, inputs in `.../ck480/`.
+  Round 1 (code `review-round1.md`, prose `review-round1b.md`): 3 + 8 findings, all fixed in `71887be0`
+  (seed script checks every input to its rows and the root's run ids; prose and sources). Round 2 running
+  into `review-round2.md` (spawned 13:13 UTC). Then round 3 at least; then 4b's verdict, `/planning-archive`,
+  `/gh-pr-push`. PR body: no vocabulary row, so no `Bump:` line is required by tokens; NEWS carries the release.
