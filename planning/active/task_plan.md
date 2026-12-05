@@ -176,7 +176,7 @@ Decisions 1 to 7 above, as answered.
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`): 4 rounds, 5 reviewers, ended on an enumeration (`review-verdict.md`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
