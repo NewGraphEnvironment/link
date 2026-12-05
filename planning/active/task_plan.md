@@ -127,19 +127,19 @@ Decisions 1 to 7 above, as answered.
       the pre-run gate overridden with `--pretest-note` naming a five-group proof, in each schema the run writes,
       each created first (`CREATE SCHEMA`); scratch schemas named `zz480_*`, which the gate never takes as an
       ancestor
-- [ ] Build per decision 10: the five groups and their line-rule groups into `fresh_default_mad`
+- [x] Build per decision 10: the five groups and their line-rule groups into `fresh_default_mad`
       (`study_area_run.sh --config=default_mad`), then (a) `default` and Phase 1's `default_tuned` the same way
       into `zz480_default` and `zz480_default_tuned`, or (b) both classified as bundle variants on
       `fresh_default_mad`'s segmentation; group-minutes scaled by `host_speeds.tsv`; stop and write under
       `## Open decisions` if a bundle's closure passes 240 group-minutes. If Phase 1 is still waiting on its
       decisions, compare against `default` alone and say so
-- [ ] The log reads `config_name = default_mad`, `discharge_source = wet`, `discharge_fill = true` and the coverage
+- [x] The log reads `config_name = default_mad`, `discharge_source = wet`, `discharge_fill = true` and the coverage
       counts for each group; under wet, close to no MAD line without flow
 - [x] Control: `lnk_preflight_discharge(lnk_config("<scratch bundle path>"), BULK)` on an uncommitted copy of
       `default_mad` with `discharge_source: fwapg` reports its MAD lines without flow (fwapg has none outside the
       Fraser, Peace and Columbia), proving the report fires (`study_area_run.sh` takes only a named config);
       nothing persists
-- [ ] Rearing and spawning km per species for the five groups, `default_mad` against `default` and
+- [x] Rearing and spawning km per species for the five groups, `default_mad` against `default` and
       `default_tuned`, into `data-raw/logs/default_mad_389/` with a README; a section in
       `research/habitat_discharge_models.md`
 - [ ] NEWS bullet; the RUNBOOK §7 line for the coverage columns and `default_mad`; tests, lint, `/code-check`;
