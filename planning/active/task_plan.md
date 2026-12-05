@@ -29,6 +29,8 @@ No plan gate in this pane: the session was dispatched by a running coordinator (
 
 ## The report
 
+*The report as the owner read it at the go (2026-12-04), with the owner's answers applied.* Where it differs from `planning/backlog.md` or the live bodies of #582 to #585, those are current: move 12 merged (PR #586) before the code-check rounds, which corrected batch 43's reach (`default_tuned`'s own thresholds copy, `default_mad`), dropped the in-flight text, and left move 34's pin to its gate (see "Decided at the gate" and `review-round1.md` to `review-round4.md`).
+
 ### Proposed closures
 
 None. No open issue's premise is disproved, superseded or of no consequence on today's read. The four new issues each have work left; #132's blocker is gone, so it joins a batch.
@@ -43,9 +45,9 @@ None. No open issue's premise is disproved, superseded or of no consequence on t
   - **Gate (for the move's own plan):** the owner's yes to the two values (`rear_gradient_max` 0.0349 to 0.0549, `spawn_channel_width_min` 4 to 3; the other four GR values stay); the evidence cited at the knowledge repository's merged commit, not the branch commit the issue names (the knowledge repository's grayling baseline issue closed 2026-12-04); whether `spawn_mad_min`, converted from the old 4 m width (#307), is reconverted from 3 m by `data-raw/query_width_mad_equivalent.R` or kept as #580's placeholder (reconverted, `research/habitat_discharge.md` changes too). The FISS workbook read is not waited on (decision 5, answered at this pass's go).
   - `default_tuned` overrides the whole thresholds file, so the values reach `default`, `default_minimal` and `default_parent` (and `default_mad`, which move 12's branch adds with no thresholds file of its own, once it merges); `config_hash` moves for every `default`-family bundle, `default_tuned` included, since it hashes each `config.yaml` on the extends chain and `default`'s holds the thresholds file's checksum. No output token moves (habitat thresholds are in no token spec).
 
-**Move 34, `#9002`: known habitat in classify and connect, at fresh 0.60.1** (2 issues). Model `opus` (multi-file code with real design choices: a config key, a gate rule, a fresh internal replaced). Lane E. Waits on move 33 (both edit `inst/extdata/configs/default/config.yaml`).
+**Move 34, `#9002`: known habitat in classify and connect, at a new fresh pin** (2 issues). Model `opus` (multi-file code with real design choices: a config key, a gate rule, a fresh internal replaced). Lane E. Waits on move 33 (both edit `inst/extdata/configs/default/config.yaml`).
 
-- **Batch 44. Known habitat in classify and connect, at fresh 0.60.1:** #573, #132.
+- **Batch 44. Known habitat in classify and connect, at a new fresh pin:** #573, #132.
   - **Why here:** one fresh pin and one pre-run gate pay for both, and both hand the bundle's known habitat (`user_habitat_classification`) to fresh. fresh v0.59.0 shipped the overlay's `range_mode` (#573) and the exported `frs_habitat_connect(known =)` (#132's shipped shape); v0.60.0 gives the tables fresh writes a unique key, and v0.60.1, the latest at this pass, adds a fresh test pinning the four internals link calls.
   - **Touches:** `DESCRIPTION`, `R/lnk_pipeline_classify.R`, `R/lnk_pipeline_connect.R`, `R/lnk_habitat_gate.R`, `R/lnk_preflight_fresh.R`, `R/lnk_config.R` (the setting's allowed values, checked at load), `tests/testthat/test-lnk_config.R`, `inst/extdata/configs/dictionary_parameters_fresh.csv` (its `cluster_*` rows cite the connect call), `inst/extdata/configs/README.md` (rendered from the dictionaries), `data-raw/pretest_inputs.csv` (fresh's reach at the new pin), `tests/testthat/test-lnk_pipeline_classify.R`, `tests/testthat/test-lnk_pipeline_connect.R`, `tests/testthat/test-lnk_habitat_gate.R`, `tests/testthat/test-lnk_preflight_fresh.R`, `inst/extdata/configs/bcfishpass/config.yaml`, `inst/extdata/configs/default/config.yaml`, `RUNBOOK.md`, a new `data-raw/logs/known_habitat_573/`.
   - **Gate (for the move's own plan):** the pin (0.60.1 once link's working tables are shown to hold no duplicate key, else 0.59.0); each bundle's `range_mode` (`"contain"` when absent, so no bundle moves unasked); which bundles pass known spawning to connect (`bcfishpass` for parity; `default` is the owner's call, since it moves output). `.frs_run_connectivity` leaves `.lnk_fresh_required_internal_formals()`. The range rule reaches the gate through `.lnk_habitat_gate_overlay(cfg, loaded)`, so no caller of `lnk_habitat_gate()` changes.
@@ -67,7 +69,7 @@ The `## Order` table's `headless` cell: `—` for batches 43 and 44 (each has a 
 ### Ranked top three
 
 1. **Move 33** (grayling's `default`): ready, small, and the provincial runs should read it (decision 1). Move 12 (#480), the file's next move before this pass, is already in flight.
-2. **Move 34** (known habitat at fresh 0.60.1): the pin move 17 would run at, and the first measure of what known spawning in connect and a range rule recover against bcfishpass (MORR ST rearing, BABL sockeye spawning).
+2. **Move 34** (known habitat at a new fresh pin): the pin move 17 would run at, and the first measure of what known spawning in connect and a range rule recover against bcfishpass (MORR ST rearing, BABL sockeye spawning).
 3. **Move 35** (the flake and the research file): free now in its own lane, and move 29 waits on it.
 
 No recurrence promotes anything: #575 flaked once, and no failure an open issue names was seen again.
@@ -109,13 +111,13 @@ Body:
 > |---|---|
 > | #580 | Grayling: adopt a proposed default from the evidence (rearing gradient 5.49 %, spawning width 3 m) |
 
-**Title:** `Backlog move 34: Known habitat in classify and connect, at fresh 0.60.1`, label `umbrella`
+**Title:** `Backlog move 34: Known habitat in classify and connect, at a new fresh pin`, label `umbrella`
 
 > **If we do it:** link passes the bundle's known habitat to fresh as fresh v0.59.0 now allows, in the overlay's range rule and in the connectivity step, so we learn what the Babine sockeye known spawning and the Morice steelhead rearing against bcfishpass recover, and the provincial runs read the fresh it pins. **If we never do:** both keep exact containment and fresh's internal connectivity call, and segments a fraction of a metre off a known range, or known spawning that bcfishpass reads as a rearing trigger, are never credited.
 >
 > Backlog move 34 in `planning/backlog.md`. Run `/planning-init <this issue>`: one phase per batch, one PR. When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 34.
 >
-> ## Batch 44: Known habitat in classify and connect, at fresh 0.60.1
+> ## Batch 44: Known habitat in classify and connect, at a new fresh pin
 >
 > **Why here:** one fresh pin and one pre-run gate pay for both, and both hand the bundle's `user_habitat_classification` to fresh. fresh v0.59.0 shipped the overlay's `range_mode` and the exported `frs_habitat_connect(known =)`; v0.60.0 gives the tables fresh writes a unique key, and v0.60.1, the latest at this pass, adds a fresh test pinning the four internals link calls.
 > **Touches:** `DESCRIPTION`, `R/lnk_pipeline_classify.R`, `R/lnk_pipeline_connect.R`, `R/lnk_habitat_gate.R`, `R/lnk_preflight_fresh.R`, `R/lnk_config.R`, `tests/testthat/test-lnk_config.R`, `inst/extdata/configs/dictionary_parameters_fresh.csv`, `inst/extdata/configs/README.md`, `data-raw/pretest_inputs.csv`, `tests/testthat/test-lnk_pipeline_classify.R`, `tests/testthat/test-lnk_pipeline_connect.R`, `tests/testthat/test-lnk_habitat_gate.R`, `tests/testthat/test-lnk_preflight_fresh.R`, `inst/extdata/configs/bcfishpass/config.yaml`, `inst/extdata/configs/default/config.yaml`, `RUNBOOK.md`, a new `data-raw/logs/known_habitat_573/`
