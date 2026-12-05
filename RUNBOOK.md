@@ -2316,6 +2316,19 @@ next dispatch.**
     source differs from its `cfg` where `cfg` reads discharge (a warning, because the
     MAD producer measures wet at observations on `cw` builds through the validator),
     and the export's manifest names the source per WSG.
+  - **How much of a group's flow is missing (link#387, #480).** At run open each group's
+    row records `discharge_lines` (distinct FWA lines, the stream edge types, in a group
+    that reads flow: method `mad`, a rule-level `mad:`, or a near-river pair measured by
+    discharge) and `discharge_lines_no_flow` (of those, the lines with no value in the
+    bundle's source after the fill the run applies); a `cw` group that reads no flow logs
+    0 of 0, a row from before reads NULL. `lnk_preflight_discharge(conn, cfg, aoi =)`
+    prints the same counts per group and never refuses. On BULK, 440 of 26,099 lines lack
+    wet's flow and every one lacks fwapg's (`data-raw/logs/default_mad_389/`).
+  - **`default_mad`** is `default` with every group on `mad`, on wet's discharge with the
+    fill (`fresh_default_mad`): its own `parameters_habitat_method.csv` and nothing else,
+    so set beside `default` it measures the switch to `mad` alone, and beside
+    `default_tuned` the filled thresholds alone. A group missing from its method table
+    falls back to `cw`.
   - **Every host that runs a wet config needs wet's table**, `cw` groups included,
     because prepare joins discharge for every group; prepare stops with the load
     command when it is missing. `lnk_preflight_discharge(conn, cfg)` checks a database.
