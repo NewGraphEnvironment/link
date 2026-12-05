@@ -60,7 +60,7 @@ mandate; the merge stays with me.
 
 ## Session 2026-12-05 (the build)
 
-- Resumed on m4 in the worktree `link-579`; nothing moved on origin/main since the park (b424bbdf)
+- Resumed in the worktree `link-579`; nothing moved on origin/main since the park (b424bbdf)
 - The owner's five answers read from #579's body (OWNER) and recorded under "Decided at the gate"; move 35 goes on `opus`
 - Step 5: re-list 46 open against 46 frozen, no GO-CLOSED, GO-NEW or GO-MERGED; coverage all 46 placed (#579 exempt)
 - Step 6: three umbrella drafts and the research body, public scan clean
