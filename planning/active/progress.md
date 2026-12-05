@@ -138,8 +138,7 @@ mandate; the merge stays with me.
   `../link-480-p2/run_default.log`, last line `exit=<n>`; 43 of 69 groups closed at 17:55 MST; BONP failed
   on the statement bound).
 - Next, in order:
-  1. When it ends: re-model BONP under the run's uid (`20261204_184439-3a5232a9` is the preflight's; the run's
-     own uid is in `20261204_184619_decisions.txt`), the summary prints the command; then `--recompute-only`.
+  1. When it ends: re-model BONP under the run's uid `20261204_184619-1b9957c7` (the summary prints the command); then `--recompute-only`.
   2. Seed: `Rscript data-raw/barriers_seed.R --from=default:zz480_default --to=default_tuned:zz480_default_tuned
      --groups=<the 50 in 20261204_184619_line_added.tsv> --targets=<the 19 closure groups> --root=<scratch dir>`,
      then the same `--to=default_mad:fresh_default_mad` (same root); then the two builds one after another, from
