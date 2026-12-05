@@ -162,7 +162,7 @@ Decisions 1 to 7 above, as answered.
       every number the prose quotes; no issue numbers in the vignette
 - [x] `data-raw/readme_figure.R` draws the README figure from that cache (two configs side by side), checked at
       its published width; the README caption says what it shows
-- [ ] Render the article before and after, diff its text and attributes; install the branch before
+- [x] Render the article before and after, diff its text and attributes; install the branch before
       `pkgdown::build_article()`; NEWS bullet; `/code-check`; commit with these ticks
 
 ## Owed at the end (reported, done after merge)
@@ -175,7 +175,7 @@ Decisions 1 to 7 above, as answered.
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
