@@ -13,14 +13,17 @@ threshold is a row in a config, so a model can be changed, run beside
 another, checked against fish observations and traced back to the
 habitat definitions that produced it.
 
-![Map of the Parsnip River watershed group with stream reaches coloured
-by Arctic grayling spawning, rearing and access, and by the barrier type
-below each reach](reference/figures/readme-pars.png)
+![Two maps of the Table River basin, a tributary of the Parsnip River,
+side by side: bull trout spawning and rearing reaches under link's
+default config and under
+default_tuned](reference/figures/readme-pars.png)
 
-*Arctic grayling habitat in the Parsnip River watershed group. Purple
-reaches drain to Williston Reservoir behind the W.A.C. Bennett Dam.
-Orange and red reaches sit above a road or rail crossing that is a
-barrier. Grey reaches lie above a natural barrier to grayling.*
+*Bull trout habitat in the Table River, a tributary of the Parsnip River
+in northern BC, under two configs on the same stream segments: `default`
+(left) and `default_tuned` (right), which takes its thresholds from a
+published table tuned against fish observations. Orange reaches are
+spawning and green rearing. `default_tuned` drops rearing from the
+smallest streams and adds spawning beside the larger rivers.*
 
 ## Installation
 

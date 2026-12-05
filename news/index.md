@@ -1,5 +1,98 @@
 # Changelog
 
+## link (development version)
+
+- **`default_tuned` reads knowledge’s published thresholds, and link
+  retires its own calibration**
+  ([\#346](https://github.com/NewGraphEnvironment/link/issues/346),
+  [\#343](https://github.com/NewGraphEnvironment/link/issues/343),
+  [\#322](https://github.com/NewGraphEnvironment/link/issues/322);
+  backlog move 12,
+  [\#480](https://github.com/NewGraphEnvironment/link/issues/480)).
+  - **The values come from one table.**
+    `data-raw/thresholds_knowledge_fill.R` writes
+    `default_tuned/parameters_habitat_thresholds.csv` from knowledge’s
+    `data/thresholds.csv` at tag `v0.7.0` (md5-pinned), on top of
+    `default`’s file: each `fitted` row fills its cell, every other
+    status keeps `default`’s value, and BT spawning’s gradient keeps
+    0.0549 (the owner asked for that pick to be refit). It moves the
+    rearing MAD minima of BT, CH, CO and ST, the near-river pairs of CH,
+    CO and ST rearing and BT spawning, and the CH and GR rearing
+    gradients; link’s own BT 0.1349 and its BT, GR, RB and KO MAD minima
+    retire.
+  - **`default_tuned` puts every group on `mad`** (its own
+    `parameters_habitat_method.csv`) on wet’s discharge with fill, and
+    carries its own `dimensions.csv` and `rules.yaml` so CH rearing’s
+    near-river pair applies to stream and wetland-flow lines (`both`),
+    as published. Its tokens are
+    `cut-full-top-5 acc-v9 grad-seg q-wet-fill`, unchanged.
+  - **Measured on one segmentation**
+    (`data-raw/logs/default_tuned_480/`): in PARS and BULK every species
+    and stage the table leaves to `default` holds the same km under
+    `default_tuned` as under `default` with every group on `mad`, and
+    each remaining difference traces to a filled cell. BT rearing halves
+    (PARS 2,663 to 1,530 km) and BT spawning grows (1,683 to 2,031 km).
+    On [\#331](https://github.com/NewGraphEnvironment/link/issues/331)’s
+    seven held-out BT groups the rearing `default_tuned` drops is used
+    at 0.34 of the size-matched rate. Where link’s rate disagrees with a
+    pick (BT spawning’s pair, ST’s rearing floor, GR’s rearing
+    gradient), `research/habitat_thresholds.md` says so, and the
+    retuning goes to knowledge (knowledge#348 on wet’s discharge,
+    knowledge#349 on the full network).
+  - **The per-threshold ladders retire.** `habitat_variants_build.R` and
+    `_score.R` refuse a ladder row and take `--variants`, `--roles`,
+    `--prefix` and `--out` explicitly; a bundle variant (a shipped
+    bundle classified on the base’s segmentation) joins the model-only
+    and structure variants. The validation drivers read knowledge’s
+    published FISS sites at a pinned tag in place of a local clone.
+- **Each run logs how much of its groups’ flow is missing, and
+  `default_mad` puts `default` on discharge**
+  ([\#387](https://github.com/NewGraphEnvironment/link/issues/387),
+  [\#389](https://github.com/NewGraphEnvironment/link/issues/389)).
+  Every group’s `<schema>.log` row records `discharge_lines` and
+  `discharge_lines_no_flow`: the FWA lines of a group that reads flow,
+  and those with no value in the bundle’s discharge source after its
+  fill (0 of 0 for a `cw` group reading none; NULL on an older row).
+  `lnk_preflight_discharge(aoi =)` prints the same counts and never
+  refuses: BULK has 440 of 26,099 lines without wet’s flow and every
+  line without fwapg’s. The new bundle `default_mad` (schema
+  `fresh_default_mad`) is `default` with every group on `mad` over wet’s
+  discharge with the fill, at `default_tuned`‘s tokens, so beside
+  `default` it measures the switch to `mad` alone. Built for the
+  closures of PARS, ELKR, LNIC, BULK and MORR, it moves BT, GR and RB by
+  little and the salmon by a lot (CH spawning −22 %, pink −43 %, chum +8
+  %), because `default`’s salmon MAD minima were never converted from
+  their width minima (`data-raw/logs/default_mad_389/`). The discharge
+  fill no longer stalls a group: with every group on `mad` it runs
+  everywhere, and as one `UPDATE` it passed the 30 min statement bound
+  in 9 of 19 groups
+  (`data-raw/logs/default_mad_389/timeouts_default_tuned.txt`);
+  `.lnk_discharge_join()` now materializes the groups’ flow first (same
+  values; LNIC 6.4 s).
+- **A run’s line-rule groups can be seeded from another build**
+  ([\#480](https://github.com/NewGraphEnvironment/link/issues/480)).
+  `data-raw/barriers_seed.R` loads the barrier and override rows of the
+  groups a closure run would add into another bundle’s schema, through
+  the export
+  ([`lnk_scenario_export()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_export.md),
+  [`lnk_downstream_load()`](https://newgraphenvironment.github.io/link/reference/lnk_downstream_load.md)),
+  when the two bundles share their `cut` and `acc` tokens and read the
+  same inputs to those rows (it refuses other species, another override
+  file bar the thresholds and method table, another pipeline key bar the
+  schema and the discharge source and fill, a stale source build, or a
+  root holding other builds, before writing anything); the next run then
+  adds none. The decisions block names it beside the groups it adds, and
+  RUNBOOK §8c says when it applies.
+- **The PARS vignette builds each config’s map from its own segments,
+  and shows bull trout under `default` and `default_tuned`**
+  ([\#390](https://github.com/NewGraphEnvironment/link/issues/390),
+  [\#342](https://github.com/NewGraphEnvironment/link/issues/342)).
+  `data-raw/wsg_vignette_data.R` writes `streams_bt` and `streams_gr` in
+  place of one joined layer and drops its segmentation guard; the one
+  cross-config number, grayling km with no bull trout, is matched by
+  position along each stream. A new section, and the README figure, put
+  the Table River side by side under the two configs.
+
 ## link 0.105.0
 
 - **`default` holds its first record of its own: the Duncan westslope

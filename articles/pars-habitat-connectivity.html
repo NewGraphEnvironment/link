@@ -204,9 +204,10 @@ tool):</p>
 <ul>
 <li>
 <a href="https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars.gpkg" class="external-link"><code>pars.gpkg</code></a>
-— vectors: <code>aoi</code> (WSG boundary), <code>streams</code>
-(per-segment <code>mapping_code_bt</code> from the bcfishpass config +
-<code>mapping_code_gr</code> from the default config),
+— vectors: <code>aoi</code> (WSG boundary), <code>streams_bt</code>
+(per-segment <code>mapping_code_bt</code> from the bcfishpass config),
+<code>streams_gr</code> (per-segment <code>mapping_code_gr</code> from
+the default config; each config on its own segments),
 <code>waterbodies</code> (lakes + rivers + manmade),
 <code>named_streams</code>, and basemapping context layers
 <code>reserves</code>, <code>parks</code>, <code>roads</code>,
@@ -219,6 +220,18 @@ tool):</p>
 <a href="https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_accessible.rds" class="external-link"><code>pars_accessible.rds</code></a>
 — bull-trout accessible / spawning / rearing habitat (km), link’s
 roll-up vs the local bcfishpass snapshot</li>
+<li>
+<a href="https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_overlap.rds" class="external-link"><code>pars_overlap.rds</code></a>
+— km of the grayling and bull-trout networks, and of grayling network
+that no bull-trout segment overlaps (matched by position along each
+stream)</li>
+<li>
+<a href="https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_tuned.gpkg" class="external-link"><code>pars_tuned.gpkg</code></a>
+and <a href="https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_tuned.rds" class="external-link"><code>pars_tuned.rds</code></a>
+— bull trout under the <code>default</code> and
+<code>default_tuned</code> configs on one segmentation: the Table River
+sub-basin’s segments with both bundles’ spawning and rearing flags, and
+km for the group and the sub-basin</li>
 </ul>
 <p>The model run itself — shown here for reference, not executed at
 build time — is one call per configuration. The Peace study-area run
@@ -263,12 +276,12 @@ bcfishpass config vs the local bcfishpass snapshot.</caption>
 <tbody><tr class="odd">
 <td align="left">PARS</td>
 <td align="left">BT</td>
-<td align="right">43600</td>
-<td align="right">98.91</td>
+<td align="right">43646</td>
+<td align="right">99.65</td>
 </tr></tbody>
 </table>
-<p>link reproduces <strong>98.91%</strong> of bcfishpass’s per-segment
-bull-trout <code>mapping_code</code> across 43,600 segments — consistent
+<p>link reproduces <strong>99.65%</strong> of bcfishpass’s per-segment
+bull-trout <code>mapping_code</code> across 43,646 segments — consistent
 with the 99.66% study-area median established for the Peace.</p>
 <div class="section level3">
 <h3 id="accessible-habitat-km">Accessible habitat (km)<a class="anchor" aria-label="anchor" href="#accessible-habitat-km"></a>
@@ -300,27 +313,27 @@ band).</caption>
 <tbody>
 <tr class="odd">
 <td align="left">accessible</td>
-<td align="right">6822.47</td>
+<td align="right">6821.58</td>
 <td align="right">6822.88</td>
-<td align="right">-0.01</td>
+<td align="right">-0.02</td>
 </tr>
 <tr class="even">
 <td align="left">spawning</td>
-<td align="right">1683.36</td>
+<td align="right">1673.41</td>
 <td align="right">1667.92</td>
-<td align="right">0.93</td>
+<td align="right">0.33</td>
 </tr>
 <tr class="odd">
 <td align="left">rearing</td>
-<td align="right">2565.31</td>
+<td align="right">2571.03</td>
 <td align="right">2579.15</td>
-<td align="right">-0.54</td>
+<td align="right">-0.31</td>
 </tr>
 </tbody>
 </table>
-<p>link models <strong>6,822.5 km</strong> of accessible bull-trout
+<p>link models <strong>6,821.6 km</strong> of accessible bull-trout
 habitat in PARS against bcfishpass’s <strong>6,822.9 km</strong> — a
-<strong>-0.01%</strong> difference. Spawning and rearing agree within
+<strong>-0.02%</strong> difference. Spawning and rearing agree within
 the habitat model’s tolerance.</p>
 <div class="figure">
 <img src="pars-habitat-connectivity_files/figure-html/map-bt-1.png" class="r-plt" alt="Bull-trout per-segment mapping_code across the Parsnip River Watershed Group, link's bcfishpass configuration. Stream colours come straight from the bcfishpass symbology registry, so they match a bcfishpass QGIS project exactly. Context: lakes/rivers/manmade waterbodies (light blue), provincial parks (green), First Nations reserves (grey polygon + black diamond + label), resource roads (grey), railways (black dashed); the heavy black line is the watershed-group boundary." width="1050"><p class="caption">
@@ -350,14 +363,14 @@ bcfishpass symbology registry — the token vocabulary
 is species-agnostic, so one colour lookup styles every species
 consistently.</p>
 <div class="figure">
-<img src="pars-habitat-connectivity_files/figure-html/map-gr-1.png" class="r-plt" alt="Arctic grayling per-segment mapping_code across the Parsnip River Watershed Group, link's default configuration — a species bcfishpass does not yet model. Same symbology registry and context layers as the bull-trout map, so the two are directly comparable. The grayling network is smaller than bull trout's (19,232 vs 38,622 classified segments), but every grayling segment is net-new output relative to bcfishpass, and 257 of them carry no bull-trout classification at all." width="1050"><p class="caption">
+<img src="pars-habitat-connectivity_files/figure-html/map-gr-1.png" class="r-plt" alt="Arctic grayling per-segment mapping_code across the Parsnip River Watershed Group, link's default configuration — a species bcfishpass does not yet model. Same symbology registry and context layers as the bull-trout map, so the two are directly comparable. The grayling network is shorter than bull trout's (4,442 km against 6,822 km), but every grayling segment is net-new output relative to bcfishpass, and 41 km of it carries no bull-trout classification at all." width="1050"><p class="caption">
 Arctic grayling per-segment mapping_code across the Parsnip River
 Watershed Group, link’s default configuration — a species bcfishpass
 does not yet model. Same symbology registry and context layers as the
 bull-trout map, so the two are directly comparable. The grayling network
-is smaller than bull trout’s (19,232 vs 38,622 classified segments), but
-every grayling segment is net-new output relative to bcfishpass, and 257
-of them carry no bull-trout classification at all.
+is shorter than bull trout’s (4,442 km against 6,822 km), but every
+grayling segment is net-new output relative to bcfishpass, and 41 km of
+it carries no bull-trout classification at all.
 </p>
 </div>
 </div>
@@ -366,8 +379,8 @@ of them carry no bull-trout classification at all.
 </h2>
 <p>The full-watershed views compress a lot of network. Cropping to a
 sub-reach puts bull trout and grayling side by side at full resolution.
-Grayling’s modelled network is the smaller of the two overall, but 257
-segments carry a grayling classification with no bull-trout
+Grayling’s modelled network is the smaller of the two overall, but 41 km
+of it carries a grayling classification with no bull-trout
 classification — the reaches where the extension is doing genuinely new
 work.</p>
 <div class="figure">
@@ -380,6 +393,102 @@ full modelled network, so the coloured overlay shows where each species’
 classification reaches. Context: waterbodies (light blue), parks
 (green), reserves (grey + diamond), roads (grey), railways (black
 dashed), named streams (italic blue labels).
+</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="bull-trout-under-default-and-default_tuned">Bull trout under <code>default</code> and
+<code>default_tuned</code><a class="anchor" aria-label="anchor" href="#bull-trout-under-default-and-default_tuned"></a>
+</h2>
+<p><code>default_tuned</code> is <code>default</code> with its flow,
+size, gradient and near-river numbers taken from a published table of
+thresholds tuned against fish observations (knowledge’s
+<code>data/thresholds.csv</code>, read at a pinned version), every
+watershed group sized on mean annual discharge, and wet’s discharge in
+place of fwapg’s. In the Parsnip it keeps 1,530 km of bull-trout rearing
+where <code>default</code> keeps 2,663 km, and 2,031 km of spawning
+against 1,683 km. Both were classified on one segmentation, so every
+segment is the same reach in both.</p>
+<p>Four bull-trout cells differ between the two bundles’ thresholds.
+Rearing needs a mean annual discharge of at least 0.35 m³/s, where
+<code>default</code> (converted from its 1.5 m width minimum) asks 0.021
+m³/s, so small headwater streams drop out of rearing. Spawning gains a
+near-river exception: a stream within 500 m of a river carrying at least
+1 m³/s spawns whatever its own size.</p>
+<table class="table">
+<caption>The bull-trout cells of parameters_habitat_thresholds.csv that
+differ between default and default_tuned, read from the installed
+bundles. NA means the rule has no near-river exception.</caption>
+<thead><tr class="header">
+<th align="left">threshold</th>
+<th align="left">default</th>
+<th align="left">default_tuned</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">rear_mad_min</td>
+<td align="left">0.021</td>
+<td align="left">0.35</td>
+</tr>
+<tr class="even">
+<td align="left">spawn_river_measure</td>
+<td align="left">NA</td>
+<td align="left">discharge</td>
+</tr>
+<tr class="odd">
+<td align="left">spawn_river_discharge_min</td>
+<td align="left">NA</td>
+<td align="left">1</td>
+</tr>
+<tr class="even">
+<td align="left">spawn_river_distance_max</td>
+<td align="left">NA</td>
+<td align="left">500</td>
+</tr>
+</tbody>
+</table>
+<table class="table">
+<caption>Bull-trout spawning and rearing km in the Parsnip and in the
+Table River under the two bundles, on one segmentation.</caption>
+<colgroup>
+<col width="12%">
+<col width="19%">
+<col width="25%">
+<col width="18%">
+<col width="24%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">area</th>
+<th align="right">spawning, default</th>
+<th align="right">spawning, default_tuned</th>
+<th align="right">rearing, default</th>
+<th align="right">rearing, default_tuned</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">PARS</td>
+<td align="right">1682.7</td>
+<td align="right">2030.6</td>
+<td align="right">2663.2</td>
+<td align="right">1529.7</td>
+</tr>
+<tr class="even">
+<td align="left">Table River</td>
+<td align="right">161.2</td>
+<td align="right">199.4</td>
+<td align="right">236.7</td>
+<td align="right">127.7</td>
+</tr>
+</tbody>
+</table>
+<div class="figure">
+<img src="pars-habitat-connectivity_files/figure-html/map-tuned-1.png" class="r-plt" alt="Bull trout in the Table River, a Parsnip tributary, under default (left) and default_tuned (right), on the same segments. Orange lines are spawning, green rearing that is not spawning, and grey the rest of the stream network; waterbodies are light blue. default_tuned drops rearing from the small headwater streams and adds spawning beside the larger rivers." width="1050"><p class="caption">
+Bull trout in the Table River, a Parsnip tributary, under default (left)
+and default_tuned (right), on the same segments. Orange lines are
+spawning, green rearing that is not spawning, and grey the rest of the
+stream network; waterbodies are light blue. default_tuned drops rearing
+from the small headwater streams and adds spawning beside the larger
+rivers.
 </p>
 </div>
 </div>

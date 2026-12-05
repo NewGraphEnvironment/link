@@ -15,7 +15,11 @@ lnk_preflight_discharge(
   conn = NULL,
   cfg,
   state = .lnk_discharge_state(conn, .lnk_discharge_source(cfg)),
-  quiet = FALSE
+  quiet = FALSE,
+  aoi = NULL,
+  coverage = if (!is.null(aoi)) {
+     .lnk_discharge_coverage(conn, cfg, aoi)
+ }
 )
 ```
 
@@ -42,9 +46,21 @@ lnk_preflight_discharge(
 
   Suppress the human-readable report.
 
+- aoi:
+
+  Optional character vector of watershed groups to report flow coverage
+  for. `NULL` (the default) reports none.
+
+- coverage:
+
+  A data frame of `watershed_group_code`, `reads_flow`, `n_lines` and
+  `n_lines_no_flow`, one row per group of `aoi`. Read from `conn` by
+  default when `aoi` is given; pass one to judge without a database.
+
 ## Value
 
-Invisibly, a list with `ok`, `source`, `table`, `comment` and `message`.
+Invisibly, a list with `ok`, `source`, `table`, `comment`, `message` and
+`coverage` (`NULL` without `aoi`).
 
 ## Details
 
@@ -53,6 +69,15 @@ For `wet` the check is for an annual pick (`scenario = 'historical'`,
 can load just that:
 `wet::wet_db_load(conn, wet::wet_catalog(), months = 0, pick_only = TRUE)`
 (about 4.5 M rows, against 103 M for every month and source).
+
+Given `aoi`, it also reports flow coverage (#387): for each watershed
+group whose classification reads flow (the method table puts it on
+`mad`, or a rule reads discharge on a `cw` group), the FWA stream lines
+of the edge types a size model tests, and how many of them carry no flow
+in the source after the fill the run applies. A run logs the same counts
+per group (`<schema>.log.discharge_lines`, `discharge_lines_no_flow`).
+The report is information only: lines without flow never make `ok`
+FALSE.
 
 ## See also
 
@@ -76,4 +101,15 @@ res$ok
 #> [1] FALSE
 res$message
 #> [1] "discharge (wet): discharge.fwa_v1_segment_monthly does not exist. Load it with wet::wet_db_load(conn, wet::wet_catalog(), months = 0, pick_only = TRUE)."
+
+# Lines without flow are reported, never refused:
+res <- lnk_preflight_discharge(cfg = cfg, quiet = TRUE, aoi = "BULK",
+  state = data.frame(exists = TRUE, valued = TRUE, comment = NA),
+  coverage = data.frame(watershed_group_code = "BULK", reads_flow = TRUE,
+                        n_lines = 100L, n_lines_no_flow = 40L))
+res$ok
+#> [1] TRUE
+res$coverage
+#>   watershed_group_code reads_flow n_lines n_lines_no_flow
+#> 1                 BULK       TRUE     100              40
 ```
