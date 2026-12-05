@@ -56,7 +56,7 @@ The switch to `mad` moves every species; the filled rows move only their own. Ev
 
 ## link's use rate beside the table's picks
 
-The check the owner kept: the size-matched use rate of the habitat `default_tuned` drops or adds against `default` (observations per km in the band against the core both keep, within stream-order classes; `model_verdict.csv`, the rule in [`habitat_discharge_models.md`](habitat_discharge_models.md), "`cw` against `mad`"). Only BT has held-out groups (#331's seven); CH, CO, GR and ST are read on BULK, MORR and PARS, in-sample, so they inform and decide nothing. The bands mix the switch to `mad` with the filled rows; `default_mad`'s own bands are beside them in the file.
+The check the owner kept: the size-matched use rate of the habitat `default_tuned` drops or adds against `default` (observations per km in the band against the core both keep, within stream-order classes; `model_verdict.csv`, the rule in [`habitat_discharge_models.md`](habitat_discharge_models.md), "`cw` against `mad`"). Only BT has held-out groups (#331's seven); CH and ST are read on BULK and MORR, CO on MORR and GR on PARS, in-sample, so they inform and decide nothing. The bands mix the switch to `mad` with the filled rows; `default_mad`'s own bands are beside them in the file.
 
 | Species, stage | Band | km | Found | Expected | Size-adjusted ratio | Reading |
 |---|---|---|---|---|---|---|
@@ -125,7 +125,7 @@ The observations say 3–4.5 % still carries real spawning (14 observations), so
 
 ### Bull trout (BT)
 
-bcfishobs gives BT **no life stage or activity at all**. BT and DV records are pooled (Method, Change 3), as the pipeline already pools them for access. Presence marked DV in 140 of 158 BT groups at the time (2026-09; the table has since been resynced, [`species_pooling.md`](species_pooling.md)), and the DV records are mostly Skeena and interior; the DV spawning records are mostly in MORR, ZYMO and BULK. The only staged char evidence comes from the DV records: in the committed evidence sets (`data-raw/logs/habitat_thresholds_284/`) 59 spawning and 587 rearing records; the 2026-09 first pass, over every Skeena group before the Hazelton split, counted 82 and 1,042 accessible and 76 and 991 gradient-tested, and the spawning-gradient figures below are from that first pass.
+bcfishobs gives BT **no life stage or activity at all**. BT and DV records are pooled (Method changes above), as the pipeline already pools them for access. Presence marked DV in 140 of 158 BT groups at the time (2026-09; the table has since been resynced, [`species_pooling.md`](species_pooling.md)), and the DV records are mostly Skeena and interior; the DV spawning records are mostly in MORR, ZYMO and BULK. The only staged char evidence comes from the DV records: in the committed evidence sets (`data-raw/logs/habitat_thresholds_284/`) 59 spawning and 587 rearing records; the 2026-09 first pass, over every Skeena group before the Hazelton split, counted 82 and 1,042 accessible and 76 and 991 gradient-tested, and the spawning-gradient figures below are from that first pass.
 
 **Rearing gradient — the observations argued for 0.1349; `default` keeps 0.1049.** `default_tuned` carried 0.1349 from #284 until #480; knowledge's table fits 0.1049 (`holds_196` TRUE), so it reads 0.1049 now.
 

@@ -11,10 +11,10 @@ Everything else (`parameters_habitat_thresholds.csv`, `rules.yaml`, `dimensions.
 
 ## What changes against `default`
 
-`default` sizes streams by channel width in every group. This bundle sizes them by the MAD ranges in `default`'s thresholds, which `default` converts from its width minima (spawning 2 m to 0.041 m³/s, rearing 1.5 m to 0.021 m³/s, GR spawning 4 m to 0.20 m³/s; CH, CO, PK, SK, ST and WCT carry their own). Two things that read only under `mad`:
+`default` sizes streams by channel width in every group. This bundle sizes them by the MAD ranges in `default`'s thresholds, which `default` converts from its width minima (spawning 2 m to 0.041 m³/s, rearing 1.5 m to 0.021 m³/s, GR spawning 4 m to 0.20 m³/s; CH, CM, CO, PK, SK, ST and WCT carry bcfishpass's, not converted from their widths, so for them `mad` judges another size of stream than `cw`). Two things that read only under `mad`:
 
 - **Lines with no flow.** A line with no value in wet's discharge, after the main-stem fill, fails every MAD test and holds no stream habitat. Each run logs, per group, the stream lines whose model reads flow and how many have none (`<schema>.log.discharge_lines` and `discharge_lines_no_flow`).
-- **The MAD maxima.** `default` caps CH rearing at 100 m³/s, CO at 40, ST at 60, and WCT spawning at 59.15; a larger river holds none of that habitat under `mad`, where under `cw` the width maxima are open.
+- **The MAD maxima.** `default` caps CH rearing at 100 m³/s, CO and WCT rearing at 40, ST rearing at 60, and WCT spawning at 59.15; a larger river holds none of that habitat under `mad`, where under `cw` the width maxima are open.
 
 A group missing from `parameters_habitat_method.csv` falls back to `cw`; every group of the presence table is listed, and a test refuses a gap.
 

@@ -20,7 +20,7 @@ Values are m³/s, every `*_mad_max` is 9999 (open) for these species. `default` 
 
 knowledge's table also sets CH (0.75), CO (0.1) and ST (0.5) rearing minima in `default_tuned`, above the bcfishpass values `default` carries (0.28, 0.03, 0.02). KO rearing is lake-only, so KO has a spawning range only. `default`'s other MAD minima (CH, CM, CO, PK, SK, ST, WCT) come from bcfishpass and are untraceable in the sources its documentation cites: CH rearing 0.28 is documented (Agrawal 2005, via Sheer 2009); the spawning minima (CH 0.46, CO 0.164, SK 0.175, ST 0.447) were not found in Rebellato et al. 2024's sources, and WCT's row equals the CO row, cap included. Their rearing caps (CH 100, CO 40, ST 60, WCT 40 m³/s) read as axis limits of the curves they came from, not biology.
 
-**What `mad` costs against `cw`** is in [`habitat_discharge_models.md`](habitat_discharge_models.md): at the shipped BT values on wet's discharge a `mad` group keeps 19.8 % less stream rearing than `cw`, and the water it drops is used at under a fifth of the size-matched rate; GR on fwapg's discharge keeps 76 % less. Read it before moving a group to `mad`.
+**What `mad` costs against `cw`** is in [`habitat_discharge_models.md`](habitat_discharge_models.md): at #331's BT values (0.043, retired in #480) on wet's discharge a `mad` group kept 19.8 % less stream rearing than `cw`, and the water it drops is used at under a fifth of the size-matched rate; GR on fwapg's discharge keeps 76 % less. Read it before moving a group to `mad`.
 
 ## `default`'s minima, converted from its width minima
 

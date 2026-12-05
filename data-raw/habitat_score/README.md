@@ -21,7 +21,9 @@ threshold cell stepped out from the base). What they still build and score:
   (`default` against `default_tuned`).
 - **Model-only variants** (#300): the base with some groups on `mad`. `variants_300.csv`,
   `variants_305.csv` (#300's, filled) and `variants_331_model.csv`, with
-  `wsg_roles_300.csv` and `wsg_roles_331.csv`.
+  `wsg_roles_300.csv` and `wsg_roles_331.csv`. Their base is `default_tuned` on `cw`, which
+  since #480 puts every group on `mad`, so the score stops on them at HEAD: build them from a
+  commit before #480, as the ladders below.
 - **Structure variants** (#364, #327): a rule change through `dims` or fixed `*_river_*`
   cells. `variants_327.csv` and the structure rows of `variants_364.csv`, with their roles
   files.
@@ -95,7 +97,7 @@ reaches would sit in the core. The inputs for #480 are `variants_480.csv` and
 `wsg_roles_480.csv`: `default` against `default_tuned`, and against `default_mad` (every
 group on `mad` at `default`'s thresholds, which parts the model switch from the filled
 rows), on #331's nine BT groups, plus
-PARS for GR and BULK and MORR for CH, CO and ST. Its BT rows keep #331's roles; the rows
+PARS for GR, BULK and MORR for CH and ST, and MORR for CO. Its BT rows keep #331's roles; the rows
 it adds are `in_sample`: knowledge's table does not say which groups its tuning held out.
 
 `habitat_variants_build.R --step=bundles` writes the variant bundles to `--out` and stops,

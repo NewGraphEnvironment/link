@@ -6,7 +6,8 @@
 # rule names for its closure groups (link#546), because each group's access
 # walk reads the barriers and barrier overrides persisted by every group on its
 # downstream lines. Those groups often cost more than the closure itself
-# (link#480: 50 groups, 174 group-minutes, beside a 19-group closure of 80).
+# (link#480: 50 groups, 174 group-minutes, beside a 19-group closure of 80,
+# at the last provincial run: data-raw/logs/default_mad_389/group_minutes.csv).
 # When several bundles are built on the same groups, the barrier rows are the
 # same in every build whose bundles share the `cut` and `acc` tokens (the
 # vocabulary keys a network on those two, research/output_vocabulary.md), so
@@ -92,6 +93,31 @@ for (ax in c("cut", "acc")) {
          call. = FALSE)
   }
 }
+# The tokens key the network, but a barrier row also reads files and keys
+# they do not cover (barrier rules, field assessments, the crossing and dam
+# correction files, the definite, control and habitat-classification rows,
+# observation records and exclusions, cabd_additions_barriers): every loaded
+# override file but the habitat thresholds and method table, and every
+# pipeline key but the schema and the discharge source and fill, must be
+# the same in both bundles (as habitat_variants_build.R's bundle_cfg()).
+if (!identical(cfg_from$species, cfg_to$species) ||
+    !identical(cfg_from$species_paused, cfg_to$species_paused)) {
+  stop(from$config, " and ", to$config, " model other species", call. = FALSE)
+}
+ld_from <- suppressWarnings(lnk_load_overrides(cfg_from))
+ld_to <- suppressWarnings(lnk_load_overrides(cfg_to))
+own <- c("parameters_habitat_thresholds", "parameters_habitat_method")
+k <- setdiff(union(names(ld_from), names(ld_to)), own)
+dk <- k[!vapply(k, function(x) identical(ld_from[[x]], ld_to[[x]]), logical(1))]
+pk <- setdiff(union(names(cfg_from$pipeline), names(cfg_to$pipeline)),
+              c("schema", "discharge_source", "discharge_fill"))
+dp <- pk[!vapply(pk, function(x) identical(cfg_from$pipeline[[x]],
+                                           cfg_to$pipeline[[x]]), logical(1))]
+if (length(dk) + length(dp) > 0L) {
+  stop(from$config, " and ", to$config, " read other inputs to their barrier ",
+       "rows: ", paste(c(dk, paste0("pipeline: ", dp)), collapse = ", "),
+       call. = FALSE)
+}
 message(sprintf("tokens: %s and %s share cut %s, acc %s", from$config,
                 to$config, tok_from[["cut"]], tok_from[["acc"]]))
 
@@ -105,7 +131,8 @@ on.exit(DBI::dbDisconnect(conn), add = TRUE)
 # bundle resolves to now: rows from an older network are not this network's.
 src <- DBI::dbGetQuery(conn, sprintf(
   "SELECT DISTINCT ON (watershed_group_code) watershed_group_code::text AS w,
-          token_cut, token_acc, config_name
+          run_id::text AS run_id, token_cut, token_acc, config_name,
+          config_hash
      FROM %s.log
     WHERE date_end IS NOT NULL AND watershed_group_code = ANY($1)
     ORDER BY watershed_group_code, date_start DESC", from$schema),
@@ -117,10 +144,13 @@ if (length(miss) > 0L) {
 }
 bad <- src$w[is.na(src$token_cut) | is.na(src$token_acc) |
                src$token_cut != tok_from[["cut"]] | src$token_acc != tok_from[["acc"]] |
-               src$config_name != from$config]
+               src$config_name != from$config |
+               is.na(src$config_hash) |
+               src$config_hash != .lnk_config_hash(cfg_from)]
 if (length(bad) > 0L) {
   stop("in ", from$schema, " the newest build of ", paste(bad, collapse = ", "),
-       " is not ", from$config, " at ", tok_from[["cut"]], " ", tok_from[["acc"]],
+       " is not ", from$config, " as it is now (", tok_from[["cut"]], " ",
+       tok_from[["acc"]], ", its config_hash)",
        call. = FALSE)
 }
 
@@ -144,8 +174,19 @@ for (tg in targets) {
   f <- lnk_downstream_files(manifest, wsg = tg, config = from$config)
   keep <- f$class == "exported" & f$wsg %in% setdiff(groups, done)
   if (!any(keep)) next
+  # The rows loaded must be the builds checked above: a reused root can hold
+  # an older export of the source, or another schema's under the same config.
+  stale <- unique(f$wsg[keep][f$run_id[keep] !=
+                                src$run_id[match(f$wsg[keep], src$w)]])
+  if (length(stale) > 0L) {
+    stop(root, " holds other builds of ", paste(stale, collapse = ", "),
+         " than ", from$schema, "'s newest: use a new --root", call. = FALSE)
+  }
   ff <- f[keep, , drop = FALSE]
-  attributes(ff)[c("manifest", "built")] <- attributes(f)[c("manifest", "built")]
+  at <- attributes(f)
+  for (nm in setdiff(names(at), c("names", "row.names", "class"))) {
+    attr(ff, nm) <- at[[nm]]
+  }
   r <- lnk_downstream_load(conn, ff, cfg_to)
   done <- c(done, r$wsg)
   message(sprintf("%s: loaded %s", tg, paste(r$wsg, collapse = ", ")))

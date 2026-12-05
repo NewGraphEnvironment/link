@@ -31,7 +31,7 @@ Two differences between where the numbers were tuned and where this bundle runs 
 
 ## When the table moves
 
-1. Change `TABLE_TAG` and `TABLE_MD5` in `data-raw/thresholds_knowledge_fill.R` and run it; it refuses a table whose md5 is not the pinned one.
+1. Change `table_tag` and `table_md5` in `data-raw/thresholds_knowledge_fill.R` and run it; it refuses a table whose md5 is not the pinned one.
 2. Run `data-raw/build_rules.R` (this bundle's `rules.yaml` bakes in its thresholds' `rear_lake_ha_min`), and commit `rules.yaml` only if its body moved.
 3. Update the checksums in `config.yaml`'s `provenance:` block (`lnk_config_verify(lnk_config("default_tuned"))` reports the drift until you do), and the expected cells in `tests/testthat/test-lnk_config.R`.
 4. Runs record the values themselves in `<schema>.log_parameters_habitat_thresholds`, keyed on `config_hash`.

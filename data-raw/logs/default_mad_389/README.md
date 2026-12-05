@@ -25,6 +25,12 @@ each, the source's count), so their runs added no line-rule group.
 - `control_coverage.csv`: the flow coverage report on an uncommitted copy of `default_mad`
   reading fwapg (BULK 26,099 of 26,099 lines without flow) beside the shipped bundle on wet
   (440), BULK and PARS.
+- `group_minutes.csv`: the minutes each of the 19 closure groups and 50 line-rule groups took at
+  the last provincial `default` run (80.3 and 173.7 in all), what seeding saves per bundle.
+- `seed.csv`: the two seeds, their times and the rows they loaded.
+- `coverage_default_mad.csv`: every group's log row in `fresh_default_mad`, with its flow coverage.
+- `timeouts_default_tuned.txt`: the nine groups of the `default_tuned` build that passed the
+  statement bound in the fill's `UPDATE`.
 - `discharge_join.csv`: the discharge join before and after `0c539e27`. As one `UPDATE`, the
   fill's lateral lookups were planned per updated row and passed the 30 min statement bound
   in 9 of 19 groups of the `default_tuned` build; materialized first, the same values on BULK
