@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.106.0
 
 - **`default_tuned` reads knowledge’s published thresholds, and link
   retires its own calibration**
