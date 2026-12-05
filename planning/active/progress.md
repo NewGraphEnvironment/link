@@ -185,3 +185,21 @@ mandate; the merge stays with me.
   (seed script checks every input to its rows and the root's run ids; prose and sources). Round 2 running
   into `review-round2.md` (spawned 13:13 UTC). Then round 3 at least; then 4b's verdict, `/planning-archive`,
   `/gh-pr-push`. PR body: no vocabulary row, so no `Bump:` line is required by tokens; NEWS carries the release.
+
+### /code-check branch done (2026-12-05 06:00 MST)
+
+| Round | Findings | Fixed | Accepted | Inside previous fix? |
+|---|---|---|---|---|
+| 1 (code + prose, 2 reviewers) | 11 | 11 | 0 | — |
+| 2 | 4 | 4 | 0 | yes |
+| 3 (mechanism) | 11 | 10 | 1 (default_tuned/config.yaml comment: moves config_hash) | yes |
+| 4 | 6 | 5 | 1 (same config.yaml line) | yes |
+
+Five reviewer agents. Ended on an enumeration (`review-enumeration.md`, two passes); verdict at `cd4023ce`
+(`review-verdict.md`). Code fixes: barriers_seed.R checks every input to the barrier rows, the source builds'
+config_hash and the root's run ids before any load; `.lnk_discharge_join()` cleanup through `.lnk_db_execute()`.
+Full suite 7,867 / 0 failed at `0e89815a` (later changes: comments and data-raw only, driver tests re-run).
+Next: `/planning-archive`, then `/gh-pr-push` (the merge is the owner's). Owed items for the PR body: the
+pre-run gate before the next provincial run; the province-wide `default_mad` run (#389); file the knowledge
+issue drafted in findings.md and the seed issue (both on the owner's word); drop zz480_*, score480_*,
+working_score480_*, fresh_default_mad, worktrees link-480-run and link-480-p2 after the merge.
