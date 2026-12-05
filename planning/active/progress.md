@@ -151,3 +151,7 @@ mandate; the merge stays with me.
      (owner asked that the mechanism be findable) and §7 line for the coverage columns; NEWS bullet for batch 18.
   4. Phase 3's last box: install the branch to a scratch library and `pkgdown::build_article()`.
   5. `/code-check branch`, `/planning-archive`, `/gh-pr-push`.
+
+- 19:46 MST: the `default` build ended `exit=1` with only BONP missing; BONP re-modelled under the run uid in 3.1 min
+  on a quiet database (`../link-480-p2/bonp_remodel.log`); the whole-run `--recompute-only` is running
+  (`../link-480-p2/recompute_default.log`, last line `exit=<n>`). Step 2 (seed, then the two builds) follows it.
