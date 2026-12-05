@@ -1,28 +1,38 @@
 name: default_tuned
 description: |
-  The `default` bundle with calibrated species habitat thresholds. Inherits
-  everything from `default` (rules, dimensions, parameters_fresh, overrides,
-  pipeline knobs) and overrides only `parameters_habitat_thresholds.csv` and
-  the persist schema. From link#284 it differs from default in BT
-  rear_gradient_max 0.1049 -> 0.1349 (BT and DV records pooled), scored
-  against held-out fish observations and held. From link#302 it carries mean
-  annual discharge minima for BT, GR and RB spawning and rearing and KO
-  spawning, calibrated on fish observations (maxima open). `default` carries
-  minima for the same species and stages, converted from its channel-width
-  minima (link#307); these are stricter for BT, GR and KO and looser for RB.
-  They move no output while every group is on `cw`. From
-  link#305 it fills discharge on river-polygon main stems that have none
-  (`pipeline: discharge_fill`), also read only by `mad` groups. From link#331
-  it reads discharge from wet's published product (`pipeline:
-  discharge_source: wet`); its BT rearing minimum was scored on it, and spawning
-  takes the same value (unscored). Evidence, and
-  the values examined and kept, are in research/habitat_thresholds.md.
+  The `default` bundle with the habitat thresholds knowledge tunes against
+  fish observations, run on mean annual discharge in every watershed group.
+  Its parameters_habitat_thresholds.csv is default's, with every `fitted`
+  rule of knowledge's published table (data/thresholds.csv at tag v0.7.0)
+  filled in by data-raw/thresholds_knowledge_fill.R (link#346, link#480):
+  BT rearing (MAD 0.35, gradient 0.1049, no near-river pair), BT spawning
+  (width 2 and a near-river pair of 1 m3/s within 500 m; its gradient stays
+  default's 0.0549, the published 0.25 to be refit), CH rearing (MAD 0.75,
+  gradient 0.09, 3 m3/s within 1,000 m), CO rearing (MAD 0.1, gradient
+  0.0549, 3 m3/s within 2,000 m), GR rearing (gradient 0.0549) and ST
+  rearing (MAD 0.5, gradient 0.0849, 1 m3/s within 250 m), every pair
+  measured by discharge. Every other cell is default's. Every group is on
+  `mad` (parameters_habitat_method.csv), so the published MAD floors size
+  the streams; GR rearing, fitted on width, runs on default's MAD floor.
+  Its dimensions are default's with chinook's near-river pair on every rear
+  rule, as the published rule scopes it, so it builds its own rules.yaml.
+  The values were tuned on the minimal network and fwapg's discharge; this
+  bundle runs them on the full network and wet's discharge. Evidence:
+  research/habitat_thresholds.md.
 
 extends: default
+
+# Its own rules and dimensions: chinook's rear near-river scope is `both`
+# (default: `wetland_flow`), and data-raw/build_rules.R builds the rules from
+# them with this bundle's thresholds.
+rules: rules.yaml
+dimensions: dimensions.csv
 
 files:
   parameters_habitat_thresholds:
     path: parameters_habitat_thresholds.csv
+  parameters_habitat_method:
+    path: parameters_habitat_method.csv
 
 pipeline:
   schema: fresh_default_tuned
@@ -32,26 +42,43 @@ pipeline:
   # the network: the nearest valued line upstream on the same blue_line_key,
   # else downstream, else the largest value on any line upstream (link#305).
   # Applied only to groups parameters_habitat_method puts on `mad` (or under
-  # a rule-level `mad:`), and only in groups the discharge table covers;
-  # without it those reaches fail every MAD test. Absent means false
-  # (default, bcfishpass). Logged per WSG in <schema>.log.discharge_fill.
+  # a rule-level `mad:`, or reading a near-river pair measured by discharge),
+  # and only in groups the discharge table covers; without it those reaches
+  # fail every MAD test. Logged per WSG in <schema>.log.discharge_fill.
   discharge_fill: true
   # discharge_source — where mean annual discharge is read from (link#331):
   # wet's annual pick of discharge.fwa_v1_segment_monthly (historical,
   # month 0, pick; 0 m3/s read as no value), not fwapg's
   # fwa_stream_networks_discharge, which `default` and `bcfishpass` keep.
-  # BT's MAD minima: see research/habitat_thresholds.md, "MAD on wet's
-  # discharge (#331)". GR, RB and KO's were fitted to fwapg's (link#302) and
-  # are not yet re-tuned on wet. Every host that runs this
-  # bundle needs wet's table: data-raw/discharge_wet_load.R. Logged per WSG in
+  # knowledge's floors were tuned on fwapg's discharge; where both value a
+  # location they agree, and wet covers groups fwapg does not (link#331,
+  # link#480). Every host that runs this bundle needs wet's table:
+  # data-raw/discharge_wet_load.R. Logged per WSG in
   # <schema>.log.discharge_source.
   discharge_source: wet
 
 provenance:
   parameters_habitat_thresholds.csv:
-    source: link (hand-tuned from configs/default/parameters_habitat_thresholds.csv; link#284, link#302, link#331)
-    upstream_sha: 7f12d99115b7d20302d5ed043188cb870f90f83b
-    upstream_version: fresh@v0.33.0
-    synced: '2026-10-15'
-    checksum: sha256:2ead4a3436ee0691bb8f311f01bd24da29e7ce30045b199130e81e08033943bb
+    source: link (default's parameters_habitat_thresholds.csv with knowledge's fitted rules filled in by data-raw/thresholds_knowledge_fill.R; link#346, link#480). Table md5 fe144782de25d74d76864992b12c643d
+    derived_from: NewGraphEnvironment/knowledge@v0.7.0 data/thresholds.csv
+    upstream_sha: 80dfad0ee2e44b05ddcdaa2261fad68ebd9df56e
+    upstream_version: knowledge@v0.7.0
+    synced: '2026-12-04'
+    checksum: sha256:0642795dc59bf3646034dc5da06a41da1529a4bf9e47f4b0daf146ef0847d7ea
     shape_checksum: sha256:b837e5dabbce8e69488a1523214bf111827682e4edf87526557231c377fa538e
+  parameters_habitat_method.csv:
+    source: link (hand-authored; link#480). Every group of default's presence table on `mad`
+    synced: '2026-12-04'
+    checksum: sha256:baad3ec24578d1ec48af80a581fa056965cd20c963b0e027b06354b01badc972
+    shape_checksum: sha256:cf285e3c204249a6b628424979ef780baa271add44cc8ea6512a44d6671a9eb5
+  dimensions.csv:
+    source: link (default's dimensions.csv with CH rear_near_river both; link#480)
+    synced: '2026-12-04'
+    checksum: sha256:df4d4d74524f4e523e6cf76149534837e0935fd64b47c804a65170dfaad7c8e0
+    shape_checksum: sha256:9676f3d369b9c5f57d24b2a06f32da7e0512339cce82e6afba34ffdeee9ee895
+  rules.yaml:
+    generated_from: dimensions.csv
+    generated_by: lnk_rules_build
+    generator_sha: a5e3b4fd53d83cf0b9385a94a3b4824659ef0d11
+    checksum: sha256:705abd96d7bdca826c669176137753e8dabb15f32cec8b29e71623cadeb19a8d
+    shape_checksum: sha256:4fec0f2db7523d71ba7542e0d52217c91d9bab5b55d714b689f614380f5c2eb9

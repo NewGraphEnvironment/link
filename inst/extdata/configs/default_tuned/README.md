@@ -1,25 +1,39 @@
 # default_tuned config
 
-The `default` bundle with calibrated species habitat thresholds. It is a **thin** bundle: `config.yaml` declares `extends: default` and overrides only two things.
+The `default` bundle with the habitat thresholds knowledge tunes against fish observations, run on mean annual discharge (MAD) in every watershed group. `config.yaml` declares `extends: default`; this bundle holds five files of its own.
 
 | File / key | Role |
 |------|------|
-| `config.yaml` | Manifest. `extends: default`; persist schema `fresh_default_tuned`; declares its own `parameters_habitat_thresholds` |
-| `parameters_habitat_method.csv` (inherited) | Per-watershed-group `cw`/`mad` model, from `default` |
-| `parameters_habitat_thresholds.csv` | Per-species spawn/rear gradient max, channel-width min/max, MAD, lake-area floor and edge types, read by `lnk_pipeline_classify()` and `lnk_pipeline_connect()` |
+| `config.yaml` | Manifest. `extends: default`; persist schema `fresh_default_tuned`; wet's discharge with main stems filled; declares its own thresholds, method table, dimensions and rules |
+| `parameters_habitat_thresholds.csv` | `default`'s, with knowledge's fitted rules filled in by `data-raw/thresholds_knowledge_fill.R` |
+| `parameters_habitat_method.csv` | Every watershed group of the presence table on `mad` |
+| `dimensions.csv` | `default`'s, with chinook's rear near-river scope `both` (on every rear stream rule) in place of `wetland_flow` |
+| `rules.yaml` | Built from this bundle's dimensions and thresholds by `data-raw/build_rules.R` |
 
-Everything else — `rules.yaml`, `dimensions.csv`, `parameters_fresh.csv`, `overrides/`, `break_order`, cluster settings — is inherited from `configs/default/` and resolves to that directory. `lnk_config("default_tuned")$chain` lists both.
+Everything else (`parameters_fresh.csv`, `overrides/`, `break_order`, cluster settings) is inherited from `configs/default/`. `lnk_config("default_tuned")$chain` lists both.
 
-## Status
+## Where the numbers come from
 
-**Gradient (link#284).** BT `rear_gradient_max` 0.1049 → 0.1349, from BT and DV records pooled (BT records alone give 0.1249; both are in the research doc). The other CH and BT gradient maxima and channel-width minima were examined and kept, as were `spawn_gradient_min` and `cluster_bridge_gradient` in the inherited `parameters_fresh.csv`. Channel-width maxima, lake area and edge types were out of scope and are unchanged. The evidence for each value, changed or kept, is in [`research/habitat_thresholds.md`](../../../../research/habitat_thresholds.md). The BT value was **scored** against fish observations on eight watershed groups held out from its calibration (link#284 step 5) and held: the steps to 0.1349 add rearing that BT use at 0.60–0.71 of the core rate (0.75–0.89 at the same elevation), and the step past it does not. The kept CH values could not be scored with the data available; the other kept BT values were not tested.
+knowledge publishes a table of tuned rules, one row per rule component, with a status (`data/thresholds.csv`). This bundle reads it at tag `v0.7.0` (md5 `fe144782de25d74d76864992b12c643d`, recorded in `config.yaml`'s provenance). Only rules with status `fitted` fill; every other cell is `default`'s:
 
-**MAD ranges (link#302).** `default` converts its channel-width minima to mean annual discharge for BT, GR, KO and RB (link#307: 0.041 m³/s spawning, GR 0.20, and 0.021 for BT, GR and RB rearing; KO rears in lakes only). This bundle carries ranges calibrated on fish observations instead: BT spawning and rearing 0.043 m³/s, GR spawning 0.96 and rearing 0.97, KO spawning 0.57, RB spawning 0.011 and rearing 0.019, every maximum open (9999). It reads discharge from wet's published product (`pipeline: discharge_source: wet`, link#331), and BT's rearing minimum was re-scored on it, with spawning set to the same value (the held-out groups hold too few spawning-staged locations to score it); GR, KO and RB's were fitted to fwapg's discharge (link#302) and are not yet re-tuned. **They move no output while every group is on `cw`**, which is every group today. The values were calibrated on fish observations in 46 groups (BT's on wet in the 53 of 56 calibration groups with BT observations). The GR and RB values and BT's rearing value were then scored on held-out groups by a rule fixed before the run, and they are what that rule walked to. KO's is the unscored candidate: there is no held-out group for it. At these values a `mad` group keeps less stream rearing than `cw` does on the held-out groups: about a fifth less for BT on wet's discharge (−19.8 %, link#331), and three-quarters less for GR on fwapg's (−76 %, with main-stem discharge filled, link#305). For BT the water only `cw` keeps is used at under a fifth of the size-matched rate, and the water only `mad` keeps at 1.64 of it for rearing and 0.69 for spawning. The research doc gives the numbers; read it before moving a group to `mad`.
+| Species, stage | Filled | Kept at `default`'s |
+|---|---|---|
+| BT rearing | MAD floor 0.35 m³/s, gradient 0.1049, no near-river pair | |
+| BT spawning | width 2 m, near-river pair 1 m³/s within 500 m | gradient 0.0549 (the published 0.25 is to be refit); MAD floor 0.041 m³/s (the rule was fitted on width) |
+| CH rearing | MAD floor 0.75 m³/s, gradient 0.09, near-river pair 3 m³/s within 1,000 m | |
+| CO rearing | MAD floor 0.1 m³/s, gradient 0.0549, near-river pair 3 m³/s within 2,000 m | |
+| GR rearing | width 1.5 m, gradient 0.0549, no near-river pair | MAD floor 0.021 m³/s (the rule was fitted on width) |
+| ST rearing | MAD floor 0.5 m³/s, gradient 0.0849, near-river pair 1 m³/s within 250 m | |
 
-## When you change a value
+Every near-river pair is measured by discharge. Every other species and stage (WCT, whose fit is underpowered; RB and KO, not modelled in the run knowledge tuned on; every spawning stage but BT's) keeps `default`'s values. The MAD maxima are `default`'s (rearing CH 100, CO and WCT 40, ST 60 m³/s; WCT spawning 59.15).
 
-1. Edit `parameters_habitat_thresholds.csv` and update its `checksum` in `config.yaml`'s `provenance:` block (`lnk_config_verify(lnk_config("default_tuned"))` reports the drift until you do).
-2. If you changed `rear_lake_ha_min`, or added or dropped a species, this bundle needs its own `rules.yaml` (the inherited one was built from `default`'s thresholds, and `lnk_rules_build()` bakes those in); add a `rules:` key and build it with `thresholds =` pointing here. `data-raw/audit_configs.R` §2 rebuilds every bundle's rules from its own thresholds and flags the mismatch if you forget.
-3. Runs record the values themselves in `<schema>.log_parameters_habitat_thresholds`, keyed on `config_hash`.
+Two differences between where the numbers were tuned and where this bundle runs them: knowledge tuned on the minimal network's segments and fwapg's discharge; this bundle classifies the full network on wet's discharge. Where both discharge products value a location they agree closely; wet covers groups fwapg does not. The research doc, [`research/habitat_thresholds.md`](../../../../research/habitat_thresholds.md), has the per-row evidence.
+
+## When the table moves
+
+1. Change `table_tag` and `table_md5` in `data-raw/thresholds_knowledge_fill.R` and run it; it refuses a table whose md5 is not the pinned one.
+2. Run `data-raw/build_rules.R` (this bundle's `rules.yaml` bakes in its thresholds' `rear_lake_ha_min`), and commit `rules.yaml` only if its body moved.
+3. Update the checksums in `config.yaml`'s `provenance:` block (`lnk_config_verify(lnk_config("default_tuned"))` reports the drift until you do), and the expected cells in `tests/testthat/test-lnk_config.R`.
+4. Runs record the values themselves in `<schema>.log_parameters_habitat_thresholds`, keyed on `config_hash`.
 
 Do not tune the `bcfishpass` bundle's copy: it is the parity reference.

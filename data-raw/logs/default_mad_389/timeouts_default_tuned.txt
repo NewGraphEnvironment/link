@@ -1,0 +1,9 @@
+[wsg_run_one] LFRA TIMEOUT after 30min: UPDATE working_lfra.streams t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3
+[wsg_run_one] LPCE TIMEOUT after 30min: UPDATE working_lpce.streams t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3
+[wsg_run_one] HARR TIMEOUT after 30min: UPDATE working_harr.streams t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3
+[wsg_run_one] UPCE TIMEOUT after 30min: UPDATE working_upce.streams t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3
+[wsg_run_one] BULL TIMEOUT after 30min: UPDATE working_bull.streams t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3
+[wsg_run_one] KISP TIMEOUT after 30min: UPDATE working_kisp.streams t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3
+[wsg_run_one] PARA TIMEOUT after 30min: UPDATE working_para.streams t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3
+[wsg_run_one] THOM TIMEOUT after 30min: UPDATE working_thom.streams t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3
+[wsg_run_one] LNIC TIMEOUT after 30min: UPDATE working_lnic.streams t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3

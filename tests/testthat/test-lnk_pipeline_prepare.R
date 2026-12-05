@@ -597,13 +597,22 @@ test_that(".lnk_pipeline_prep_network joins mad_m3s onto the working streams (#2
     expect_length(add, 1L)
     expect_match(add, "w_bulk.streams", fixed = TRUE)
     expect_match(add, "mad_m3s_source text", fixed = TRUE)
+    # The groups' flow goes into a temp table first, then the update reads
+    # it: as one statement the fill's laterals were planned per row (#480).
+    src <- grep("CREATE TEMP TABLE zz_lnk_discharge_join", sql, fixed = TRUE,
+                value = TRUE)
+    expect_length(src, 1L)
+    expect_match(src, "whse_basemapping.fwa_stream_networks_discharge",
+                 fixed = TRUE)
+    expect_match(src, "watershed_group_code IN ('BULK')", fixed = TRUE)
+    expect_identical(grepl("LATERAL", src, fixed = TRUE), fill)
     upd <- grep("SET mad_m3s = d.mad_m3s", sql, fixed = TRUE, value = TRUE)
     expect_length(upd, 1L)
-    expect_match(upd, "whse_basemapping.fwa_stream_networks_discharge",
-                 fixed = TRUE)
+    expect_match(upd, "FROM pg_temp.zz_lnk_discharge_join d", fixed = TRUE)
     expect_match(upd, "d.linear_feature_id = t.linear_feature_id",
                  fixed = TRUE)
-    expect_identical(grepl("LATERAL", upd, fixed = TRUE), fill)
+    expect_false(grepl("LATERAL", upd, fixed = TRUE))
+    expect_true(which(sql == src) < which(sql == upd))
   }
 })
 

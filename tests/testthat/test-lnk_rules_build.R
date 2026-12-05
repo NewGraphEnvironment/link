@@ -1248,17 +1248,18 @@ test_that("default bundle rules load through fresh's validators", {
   expect_null(find_wb_rule(r$CO$rear, "W")$wetland_ha_min)
 })
 
-test_that("bcfishpass rules.yaml is unchanged by a rebuild", {
-  dir <- system.file("extdata", "configs", "bcfishpass", package = "link",
-                     mustWork = TRUE)
-  out <- withr::local_tempfile(fileext = ".yaml")
-  th <- file.path(dir, "parameters_habitat_thresholds.csv")
-  suppressMessages(lnk_rules_build(file.path(dir, "dimensions.csv"), out,
-                                   thresholds = th, edge_types = "explicit"))
-  body <- function(f) {
-    grep("^# Generated:", readLines(f), value = TRUE, invert = TRUE)
+test_that("bcfishpass and default_tuned rules.yaml are unchanged by a rebuild", {
+  for (b in c("bcfishpass", "default_tuned")) {
+    dir <- system.file("extdata", "configs", b, package = "link", mustWork = TRUE)
+    out <- withr::local_tempfile(fileext = ".yaml")
+    th <- file.path(dir, "parameters_habitat_thresholds.csv")
+    suppressMessages(lnk_rules_build(file.path(dir, "dimensions.csv"), out,
+                                     thresholds = th, edge_types = "explicit"))
+    body <- function(f) {
+      grep("^# Generated:", readLines(f), value = TRUE, invert = TRUE)
+    }
+    expect_identical(body(out), body(file.path(dir, "rules.yaml")), info = b)
   }
-  expect_identical(body(out), body(file.path(dir, "rules.yaml")))
 })
 
 

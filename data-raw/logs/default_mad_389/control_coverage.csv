@@ -1,0 +1,5 @@
+bundle,discharge_source,watershed_group_code,reads_flow,n_lines,n_lines_no_flow
+default_mad (scratch copy),fwapg,BULK,TRUE,26099,26099
+default_mad (scratch copy),fwapg,PARS,TRUE,31095,487
+default_mad,wet,BULK,TRUE,26099,440
+default_mad,wet,PARS,TRUE,31095,490

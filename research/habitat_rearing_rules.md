@@ -4,7 +4,7 @@
 
 ## Values in force
 
-From `default` (`default_tuned` inherits all of it). The rules are built by `lnk_rules_build()`; `rules.yaml` is what fresh reads.
+From `default`. `default_tuned` has its own `dimensions.csv` since #480, `default`'s with CH's `rear_near_river` at `both` ([`habitat_thresholds.md`](habitat_thresholds.md)). The rules are built by `lnk_rules_build()`; `rules.yaml` is what fresh reads.
 
 | What | Setting in `default` |
 |---|---|

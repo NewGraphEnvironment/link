@@ -1,0 +1,3 @@
+target_schema,source_schema,groups,barrier_rows,start_mst,end_mst,minutes,includes_export
+zz480_default_tuned,zz480_default,50,2079471,2026-12-04 20:03:52,2026-12-04 20:11:03,7.2,yes
+fresh_default_mad,zz480_default,50,2079471,2026-12-04 20:11:13,2026-12-04 20:15:07,3.9,no
