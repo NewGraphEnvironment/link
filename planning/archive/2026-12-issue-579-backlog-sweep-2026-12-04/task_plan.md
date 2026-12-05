@@ -205,7 +205,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] `backlog_moves.sh next` names move 33's umbrella
 - [x] The public scan reads clean over the file and every umbrella draft
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the coverage check (every frozen issue placed), the tick check on a copy (every open move ticks cleanly), `lanes` (no clash without a `waits on`), the model check, and the public scan; each prints its own line, and the PR body quotes them.
