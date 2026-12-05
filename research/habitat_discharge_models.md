@@ -107,7 +107,7 @@ What `mad` keeps against `cw` on held-out groups: BT rearing 13,526 → 9,205 km
 - **The source barely matters at the same thresholds:** wet and fwapg differ by 1.5 points of rearing. What wet changes is the water with no value: `mad_null` in the `cw`-only rearing band is 6 km (1 location) on wet against 71 km (10) on fwapg; of the rest, 3,091 km (20 locations) is below the minimum and 12 km (1) inside the range.
 - **The cost falls from about a third to about a fifth,** mostly from the lower minimum, not the source (−32 % at 0.078 on fwapg; −19.8 % at 0.043 on wet).
 
-## `default`, `default_mad` and `default_tuned` on five groups (#389, #480)
+## `default`, `default_mad` and `default_tuned` on five groups
 
 **Verified:** 2026-12-05 · **Produced by:** three `study_area_run.sh` closure builds of PARS, ELKR, LNIC, BULK and MORR (19 groups each) into scratch schemas, `default` first with its 50 line-rule groups, the other two seeded with those groups' barrier rows (`data-raw/barriers_seed.R`); `data-raw/logs/default_mad_389/km.R` → `km.csv`, `km_totals.csv`
 

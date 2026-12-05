@@ -40,13 +40,13 @@ knowledge's table also sets CH (0.75), CO (0.1) and ST (0.5) rearing minima in `
 
 **Not done.** `default`'s CH, CO, SK and ST minima are not converted (CO spawning would be 0.041 against 0.164, moving existing outputs; a separate decision). `default` sets no `discharge_fill`, so a line with no `mad_m3s` still fails every MAD test (NATR has none on its stream edges). `default_extrabreaks` and `default_rearbreaks` keep the old CSV; they are `cw` segmentation experiments.
 
-## Calibration on fish observations (retired with #480)
+## Calibration on fish observations
 
 Until #480 the `default_tuned` ranges were set by one rule, fixed and committed before the first full run (`a7f919e`): spawn minimum = P05 of spawn-staged locations; rear minimum = P05 of locations at any stage; values floored to two significant figures; fewer than 30 locations leaves the cell NA. They were then scored on held-out groups ([`habitat_discharge_scoring.md`](habitat_discharge_scoring.md)), which walked BT, GR and RB rearing and BT and GR spawning to **P10** and RB spawning to P05, so the landed values are the P10 percentiles, not the P05 the rule first named. KO's candidate rests on 31 locations in one group, and the literature (AMEC 2015: Davidson Creek 0.37–0.40; a creek whose mouth MAD is 0.28) puts KO spawning lower. No source gives a fitted MAD minimum for any of the four species, and none supports a cap: use runs into the largest rivers (GR's P95 is 114 m³/s, BT's P99 80).
 
 Coverage: 9–28 % of tested locations sit on a line with no discharge (BT 11 %, GR 28 %, KO 15 %, RB 9 %, any stage, fwapg). Under `mad` those lose stream habitat whatever the range; that is a property of the discharge layer ([`habitat_discharge_models.md`](habitat_discharge_models.md), "Filling discharge on river-polygon main stems").
 
-## MAD on wet's discharge (retired with #480)
+## MAD on wet's discharge
 
 ### In plain language
 
