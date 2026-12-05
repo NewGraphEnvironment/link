@@ -17,3 +17,31 @@ at the archive). Verdict per hit, at `0bf021de` plus this commit:
 | the discharge join's plan | `lateral / per row` | 5 | R/lnk_discharge.R only, each describing the code beside it. Hold. |
 
 Nothing left above its source of truth.
+
+## Second pass, after round 4 (at `7d7a4980` plus the fixing commit)
+
+Round 4 showed the first pass too narrow: six facts, no `R/`, `tests/` or `data-raw` scripts, and
+patterns that depend on word order. It found three restatements round 3 had reworded wrongly
+(habitat_thresholds.md 33, habitat_discharge_models.md 129, habitat_scoring.md 5), cut rather
+than reworded a third time, and two lines outside the text scope (R/lnk_discharge.R 267,
+tests/testthat/test-lnk_config.R 542), both fixed.
+
+Widened set: every line naming `default_tuned` within 80 characters of `only`, `calibrat`,
+`0.1349`, `0.043`, `0.078`, `0.96`, `alone`, `keeps` or `carries`, over `R/`, `tests/`,
+`data-raw/*.R`, `data-raw/*.sh` and `inst/extdata/configs/`: 2 hits after the fixes,
+tests/testthat/test-lnk_config.R 433 (a test named for what it checks) and default_mad/README.md 23
+(the vocabulary sentence); both hold. Round 4's added facts:
+- rules fitted on width that run on a MAD floor: habitat_thresholds.md 33 and the default_tuned
+  README name both; default_tuned/config.yaml 15-16 names GR only and is left (editing it moves the
+  bundle's config_hash; accepted in round 2).
+- the MAD maxima: both bundle READMEs give the full list (rounds 1 and 3).
+- which cells knowledge fills: the over-claiming parenthesis is cut.
+- "tune here": the bcfishpass README and RUNBOOK 2094 rewritten in round 3; no other hit for `tune`
+  near `default_tuned`.
+- "thresholds alone": RUNBOOK §7 and habitat_discharge_models.md both name default_tuned's dimensions.
+- bundle_cfg parity: barriers_seed.R's comment says what bundle_cfg() does not compare.
+- which inputs build at HEAD: only data-raw/habitat_score/README.md says, and the research file points to it.
+- data-raw/species_pooling_evidence.R 347 labels a dated figure ("0.1349 (default_tuned)"): historical, left.
+
+Round 4's fixes are a cut sentence, a cut parenthesis, a cut clause and two one-line corrections,
+so no new claim was written for a further round to check.

@@ -539,8 +539,8 @@ test_that("a tuned threshold reaches frs_params; bcfishpass stays put", {
 
   tuned_dir <- file.path(withr::local_tempdir(), "tuned")
   dir.create(tuned_dir)
-  # Start from default's thresholds: default_tuned's own carry calibrated
-  # CH/BT values (#284), so BT would differ before this test changes anything.
+  # Start from default's thresholds: default_tuned's own carry knowledge's
+  # filled values (#480), so BT would differ before this test changes anything.
   th <- utils::read.csv(file.path(lnk_config("default")$dir,
                                   "parameters_habitat_thresholds.csv"),
                         check.names = FALSE)
