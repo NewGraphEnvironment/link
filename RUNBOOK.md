@@ -2317,7 +2317,7 @@ next dispatch.**
     MAD producer measures wet at observations on `cw` builds through the validator),
     and the export's manifest names the source per WSG.
   - **How much of a group's flow is missing (link#387, #480).** At run open each group's
-    row records `discharge_lines` (distinct FWA lines, the stream edge types, in a group
+    row records `discharge_lines` (distinct FWA lines of `.lnk_discharge_coverage_edges`, in a group
     that reads flow: method `mad`, a rule-level `mad:`, or a near-river pair measured by
     discharge) and `discharge_lines_no_flow` (of those, the lines with no value in the
     bundle's source after the fill the run applies); a `cw` group that reads no flow logs
