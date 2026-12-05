@@ -118,3 +118,15 @@ mandate; the merge stays with me.
   calibration
 - builds 2 and 3 (`default_tuned` into `zz480_default_tuned`, `default_mad` into `fresh_default_mad`) follow, each
   with the 50 line-rule groups' barrier rows loaded from this build (decision 11), so each models only the 19
+
+### Phase 1 and 3 landed (2026-12-04 evening, MST)
+
+- Variants build done (395.9 min beside the `default` five-group build); `default_mad` added as a second bundle
+  variant (`3eda2d94`) to part the switch to `mad` from the filled rows; three-variant score copied to
+  `data-raw/logs/default_tuned_480/` with `km_pars_bulk.csv` and `trace_pars.csv` (`00a4a3e1`).
+- Research rewrite and sibling files (`00a4a3e1`); ladders retired (`f17f3ec0`); NEWS (`8b78dd0e`).
+- Phase 3 (`3567eba4`): split streams layers, `pars_overlap.rds`, `pars_tuned.gpkg` / `.rds` (Table River),
+  vignette section, README figure. Context layers came through the tunnel (PG_*_SHARE set in R's environment).
+- `default` five-group build: BONP (a line-rule group) timed out at 30 min in fresh's near-river walk at 20:36 UTC
+  while the variants build loaded the database (`[wsg_stall] BONP` lines in the local leg log); re-model it under
+  the run uid once the run ends, then `--recompute-only`.
