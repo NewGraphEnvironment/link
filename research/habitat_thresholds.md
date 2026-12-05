@@ -52,7 +52,7 @@ Built on one segmentation (`default`'s base over the closure of the nine BT grou
 | PARS | GR | 1,030 | 1,017 | 1,017 | 1,482 | 1,588 | 1,828 |
 | PARS | RB | 1,570 | 1,683 | 1,683 | 2,546 | 2,862 | 2,862 |
 
-The switch to `mad` moves every species; the filled rows move only their own. Every species and stage the table leaves to `default` (CM, PK, RB, SK; CH, CO, GR and ST spawning) is identical in `default_mad` and `default_tuned`, and each remaining difference sits in a filled cell. Traced segment by segment in PARS (`trace_pars.csv`): 226.6 of the 245.0 km GR rearing gains lie in the new gradient band (0.0349, 0.0549], and 1,502.3 of the 1,503.6 km BT rearing losses on segments whose discharge lies in [0.021, 0.35); the rest is rearing clusters joining or splitting.
+The switch to `mad` moves every species; the filled rows move only their own. Every species and stage the table leaves to `default` (CM, PK, RB, SK; CH, CO, GR and ST spawning) holds the same km, to the hundredth, in `default_mad` and `default_tuned`, and each remaining difference sits in a filled cell. Traced segment by segment in PARS (`trace_pars.csv`): 226.6 of the 245.0 km GR rearing gains lie in the new gradient band (0.0349, 0.0549], and 1,502.3 of the 1,503.6 km BT rearing losses on segments whose discharge lies in [0.021, 0.35); the rest is rearing clusters joining or splitting.
 
 ## link's use rate beside the table's picks
 
