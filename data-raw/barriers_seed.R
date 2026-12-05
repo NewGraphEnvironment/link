@@ -36,7 +36,7 @@
 #     --root=<dir>               a directory for the export (written once,
 #                                reused when its manifest names the groups)
 #
-# Local docker fwapg (:5432) unless PG* says otherwise.
+# Local docker fwapg (localhost:5432), as the run drivers; PG* is not read.
 
 suppressPackageStartupMessages({
   pkgload::load_all(quiet = TRUE)
@@ -93,13 +93,12 @@ for (ax in c("cut", "acc")) {
   }
 }
 message(sprintf("tokens: %s and %s share cut %s, acc %s", from$config,
-                to$config, tok_from$cut, tok_from$acc))
+                to$config, tok_from[["cut"]], tok_from[["acc"]]))
 
-conn <- lnk_db_conn(dbname = Sys.getenv("PGDATABASE", "fwapg"),
-                    host = Sys.getenv("PGHOST", "localhost"),
-                    port = as.integer(Sys.getenv("PGPORT", "5432")),
-                    user = Sys.getenv("PGUSER", "postgres"),
-                    password = Sys.getenv("PGPASSWORD", "postgres"))
+# The local fwapg the run drivers write (wsg_run_one.R), named explicitly: a
+# user's ~/.Renviron can set PG* to another host, and wins over an export.
+conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
+                    user = "postgres", password = "postgres")
 on.exit(DBI::dbDisconnect(conn), add = TRUE)
 
 # Each source group's newest finished build must carry the tokens the source
@@ -117,11 +116,11 @@ if (length(miss) > 0L) {
        paste(miss, collapse = ", "), call. = FALSE)
 }
 bad <- src$w[src$token_cut %in% NA | src$token_acc %in% NA |
-               src$token_cut != tok_from$cut | src$token_acc != tok_from$acc |
+               src$token_cut != tok_from[["cut"]] | src$token_acc != tok_from[["acc"]] |
                src$config_name != from$config]
 if (length(bad) > 0L) {
   stop("in ", from$schema, " the newest build of ", paste(bad, collapse = ", "),
-       " is not ", from$config, " at ", tok_from$cut, " ", tok_from$acc,
+       " is not ", from$config, " at ", tok_from[["cut"]], " ", tok_from[["acc"]],
        call. = FALSE)
 }
 
