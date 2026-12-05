@@ -424,8 +424,8 @@
   # .lnk_discharge_coverage() found on BULK).
   tmp <- "zz_lnk_discharge_join"
   .lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s", tmp))
-  on.exit(DBI::dbExecute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s", tmp)),
-          add = TRUE)
+  on.exit(.lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s",
+                                        tmp)), add = TRUE)
   .lnk_db_execute(conn, sprintf(
     "CREATE TEMP TABLE %s AS
      SELECT d.linear_feature_id, d.mad_m3s, d.mad_m3s_source FROM %s d
