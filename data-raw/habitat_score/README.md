@@ -26,7 +26,8 @@ threshold cell stepped out from the base). What they still build and score:
   commit before #480, as the ladders below.
 - **Structure variants** (#364, #327): a rule change through `dims` or fixed `*_river_*`
   cells. `variants_327.csv` and the structure rows of `variants_364.csv`, with their roles
-  files.
+  files. #364's rows equal the base at HEAD (its rules moved into `default`), so the build
+  stops on them: build them from link `b26d406f`, as below.
 
 The ladder inputs (`variants.csv` and `wsg_roles.csv` for #284, `variants_302.csv` and
 `wsg_roles_302.csv`, `variants_331.csv`, and the near-river ladder rows of

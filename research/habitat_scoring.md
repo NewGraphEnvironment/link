@@ -61,7 +61,7 @@ The questions scoring had to answer: how much rearing length the BT gradient cha
 | 0.1249 → 0.1349 | 163 | 21 | 29 | 0.71 | 0.89 | take | take |
 | 0.1349 → 0.1449 | 138 | 8 | 25 | 0.32 | 0.40 | keep (n < 10) | refuse |
 
-- Both steps to 0.1349 are taken and the step past it is not: underpowered under the rule as fixed, refused under the alternative floor, so `default_tuned` keeps 0.1349 either way.
+- Both steps to 0.1349 are taken and the step past it is not: underpowered under the rule as fixed, refused under the alternative floor, so `default_tuned` kept 0.1349 either way (until #480, which took knowledge's 0.1049).
 - **Capture against cost** (held out, all stages): stream-rearing capture goes from 81.2 % under `default` to 84.2 % at 0.1349 (1,841 → 1,908 of 2,266 locations) for 585 km more rearing (+5.7 %). 0.1449 adds 138 km for 8 more.
 - **How much rearing the change adds** (`habitat_change.csv`, `default` → 0.1349, BT stream rearing): **19,133 → 20,237 km, +1,105 km (+5.8 %)** across the 12 groups; spawning is unchanged.
 

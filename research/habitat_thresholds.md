@@ -8,7 +8,7 @@
 
 `data-raw/thresholds_knowledge_fill.R` writes `default_tuned/parameters_habitat_thresholds.csv` from `default`'s, filling only the table's `fitted` rows (#480's plan gate, decisions 1, 4 and 5): a `size` or `gradient` row sets its column; a near-river exception sets the pair, measured by discharge (`<stage>_river_measure = discharge`, the width minimum cleared); a fitted rule with no exception clears the pair. `underpowered`, `no_response`, `no_stream_rule` and `not_modelled` rows leave `default`'s value. The table is read at the tag and refused when its md5 moves.
 
-`default_tuned` puts every group on `mad` (its own `parameters_habitat_method.csv`, 246 groups, decision 2), reads wet's discharge with main stems filled, and carries its own `dimensions.csv` and `rules.yaml` so the published near-river scope applies (`both` on CH rearing, where `default` keeps `wetland_flow`; CO and ST rearing are `both` in `default` too, and a spawning pair always applies to the spawn stream rule, so BT spawning's needs no scope; decision 7). It resolves to `cut-full-top-5 acc-v9 grad-seg q-wet-fill`, `default`'s cut, access and gradient tokens, so the two share segments and access.
+`default_tuned` puts every group on `mad` (its own `parameters_habitat_method.csv`, 246 groups, decision 2), reads wet's discharge with main stems filled, and carries its own `dimensions.csv` and `rules.yaml` so the published near-river scope applies (`both` on CH rearing, where `default` keeps `wetland_flow`; CO and ST rearing are `both` in `default` too, and a spawning pair always applies to the spawn stream rule, so BT spawning's needs no scope; decision 7). It resolves to `cut-full-top-5 acc-v9 grad-seg q-wet-fill`, `default`'s cut, access and gradient tokens, and it inherits every other input to the barrier rows from `default`, so the two share segments and access.
 
 | Species | Stage | Cell | `default` | `default_tuned` | Table status | `holds_196` |
 |---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@
 | ST | rear | `rear_gradient_max` | 0.0849 | 0.0849 | fitted | TRUE |
 | ST | rear | pair: discharge ≥ 1 m³/s within 250 m | none | **added** | fitted | FALSE |
 
-`holds_196` is knowledge's test of whether the pick holds on the 196-group evaluation; FALSE does not refuse a row here. Every spawning stage but BT's is `no_response`, WCT rearing `underpowered`, RB and KO `not_modelled`: those keep `default`'s values, and their tuning is a knowledge issue drafted with #480 (taking over #343 and #322). GR rearing was fitted on width; under `mad` it runs on `default`'s MAD floor (0.021 m³/s) with the published gradient.
+`holds_196` is knowledge's test of whether the pick holds on the 196-group evaluation; FALSE does not refuse a row here. Every spawning stage but BT's is `no_response`, WCT rearing `underpowered`, RB and KO `not_modelled`: those keep `default`'s values, and their tuning is a knowledge issue drafted with #480 (taking over #343 and #322). GR rearing and BT spawning were fitted on width; under `mad` they run on `default`'s MAD floors (0.021 and 0.041 m³/s) with the published gradient, and BT spawning's width (2 m) is not read.
 
 What the values were tuned on, stated rather than corrected (decisions 3 and 6): fwapg's discharge on `default`'s minimal network (`cut-min`, link run `20261102_203300-60ab009d`, `config` `default`), while `default_tuned` runs on wet's discharge with fill on the full network. knowledge#348 retunes on wet, knowledge#349 on the full network.
 

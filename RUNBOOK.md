@@ -2091,7 +2091,8 @@ so a threshold change moved the parity reference too.
 
 - **bcfishpass's copy is frozen.** It is fresh's file byte-for-byte (bcfishpass
   `parameters/example_newgraph` + fresh's edge-type columns). csv-sync ignores
-  it (`source` is fresh, not bcfishpass). Tune in `default_tuned`, never here.
+  it (`source` is fresh, not bcfishpass). Never tune here: `default_tuned`'s values come from knowledge's published table through
+  `data-raw/thresholds_knowledge_fill.R` since #480, and its tests pin them.
 - **A bundle that declares none falls back to fresh's copy**, with a message, and
   its `config_hash` then covers that file as `fresh:parameters_habitat_thresholds.csv`.
 - **Not every column is live on link's path.** Rules inherit gradient and channel
@@ -2328,7 +2329,8 @@ next dispatch.**
   - **`default_mad`** is `default` with every group on `mad`, on wet's discharge with the
     fill (`fresh_default_mad`): its own `parameters_habitat_method.csv` and nothing else,
     so set beside `default` it measures the switch to `mad` alone, and beside
-    `default_tuned` the filled thresholds alone. A group missing from its method table
+    `default_tuned` the filled thresholds together with `default_tuned`'s own dimensions
+    (CH rearing's near-river pair at `both`). A group missing from its method table
     falls back to `cw`.
   - **Every host that runs a wet config needs wet's table**, `cw` groups included,
     because prepare joins discharge for every group; prepare stops with the load

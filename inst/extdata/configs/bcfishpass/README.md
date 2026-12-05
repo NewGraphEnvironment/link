@@ -19,7 +19,7 @@ The bundle is consumed via `lnk_config("bcfishpass")` (manifest only — paths +
 ## What NOT to do here
 
 - Do not hand-edit `rules.yaml` — edit `dimensions.csv` and run `lnk_rules_build()`
-- Do not tune `parameters_habitat_thresholds.csv` here — it is the parity reference. Calibrated values belong in `default_tuned`.
+- Do not tune `parameters_habitat_thresholds.csv` here — it is the parity reference. `default_tuned`'s values come from knowledge's published table (`data-raw/thresholds_knowledge_fill.R`).
 - Do not hand-edit files under `overrides/` — they are synced from bcfishpass upstream; file your correction there instead (see [smnorris/bcfishpass](https://github.com/smnorris/bcfishpass))
 
 ## Regenerating rules.yaml

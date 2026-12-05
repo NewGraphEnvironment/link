@@ -111,7 +111,7 @@ What `mad` keeps against `cw` on held-out groups: BT rearing 13,526 → 9,205 km
 
 **Verified:** 2026-12-05 · **Produced by:** three `study_area_run.sh` closure builds of PARS, ELKR, LNIC, BULK and MORR (19 groups each) into scratch schemas, `default` first with its 50 line-rule groups, the other two seeded with those groups' barrier rows (`data-raw/barriers_seed.R`); `data-raw/logs/default_mad_389/km.R` → `km.csv`, `km_totals.csv`
 
-`default_mad` is `default` with every group on `mad`, on wet's discharge with the fill. Set beside `default` it changes the model alone; beside `default_tuned` it changes knowledge's filled thresholds alone. Accessible km are the same in all three bundles for every species and group, as their shared `cut` and `acc` tokens require.
+`default_mad` is `default` with every group on `mad`, on wet's discharge with the fill. Set beside `default` it changes the model alone; beside `default_tuned`, knowledge's filled thresholds and `default_tuned`'s own dimensions (CH rearing's near-river pair at `both`). Accessible km are the same in all three bundles for every species and group: they share the `cut` and `acc` tokens and inherit every other input to their barrier rows from `default`.
 
 | Species | Stage | Groups | `default` km | `default_mad` | `default_tuned` | `mad` against `default` |
 |---|---|---|---|---|---|---|
@@ -126,7 +126,7 @@ What `mad` keeps against `cw` on held-out groups: BT rearing 13,526 → 9,205 km
 | RB | rearing | 5 | 10,327 | 10,433 | 10,433 | +1.0 % |
 
 - **For BT, GR and RB the switch to `mad` moves little** (2.1 % or less for BT and RB, and GR spawning; GR rearing +7.3 % in PARS), because #307 converted their MAD minima from their own width minima.
-- **For the salmon it moves a lot, and the cause is `default`'s MAD values, not the model.** `default`'s CH, CO, PK, SK and ST MAD minima predate #307 and were never converted from their width minima: pink spawning needs 0.41 m³/s where its 2.1 m width would convert to about a tenth of that, so it loses 43 %; chum's 0.023 is looser than its width, so it gains 8 %. A `mad` group under `default` is therefore judged on another size of stream than a `cw` group for these species. Converting their minima as #307 did, or tuning them (knowledge's table fills only the rearing pairs), is what would make `default`'s two models agree.
+- **For the salmon it moves a lot, and the cause is `default`'s MAD values, not the model.** `default`'s CH, CO, PK, SK and ST MAD minima predate #307 and were never converted from their width minima: pink spawning needs 0.41 m³/s where its 2.1 m width would convert to about a tenth of that, so it loses 43 %; chum's 0.023 is looser than its width, so it gains 8 %. A `mad` group under `default` is therefore judged on another size of stream than a `cw` group for these species. Converting their minima as #307 did, or tuning them (knowledge's table fills only the rearing MAD minima and near-river pairs of CH, CO and ST), is what would make `default`'s two models agree.
 - **`default_tuned` differs from `default_mad` only where knowledge's table fills a cell:** BT both stages, CH, CO, GR and ST rearing. CM, PK, RB, SK and WCT, and the other spawning stages, hold the same km in both, which repeats on five groups what #480's variants build found on one segmentation.
 - **wet values most lines of these groups:** 19 (LARL) to 1,572 (LSKE) lines per group carry no flow after the fill, of 19 groups, against 26,099 of 26,099 in BULK on fwapg (`coverage_default_mad.csv`, `control_coverage.csv`).
 

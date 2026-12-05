@@ -25,7 +25,7 @@ knowledge publishes a table of tuned rules, one row per rule component, with a s
 | GR rearing | width 1.5 m, gradient 0.0549, no near-river pair | MAD floor 0.021 m³/s (the rule was fitted on width) |
 | ST rearing | MAD floor 0.5 m³/s, gradient 0.0849, near-river pair 1 m³/s within 250 m | |
 
-Every near-river pair is measured by discharge. Every other species and stage (WCT, whose fit is underpowered; RB and KO, not modelled in the run knowledge tuned on; every spawning stage but BT's) keeps `default`'s values. The MAD maxima are `default`'s (CH 100, CO 40, ST 60 m³/s rearing).
+Every near-river pair is measured by discharge. Every other species and stage (WCT, whose fit is underpowered; RB and KO, not modelled in the run knowledge tuned on; every spawning stage but BT's) keeps `default`'s values. The MAD maxima are `default`'s (rearing CH 100, CO and WCT 40, ST 60 m³/s; WCT spawning 59.15).
 
 Two differences between where the numbers were tuned and where this bundle runs them: knowledge tuned on the minimal network's segments and fwapg's discharge; this bundle classifies the full network on wet's discharge. Where both discharge products value a location they agree closely; wet covers groups fwapg does not. The research doc, [`research/habitat_thresholds.md`](../../../../research/habitat_thresholds.md), has the per-row evidence.
 

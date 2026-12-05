@@ -103,7 +103,8 @@ for (ax in c("cut", "acc")) {
 # observation records and exclusions, cabd_additions_barriers): every loaded
 # override file but the habitat thresholds and method table, and every
 # pipeline key but the schema and the discharge source and fill, must be
-# the same in both bundles (as habitat_variants_build.R's bundle_cfg()).
+# the same in both bundles (bundle_cfg() in habitat_variants_build.R compares
+# the override files the same way; it does not compare pipeline keys).
 if (!identical(cfg_from$species, cfg_to$species) ||
     !identical(cfg_from$species_paused, cfg_to$species_paused)) {
   stop(from$config, " and ", to$config, " model other species", call. = FALSE)
@@ -173,25 +174,34 @@ if (!all(groups %in% have)) {
                       wsgs = groups)
 }
 
-done <- character(0)
+# Every target's dependency list first, checked whole, so a refusal comes
+# before any load: the rows loaded must be the builds checked above, and a
+# reused root can hold an older export of the source, or another schema's
+# under the same config.
+plan <- list()
+claimed <- character(0)
 for (tg in targets) {
   f <- lnk_downstream_files(manifest, wsg = tg, config = from$config)
-  keep <- f$class == "exported" & f$wsg %in% setdiff(groups, done)
+  keep <- f$class == "exported" & f$wsg %in% setdiff(groups, claimed)
   if (!any(keep)) next
-  # The rows loaded must be the builds checked above: a reused root can hold
-  # an older export of the source, or another schema's under the same config.
-  stale <- unique(f$wsg[keep][f$run_id[keep] !=
-                                src$run_id[match(f$wsg[keep], src$w)]])
-  if (length(stale) > 0L) {
-    stop(root, " holds other builds of ", paste(stale, collapse = ", "),
-         " than ", from$schema, "'s newest: use a new --root", call. = FALSE)
-  }
   ff <- f[keep, , drop = FALSE]
   at <- attributes(f)
   for (nm in setdiff(names(at), c("names", "row.names", "class"))) {
     attr(ff, nm) <- at[[nm]]
   }
-  r <- lnk_downstream_load(conn, ff, cfg_to)
+  plan[[tg]] <- ff
+  claimed <- c(claimed, ff$wsg)
+}
+all_rows <- do.call(rbind, lapply(plan, function(x) as.data.frame(x)[, c("wsg", "run_id")]))
+stale <- if (is.null(all_rows)) character(0) else
+  unique(all_rows$wsg[all_rows$run_id != src$run_id[match(all_rows$wsg, src$w)]])
+if (length(stale) > 0L) {
+  stop(root, " holds other builds of ", paste(stale, collapse = ", "),
+       " than ", from$schema, "'s newest: use a new --root", call. = FALSE)
+}
+done <- character(0)
+for (tg in names(plan)) {
+  r <- lnk_downstream_load(conn, plan[[tg]], cfg_to)
   done <- c(done, r$wsg)
   message(sprintf("%s: loaded %s", tg, paste(r$wsg, collapse = ", ")))
 }
