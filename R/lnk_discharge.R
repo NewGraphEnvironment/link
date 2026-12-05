@@ -416,12 +416,31 @@
   .lnk_db_execute(conn, sprintf(
     "UPDATE %s t SET mad_m3s = NULL, mad_m3s_source = NULL
       WHERE t.watershed_group_code IN (%s)", table, aoi_sql))
+  # The groups' discharge first, into a session temp table (their FWA lines,
+  # which the working streams split), then the update from it: as one statement the fill's lateral lookups were planned per
+  # updated row, and a fill over every group of a mad bundle passed the run's
+  # 30 min statement bound in 9 of 19 groups (link#480; seconds this way, as
+  # .lnk_discharge_coverage() found on BULK).
+  tmp <- "zz_lnk_discharge_join"
+  .lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s", tmp))
+  on.exit(DBI::dbExecute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s", tmp)),
+          add = TRUE)
+  .lnk_db_execute(conn, sprintf(
+    "CREATE TEMP TABLE %s AS
+     SELECT d.linear_feature_id, d.mad_m3s, d.mad_m3s_source FROM %s d
+      WHERE d.linear_feature_id IN (
+        SELECT linear_feature_id FROM whse_basemapping.fwa_stream_networks_sp
+         WHERE watershed_group_code IN (%s))",
+    tmp, .lnk_discharge_sql(aoi, fill = fill, source = source), aoi_sql))
+  .lnk_db_execute(conn, sprintf(
+    "CREATE INDEX ON pg_temp.%s (linear_feature_id)", tmp))
+  .lnk_db_execute(conn, sprintf("ANALYZE pg_temp.%s", tmp))
   .lnk_db_execute(conn, sprintf(
     "UPDATE %s t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3s_source
-       FROM %s d
+       FROM pg_temp.%s d
       WHERE d.linear_feature_id = t.linear_feature_id
         AND t.watershed_group_code IN (%s)",
-    table, .lnk_discharge_sql(aoi, fill = fill, source = source), aoi_sql))
+    table, tmp, aoi_sql))
   invisible(NULL)
 }
 

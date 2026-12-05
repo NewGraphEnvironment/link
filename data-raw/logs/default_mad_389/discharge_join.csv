@@ -1,0 +1,7 @@
+group,source,fill,old_s,new_s,rows,valued,differ
+BULK,wet,TRUE,,0.8,32472,30015,0
+BULK,wet,FALSE,0.4,0.6,32472,30011,0
+BULK,fwapg,FALSE,0.1,0.2,32472,0,0
+LNIC,wet,TRUE,>1800 (run's statement bound),6.4,,,
+LFRA,wet,TRUE,>1800 (run's statement bound),1.4,,,
+THOM,wet,TRUE,>1800 (run's statement bound),1.8,,,
