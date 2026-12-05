@@ -92,7 +92,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 9 | #477 | 12, 13: mapping codes as rules, the persist and run API (8 issues) | done: https://github.com/NewGraphEnvironment/link/pull/526 | A | 3, 7, 8, 13 | opus |
 | - [x] 10 | #478 | 14, 15: snapping, habitat upstream of each crossing (6 issues) | done: https://github.com/NewGraphEnvironment/link/pull/518 | C | 3 | opus |
 | - [x] 11 | #479 | 16: what blocks access at a barrier (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/521 | C | 3, 10, 16 | fable then opus |
-| - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | knowledge#139 decided 2026-12-03: knowledge's tuning sets the flow numbers | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
+| - [x] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | done: https://github.com/NewGraphEnvironment/link/pull/586 | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
 | - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32 | opus |
@@ -408,7 +408,7 @@ bcfishpass (dams per species, evidence over dams); #386 owner-only persistence o
 
 ### 17. Thresholds from knowledge's published table
 
-- [ ] Carried by move 12, #480
+- [x] Carried by move 12, #480 (merged in https://github.com/NewGraphEnvironment/link/pull/586)
 
 **Touches:** `inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv`, `data-raw/habitat_variants_build.R`, `data-raw/habitat_variants_score.R`, `data-raw/habitat_validate.R`, `research/habitat_thresholds.md`
 
@@ -425,7 +425,7 @@ proposed `default` beside #343.
 
 ### 18. MAD everywhere on wet's flows
 
-- [ ] Carried by move 12, #480
+- [x] Carried by move 12, #480 (merged in https://github.com/NewGraphEnvironment/link/pull/586)
 
 **Touches:** `R/lnk_preflight_discharge.R`, `R/lnk_log.R`, `inst/extdata/vocabulary.csv`, and a new default_mad bundle
 
@@ -437,7 +437,7 @@ dispatcher.
 
 ### 19. The PARS vignette
 
-- [ ] Carried by move 12, #480
+- [x] Carried by move 12, #480 (merged in https://github.com/NewGraphEnvironment/link/pull/586)
 
 **Touches:** `data-raw/wsg_vignette_data.R`, `vignettes/`, `inst/vignette-data/`, `data-raw/readme_figure.R`
 
