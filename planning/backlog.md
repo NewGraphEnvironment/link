@@ -69,7 +69,7 @@ v0.60.0 (2026-12-04) gives the tables fresh writes a unique key, and v0.60.1 (20
 `.frs_run_connectivity`; `default`'s GR row is still 0.0349 and 4; `default_tuned` overrides the whole
 thresholds file, so #580 reaches `default`, `default_minimal` and `default_parent`; the stub S3 is the script
 `tests/testthat/fixtures/publish_488/aws`, which `tests/testthat/test-lnk_publish.R` copies into place; #566 is in flight on its own branch; the research check (2 files flagged:
-`species_presence.md` at 3,867 words, and the 2026-05-11 parity record on sections, a historical file move 24
+`species_presence.md` at 3,093 prose words, and the 2026-05-11 parity record on sections, a historical file move 24
 left as it is); open work in the knowledge repository on grayling (`repo:NewGraphEnvironment/knowledge is:open
 grayling`: a read of the FISS workbook records, open) and in fresh on the overlay (`repo:NewGraphEnvironment/fresh
 is:open known habitat`: its indicator matching, open); the singles' blockers re-read: #212 and #204 closed,
@@ -136,7 +136,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the BULK and MORR tiles trial (in flight on its own branch), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577, #490 and move 12 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the BULK and MORR tiles trial (in flight on its own branch), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -550,7 +550,7 @@ one fresh, `streams_parent` rebuilt, then a province-wide `default_parent` build
 `fresh_default_parent`). Every re-model owed since 0.82.0 rides the `default` run; the pre-run gate runs on
 each bundle first, and every host's primitives are re-snapshotted. Gate: the operator's word, and the run
 decisions stated per run; whether move 11's `acc` row goes in first. It waits on moves 31 and 34 (the fresh pin the
-builds run at; move 34's pin, fresh v0.60.0 or later, refuses duplicate keys and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again).
+builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again).
 knowledge waits on it: knowledge#220
 lists this build as member 2 of its publish umbrella.
 
@@ -820,7 +820,7 @@ Gate: the pin (0.60.1 once link's working tables are shown to hold no duplicate 
 bundle's `range_mode`; which bundles pass known spawning to connect (`bcfishpass` for parity; `default` is the
 owner's call, since it moves output). `.frs_run_connectivity` leaves the pinned internals. The range rule reaches the gate through
 `.lnk_habitat_gate_overlay(cfg, loaded)`, which every caller of `lnk_habitat_gate()` already uses, so no caller
-changes. Move 17 waits on it: v0.60.0 refuses a table holding duplicate keys, and the known-spawning choice
+changes. Move 17 waits on it: it sets the fresh pin the builds run at (v0.60.0 and later refuse a table holding duplicate keys), and the known-spawning choice
 can move output.
 
 ### 45. The publish test's flake
@@ -840,7 +840,7 @@ itself is a defect, said so before it is fixed. No gate.
 
 **Touches:** `research/species_presence.md`, `research/README.md`, `data-raw/wsg_species_presence_map.R`, `data-raw/logs/presence_range_515/README.md` (and the repo's CLAUDE.md status blocks, in words as most batches leave that file off this line)
 
-#582 (fold `research/species_presence.md`, 3,867 words, into one topic statement under the research check's
+#582 (fold `research/species_presence.md`, 3,093 prose words against the check's 3,000, into one topic statement under the research check's
 limits, deleting what later findings superseded; `data-raw/wsg_species_presence_map.R`, `data-raw/logs/presence_range_515/README.md` and
 `CLAUDE.md`'s status blocks cite its sections by heading, so each citation follows its heading). No gate. Before move 29, which adds kokanee's story to the
 file.

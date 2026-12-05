@@ -60,7 +60,7 @@ Start it with `/planning-init <this issue> park review`.
 ## Read on 2026-12-04 (steps 0 to 4)
 
 - `origin/main` at b424bbdf (link 0.105.0); 46 open issues, the same at the re-list; 5 unplaced (#580, #579, #577, #575, #573).
-- Research check: `species_presence.md` FLAG words (3,867); the 2026-05-11 parity record FLAG sections (historical, left as every pass since move 24 has).
+- Research check: `species_presence.md` FLAG words (3,093 prose words; `wc -w` reads 3,867, counting tables); the 2026-05-11 parity record FLAG sections (historical, left as every pass since move 24 has).
 - fresh's range-rule issue and its backlog move both closed 2026-12-03 with fresh v0.59.0 (overlay `range_mode`; exported `frs_habitat_connect(known =)`, which also closes the classify trigger #132 waited on). v0.60.0 (2026-12-04) adds a unique key on the tables fresh writes. v0.60.1 (2026-12-04 17:33 UTC) adds a fresh test pinning the four internals link calls (found by code-check round 1; the pass first called v0.60.0 the latest). link pins v0.58.0.
 - fresh's configurable-column-name issue (#133's blocker) is still open; fresh's id_segment-at-assignment move (half of #203) is still open; fwapg's downstream-walk decision (#366's blocker) is still open.
 - The knowledge repository's grayling baseline issue closed 2026-12-04; its FISS-workbook read for grayling and its baselines-steering issue are open.

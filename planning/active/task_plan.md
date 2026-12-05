@@ -89,7 +89,7 @@ Body:
 
 > **If we do it:** `research/species_presence.md` states what is known about which species each watershed group holds, and how a record counts toward it, in under 3,000 words, so move 29's kokanee section is added to a current statement. **If we never do:** the research check flags it on every pass, and kokanee's return grows it further.
 >
-> The research check flags it on `words`: 3,867 prose words against 3,000 (`research_check.sh`, 2026-12-04). Revise each finding in place and delete what a later one superseded; git and the archive READMEs hold the history (`planning.md`, "One topic file, revised in place"). Move 29 (#553) edits this file. Placed in move 35, batch 46, by the 2026-12-04 backlog pass (#579): before move 29.
+> The research check flags it on `words`: 3,093 prose words against 3,000 (`research_check.sh`, 2026-12-04). Revise each finding in place and delete what a later one superseded; git and the archive READMEs hold the history (`planning.md`, "One topic file, revised in place"). Move 29 (#553) edits this file. Placed in move 35, batch 46, by the 2026-12-04 backlog pass (#579): before move 29.
 
 ### Umbrella bodies, filed at step 7
 
@@ -111,7 +111,7 @@ Body:
 
 **Title:** `Backlog move 34: Known habitat in classify and connect, at fresh 0.60.1`, label `umbrella`
 
-> **If we do it:** link passes the bundle's known habitat to fresh as fresh v0.59.0 now allows, in the overlay's range rule and in the connectivity step, so we learn what the Babine sockeye known spawning and the Morice steelhead rearing against bcfishpass recover, and the provincial runs read the latest fresh. **If we never do:** both keep exact containment and fresh's internal connectivity call, and segments a fraction of a metre off a known range, or known spawning that bcfishpass reads as a rearing trigger, are never credited.
+> **If we do it:** link passes the bundle's known habitat to fresh as fresh v0.59.0 now allows, in the overlay's range rule and in the connectivity step, so we learn what the Babine sockeye known spawning and the Morice steelhead rearing against bcfishpass recover, and the provincial runs read the fresh it pins. **If we never do:** both keep exact containment and fresh's internal connectivity call, and segments a fraction of a metre off a known range, or known spawning that bcfishpass reads as a rearing trigger, are never credited.
 >
 > Backlog move 34 in `planning/backlog.md`. Run `/planning-init <this issue>`: one phase per batch, one PR. When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 34.
 >
@@ -156,12 +156,12 @@ Body:
 
 ### What the file gains (step 5)
 
-- A `**Verified:**` block after the 2026-12-03 one: "2026-12-04 against 46 open issues", the read of #580, #577, #575 and #573 (no comments on any), each premise against `origin/main` (b424bbdf, link 0.105.0): the pin is fresh v0.58.0 while fresh v0.59.0 ships what #573 and #132 waited on and v0.60.0 gives the tables fresh writes a unique key and v0.60.1 is the latest; `lnk_pipeline_connect()` still reaches `.frs_run_connectivity`; `default`'s GR row still 0.0349 and 4; `default_tuned` overrides the whole thresholds file; the stub S3 inside `tests/testthat/test-lnk_publish.R`; #566 in flight on its own branch; the research check (2 flagged: `species_presence.md` at 3,867 words, the 2026-05-11 parity record on sections); the peer searches in words (`repo:NewGraphEnvironment/knowledge is:open grayling`, `repo:NewGraphEnvironment/fresh is:open known habitat`) · the pass's own issue, #579 · three umbrellas for moves 33 to 35 and one research issue.
+- A `**Verified:**` block after the 2026-12-03 one: "2026-12-04 against 46 open issues", the read of #580, #577, #575 and #573 (no comments on any), each premise against `origin/main` (b424bbdf, link 0.105.0): the pin is fresh v0.58.0 while fresh v0.59.0 ships what #573 and #132 waited on and v0.60.0 gives the tables fresh writes a unique key and v0.60.1 is the latest; `lnk_pipeline_connect()` still reaches `.frs_run_connectivity`; `default`'s GR row still 0.0349 and 4; `default_tuned` overrides the whole thresholds file; the stub S3 inside `tests/testthat/test-lnk_publish.R`; #566 in flight on its own branch; the research check (2 flagged: `species_presence.md` at 3,093 prose words, the 2026-05-11 parity record on sections); the peer searches in words (`repo:NewGraphEnvironment/knowledge is:open grayling`, `repo:NewGraphEnvironment/fresh is:open known habitat`) · the pass's own issue, #579 · three umbrellas for moves 33 to 35 and one research issue.
 - Moves rows: move 33 (`open: start here`, lane E, `—`, `opus`) above move 12's row; moves 34 (`open`, E, `33`, `opus`) and 35 (`open`, J, `—`, `opus`) after it. Move 17's `waits on` gains `33, 34`; move 29's gains `33, 34, 35` (decisions 2 and 3).
 - The tracks line: #566 described as the BULK and MORR tiles trial (in flight), #577 added as the province's tiles PUBLISH (waits on an export carrying `access` and on the operator's word), and #577 added to the issues carrying `track:wedzin-webmap`.
 - The "What knowledge waits on, placed" line gains "grayling's proposed `default` (#580) in batch 43".
 - `## Order` rows 43 to 46 and batch sections 43 to 46, as the umbrella bodies above say, each opening `- [ ] Carried by move <m>, #<umbrella>` with its `**Touches:**` line.
-- Batch 25's prose: it waits on moves 31 and 34 (the pin the builds run at; fresh v0.60.0 or later refuses duplicate keys and move 34's known-spawning choice can move output), and 32 and 33 (`config_hash`). Batch 38's prose: its wait list gains 33, 34 and 35.
+- Batch 25's prose: it waits on moves 31 and 34 (the pin the builds run at; the fresh pin move 34's gate picks, v0.60.0 and later refusing duplicate keys, and move 34's known-spawning choice can move output), and 32 and 33 (`config_hash`). Batch 38's prose: its wait list gains 33, 34 and 35.
 - `## Singles` loses #132's line, and #213's, #203's and #169's lines are reworded as "Decided at the gate" says; the `**Verified:**` block names those blockers' states.
 - Batch sections 43 to 46 carry the Touches lines above (the draft holds them as written).
 
