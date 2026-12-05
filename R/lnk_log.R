@@ -331,6 +331,12 @@ cols_log <- c(
   # `fwapg` or `wet` (.lnk_discharge_source). NULL on a row from before it
   # was logged, which read fwapg. The validator checks it against its cfg.
   discharge_source       = "text",
+  # Flow coverage at run open (#387, .lnk_discharge_coverage): the group's FWA
+  # stream lines whose model reads flow (0 where none does), and how many of
+  # them have none in discharge_source after the fill. Information only.
+  # NULL on a row from before it was logged, or when the count failed.
+  discharge_lines         = "integer",
+  discharge_lines_no_flow = "integer",
   # The near_river pairs this WSG's rules read (#364), from fresh's
   # resolver under the group's size model (.lnk_near_river_logged):
   # `measure:threshold:distance_max`, sorted, `;`-joined; "" when none.
@@ -1129,7 +1135,9 @@ lnk_log_read <- function(conn, cfg, aoi = NULL, latest = TRUE,
                                run_uid = NA_character_,
                                run_label = NA_character_,
                                notes = NA_character_,
-                               tokens = lnk_vocabulary_resolve(cfg)) {
+                               tokens = lnk_vocabulary_resolve(cfg),
+                               coverage = .lnk_log_discharge_coverage(conn,
+                                                                      cfg, aoi)) {
   schema <- .lnk_table_names(cfg)$schema
   .lnk_log_create_tables(conn, schema)
 
@@ -1150,7 +1158,8 @@ lnk_log_read <- function(conn, cfg, aoi = NULL, latest = TRUE,
             "fresh_version", "fresh_sha", "fresh_dirty", "fresh_sha_source",
             "crate_version", "fwapg_sha", "bcfishobs_sha",
             "arg_dams", "arg_mapping_code", "arg_cleanup_working",
-            "discharge_fill", "discharge_source", "near_river",
+            "discharge_fill", "discharge_source",
+            "discharge_lines", "discharge_lines_no_flow", "near_river",
             "token_cut", "token_acc", "token_grad", "token_flow",
             "schema_persist", "wsg_upstream",
             "bcfp_model_run_id", "bcfp_model_version", "bcfp_pin_source",
@@ -1181,6 +1190,8 @@ lnk_log_read <- function(conn, cfg, aoi = NULL, latest = TRUE,
     .lnk_log_lit(conn, cleanup_working),
     .lnk_log_lit(conn, .lnk_discharge_fill_applied(cfg, aoi)),
     .lnk_log_lit(conn, .lnk_discharge_source(cfg)),
+    .lnk_log_lit(conn, coverage$n_lines),
+    .lnk_log_lit(conn, coverage$n_lines_no_flow),
     .lnk_log_lit(conn, .lnk_near_river_logged(cfg, aoi)),
     .lnk_log_lit(conn, tokens[["cut"]]),
     .lnk_log_lit(conn, tokens[["acc"]]),
@@ -1201,6 +1212,26 @@ lnk_log_read <- function(conn, cfg, aoi = NULL, latest = TRUE,
 
   list(run_id = run_id, config_hash = stamp$config_hash,
        schema = schema, schema_working = schema_working)
+}
+
+
+#' The flow coverage a run-log row records (#387), soft
+#'
+#' One group's `.lnk_discharge_coverage()` counts, or NA for both when the
+#' count fails or `aoi` is not one group: the counts are information, and the
+#' row opening is what must not fail.
+#' @noRd
+.lnk_log_discharge_coverage <- function(conn, cfg, aoi) {
+  na <- list(n_lines = NA_integer_, n_lines_no_flow = NA_integer_)
+  if (length(aoi) != 1L) return(na)
+  cov <- tryCatch(.lnk_discharge_coverage(conn, cfg, aoi),
+                  error = function(e) NULL)
+  if (!is.data.frame(cov) || nrow(cov) != 1L ||
+      !all(c("n_lines", "n_lines_no_flow") %in% names(cov))) {
+    return(na)
+  }
+  list(n_lines = as.integer(cov$n_lines),
+       n_lines_no_flow = as.integer(cov$n_lines_no_flow))
 }
 
 

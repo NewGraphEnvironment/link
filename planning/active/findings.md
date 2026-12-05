@@ -73,6 +73,8 @@ Start it with `/planning-init <this issue> park review`.
 
 | Error | Resolution |
 |-------|------------|
+| The pass called fresh v0.60.0 the latest and said `config_hash` moved for three bundles (code-check round 1) | v0.60.1 shipped 2026-12-04 17:33 UTC; `.lnk_config_files()` hashes every `config.yaml` on the extends chain, so all four move |
+| The round-1 fix described move 12 as in flight; it had merged 35 s earlier (code-check round 2) | `git merge origin/main`, conflict in the Moves table resolved to main's ticked row 12; the in-flight sentences dropped; #343, #322, #389 placed as singles |
 
 ## Found at the park's capture (2026-12-04, after the review)
 

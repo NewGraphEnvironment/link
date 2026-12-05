@@ -1,0 +1,33 @@
+name: default_mad
+description: |
+  The `default` bundle with every watershed group on mean annual discharge
+  (`mad`) in place of channel width (link#389): its streams are sized by the
+  MAD ranges in default's parameters_habitat_thresholds.csv (converted from
+  its width minima, link#307), read from wet's discharge with main stems
+  filled. Everything else (thresholds, rules, dimensions, overrides) is
+  default's. Where a line has no wet value even after the fill, every MAD
+  test fails and the line holds no stream habitat; the run log counts those
+  lines per group (<schema>.log.discharge_lines_no_flow, link#387).
+
+extends: default
+
+files:
+  parameters_habitat_method:
+    path: parameters_habitat_method.csv
+
+pipeline:
+  schema: fresh_default_mad
+  # Edge 1250 lines (main flow through double-line rivers) with no value take
+  # one along the network (link#305; see default_tuned/config.yaml).
+  discharge_fill: true
+  # wet's annual pick (link#331): it values the Skeena, Nass, Stikine, Liard
+  # and coastal lines fwapg does not. Every host that runs this bundle needs
+  # wet's table: data-raw/discharge_wet_load.R.
+  discharge_source: wet
+
+provenance:
+  parameters_habitat_method.csv:
+    source: link (hand-authored; link#389). Every group of default's presence table on `mad`
+    synced: '2026-12-04'
+    checksum: sha256:baad3ec24578d1ec48af80a581fa056965cd20c963b0e027b06354b01badc972
+    shape_checksum: sha256:cf285e3c204249a6b628424979ef780baa271add44cc8ea6512a44d6671a9eb5

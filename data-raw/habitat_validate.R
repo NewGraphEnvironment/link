@@ -20,9 +20,10 @@
 # the same observations, and stamp.txt says which tracker it was. When no
 # bundle declares a tracker, lnk_habitat_validate()'s own default applies.
 #
-# Absences (optional): with LNK_KNOWLEDGE_DIR pointing at the private
-# `knowledge` repo, FISS data-submission sites that were sampled (effort
-# recorded or no-fish-captured) become absences of a species when either
+# Absences: FISS data-submission sites, read from knowledge's published
+# files at a pinned tag (data-raw/habitat_validate_inputs.R, link#480), that
+# were sampled (effort recorded or no-fish-captured) become absences of a
+# species when either
 #   - no fish were caught (`nfc`) and no species is listed, or
 #   - species are listed, none is the species, and none is a taxon that
 #     could be it. Both lists are data, in data-raw/fiss_absence_taxa.csv
@@ -32,8 +33,7 @@
 # A site that caught fish but listed no species (most sites with an empty
 # list) says nothing about which species were absent, and is left out.
 # Sites snap to the nearest FWA stream within 100 m, the distance bcfishobs
-# A/B matches (the observations kept) use. `knowledge` is private and link is public, so no site row is
-# written here, only counts.
+# A/B matches (the observations kept) use. Only counts are written here.
 #
 # Writes to data-raw/logs/habitat_validate_283/ (or --out):
 #   summary.csv        lnk_habitat_validate()$summary, all bundles x buffers
@@ -151,7 +151,7 @@ for (i in seq_len(nrow(bundles))) {
   }
 }
 
-# -- absences (optional) and pooling: data-raw/habitat_validate_inputs.R -------
+# -- absences and pooling: data-raw/habitat_validate_inputs.R -------
 source(file.path("data-raw", "habitat_validate_inputs.R"))
 absences <- hv_fiss_absences(conn, species)
 abs_note <- attr(absences, "reason")
@@ -358,7 +358,7 @@ stamp <- c(
   sprintf("bcfishobs.observations rows: %s",
           dbGetQuery(conn, "SELECT count(*) FROM bcfishobs.observations")[[1]]),
   if (!is.null(abs_note)) sprintf("absences: none (%s)", abs_note) else
-  if (is.null(absences)) "absences: none (LNK_KNOWLEDGE_DIR unset)" else
+  if (is.null(absences)) "absences: none" else
     sprintf(paste("absences: %d sampled FISS sites snapped within the",
                   "snapshot WSGs (%s); usable as absences, before presence:",
                   "%s; other WSGs report NA; knowledge @ %s"),

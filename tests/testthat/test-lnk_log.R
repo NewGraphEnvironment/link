@@ -746,6 +746,34 @@ test_that(".lnk_log_run_start writes the output's vocabulary tokens", {
                            "'q-wet-fill'"))
 })
 
+test_that(".lnk_log_run_start writes the flow coverage counts (#387)", {
+  cfg <- lnk_config("default_tuned")
+  sql <- capture_write(
+    .lnk_log_run_start(fake_conn(), cfg, "BULK", "working_bulk",
+                       coverage = list(n_lines = 1234L, n_lines_no_flow = 7L)))
+  ins <- grep("INSERT INTO .*\\.log \\(", sql, value = TRUE)
+  expect_length(ins, 1L)
+  cols <- trimws(strsplit(sub("^.*\\.log \\(([^)]*)\\).*$", "\\1", ins),
+                          ",")[[1]])
+  i <- match(c("discharge_lines", "discharge_lines_no_flow"), cols)
+  expect_false(anyNA(i))
+  vals <- trimws(strsplit(sub("^.*VALUES \\((.*)\\)$", "\\1", ins), ",")[[1]])
+  # Every literal before the coverage ones is a plain scalar, so the comma
+  # split is positional up to them.
+  expect_identical(vals[i], c("'1234'", "'7'"))
+})
+
+test_that("a failed coverage count logs NULL and still opens the row", {
+  cov <- with_mocked_bindings(
+    .lnk_discharge_coverage = function(conn, cfg, aoi) stop("no table"),
+    .lnk_log_discharge_coverage(NULL, lnk_config("default_tuned"), "BULK"))
+  expect_identical(cov, list(n_lines = NA_integer_, n_lines_no_flow = NA_integer_))
+  expect_identical(
+    .lnk_log_discharge_coverage(NULL, lnk_config("default"), c("A", "B")),
+    list(n_lines = NA_integer_, n_lines_no_flow = NA_integer_))
+  expect_match(.lnk_log_lit(fake_conn(), NA_integer_), "^NULL$")
+})
+
 test_that(".lnk_log_run_start records a blank run_uid as NULL, not ''", {
   cfg <- lnk_config("default")
   sql <- capture_write(

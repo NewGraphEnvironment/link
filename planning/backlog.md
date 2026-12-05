@@ -75,7 +75,9 @@ grayling`: a read of the FISS workbook records, open) and in fresh on the overla
 is:open known habitat`: its indicator matching, open); the singles' blockers re-read: #212 and #204 closed,
 fresh's two id_segment issues closed and its id_segment-at-assignment move open · the pass's own issue, #579, whose body carries the owner's answers at the plan gate (move 33 first; moves 17 and 29
 wait on the new moves, move 17 provided move 33 starts soon; move 35 on `opus`; no wait on the FISS read) · three umbrellas filed for
-moves 33 to 35, and one research issue
+moves 33 to 35, and one research issue · merged with `origin/main` after move 12 landed (PR #586, link 0.106.0,
+2026-12-05): `default_tuned`'s thresholds file is now `default`'s with knowledge's fitted cells filled in, and
+`default_mad` reads `default`'s, both with every group on `mad`; batch 43 says what reaches them
 
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
@@ -108,8 +110,8 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 9 | #477 | 12, 13: mapping codes as rules, the persist and run API (8 issues) | done: https://github.com/NewGraphEnvironment/link/pull/526 | A | 3, 7, 8, 13 | opus |
 | - [x] 10 | #478 | 14, 15: snapping, habitat upstream of each crossing (6 issues) | done: https://github.com/NewGraphEnvironment/link/pull/518 | C | 3 | opus |
 | - [x] 11 | #479 | 16: what blocks access at a barrier (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/521 | C | 3, 10, 16 | fable then opus |
+| - [x] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | done: https://github.com/NewGraphEnvironment/link/pull/586 | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
 | - [ ] 33 | #583 | 43: grayling's `default` thresholds from the evidence (1 issue) | open: start here | E | — | opus |
-| - [ ] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | knowledge#139 decided 2026-12-03: knowledge's tuning sets the flow numbers | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
 | - [ ] 34 | #584 | 44: known habitat in classify and connect, at fresh 0.60.1 (2 issues) | open | E | 33 | opus |
 | - [ ] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | open | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
@@ -139,7 +141,7 @@ Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in
 not by a batch.
 
 What knowledge waits on, placed (#468's table): #460, #462 and #463 in batch 1; #400 in batch 2; #434 in
-batch 3; #402 and rainbow trout's return in batch 5; #346 and #343 in batch 17; rainbow trout's return (#497, knowledge#148) in batch 24; the province-wide `default_parent` build (#490, knowledge#220's member 2) in batch 25; grayling's proposed `default` (#580) in batch 43. #444 is closed: its table is
+batch 3; #402 and rainbow trout's return in batch 5; #346 in batch 17 (closed by move 12) and #343 as a single; rainbow trout's return (#497, knowledge#148) in batch 24; the province-wide `default_parent` build (#490, knowledge#220's member 2) in batch 25; grayling's proposed `default` (#580) in batch 43. #444 is closed: its table is
 built and knowledge#120 reads it.
 
 ## Order
@@ -431,7 +433,7 @@ bcfishpass (dams per species, evidence over dams); #386 owner-only persistence o
 
 ### 17. Thresholds from knowledge's published table
 
-- [ ] Carried by move 12, #480
+- [x] Carried by move 12, #480 (merged in https://github.com/NewGraphEnvironment/link/pull/586)
 
 **Touches:** `inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv`, `data-raw/habitat_variants_build.R`, `data-raw/habitat_variants_score.R`, `data-raw/habitat_validate.R`, `research/habitat_thresholds.md`
 
@@ -448,7 +450,7 @@ proposed `default` beside #343.
 
 ### 18. MAD everywhere on wet's flows
 
-- [ ] Carried by move 12, #480
+- [x] Carried by move 12, #480 (merged in https://github.com/NewGraphEnvironment/link/pull/586)
 
 **Touches:** `R/lnk_preflight_discharge.R`, `R/lnk_log.R`, `inst/extdata/vocabulary.csv`, and a new default_mad bundle
 
@@ -460,7 +462,7 @@ dispatcher.
 
 ### 19. The PARS vignette
 
-- [ ] Carried by move 12, #480
+- [x] Carried by move 12, #480 (merged in https://github.com/NewGraphEnvironment/link/pull/586)
 
 **Touches:** `data-raw/wsg_vignette_data.R`, `vignettes/`, `inst/vignette-data/`, `data-raw/readme_figure.R`
 
@@ -784,18 +786,23 @@ it. It goes before move 29, whose files it shares, and after move 31 (`RUNBOOK.m
 
 - [ ] Carried by move 33, #583
 
-**Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `README.md`, `research/habitat_discharge.md`, a new `data-raw/logs/grayling_default_580/`
+**Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default_tuned/config.yaml`, `README.md`, `research/habitat_discharge.md`, a new `data-raw/logs/grayling_default_580/`
 
 #580 (GR `rear_gradient_max` 0.0349 to 0.0549 and `spawn_channel_width_min` 4 to 3 in `default`, each value
-recorded with what it rests on and its standing; the other four GR values stay). `default_tuned` overrides the
-whole file, so the values reach `default`, `default_minimal` and `default_parent` (and `default_mad`, which move 12's branch adds with no thresholds file of its own, once it merges); `config_hash` moves for every `default`-family bundle, `default_tuned` included, since it hashes each `config.yaml` on the extends chain and `default`'s holds the thresholds file's checksum. No output token moves. Gate: the owner's yes to the two values; the evidence cited at the
+recorded with what it rests on and its standing; the other four GR values stay). The values reach `default`,
+`default_minimal`, `default_parent` and `default_mad`, which read `default`'s thresholds file. `default_tuned`
+carries its own copy, written by `data-raw/thresholds_knowledge_fill.R` from `default`'s file with knowledge's
+fitted cells on top (its GR rearing gradient is already 0.0549, its spawning width 4, copied from `default`), so
+the move re-runs the fill and commits its file and checksum, or says why `default_tuned` keeps 4. `default_tuned`
+and `default_mad` put every group on `mad`, where GR spawning is sized by `spawn_mad_min` (0.2, converted from
+4 m), so the width change reaches them only if that minimum is reconverted. `config_hash` moves for every
+`default`-family bundle, since each hashes `default`'s `config.yaml`, which holds the thresholds file's checksum.
+No output token moves. Gate: the owner's yes to the two values; the evidence cited at the
 knowledge repository's merged commit, not the branch commit the issue names; whether `spawn_mad_min`,
 converted from the old 4 m width (#307), is reconverted from 3 m or kept as #580's placeholder (reconverted,
 `research/habitat_discharge.md` changes too). It does not wait on that repository's open read of grayling's
-FISS workbook records (owner, at this pass's go). `README.md` prints GR's values in force; the PARS vignette prints the values of its cached run, which move 12's batch 19 rebuilds.
+FISS workbook records (owner, at this pass's go). `README.md` prints GR's values in force; the PARS vignette prints the values of its cached run, which move 12 rebuilt (PR #586).
 A before-and-after build of a few grayling groups measures what moves. Move 17 waits on it, as it waited on move 32.
-Move 12's in-flight branch also edits `README.md` and `research/habitat_discharge.md` (in other places), so whichever
-of the two PRs merges second merges `main` in first; move 33 does not wait on move 12 (owner, at this pass's code review).
 
 ### 44. Known habitat in classify and connect, at fresh 0.60.1
 
@@ -814,8 +821,7 @@ bundle's `range_mode`; which bundles pass known spawning to connect (`bcfishpass
 owner's call, since it moves output). `.frs_run_connectivity` leaves the pinned internals. The range rule reaches the gate through
 `.lnk_habitat_gate_overlay(cfg, loaded)`, which every caller of `lnk_habitat_gate()` already uses, so no caller
 changes. Move 17 waits on it: v0.60.0 refuses a table holding duplicate keys, and the known-spawning choice
-can move output. Move 12's in-flight branch also edits `RUNBOOK.md` and `tests/testthat/test-lnk_config.R`, so whichever of
-the two PRs merges second merges `main` in first.
+can move output.
 
 ### 45. The publish test's flake
 
@@ -855,6 +861,9 @@ file.
 - #20: literature and observation evidence for each departure from bcfishpass; knowledge now holds the literature evidence table.
 - #2: a fish passage literature store; knowledge now holds the literature stores.
 - #270: fwapg's load trace as `loader` rows; move 6 (PR #485) shipped the wrapper, which can be checked only at the next Freshwater Atlas reload.
+- #343: GR, RB and KO MAD minima on wet's discharge; move 12 (PR #586) left it open in batch 17, its work moving to the knowledge repository: marked done by hand once the knowledge issue move 12 drafted is filed, on the owner's word.
+- #322: WCT thresholds from observations, scored on held-out groups; left open in batch 17 by move 12 (PR #586) the same way, done by hand once that knowledge issue is filed.
+- #389: `default_mad`, written and proved on five groups by move 12 (PR #586); its last item, the province-wide `default_mad` run beside the other bundles, rides move 17's provincial runs on the operator's word.
 
 ## Closed and transferred
 

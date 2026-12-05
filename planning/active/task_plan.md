@@ -24,6 +24,8 @@ No plan gate in this pane: the session was dispatched by a running coordinator (
   4. Move 35 carries two unrelated small batches: one move, but on `opus` rather than `sonnet`.
   5. Move 33 does not wait on the knowledge repository's FISS workbook read: no wait (`open: start here`).
 - **Answered during `/code-check` round 1, 2026-12-05** (the owner, in this session): move 12's in-flight branch edits `README.md`, `RUNBOOK.md`, `tests/testthat/test-lnk_config.R` and `research/habitat_discharge.md`, which moves 33 and 34 also edit, so decision 1's premise (no shared file) was false. Move 33 stays first and free; batches 43 and 44 name the shared files, and whichever PR merges second merges `main` in first. Move 12's row is left to its own plan.
+  *Superseded the same day:* move 12 merged (PR #586, 2026-12-05 19:33 UTC) seconds before the round-1 fix, so there is no overlap; code-check round 2 found it, the branch merged `origin/main` (link 0.106.0), and the in-flight sentences are gone.
+- **Placed at the merge with move 12 (mechanism, 2026-12-05):** move 12 left #343, #322 and #389 open in its ticked batches 17 and 18. #343 and #322 become singles that wait on the knowledge issue move 12 drafted (filed on the owner's word); #389 becomes a single whose last item, the province-wide `default_mad` run, rides move 17's provincial runs. Batch 43 now says what reaches `default_tuned` (its own thresholds copy from `data-raw/thresholds_knowledge_fill.R`) and `default_mad`, and lists `default_tuned`'s thresholds file and `config.yaml`.
 
 ## The report
 

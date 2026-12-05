@@ -1,0 +1,170 @@
+# data-raw/thresholds_knowledge_fill.R: default_tuned's thresholds from
+# knowledge's published table (link#346, link#480). Each test writes a small
+# table in the published shape and runs the script onto default's file.
+#
+# data-raw/ is .Rbuildignore'd, so under R CMD check the script is absent and
+# these skip; devtools::test() from the source tree runs them.
+
+fill_script <- function() {
+  p <- normalizePath(testthat::test_path("..", "..", "data-raw", "thresholds_knowledge_fill.R"),
+                     mustWork = FALSE)
+  testthat::skip_if_not(file.exists(p), "data-raw/thresholds_knowledge_fill.R absent")
+  p
+}
+
+fill_base <- function() {
+  p <- normalizePath(testthat::test_path("..", "..", "inst", "extdata", "configs", "default",
+                                         "parameters_habitat_thresholds.csv"),
+                     mustWork = FALSE)
+  testthat::skip_if_not(file.exists(p), "default thresholds absent")
+  p
+}
+
+# One row per component, in the published table's columns that the script reads.
+fill_row <- function(sp, stage, status, component = "", param = "", measure = "",
+                     value = "", config = "default") {
+  data.frame(species_code = sp, stage = stage, status = status, component = component,
+             link_parameter = param, river_measure = measure, value = value,
+             config = config, rule = "", stringsAsFactors = FALSE)
+}
+
+fill_table <- function(extra = NULL) {
+  rbind(
+    fill_row("BT", "spawn", "fitted", "size", "spawn_channel_width_min", value = "2"),
+    fill_row("BT", "spawn", "fitted", "gradient", "spawn_gradient_max", value = "0.25"),
+    fill_row("BT", "spawn", "fitted", "exception_q", "spawn_river_discharge_min", "discharge", "1"),
+    fill_row("BT", "spawn", "fitted", "exception_d", "spawn_river_distance_max", "discharge", "500"),
+    fill_row("CH", "rear", "fitted", "size", "rear_mad_min", value = "0.75"),
+    fill_row("CH", "rear", "fitted", "gradient", "rear_gradient_max", value = "0.09"),
+    fill_row("CH", "rear", "fitted", "exception_q", "rear_river_discharge_min", "discharge", "3"),
+    fill_row("CH", "rear", "fitted", "exception_d", "rear_river_distance_max", "discharge", "1000"),
+    fill_row("GR", "rear", "fitted", "size", "rear_channel_width_min", value = "1.5"),
+    fill_row("GR", "rear", "fitted", "gradient", "rear_gradient_max", value = "0.0549"),
+    fill_row("GR", "rear", "fitted", "exception_q", "rear_river_discharge_min", "discharge", ""),
+    fill_row("GR", "rear", "fitted", "exception_d", "rear_river_distance_max", "discharge", ""),
+    fill_row("WCT", "rear", "underpowered", "size", "rear_mad_min", value = "0.03"),
+    fill_row("WCT", "rear", "underpowered", "gradient", "rear_gradient_max", value = "0.25"),
+    fill_row("CO", "spawn", "no_response"),
+    fill_row("RB", "rear", "not_modelled"),
+    extra
+  )
+}
+
+run_fill <- function(tbl, md5 = "none") {
+  tf <- tempfile(fileext = ".csv")
+  utils::write.csv(tbl, tf, row.names = FALSE)
+  out <- tempfile(fileext = ".csv")
+  res <- suppressWarnings(system2(
+    file.path(R.home("bin"), "Rscript"),
+    c(shQuote(fill_script()), paste0("--table=", tf), paste0("--base=", fill_base()),
+      paste0("--out=", out), paste0("--md5=", md5)),
+    stdout = TRUE, stderr = TRUE))
+  list(status = attr(res, "status") %||% 0L, text = paste(res, collapse = "\n"),
+       out = if (file.exists(out)) utils::read.csv(out, stringsAsFactors = FALSE) else NULL,
+       table = tf)
+}
+
+cell <- function(x, sp, col) x[[col]][x$species_code == sp]
+
+test_that("a fitted size or gradient row lands in its column", {
+  r <- run_fill(fill_table())
+  expect_identical(r$status, 0L, info = r$text)
+  expect_equal(cell(r$out, "CH", "rear_mad_min"), 0.75)
+  expect_equal(cell(r$out, "CH", "rear_gradient_max"), 0.09)
+  expect_equal(cell(r$out, "GR", "rear_gradient_max"), 0.0549)
+  expect_equal(cell(r$out, "BT", "spawn_channel_width_min"), 2)
+})
+
+test_that("a near-river pair is measured by discharge and drops the width", {
+  r <- run_fill(fill_table())
+  expect_identical(r$status, 0L, info = r$text)
+  expect_identical(cell(r$out, "CH", "rear_river_measure"), "discharge")
+  expect_equal(cell(r$out, "CH", "rear_river_discharge_min"), 3)
+  expect_equal(cell(r$out, "CH", "rear_river_distance_max"), 1000)
+  expect_true(is.na(cell(r$out, "CH", "rear_river_channel_width_min")))
+  expect_identical(cell(r$out, "BT", "spawn_river_measure"), "discharge")
+  expect_equal(cell(r$out, "BT", "spawn_river_discharge_min"), 1)
+  expect_equal(cell(r$out, "BT", "spawn_river_distance_max"), 500)
+})
+
+test_that("an exception with no value in a fitted rule clears the stage's pair", {
+  tbl <- fill_table()
+  base <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
+  expect_true(is.na(cell(base, "GR", "rear_river_distance_max")))
+  r <- run_fill(tbl)
+  expect_identical(r$status, 0L, info = r$text)
+  for (col in c("rear_river_measure", "rear_river_discharge_min",
+                "rear_river_channel_width_min", "rear_river_distance_max")) {
+    expect_true(is.na(cell(r$out, "GR", col)), info = col)
+  }
+  # CH carries a pair in default's file; with blank exceptions it is cleared.
+  tbl$value[tbl$species_code == "CH" & grepl("^exception", tbl$component)] <- ""
+  r2 <- run_fill(tbl)
+  expect_identical(r2$status, 0L, info = r2$text)
+  expect_true(is.na(cell(r2$out, "CH", "rear_river_measure")))
+  expect_true(is.na(cell(r2$out, "CH", "rear_river_channel_width_min")))
+  expect_true(is.na(cell(r2$out, "CH", "rear_river_distance_max")))
+})
+
+test_that("rows that are not fitted leave default's value", {
+  base <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
+  r <- run_fill(fill_table())
+  expect_identical(r$status, 0L, info = r$text)
+  expect_equal(cell(r$out, "WCT", "rear_mad_min"), cell(base, "WCT", "rear_mad_min"))
+  expect_equal(cell(r$out, "WCT", "rear_gradient_max"), cell(base, "WCT", "rear_gradient_max"))
+  as_chr <- function(x) vapply(x, as.character, character(nrow(x)))
+  keep <- c("CO", "RB", "SK", "PK")
+  expect_identical(as_chr(r$out[r$out$species_code %in% keep, ]),
+                   as_chr(base[base$species_code %in% keep, ]))
+})
+
+test_that("a kept cell keeps default's value, and a stale keep refuses", {
+  base <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
+  r <- run_fill(fill_table())
+  expect_identical(r$status, 0L, info = r$text)
+  expect_equal(cell(r$out, "BT", "spawn_gradient_max"), cell(base, "BT", "spawn_gradient_max"))
+  tbl <- fill_table()
+  tbl <- tbl[!(tbl$species_code == "BT" & tbl$component == "gradient"), ]
+  r2 <- run_fill(tbl)
+  expect_false(identical(r2$status, 0L))
+  expect_match(r2$text, "keep_cells names cells no fitted row fills")
+})
+
+test_that("an unknown link_parameter, config or status refuses", {
+  r <- run_fill(fill_table(fill_row("ST", "rear", "fitted", "size", "rear_mad_floor", value = "1")))
+  expect_false(identical(r$status, 0L))
+  expect_match(r$text, "link_parameter not a column")
+  r2 <- run_fill(fill_table(fill_row("ST", "rear", "fitted", "size", "rear_mad_min",
+                                     value = "1", config = "bcfishpass")))
+  expect_false(identical(r2$status, 0L))
+  expect_match(r2$text, "only `default`'s parameter names")
+  r3 <- run_fill(fill_table(fill_row("ST", "rear", "tentative")))
+  expect_false(identical(r3$status, 0L))
+  expect_match(r3$text, "unknown status")
+})
+
+test_that("a table whose md5 is not the pinned one refuses", {
+  r <- run_fill(fill_table(), md5 = "00000000000000000000000000000000")
+  expect_false(identical(r$status, 0L))
+  expect_match(r$text, "is not the pinned")
+})
+
+test_that("only the filled cells differ from default's file", {
+  base <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
+  r <- run_fill(fill_table())
+  expect_identical(r$status, 0L, info = r$text)
+  changed <- character()
+  for (col in names(base)) {
+    for (i in seq_len(nrow(base))) {
+      a <- base[[col]][i]
+      b <- r$out[[col]][i]
+      if (!identical(is.na(a), is.na(b)) || (!is.na(a) && !identical(as.character(a), as.character(b)))) {
+        changed <- c(changed, paste0(base$species_code[i], ":", col))
+      }
+    }
+  }
+  expect_setequal(changed, c(
+    "BT:spawn_river_measure", "BT:spawn_river_discharge_min", "BT:spawn_river_distance_max",
+    "CH:rear_mad_min", "CH:rear_gradient_max", "CH:rear_river_measure",
+    "CH:rear_river_channel_width_min", "GR:rear_gradient_max"))
+})

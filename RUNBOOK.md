@@ -2091,7 +2091,8 @@ so a threshold change moved the parity reference too.
 
 - **bcfishpass's copy is frozen.** It is fresh's file byte-for-byte (bcfishpass
   `parameters/example_newgraph` + fresh's edge-type columns). csv-sync ignores
-  it (`source` is fresh, not bcfishpass). Tune in `default_tuned`, never here.
+  it (`source` is fresh, not bcfishpass). Never tune here: `default_tuned`'s values come from knowledge's published table through
+  `data-raw/thresholds_knowledge_fill.R` since #480, and its tests pin them.
 - **A bundle that declares none falls back to fresh's copy**, with a message, and
   its `config_hash` then covers that file as `fresh:parameters_habitat_thresholds.csv`.
 - **Not every column is live on link's path.** Rules inherit gradient and channel
@@ -2249,16 +2250,17 @@ next dispatch.**
   `bcfishpass` does not.** `default`'s are its own channel-width minima converted
   to discharge (#307: spawning 2 m → 0.041, GR 4 m → 0.20, rearing 1.5 m → 0.021
   m³/s, the median `mad_m3s` at that modelled width,
-  `data-raw/query_width_mad_equivalent.R`); `default_tuned`'s are calibrated on
-  fish observations (#302). Under fresh < 0.37.0 a rear range also gated the
+  `data-raw/query_width_mad_equivalent.R`); `default_tuned` carries the same since #480, but
+  for BT rearing, whose 0.35 comes from knowledge's published thresholds table (link's own
+  #302 calibration retired). Under fresh < 0.37.0 a rear range also gated the
   `lake_rearing` / `wetland_rearing` buckets, so they shrank under `mad`. That was
   an artifact of sizing a polygon by the line through it, and fresh#240 removed it
   (link pins fresh v0.39.0 from #311). Since #310 `default`'s buckets keep
   only polygons connected to same-species spawning, except SK's and KO's (their spawning
-  is anchored on their lake rearing). All are inert until a group is moved to `mad`. At
-  `default_tuned`'s values a `mad` group keeps less stream rearing than `cw`
-  (held-out, with the #305 fill: −32 % BT, −76 % GR, −2.8 % RB); at `default`'s,
-  the two models agree within about 5 % (NATR, ADMS; #307). Read `research/habitat_discharge.md`
+  is anchored on their lake rearing). In `default` they are inert until a group is moved to `mad`;
+  `default_tuned` and `default_mad` put every group on `mad` (#480). At `default`'s
+  values the two models agree within about 5 % for these species (NATR, ADMS; #307), not
+  for the salmon, whose MAD minima were never converted (`data-raw/logs/default_mad_389/`). Read `research/habitat_discharge.md`
   before moving one. link also skips the stream-order rearing bypass
   (`frs_order_child`) for a `mad` group — bcfp applies it in its cw branch only.
   On a `cw` group, a bypass rule carrying `width_known_below_min: true` (written by
@@ -2278,7 +2280,7 @@ next dispatch.**
   error. BULK has none in the local fwapg; 123 groups have any. Check
   `count(mad_m3s)` before moving a group.
 - **River-polygon main stems are filled under `discharge_fill`** (#305;
-  `default_tuned` only, absent means off). Inside covered groups, 22 % of edge 1250
+  `default_tuned` and `default_mad`, absent means off). Inside covered groups, 22 % of edge 1250
   km has no value: rows missing from the table or rows with a NULL value, almost all
   order 4+. #300 measured that gap as `mad`'s most-used loss. An edge 1250 line with
   no value takes, in order:
@@ -2291,7 +2293,7 @@ next dispatch.**
   - **Where it runs.** Only in groups the table covers (an uncovered group stays all
     NULL, so `count(mad_m3s)` still detects one). Only where something reads
     discharge: a `mad` group in `cfg`'s method table, or a rule-level `mad:`
-    (`.lnk_discharge_fill_applied()`). An all-`cw` `default_tuned` run fills nothing.
+    (`.lnk_discharge_fill_applied()`). A bundle whose groups are all on `cw` and whose rules read no flow fills nothing.
   - **What stays NULL.** Other edge types are never filled. What is left is mostly
     1,862 km of NULL-valued rows in 12 northern groups whose tributaries are NULL too.
   - **Recorded state.** The applied state is logged per WSG
@@ -2316,6 +2318,20 @@ next dispatch.**
     source differs from its `cfg` where `cfg` reads discharge (a warning, because the
     MAD producer measures wet at observations on `cw` builds through the validator),
     and the export's manifest names the source per WSG.
+  - **How much of a group's flow is missing (link#387, #480).** At run open each group's
+    row records `discharge_lines` (distinct FWA lines of `.lnk_discharge_coverage_edges`, in a group
+    that reads flow: method `mad`, a rule-level `mad:`, or a near-river pair measured by
+    discharge) and `discharge_lines_no_flow` (of those, the lines with no value in the
+    bundle's source after the fill the run applies); a `cw` group that reads no flow logs
+    0 of 0, a row from before reads NULL. `lnk_preflight_discharge(conn, cfg, aoi =)`
+    prints the same counts per group and never refuses. On BULK, 440 of 26,099 lines lack
+    wet's flow and every one lacks fwapg's (`data-raw/logs/default_mad_389/`).
+  - **`default_mad`** is `default` with every group on `mad`, on wet's discharge with the
+    fill (`fresh_default_mad`): its own `parameters_habitat_method.csv` and nothing else,
+    so set beside `default` it measures the switch to `mad` alone, and beside
+    `default_tuned` the filled thresholds together with `default_tuned`'s own dimensions
+    (CH rearing's near-river pair at `both`). A group missing from its method table
+    falls back to `cw`.
   - **Every host that runs a wet config needs wet's table**, `cw` groups included,
     because prepare joins discharge for every group; prepare stops with the load
     command when it is missing. `lnk_preflight_discharge(conn, cfg)` checks a database.
@@ -2522,6 +2538,37 @@ run adds BELA (BELA reads ATNA): main refuses it before spend, the branch runs i
 reason, NECL's check passes and BELA's is recorded (`data-raw/logs/closure_line_546/`). Since
 0.93.0, then, the closure decides whether the recompute's post-condition passes; before it, it
 was only a speed knob.
+
+**Several bundles on the same groups: build the line-rule groups once and seed the rest
+(link#480).** The line-rule groups a closure adds often cost more than the closure itself
+(link#480's five focal groups: a closure of 19, 80 group-minutes, beside 50 added groups at 174, at the last provincial run; `data-raw/logs/default_mad_389/group_minutes.csv`).
+When several bundles are built on the same groups, resolve to the same `cut` and `acc` tokens
+(`lnk_vocabulary_resolve()`) and read the same inputs to those rows (the tokens do not cover the
+barrier rules, field assessments, correction files or record files), those groups' barrier and
+override rows are the same in every build. So build them once, under the first bundle, and load their rows into every other bundle's
+schema before its run:
+
+```bash
+Rscript data-raw/barriers_seed.R --from=default:zz480_default \
+  --to=default_tuned:zz480_default_tuned \
+  --groups=<the wsg column of the first run's <TS>_line_added.tsv> \
+  --targets=<the closure groups> --root=<a scratch directory>
+```
+
+It refuses, before writing anything, when the two bundles resolve to another `cut` or `acc` token,
+model other species, read another override file (bar the habitat thresholds and method table) or
+another pipeline key (bar the schema and the discharge source and fill); when a source group's
+newest finished build is not the source bundle as it is now (its tokens, config and `config_hash`);
+and when `--root` holds another build of a group. It exports the groups once into `--root`
+(`lnk_scenario_export()`, reused by a later call whose manifest names them and those builds) and loads, per
+target, the dependencies `lnk_downstream_files()` lists through `lnk_downstream_load()`, which
+records each load in `<schema>.log_downstream_load`: the path a one-group machine uses (§6d, "What
+a one-group run reads from the export"), so the root can as well be the published bucket or one a
+cloud host reads. The next run's decisions block then reads `line rule: no groups added (... held
+in <schema>)`, and its downstream post-condition passes on the seeded rows. It connects to the
+local fwapg, as `wsg_run_one.R` does. On link#480 each seed took 4 to 7 minutes (the first
+includes the export) and gave the target schema 2,079,471 barrier rows over 50 groups, the
+source's count for them (`data-raw/logs/default_mad_389/seed.csv`).
 
 `lnk_pipeline_run()` computes accessibility from the **already-persisted**
 barriers of the WSGs downstream. Model a WSG before them and the access query

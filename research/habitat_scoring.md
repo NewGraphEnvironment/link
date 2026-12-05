@@ -2,7 +2,7 @@
 
 **Verified:** 2026-11-29 (rule and harness read against `data-raw/habitat_variants_score.R` and `data-raw/habitat_score/`; step 5 verdict and km tables checked against the committed `verdict.csv` and `habitat_change.csv`; the build and score were not re-run) · **Issues:** #284 (step 5), #302 (MAD ladders), #283 (the validator, [`habitat_validation.md`](habitat_validation.md)), #290 (pooling), #293 (km-sum noise); spawned knowledge#28 (habitat weights) · **Produced by:** `data-raw/habitat_variants_build.R` and `data-raw/habitat_variants_score.R` → `data-raw/logs/habitat_score_284/` (run `20260930_014921-53610765`, link `a11a001` build and `031c5cc` score) and `data-raw/logs/habitat_score_302/` (link `c2fed37`, 145 min) · **Status:** step 5 scored BT `rear_gradient_max` 0.1349 and held it; the CH values were not scorable
 
-The evidence behind each threshold is in [`habitat_thresholds.md`](habitat_thresholds.md); this file holds how a change to one is scored and what the scores said. Two pre-registered rules exist and `data-raw/habitat_variants_score.R` implements both (`--floor=found|expected`, default `found`): neither is merged into the other. The MAD ladders ([`habitat_discharge_scoring.md`](habitat_discharge_scoring.md), [`habitat_discharge_models.md`](habitat_discharge_models.md)) use the floor of record, `expected`.
+The evidence behind each threshold is in [`habitat_thresholds.md`](habitat_thresholds.md); this file holds how a change to one was scored and what the scores said. **The per-threshold ladders were retired with #480:** `default_tuned` reads knowledge's published table, the harness refuses a ladder row, and the input files cited below (`variants.csv`, `wsg_roles.csv`, `variants_302.csv`, `wsg_roles_302.csv`) are in git history before #480. `data-raw/habitat_score/README.md` says which of the harness's inputs still build at HEAD. Two pre-registered rules exist and `data-raw/habitat_variants_score.R` implements both (`--floor=found|expected`, default `found`): neither is merged into the other. The MAD ladders ([`habitat_discharge_scoring.md`](habitat_discharge_scoring.md), [`habitat_discharge_models.md`](habitat_discharge_models.md)) use the floor of record, `expected`.
 
 ## Rule and floors in force
 
@@ -61,7 +61,7 @@ The questions scoring had to answer: how much rearing length the BT gradient cha
 | 0.1249 → 0.1349 | 163 | 21 | 29 | 0.71 | 0.89 | take | take |
 | 0.1349 → 0.1449 | 138 | 8 | 25 | 0.32 | 0.40 | keep (n < 10) | refuse |
 
-- Both steps to 0.1349 are taken and the step past it is not: underpowered under the rule as fixed, refused under the alternative floor, so `default_tuned` keeps 0.1349 either way.
+- Both steps to 0.1349 are taken and the step past it is not: underpowered under the rule as fixed, refused under the alternative floor, so `default_tuned` kept 0.1349 either way (until #480, which took knowledge's 0.1049).
 - **Capture against cost** (held out, all stages): stream-rearing capture goes from 81.2 % under `default` to 84.2 % at 0.1349 (1,841 → 1,908 of 2,266 locations) for 585 km more rearing (+5.7 %). 0.1449 adds 138 km for 8 more.
 - **How much rearing the change adds** (`habitat_change.csv`, `default` → 0.1349, BT stream rearing): **19,133 → 20,237 km, +1,105 km (+5.8 %)** across the 12 groups; spawning is unchanged.
 

@@ -8,7 +8,11 @@ lnk_preflight_discharge(
   conn = NULL,
   cfg,
   state = .lnk_discharge_state(conn, .lnk_discharge_source(cfg)),
-  quiet = FALSE
+  quiet = FALSE,
+  aoi = NULL,
+  coverage = if (!is.null(aoi)) {
+     .lnk_discharge_coverage(conn, cfg, aoi)
+ }
 )
 }
 \arguments{
@@ -23,10 +27,18 @@ and commit there). Read from \code{conn} by default; pass one to judge a
 state without a database.}
 
 \item{quiet}{Suppress the human-readable report.}
+
+\item{aoi}{Optional character vector of watershed groups to report flow
+coverage for. \code{NULL} (the default) reports none.}
+
+\item{coverage}{A data frame of \code{watershed_group_code}, \code{reads_flow},
+\code{n_lines} and \code{n_lines_no_flow}, one row per group of \code{aoi}. Read from
+\code{conn} by default when \code{aoi} is given; pass one to judge without a
+database.}
 }
 \value{
-Invisibly, a list with \code{ok}, \code{source}, \code{table}, \code{comment} and
-\code{message}.
+Invisibly, a list with \code{ok}, \code{source}, \code{table}, \code{comment},
+\code{message} and \code{coverage} (\code{NULL} without \code{aoi}).
 }
 \description{
 prepare joins mean annual discharge onto every watershed group's streams,
@@ -43,6 +55,14 @@ For \code{wet} the check is for an annual pick (\code{scenario = 'historical'},
 load just that:
 \code{wet::wet_db_load(conn, wet::wet_catalog(), months = 0, pick_only = TRUE)}
 (about 4.5 M rows, against 103 M for every month and source).
+
+Given \code{aoi}, it also reports flow coverage (#387): for each watershed group
+whose classification reads flow (the method table puts it on \code{mad}, or a
+rule reads discharge on a \code{cw} group), the FWA stream lines of the edge
+types a size model tests, and how many of them carry no flow in the source
+after the fill the run applies. A run logs the same counts per group
+(\verb{<schema>.log.discharge_lines}, \code{discharge_lines_no_flow}). The report is
+information only: lines without flow never make \code{ok} FALSE.
 }
 \examples{
 cfg <- lnk_config("default")
@@ -53,6 +73,14 @@ res <- lnk_preflight_discharge(cfg = cfg, quiet = TRUE,
   state = data.frame(exists = FALSE, valued = FALSE, comment = NA))
 res$ok
 res$message
+
+# Lines without flow are reported, never refused:
+res <- lnk_preflight_discharge(cfg = cfg, quiet = TRUE, aoi = "BULK",
+  state = data.frame(exists = TRUE, valued = TRUE, comment = NA),
+  coverage = data.frame(watershed_group_code = "BULK", reads_flow = TRUE,
+                        n_lines = 100L, n_lines_no_flow = 40L))
+res$ok
+res$coverage
 }
 \seealso{
 Other preflight: 

@@ -40,7 +40,8 @@ test_that("each R driver with no config exits non-zero and says the config is re
     list("host_stamp.R", character()),
     list("barriers_views_build.R", character()),
     list("study_area_buckets.R", character()),
-    list("access_disagree_349.R", character())
+    list("access_disagree_349.R", character()),
+    list("barriers_seed.R", character())
   )
   for (cs in cases) {
     r <- run_r_driver(cs[[1]], cs[[2]])
@@ -154,4 +155,43 @@ test_that("wsg_recompute_one.R writes the reason on its prefixed failure line", 
   hit <- grep("^\\[wsg_recompute_one\\] BULK FAILED \\(recompute\\): ", out, value = TRUE)
   expect_length(hit, 1L)
   expect_match(hit, sc, fixed = TRUE)
+})
+
+test_that("the variants drivers take no default variants file and refuse a ladder row (link#480)", {
+  for (nm in c("habitat_variants_build.R", "habitat_variants_score.R")) {
+    r <- run_r_driver(nm, "--base=default")
+    expect_gt(r$status, 0L, label = nm)
+    expect_match(r$out, "--variants, --roles, --prefix and --out are required",
+                 fixed = TRUE, info = nm)
+  }
+  d <- withr::local_tempdir()
+  v <- file.path(d, "variants.csv")
+  writeLines(c("variant,species_code,column,value,flag,obs_stage,step_from,equals_bundle",
+               "default,,,,,,,default",
+               "bt_rear_x,BT,rear_gradient_max,0.12,rearing,any,default,"), v)
+  ro <- file.path(d, "roles.csv")
+  writeLines(c("watershed_group_code,species_code,role", "PARS,BT,in_sample"), ro)
+  for (nm in c("habitat_variants_build.R", "habitat_variants_score.R")) {
+    r <- run_r_driver(nm, c("--base=default", paste0("--variants=", v),
+                            paste0("--roles=", ro), "--prefix=zz480t_",
+                            paste0("--out=", file.path(d, "out")), "--allow-dirty"))
+    expect_gt(r$status, 0L, label = nm)
+    expect_match(r$out, "per-threshold ladders were retired", fixed = TRUE,
+                 info = nm)
+  }
+})
+
+test_that("barriers_seed.R refuses before any database (link#480)", {
+  # A group the next run models cannot also be seeded.
+  r <- run_r_driver("barriers_seed.R", c("--from=default:a", "--to=default_tuned:b",
+                                          "--groups=AAAA,BBBB", "--targets=BBBB",
+                                          "--root=x"))
+  expect_true(r$status != 0L)
+  expect_match(r$out, "cannot be seeded: BBBB", fixed = TRUE)
+  # Bundles at another cut token hold other barrier rows.
+  r <- run_r_driver("barriers_seed.R", c("--from=default:a", "--to=bcfishpass:b",
+                                          "--groups=AAAA", "--targets=BBBB",
+                                          "--root=x"))
+  expect_true(r$status != 0L)
+  expect_match(r$out, "their barrier rows differ", fixed = TRUE)
 })
