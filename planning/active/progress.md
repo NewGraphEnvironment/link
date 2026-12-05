@@ -130,3 +130,25 @@ mandate; the merge stays with me.
 - `default` five-group build: BONP (a line-rule group) timed out at 30 min in fresh's near-river walk at 20:36 UTC
   while the variants build loaded the database (`[wsg_stall] BONP` lines in the local leg log); re-model it under
   the run uid once the run ends, then `--recompute-only`.
+
+### Where it stands (2026-12-04 18:20 MST, before a compact)
+
+- Full test suite passes (0 failures) at `73e436dc`.
+- Running: the `default` five-group build into `zz480_default` (detached, `../link-480-p2`, log
+  `../link-480-p2/run_default.log`, last line `exit=<n>`; 43 of 69 groups closed at 17:55 MST; BONP failed
+  on the statement bound).
+- Next, in order:
+  1. When it ends: re-model BONP under the run's uid (`20261204_184439-3a5232a9` is the preflight's; the run's
+     own uid is in `20261204_184619_decisions.txt`), the summary prints the command; then `--recompute-only`.
+  2. Seed: `Rscript data-raw/barriers_seed.R --from=default:zz480_default --to=default_tuned:zz480_default_tuned
+     --groups=<the 50 in 20261204_184619_line_added.tsv> --targets=<the 19 closure groups> --root=<scratch dir>`,
+     then the same `--to=default_mad:fresh_default_mad` (same root); then the two builds one after another, from
+     `../link-480-p2`, with the same env (`R_LIBS`, `FRESH_GIT_SHA=6b13be42…`, `FRESH_GIT_DIRTY=FALSE`),
+     `--config=default_tuned --schema=zz480_default_tuned` and `--config=default_mad --schema=fresh_default_mad`;
+     check each preflight says it adds no line-rule group.
+  3. Log checks (config_name, discharge_source, discharge_fill, coverage counts per group), the fwapg control on a
+     scratch copy of `default_mad` for BULK, km per species for the five groups → `data-raw/logs/default_mad_389/`
+     + README, a section in `research/habitat_discharge_models.md`; RUNBOOK §8c paragraph for `barriers_seed.R`
+     (owner asked that the mechanism be findable) and §7 line for the coverage columns; NEWS bullet for batch 18.
+  4. Phase 3's last box: install the branch to a scratch library and `pkgdown::build_article()`.
+  5. `/code-check branch`, `/planning-archive`, `/gh-pr-push`.
