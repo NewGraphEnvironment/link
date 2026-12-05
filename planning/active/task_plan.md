@@ -196,7 +196,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ### Phase 4: Commit and open the PR
 - [x] Step 8 on this branch, never `main`: `prwaits`/`unwait` for any row waiting on a merged PR, commit `Backlog pass: 3 moves, 4 batches, 0 closures`, drop the scratch under the git dir, push the branch (no answer-ledger write: this repo keeps none)
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #579` outside any code span (no other closures)
 
 ## Validation
@@ -204,7 +204,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] `backlog_moves.sh unplaced` over the written file, fed the frozen set, prints nothing but #579
 - [x] `backlog_moves.sh next` names move 33's umbrella
 - [x] The public scan reads clean over the file and every umbrella draft
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 

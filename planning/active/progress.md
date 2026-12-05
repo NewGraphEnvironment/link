@@ -66,3 +66,5 @@ mandate; the merge stays with me.
 - Step 6: three umbrella drafts and the research body, public scan clean
 - Step 7: filed #582 (research), #583, #584, #585 (umbrellas of moves 33 to 35); tick check clean on a copy; lanes print the four planned clashes plus the existing 12/29 one; model check clean; `next` names #583
 - Commits: 456a4087 (the pass)
+- `/code-check branch`: four rounds, ended on an enumeration (`review-verdict.md`). Round 1: config_hash reach, fresh v0.60.1, two Touches lines, a host name, and move 12's overlap (the owner kept move 33 free). Round 2, inside round 1's fix: move 12 had merged (PR #586) 35 s before it; merged `origin/main`, rewrote batch 43's reach, placed #343, #322, #389 as singles. Round 3 named the mechanism (values written from stand-ins, not their named sources) and enumerated 57 claims: 3,093 prose words, the pin left to its gate, a stale label. Round 4 re-read 42 claims: move 34 named without a pin, the plan's report marked as read at the go.
+- Commits: 1518b9e5, eff4ec1c (merge), e95d66f2, b57f6549 (merge), ed37c1a8
