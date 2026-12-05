@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.106.0
 
 - **`default_tuned` reads knowledge's published thresholds, and link retires its own calibration** ([#346](https://github.com/NewGraphEnvironment/link/issues/346), [#343](https://github.com/NewGraphEnvironment/link/issues/343), [#322](https://github.com/NewGraphEnvironment/link/issues/322); backlog move 12, [#480](https://github.com/NewGraphEnvironment/link/issues/480)).
   - **The values come from one table.** `data-raw/thresholds_knowledge_fill.R` writes `default_tuned/parameters_habitat_thresholds.csv` from knowledge's `data/thresholds.csv` at tag `v0.7.0` (md5-pinned), on top of `default`'s file: each `fitted` row fills its cell, every other status keeps `default`'s value, and BT spawning's gradient keeps 0.0549 (the owner asked for that pick to be refit). It moves the rearing MAD minima of BT, CH, CO and ST, the near-river pairs of CH, CO and ST rearing and BT spawning, and the CH and GR rearing gradients; link's own BT 0.1349 and its BT, GR, RB and KO MAD minima retire.
