@@ -136,8 +136,10 @@ test_that("a group that reads no flow counts 0 of 0 without a database", {
 
 test_that("BULK on mad reports lines without flow on fwapg and close to none on wet", {
   conn <- skip_if_no_db()
-  have <- function(t) !is.na(DBI::dbGetQuery(conn, "SELECT to_regclass($1)::oid AS o",
-                                             params = list(t))$o)
+  have <- function(t) {
+    !is.na(DBI::dbGetQuery(conn, "SELECT to_regclass($1)::oid AS o",
+                           params = list(t))$o)
+  }
   skip_if_not(have("whse_basemapping.fwa_stream_networks_discharge") &&
                 have("discharge.fwa_v1_segment_monthly"), "no discharge sources")
   wet <- lnk_config("default_tuned")

@@ -127,7 +127,7 @@ test_that("a kept cell keeps default's value, and a stale keep refuses", {
   tbl <- tbl[!(tbl$species_code == "BT" & tbl$component == "gradient"), ]
   r2 <- run_fill(tbl)
   expect_false(identical(r2$status, 0L))
-  expect_match(r2$text, "KEEP names cells no fitted row fills")
+  expect_match(r2$text, "keep_cells names cells no fitted row fills")
 })
 
 test_that("an unknown link_parameter, config or status refuses", {

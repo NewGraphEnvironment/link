@@ -158,9 +158,11 @@ prov <- do.call(rbind, lapply(names(tuned_schemas), function(cf) {
   cbind(schema = tuned_schemas[[cf]], x)
 }))
 # one segmentation: the variant's streams are the base's, segment for segment
-n_seg <- vapply(tuned_schemas, function(sc) DBI::dbGetQuery(conn, sprintf(
-  "SELECT count(*)::int n FROM %s.streams WHERE watershed_group_code = %s",
-  sc, DBI::dbQuoteLiteral(conn, aoi)))$n, integer(1))
+n_seg <- vapply(tuned_schemas, function(sc) {
+  DBI::dbGetQuery(conn, sprintf(
+    "SELECT count(*)::int n FROM %s.streams WHERE watershed_group_code = %s",
+    sc, DBI::dbQuoteLiteral(conn, aoi)))$n
+}, integer(1))
 stopifnot(length(unique(n_seg)) == 1L)
 
 q_tuned <- sprintf(

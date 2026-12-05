@@ -115,7 +115,7 @@ if (length(miss) > 0L) {
   stop(from$schema, " holds no finished build of ",
        paste(miss, collapse = ", "), call. = FALSE)
 }
-bad <- src$w[src$token_cut %in% NA | src$token_acc %in% NA |
+bad <- src$w[is.na(src$token_cut) | is.na(src$token_acc) |
                src$token_cut != tok_from[["cut"]] | src$token_acc != tok_from[["acc"]] |
                src$config_name != from$config]
 if (length(bad) > 0L) {

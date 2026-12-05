@@ -22,7 +22,7 @@
 #   (its `rule` ends `|none`), so the stage's five `<stage>_river_*` cells are
 #   cleared.
 #
-# KEEP lists cells whose published value the owner chose not to take, each with
+# keep_cells lists cells whose published value the owner chose not to take, each with
 # its reason; they keep default's value.
 #
 # The table is read at a pinned tag, and its md5 must match the one pinned here:
@@ -33,22 +33,22 @@
 #   Rscript data-raw/thresholds_knowledge_fill.R --table=<path or URL> \
 #     --base=<default csv> --out=<csv> [--md5=<md5>|--md5=none]
 
-TABLE_TAG <- "v0.7.0"
-TABLE_URL <- sprintf(
+table_tag <- "v0.7.0"
+table_url <- sprintf(
   "https://raw.githubusercontent.com/NewGraphEnvironment/knowledge/%s/data/thresholds.csv",
-  TABLE_TAG)
-TABLE_MD5 <- "fe144782de25d74d76864992b12c643d"
+  table_tag)
+table_md5 <- "fe144782de25d74d76864992b12c643d"
 
 # Cells kept at default's value, as "<species>:<link_parameter>" = reason.
-KEEP <- c(
+keep_cells <- c(
   "BT:spawn_gradient_max" = paste(
     "the 0.25 pick is to be refit in knowledge; default's 0.0549 kept",
     "(owner, link#480 plan gate, 2026-12-04)")
 )
 
-STATUS_KNOWN <- c("fitted", "underpowered", "no_response", "no_stream_rule",
+status_known <- c("fitted", "underpowered", "no_response", "no_stream_rule",
                   "not_modelled")
-COMPONENT_KNOWN <- c("size", "gradient", "exception_q", "exception_d")
+component_known <- c("size", "gradient", "exception_q", "exception_d")
 
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(name, default) {
@@ -61,10 +61,10 @@ if (length(unknown) > 0L) {
   stop("unknown argument(s): ", paste(unknown, collapse = " "), call. = FALSE)
 }
 
-table_src <- arg("table", TABLE_URL)
+table_src <- arg("table", table_url)
 base_csv <- arg("base", "inst/extdata/configs/default/parameters_habitat_thresholds.csv")
 out_csv <- arg("out", "inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv")
-md5_want <- arg("md5", if (identical(table_src, TABLE_URL)) TABLE_MD5 else "none")
+md5_want <- arg("md5", if (identical(table_src, table_url)) table_md5 else "none")
 
 # The table, read from a local copy so its md5 is the bytes parsed.
 local_table <- if (grepl("^https?://", table_src)) {
@@ -109,7 +109,7 @@ if (!identical(unname(tools::md5sum(round_trip)), unname(tools::md5sum(base_csv)
        call. = FALSE)
 }
 
-bad_status <- setdiff(unique(tbl$status), STATUS_KNOWN)
+bad_status <- setdiff(unique(tbl$status), status_known)
 if (length(bad_status) > 0L) {
   stop("unknown status: ", paste(bad_status, collapse = ", "), call. = FALSE)
 }
@@ -123,7 +123,7 @@ fitted <- tbl[tbl$status == "fitted", , drop = FALSE]
 if (any(!nzchar(fitted$config))) {
   stop("a fitted row names no config", call. = FALSE)
 }
-bad_comp <- setdiff(unique(fitted$component), COMPONENT_KNOWN)
+bad_comp <- setdiff(unique(fitted$component), component_known)
 if (length(bad_comp) > 0L) {
   stop("unknown component: ", paste(bad_comp, collapse = ", "), call. = FALSE)
 }
@@ -185,11 +185,11 @@ for (sp in unique(fitted$species_code)) {
       r <- rule[k, ]
       if (r$component %in% c("exception_q", "exception_d") && !nzchar(r$value)) next
       key <- paste0(sp, ":", r$link_parameter)
-      if (key %in% names(KEEP)) {
+      if (key %in% names(keep_cells)) {
         kept <- c(kept, key)
         log_rows <- c(log_rows, sprintf("%s kept at %s: %s", key,
                                         format(out[[r$link_parameter]][out$species_code == sp]),
-                                        KEEP[[key]]))
+                                        keep_cells[[key]]))
         next
       }
       v <- suppressWarnings(as.numeric(r$value))
@@ -202,10 +202,10 @@ for (sp in unique(fitted$species_code)) {
   }
 }
 
-# A KEEP entry the table no longer fits is stale: refuse rather than carry it.
-stale <- setdiff(names(KEEP), kept)
+# A keep_cells entry the table no longer fits is stale: refuse rather than carry it.
+stale <- setdiff(names(keep_cells), kept)
 if (length(stale) > 0L) {
-  stop("KEEP names cells no fitted row fills: ", paste(stale, collapse = ", "),
+  stop("keep_cells names cells no fitted row fills: ", paste(stale, collapse = ", "),
        call. = FALSE)
 }
 

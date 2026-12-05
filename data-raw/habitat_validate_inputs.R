@@ -4,7 +4,7 @@
 # drivers resolve absences and pooling through one code path.
 #
 #   hv_fiss_absences()  FISS data-submission sites, as knowledge publishes them
-#                       at a pinned tag (HV_KNOWLEDGE_TAG, link#480), as
+#                       at a pinned tag (hv_knowledge_tag, link#480), as
 #                       absences of each species, by the taxa rules in
 #                       data-raw/fiss_absence_taxa.csv
 #   hv_pooling()        which observation species count as each model species,
@@ -15,14 +15,14 @@
 # group (data/<group>/), read here from the repository at a pinned tag, the
 # one default_tuned's thresholds come from (data-raw/thresholds_knowledge_fill.R;
 # link#480), in place of a local clone. A new tag that adds a group adds it to
-# HV_FISS_GROUPS. Returns an empty list carrying a `reason` attribute when no
+# hv_fiss_groups. Returns an empty list carrying a `reason` attribute when no
 # species in `species` has an absence rule; a file that does not download
 # stops.
-HV_KNOWLEDGE_TAG <- "v0.7.0"
-HV_FISS_GROUPS <- c("cotr", "lnth", "pine", "unth", "upce")
+hv_knowledge_tag <- "v0.7.0"
+hv_fiss_groups <- c("cotr", "lnth", "pine", "unth", "upce")
 hv_fiss_absences <- function(conn, species,
                              taxa_csv = file.path("data-raw", "fiss_absence_taxa.csv"),
-                             tag = HV_KNOWLEDGE_TAG, groups = HV_FISS_GROUPS) {
+                             tag = hv_knowledge_tag, groups = hv_fiss_groups) {
   urls <- sprintf(paste0("https://raw.githubusercontent.com/NewGraphEnvironment/",
                          "knowledge/%s/data/%s/fiss_sites_%s_all.csv"),
                   tag, groups, groups)

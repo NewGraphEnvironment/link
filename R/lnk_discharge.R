@@ -417,9 +417,10 @@
     "UPDATE %s t SET mad_m3s = NULL, mad_m3s_source = NULL
       WHERE t.watershed_group_code IN (%s)", table, aoi_sql))
   # The groups' discharge first, into a session temp table (their FWA lines,
-  # which the working streams split), then the update from it: as one statement the fill's lateral lookups were planned per
-  # updated row, and a fill over every group of a mad bundle passed the run's
-  # 30 min statement bound in 9 of 19 groups (link#480; seconds this way, as
+  # which the working streams split), then the update from it: as one
+  # statement the fill's lateral lookups were planned per updated row, and a
+  # fill over every group of a mad bundle passed the run's 30 min statement
+  # bound in 9 of 19 groups (link#480; seconds this way, as
   # .lnk_discharge_coverage() found on BULK).
   tmp <- "zz_lnk_discharge_join"
   .lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s", tmp))
