@@ -177,28 +177,28 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 ## Phases
 
 ### Phase 1: Set up the build
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
 - [x] Read the owner's answers to `## Open decisions` (the issue body's last `### Answered at the plan gate` subsection), record them under "Decided at the gate", move them out of `## Open decisions` (the last one out takes the heading), and apply each to the file text and umbrella bodies above
 
 ### Phase 2: Write the pass
-- [ ] `/backlog-sweep` step 5: re-list against the frozen set (apply each `GO-CLOSED`, leave each `GO-NEW` for the next pass unless it is one of this pass's own titles), then write `planning/backlog.md` as "What the file gains" says, with stand-in umbrella numbers, and run the coverage check with `SWEEP_ISSUE=579`
-- [ ] `/backlog-sweep` step 6: draft the three umbrella bodies to `$GD/umbrella_33.md`, `umbrella_34.md`, `umbrella_35.md` after the go stamp (the research issue body beside them as `$GD/research_9004.md`, outside the count), `UMBRELLAS=3`, then the public scan over the file and every draft, and `public_leak_scan` over the research body too, since the step's loop does not read it; reword anything it flags in words
+- [x] `/backlog-sweep` step 5: re-list against the frozen set (apply each `GO-CLOSED`, leave each `GO-NEW` for the next pass unless it is one of this pass's own titles), then write `planning/backlog.md` as "What the file gains" says, with stand-in umbrella numbers, and run the coverage check with `SWEEP_ISSUE=579`
+- [x] `/backlog-sweep` step 6: draft the three umbrella bodies to `$GD/umbrella_33.md`, `umbrella_34.md`, `umbrella_35.md` after the go stamp (the research issue body beside them as `$GD/research_9004.md`, outside the count), `UMBRELLAS=3`, then the public scan over the file and every draft, and `public_leak_scan` over the research body too, since the step's loop does not read it; reword anything it flags in words
 
 ### Phase 3: File
-- [ ] Step 7: file the research issue first (its number replaces `#9004` in move 35's body and batch 46), then the three umbrellas with `--body-file` and label `umbrella`, each members table carrying its members' live titles; write the real numbers into the Moves table, the `## Order` rows and the batch carry lines
-- [ ] The tick check on a copy, `lanes` again (the four clashes above, each settled by its `waits on`, and nothing else new), and the model check
-- [ ] No closures to comment (none proposed)
+- [x] Step 7: file the research issue first (its number replaces `#9004` in move 35's body and batch 46), then the three umbrellas with `--body-file` and label `umbrella`, each members table carrying its members' live titles; write the real numbers into the Moves table, the `## Order` rows and the batch carry lines
+- [x] The tick check on a copy, `lanes` again (the four clashes above, each settled by its `waits on`, and nothing else new), and the model check
+- [x] No closures to comment (none proposed)
 
 ### Phase 4: Commit and open the PR
-- [ ] Step 8 on this branch, never `main`: `prwaits`/`unwait` for any row waiting on a merged PR, commit `Backlog pass: 3 moves, 4 batches, 0 closures`, drop the scratch under the git dir, push the branch (no answer-ledger write: this repo keeps none)
+- [x] Step 8 on this branch, never `main`: `prwaits`/`unwait` for any row waiting on a merged PR, commit `Backlog pass: 3 moves, 4 batches, 0 closures`, drop the scratch under the git dir, push the branch (no answer-ledger write: this repo keeps none)
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #579` outside any code span (no other closures)
 
 ## Validation
 
-- [ ] `backlog_moves.sh unplaced` over the written file, fed the frozen set, prints nothing but #579
-- [ ] `backlog_moves.sh next` names move 33's umbrella
-- [ ] The public scan reads clean over the file and every umbrella draft
+- [x] `backlog_moves.sh unplaced` over the written file, fed the frozen set, prints nothing but #579
+- [x] `backlog_moves.sh next` names move 33's umbrella
+- [x] The public scan reads clean over the file and every umbrella draft
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
