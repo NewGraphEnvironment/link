@@ -184,9 +184,10 @@
 #'
 #' parallel picks its master port at random in 11000 to 11999 and does not
 #' check it (link#575). Taken by another pool, the master's bind fails; taken
-#' by a listener on `127.0.0.1` alone (Ollama's 11434), the master's wildcard
-#' bind succeeds, the workers' `localhost` connection reaches the other
-#' listener, and setup stalls four minutes before failing. So each candidate
+#' by a listener on `127.0.0.1` alone (Ollama's 11434), the bind fails on
+#' Linux, but on macOS the master's wildcard bind succeeds, the workers'
+#' `localhost` connection reaches the other listener, and setup stalls four
+#' minutes before failing. So each candidate
 #' must bind here, and then refuse a `localhost` connection. The bind is
 #' tested first, so the probe never connects to another pool's master.
 #' @param candidates Ports to try, in order.
