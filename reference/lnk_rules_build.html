@@ -36,7 +36,7 @@ of truth; the YAML is the derived artifact."><meta property="og:image" content="
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Build habitat eligibility rules YAML from dimensions CSV</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.106.1/R/lnk_rules_build.R" class="external-link"><code>R/lnk_rules_build.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/R/lnk_rules_build.R" class="external-link"><code>R/lnk_rules_build.R</code></a></small>
       <div class="d-none name"><code>lnk_rules_build.Rd</code></div>
     </div>
 
@@ -130,7 +130,7 @@ reaches no rule.</p></dd>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Skipping CT: no thresholds in fresh CSV</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Skipping DV: no thresholds in fresh CSV</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Wrote /tmp/Rtmpu91Y3V/file20c51617448d.yaml (11 species, explicit edge types)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wrote /tmp/Rtmp8PRrOA/file20f11d29a711.yaml (11 species, explicit edge types)</span>
 <span class="r-in"><span><span class="co"># Bull trout's rear rules: an edge-type rule or a waterbody polygon each</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu">yaml</span><span class="fu">::</span><span class="fu"><a href="https://yaml.r-lib.org/reference/read_yaml.html" class="external-link">read_yaml</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">$</span><span class="va">BT</span><span class="op">$</span><span class="va">rear</span>, <span class="kw">function</span><span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">waterbody_type</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>

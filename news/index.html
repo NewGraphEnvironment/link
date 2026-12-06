@@ -32,9 +32,23 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.106.1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong><code>default</code>’s grayling and chinook values come from the knowledge repository’s baselines register</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/580" class="external-link">#580</a>, <a href="https://github.com/NewGraphEnvironment/link/issues/588" class="external-link">#588</a>, backlog move 33, <a href="https://github.com/NewGraphEnvironment/link/issues/583" class="external-link">#583</a>).
+<ul><li>
+<strong>Three cells move in <code>default</code>’s thresholds</strong>, from <code>inst/method/baselines.csv</code> at <a href="mailto:NewGraphEnvironment/knowledge@cd0208c4" class="email">NewGraphEnvironment/knowledge@cd0208c4</a>, on the owner’s answers at the plan gate: GR <code>rear_gradient_max</code> 0.0349 → 0.0549 (the grayling catch rate in electrofishing records holds to 5.49 %), GR <code>spawn_channel_width_min</code> 4 → 3 (a placeholder: one constructed channel of 3.0 m drew spawners), and CH <code>rear_mad_min</code> 0.28 → 0.5 m³/s (a stream-type population’s floor, Woll 2015, in place of an ocean-type model’s). GR’s <code>spawn_mad_min</code> stays 0.2, converted from the earlier 4 m width and kept as a placeholder. They reach <code>default</code>, <code>default_minimal</code>, <code>default_parent</code> and <code>default_mad</code>; <code>data-raw/thresholds_knowledge_fill.R</code> re-filled <code>default_tuned</code>, where only GR’s spawning width moves (CH keeps knowledge’s fitted 0.75).</li>
+<li>
+<strong>No output token moves; <code>config_hash</code> moves for the five <code>default</code>-family bundles</strong>, so earlier builds read as another bundle until re-modelled. Rules files are unchanged.</li>
+<li>
+<strong>Measured on one segmentation</strong> (PARS and TESR’s Yukon groups, <code>data-raw/logs/grayling_default_580/</code>, read in <code>research/habitat_baselines.md</code>): under <code>cw</code> only GR moves, rearing +934.5 km and spawning +276.3 km, each traced to its new band or, segment by segment, to connectivity with the habitat that moved; under <code>mad</code> GR rearing gains 712.6 km and CH rearing loses 217.1 km. In sample, the GR rearing added under <code>cw</code> holds 3 grayling locations where 21.8 were expected at the core’s rate (as <a href="https://github.com/NewGraphEnvironment/link/issues/480" class="external-link">#480</a> found in PARS), and the spawning 1 where 22.6.</li>
+<li>
+<strong>Owed:</strong> the pre-run gate before the next provincial run (<code>inst/extdata/</code> changed); the README’s PARS rollup and the PARS vignette’s cache after that run re-models PARS.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.106.1" id="link-01061">link 0.106.1<a class="anchor" aria-label="anchor" href="#link-01061"></a></h2>
 <ul><li>

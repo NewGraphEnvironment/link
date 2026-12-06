@@ -2754,22 +2754,28 @@ dispatch.**
     side; KO has no bcfishpass reference.
 - **`default` and `default_tuned` carry MAD ranges for BT, GR, KO and
   RB; `bcfishpass` does not.** `default`‘s are its own channel-width
-  minima converted to discharge (#307: spawning 2 m → 0.041, GR 4 m →
-  0.20, rearing 1.5 m → 0.021 m³/s, the median `mad_m3s` at that
-  modelled width, `data-raw/query_width_mad_equivalent.R`);
-  `default_tuned` carries the same since \#480, but for BT rearing,
-  whose 0.35 comes from knowledge’s published thresholds table (link’s
-  own \#302 calibration retired). Under fresh \< 0.37.0 a rear range
-  also gated the `lake_rearing` / `wetland_rearing` buckets, so they
-  shrank under `mad`. That was an artifact of sizing a polygon by the
-  line through it, and fresh#240 removed it (link pins fresh v0.39.0
-  from \#311). Since \#310 `default`’s buckets keep only polygons
-  connected to same-species spawning, except SK’s and KO’s (their
-  spawning is anchored on their lake rearing). In `default` they are
-  inert until a group is moved to `mad`; `default_tuned` and
-  `default_mad` put every group on `mad` (#480). At `default`’s values
-  the two models agree within about 5 % for these species (NATR, ADMS;
-  \#307), not for the salmon, whose MAD minima were never converted
+  minima converted to discharge (#307: spawning 2 m → 0.041, rearing 1.5
+  m → 0.021 m³/s, the median `mad_m3s` at that modelled width,
+  `data-raw/query_width_mad_equivalent.R`), but GR spawning’s 0.20,
+  converted from the 4 m width GR held before \#583 and kept as a
+  placeholder at its 3 m; `default_tuned` carries the same since \#480,
+  but for BT rearing, whose 0.35 comes from knowledge’s published
+  thresholds table (link’s own \#302 calibration retired). Under fresh
+  \< 0.37.0 a rear range also gated the `lake_rearing` /
+  `wetland_rearing` buckets, so they shrank under `mad`. That was an
+  artifact of sizing a polygon by the line through it, and fresh#240
+  removed it (link pins fresh v0.39.0 from \#311). Since \#310
+  `default`’s buckets keep only polygons connected to same-species
+  spawning, except SK’s and KO’s (their spawning is anchored on their
+  lake rearing). In `default` they are inert until a group is moved to
+  `mad`; `default_tuned` and `default_mad` put every group on `mad`
+  (#480). At `default`’s values the two models agreed within about 5 %
+  for these species on \#307’s build (NATR, ADMS, fwapg’s discharge
+  without the fill), but not on wet’s with the fill: in PARS `mad` reads
+  BT and RB rearing 12–14 % above `cw`, and over PARS and TESR’s Yukon
+  groups GR spawning 11.5 % below it since \#583
+  (`data-raw/logs/grayling_default_580/km.csv`); nor for the salmon,
+  whose MAD minima were never converted
   (`data-raw/logs/default_mad_389/`). Read
   `research/habitat_discharge.md` before moving one. link also skips the
   stream-order rearing bypass (`frs_order_child`) for a `mad` group —
