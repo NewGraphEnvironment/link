@@ -66,6 +66,45 @@ repository's branch commit `a6211b35`.
   so it cannot seed `zz583_after` from a build at main.
 - GR is present in 83 groups under `default`'s presence table; PARS and NATR among them.
 
+## Resume, 2026-12-06 (m4, link `a8b4bd19` on origin/main `ea11aec8`)
+
+- Nothing the plan names moved on main since the park; no merge needed.
+- Gate answers in #583's body (OWNER): 1 yes to both GR values; 2 keep `spawn_mad_min` 0.2;
+  3 "#588 folded in, chinook spawning MAD floor: 0.5 m3/s". Answer 3 named no plan decision and
+  disagreed with #588 (which moves **rearing** 0.28 → 0.5 and leaves spawning 0.46), so it was
+  asked: the owner chose rearing 0.28 → 0.5.
+- knowledge merged #588's evidence at `cd0208c4` (knowledge PR #367, 2026-12-05). Its CH
+  `rear_mad_min` row reads 0.5, `link_version` `proposed`; its six GR rows are byte-identical to
+  `d0dd22a0` and to main `78bbd2ab` (md5 of the GR lines equal). One commit cited for both.
+- `members_check.sh` for batch 43: `FREE #580`.
+- The fill (`thresholds_knowledge_fill.R`) moved only GR `spawn_channel_width_min` 4 → 3 in
+  `default_tuned`; CH `rear_mad_min` stays knowledge's fitted 0.75 there.
+- `config_check.R` (both trees): `lnk_config_verify()` 0 drift rows in all eight bundles before and
+  after; tokens unchanged in all; `config_hash` moved for `default`, `default_mad`,
+  `default_minimal`, `default_parent`, `default_tuned`, and not for `bcfishpass`,
+  `default_extrabreaks`, `default_rearbreaks` (`config_before.csv`, `config_after.csv`).
+- `rules_check.R`: `default`, `default_tuned` and the top-level sample's rules bodies identical when
+  rebuilt from the new thresholds.
+- The provenance `path: inst/extdata/parameters_habitat_thresholds.csv` in `default/config.yaml` is
+  kept: it names the upstream file's path in fresh (beside `upstream_version: fresh@v0.33.0`, and
+  the same in `bcfishpass`, `default_extrabreaks`, `default_rearbreaks`); no code reads a
+  provenance entry's `path`.
+- The new GR/CH pin and the default-vs-tuned list both fail on a GR width put back to 4 (mutation,
+  file restored by checksum).
+- Grep hits kept: `CLAUDE.md:1060`, `NEWS.md:794`, `RUNBOOK.md:2251` (history of #307); the frozen
+  `bcfishpass`, `default_extrabreaks`, `default_rearbreaks` copies; `planning/backlog.md`'s move-33
+  lines; `vignettes/pars-habitat-connectivity.Rmd:99` (its cached run, owed); new text stating the
+  old values as history ("was", "until #583", "converted from its earlier 4 m width") in the bundle
+  READMEs, `config.yaml`, the test comment and both research files;
+  `research/habitat_discharge_scoring.md:27` and `research/habitat_discharge.md:45` are false
+  positives (`GR's P95 is 114 m`; KO's AMEC flows).
+- Phase 2 pricing (minutes of each group's newest finished `fresh_default.log` row, the 0.78.2
+  provincial run `20261103_163715-269b585a`; closure plus one level of the line rule): PARS 7
+  groups 18.8 min; groups holding both GR and CH: SWIR 2 / 2.8, CAMB 1 / 3.0, GLAR 3 / 4.0, …,
+  TESR 6 / 11.5, MSKE 9 / 41.4. Yukon records are thin (GR+CH locations: TESR 20+15, GLAR 42+10,
+  SWIR 16+3, JENR 6+3, UJER 3+2), so focal = PARS plus TESR's closure (TESR, GLAR, JENR, SWIR,
+  UJER; NAHR added by the line rule): about 30 min of provincial modelling.
+
 ## Errors Encountered
 
 | Error | Resolution |

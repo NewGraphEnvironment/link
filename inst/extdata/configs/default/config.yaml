@@ -241,13 +241,13 @@ provenance:
     checksum: sha256:7942a8031b4ce2e4c7e76620c0d3721796f400eca84e5833d99f75c70f0b693f
     shape_checksum: sha256:2350b190b48ca5e78b576450b72888d96cc922ffb2c7d4eb976e1fa8504f8ee0
   parameters_habitat_thresholds.csv:
-    source: link (fresh's copy plus MAD ranges for BT, GR, KO and RB converted from the width minima; link#307)
+    source: link (fresh's copy plus MAD ranges for BT, GR, KO and RB converted from the width minima, link#307; GR's rearing gradient 0.0549 and spawning width 3, and CH's rearing MAD 0.5, from NewGraphEnvironment/knowledge@cd0208c4 inst/method/baselines.csv, link#580, link#588; GR's spawning MAD 0.2, converted from the earlier 4 m width, kept as a placeholder)
     path: inst/extdata/parameters_habitat_thresholds.csv
     upstream_sha: 7f12d99115b7d20302d5ed043188cb870f90f83b
     upstream_version: fresh@v0.33.0
     derived_from: NewGraphEnvironment/fresh@v0.33.0 inst/extdata/parameters_habitat_thresholds.csv, itself smnorris/bcfishpass@4699d0f parameters/example_newgraph/parameters_habitat_thresholds.csv (+ fresh#104 edge_types columns)
-    synced: '2026-10-06'
-    checksum: sha256:29afa9c2d7f3db263e5c2c1ccf05f319ac2e3f3b6485cf6f05904b96b81dcf40
+    synced: '2026-12-06'
+    checksum: sha256:43e2f0e6f4aed3788c674f97ee0dccc74f0761aa4f1115fff6affe904f1cf0ae
     shape_checksum: sha256:b837e5dabbce8e69488a1523214bf111827682e4edf87526557231c377fa538e
   parameters_habitat_method.csv:
     source: link (frozen copy; not csv-synced, link#286). Moving a group to mad is a reviewed edit here

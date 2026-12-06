@@ -461,14 +461,13 @@ BT,spawn_river_discharge_min,,1
 BT,spawn_river_distance_max,,500
 BT,spawn_river_measure,,discharge
 CH,rear_gradient_max,0.0549,0.09
-CH,rear_mad_min,0.28,0.75
+CH,rear_mad_min,0.5,0.75
 CH,rear_river_channel_width_min,15,
 CH,rear_river_measure,model,discharge
 CO,rear_mad_min,0.03,0.1
 CO,rear_river_discharge_min,,3
 CO,rear_river_distance_max,,2000
 CO,rear_river_measure,,discharge
-GR,rear_gradient_max,0.0349,0.0549
 ST,rear_mad_min,0.02,0.5
 ST,rear_river_discharge_min,,1
 ST,rear_river_distance_max,,250
@@ -481,6 +480,8 @@ ST,rear_river_measure,,discharge", colClasses = "character", na.strings = "")
 test_that("default's MAD ranges for BT, GR, KO and RB are its width minima converted (#307)", {
   # Median mad_m3s at each width minimum (data-raw/query_width_mad_equivalent.R),
   # floored to two significant figures; maxima open. KO rears in lakes only.
+  # GR's spawning 0.2 was converted from its earlier 4 m width and is kept as
+  # a placeholder now its width is 3 m (owner, link#583 plan gate).
   th <- utils::read.csv(lnk_config("default")$files$parameters_habitat_thresholds$path,
                         stringsAsFactors = FALSE)
   rownames(th) <- th$species_code
@@ -497,6 +498,26 @@ test_that("default's MAD ranges for BT, GR, KO and RB are its width minima conve
     expect_identical(is.na(th[[paste0(st, "_mad_min")]]),
                      is.na(th[[paste0(st, "_mad_max")]]), info = st)
   }
+})
+
+test_that("default's GR and CH rows are knowledge's baselines register (#580, #588)", {
+  # NewGraphEnvironment/knowledge@cd0208c4 inst/method/baselines.csv: GR's six
+  # rows and CH's six, each grounded, a placeholder or borrowed there. Moving
+  # one of these is a decision recorded in that register first.
+  th <- utils::read.csv(lnk_config("default")$files$parameters_habitat_thresholds$path,
+                        stringsAsFactors = FALSE)
+  rownames(th) <- th$species_code
+  cols <- c("spawn_gradient_max", "spawn_channel_width_min", "spawn_mad_min",
+            "rear_gradient_max", "rear_channel_width_min", "rear_mad_min")
+  want <- data.frame(
+    spawn_gradient_max = c(0.0249, 0.0449),
+    spawn_channel_width_min = c(3, 4),
+    spawn_mad_min = c(0.2, 0.46),
+    rear_gradient_max = c(0.0549, 0.0549),
+    rear_channel_width_min = c(1.5, 1.5),
+    rear_mad_min = c(0.021, 0.5),
+    row.names = c("GR", "CH"))
+  expect_identical(th[rownames(want), cols], want)
 })
 
 test_that("inherited provenance verifies against the parent's files", {
