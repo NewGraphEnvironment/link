@@ -27,10 +27,8 @@ bundles classified on its segmentation (`data-raw/habitat_score/variants_583.csv
 (the branch), `default_before` (this directory's bundle: the branch's `default` with main's
 thresholds file, sha256 `29afa9c2`), `default_mad` (shipped), and `default_mad_before` (this
 directory's bundle: `default_mad` with main's thresholds; `build_583_madb.log`, a
-`--step=variants` pass whose base re-classify matched the base digest). PARS is the vignette's and README's group; the cheapest groups holding GR and CH outside the Peace
-(SWIR's closure 2.8 min, CAMB 3.0, from the 0.78.2 provincial run's minutes) hold few records, so
-TESR's closure (11.5 min) was taken for its grayling and chinook records (the move's archived
-`findings.md`). The 12 `BLOCKED` lines in the build log are warn-mode downstream checks of closure and line-rule
+`--step=variants` pass whose base re-classify matched the base digest). PARS is the vignette's and README's group; TESR's closure (11.5 min of the 0.78.2 provincial
+run) was taken for its grayling and chinook records (the move's archived `findings.md`). The 12 `BLOCKED` lines in the build log are warn-mode downstream checks of closure and line-rule
 groups while the base is modelled; the focal
 groups re-settled in error mode (`base_recompute.csv`).
 
