@@ -89,13 +89,13 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] `/backlog-sweep` step 5 (re-list against the frozen set; apply `GO-CLOSED`, `GO-NEW`, `GO-MERGED` as facts), then write `planning/backlog.md` from the seven edits in `findings.md` ("The pass, edit by edit"; where `planning/backlog.md` has moved since, make the same edits against what is there), then the coverage check with `SWEEP_ISSUE=589`; then step 6, drafting the two revised bodies as `umbrella_583.md` and `umbrella_553.md` after the go stamp, `UMBRELLAS=2`, and the scan over `planning/backlog.md` and both drafts
 - [x] Step 7: wait on nothing (the Plan review ran at the park); on open decision 2's fold, comment on #583 that batch 43 gained #588 and that move 33's parked plan takes it in at its gate; edit #583 and #553 with `gh issue edit <n> --body-file <file> --title <title>`, each the body and title shown above with what the go changed; file no umbrella (none is new); the tick check on a copy, `lanes`, and the model read; no closure comments (none agreed)
 - [x] Step 8 on this branch, never the default branch: the `prwaits` read, the commit (`Backlog pass: 0 moves, 0 batches, 0 closures; #588 joins move 33, move 29 opens`), the push to this branch; the answer ledger, proposed authorizations and merge reach belong to the skills repository's own sweeps, so none here
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #589` outside any code span (no other closure)
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the backlog parser's checks in steps 5 to 8 are the tests)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes; the backlog parser's checks in steps 5 to 8 are the tests)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
