@@ -477,7 +477,7 @@ ST,rear_river_measure,,discharge", colClasses = "character", na.strings = "")
   expect_identical(diffs, want)
 })
 
-test_that("default's MAD ranges for BT, GR, KO and RB are its width minima converted (#307)", {
+test_that("default's MAD ranges for BT, GR, KO and RB: width minima converted (#307), GR spawning's kept from 4 m (#583)", {
   # Median mad_m3s at each width minimum (data-raw/query_width_mad_equivalent.R),
   # floored to two significant figures; maxima open. KO rears in lakes only.
   # GR's spawning 0.2 was converted from its earlier 4 m width and is kept as

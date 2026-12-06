@@ -2,9 +2,10 @@ name: default_mad
 description: |
   The `default` bundle with every watershed group on mean annual discharge
   (`mad`) in place of channel width (link#389): its streams are sized by the
-  MAD ranges in default's parameters_habitat_thresholds.csv (converted from
-  its width minima, link#307), read from wet's discharge with main stems
-  filled. Everything else (thresholds, rules, dimensions, overrides) is
+  MAD ranges in default's parameters_habitat_thresholds.csv (BT, GR, KO and
+  RB converted from its width minima, link#307, but GR spawning's, kept from
+  the earlier 4 m width; CH rearing's from knowledge's register, link#588;
+  the rest bcfishpass's), read from wet's discharge with main stems filled. Everything else (thresholds, rules, dimensions, overrides) is
   default's. Where a line has no wet value even after the fill, every MAD
   test fails and the line holds no stream habitat; the run log counts those
   lines per group (<schema>.log.discharge_lines_no_flow, link#387).
