@@ -1,0 +1,12 @@
+watershed_group_code,species_code,role
+PARS,GR,in_sample
+TESR,GR,in_sample
+TESR,CH,in_sample
+GLAR,GR,in_sample
+GLAR,CH,in_sample
+SWIR,GR,in_sample
+SWIR,CH,in_sample
+JENR,GR,in_sample
+JENR,CH,in_sample
+UJER,GR,in_sample
+UJER,CH,in_sample
