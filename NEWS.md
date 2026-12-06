@@ -2,6 +2,10 @@
 
 - **PUBLISH's pool starts on a port nothing else holds** ([#575](https://github.com/NewGraphEnvironment/link/issues/575)). parallel picks a pool's master port at random between 11000 and 11999 and does not check it. On macOS, where another program listens on that port on `127.0.0.1` alone (Ollama's 11434 is in the range), the pool's workers reached that program, and PUBLISH stalled four minutes before failing; on Linux the same port fails the pool's bind at once, as does a port a second pool holds. Either stopped PUBLISH before its manifest. `.lnk_publish_run()` now takes the first of 50 random ports in that range that it can bind and that refuses a `localhost` connection. Found by running `test-lnk_publish.R` in loops, where both failures occurred unforced within ten runs.
 
+# link 0.106.1
+
+- **Habitat map tiles published as a trial for BULK and MORR** ([#566](https://github.com/NewGraphEnvironment/link/issues/566)). A trial of a few groups is exported into an empty root and published to a prefix of its own (`s3://fresh-bc/habitat-trial/fwa/v1`), because a tiles entry names every part of its config and so cannot sit in the published root; RUNBOOK §6d says how. Read back at zoom 14, all 71,339 segments match the database, and the downloaded file's md5 equals its manifest entry (`data-raw/logs/tiles_trial_566/`). No package code changed.
+
 # link 0.106.0
 
 - **`default_tuned` reads knowledge's published thresholds, and link retires its own calibration** ([#346](https://github.com/NewGraphEnvironment/link/issues/346), [#343](https://github.com/NewGraphEnvironment/link/issues/343), [#322](https://github.com/NewGraphEnvironment/link/issues/322); backlog move 12, [#480](https://github.com/NewGraphEnvironment/link/issues/480)).
