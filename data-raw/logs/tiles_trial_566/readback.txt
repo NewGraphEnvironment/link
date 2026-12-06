@@ -1,0 +1,6 @@
+read back 2026-12-04 UTC from s3://fresh-bc/habitat-trial/fwa/v1
+published manifest tiles[0]: key tiles/v1/config=default.pmtiles, 20123118 bytes, 71339 features, 7 sources, version_id dTc4Qf7M_vADHKi4TDzNcAxg299EGg8w, link 9950ec6e clean
+md5 in the published manifest: 6945f78fd8130114fc225fa7bbcbc639
+md5 of the file downloaded from the bucket: 6945f78fd8130114fc225fa7bbcbc639 (equal)
+read through a presigned URL with GDAL /vsicurl/ (PMTiles driver, GDAL 3.13.3): layer habitat, Multi Line String; 98127 features at z14 (a line once per tile it crosses; 71339 distinct segments, check.txt), 483 at z5
+unsigned range read of the same key: HTTP 403 (the prefix is private)
