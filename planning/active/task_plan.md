@@ -31,11 +31,11 @@ No plan gate in this pane: `/backlog-dispatch` started this session for the coor
 - [x] ~~Loop B, quiet: one loop alone.~~ Not run: the cause was reproduced unforced four times under load and proved by a deterministic trigger, so the quiet loop decides nothing. In its place, Loop F: the same two concurrent loops on the fixed branch, 45 minutes, counts in `findings.md`.
 - [x] Targeted probe of the port mechanism: hold a listener on one port and run one publish with `R_PARALLEL_PORT` pinned to it (`run_publish` passes it through), to get the exact error text a taken port gives. This is evidence for the reading, not a reproduction of the flake. Superseded by the unforced reproduction: both error texts came from the loops themselves, and the pool test now pins parallel's default port to a loopback listener (with a 10 s `setup_timeout`) instead of `R_PARALLEL_PORT`.
 - [x] Read any failure by step, not by "did it reach the stub": the last `step_done` line in the output (`data-raw/habitat_publish.R` 242, 276, 327, 333) and the ops in the log. 0 log lines: failure before any aws call (`load_all`, verify, the gate; for example a library being installed beside it). The three in-process calls (`get-bucket-versioning`, `head-object`, `list-objects-v2`) and no `put-object`: failure at pool start-up. Some puts and no manifest put: a put failed, or a reply had no version (a process spawn failure under load reads status -1, `R/lnk_publish.R` 125-128, 167-171). The stub logs a call only when it finishes, so a Python crash mid-call leaves no line for that call. (both at pool start-up: three in-process calls, no put)
-- [ ] Write into `findings.md`: commands, loop counts (runs, publishes, failed, error, which loop), what ran beside each, each failing run's output and log ops, the port probe's error text, and the cause or "not reproduced in N publishes (M under load)".
+- [x] Write into `findings.md`: commands, loop counts (runs, publishes, failed, error, which loop), what ran beside each, each failing run's output and log ops, the port probe's error text, and the cause or "not reproduced in N publishes (M under load)".
 - [x] Fix where the cause lies, per "Decided at the gate"; a driver cause is named as a defect in `findings.md` before the fix commit. If not reproduced, no speculative fix to the stub or the driver; a forced-only mechanism is filed as its own issue naming move 35. (`.lnk_free_port()` in `R/lnk_publish.R`; the defect named in `findings.md` first; `data-raw/habitat_variants_build.R` filed separately)
 - [x] Give all nine asserted publish statuses their output (lines 258, 386, 405, 430; 278, 290, 394, 413, 437), as "Decided at the gate" says.
 - [x] If a fix landed, restore the bug and show a deterministic trigger (the pinned or held port for a pool fix) goes red, then green with the fix (`code-check.md`, "Restore the bug and prove the guard fires"); an hour of loops staying green is not that proof. (red: the pool test errors in 20.4 s, "Cluster setup failed. 2 of 2 workers failed to connect."; green: 0.49 s)
-- [ ] `NOT_CRAN=true` run of `test-lnk_publish.R` passes; commit with this phase's boxes ticked.
+- [x] `NOT_CRAN=true` run of `test-lnk_publish.R` passes; commit with this phase's boxes ticked. (20 tests, 0 failed, 0 error, 0 skipped)
 
 ## Phase 2: Batch 46, `research/species_presence.md` under the limit (#582)
 
@@ -57,7 +57,7 @@ Text only, so it can be written while Phase 1's loops run (start no other R jobs
 
 ## Phase 3: Close
 
-- [ ] `/code-check branch` (three-round floor, ending on the claim enumeration against its sources and, where a fix landed, the restored bug going red).
+- [x] `/code-check branch` (three-round floor, ending on the claim enumeration against its sources and, where a fix landed, the restored bug going red). (six rounds; round 5 an 84-item enumeration; round 6 clean)
 - [ ] `/planning-archive`, then `/gh-pr-push` with `Closes #575`, `Closes #582` and `Closes #585` in the PR body, the start and end word counts, the loops' counts, and the two stale `CLAUDE.md` lines below named for the owner.
 
 ## Owed at the end (reported, done after merge)

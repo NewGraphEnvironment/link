@@ -60,3 +60,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1 and close, 2026-12-06 (m4, resumed session)
+
+- Found Phase 1's fix (`293de0fa`) and Phase 2 (`aa88740c`) already committed by the earlier session here; loop A had finished (A1 84 runs, A2 75 runs, 4 failing publishes in 2,064, all at pool start-up).
+- Loop B (quiet, unfixed) replaced by loop F: the same two loops on the fixed code, 45 min, 0 failures in 2,236 publishes.
+- `/code-check branch`: six rounds. r1: Bonnington timing reversed, port test assumed a free port (`0ecfc7b0`); r2 clean; r3: the stall is macOS's (`274bd8be`); r4: test comment, CARP's one kokanee cell (`74200727`); r5: 84-item enumeration, 4 dropped qualifiers (`b7a99438`); r6 clean on those four.
+- Next: verdict, `/planning-archive`, `/gh-pr-push`.
