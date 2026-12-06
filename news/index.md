@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.107.1
 
 - **PUBLISH’s pool starts on a port nothing else holds**
   ([\#575](https://github.com/NewGraphEnvironment/link/issues/575)).
