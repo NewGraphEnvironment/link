@@ -1,0 +1,35 @@
+11:52:28 variants: starting 4 workers
+starting worker pid=63321 on localhost:11408 at 11:52:28.549
+starting worker pid=63320 on localhost:11408 at 11:52:28.549
+starting worker pid=63319 on localhost:11408 at 11:52:28.549
+starting worker pid=63323 on localhost:11408 at 11:52:28.549
+11:52:29 variants: workers 63320:47616 63321:47618 63319:47617 63323:47619
+11:52:29 variant default into score583_default (PARS,TESR,GLAR,SWIR,JENR,UJER), 4 jobs
+11:53:06 variant default UJER steps (min): classify 0.32, connect 0.26, digest_working 0.00, digest_persist 0.00
+11:53:06 variant default UJER done in 0.6 min (habitat b9a06160)
+11:53:22 variant default SWIR steps (min): classify 0.29, connect 0.55, digest_working 0.00, digest_persist 0.00
+11:53:22 variant default SWIR done in 0.8 min (habitat ca3d6907)
+11:53:23 variant default TESR steps (min): classify 0.30, connect 0.56, digest_working 0.00, digest_persist 0.00
+11:53:23 variant default TESR done in 0.9 min (habitat e0fcedfb)
+11:53:40 variant default GLAR steps (min): classify 0.31, connect 0.24, digest_working 0.00, digest_persist 0.00
+11:53:40 variant default GLAR done in 0.5 min (habitat bffce3c3)
+11:53:43 variant default JENR steps (min): classify 0.20, connect 0.13, digest_working 0.00, digest_persist 0.00
+11:53:43 variant default JENR done in 0.3 min (habitat af236ece)
+11:56:07 variant default PARS steps (min): classify 1.00, connect 2.54, digest_working 0.00, digest_persist 0.00
+11:56:07 variant default PARS done in 3.6 min (habitat 5063e601)
+11:56:07 variant default: 6 groups in 3.6 min at 4 jobs
+11:56:10 variant default_mad_before into score583_default_mad_before (PARS,TESR,GLAR,SWIR,JENR,UJER), 4 jobs
+11:56:48 variant default_mad_before UJER steps (min): classify 0.21, connect 0.20, digest_working 0.00, persist 0.06, copy_access_analyze 0.00, gate 0.00, digest_persist 0.00
+11:56:48 variant default_mad_before UJER done in 0.5 min (habitat 59ade1aa)
+11:57:06 variant default_mad_before SWIR steps (min): classify 0.18, connect 0.49, digest_working 0.00, persist 0.09, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:57:06 variant default_mad_before SWIR done in 0.8 min (habitat ec59cf6b)
+11:57:10 variant default_mad_before TESR steps (min): classify 0.27, connect 0.45, digest_working 0.00, persist 0.10, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:57:10 variant default_mad_before TESR done in 0.8 min (habitat 2d3ef2e3)
+11:57:26 variant default_mad_before GLAR steps (min): classify 0.30, connect 0.23, digest_working 0.00, persist 0.07, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:57:26 variant default_mad_before GLAR done in 0.6 min (habitat e8fcdc1f)
+11:57:34 variant default_mad_before JENR steps (min): classify 0.24, connect 0.13, digest_working 0.00, persist 0.07, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:57:34 variant default_mad_before JENR done in 0.4 min (habitat 23370724)
+11:59:53 variant default_mad_before PARS steps (min): classify 0.90, connect 2.36, digest_working 0.00, persist 0.28, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:59:53 variant default_mad_before PARS done in 3.6 min (habitat b85c39d5)
+11:59:54 variant default_mad_before: 6 groups in 3.7 min at 4 jobs
+11:59:54 build variants done in 7.4 min

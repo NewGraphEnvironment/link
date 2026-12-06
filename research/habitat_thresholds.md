@@ -87,6 +87,10 @@ GR's spawning MAD minimum stays 0.2 (the owner, decision 2): converted from the 
 
 Against the gradient: in #480's build the GR rearing `default_tuned` added in PARS over `default` (the gradient band mixed with the switch to `mad`) held no GR locations where 48 were expected at the core's rate (the table above). Adopting 0.0549 in `default` takes knowledge's reading of the electrofishing catch rate over that in-sample one.
 
+**What it moves**, on one base (`default` over PARS and TESR's Yukon closure, with `default_before` and `default_mad_before`, which carry main's thresholds, classified on its segmentation; `data-raw/logs/grayling_default_580/`). Under `cw` only GR moves: rearing +934.5 km over the six groups (694.0 km in the new gradient band, the rest rearing clusters joining spawning and lake lines within 10 km of new spawning) and spawning +276.3 km, all in the new width band [3, 4). Under `mad` GR rearing gains 712.6 km and GR spawning does not move (its 0.2 m³/s minimum is kept); CH rearing loses 217.8 km and gains 0.7 (net 217.1): 215.0 km of the losses on lines whose flow lies in [0.28, 0.5), the rest wetland lines following the stream rearing they connect to. No other species moves. PARS reproduces #480's build to the kilometre.
+
+**Its use rate**, size-adjusted and in sample (`model_verdict.csv`): the 940 km of GR rearing the move adds under `cw` hold 3 grayling locations where 21.8 were expected at the core's rate (0.14), and the 276 km of spawning 1 where 22.6 were expected (0.04), both read "not habitat"; grayling locations on rearing go from 224 to 227 of 244 accessible, on spawning from 206 to 207. That agrees with #480's 0 of 48 in PARS alone, now in the Yukon groups too, and is the reading the owner's decision weighed against knowledge's catch rate. The CH band holds no chinook location, but with 19 in the whole core it is underpowered.
+
 ## The evidence behind `default`'s gradient and width values
 
 Measured 2026-09 for #284, before `default_tuned` read knowledge's table; `default` still holds these values.

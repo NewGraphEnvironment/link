@@ -1,0 +1,53 @@
+# grayling_default_580: `default`'s grayling and chinook values from knowledge's register (link#583)
+
+Backlog move 33 (#583): `default`'s GR `rear_gradient_max` 0.0349 → 0.0549 and
+`spawn_channel_width_min` 4 → 3 (#580), GR `spawn_mad_min` 0.2 kept, CH `rear_mad_min`
+0.28 → 0.5 (#588), all from NewGraphEnvironment/knowledge@cd0208c4 `inst/method/baselines.csv`,
+on the owner's answers at the plan gate (2026-12-06).
+
+## The config change
+
+- `thresholds_knowledge_fill.log`: `data-raw/thresholds_knowledge_fill.R` re-run onto the new
+  `default` file; `default_tuned` moved only GR `spawn_channel_width_min` 4 → 3.
+- `config_check.R` → `config_before.csv` (a `git worktree` of origin/main `ea11aec8`) and
+  `config_after.csv` (the branch): `lnk_config_verify()` clean for all eight bundles, output tokens
+  unchanged, `config_hash` moved for `default`, `default_mad`, `default_minimal`, `default_parent`
+  and `default_tuned` only.
+- `rules_check.R` → `rules_check.log`: `default`, `default_tuned` and the top-level sample rebuild
+  to the committed rules bodies.
+
+## The measured build
+
+One base on m4 (local docker fwapg, fresh 0.58.0 @ `6b13be42`, link 0.106.0 on this branch;
+`stamp_build.txt`, `stamp_score.txt`): `default` over the closure of PARS and TESR's Yukon
+groups (TESR, GLAR, SWIR, JENR, UJER) plus one level of the line rule (`closure.txt`,
+`line_added.txt`), into `score583_default`, 61.4 min (`build_583.log`, `variant_timing.csv`). Four
+bundles classified on its segmentation (`data-raw/habitat_score/variants_583.csv`): `default`
+(the branch), `default_before` (this directory's bundle: the branch's `default` with main's
+thresholds file, sha256 `29afa9c2`), `default_mad` (shipped), and `default_mad_before` (this
+directory's bundle: `default_mad` with main's thresholds; `build_583_madb.log`, a
+`--step=variants` pass whose base re-classify matched the base digest). The focal groups were
+picked as the cheapest holding GR and CH outside the Peace, priced from the 0.78.2 provincial
+run's minutes (the move's archived `findings.md`). The 12 `BLOCKED` lines in the
+build log are the closure groups' warn-mode downstream checks while the base is modelled; the focal
+groups re-settled in error mode (`base_recompute.csv`).
+
+- `km.sql` → `km.csv`: spawning and rearing km per focal group and species under the four
+  bundles. Under `cw` only GR moves; under `mad` GR and CH rearing move, GR spawning does not.
+  PARS reproduces #480's build (`cw` GR rearing 1,481.84 km against 1,482; `mad` 1,588.12 against
+  1,588 before and 1,828.18 against `default_tuned`'s 1,828 after).
+- `trace.sql` → `trace.csv` (per model, species, flag and class), `trace_wsg.csv` (per group),
+  `trace_other.csv` (every segment outside its band): each changed flag classed by the cell that
+  should move it (GR rearing gradient in (0.0349, 0.0549]; GR spawning width in [3, 4) on `cw`; CH
+  rearing `mad_m3s` in [0.28, 0.5) on `mad`). Every "other" GR segment passes the rearing size and
+  gradient tests at both values, so its flag comes from the connectivity steps (rearing clusters
+  joining spawning; lake lines within 10 km of new spawning); every "other" CH segment lies in a
+  wetland polygon with flow below both minima, following the stream rearing it connects to.
+- Score: `habitat_variants_score.R --base=default` (`score_583.log`): `summary.csv`, `totals.csv`,
+  `model_*.csv`, `habitat_change.csv`. Each variant is compared with the base (`default` on this
+  branch), so `default_before`'s `removed` band is what the move adds under `cw`. Every role is
+  in sample.
+
+Read in `research/habitat_thresholds.md`, "`default`'s grayling and chinook values from
+knowledge's register". The `score583_*` and `working_score583_*` schemas were dropped after this
+directory was committed. `NOTICE` lines and blank lines are stripped from the copied logs.

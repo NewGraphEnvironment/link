@@ -1,0 +1,24 @@
+---
+date: 2026-12-06 11:51 MST
+step: all; focal: PARS,TESR,GLAR,SWIR,JENR,UJER; variants: default,default_before,default_mad
+link: 0.106.0 @ c2f22fe8 (at launch)
+base: default
+variants: data-raw/habitat_score/variants_583.csv (md5 292a9705878a5cf7840b94a705c6bcb9); roles: data-raw/habitat_score/wsg_roles_583.csv (md5 7518f3843f9aac6ef63c3e848958b3ab)
+fresh: 0.58.0 @ 6b13be42
+db: docker fwapg localhost:5432
+base run_uid(s) in score583_default.log: none
+bcfishobs.observations rows: 375959
+thresholds sha256 (12): default=43e2f0e6f4ae, default_before=29afa9c2d7f3, default_mad=43e2f0e6f4ae
+
+---
+date: 2026-12-06 11:59 MST
+step: variants; focal: PARS,TESR,GLAR,SWIR,JENR,UJER; variants: default,default_mad_before
+link: 0.106.0 @ c728d26e (at launch)
+base: default
+variants: data-raw/habitat_score/variants_583.csv (md5 7ee7757c5a2d21f37c6a4c855ace896c); roles: data-raw/habitat_score/wsg_roles_583.csv (md5 7518f3843f9aac6ef63c3e848958b3ab)
+fresh: 0.58.0 @ 6b13be42
+db: docker fwapg localhost:5432
+base run_uid(s) in score583_default.log: none
+bcfishobs.observations rows: 375959
+thresholds sha256 (12): default=43e2f0e6f4ae, default_mad_before=29afa9c2d7f3
+
