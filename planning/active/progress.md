@@ -53,3 +53,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Build, 2026-12-06 (resumed in the `link-589` worktree)
+
+- Nothing moved on main since the park (ea11aec8); the owner's two answers read from #589's body and recorded
+- Step 5: re-list 46 open against 46 frozen, no `GO-CLOSED`, `GO-NEW` or `GO-MERGED`; the seven edits applied; `COVERAGE: all 46 frozen issues placed`
+- Step 6: `umbrella_583.md` (keeping #583's `## Decisions` section, which already held the owner's move 33 answers, one for #588) and `umbrella_553.md`; `SCAN: clean`
+- Step 7: commented the fold on #583 (flagging that answer 3 there says spawning, #588 changes the rearing floor); edited #583 and #553 bodies and titles; `TICK: every open move ticks cleanly on a copy`; lanes print only the pairs the report named; `members_check.sh` lists #580 and #588 under batch 43; `next` names #583
