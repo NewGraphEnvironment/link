@@ -110,8 +110,8 @@ What the plan settles itself (mechanism, decided here and named for the review):
 ## Validation
 
 - [x] Tests pass (full suite 2026-12-06: 7,840 pass, 1 fail fixed in `test-thresholds_knowledge_fill.R`, 11 skip)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check branch`: 8 rounds, ended on an enumeration (round 5: 103 statements, every current copy of the 7 changed facts); round 4 found a defect inside round 3's fix
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: the thresholds diff is exactly the decided cells (word diff); `lnk_config_verify()`
