@@ -5,7 +5,7 @@ Backlog move 35 (#585), two batches in one PR. **Batch 45 (#575):** `test-lnk_pu
 ## Measurement
 
 - One run of `test-lnk_publish.R`: 13 child publishes, 28.6 s.
-- **Loop A** (unfixed code at `f38dc732`, two loops at once, 45 min, load average 1.7 to 5.7): 159 runs, 2,064 publishes, **4 failing publishes**, every one at pool start-up (the three in-process aws calls, no put): three 240 s stalls ("2 of 2 workers failed to connect") and one bind failure ("port 11434 cannot be opened"). Two were caught with `lsof` on 11434 beside Ollama.
+- **Loop A** (unfixed code at `f38dc732`, two loops at once, 45 min, load average 1.7 to 5.7): 159 runs, 2,064 publishes, **4 failing publishes**, every one at pool start-up (the three in-process aws calls, no put): three 240 s stalls ("2 of 2 workers failed to connect") and one bind failure ("port 11434 cannot be opened"). Two are known to be on 11434 beside Ollama, one by `lsof` while it hung and one by its error text; the other two ports were not recorded.
 - **Loop F** (fixed code at `aa88740c`, same shape, 45 min, load average 2.8 to 11.9): 172 runs, 2,236 publishes, **0 failures**; at loop A's rate about 4.3 were expected (zero by chance about 1 in 75). A quiet loop on the unfixed code (planned loop B) was not run: the cause was already reproduced and proved.
 - Deterministic proof of the fix: the pool test with parallel's default port held by a loopback listener errors in 20.4 s without the fix, passes in 0.49 s with it.
 - `research/species_presence.md`: 3,093 words (`FLAG words`) to 2,820 (`OK`).
