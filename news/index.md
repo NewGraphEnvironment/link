@@ -1,5 +1,17 @@
 # Changelog
 
+## link 0.106.1
+
+- **Habitat map tiles published as a trial for BULK and MORR**
+  ([\#566](https://github.com/NewGraphEnvironment/link/issues/566)). A
+  trial of a few groups is exported into an empty root and published to
+  a prefix of its own (`s3://fresh-bc/habitat-trial/fwa/v1`), because a
+  tiles entry names every part of its config and so cannot sit in the
+  published root; RUNBOOK §6d says how. Read back at zoom 14, all 71,339
+  segments match the database, and the downloaded file’s md5 equals its
+  manifest entry (`data-raw/logs/tiles_trial_566/`). No package code
+  changed.
+
 ## link 0.106.0
 
 - **`default_tuned` reads knowledge’s published thresholds, and link
