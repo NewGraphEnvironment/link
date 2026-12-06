@@ -1,0 +1,13 @@
+no FISS absence rule for: GR; not assessed
+12:01:18 validating default (score583_default), buffer 0 m
+12:01:25 validating default (score583_default), buffer 100 m
+12:01:32 validating default_before (score583_default_before), buffer 0 m
+12:01:38 validating default_before (score583_default_before), buffer 100 m
+12:01:44 validating default_mad (score583_default_mad), buffer 0 m
+12:02:00 validating default_mad (score583_default_mad), buffer 100 m
+12:02:09 validating default_mad_before (score583_default_mad_before), buffer 0 m
+12:02:17 validating default_mad_before (score583_default_mad_before), buffer 100 m
+12:02:26 default_before: user_habitat_classification spawning reaches for CH in its groups, skipped
+12:02:30 default_mad: user_habitat_classification spawning reaches for CH in its groups, skipped
+12:02:41 default_mad_before: user_habitat_classification spawning reaches for CH in its groups, skipped
+12:02:52 wrote data-raw/logs/grayling_default_580

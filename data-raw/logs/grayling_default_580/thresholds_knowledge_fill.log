@@ -1,0 +1,23 @@
+[thresholds_knowledge_fill] https://raw.githubusercontent.com/NewGraphEnvironment/knowledge/v0.7.0/data/thresholds.csv (md5 fe144782de25d74d76864992b12c643d) onto inst/extdata/configs/default/parameters_habitat_thresholds.csv -> inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv
+  BT rear: no near-river pair (cleared)
+  BT:rear_mad_min = 0.35
+  BT:rear_gradient_max = 0.1049
+  BT:spawn_channel_width_min = 2
+  BT:spawn_gradient_max kept at 0.0549: the 0.25 pick is to be refit in knowledge; default's 0.0549 kept (owner, link#480 plan gate, 2026-12-04)
+  BT:spawn_river_discharge_min = 1
+  BT:spawn_river_distance_max = 500
+  CH:rear_mad_min = 0.75
+  CH:rear_gradient_max = 0.09
+  CH:rear_river_discharge_min = 3
+  CH:rear_river_distance_max = 1000
+  CO:rear_mad_min = 0.1
+  CO:rear_gradient_max = 0.0549
+  CO:rear_river_discharge_min = 3
+  CO:rear_river_distance_max = 2000
+  GR rear: no near-river pair (cleared)
+  GR:rear_channel_width_min = 1.5
+  GR:rear_gradient_max = 0.0549
+  ST:rear_mad_min = 0.5
+  ST:rear_gradient_max = 0.0849
+  ST:rear_river_discharge_min = 1
+  ST:rear_river_distance_max = 250

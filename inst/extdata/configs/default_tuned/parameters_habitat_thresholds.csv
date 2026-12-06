@@ -3,7 +3,7 @@
 "CH",0.0449,4,9999,0.46,9999,0.09,1.5,9999,0.75,100,NA,"stream,canal","stream,canal",NA,NA,NA,NA,NA,"discharge",3,NA,NA,1000
 "CM",0.0649,2.1,9999,0.02312,9999,NA,NA,NA,NA,NA,NA,"stream,canal","",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "CO",0.0549,2,9999,0.164,9999,0.0549,1.5,9999,0.1,40,NA,"stream,canal","stream,canal",NA,NA,NA,NA,NA,"discharge",3,NA,NA,2000
-"GR",0.0249,4,9999,0.2,9999,0.0549,1.5,9999,0.021,9999,NA,"stream,canal","stream,canal",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"GR",0.0249,3,9999,0.2,9999,0.0549,1.5,9999,0.021,9999,NA,"stream,canal","stream,canal",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "KO",0.0249,2,9999,0.041,9999,NA,1.5,9999,NA,NA,200,"stream,canal","",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "PK",0.0649,2.1,9999,0.41133,9999,NA,NA,NA,NA,NA,NA,"stream,canal","",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 "RB",0.0549,2,9999,0.041,9999,0.0849,1.5,9999,0.021,9999,NA,"stream,canal","stream,canal",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA

@@ -163,8 +163,10 @@ test_that("only the filled cells differ from default's file", {
       }
     }
   }
+  # GR's fitted rearing gradient (0.0549) is default's own value since
+  # link#583, so filling it changes no cell.
   expect_setequal(changed, c(
     "BT:spawn_river_measure", "BT:spawn_river_discharge_min", "BT:spawn_river_distance_max",
     "CH:rear_mad_min", "CH:rear_gradient_max", "CH:rear_river_measure",
-    "CH:rear_river_channel_width_min", "GR:rear_gradient_max"))
+    "CH:rear_river_channel_width_min"))
 })

@@ -1,0 +1,14 @@
+name: default_mad_before
+description: |
+  link#583's "before" on `mad`: `default_mad` as on this branch (every group
+  on `mad`, wet's discharge with main stems filled), with the thresholds file
+  `default` held before the move (origin/main at ea11aec8: GR rearing gradient
+  0.0349, GR spawning width 4, CH rearing MAD 0.28). Classified as a bundle
+  variant on the branch's `default` base by data-raw/habitat_variants_build.R.
+  Not a shipped bundle.
+
+extends: ../../../../inst/extdata/configs/default_mad
+
+files:
+  parameters_habitat_thresholds:
+    path: parameters_habitat_thresholds.csv

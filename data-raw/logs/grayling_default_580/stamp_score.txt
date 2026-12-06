@@ -1,0 +1,17 @@
+date: 2026-12-06 12:02 MST
+link: 0.106.0 @ c728d26e (at launch)
+fresh: 0.58.0 @ 6b13be42
+db: docker fwapg localhost:5432
+base: default
+variants: data-raw/habitat_score/variants_583.csv (md5 7ee7757c5a2d21f37c6a4c855ace896c): default,default_before,default_mad,default_mad_before
+roles: data-raw/habitat_score/wsg_roles_583.csv (md5 7518f3843f9aac6ef63c3e848958b3ab)
+built default: thresholds sha256 43e2f0e6f4ae; link c728d26e; 6 WSGs, 2026-12-06 11:53:06 MST to 2026-12-06 11:56:07 MST
+built default_before: thresholds sha256 29afa9c2d7f3; link c2f22fe8; 6 WSGs, 2026-12-06 11:45:00 MST to 2026-12-06 11:47:46 MST
+built default_mad: thresholds sha256 43e2f0e6f4ae; link c2f22fe8; 6 WSGs, 2026-12-06 11:48:31 MST to 2026-12-06 11:51:54 MST
+built default_mad_before: thresholds sha256 29afa9c2d7f3; link c728d26e; 6 WSGs, 2026-12-06 11:56:48 MST to 2026-12-06 11:59:53 MST
+focal: PARS,TESR,GLAR,SWIR,JENR,UJER; species: CH,GR; buffers: 0,100 m
+rule: n_band >= 10 and density_ratio >= 0.5 on held-out WSGs; floor of record: found
+model-only and bundle rule (link#300, #480): expected >= 10 and found / expected >= 0.5, expected per stream-order class (1, 2, 3, 4+; merged upward until the core holds 10); held-out WSGs, stage any
+pooling: default species_pooling.csv (sha256 58d5eea94357): 0 WSG x species pairs pooled (none)
+bcfishobs.observations rows: 375959
+absences: FISS snapshots COTR,LNTH,PINE,UNTH,UPCE; knowledge @ v0.7.0 (md5 39055e29,9e6d4a16,fac92d81,68bbf1aa,a4b4f462)

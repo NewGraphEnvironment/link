@@ -13,7 +13,8 @@ description: |
   rearing (MAD 0.5, gradient 0.0849, 1 m3/s within 250 m), every pair
   measured by discharge. Every other cell is default's. Every group is on
   `mad` (parameters_habitat_method.csv), so the published MAD floors size
-  the streams; GR rearing, fitted on width, runs on default's MAD floor.
+  the streams; GR rearing, fitted on width, runs on default's MAD floor,
+  and GR spawning keeps default's (width 3 m, not read under `mad`; MAD 0.2).
   Its dimensions are default's with chinook's near-river pair on every rear
   rule, as the published rule scopes it, so it builds its own rules.yaml.
   The values were tuned on the minimal network and fwapg's discharge; this
@@ -63,8 +64,8 @@ provenance:
     derived_from: NewGraphEnvironment/knowledge@v0.7.0 data/thresholds.csv
     upstream_sha: 80dfad0ee2e44b05ddcdaa2261fad68ebd9df56e
     upstream_version: knowledge@v0.7.0
-    synced: '2026-12-04'
-    checksum: sha256:0642795dc59bf3646034dc5da06a41da1529a4bf9e47f4b0daf146ef0847d7ea
+    synced: '2026-12-06'
+    checksum: sha256:699ef96df864f07e38d8bb13dc686a1067d174ce340f27ae89f8c24cf5adcc24
     shape_checksum: sha256:b837e5dabbce8e69488a1523214bf111827682e4edf87526557231c377fa538e
   parameters_habitat_method.csv:
     source: link (hand-authored; link#480). Every group of default's presence table on `mad`
