@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.107.0
 
 - **`default`'s grayling and chinook values come from the knowledge repository's baselines register** ([#580](https://github.com/NewGraphEnvironment/link/issues/580), [#588](https://github.com/NewGraphEnvironment/link/issues/588), backlog move 33, [#583](https://github.com/NewGraphEnvironment/link/issues/583)).
   - **Three cells move in `default`'s thresholds**, from `inst/method/baselines.csv` at NewGraphEnvironment/knowledge@cd0208c4, on the owner's answers at the plan gate: GR `rear_gradient_max` 0.0349 → 0.0549 (the grayling catch rate in electrofishing records holds to 5.49 %), GR `spawn_channel_width_min` 4 → 3 (a placeholder: one constructed channel of 3.0 m drew spawners), and CH `rear_mad_min` 0.28 → 0.5 m³/s (a stream-type population's floor, Woll 2015, in place of an ocean-type model's). GR's `spawn_mad_min` stays 0.2, converted from the earlier 4 m width and kept as a placeholder. They reach `default`, `default_minimal`, `default_parent` and `default_mad`; `data-raw/thresholds_knowledge_fill.R` re-filled `default_tuned`, where only GR's spawning width moves (CH keeps knowledge's fitted 0.75).
