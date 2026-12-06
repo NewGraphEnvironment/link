@@ -238,7 +238,8 @@ test_that("the pool starts where parallel's own port is taken by a loopback list
   d <- stub_aws()
   lo <- local_loopback_listener()
   # parallel's default port is the one taken; a pool on it would stall
-  # setup_timeout and then fail with "workers failed to connect"
+  # setup_timeout and then fail with "workers failed to connect" on macOS,
+  # and fail its bind at once on Linux
   opts <- utils::getFromNamespace("defaultClusterOptions", "parallel")
   old <- mget(c("port", "setup_timeout"), envir = opts)
   withr::defer(list2env(old, envir = opts))
