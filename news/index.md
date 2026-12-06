@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.107.0
 
 - **`default`’s grayling and chinook values come from the knowledge
   repository’s baselines register**
