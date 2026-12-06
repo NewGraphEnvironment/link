@@ -4,10 +4,14 @@
 # MAD minima that converts them to (link#307).
 #
 # `default` gives BT, GR, KO and RB a channel-width floor (spawning 2 m, GR
-# 4 m; rearing 1.5 m) and, before #307, no MAD range, so under the `mad`
-# habitat model they kept no stream habitat. #307 converts the width floor
-# itself to discharge, so `cw` and `mad` inside `default` test one biological
-# stream size two ways. #302 measured the relation once with an ad-hoc query
+# 4 m at #307; rearing 1.5 m) and, before #307, no MAD range, so under the
+# `mad` habitat model they kept no stream habitat. #307 converts the width
+# floor itself to discharge, so `cw` and `mad` inside `default` test one
+# biological stream size two ways. Since #583 GR's spawning width is 3 m and
+# its 0.2 m3/s, converted at 4 m, is kept as a placeholder: the script reads
+# the widths from `default`'s file, so a re-run converts 3 m for GR spawning,
+# which is not the pinned value (and by default it writes into #307's
+# committed directory; pass --out=). #302 measured the relation once with an ad-hoc query
 # (data-raw/logs/habitat_thresholds_302/width_mad_equivalent.txt); this is
 # that query with a producer.
 #
