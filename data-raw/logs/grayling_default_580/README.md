@@ -39,10 +39,12 @@ groups re-settled in error mode (`base_recompute.csv`).
 - `trace.sql` → `trace.csv` (per model, species, flag and class), `trace_wsg.csv` (per group),
   `trace_other.csv` (every segment outside its band): each changed flag classed by the cell that
   should move it (GR rearing gradient in (0.0349, 0.0549]; GR spawning width in [3, 4) on `cw`; CH
-  rearing `mad_m3s` in [0.28, 0.5) on `mad`). Every "other" GR segment passes the rearing size and
-  gradient tests at both values, so its flag comes from the connectivity steps (rearing clusters
-  joining spawning; lake lines within 10 km of new spawning); every "other" CH segment lies in a
-  wetland polygon with flow below both minima, following the stream rearing it connects to.
+  rearing `mad_m3s` in [0.28, 0.5) on `mad`). Every "other" GR stream segment (edges 1000, 1100,
+  2000, 2300) passes the rearing size and gradient tests at both values; the GR lake lines (edges
+  1200, 1450) rear through the lake rule, which reads neither; every "other" CH segment has flow
+  below both minima and lies in a wetland polygon (`ch_other_waterbody.sql` →
+  `ch_other_waterbody.csv`, placed back on FWA by line and measure after the schemas were
+  dropped). None is decided by a moved cell, so each moved through the connectivity steps.
 - Score: `habitat_variants_score.R --base=default` (`score_583.log`): `summary.csv`, `totals.csv`,
   `model_*.csv`, `habitat_change.csv`. Each variant is compared with the base (`default` on this
   branch), so `default_before`'s `removed` band is what the move adds under `cw`. Every role is
