@@ -153,7 +153,7 @@
   if (n <= 1L) {
     res <- lapply(calls, f)
   } else {
-    cl <- parallel::makePSOCKcluster(n)
+    cl <- parallel::makePSOCKcluster(n, port = .lnk_free_port())
     on.exit(parallel::stopCluster(cl), add = TRUE)
     res <- parallel::clusterApplyLB(cl, calls, f)
   }
@@ -178,6 +178,32 @@
          call. = FALSE)
   }
   res
+}
+
+#' A port a PSOCK pool's master can listen on and its workers will reach.
+#'
+#' parallel picks its master port at random in 11000 to 11999 and does not
+#' check it (link#575). Taken by another pool, the master's bind fails; taken
+#' by a listener on `127.0.0.1` alone (Ollama's 11434), the master's wildcard
+#' bind succeeds, the workers' `localhost` connection reaches the other
+#' listener, and setup stalls four minutes before failing. So each candidate
+#' must bind here, and then refuse a `localhost` connection. The bind is
+#' tested first, so the probe never connects to another pool's master.
+#' @param candidates Ports to try, in order.
+#' @return The first candidate that passes both tests.
+#' @noRd
+.lnk_free_port <- function(candidates = 11000L + sample.int(1000L, 50L) - 1L) {
+  for (p in as.integer(candidates)) {
+    s <- tryCatch(serverSocket(p), error = function(e) NULL)
+    if (is.null(s)) next
+    close(s)
+    con <- tryCatch(suppressWarnings(socketConnection(
+      "localhost", p, open = "r+b", timeout = 2)), error = function(e) NULL)
+    if (is.null(con)) return(p)
+    close(con)
+  }
+  stop("no free port for the aws pool among ", length(candidates),
+       " tried", call. = FALSE)
 }
 
 #' The base64 Content-MD5 of a hex md5.
