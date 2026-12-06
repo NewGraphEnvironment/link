@@ -126,6 +126,19 @@ Stories naming a literature review: OKAN ST, SIML ST, ATLL CH, KUSR CH, TESR CM,
 
 Both are #575's signature: the first publish exits non-zero at pool start-up, after the three in-process calls and before any put, and the next publish (a new random port) passes. Which of the two hit #575's run on 2026-12-03 is not knowable (its output was discarded); both are the one mechanism.
 
+**Loop A's counts (unfixed code at `f38dc732`, A1 and A2 at once, 10:37 to 11:22 UTC, load average 1.7 to 5.7):** A1 84 runs, 1,091 publishes; A2 75 runs, 973 publishes. Four failing publishes in 2,064, every one at pool start-up (the three in-process calls in the stub log, no put):
+
+| loop, run, publish | time (UTC) | error | run's failed / error |
+|---|---|---|---|
+| A1 3, pub-06 | 10:42:23 | `Cluster setup failed. 2 of 2 workers failed to connect.` after 240 s | 3 / 1 |
+| A2 5, pub-02 | 10:39:17 | `creation of server socket failed: port 11434 cannot be opened` | 1 / 1 |
+| A2 63, pub-07 | 11:12:35 | `workers failed to connect` after 240 s | 3 / 0 |
+| A2 74, pub-02 | 11:21:37 | `workers failed to connect` after 240 s | 1 / 1 |
+
+Only the first two had `lsof` taken while they hung (port 11434); the later two carry the same signature and their port was not recorded. Every other non-zero publish status in the failing runs is a refusal its test expects (a failed put, a missing VersionId, the tiles refusals).
+
+**Loop B (quiet, unfixed) was not run.** The cause was reproduced unforced four times under load and proved deterministically (red 20.4 s, green 0.49 s), so the quiet loop's question (does it happen without load) no longer decides anything. In its place: the same two concurrent loops on the fixed branch (`aa88740c` with the evidence patch), 45 minutes, to check the fix holds where the old code failed about once in 500 publishes (counts below, "Loop F").
+
 **The cause is in the publish driver, so it is a defect:** `.lnk_publish_run()` starts its pool on parallel's random port without checking it is free. On a host where anything listens on a port in 11000 to 11999 on `127.0.0.1` (Ollama's default 11434 is one), about one pool start in a thousand stalls four minutes and then fails PUBLISH; two pools starting at once can also pick one port, and the second fails at once. It fails before the manifest, so nothing published is left half-written, but PUBLISH stops. The test only saw it because the test publishes run the real pool.
 
 **Same exposure outside this batch:** `data-raw/habitat_variants_build.R` line 1110 (`parallel::makeCluster(n, outfile = "")`, `--jobs`) picks its port the same way; filed as its own issue naming move 35, not changed here.

@@ -215,7 +215,21 @@ local_held_port <- function(env = parent.frame()) {
 test_that("the pool's port is one no other listener holds (link#575)", {
   lo <- local_loopback_listener()
   held <- local_held_port()
-  free <- setdiff(11000L + sample.int(1000L, 50L) - 1L, c(lo, held))[1]
+  # a port that binds and refuses a localhost connection now, checked here
+  # rather than assumed (another listener may sit in the range)
+  open_now <- function(p) {
+    s <- tryCatch(serverSocket(p), error = function(e) NULL)
+    if (is.null(s)) return(FALSE)
+    close(s)
+    con <- tryCatch(suppressWarnings(socketConnection(
+      "localhost", p, open = "r+b", timeout = 2)), error = function(e) NULL)
+    if (is.null(con)) return(TRUE)
+    close(con)
+    FALSE
+  }
+  cand <- setdiff(11000L + sample.int(1000L, 50L) - 1L, c(lo, held))
+  free <- Filter(open_now, cand)[1]
+  if (is.na(free)) skip("no free port in the range to test with")
   expect_identical(.lnk_free_port(c(lo, held, free)), free)
   expect_error(.lnk_free_port(c(lo, held)), "no free port for the aws pool among 2 tried")
 })

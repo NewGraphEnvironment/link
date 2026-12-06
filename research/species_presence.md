@@ -68,7 +68,7 @@ Since #470 the tracker's alias rows count the first seven as the right-hand spec
 
 ## Measures before a record counts
 
-The operator's first look at the flags (2026-10-31) named what a record must survive: a salmon above a never-passable barrier with no lake to rear in is an error (Kootenay Lake, reached above Bonnington Falls after the last ice age, is the counter-example); a lone record means different things by species and place; UTMs are often mistyped; fish rarely live very high or on 25 to 30 % gradients. The check **measures** each record and **judges** none; the rules below were set from these numbers.
+The operator's first look at the flags (2026-10-31) named what a record must survive: a salmon above a never-passable barrier with no lake to rear in is an error (Kootenay Lake, reached above Bonnington Falls before the end of the last ice age, is the counter-example); a lone record means different things by species and place; UTMs are often mistyped; fish rarely live very high or on 25 to 30 % gradients. The check **measures** each record and **judges** none; the rules below were set from these numbers.
 
 What each measure is, per record (`.lnk_presence_measures()`), and what it cannot see:
 
