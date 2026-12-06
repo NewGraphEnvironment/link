@@ -2,7 +2,7 @@
 
 mode: branch
 ended: enumeration
-rounds: 6
+rounds: 7
 inside-fix: no
-reviewed: 8c2d17c0793d9786c9913e262833bf2c7a61aab5
-set: the 84 items of round 5: every sentence the branch wrote outside planning/ and every copy elsewhere of a fact it changed; its 4 failures fixed and re-verified clean in round 6
+reviewed: e3c8cfaca691047abc9c50cc22dd9fb37f856ed6
+set: the 84 items of round 5: every sentence the branch wrote outside planning/ and every copy elsewhere of a fact it changed; its 4 failures fixed and re-verified clean in round 6; round 7 clean over the merge of main
