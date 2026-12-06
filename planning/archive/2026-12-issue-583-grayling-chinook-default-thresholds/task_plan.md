@@ -98,7 +98,7 @@ What the plan settles itself (mechanism, decided here and named for the review):
 
 - [x] NEWS bullet under the development heading (no version change; PR body `Bump: minor`, as a `config_hash`-moving release); cite #580, #588 and the register at `cd0208c4`
 - [x] `CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)
-- [ ] `/code-check branch` (three-round floor), then `/planning-archive`, then `/gh-pr-push` with `Closes #580`, `Closes #588` and `Closes #583`
+- [x] `/code-check branch` (8 rounds), then `/planning-archive`, then `/gh-pr-push` with `Closes #580`, `Closes #588` and `Closes #583`
 
 ## Owed at the end (reported, done after merge)
 
@@ -112,7 +112,7 @@ What the plan settles itself (mechanism, decided here and named for the review):
 - [x] Tests pass (full suite 2026-12-06: 7,840 pass, 1 fail fixed in `test-thresholds_knowledge_fill.R`, 11 skip)
 - [x] `/code-check branch`: 8 rounds, ended on an enumeration (round 5: 103 statements, every current copy of the 7 changed facts); round 4 found a defect inside round 3's fix
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Verification: the thresholds diff is exactly the decided cells (word diff); `lnk_config_verify()`
 clean for every bundle; tokens unchanged and `config_hash` moved, both printed; the fill's diff is
