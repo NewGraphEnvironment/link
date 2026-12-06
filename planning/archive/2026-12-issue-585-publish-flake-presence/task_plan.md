@@ -66,7 +66,7 @@ Text only, so it can be written while Phase 1's loops run (start no other R jobs
 
 ## Validation
 
-- [ ] Tests pass (`NOT_CRAN=true` on `test-lnk_publish.R`; `devtools::test()` once at the end)
+- [x] Tests pass (`NOT_CRAN=true` on `test-lnk_publish.R`; `devtools::test()` once at the end) (file: 20 tests, 0 failed; suite: 1,745 tests, 0 failed, 0 error, 10 skipped)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
 - [x] `/planning-archive` on completion
