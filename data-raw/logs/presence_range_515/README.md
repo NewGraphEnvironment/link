@@ -4,7 +4,7 @@ Read for backlog move 22 (#534). The owner confirmed each decision at the move's
 gate on 2026-11-29: all six cells keep the value bcfishpass's copy gives them, so no
 overlay row and no output token moves. The decisions and reasons are the six `#515`
 rows of `configs/default/wsg_species_presence_review.csv`; the write-up is
-`research/species_presence.md`, "The six cells left to the literature".
+`research/species_presence.md`, "The decisions in force".
 
 **Sources.**
 
