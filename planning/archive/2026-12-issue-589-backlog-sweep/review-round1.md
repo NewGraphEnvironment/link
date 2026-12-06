@@ -11,7 +11,7 @@
 - `default`'s CH `rear_mad_min` 0.28, `default_tuned`'s 0.75, `bcfishpass`'s 0.28; GR `rear_gradient_max` 0.0349 / 0.0549, GR spawning width 4 in both, GR `spawn_mad_min` 0.2: all as the text says.
 - `default`'s method table: 188 rows, all `cw`; `default_mad`'s and `default_tuned`'s: 246, all `mad`; `default_mad`, `default_minimal`, `default_parent` carry no thresholds file of their own.
 - `tests/testthat/test-lnk_config.R:464` (`CH,rear_mad_min,0.28,0.75`) and `:471` (the GR row); `research/habitat_thresholds.md:21`, `:28`, `:72` (367 / 0 / 48); `research/habitat_discharge.md:21`; `inst/extdata/configs/default_mad/README.md:14`. All as cited. `git grep` finds no other print of CH's 0.28 outside logs, archives and the thresholds CSVs.
-- Research check (soul's `research_check.sh`): `research/habitat_thresholds.md` words=2977; two files flagged, the two the text names.
+- Research check (`research_check.sh`): `research/habitat_thresholds.md` words=2977; two files flagged, the two the text names.
 - Every Touches path exists; both `a new data-raw/logs/...` directories do not yet exist, under an existing `data-raw/logs/`.
 - Moves rows 33 and 29: seven cells each; batches cells open `43:` and `38:`; Order row 43: seven cells; `### 43.` opens with its carry line. `backlog_moves.sh list`, `lanes` and `next` parse cleanly (`next` prints `/planning-init #583`; lanes `CLASH 33 29` over `config.yaml` and `test-lnk_config.R`).
 - #588 is placed once (batch 43); the placed-count arithmetic (12 + 7 + 17 + 9 + 1 = 46) holds.
