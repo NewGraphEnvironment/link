@@ -2178,6 +2178,20 @@ edit moves to a new version.
   a retrieval fee there; a lifecycle exclusion for `tiles/` is asked of
   the infrastructure repository before \#548 opens it to browsers
   (owner, 2026-12-01).
+- **A trial of a few groups goes to a prefix of its own (#566).** A
+  tiles entry names every part of its config as its sources, so tiles of
+  a few groups can never sit in the published root. Export them into an
+  empty root (BUILD
+  `--configs=default:<schema> --wsgs=<groups> --tiles`) and PUBLISH that
+  root with `--target=` set outside `habitat/`, such as
+  `s3://fresh-bc/habitat-trial/fwa/v1`: an empty target has no live
+  manifest, so nothing is compared or replaced. A host whose builds are
+  older than the published root’s cannot BUILD `--tiles` into a copy of
+  that root, because the export would put its older builds in place of
+  the newer ones. Such a prefix is outside the noncurrent-expiry rule
+  for `habitat/`, so deleting it means deleting every object version.
+  BULK and MORR: 2.8 min to build, 20.1 MB, 0.2 min to publish
+  (`data-raw/logs/tiles_trial_566/`).
 
 **Not yet:** public read (#548, an infrastructure change after the
 account’s budget and anomaly alerts; it will grant `s3:GetObjectVersion`
