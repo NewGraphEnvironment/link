@@ -1,6 +1,6 @@
 # Habitat thresholds — what `default_tuned` reads, and the evidence behind `default`'s gradient and width values
 
-**Verified:** 2026-12-06 (`default`'s GR and CH cells against knowledge's register at `cd0208c4`, #583); 2026-12-04 (`default_tuned` against knowledge's `data/thresholds.csv` at `v0.7.0`, md5 `fe144782`; the km and use rates measured on one build, link `3eda2d94`, fresh 0.58.0; the 2026-09-29 observation percentiles carried as measured, not re-run) · **Issues:** #583 (backlog move 33: #580, #588), #480 (backlog move 12: #346, #343, #322), #284 (gradient and width), #290 (pooling), #282 (`default_tuned`); spawned knowledge#348 (retune on wet's discharge), knowledge#349 (tune on the full network) · **Produced by:** `data-raw/thresholds_knowledge_fill.R`; `data-raw/habitat_variants_build.R` / `_score.R` with `variants_480.csv`, `wsg_roles_480.csv` → `data-raw/logs/default_tuned_480/`; for `default`'s values, `data-raw/query_habitat_thresholds_obs.R` and `_fiss.R` → `data-raw/logs/habitat_thresholds_284/` · **Status:** `default_tuned` reads the published table; link keeps no calibration of its own
+**Verified:** 2026-12-06 (#583's cells); 2026-12-04 (`default_tuned` against knowledge's `data/thresholds.csv` at `v0.7.0`, md5 `fe144782`; the km and use rates measured on one build, link `3eda2d94`, fresh 0.58.0; the 2026-09-29 observation percentiles carried as measured, not re-run) · **Issues:** #583, #480 (backlog move 12: #346, #343, #322), #284 (gradient and width), #290 (pooling), #282 (`default_tuned`); spawned knowledge#348 (retune on wet's discharge), knowledge#349 (tune on the full network) · **Produced by:** `data-raw/thresholds_knowledge_fill.R`; `data-raw/habitat_variants_build.R` / `_score.R` with `variants_480.csv`, `wsg_roles_480.csv` → `data-raw/logs/default_tuned_480/`; for `default`'s values, `data-raw/query_habitat_thresholds_obs.R` and `_fiss.R` → `data-raw/logs/habitat_thresholds_284/` · **Status:** `default_tuned` reads the published table; link keeps no calibration of its own
 
 `default_tuned` takes its flow, size, gradient and near-river numbers from knowledge, which tunes them against fish observations and publishes one row per rule component. link reads the table and reports its own size-matched use rate beside it as a check (the owner, 2026-12-03). `default`'s values are link's biological defaults; the evidence for its chinook (CH) and bull trout (BT) gradient and width values is the second half of this file.
 
@@ -38,7 +38,7 @@ Retired with #480: link's own calibrations in `default_tuned` (BT `rear_gradient
 
 ## What it changes, and where each change comes from
 
-Built in #480 (2026-12-04), before #583 moved `default`'s GR rearing gradient to 0.0549, its GR spawning width to 3 m and its CH rearing MAD minimum to 0.5, so the `default` and `default_mad` columns below hold GR at 0.0349 and 4 m and CH at 0.28; #583's own build is in "`default`'s grayling and chinook values from knowledge's register" below. Built on one segmentation (`default`'s base over the closure of the nine BT groups of #331, PARS, BULK and MORR; `default_tuned` and `default_mad`, which is `default` with every group on `mad` on wet with fill, classified as bundle variants on it), rearing and spawning km in the two groups that between them hold BT, GR, CH, CO and ST (`km_pars_bulk.csv`):
+Built before #583 (GR 0.0349 and 4 m, CH 0.28 in `default`). Built on one segmentation (`default`'s base over the closure of the nine BT groups of #331, PARS, BULK and MORR; `default_tuned` and `default_mad`, which is `default` with every group on `mad` on wet with fill, classified as bundle variants on it), rearing and spawning km in the two groups that between them hold BT, GR, CH, CO and ST (`km_pars_bulk.csv`):
 
 | Group | Species | Spawn `default` | Spawn `default_mad` | Spawn `default_tuned` | Rear `default` | Rear `default_mad` | Rear `default_tuned` |
 |---|---|---|---|---|---|---|---|
@@ -71,25 +71,7 @@ The check the owner kept: the size-matched use rate of the habitat `default_tune
 | ST rear (in sample) | added | 240 | 2 | 15 | 0.13 | little used |
 | GR rear (in sample, PARS) | added | 367 | 0 | 48 | 0.00 | unused: against the gradient loosening |
 
-On the held-out BT groups `default_tuned` keeps 6,315 km of rearing against `default`'s 13,044, and 77.8 % of BT locations sit on rearing against 88.7 % (`totals.csv`). Where link's rate disagrees (BT spawning's pair, ST's floor, GR's gradient), the disagreement goes to knowledge with the retuning issues; link moves no value. GR's gradient then reached `default` too, from knowledge's baselines register on the owner's word (#583, next section), which takes knowledge's reading over this one.
-
-## `default`'s grayling and chinook values from knowledge's register
-
-Since #583 (the owner's answers at its plan gate, 2026-12-06), three of `default`'s cells come from the knowledge repository's baselines register (`inst/method/baselines.csv` at `cd0208c48773e531941cf227bfc6959d1608a900`), which records each value's source, purpose and standing. They reach `default`, `default_minimal`, `default_parent` and `default_mad`, which read `default`'s file, and `default_tuned` where the fill takes `default`'s cell.
-
-| Species | Cell | Was | Now | Standing in the register | What it rests on |
-|---|---|---|---|---|---|
-| GR | `rear_gradient_max` | 0.0349 | 0.0549 | biological, grounded | the grayling catch rate in electrofishing records holds to 5.49 % and falls at 5.49–8 % (2 of 152 visits); partly the visits the tuning scores, so not independent of it (#580) |
-| GR | `spawn_channel_width_min` | 4 | 3 | biological, placeholder | one constructed channel averaging 3.0 m drew spawners; no source gives a minimum (#580) |
-| CH | `rear_mad_min` | 0.28 | 0.5 | biological, grounded | mean annual flow under 0.5 m³/s rates no rearing potential for juvenile chinook in the Mat-Su, whose chinook are stream-type (Woll 2015); 0.28 was a model of ocean-type fall-run chinook in northern California; Woll's flows are a regional regression, not fwapg's or wet's (#588) |
-
-GR's spawning MAD minimum stays 0.2 (the owner, decision 2): converted from the earlier 4 m width (#307), now a kept placeholder, because the register's flows (0.21 and 0.25 m³/s in that 3 m channel) are spawning-time flows, not MAD, and link's retired observed floor (0.96 m³/s) sits far above it. The other cells of both rows are as they were. In `default_tuned` the fill keeps knowledge's fitted CH rearing MAD (0.75) and GR rearing gradient (0.0549, the same value), and takes `default`'s 3 m GR spawning width, which `mad` does not read.
-
-Against the gradient: in #480's build the GR rearing `default_tuned` added in PARS over `default` (the gradient band mixed with the switch to `mad`) held no GR locations where 48 were expected at the core's rate (the table above). Adopting 0.0549 in `default` takes knowledge's reading of the electrofishing catch rate over that in-sample one.
-
-**What it moves**, on one base (`default` over PARS and TESR's Yukon closure, with `default_before` and `default_mad_before`, which carry main's thresholds, classified on its segmentation; `data-raw/logs/grayling_default_580/`). Under `cw` only GR moves: rearing +934.5 km over the six groups (694.0 km in the new gradient band, the rest rearing clusters joining spawning and lake lines within 10 km of new spawning) and spawning +276.3 km, all in the new width band [3, 4). Under `mad` GR rearing gains 712.6 km and GR spawning does not move (its 0.2 m³/s minimum is kept); CH rearing loses 217.8 km and gains 0.7 (net 217.1): 215.0 km of the losses on lines whose flow lies in [0.28, 0.5), the rest wetland lines following the stream rearing they connect to. No other species moves. PARS reproduces #480's build to the kilometre.
-
-**Its use rate**, size-adjusted and in sample (`model_verdict.csv`): the 940 km of GR rearing the move adds under `cw` hold 3 grayling locations where 21.8 were expected at the core's rate (0.14), and the 276 km of spawning 1 where 22.6 were expected (0.04), both read "not habitat"; grayling locations on rearing go from 224 to 227 of 244 accessible, on spawning from 206 to 207. That agrees with #480's 0 of 48 in PARS alone, now in the Yukon groups too, and is the reading the owner's decision weighed against knowledge's catch rate. The CH band holds no chinook location, but with 19 in the whole core it is underpowered.
+On the held-out BT groups `default_tuned` keeps 6,315 km of rearing against `default`'s 13,044, and 77.8 % of BT locations sit on rearing against 88.7 % (`totals.csv`). Where link's rate disagrees (BT spawning's pair, ST's floor, GR's gradient), the disagreement goes to knowledge with the retuning issues; link moves no value. `default` took GR's gradient anyway ([`habitat_baselines.md`](habitat_baselines.md)).
 
 ## The evidence behind `default`'s gradient and width values
 
@@ -206,3 +188,4 @@ The threshold work was one file until 2026-11; each old heading is findable by i
 | Lake and wetland rearing connected to spawning | [`habitat_rearing_km.md`](habitat_rearing_km.md) |
 | Lake connection lines | [`habitat_rearing_km.md`](habitat_rearing_km.md) |
 | One meaning of `rearing_km` | [`habitat_rearing_km.md`](habitat_rearing_km.md) |
+| `default`'s grayling and chinook values from knowledge's register | [`habitat_baselines.md`](habitat_baselines.md) |

@@ -48,6 +48,5 @@ groups re-settled in error mode (`base_recompute.csv`).
   branch), so `default_before`'s `removed` band is what the move adds under `cw`. Every role is
   in sample.
 
-Read in `research/habitat_thresholds.md`, "`default`'s grayling and chinook values from
-knowledge's register". The `score583_*` and `working_score583_*` schemas were dropped after this
+Read in `research/habitat_baselines.md`. The `score583_*` and `working_score583_*` schemas were dropped after this
 directory was committed. `NOTICE` lines and blank lines are stripped from the copied logs.

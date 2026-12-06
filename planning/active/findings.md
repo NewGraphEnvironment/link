@@ -105,7 +105,21 @@ repository's branch commit `a6211b35`.
   SWIR 16+3, JENR 6+3, UJER 3+2), so focal = PARS plus TESR's closure (TESR, GLAR, JENR, SWIR,
   UJER; NAHR added by the line rule): about 30 min of provincial modelling.
 
+- origin/main moved during the build (0.106.1, #566's tiles trial; #589's sweep, which folded #588
+  into batch 43 as the owner's answer did). Merged at `33637b1f`; no file this move edits moved but
+  `NEWS.md`, `CLAUDE.md`, `planning/backlog.md`. The sweep's Touches line forecasts a separate
+  `data-raw/logs/chinook_default_588/`; one build paid for both, so #588's evidence is in
+  `grayling_default_580/`.
+- `research/habitat_thresholds.md` reached 3,534 prose words with the new sections (research check
+  limit 3,000); the register section moved to a new topic file, `research/habitat_baselines.md`,
+  and `habitat_thresholds.md` ends at 2,999.
+- The build: 61.4 min base and three variants, plus a 7.4 min `default_mad_before` pass; the
+  harness's base re-classify matched the base digest in both. `score583_*` and
+  `working_score583_*` dropped after `e84b814f`.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| `trace.sql`: column reference "sp" is ambiguous (PL/pgSQL variable against the column) | Qualify the columns with the table alias in the UPDATE |
+| Full suite: `test-thresholds_knowledge_fill.R` expected `GR:rear_gradient_max` among filled cells | It reads `default`'s real file; GR now equals the fit, so the cell left the list |

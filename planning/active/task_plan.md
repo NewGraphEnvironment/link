@@ -92,12 +92,12 @@ What the plan settles itself (mechanism, decided here and named for the review):
 - [x] Band trace per segment: km of GR rearing gained or lost on segments whose gradient is in (0.0349, 0.0549], km of GR spawning on segments whose modelled width is in [3, 4), and every changed segment outside its band listed and named as a rearing cluster joining or splitting (or explained); no unexplained km
 - [x] Use rate of the added GR habitat (the harness score, size-adjusted, in sample), beside #480's 0 of 48
 - [x] Stamp (`lnk_stamp()`, fresh version and sha, fwapg, loads), the commands, the CSVs and SQL, and a `README.md` indexing them; drop the `score583_*` schemas and the scratch bundle after the evidence is committed (named in `progress.md`)
-- [x] `research/habitat_thresholds.md` (and `habitat_discharge.md` for the MAD side): what moved, with the numbers and the evidence dir; `**Verified:**` dated
+- [x] `research/habitat_baselines.md` (new: `habitat_thresholds.md` stood at 2,977 of the research check's 3,000 words), pointers from `habitat_thresholds.md` and `habitat_discharge.md` (the MAD side): what moved, with the numbers and the evidence dir; `**Verified:**` dated
 
 ## Phase 3: Release text and wrap
 
-- [ ] NEWS bullet under the development heading (no version change; PR body `Bump: minor`, as a `config_hash`-moving release); cite #580, #588 and the register at `cd0208c4`
-- [ ] `CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)
+- [x] NEWS bullet under the development heading (no version change; PR body `Bump: minor`, as a `config_hash`-moving release); cite #580, #588 and the register at `cd0208c4`
+- [x] `CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)
 - [ ] `/code-check branch` (three-round floor), then `/planning-archive`, then `/gh-pr-push` with `Closes #580`, `Closes #588` and `Closes #583`
 
 ## Owed at the end (reported, done after merge)
