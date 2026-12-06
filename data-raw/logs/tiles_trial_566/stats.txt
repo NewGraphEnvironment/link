@@ -1,0 +1,10 @@
+z5: 1 tiles, largest 13622 B
+z6: 1 tiles, largest 22889 B
+z7: 3 tiles, largest 41289 B
+z8: 4 tiles, largest 61954 B
+z9: 14 tiles, largest 50477 B
+z10: 42 tiles, largest 36798 B
+z11: 130 tiles, largest 32863 B
+z12: 458 tiles, largest 27704 B
+z13: 1639 tiles, largest 10910 B
+z14: 6148 tiles, largest 4980 B
