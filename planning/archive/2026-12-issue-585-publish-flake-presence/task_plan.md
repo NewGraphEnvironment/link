@@ -67,8 +67,8 @@ Text only, so it can be written while Phase 1's loops run (start no other R jobs
 ## Validation
 
 - [ ] Tests pass (`NOT_CRAN=true` on `test-lnk_publish.R`; `devtools::test()` once at the end)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: batch 45 by the loops' counts in publishes (failed, error, under load and quiet) with each failure read by step, and, where a fix lands, a deterministic trigger going red; batch 46 by `research_check.sh` reading `OK`, the claim enumeration showing no current fact lost, a grep showing no removed heading cited outside the archive, and each number traced to its source file.
