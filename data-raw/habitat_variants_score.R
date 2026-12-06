@@ -1,37 +1,34 @@
 #!/usr/bin/env Rscript
-# habitat_variants_score.R — score the threshold variants built by
-# habitat_variants_build.R against fish observations, and apply the #284
-# step 5 rule (research/habitat_thresholds.md, "Scoring design").
+# habitat_variants_score.R — score the variants built by
+# habitat_variants_build.R against fish observations.
 #
 # Per variant schema: lnk_habitat_validate() capture and cost, at each buffer.
-# Per ladder step (a variant and its --variants `step_from`):
-# lnk_habitat_validate_band(), the observations per km on the segments the
-# step moves against the core every step of that ladder agrees on.
 #
-# The rule, applied mechanically to the held-out WSGs of the step's species,
-# pooled (in-sample rows are written beside it and never decide):
-#   - a band is habitat when n_band >= 10 and density_ratio >= 0.5;
-#   - a loosening step is taken when its band is habitat, a tightening step
-#     when its band is not; n_band < 10 keeps the value;
-#   - walking out from `default`, the first step not taken stops the ladder;
-#     an underpowered step decides nothing, so a walk that reaches one has no
-#     value and the step 1-4 verdict in the bundle stands.
-# The literature veto is applied by hand in the research doc, not here.
+# Per-threshold ladders were retired in link#480: default_tuned's numbers
+# come from knowledge's published thresholds table, and a variants file with a
+# ladder row (one with a `column`) is refused below. The ladder walk (#284's
+# step 5 rule, research/habitat_scoring.md, "Scoring design") and its outputs
+# (bands, verdict, bridge_band, taper, elevation) are still in this file but
+# no variants file reaches them; build a ladder from a commit before link#480.
 #
 # A model-only variant (link#300) is not a ladder step: it is compared with the
 # base in both flags, its bands read against the core within stream-order
 # classes ("cw against mad" in the research doc; model_*.csv below).
+# A bundle variant (link#480: a row naming only `equals_bundle` and stepping
+# from the base) is a shipped bundle classified on the base's segmentation;
+# it is compared with the base the same way, once per species with a role,
+# and its model is the one its own method table puts the scored groups on.
 #
 #   Rscript data-raw/habitat_variants_score.R \
-#     [--variants=data-raw/habitat_score/variants.csv] \
-#     [--roles=data-raw/habitat_score/wsg_roles.csv] \
-#     [--wsgs=...] [--buffers=0,100] [--prefix=score284_] \
-#     [--floor=found|expected] [--out=data-raw/logs/habitat_score_284]
+#     --variants=data-raw/habitat_score/variants_<n>.csv \
+#     --roles=data-raw/habitat_score/wsg_roles_<n>.csv \
+#     --prefix=score<n>_ --out=data-raw/logs/<dir> \   (all four required)
+#     [--wsgs=...] [--buffers=0,100] [--floor=found|expected]
 #     --base=<bundle>    (required) the base bundle, as habitat_variants_build.R took it
 #
-# Absences come from LNK_KNOWLEDGE_DIR (the private `knowledge` repo) through
-# data-raw/habitat_validate_inputs.R, as habitat_validate.R reads them; only
-# counts are written. Read-only against docker fwapg: session temp tables.
+# Absences come from knowledge's published FISS site files at a pinned tag,
+# through data-raw/habitat_validate_inputs.R, as habitat_validate.R reads them
+# (link#480); only counts are written. Read-only against docker fwapg: session temp tables.
 #
 # Writes to --out:
 #   summary.csv       lnk_habitat_validate()$summary, every variant x buffer
@@ -83,23 +80,18 @@ split_csv <- function(x) {
 }
 say <- function(...) message(format(Sys.time(), "%H:%M:%S "), sprintf(...))
 
-path_variants <- opt("variants", file.path("data-raw", "habitat_score",
-                                           "variants.csv"))
-path_roles <- opt("roles", file.path("data-raw", "habitat_score",
-                                     "wsg_roles.csv"))
-prefix <- opt("prefix", "score284_")
-dir_out <- opt("out", file.path("data-raw", "logs", "habitat_score_284"))
+# No defaults (link#480): they were #284's ladder, retired with the rest of
+# the per-threshold ladders.
+path_variants <- opt("variants", "")
+path_roles <- opt("roles", "")
+prefix <- opt("prefix", "")
+dir_out <- opt("out", "")
 base_bundle <- opt("base", "")
 if (!nzchar(base_bundle)) {
   stop("config is required: --base=<bundle> must name a shipped bundle", call. = FALSE)
 }
-# The defaults are #284's committed run; another variants file must not
-# score into (and first clear) #284's outputs.
-if (!identical(path_variants, file.path("data-raw", "habitat_score", "variants.csv")) &&
-    !all(c("prefix", "out") %in% sub("^--([^=]+)=.*", "\\1",
-                                       commandArgs(trailingOnly = TRUE)))) {
-  stop("--variants other than #284's needs an explicit --prefix and --out",
-       call. = FALSE)
+if (!all(nzchar(c(path_variants, path_roles, prefix, dir_out)))) {
+  stop("--variants, --roles, --prefix and --out are required", call. = FALSE)
 }
 buffers <- as.numeric(split_csv(opt("buffers", "0,100")))
 if (anyNA(buffers) || !0 %in% buffers) {
@@ -125,6 +117,20 @@ roles <- utils::read.csv(path_roles, colClasses = "character")
 for (k in c("model", "set", "dims")) {
   if (!k %in% names(variants)) variants[[k]] <- NA_character_
 }
+# Per-threshold ladders were retired in link#480, as habitat_variants_build.R
+# refuses them: a row with a `column` is refused here too.
+local({
+  ladder <- variants$variant[!is.na(variants$column)]
+  if (length(ladder) > 0L) {
+    stop("per-threshold ladders were retired in link#480 (thresholds come ",
+         "from knowledge's published table); rows with a column: ",
+         paste(ladder, collapse = ", "), call. = FALSE)
+  }
+})
+# Bundle variants (link#480), as habitat_variants_build.R reads them.
+bundle_only <- variants$variant[is.na(variants$column) &
+                                  !is.na(variants$equals_bundle) &
+                                  !is.na(variants$step_from)]
 variants$model[is.na(variants$model)] <- "cw"
 # The base is the row that steps from nothing, as habitat_variants_build.R
 # reads it; it must be the --base bundle.
@@ -142,11 +148,13 @@ if (!identical(variants$equals_bundle[variants$variant == base_variant],
 # Model-only variants (link#300): no column, on mad, from the base.
 model_only <- variants$variant[is.na(variants$column) &
                                  variants$variant != base_variant &
+                                 !variants$variant %in% bundle_only &
                                  variants$model == "mad"]
 # Structure variants (link#364): no column, on cw, from the base, with dims
 # and / or set; scored against the base, never a ladder rung.
 structure_only <- variants$variant[is.na(variants$column) &
                                      variants$variant != base_variant &
+                                     !variants$variant %in% bundle_only &
                                      variants$model == "cw"]
 local({
   r <- variants[variants$variant %in% model_only, ]
@@ -168,11 +176,20 @@ local({
     stop("a cw variant with no column must be a structure variant: ",
          paste(bad, collapse = ", "), call. = FALSE)
   }
-  # Nothing steps from either: neither is a ladder rung.
-  off <- variants$variant[variants$step_from %in% c(model_only, structure_only)]
+  # Nothing steps from any of them: none is a ladder rung.
+  off <- variants$variant[variants$step_from %in% c(model_only, structure_only,
+                                                    bundle_only)]
   if (length(off) > 0L) {
-    stop("no variant may step from a model-only or structure variant: ",
-         paste(off, collapse = ", "), call. = FALSE)
+    stop("no variant may step from a model-only, structure or bundle ",
+         "variant: ", paste(off, collapse = ", "), call. = FALSE)
+  }
+  r <- variants[variants$variant %in% bundle_only, ]
+  bad <- r$variant[r$step_from != base_variant | !is.na(r$species_code) |
+                     !is.na(r$value) | !is.na(r$flag) | !is.na(r$obs_stage) |
+                     !is.na(r$set) | !is.na(r$dims) | r$model != "cw"]
+  if (length(bad) > 0L) {
+    stop("a bundle variant names only its equals_bundle and step_from: ",
+         paste(bad, collapse = ", "), call. = FALSE)
   }
 })
 n_set <- function(x) {
@@ -233,6 +250,12 @@ focal <- toupper(split_csv(opt("wsgs")))
 if (length(focal) == 0L) focal <- unique(roles$watershed_group_code)
 roles <- roles[roles$watershed_group_code %in% focal, ]
 species <- sort(unique(roles$species_code))
+# The species a variant's schema holds habitat for: every scored species for
+# the base and a bundle variant (link#480), else the variant's own.
+species_of <- function(v) {
+  if (identical(v, base_variant) || v %in% bundle_only) species else
+    intersect(species, variants$species_code[variants$variant == v])
+}
 # paste0() with a zero-length argument returns the bare prefix, not nothing.
 schema_of <- function(v) if (length(v) == 0L) character(0) else paste0(prefix, v)
 outputs <- c("summary.csv", "totals.csv", "bands.csv", "bands_pooled.csv",
@@ -240,7 +263,7 @@ outputs <- c("summary.csv", "totals.csv", "bands.csv", "bands_pooled.csv",
              "elevation_adjusted.csv", "habitat_change.csv",
              "model_bands.csv", "model_bands_pooled.csv", "model_size.csv",
              "model_reason.csv", "model_fill.csv", "model_verdict.csv",
-             "stamp_score.txt")
+             "model_skipped.csv", "stamp_score.txt")
 unlink(file.path(dir_out, outputs))
 
 # Taken at launch: the code that runs is the code at the start.
@@ -256,6 +279,9 @@ conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
 # -- bundles: the base, and the thin variant bundles the build wrote --------------
 cfg_of <- function(v) {
   if (identical(v, base_variant)) return(lnk_config(base_bundle))
+  if (v %in% bundle_only) {
+    return(lnk_config(variants$equals_bundle[variants$variant == v]))
+  }
   d <- file.path(dir_out, "bundles", v)
   if (!dir.exists(d)) {
     stop("no bundle for ", v, " under ", dir_out,
@@ -264,6 +290,17 @@ cfg_of <- function(v) {
   lnk_config(normalizePath(d))
 }
 cfgs <- stats::setNames(lapply(variants$variant, cfg_of), variants$variant)
+# A bundle variant's model is the one its method table puts every scored
+# group on (link#480); a bundle that splits them has no one model to score.
+for (v in bundle_only) {
+  m <- unique(.lnk_wsg_model(.lnk_habitat_method_read(
+    cfgs[[v]]$files$parameters_habitat_method$path), focal))
+  if (length(m) != 1L) {
+    stop("bundle variant ", v, " puts the scored groups on more than one ",
+         "model", call. = FALSE)
+  }
+  variants$model[variants$variant == v] <- m
+}
 # The values below label every band, so they must be the ones each schema was
 # built from. built.csv (written by the build once a schema's checks pass)
 # names the bundle sha each schema came from; the bundle on disk must still be
@@ -279,7 +316,7 @@ thr_now <- utils::read.csv(
   colClasses = "character")
 for (v in variants$variant) {
   path_thr <- cfgs[[v]]$files$parameters_habitat_thresholds$path
-  sp_v <- if (identical(v, base_variant)) species else
+  sp_v <- if (identical(v, base_variant) || v %in% bundle_only) species else
     variants$species_code[variants$variant == v]
   w_v <- intersect(focal, roles$watershed_group_code[roles$species_code %in% sp_v])
   b <- built[built$variant == v & built$watershed_group_code %in% w_v, ]
@@ -366,7 +403,9 @@ for (v in variants$variant) {
          call. = FALSE)
   }
   cfgs[[v]]$pipeline$discharge_source <- src_built[1]
-  if (identical(v, base_variant)) next
+  # A bundle variant is its shipped bundle (link#480): built.csv's shas,
+  # checked above, are that bundle's own files; no cell is a step.
+  if (identical(v, base_variant) || v %in% bundle_only) next
   r <- variants[variants$variant == v, ]
   thr <- utils::read.csv(path_thr, colClasses = "character")
   n_diff <- sum(mapply(function(a, b) {
@@ -437,7 +476,7 @@ digest_access <- function(sch, w) {
 }
 for (v in setdiff(variants$variant, base_variant)) {
   for (w in intersect(focal, roles$watershed_group_code[
-    roles$species_code == variants$species_code[variants$variant == v]])) {
+    roles$species_code %in% species_of(v)])) {
     if (!identical(digest_access(schema_of(v), w),
                    digest_access(schema_of(base_variant), w))) {
       stop(schema_of(v), ".streams_access differs from ",
@@ -459,10 +498,6 @@ pool <- hv_pooling(data.frame(config = base_bundle, stringsAsFactors = FALSE),
 # A variant schema holds habitat only for its own species (the build
 # re-classifies just that one), so it is validated for that species only;
 # another species' empty table would read as zero capture at zero cost.
-species_of <- function(v) {
-  if (identical(v, base_variant)) species else
-    intersect(species, variants$species_code[variants$variant == v])
-}
 aoi_of <- function(sp) {
   intersect(focal, roles$watershed_group_code[roles$species_code %in% sp])
 }
@@ -594,8 +629,8 @@ write_stamp <- function() {
             paste(buffers, collapse = ",")),
     sprintf("rule: n_band >= %d and density_ratio >= %s on held-out WSGs; floor of record: %s",
             n_min, ratio_min, floor_of_record),
-    if (length(model_only) > 0L) {
-      sprintf(paste("model-only rule (link#300): expected >= %d and found /",
+    if (length(model_only) + length(bundle_only) > 0L) {
+      sprintf(paste("model-only and bundle rule (link#300, #480): expected >= %d and found /",
                     "expected >= %s, expected per stream-order class (1, 2, 3,",
                     "4+; merged upward until the core holds %d); held-out",
                     "WSGs, stage any"), n_min, ratio_min, n_min)
@@ -604,7 +639,7 @@ write_stamp <- function() {
     sprintf("bcfishobs.observations rows: %s",
             dbGetQuery(conn, "SELECT count(*) FROM bcfishobs.observations")[[1]]),
     if (!is.null(abs_note)) sprintf("absences: none (%s)", abs_note) else
-    if (is.null(absences)) "absences: none (LNK_KNOWLEDGE_DIR unset)" else
+    if (is.null(absences)) "absences: none" else
       sprintf("absences: FISS snapshots %s; knowledge @ %s",
               paste(attr(absences, "covered"), collapse = ","),
               attr(absences, "knowledge_sha"))),
@@ -645,27 +680,55 @@ order_groups <- function(n_core) {
   }, character(1))
 }
 mb_dir <- c(cw_only = "removed", mad_only = "added")
-if (length(model_only) > 0L) {
+# Each model-only variant with its species, and each bundle variant with every
+# species the roles score (link#480).
+model_pairs <- rbind(
+  data.frame(variant = model_only,
+             species_code = variants$species_code[match(model_only,
+                                                         variants$variant)]),
+  do.call(rbind, lapply(bundle_only, function(v) {
+    data.frame(variant = rep(v, length(species)), species_code = species)
+  })))
+model_skipped <- NULL
+if (!is.null(model_pairs) && nrow(model_pairs) > 0L) {
   uhc <- loaded$user_habitat_classification
   thr_base <- utils::read.csv(cfgs[[base_variant]]$files$parameters_habitat_thresholds$path)
   mb <- list()
   mseg <- list()
-  for (v in model_only) {
-    sp <- variants$species_code[variants$variant == v]
-    w_sp <- roles$watershed_group_code[roles$species_code == sp]
+  for (k_pair in seq_len(nrow(model_pairs))) {
+    v <- model_pairs$variant[k_pair]
+    sp <- model_pairs$species_code[k_pair]
+    w_sp <- intersect(focal, roles$watershed_group_code[roles$species_code == sp])
     if (length(w_sp) == 0L) {
       say("%s: no focal WSG for %s, not compared", v, sp)
       next
     }
     # A user_habitat_classification reach is habitat under both models, so it
-    # would sit in the core; stop rather than score a biased core.
-    if (!is.null(uhc) && any(uhc$species_code == sp &
-                             (uhc$spawning %in% 1 | uhc$rearing %in% 1))) {
+    # would sit in the core; a model-only variant stops rather than score a
+    # biased core. A bundle variant scores many species at once, so one with
+    # such reaches in its scored groups is recorded as skipped instead.
+    if (!v %in% bundle_only && !is.null(uhc) &&
+        any(uhc$species_code == sp & (uhc$spawning %in% 1 | uhc$rearing %in% 1))) {
       stop("user_habitat_classification reaches for ", sp, " would sit in the ",
            "core of ", v, call. = FALSE)
     }
+    # The variant's own size ranges (a bundle variant's differ from the base's);
+    # the width ranges are the base's, which the cw side tested.
+    thr_v <- utils::read.csv(cfgs[[v]]$files$parameters_habitat_thresholds$path)
     sch_pair <- schema_of(c(base_variant, v))
     for (fl in c("spawning", "rearing")) {
+      # A bundle variant scores many species at once: a flag whose reaches
+      # sit in its scored groups is recorded as skipped, not a stop.
+      if (v %in% bundle_only && !is.null(uhc) &&
+          any(uhc$species_code == sp & uhc[[fl]] %in% 1 &
+                uhc$watershed_group_code %in% w_sp)) {
+        say("%s: user_habitat_classification %s reaches for %s in its groups, skipped",
+            v, fl, sp)
+        model_skipped <- rbind(model_skipped, data.frame(
+          variant = v, species_code = sp, flag = fl,
+          reason = "user_habitat_classification reaches in the scored groups"))
+        next
+      }
       for (st in stages) {
         b <- lnk_habitat_validate_band(
           conn, aoi = w_sp, species = sp, flag = fl,
@@ -690,6 +753,7 @@ if (length(model_only) > 0L) {
       # function above counts the same rows; that is checked below.
       pre <- if (identical(fl, "spawning")) "spawn" else "rear"
       t_sp <- thr_base[thr_base$species_code == sp, ]
+      t_v <- thr_v[thr_v$species_code == sp, ]
       d <- dbGetQuery(conn, sprintf(
         "SELECT s.watershed_group_code, s.id_segment, s.length_metre,
                 s.stream_order, q.mad_m3s_source,
@@ -722,8 +786,8 @@ if (length(model_only) > 0L) {
                                                                     w_sp),
                            source = .lnk_discharge_source(cfgs[[v]]))),
         params = list(paste0("{", paste(w_sp, collapse = ","), "}"),
-                      t_sp[[paste0(pre, "_mad_min")]],
-                      t_sp[[paste0(pre, "_mad_max")]],
+                      t_v[[paste0(pre, "_mad_min")]],
+                      t_v[[paste0(pre, "_mad_max")]],
                       t_sp[[paste0(pre, "_channel_width_min")]],
                       t_sp[[paste0(pre, "_channel_width_max")]]))
       d <- d[!is.na(d$class), ]
@@ -898,6 +962,10 @@ if (length(model_only) > 0L) {
   mv <- mv[do.call(order, mv[c(key_s, "class")]), ]
   utils::write.csv(mv, file.path(dir_out, "model_verdict.csv"),
                    row.names = FALSE, na = "")
+}
+if (!is.null(model_skipped)) {
+  utils::write.csv(model_skipped, file.path(dir_out, "model_skipped.csv"),
+                   row.names = FALSE)
 }
 
 # -- structure variants (link#364) ---------------------------------------------------------

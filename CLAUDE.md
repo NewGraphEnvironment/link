@@ -17,6 +17,29 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-05) — `default_tuned` reads knowledge's thresholds; `default_mad`; the PARS vignette per config (#480, 0.106.0)
+
+**Backlog move 12 (#480) lands batches 17, 18 and 19 as one release: #346, #387, #390, #342; #389 stays open for its province-wide run.** `default_tuned` takes its thresholds from knowledge's published `data/thresholds.csv` at tag `v0.7.0` (md5-pinned, `data-raw/thresholds_knowledge_fill.R`; BT spawning gradient keeps 0.0549), puts every group on `mad` over wet's discharge with the fill, and carries its own `dimensions.csv` so CH rearing's near-river pair applies as published. link's per-threshold ladders retire: `habitat_variants_build.R` / `_score.R` refuse a ladder row and score bundle variants. Each run logs `discharge_lines` and `discharge_lines_no_flow`, and `lnk_preflight_discharge(aoi =)` reports them (#387). `default_mad` is `default` with every group on `mad`. The PARS vignette builds each config's map from its own segments (#390) and shows bull trout under `default` and `default_tuned` (#342). `data-raw/barriers_seed.R` loads a closure run's line-rule groups from another bundle's build (RUNBOOK §8c). `.lnk_discharge_join()` materializes the fill before its `UPDATE`. No vocabulary row: both bundles resolve to `cut-full-top-5 acc-v9 grad-seg q-wet-fill`; `config_hash` moves for `default_tuned`. Write-ups: `research/habitat_thresholds.md`, `research/habitat_discharge_models.md`. Evidence: `data-raw/logs/default_tuned_480/`, `data-raw/logs/default_mad_389/`. Record: `planning/archive/2026-12-issue-480-thresholds-from-knowledge/`.
+
+**Owed:** the knowledge issue drafted in the archive's `findings.md` (on the owner's word), then #343 and #322 marked done pointing at it; the pre-run gate before the next provincial run (`R/`, `inst/extdata/` changed); the province-wide `default_mad` run (#389, the operator's word); the seed issue drafted in `findings.md`; drop the move's scratch schemas and worktrees, named in the archive's `progress.md`.
+
+**Facts not worth re-deriving:**
+- **The switch to `mad` moves BT, GR and RB by little and the salmon by a lot,** because `default`'s salmon MAD minima were never converted from width (five closures of 19 groups: CH spawning −22.1 %, PK −42.6 %, CM +8.4 %, BT and RB within 2.1 %; accessible km identical in all three bundles).
+- **link's use rate disagrees with three of knowledge's v0.7.0 picks** (BT spawning's near-river pair, ST's rearing floor, GR's rearing gradient); the numbers are in `research/habitat_thresholds.md`, for knowledge's retuning.
+- **`.lnk_discharge_join()`'s fill as one `UPDATE` was planned per row** and passed the 30 min statement bound in 9 of 19 groups; materialized first, LNIC takes 6.4 s with the same values.
+
+## Status (2026-12-04) — `default` holds its first own fish record, the Duncan westslope cutthroat (#572)
+
+**Backlog move 32 (#572) lands #542's first row.** `default`'s `overrides/observations_link.csv` holds `lnk_000001`: the owner's night snorkel sighting of a westslope cutthroat in Little Glacier Creek (observer Allan Irvine, February 2009, an estimate entered as `2009-02-01`), `blue_line_key` 356561251 at 780 m in DUNC, in the lower reach below the line's first gradient barrier (910 m, from `fresh_default`'s persisted barriers, a 2026-11-03 build). Entered as `WCT` (owner, 2026-12-04), so it counts for WCT and not CT: DUNC's CT presence cell rests on the copy and the literature, and the tracker story says so. The checksum in `default`'s `config.yaml` was rewritten by hand (not `regen_provenance.R`, which would move `bcfishpass`). No output token moves; `config_hash` moves for the `default` family. Mechanics: RUNBOOK §7 ("Link's own records"). Evidence: `data-raw/logs/observations_link_572/`, `data-raw/logs/presence_check_542/`.
+
+**Owed:** the pre-run gate before the next provincial run (move 17; `inst/extdata/` changed), which re-models every `default`-family group at the new `config_hash`; nothing else.
+
+**Facts not worth re-deriving:**
+- **The row cuts one segment and moves one value on DUNC:** the segment [748.7, 801.0) is cut at 780 m (WCT's observation parameters), and WCT access (`access_wct`) changes on the two segments below it (0.780 km, `moved.txt`). No lift or barrier moves, and on every matched segment no habitat flag or mapping code (the new piece [780, 801) was not compared); a second build of main equals the first in all 19 table digests.
+- **Match builds on line and start measure, never on `id_segment` or a loose overlap:** one extra cut renumbers every later `id_segment`, and an overlap join across FWA's millimetre overlaps read BT habitat flips that were not there.
+- **Little Glacier Creek has no falls row** (the falls list holds none on the line); "the falls" is its first steep stretch, gradient barriers from 910 m (955 m blocks every species; from `fresh_default`'s persisted barriers, a 2026-11-03 build), and the lake connector (edge 1450, Duncan Lake) takes its first 749 m (`data-raw/logs/observations_link_572/place.txt`).
+- **The presence check reads the row:** DUNC's WCT cell goes from 9 to 10 counting records (source "link survey (1)").
+
 ## Status (2026-12-04) — habitat tiles published as a trial: BULK and MORR at `s3://fresh-bc/habitat-trial/fwa/v1` (#566)
 
 **#566 was narrowed at its plan gate (owner, 2026-12-03) from the province publish to a trial.** BUILD `--configs=default:fresh_default --wsgs=BULK,MORR --tiles` on m4 into an empty root, from a clean worktree at `9950ec6e` (0.103.0), then PUBLISH with `--target=s3://fresh-bc/habitat-trial/fwa/v1`. No code changed. The trial took 2.8 min to build and 0.2 min to publish: 71,339 segments in 20.1 MB, with `<sp>_access`. Read back at z14 every segment matches the database, and the downloaded file's md5 equals its manifest entry. Mechanics: RUNBOOK §6d, "A trial of a few groups goes to a prefix of its own". Evidence: `data-raw/logs/tiles_trial_566/`.
@@ -2490,6 +2513,14 @@ rather than propose (no imperative, a polite one included), and leave them every
   soul's `research/upstream-projects.md`, revised after every reply.
 
 *37 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+
+### Review and thank outside PRs
+
+Edit the default `CONTRIBUTING.md` in `NewGraphEnvironment/.github`. Review outside pull requests
+as ours, asking for `Assisted-by:` if AI helped; thank the author in `NEWS.md` where kept, and as
+`ctb` if substantial.
+
+*4 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Credit Claude; a session link only on a cloud PR in a private repo
 

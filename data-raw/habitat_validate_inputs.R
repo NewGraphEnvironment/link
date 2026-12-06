@@ -3,24 +3,38 @@
 # link#284 step 5). Sourced, not run: each function takes what it needs, so both
 # drivers resolve absences and pooling through one code path.
 #
-#   hv_fiss_absences()  FISS data-submission sites (private `knowledge` repo,
-#                       LNK_KNOWLEDGE_DIR) as absences of each species, by the
-#                       taxa rules in data-raw/fiss_absence_taxa.csv
+#   hv_fiss_absences()  FISS data-submission sites, as knowledge publishes them
+#                       at a pinned tag (hv_knowledge_tag, link#480), as
+#                       absences of each species, by the taxa rules in
+#                       data-raw/fiss_absence_taxa.csv
 #   hv_pooling()        which observation species count as each model species,
 #                       resolved once from one bundle's species_pooling.csv
 
-# -- absences from FISS sites (optional) --------------------------------------
-# Returns NULL when LNK_KNOWLEDGE_DIR is unset, or an empty list carrying a
-# `reason` attribute when no species in `species` has an absence rule.
+# -- absences from FISS sites ---------------------------------------------------
+# knowledge publishes one fiss_sites_<group>_all.csv per surveyed watershed
+# group (data/<group>/), read here from the repository at a pinned tag, the
+# one default_tuned's thresholds come from (data-raw/thresholds_knowledge_fill.R;
+# link#480), in place of a local clone. A new tag that adds a group adds it to
+# hv_fiss_groups. Returns an empty list carrying a `reason` attribute when no
+# species in `species` has an absence rule; a file that does not download
+# stops.
+hv_knowledge_tag <- "v0.7.0"
+hv_fiss_groups <- c("cotr", "lnth", "pine", "unth", "upce")
 hv_fiss_absences <- function(conn, species,
-                             taxa_csv = file.path("data-raw", "fiss_absence_taxa.csv")) {
-  dir_k <- Sys.getenv("LNK_KNOWLEDGE_DIR", "")
-  if (!nzchar(dir_k)) return(NULL)
-  files <- Sys.glob(file.path(dir_k, "data", "*", "fiss_sites_*_all.csv"))
-  if (length(files) == 0L) {
-    stop("LNK_KNOWLEDGE_DIR set but no fiss_sites_*_all.csv under ", dir_k,
-         call. = FALSE)
-  }
+                             taxa_csv = file.path("data-raw", "fiss_absence_taxa.csv"),
+                             tag = hv_knowledge_tag, groups = hv_fiss_groups) {
+  urls <- sprintf(paste0("https://raw.githubusercontent.com/NewGraphEnvironment/",
+                         "knowledge/%s/data/%s/fiss_sites_%s_all.csv"),
+                  tag, groups, groups)
+  files <- vapply(urls, function(u) {
+    f <- tempfile(fileext = ".csv")
+    ok <- tryCatch(utils::download.file(u, f, quiet = TRUE, mode = "wb"),
+                   error = function(e) 1L)
+    if (!identical(ok, 0L) || !file.exists(f) || file.size(f) == 0) {
+      stop("could not download ", u, call. = FALSE)
+    }
+    f
+  }, character(1), USE.NAMES = FALSE)
   num <- function(x) suppressWarnings(as.numeric(x))
   sites <- do.call(rbind, lapply(files, function(f) {
     d <- utils::read.csv(f, colClasses = "character", na.strings = c("", "NA"))
@@ -62,7 +76,7 @@ hv_fiss_absences <- function(conn, species,
   sites <- merge(sites, snap, by = "site_key")
   # Only the snapshot WSGs were surveyed; a site snapping across a boundary
   # would give its neighbour a partial count that reads as coverage.
-  covered <- toupper(basename(dirname(files)))
+  covered <- toupper(groups)
   sites <- sites[sites$watershed_group_code %in% covered, ]
   listed <- nzchar(trimws(sites$species_list))
   no_fish <- sites$nfc & !listed
@@ -104,11 +118,9 @@ hv_fiss_absences <- function(conn, species,
   attr(out, "n_sites_sampled") <- nrow(sites)
   attr(out, "n_absence_sites") <- n_abs
   attr(out, "covered") <- sort(unique(covered))
-  sha <- suppressWarnings(tryCatch(
-    system2("git", c("-C", shQuote(dir_k), "rev-parse", "--short", "HEAD"),
-            stdout = TRUE, stderr = FALSE),
-    error = function(e) character(0)))
-  attr(out, "knowledge_sha") <- if (length(sha) == 1L) sha else "not a git repo"
+  attr(out, "knowledge_sha") <- sprintf(
+    "%s (md5 %s)", tag,
+    paste(substr(unname(tools::md5sum(files)), 1, 8), collapse = ","))
   out
 }
 

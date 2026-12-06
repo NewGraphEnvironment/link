@@ -129,15 +129,23 @@ vignette only *loads* those artifacts; it never touches a database at build
 time. Direct downloads from the repo (open in QGIS or any GDAL-aware tool):
 
 - [`pars.gpkg`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars.gpkg)
-  — vectors: `aoi` (WSG boundary), `streams` (per-segment `mapping_code_bt`
-  from the bcfishpass config + `mapping_code_gr` from the default config),
-  `waterbodies` (lakes + rivers + manmade), `named_streams`, and basemapping
+  — vectors: `aoi` (WSG boundary), `streams_bt` (per-segment `mapping_code_bt`
+  from the bcfishpass config), `streams_gr` (per-segment `mapping_code_gr` from
+  the default config; each config on its own segments), `waterbodies` (lakes + rivers + manmade), `named_streams`, and basemapping
   context layers `reserves`, `parks`, `roads`, `railways`
 - [`pars_parity.rds`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_parity.rds)
   — per-species `mapping_code` parity tibble
 - [`pars_accessible.rds`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_accessible.rds)
   — bull-trout accessible / spawning / rearing habitat (km), link's roll-up vs
   the local bcfishpass snapshot
+- [`pars_overlap.rds`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_overlap.rds)
+  — km of the grayling and bull-trout networks, and of grayling network that
+  no bull-trout segment overlaps (matched by position along each stream)
+- [`pars_tuned.gpkg`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_tuned.gpkg)
+  and [`pars_tuned.rds`](https://github.com/NewGraphEnvironment/link/raw/main/inst/vignette-data/pars_tuned.rds)
+  — bull trout under the `default` and `default_tuned` configs on one
+  segmentation: the Table River sub-basin's segments with both bundles'
+  spawning and rearing flags, and km for the group and the sub-basin
 
 ```{r load, include = FALSE}
 library(sf)
@@ -147,6 +155,8 @@ parity <- readRDS(system.file("vignette-data/pars_parity.rds",
                               package = "link", mustWork = TRUE))
 accessible <- readRDS(system.file("vignette-data/pars_accessible.rds",
                                   package = "link", mustWork = TRUE))
+overlap <- readRDS(system.file("vignette-data/pars_overlap.rds",
+                               package = "link", mustWork = TRUE))
 
 present <- sf::st_layers(gpkg)$name
 lyr <- function(name) {
@@ -154,7 +164,8 @@ lyr <- function(name) {
 }
 
 aoi           <- lyr("aoi")
-streams       <- lyr("streams")
+streams_bt    <- lyr("streams_bt")
+streams_gr    <- lyr("streams_gr")
 waterbodies   <- lyr("waterbodies")
 named_streams <- lyr("named_streams")
 reserves      <- lyr("reserves")
@@ -175,13 +186,14 @@ railways <- clip_aoi(railways)
 reserves <- clip_aoi(reserves)
 parks    <- clip_aoi(parks)
 
-# Classified-segment counts for the grayling map captions — derived from the
-# loaded layer so they track the cached artifact, never hand-edited.
-.bt_present <- !is.na(streams$mapping_code_bt) & nzchar(streams$mapping_code_bt)
-.gr_present <- !is.na(streams$mapping_code_gr) & nzchar(streams$mapping_code_gr)
-n_bt     <- sum(.bt_present)
-n_gr     <- sum(.gr_present)
-n_gronly <- sum(.gr_present & !.bt_present)
+# Network lengths for the grayling map captions, read from the cached
+# artifact so they track it, never hand-edited. The two configs break streams
+# at different places, so the grayling km with no bull-trout classification
+# was matched by position along each stream when the data were made.
+km_bt     <- overlap$bt_km
+km_gr     <- overlap$gr_km
+km_gronly <- overlap$gr_only_km
+stopifnot(km_gronly >= 0, km_gronly <= km_gr, km_gr < km_bt)
 ```
 
 The model run itself — shown here for reference, not executed at build time —
@@ -383,7 +395,7 @@ legend_mapping_code <- function(tokens) {
 ```
 
 ```{r map-bt, echo = FALSE, fig.cap = "Bull-trout per-segment mapping_code across the Parsnip River Watershed Group, link's bcfishpass configuration. Stream colours come straight from the bcfishpass symbology registry, so they match a bcfishpass QGIS project exactly. Context: lakes/rivers/manmade waterbodies (light blue), provincial parks (green), First Nations reserves (grey polygon + black diamond + label), resource roads (grey), railways (black dashed); the heavy black line is the watershed-group boundary."}
-bt <- streams[!is.na(streams$mapping_code_bt) & nzchar(streams$mapping_code_bt), ]
+bt <- streams_bt
 bt$col <- cls$values[bt$mapping_code_bt]
 bt$col[is.na(bt$col)] <- "#999999"
 bt$w <- width_for(bt$mapping_code_bt)
@@ -411,8 +423,8 @@ The map below is rendered with the **same** bcfishpass symbology registry — th
 token vocabulary (`ACCESS`/`SPAWN`/`REAR` × `NONE`/`MODELLED`/`ASSESSED`/`DAM`/…)
 is species-agnostic, so one colour lookup styles every species consistently.
 
-```{r map-gr, echo = FALSE, fig.cap = sprintf("Arctic grayling per-segment mapping_code across the Parsnip River Watershed Group, link's default configuration — a species bcfishpass does not yet model. Same symbology registry and context layers as the bull-trout map, so the two are directly comparable. The grayling network is smaller than bull trout's (%s vs %s classified segments), but every grayling segment is net-new output relative to bcfishpass, and %s of them carry no bull-trout classification at all.", format(n_gr, big.mark = ","), format(n_bt, big.mark = ","), format(n_gronly, big.mark = ","))}
-gr <- streams[!is.na(streams$mapping_code_gr) & nzchar(streams$mapping_code_gr), ]
+```{r map-gr, echo = FALSE, fig.cap = sprintf("Arctic grayling per-segment mapping_code across the Parsnip River Watershed Group, link's default configuration — a species bcfishpass does not yet model. Same symbology registry and context layers as the bull-trout map, so the two are directly comparable. The grayling network is shorter than bull trout's (%s km against %s km), but every grayling segment is net-new output relative to bcfishpass, and %s km of it carries no bull-trout classification at all.", format(round(km_gr), big.mark = ","), format(round(km_bt), big.mark = ","), format(round(km_gronly), big.mark = ","))}
+gr <- streams_gr
 gr$col <- cls$values[gr$mapping_code_gr]
 gr$col[is.na(gr$col)] <- "#999999"
 gr$w <- width_for(gr$mapping_code_gr)
@@ -434,7 +446,7 @@ par(op)
 
 The full-watershed views compress a lot of network. Cropping to a sub-reach
 puts bull trout and grayling side by side at full resolution. Grayling's
-modelled network is the smaller of the two overall, but `r format(n_gronly, big.mark = ",")` segments carry a
+modelled network is the smaller of the two overall, but `r format(round(km_gronly), big.mark = ",")` km of it carries a
 grayling classification with no bull-trout classification — the reaches where
 the extension is doing genuinely new work.
 
@@ -454,7 +466,7 @@ crop_sf <- function(x) {
 }
 
 frame <- sf::st_as_sfc(inset_bbox)
-all_d   <- crop_sf(streams)
+all_d   <- crop_sf(rbind(streams_bt[, "id_segment"], streams_gr[, "id_segment"]))
 bt_d    <- crop_sf(bt)
 gr_d    <- crop_sf(gr)
 wb_d    <- crop_sf(waterbodies)
@@ -505,5 +517,107 @@ panel <- function(seg, title) {
 op <- par(mfrow = c(1, 2), mar = c(1, 1, 2, 1))
 panel(bt_d, "Bull trout")
 panel(gr_d, "Arctic grayling")
+par(op)
+```
+
+## Bull trout under `default` and `default_tuned`
+
+```{r tuned-load, include = FALSE}
+tuned <- readRDS(system.file("vignette-data/pars_tuned.rds", package = "link",
+                             mustWork = TRUE))
+tgpkg <- system.file("vignette-data/pars_tuned.gpkg", package = "link",
+                     mustWork = TRUE)
+basin   <- sf::st_read(tgpkg, layer = "basin", quiet = TRUE)
+bstream <- sf::st_read(tgpkg, layer = "streams", quiet = TRUE)
+bwater  <- sf::st_read(tgpkg, layer = "waterbodies", quiet = TRUE)
+km_w <- tuned$km[tuned$km$area == "PARS", ]
+km_b <- tuned$km[tuned$km$area == tuned$basin[["name"]], ]
+# the prose's claims, held to the cached numbers
+stopifnot(identical(tuned$species, "BT"),
+          km_w$rearing_tuned < km_w$rearing_default,
+          km_w$spawning_tuned > km_w$spawning_default,
+          km_b$rearing_tuned < km_b$rearing_default,
+          km_b$spawning_tuned > km_b$spawning_default)
+thr <- function(cfg) {
+  x <- utils::read.csv(link::lnk_config(cfg)$files$parameters_habitat_thresholds$path)
+  x[x$species_code == "BT", ]
+}
+thr_d <- thr("default")
+thr_t <- thr("default_tuned")
+# compared as text: an all-NA column reads as logical in one file and numeric
+# in the other
+moved <- names(thr_d)[!mapply(function(a, b) identical(as.character(a), as.character(b)),
+                              thr_d, thr_t)]
+stopifnot(setequal(moved, c("rear_mad_min", "spawn_river_measure",
+                            "spawn_river_discharge_min", "spawn_river_distance_max")))
+stopifnot(thr_d$rear_mad_min == 0.021, thr_t$rear_mad_min == 0.35,
+          thr_t$spawn_river_discharge_min == 1, thr_t$spawn_river_distance_max == 500)
+```
+
+`default_tuned` is `default` with its flow, size, gradient and near-river
+numbers taken from a published table of thresholds tuned against fish
+observations (knowledge's `data/thresholds.csv`, read at a pinned version),
+every watershed group sized on mean annual discharge, and wet's discharge in
+place of fwapg's. In the Parsnip it keeps
+`r format(round(km_w$rearing_tuned), big.mark = ",")` km of bull-trout
+rearing where `default` keeps
+`r format(round(km_w$rearing_default), big.mark = ",")` km, and
+`r format(round(km_w$spawning_tuned), big.mark = ",")` km of spawning
+against `r format(round(km_w$spawning_default), big.mark = ",")` km.
+Both were classified on one segmentation, so every segment is the same reach
+in both.
+
+Four bull-trout cells differ between the two bundles' thresholds. Rearing
+needs a mean annual discharge of at least 0.35 m³/s, where `default` (converted
+from its 1.5 m width minimum) asks 0.021 m³/s, so small headwater streams drop
+out of rearing. Spawning gains a near-river exception: a stream within 500 m of
+a river carrying at least 1 m³/s spawns whatever its own size.
+
+```{r tuned-table, echo = FALSE}
+show <- data.frame(
+  threshold = moved,
+  default = vapply(moved, function(k) format(thr_d[[k]]), character(1)),
+  default_tuned = vapply(moved, function(k) format(thr_t[[k]]), character(1)),
+  row.names = NULL
+)
+knitr::kable(show, caption = paste0(
+  "The bull-trout cells of parameters_habitat_thresholds.csv that differ ",
+  "between default and default_tuned, read from the installed bundles. NA ",
+  "means the rule has no near-river exception."))
+```
+
+```{r tuned-km, echo = FALSE}
+ktab <- tuned$km
+ktab[, -1] <- round(ktab[, -1], 1)
+names(ktab) <- c("area", "spawning, default", "spawning, default_tuned",
+                 "rearing, default", "rearing, default_tuned")
+knitr::kable(ktab, row.names = FALSE, caption = paste0(
+  "Bull-trout spawning and rearing km in the Parsnip and in the ",
+  tuned$basin[["name"]], " under the two bundles, on one segmentation."))
+```
+
+```{r map-tuned, echo = FALSE, fig.width = 7, fig.height = 3.3, fig.cap = sprintf("Bull trout in the %s, a Parsnip tributary, under default (left) and default_tuned (right), on the same segments. Orange lines are spawning, green rearing that is not spawning, and grey the rest of the stream network; waterbodies are light blue. default_tuned drops rearing from the small headwater streams and adds spawning beside the larger rivers.", tuned$basin[["name"]])}
+# The registry colours by the barrier below, not by habitat, so this map
+# takes two colours of its own that stand off the blue water.
+col_sp <- "#d95f02"
+col_re <- "#1b9e77"
+tuned_panel <- function(spawn, rear, title) {
+  plot(sf::st_geometry(basin), col = "#f4f1ea", border = "black", lwd = 1.2,
+       main = title)
+  if (nrow(bwater) > 0L) {
+    plot(sf::st_geometry(bwater), col = "#a3cdb9", border = "#2171B5",
+         lwd = 0.3, add = TRUE)
+  }
+  none <- !spawn & !rear
+  plot(sf::st_geometry(bstream[none, ]), col = "#cfcfcf", lwd = 0.4, add = TRUE)
+  plot(sf::st_geometry(bstream[rear & !spawn, ]), col = col_re, lwd = 1.1, add = TRUE)
+  plot(sf::st_geometry(bstream[spawn, ]), col = col_sp, lwd = 1.6, add = TRUE)
+}
+op <- par(mfrow = c(1, 2), mar = c(0.5, 0.5, 2, 0.5))
+tuned_panel(bstream$spawn_default, bstream$rear_default, "default")
+tuned_panel(bstream$spawn_tuned, bstream$rear_tuned, "default_tuned")
+legend("bottomright", legend = c("Spawning", "Rearing", "Other streams"),
+       col = c(col_sp, col_re, "#cfcfcf"), lwd = c(1.6, 1.1, 0.8), cex = 0.7,
+       bty = "n")
 par(op)
 ```

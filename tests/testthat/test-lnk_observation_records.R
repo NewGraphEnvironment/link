@@ -679,3 +679,22 @@ test_that("a link record counts as a provincial one does (#542, DB)", {
   expect_identical(got$linear_feature_id, gap$linear_feature_id)
   expect_true(got$has_geom)
 })
+
+test_that("default holds the Duncan westslope cutthroat sighting, and it moves no token (#572)", {
+  cfg <- lnk_config("default")
+  ld <- lnk_load_overrides(cfg)
+  rows <- .lnk_observations_link(ld)
+  expect_identical(rows$observation_key, "lnk_000001")
+  expect_identical(rows$species_code, "WCT")
+  expect_identical(as.character(rows$observation_date), "2009-02-01")
+  expect_identical(rows$watershed_group_code, "DUNC")
+  expect_identical(as.character(rows$blue_line_key), "356561251")
+  expect_identical(rows$observer, "Allan Irvine")
+  expect_match(rows$notes, "estimate")
+  bare <- ld
+  bare$observations_link <- rows[0, ]
+  expect_identical(.lnk_vocabulary_specs(cfg, ld),
+                   .lnk_vocabulary_specs(cfg, bare))
+  expect_identical(lnk_vocabulary_resolve(cfg, ld),
+                   lnk_vocabulary_resolve(cfg, bare))
+})

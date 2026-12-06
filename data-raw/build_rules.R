@@ -1,6 +1,6 @@
 # data-raw/build_rules.R
 #
-# Regenerate the default and bcfishpass rules YAMLs and the top-level sample
+# Regenerate the default, default_tuned and bcfishpass rules YAMLs and the top-level sample
 # from their dimensions CSVs. Run after editing either bundle's CSV, or a
 # bundle's parameters_habitat_thresholds.csv (its rear_lake_ha_min is baked
 # into the rules). Commit a rules.yaml only where its body moved: the
@@ -38,6 +38,17 @@ lnk_rules_build(
   csv = "inst/extdata/parameters_habitat_dimensions.csv",
   to = "inst/extdata/parameters_habitat_rules.yaml",
   thresholds = "inst/extdata/configs/default/parameters_habitat_thresholds.csv",
+  edge_types = "explicit"
+)
+
+# default_tuned has its own dimensions (default's, with chinook's near-river
+# pair on every rear rule, as knowledge's published rule scopes it) and its
+# thresholds filled from knowledge's table (data-raw/thresholds_knowledge_fill.R,
+# link#480); its rear_lake_ha_min and scope are baked in here.
+lnk_rules_build(
+  csv = "inst/extdata/configs/default_tuned/dimensions.csv",
+  to = "inst/extdata/configs/default_tuned/rules.yaml",
+  thresholds = "inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv",
   edge_types = "explicit"
 )
 

@@ -89,7 +89,7 @@ Each scenario is a scratch tracker run through the threshold producer (`scenario
 | S4 above Hazelton, interior pre-1995 | 1,620 | 3,759 | 0.1310 | **0.1349** | 1.57 m | 50 | 1.5 % |
 | BT records only | 0 | 2,443 | 0.1253 | **0.1249** | 1.91 m | 0 | 1.2 % (from `bridge_bt.csv`) |
 
-- **`default_tuned`'s BT `rear_gradient_max` of 0.1349 hangs on a thread.** The rule floors the P95 to the hundredth. Under the adopted split the P95 is 0.1309, only **0.0009** above the 0.13 line where the result drops to 0.1249 (S4 is 0.0010 above); a handful of records would flip either. Without the upper Skeena (S2, S3) the rule gives 0.1249, the BT-only value. Step 5 scored both values on held-out groups and 0.1349 held ([`habitat_scoring.md`](habitat_scoring.md)), so the thread is the calibration's, not the shipped value's.
+- **`default_tuned`'s BT `rear_gradient_max` of 0.1349 hung on a thread** (retired with #480: `default_tuned` reads knowledge's 0.1049). The rule floors the P95 to the hundredth. Under the adopted split the P95 is 0.1309, only **0.0009** above the 0.13 line where the result drops to 0.1249 (S4 is 0.0010 above); a handful of records would flip either. Without the upper Skeena (S2, S3) the rule gives 0.1249, the BT-only value. Step 5 scored both values on held-out groups and 0.1349 held ([`habitat_scoring.md`](habitat_scoring.md)), so the thread is the calibration's, not the shipped value's.
 - **Rearing width** stays within the rule's 0.5 m keep band in every scenario except S3, whose 2.07 m is past it; on that evidence the rule would tighten rearing width to about 2.1 m. It was not checked against the literature.
 - **The staged spawning evidence** is mostly DV. Without the upper Skeena it nearly vanishes (18 records in S2, 9 in S3).
 

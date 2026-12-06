@@ -1,14 +1,15 @@
 #!/usr/bin/env Rscript
 # Regenerate stale config artifacts:
-# 1. rules.yaml in the bcfishpass and default bundles via lnk_rules_build()
+# 1. rules.yaml in the bcfishpass, default and default_tuned bundles via
+#    lnk_rules_build()
 # 2. provenance:checksum + shape_checksum in the bcfishpass, default and
 #    default_tuned config.yaml for the files that can drift (rules.yaml,
 #    dimensions.csv, parameters_fresh.csv, parameters_habitat_thresholds.csv,
 #    overrides/wsg_species_presence.csv, its overlay, presence_groups.csv,
 #    overrides/observation_exclusions_link.csv).
-#    default_tuned is thin
-#    (extends: default) and holds only its own thresholds CSV; a key a
-#    bundle does not hold is reported and skipped.
+#    default_tuned extends default and holds its own thresholds, method
+#    table, dimensions and rules (link#480); a key a bundle does not hold is
+#    reported and skipped.
 #
 # Algorithm matches R/lnk_config_verify.R::.lnk_shape_fingerprint and
 # the byte-checksum digest::digest(file=...) call there.
@@ -48,8 +49,8 @@ shape_csum <- function(p) {
   paste0("sha256:", digest::digest(norm, algo = "sha256", serialize = FALSE))
 }
 
-# 1. Regenerate rules.yaml for both bundles
-for (b in c("bcfishpass", "default")) {
+# 1. Regenerate rules.yaml for the bundles that hold their own
+for (b in c("bcfishpass", "default", "default_tuned")) {
   dim_csv  <- sprintf("inst/extdata/configs/%s/dimensions.csv", b)
   out_yaml <- sprintf("inst/extdata/configs/%s/rules.yaml", b)
   cat(sprintf("[regen] %s rules.yaml ← %s\n", b, dim_csv))
@@ -104,6 +105,7 @@ update_provenance <- function(cfg_path, file_keys) {
 
 drifted_files <- c(
   "rules.yaml",
+  "parameters_habitat_method.csv",
   "dimensions.csv",
   "parameters_fresh.csv",
   "parameters_habitat_thresholds.csv",

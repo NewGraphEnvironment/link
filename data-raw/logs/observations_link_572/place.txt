@@ -1,0 +1,43 @@
+Pager usage is off.
+== the line
+ blue_line_key | watershed_group_code | segments | mn |  mx  
+---------------+----------------------+----------+----+------
+     356561251 | DUNC                 |       39 |  0 | 8011
+(1 row)
+
+== the first segments (edge 1450 is a lake connector)
+   ds   |   us   | edge_type | waterbody_key | gradient 
+--------+--------+-----------+---------------+----------
+    0.0 |  748.7 |      1450 |     329120714 |    0.000
+  748.7 | 1309.1 |      1000 |               |    0.155
+ 1309.1 | 2090.7 |      1000 |               |    0.154
+ 2090.7 | 2386.6 |      1000 |               |    0.101
+ 2386.6 | 2547.5 |      1000 |               |    0.106
+ 2547.5 | 2565.4 |      1000 |               |    0.000
+ 2565.4 | 2861.9 |      1000 |               |    0.094
+ 2861.9 | 2923.4 |      1000 |               |    0.049
+(8 rows)
+
+== fresh_default.barriers on the line, lowest five (copy from the 2026-11-03 default build)
+   id_barrier   |  m   |              blocks_species               
+----------------+------+-------------------------------------------
+ GRADIENT-42106 |  910 | {CH,CM,CO,PK,SK,GR,KO}
+ GRADIENT-42107 |  920 | {CH,CM,CO,PK,SK,ST,WCT,GR,KO}
+ GRADIENT-42108 |  955 | {BT,CH,CM,CO,CT,DV,PK,RB,SK,ST,WCT,GR,KO}
+ GRADIENT-42109 | 1016 | {CH,CM,CO,PK,SK,ST,WCT,GR,KO}
+ GRADIENT-42110 | 1109 | {CH,CM,CO,PK,SK,GR,KO}
+(5 rows)
+
+== provincial records on the line
+ count 
+-------
+    73
+(1 row)
+
+== the lake the 1450 connector sits in
+ waterbody_key | gnis_name_1 | area_ha 
+---------------+-------------+---------
+     329120714 | Duncan Lake |    7299
+(1 row)
+
+falls.csv rows on 356561251: 0 (fresh's falls.csv, grep of the line's key)

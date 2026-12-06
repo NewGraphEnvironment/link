@@ -264,7 +264,7 @@
 
 #' Whether a bundle fills discharge (`cfg$pipeline$discharge_fill`, #305)
 #'
-#' Absent means `FALSE`: only `default_tuned` sets it, so `default`,
+#' Absent means `FALSE`: `default_tuned` and `default_mad` set it, so `default`,
 #' `bcfishpass` and the bundles with `extends: ~` keep the raw table.
 #' @noRd
 .lnk_discharge_fill <- function(cfg) {
@@ -311,6 +311,79 @@
   .lnk_wsg_model(.lnk_habitat_method_read(meth), aoi) == "mad"
 }
 
+#' The FWA edge types whose lines a flow coverage count reads (#387)
+#'
+#' Stream and river lines a size model tests: single-line streams (1000, 1100),
+#' lines through wetlands (1050, 1150), main flow and side channels through
+#' double-line rivers (1250, 1350) and canals (2000, 2300).
+#' @noRd
+.lnk_discharge_coverage_edges <- c(1000L, 1050L, 1100L, 1150L, 1250L, 1350L,
+                                   2000L, 2300L)
+
+#' How many lines read flow per watershed group, and how many have none (#387)
+#'
+#' For each group of `aoi` whose classification reads discharge
+#' (`.lnk_discharge_read_each()`: the method table puts it on `mad`, or a rule
+#' reads discharge on a `cw` group too), the distinct FWA lines
+#' (`linear_feature_id`) of `.lnk_discharge_coverage_edges` in it, and how many
+#' of them carry no flow in the bundle's `discharge_source` after the fill the
+#' run applies (`.lnk_discharge_fill_applied()`). A group that reads no flow
+#' counts 0 of 0 and touches no database. FWA lines, not working streams: the
+#' run log opens before prepare builds those.
+#'
+#' Information only: nothing refuses on these counts.
+#'
+#' @param conn A DBI connection holding FWA and the bundle's discharge source.
+#' @param cfg An `lnk_config`.
+#' @param aoi Character. Watershed groups.
+#' @return A data frame: `watershed_group_code`, `reads_flow`, `n_lines`,
+#'   `n_lines_no_flow`, one row per group of `aoi` in its order.
+#' @noRd
+.lnk_discharge_coverage <- function(conn, cfg, aoi) {
+  aoi <- unique(aoi)
+  reads <- .lnk_discharge_read_each(cfg, aoi)
+  out <- data.frame(watershed_group_code = aoi, reads_flow = reads,
+                    n_lines = rep(0L, length(aoi)),
+                    n_lines_no_flow = rep(0L, length(aoi)))
+  w <- aoi[reads]
+  if (length(w) == 0L) return(out)
+  src <- .lnk_discharge_sql(w, fill = .lnk_discharge_fill(cfg),
+                            source = .lnk_discharge_source(cfg))
+  # The groups' valued lines first, into a session temp table: joined in one
+  # statement, the fill's lateral lookups were planned per joined row (13 min
+  # on BULK against seconds this way).
+  tmp <- "zz_lnk_discharge_coverage"
+  DBI::dbExecute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s", tmp))
+  DBI::dbExecute(conn, sprintf(
+    "CREATE TEMP TABLE %s AS
+     SELECT DISTINCT d.linear_feature_id FROM %s d
+      WHERE d.mad_m3s IS NOT NULL
+        AND d.linear_feature_id IN (
+          SELECT linear_feature_id FROM whse_basemapping.fwa_stream_networks_sp
+           WHERE watershed_group_code = ANY($1))", tmp, src),
+    params = list(paste0("{", paste(w, collapse = ","), "}")))
+  on.exit(DBI::dbExecute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s", tmp)),
+          add = TRUE)
+  DBI::dbExecute(conn, sprintf("ANALYZE pg_temp.%s", tmp))
+  d <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT s.watershed_group_code,
+            count(DISTINCT s.linear_feature_id)::int AS n_lines,
+            (count(DISTINCT s.linear_feature_id)
+               FILTER (WHERE v.linear_feature_id IS NULL))::int AS n_lines_no_flow
+       FROM whse_basemapping.fwa_stream_networks_sp s
+       LEFT JOIN pg_temp.%s v ON v.linear_feature_id = s.linear_feature_id
+      WHERE s.watershed_group_code = ANY($1)
+        AND s.edge_type = ANY($2)
+      GROUP BY 1", tmp),
+    params = list(paste0("{", paste(w, collapse = ","), "}"),
+                  paste0("{", paste(.lnk_discharge_coverage_edges,
+                                    collapse = ","), "}")))
+  i <- match(d$watershed_group_code, out$watershed_group_code)
+  out$n_lines[i] <- as.integer(d$n_lines)
+  out$n_lines_no_flow[i] <- as.integer(d$n_lines_no_flow)
+  out
+}
+
 #' Write `mad_m3s` and `mad_m3s_source` onto a streams table
 #'
 #' The columns are added here as `double precision` and `text`, and both are
@@ -343,12 +416,32 @@
   .lnk_db_execute(conn, sprintf(
     "UPDATE %s t SET mad_m3s = NULL, mad_m3s_source = NULL
       WHERE t.watershed_group_code IN (%s)", table, aoi_sql))
+  # The groups' discharge first, into a session temp table (their FWA lines,
+  # which the working streams split), then the update from it: as one
+  # statement the fill's lateral lookups were planned per updated row, and a
+  # fill over every group of a mad bundle passed the run's 30 min statement
+  # bound in 9 of 19 groups (link#480; seconds this way, as
+  # .lnk_discharge_coverage() found on BULK).
+  tmp <- "zz_lnk_discharge_join"
+  .lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s", tmp))
+  on.exit(.lnk_db_execute(conn, sprintf("DROP TABLE IF EXISTS pg_temp.%s",
+                                        tmp)), add = TRUE)
+  .lnk_db_execute(conn, sprintf(
+    "CREATE TEMP TABLE %s AS
+     SELECT d.linear_feature_id, d.mad_m3s, d.mad_m3s_source FROM %s d
+      WHERE d.linear_feature_id IN (
+        SELECT linear_feature_id FROM whse_basemapping.fwa_stream_networks_sp
+         WHERE watershed_group_code IN (%s))",
+    tmp, .lnk_discharge_sql(aoi, fill = fill, source = source), aoi_sql))
+  .lnk_db_execute(conn, sprintf(
+    "CREATE INDEX ON pg_temp.%s (linear_feature_id)", tmp))
+  .lnk_db_execute(conn, sprintf("ANALYZE pg_temp.%s", tmp))
   .lnk_db_execute(conn, sprintf(
     "UPDATE %s t SET mad_m3s = d.mad_m3s, mad_m3s_source = d.mad_m3s_source
-       FROM %s d
+       FROM pg_temp.%s d
       WHERE d.linear_feature_id = t.linear_feature_id
         AND t.watershed_group_code IN (%s)",
-    table, .lnk_discharge_sql(aoi, fill = fill, source = source), aoi_sql))
+    table, tmp, aoi_sql))
   invisible(NULL)
 }
 
