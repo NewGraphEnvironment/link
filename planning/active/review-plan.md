@@ -24,7 +24,7 @@ was probed before it was folded or declined.
 - **G1 (Gap): batch 43's Touches misses `inst/extdata/configs/default_mad/README.md`.** Probed: its line 14 says
   CH and the other salmon carry bcfishpass's floors and GR spawning is converted from 4 m. Folded: added to the
   Touches line in the draft, the report and the #583 draft, with a sentence in batch 43.
-- **G2 (Gap/Scope): `research/habitat_thresholds.md` is 2,977 of 3,000 prose words.** Probed with soul's research
+- **G2 (Gap/Scope): `research/habitat_thresholds.md` is 2,977 of 3,000 prose words.** Probed with the research
   check. Folded as a question for move 33's own gate (where each value's basis and standing is recorded, or a
   trim); not a decision this sweep makes.
 - **G3 (Gap): the plan said the kokanee review settles #516's four questions.** Probed: the review's
