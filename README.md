@@ -38,7 +38,7 @@ th[th$species_code %in% c("BT", "GR"),
      "rear_gradient_max", "rear_channel_width_min")]
 #>   species_code spawn_gradient_max spawn_channel_width_min rear_gradient_max rear_channel_width_min
 #> 1           BT             0.0549                       2            0.1049                    1.5
-#> 2           GR             0.0249                       4            0.0349                    1.5
+#> 2           GR             0.0249                       3            0.0549                    1.5
 ```
 
 Run it for a watershed group, then sum the habitat each species can reach:

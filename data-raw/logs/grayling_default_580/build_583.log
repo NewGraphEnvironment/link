@@ -1,0 +1,150 @@
+10:50:35 base: default, 10 WSGs (focal PARS,TESR,GLAR,SWIR,JENR,UJER), plus 4 the line rule adds (ATLL,FINA,LBTN,NAHR) into score583_default
+LPCE BLOCKED (link#386) — 8 modelled group(s) touching a line on LPCE's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINA, KISK, LBTN, PARA, PCEA, PINE, UBTN, UPCE.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+10:52:30 base LPCE done in 1.9 min
+TESR BLOCKED (link#386) — 5 modelled group(s) touching a line on TESR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: GLAR, JENR, NAHR, SWIR, UJER.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+10:54:57 base TESR done in 2.4 min
+GLAR BLOCKED (link#386) — 1 modelled group(s) touching a line on GLAR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: ATLL.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+10:57:56 base GLAR done in 3.0 min
+JENR BLOCKED (link#386) — 1 modelled group(s) touching a line on JENR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: UJER.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+10:59:52 base JENR done in 1.9 min
+11:02:56 base SWIR done in 3.1 min
+UPCE BLOCKED (link#386) — 6 modelled group(s) touching a line on UPCE's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINA, LBTN, LHAF, PARA, PCEA, UHAF.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+11:06:06 base UPCE done in 3.1 min
+PCEA BLOCKED (link#386) — 3 modelled group(s) touching a line on PCEA's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINA, LBTN, PARA.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+11:10:26 base PCEA done in 4.3 min
+11:12:59 base UJER done in 2.5 min
+PARA BLOCKED (link#386) — 5 modelled group(s) touching a line on PARA's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: CARP, FINA, LBTN, NATR, PARS.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+11:15:56 base PARA done in 2.9 min
+PARS BLOCKED (link#386) — 2 modelled group(s) touching a line on PARS's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINA, LBTN.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+Override validation: working_score583_pars.pscis_fixes vs working_score583_pars.crossings
+  Total overrides:  3
+  Valid (matched):  3
+  Orphans:          0
+  Duplicates:       0
+Updated 3 of 3961 rows (barrier_status)
+11:23:46 base PARS done in 7.8 min
+ATLL BLOCKED (link#386) — 2 modelled group(s) touching a line on ATLL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KUSR, TUTR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+11:27:15 base ATLL done in 3.5 min
+FINA BLOCKED (link#386) — 9 modelled group(s) touching a line on FINA's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINL, FIRE, INGR, LBTN, LOMI, MESI, OSPK, TOOD, UOMI.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+11:31:57 base FINA done in 4.7 min
+LBTN BLOCKED (link#386) — 1 modelled group(s) touching a line on LBTN's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: UBTN.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+11:36:01 base LBTN done in 4.1 min
+NAHR BLOCKED (link#386) — 2 modelled group(s) touching a line on NAHR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: INKR, TUYR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+11:40:25 base NAHR done in 4.4 min
+11:40:49 recompute PARS: streams_access unchanged
+11:40:55 recompute TESR: streams_access CHANGED
+11:41:00 recompute GLAR: streams_access unchanged
+WARNING:  could not truncate file "base/16384/314703247": Input/output error
+11:41:07 recompute SWIR: streams_access unchanged
+11:41:12 recompute JENR: streams_access unchanged
+11:41:17 recompute UJER: streams_access unchanged
+11:41:17 variants: starting 4 workers
+starting worker pid=36571 on localhost:11063 at 11:41:17.519
+starting worker pid=36569 on localhost:11063 at 11:41:17.519
+starting worker pid=36572 on localhost:11063 at 11:41:17.519
+starting worker pid=36570 on localhost:11063 at 11:41:17.519
+11:41:18 variants: workers 36572:46411 36569:46413 36571:46410 36570:46412
+11:41:18 variant default into score583_default (PARS,TESR,GLAR,SWIR,JENR,UJER), 4 jobs
+11:41:52 variant default UJER steps (min): classify 0.26, connect 0.22, digest_working 0.00, digest_persist 0.00
+11:41:52 variant default UJER done in 0.5 min (habitat b9a06160)
+11:42:11 variant default SWIR steps (min): classify 0.29, connect 0.50, digest_working 0.00, digest_persist 0.00
+11:42:11 variant default SWIR done in 0.8 min (habitat ca3d6907)
+11:42:24 variant default TESR steps (min): classify 0.57, connect 0.43, digest_working 0.00, digest_persist 0.00
+11:42:24 variant default TESR done in 1.0 min (habitat e0fcedfb)
+11:42:33 variant default GLAR steps (min): classify 0.44, connect 0.21, digest_working 0.00, digest_persist 0.00
+11:42:33 variant default GLAR done in 0.7 min (habitat bffce3c3)
+11:42:33 variant default JENR steps (min): classify 0.23, connect 0.12, digest_working 0.00, digest_persist 0.00
+11:42:33 variant default JENR done in 0.3 min (habitat af236ece)
+11:44:28 variant default PARS steps (min): classify 0.90, connect 2.03, digest_working 0.00, digest_persist 0.00
+11:44:28 variant default PARS done in 2.9 min (habitat 5063e601)
+11:44:28 variant default: 6 groups in 3.2 min at 4 jobs
+11:44:31 variant default_before into score583_default_before (PARS,TESR,GLAR,SWIR,JENR,UJER), 4 jobs
+11:45:00 variant default_before UJER steps (min): classify 0.18, connect 0.18, digest_working 0.00, persist 0.06, copy_access_analyze 0.00, gate 0.00, digest_persist 0.00
+11:45:00 variant default_before UJER done in 0.4 min (habitat 20902132)
+11:45:22 variant default_before SWIR steps (min): classify 0.23, connect 0.46, digest_working 0.00, persist 0.09, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:45:22 variant default_before SWIR done in 0.8 min (habitat c3077f5b)
+11:45:36 variant default_before TESR steps (min): classify 0.45, connect 0.49, digest_working 0.00, persist 0.08, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:45:36 variant default_before TESR done in 1.0 min (habitat bebfcd8d)
+11:45:43 variant default_before GLAR steps (min): classify 0.41, connect 0.22, digest_working 0.00, persist 0.07, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:45:43 variant default_before GLAR done in 0.7 min (habitat 3dc5a427)
+11:45:47 variant default_before JENR steps (min): classify 0.21, connect 0.13, digest_working 0.00, persist 0.06, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:45:47 variant default_before JENR done in 0.4 min (habitat 5cfef516)
+11:47:46 variant default_before PARS steps (min): classify 0.83, connect 2.06, digest_working 0.00, persist 0.25, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:47:46 variant default_before PARS done in 3.2 min (habitat d598f10f)
+11:47:46 variant default_before: 6 groups in 3.2 min at 4 jobs
+11:47:49 variant default_mad into score583_default_mad (PARS,TESR,GLAR,SWIR,JENR,UJER), 4 jobs
+11:48:31 variant default_mad UJER steps (min): classify 0.18, connect 0.17, digest_working 0.00, persist 0.06, copy_access_analyze 0.00, gate 0.00, digest_persist 0.00
+11:48:31 variant default_mad UJER done in 0.4 min (habitat a4fdc9cc)
+11:48:55 variant default_mad SWIR steps (min): classify 0.24, connect 0.49, digest_working 0.00, persist 0.09, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:48:55 variant default_mad SWIR done in 0.8 min (habitat 1acfdda3)
+11:49:11 variant default_mad TESR steps (min): classify 0.52, connect 0.48, digest_working 0.00, persist 0.08, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:49:11 variant default_mad TESR done in 1.1 min (habitat 0b6ae698)
+11:49:22 variant default_mad GLAR steps (min): classify 0.52, connect 0.20, digest_working 0.00, persist 0.08, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:49:22 variant default_mad GLAR done in 0.8 min (habitat cd518dd5)
+11:49:24 variant default_mad JENR steps (min): classify 0.26, connect 0.12, digest_working 0.00, persist 0.08, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+11:49:24 variant default_mad JENR done in 0.5 min (habitat 436e18d2)
+11:51:54 variant default_mad PARS steps (min): classify 0.84, connect 2.59, digest_working 0.00, persist 0.39, copy_access_analyze 0.01, gate 0.01, digest_persist 0.00
+11:51:54 variant default_mad PARS done in 3.8 min (habitat 70023ba0)
+11:51:54 variant default_mad: 6 groups in 4.1 min at 4 jobs
+11:51:55 build all done in 61.4 min
+exit=0

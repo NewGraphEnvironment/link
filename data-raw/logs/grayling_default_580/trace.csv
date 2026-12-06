@@ -1,0 +1,13 @@
+model,sp,flag,cls,before,after,n,km
+cw,GR,lake_rearing,other,false,true,56,21.72
+cw,GR,rearing,"gradient (0.0349, 0.0549]",false,true,1591,693.99
+cw,GR,rearing,other,false,true,813,246.01
+cw,GR,rearing,other,true,false,22,5.47
+cw,GR,spawning,"width [3, 4)",false,true,800,276.32
+mad,CH,rearing,"mad [0.28, 0.5)",false,true,3,0.56
+mad,CH,rearing,"mad [0.28, 0.5)",true,false,613,214.96
+mad,CH,rearing,other,false,true,2,0.13
+mad,CH,rearing,other,true,false,12,2.82
+mad,GR,rearing,"gradient (0.0349, 0.0549]",false,true,1524,677.52
+mad,GR,rearing,other,false,true,136,40.98
+mad,GR,rearing,other,true,false,24,5.92

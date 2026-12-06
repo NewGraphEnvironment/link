@@ -40,6 +40,7 @@ renamed.
 |---|---|
 | [`habitat_thresholds.md`](habitat_thresholds.md) | What `default_tuned` reads from knowledge's published thresholds table, what each filled row changes, link's use rate beside the picks; and the observation, literature and FISS evidence behind `default`'s CH and BT gradient and width values; its "Moved topics" table says where each older section went |
 | [`habitat_scoring.md`](habitat_scoring.md) | How a threshold change is scored on one shared segmentation: the two pre-registered floors, step 5's results |
+| [`habitat_baselines.md`](habitat_baselines.md) | `default`'s values taken from knowledge's baselines register (GR's rearing gradient and spawning width, CH's rearing MAD minimum), what each rests on, and what they move in one build |
 | [`habitat_discharge.md`](habitat_discharge.md) | The MAD (discharge) ranges in force for BT, GR, KO and RB, `default`'s width-converted minima, and MAD on wet's discharge |
 | [`habitat_discharge_scoring.md`](habitat_discharge_scoring.md) | How the MAD ranges were scored: candidates, method, literature, FISS sites, results |
 | [`habitat_discharge_models.md`](habitat_discharge_models.md) | `cw` against `mad` scored on observations, the main-stem discharge fill and wet's Build B |

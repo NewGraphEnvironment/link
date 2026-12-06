@@ -23,6 +23,7 @@ knowledge publishes a table of tuned rules, one row per rule component, with a s
 | CH rearing | MAD floor 0.75 m³/s, gradient 0.09, near-river pair 3 m³/s within 1,000 m | |
 | CO rearing | MAD floor 0.1 m³/s, gradient 0.0549, near-river pair 3 m³/s within 2,000 m | |
 | GR rearing | width 1.5 m, gradient 0.0549, no near-river pair | MAD floor 0.021 m³/s (the rule was fitted on width) |
+| GR spawning | | width 3 m (not read: every group is on `mad`), MAD floor 0.2 m³/s (knowledge's spawning fit is `no_response`) |
 | ST rearing | MAD floor 0.5 m³/s, gradient 0.0849, near-river pair 1 m³/s within 250 m | |
 
 Every near-river pair is measured by discharge. Every other species and stage (WCT, whose fit is underpowered; RB and KO, not modelled in the run knowledge tuned on; every spawning stage but BT's) keeps `default`'s values. The MAD maxima are `default`'s (rearing CH 100, CO and WCT 40, ST 60 m³/s; WCT spawning 59.15).

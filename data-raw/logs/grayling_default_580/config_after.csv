@@ -1,0 +1,13 @@
+"bundle","verify_drift_rows","verify_rows","tokens","config_hash"
+"bcfishpass",0,24,"cut-full-ssf-all-4 acc-bcfp-6 grad-seg q-fwapg","sha256:de3f96a96447f512c52086935989802441287b9f77ce920a3a03bd0b59200fd3"
+"default",0,31,"cut-full-top-5 acc-v9 grad-seg q-fwapg","sha256:41d388d20d1f1793a707719aeaaa20c50ff5cab35fc89c6f66a0d98679955ffb"
+"default_extrabreaks",0,14,"refused: config 'default_extrabreaks': no cut token in inst/extdata/vocabulary.csv has the spec
+  break_order=observations,gradient_minimal,falls,barriers_definite,habitat_endpoints,crossings;observation_breaks=all;observation_records=sha256:c34cff19ee302657b920f41d92e4d8c2e2fe1ed71666868393cf5332502a456e;gradient_classes=0249:0.0249,0349:0.0349,0449:0.0449,0549:0.0549,0649:0.0649,0849:0.0849,1049:0.1049,1500:0.15,2000:0.2,2500:0.25;barrier_inputs=user_barriers_definite,user_barriers_definite_control,user_habitat_classification
+Add a row naming this output before building it (RUNBOOK, ""Output vocabulary"")","sha256:ff3ba0976103dccc1e4cd9b86e9300b2cb234307bdef1126e210e186ea0330e0"
+"default_mad",0,31,"cut-full-top-5 acc-v9 grad-seg q-wet-fill","sha256:7ac1724d4049c80efe6cb6911f07e252f069f13bae07e50430ed2392a63bb3b5"
+"default_minimal",0,31,"cut-min-2 acc-v9 grad-seg q-fwapg","sha256:bd6abe61a8b38ae6bd2cc0f5e0affa2c30606241e2e6dd91be74cad34b8fb8db"
+"default_parent",0,31,"cut-full-top-5 acc-v9 grad-parent-2 q-fwapg","sha256:28320733b01c333e226d5d20fe9cd0e350fbc45f334da4e8d7f0ef2294c4642f"
+"default_rearbreaks",0,14,"refused: config 'default_rearbreaks': no cut token in inst/extdata/vocabulary.csv has the spec
+  break_order=observations,gradient_minimal,falls,barriers_definite,habitat_endpoints,crossings;observation_breaks=all;observation_records=sha256:c34cff19ee302657b920f41d92e4d8c2e2fe1ed71666868393cf5332502a456e;gradient_classes=0349:0.0349,0549:0.0549,0849:0.0849,1049:0.1049,1500:0.15,2000:0.2,2500:0.25;barrier_inputs=user_barriers_definite,user_barriers_definite_control,user_habitat_classification
+Add a row naming this output before building it (RUNBOOK, ""Output vocabulary"")","sha256:38cfd720db2347c864987005162c70f4ec16166a5e4b666fe4c209934c5ec09f"
+"default_tuned",0,31,"cut-full-top-5 acc-v9 grad-seg q-wet-fill","sha256:35a26fcf58028243bc80676cd878231d3db749804f7d2da1605a5a56c3f884b2"
