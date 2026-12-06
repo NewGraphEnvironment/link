@@ -1,6 +1,6 @@
 # `default`'s values from knowledge's baselines register
 
-**Verified:** 2026-12-06 (GR's and CH's rows against NewGraphEnvironment/knowledge@cd0208c4 `inst/method/baselines.csv`; one build on m4, link 0.106.0, fresh 0.58.0) · **Issues:** #583 (backlog move 33), #580, #588 · **Produced by:** `data-raw/thresholds_knowledge_fill.R`; `data-raw/habitat_variants_build.R` / `_score.R` with `variants_583.csv`, `wsg_roles_583.csv`, `km.sql`, `trace.sql` → `data-raw/logs/grayling_default_580/` · **Status:** GR's and CH's adopted rows in `default`; the register's other species not read
+**Verified:** 2026-12-06 (GR's and CH's rows against NewGraphEnvironment/knowledge@cd0208c4 `inst/method/baselines.csv`; one build on m4, link 0.106.0, fresh 0.58.0) · **Issues:** #583 (backlog move 33), #580, #588 · **Produced by:** `data-raw/thresholds_knowledge_fill.R`; `data-raw/habitat_variants_build.R` / `_score.R` with `variants_583.csv`, `wsg_roles_583.csv`, `km.sql`, `trace.sql` → `data-raw/logs/grayling_default_580/` · **Status:** the register holds GR's and CH's rows at `cd0208c4`; `default` takes the three that differed from it
 
 The knowledge repository keeps a baselines register: one row per species, stage and threshold, with the value it proposes, its source, its purpose (biological or screening) and its standing (grounded, a placeholder, or borrowed). `default` takes a row from it only on the owner's word; [`habitat_thresholds.md`](habitat_thresholds.md) holds what `default_tuned` reads from knowledge's separate tuned table.
 
