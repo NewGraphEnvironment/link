@@ -2272,9 +2272,11 @@ next dispatch.**
   only polygons connected to same-species spawning, except SK's and KO's (their spawning
   is anchored on their lake rearing). In `default` they are inert until a group is moved to `mad`;
   `default_tuned` and `default_mad` put every group on `mad` (#480). At `default`'s
-  values the two models agree within about 5 % for these species (NATR, ADMS; #307), but
-  for GR spawning since #583 (`mad` keeps 11.5 % less over PARS and TESR's Yukon groups,
-  `data-raw/logs/grayling_default_580/km.csv`), and not for the salmon, whose MAD minima were never converted (`data-raw/logs/default_mad_389/`). Read `research/habitat_discharge.md`
+  values the two models agreed within about 5 % for these species on #307's build (NATR,
+  ADMS, fwapg's discharge without the fill), but not on wet's with the fill: in PARS
+  `mad` reads BT and RB rearing 12–14 % above `cw`, and over PARS and TESR's Yukon groups
+  GR spawning 11.5 % below it since #583 (`data-raw/logs/grayling_default_580/km.csv`);
+  nor for the salmon, whose MAD minima were never converted (`data-raw/logs/default_mad_389/`). Read `research/habitat_discharge.md`
   before moving one. link also skips the stream-order rearing bypass
   (`frs_order_child`) for a `mad` group — bcfp applies it in its cw branch only.
   On a `cw` group, a bypass rule carrying `width_known_below_min: true` (written by
