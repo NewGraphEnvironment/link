@@ -2,3 +2,4 @@ variant,species_code,column,value,flag,obs_stage,step_from,equals_bundle
 default,,,,,,,default
 default_before,,,,,,default,data-raw/logs/grayling_default_580/default_before
 default_mad,,,,,,default,default_mad
+default_mad_before,,,,,,default,data-raw/logs/grayling_default_580/default_mad_before
