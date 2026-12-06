@@ -79,6 +79,22 @@ moves 33 to 35, and one research issue · merged with `origin/main` after move 1
 2026-12-05): `default_tuned`'s thresholds file is now `default`'s with knowledge's fitted cells filled in, and
 `default_mad` reads `default`'s, both with every group on `mad`; batch 43 says what reaches them
 
+**Verified:** 2026-12-06 against 46 open issues · **Produced by:** a read of the one open issue the file
+did not place (#588) and its comments (none carried any); its premise against `origin/main` (ea11aec8, link
+0.106.0): `default`'s CH `rear_mad_min` is 0.28 and `default_tuned`'s is knowledge's fitted 0.75; every group in
+`default`'s method table is on `cw`, so the floor moves only `default_mad`, which puts every group on `mad`;
+`tests/testthat/test-lnk_config.R` and `research/habitat_thresholds.md` print `default`'s 0.28 beside
+`default_tuned`'s 0.75, as they print GR's rearing gradient, which batch 43's Touches line had left out; the
+chinook evidence #588 cites merged in the knowledge repository on 2026-12-06 (merge commit cd0208c4), and the
+grayling evidence #580 cites on 2026-12-04 (d0dd22a0); that repository's kokanee and sockeye literature review
+merged on 2026-12-06 (16d874fb, its `research/kokanee_sockeye.md`: a kokanee presence rule offered for link's
+review), so move 29's outside wait is met; open work there on chinook's flow thresholds
+(`repo:NewGraphEnvironment/knowledge is:open chinook`, `... wet discharge`: a retune on wet's discharge and a
+tune on link's full network, both open), which would move `default_tuned`'s fitted cells, not `default`'s; the
+research check (2 files flagged: `species_presence.md`, placed in batch 46, and the 2026-05-11 parity record on
+sections, a historical file move 24 left as it is) · the pass's own issue, #589 · no umbrella filed: #588 joins
+move 33, and move 29 opens
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -111,7 +127,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 10 | #478 | 14, 15: snapping, habitat upstream of each crossing (6 issues) | done: https://github.com/NewGraphEnvironment/link/pull/518 | C | 3 | opus |
 | - [x] 11 | #479 | 16: what blocks access at a barrier (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/521 | C | 3, 10, 16 | fable then opus |
 | - [x] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | done: https://github.com/NewGraphEnvironment/link/pull/586 | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
-| - [ ] 33 | #583 | 43: grayling's `default` thresholds from the evidence (1 issue) | open: start here | E | — | opus |
+| - [ ] 33 | #583 | 43: grayling's and chinook's `default` thresholds from the evidence (2 issues) | open: start here | E | — | opus |
 | - [ ] 34 | #584 | 44: known habitat in classify and connect, at a new fresh pin (2 issues) | open | E | 33 | opus |
 | - [ ] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | open | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
@@ -130,7 +146,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 28 | #552 | 37, 40: a link-owned table of fish observations, and a barrier rule that reads our own field assessments (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/569 | E | 23, 26, 27 | fable then opus |
 | - [x] 31 | #571 | 41: fresh 0.58.0, and `lnk_aggregate()` without its own segment pick (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/576 | I | — | opus |
 | - [x] 32 | #572 | 42: the first row of link's own observations, the Duncan cutthroat (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/581 | E | 31 | sonnet |
-| - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | **waiting** on the knowledge repository's literature review telling kokanee from sockeye records (knowledge#304) | E | 12, 23, 26, 27, 28, 31, 32, 33, 34, 35 | opus |
+| - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | open | E | 12, 23, 26, 27, 28, 31, 32, 33, 34, 35 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -141,7 +157,7 @@ Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in
 not by a batch.
 
 What knowledge waits on, placed (#468's table): #460, #462 and #463 in batch 1; #400 in batch 2; #434 in
-batch 3; #402 and rainbow trout's return in batch 5; #346 in batch 17 (closed by move 12) and #343 as a single; rainbow trout's return (#497, knowledge#148) in batch 24; the province-wide `default_parent` build (#490, knowledge#220's member 2) in batch 25; grayling's proposed `default` (#580) in batch 43. #444 is closed: its table is
+batch 3; #402 and rainbow trout's return in batch 5; #346 in batch 17 (closed by move 12) and #343 as a single; rainbow trout's return (#497, knowledge#148) in batch 24; the province-wide `default_parent` build (#490, knowledge#220's member 2) in batch 25; grayling's proposed `default` (#580) and chinook's rearing MAD floor (#588) in batch 43. #444 is closed: its table is
 built and knowledge#120 reads it.
 
 ## Order
@@ -190,7 +206,7 @@ built and knowledge#120 reads it.
 | 40 | #552 | a barrier rule reads our own field assessments: #557 | 1 | the table and its key to a crossing; how a row is told from the province's; which assessment the rules read | — | batch 37's decision about a link-owned record table settles its first question, and both edit the bundle's override files |
 | 41 | #571 | fresh 0.58.0 and the aggregate's segment pick: #564 | 1 | — | likely | one fresh pin and one pre-run gate; the pin carries the fix #564 waits on |
 | 42 | #572 | the first link-owned observation: #542 | 1 | the row's species code: WCT, as the owner identified the fish, or CT, the cell it was to support | — | one reviewed row and one presence check; the owner gave the sighting's details at the plan gate |
-| 43 | #583 | grayling's `default` thresholds: #580 | 1 | the owner's yes to the two values; the evidence cited at the knowledge repository's merged commit; whether `spawn_mad_min` is reconverted from 3 m | — | one thresholds edit and one measured build, before move 17's provincial runs |
+| 43 | #583 | grayling's and chinook's `default` thresholds: #580, #588 | 2 | the owner's yes to the three values (GR's two, CH's rearing MAD floor); the evidence cited at the knowledge repository's merged commits; whether GR's `spawn_mad_min` is reconverted from 3 m | — | one thresholds edit, one fill re-run and one measured build pay for both, before move 17's provincial runs |
 | 44 | #584 | known habitat in classify and connect: #573, #132 | 2 | the pin, 0.60.1 or 0.59.0; each bundle's `range_mode`; which bundles pass known spawning to connect | — | one fresh pin and one pre-run gate pay for both; both hand the bundle's known habitat to fresh |
 | 45 | #585 | the publish test's flake: #575 | 1 | — | likely | cheap; a red publish test should mean the refusal broke, not the stub |
 | 46 | #585 | `research/species_presence.md` under the limit: #582 | 1 | — | likely | one research check; before move 29 adds kokanee's story to the file |
@@ -705,9 +721,16 @@ plan decides whether this table reads them or they read it. Waits on move 23, wh
 
 **Touches:** `inst/extdata/configs/default/species_modelled.csv`, `inst/extdata/configs/default/species_pooling.csv`, `inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv`, `inst/extdata/configs/default/wsg_species_presence_review.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/dictionary_species_pooling.csv`, `R/lnk_observation_records.R`, `R/lnk_pipeline_species.R`, `R/lnk_presence_measures.R`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_vocabulary.R`, `inst/extdata/vocabulary.csv`, `RUNBOOK.md`, `research/species_presence.md`
 
-#516 (source kokanee's presence column, decide its 138 review rows, model KO again: a new `acc` row). It waits
-on the knowledge repository's literature review telling kokanee from sockeye records (owner, 2026-11-29, at move
-22's gate), whose answers settle the four questions in #516's body. It also waits on moves 12, 23, 26, 27, 28, 31, 32, 33, 34 and 35, which edit its files. Gate: those four questions. It lands before
+#516 (source kokanee's presence column, decide its 138 review rows, model KO again: a new `acc` row). The
+knowledge repository's literature review telling kokanee from sockeye records, which it waited on (owner,
+2026-11-29, at move 22's gate), merged on 2026-12-06 (16d874fb): its `research/kokanee_sockeye.md` offers a
+kokanee presence rule in link's own fields, which marks present 126 of the 137 pending rows that are groups
+with kokanee records not marked present (`absent_recorded`, counted at link 0.95.1) and leaves 11 undecided; the
+138th pending row, CARP (marked present with no counting record), is outside its count. It informs the four
+questions in #516's body; two choices it leaves to link (sockeye records above a barrier, question 1b;
+introduced kokanee, question 4), and those, the 11 undecided groups and CARP stay the owner's at the gate. That repository's open work on
+its kokanee and sockeye library items (duplicates merged, scans OCRed) changes the store, not the rule, and the
+move does not wait on it. It also waits on moves 12, 23, 26, 27, 28, 31, 32, 33, 34 and 35, which edit its files. Gate: those four questions. It lands before
 move 17 where it can, so its `acc` row does not make the provincial builds stale.
 
 ### 39. Two research files back under the limit
@@ -782,11 +805,11 @@ row departs from the identification.
 The row moves the whole `default` family's `config_hash`, so move 17 waits on it and the provincial builds read
 it. It goes before move 29, whose files it shares, and after move 31 (`RUNBOOK.md`).
 
-### 43. Grayling's `default` thresholds from the evidence
+### 43. Grayling's and chinook's `default` thresholds from the evidence
 
 - [ ] Carried by move 33, #583
 
-**Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default_tuned/config.yaml`, `README.md`, `research/habitat_discharge.md`, a new `data-raw/logs/grayling_default_580/`
+**Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default_tuned/config.yaml`, `README.md`, `research/habitat_discharge.md`, `research/habitat_thresholds.md`, `tests/testthat/test-lnk_config.R`, `inst/extdata/configs/default_mad/README.md`, a new `data-raw/logs/grayling_default_580/`, a new `data-raw/logs/chinook_default_588/`
 
 #580 (GR `rear_gradient_max` 0.0349 to 0.0549 and `spawn_channel_width_min` 4 to 3 in `default`, each value
 recorded with what it rests on and its standing; the other four GR values stay). The values reach `default`,
@@ -803,6 +826,25 @@ converted from the old 4 m width (#307), is reconverted from 3 m or kept as #580
 `research/habitat_discharge.md` changes too). It does not wait on that repository's open read of grayling's
 FISS workbook records (owner, at this pass's go). `README.md` prints GR's values in force; the PARS vignette prints the values of its cached run, which move 12 rebuilt (PR #586).
 A before-and-after build of a few grayling groups measures what moves. Move 17 waits on it, as it waited on move 32.
+
+#588 (CH `rear_mad_min` 0.28 to 0.5 m³/s in `default`, a floor from a stream-type population in place of an
+ocean-type California model, each of CH's six values recorded with what it rests on and its standing; the other
+five stay, and the `bcfishpass` bundle keeps bcfishpass's 0.28). Every group in `default`'s method table is on
+`cw`, so the floor moves nothing under `default`, `default_minimal` or `default_parent`: it reaches `default_mad`,
+which puts every group on `mad`. `default_tuned` keeps knowledge's fitted 0.75, which the fill copies over
+`default`'s. Gate: the owner's yes to 0.5; the evidence cited at the knowledge repository's merge commit
+(cd0208c4), not the branch commit the issue names. `research/habitat_discharge.md`'s sentence calling 0.28
+documented is rewritten. `tests/testthat/test-lnk_config.R`'s table of the cells where `default_tuned` departs
+from `default`, and `research/habitat_thresholds.md`'s, print both species' `default` values, so both change with
+this batch (GR's rearing-gradient row leaves the test's table once both bundles read 0.0549). A before-and-after
+`default_mad` build of a few chinook groups measures what the floor moves. `default_mad`'s `README.md` says CH
+carries bcfishpass's floor and that GR spawning's 0.20 m³/s is converted from `default`'s 4 m width, both stale
+after this batch (`default`'s width becomes 3 m, so 0.20 is then the old width's conversion, kept or reconverted
+at the gate). Both issues ask
+for each value's basis and standing to be recorded; `research/habitat_thresholds.md` is 23 prose words under the
+research check's limit (2,977 of 3,000), so the plan says where those records go, or trims that file. The gate
+also shows, beside #580's evidence, link's own use rate against loosening GR's rearing gradient
+(`research/habitat_thresholds.md`: 367 km added in PARS, 0 locations found against 48 expected).
 
 ### 44. Known habitat in classify and connect, at a new fresh pin
 
