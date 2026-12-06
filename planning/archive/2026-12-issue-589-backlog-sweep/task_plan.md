@@ -90,13 +90,14 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Step 7: wait on nothing (the Plan review ran at the park); on open decision 2's fold, comment on #583 that batch 43 gained #588 and that move 33's parked plan takes it in at its gate; edit #583 and #553 with `gh issue edit <n> --body-file <file> --title <title>`, each the body and title shown above with what the go changed; file no umbrella (none is new); the tick check on a copy, `lanes`, and the model read; no closure comments (none agreed)
 - [x] Step 8 on this branch, never the default branch: the `prwaits` read, the commit (`Backlog pass: 0 moves, 0 batches, 0 closures; #588 joins move 33, move 29 opens`), the push to this branch; the answer ledger, proposed authorizations and merge reach belong to the skills repository's own sweeps, so none here
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #589` outside any code span (no other closure)
+- [x] `/planning-archive`
+- [ ] `/gh-pr-push`, the PR body carrying `Closes #589` outside any code span (no other closure); run right after this archive commit, so it is the one box the archive cannot tick
 
 ## Validation
 
 - [x] Tests pass (no code changes; the backlog parser's checks in steps 5 to 8 are the tests)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: step 5's coverage check prints `COVERAGE: all 46 frozen issues placed` (this issue exempt); step 7's tick check prints `TICK: every open move ticks cleanly on a copy`; `lanes` prints no pair this report did not name; step 6's scan prints `SCAN: clean`; `members_check.sh` on #583 lists #580 and #588 under batch 43 after the edit; `backlog_moves.sh next` names move 33.
