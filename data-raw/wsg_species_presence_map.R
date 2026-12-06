@@ -16,7 +16,7 @@
 # them on later ones (delete it after the database changes).
 #
 # Layers, each a rule proposed for the review, applied to counting records
-# (the rules the review chose: research/species_presence.md, "The first review"):
+# (the rules the review chose: research/species_presence.md, "The decisions in force"):
 #   barrier, salmon and steelhead  CH CM CO PK SK ST above the nearest natural
 #                                  barrier that blocks them, with at most 2
 #                                  counting records of the lift pool above it

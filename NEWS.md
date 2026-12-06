@@ -1,3 +1,7 @@
+# link (development version)
+
+- **PUBLISH's pool starts on a port nothing else holds** ([#575](https://github.com/NewGraphEnvironment/link/issues/575)). parallel picks a pool's master port at random between 11000 and 11999 and does not check it. On macOS, where another program listens on that port on `127.0.0.1` alone (Ollama's 11434 is in the range), the pool's workers reached that program, and PUBLISH stalled four minutes before failing; on Linux the same port fails the pool's bind at once, as does a port a second pool holds. Either stopped PUBLISH before its manifest. `.lnk_publish_run()` now takes the first of 50 random ports in that range that it can bind and that refuses a `localhost` connection. Found by running `test-lnk_publish.R` in loops, where both failures occurred unforced within ten runs.
+
 # link 0.107.0
 
 - **`default`'s grayling and chinook values come from the knowledge repository's baselines register** ([#580](https://github.com/NewGraphEnvironment/link/issues/580), [#588](https://github.com/NewGraphEnvironment/link/issues/588), backlog move 33, [#583](https://github.com/NewGraphEnvironment/link/issues/583)).
