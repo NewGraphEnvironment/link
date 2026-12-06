@@ -724,10 +724,11 @@ plan decides whether this table reads them or they read it. Waits on move 23, wh
 #516 (source kokanee's presence column, decide its 138 review rows, model KO again: a new `acc` row). The
 knowledge repository's literature review telling kokanee from sockeye records, which it waited on (owner,
 2026-11-29, at move 22's gate), merged on 2026-12-06 (16d874fb): its `research/kokanee_sockeye.md` offers a
-kokanee presence rule in link's own fields, which marks 126 of the 137 groups the review left pending present
-(counted at link 0.95.1) and leaves 11 undecided. It informs the four questions in #516's body; two choices it
-leaves to link (sockeye records above a barrier, question 1b; introduced kokanee, question 4), and those and
-the 11 undecided groups stay the owner's at the gate. That repository's open work on
+kokanee presence rule in link's own fields, which marks present 126 of the 137 pending rows that are groups
+with kokanee records not marked present (`absent_recorded`, counted at link 0.95.1) and leaves 11 undecided; the
+138th pending row, CARP (marked present with no counting record), is outside its count. It informs the four
+questions in #516's body; two choices it leaves to link (sockeye records above a barrier, question 1b;
+introduced kokanee, question 4), and those, the 11 undecided groups and CARP stay the owner's at the gate. That repository's open work on
 its kokanee and sockeye library items (duplicates merged, scans OCRed) changes the store, not the rule, and the
 move does not wait on it. It also waits on moves 12, 23, 26, 27, 28, 31, 32, 33, 34 and 35, which edit its files. Gate: those four questions. It lands before
 move 17 where it can, so its `acc` row does not make the provincial builds stale.
@@ -837,7 +838,9 @@ documented is rewritten. `tests/testthat/test-lnk_config.R`'s table of the cells
 from `default`, and `research/habitat_thresholds.md`'s, print both species' `default` values, so both change with
 this batch (GR's rearing-gradient row leaves the test's table once both bundles read 0.0549). A before-and-after
 `default_mad` build of a few chinook groups measures what the floor moves. `default_mad`'s `README.md` says CH
-carries bcfishpass's floor and GR spawning is converted from 4 m, both false after this batch. Both issues ask
+carries bcfishpass's floor and that GR spawning's 0.20 m³/s is converted from `default`'s 4 m width, both stale
+after this batch (`default`'s width becomes 3 m, so 0.20 is then the old width's conversion, kept or reconverted
+at the gate). Both issues ask
 for each value's basis and standing to be recorded; `research/habitat_thresholds.md` is 23 prose words under the
 research check's limit (2,977 of 3,000), so the plan says where those records go, or trims that file. The gate
 also shows, beside #580's evidence, link's own use rate against loosening GR's rearing gradient
