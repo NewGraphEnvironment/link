@@ -127,7 +127,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 10 | #478 | 14, 15: snapping, habitat upstream of each crossing (6 issues) | done: https://github.com/NewGraphEnvironment/link/pull/518 | C | 3 | opus |
 | - [x] 11 | #479 | 16: what blocks access at a barrier (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/521 | C | 3, 10, 16 | fable then opus |
 | - [x] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | done: https://github.com/NewGraphEnvironment/link/pull/586 | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
-| - [ ] 33 | #583 | 43: grayling's and chinook's `default` thresholds from the evidence (2 issues) | open: start here | E | — | opus |
+| - [x] 33 | #583 | 43: grayling's and chinook's `default` thresholds from the evidence (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/595 | E | — | opus |
 | - [ ] 34 | #584 | 44: known habitat in classify and connect, at a new fresh pin (2 issues) | open | E | 33 | opus |
 | - [ ] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | open | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
@@ -807,7 +807,7 @@ it. It goes before move 29, whose files it shares, and after move 31 (`RUNBOOK.m
 
 ### 43. Grayling's and chinook's `default` thresholds from the evidence
 
-- [ ] Carried by move 33, #583
+- [x] Carried by move 33, #583 (merged in https://github.com/NewGraphEnvironment/link/pull/595)
 
 **Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default_tuned/config.yaml`, `README.md`, `research/habitat_discharge.md`, `research/habitat_thresholds.md`, `tests/testthat/test-lnk_config.R`, `inst/extdata/configs/default_mad/README.md`, a new `data-raw/logs/grayling_default_580/`, a new `data-raw/logs/chinook_default_588/`
 
