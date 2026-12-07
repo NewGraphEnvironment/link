@@ -1842,9 +1842,11 @@ the tiles test fails until an edit moves to a new version.
   table (md5-checked, as for the tiles) and are joined on the segment key, so
   the two must cut the same network: the builder refuses a segment under one
   config only, segment columns that differ, a species modelled in a group
-  under one config only, or access that differs (a change in a flag would
-  then be a change in the network, not in the habitat rules; two configs
-  with the same `cut` and `acc` tokens pass). Its own contract
+  under one config only, access that differs, or no access to compare (a
+  tree exported before #423): a change in a flag would then be a change in
+  the network, not in the habitat rules, and two configs with the same `cut`
+  and `acc` tokens pass. The causes are part of the fingerprint, so dropping
+  one is a new contract version. Its own contract
   (`inst/extdata/tiles_habitat_diff_v1.yaml`) and fingerprint
   (`.lnk_tiles_diff_fingerprints`), the same rules as the tiles'. The
   manifest lists them in `tiles_diff[]` (the tiles' fields with `from`, `to`,
@@ -1852,7 +1854,8 @@ the tiles test fails until an edit moves to a new version.
   with `--tiles-diff=<to>~<from>` after `--tiles`; an export naming either
   config drops them, file too, and carries them forward otherwise; PUBLISH
   puts, versions, reads back and refuses to drop or redefine them as it does
-  tiles (`.lnk_manifest_tiles_diff_lost()`), and a dirty build or stale
+  tiles (`.lnk_manifest_tiles_diff_lost()`; a later contract version's key
+  even past `LNK_PUBLISH_REPLACE=1`), and a dirty build or stale
   sources are refusals. `lnk_catalog()` returns them as `tiles_diff`.
 
 **Not yet:** public read (#548, an infrastructure change after the account's

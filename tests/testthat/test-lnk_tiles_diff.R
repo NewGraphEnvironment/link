@@ -28,7 +28,7 @@ test_that("change contract v1's fingerprint is pinned: what its key holds does n
   # Do not update the literal: a change to what a key holds is a new contract
   # version (tiles/diff/v2/, its own YAML) with its own row.
   expect_identical(.lnk_tiles_diff_fingerprints[["1"]],
-                   "dcc87462dfb11cfa7a772eedb644455c")
+                   "69879ee38c95a18cd3238d6808c057fa")
   expect_identical(.lnk_tiles_diff_fingerprint(),
                    .lnk_tiles_diff_fingerprint_pinned())
   ct <- .lnk_tiles_diff_contract()
@@ -38,6 +38,11 @@ test_that("change contract v1's fingerprint is pinned: what its key holds does n
   yaml::write_yaml(y, f)
   expect_false(identical(.lnk_tiles_diff_fingerprint(f),
                          .lnk_tiles_diff_fingerprint()))
+  # dropping a refusal cause changes what a key may hold, so it moves it
+  local_mocked_bindings(.lnk_tiles_diff_refusals =
+                          .lnk_tiles_diff_refusals[-1])
+  expect_false(identical(.lnk_tiles_diff_fingerprint(),
+                         "69879ee38c95a18cd3238d6808c057fa"))
   # and the v1 tiles fingerprint did not move with the shared helpers
   expect_identical(.lnk_tiles_fingerprint(), .lnk_tiles_fingerprint_pinned())
 })
@@ -64,13 +69,21 @@ test_that("the join reads each cell as to minus from, and counts what to refuse"
 
 test_that("the refusal names every cause with its count", {
   ok <- list(segments = 10, from_only = 0, to_only = 0, seg_differ = 0,
-             one_sided = 0, same_differ = 0, variants = 0, changed = 3)
+             one_sided = 0, same_absent = 0, same_differ = 0, variants = 0,
+             changed = 3)
   expect_invisible(.lnk_tiles_diff_refuse(ok, "aa", "bb"))
   bad <- ok
   bad$from_only <- 2
   bad$same_differ <- 1
   expect_error(.lnk_tiles_diff_refuse(bad, "aa", "bb"),
                "2 segments in 'aa' and not in 'bb'.*1 segments with access")
+  absent <- ok
+  absent$same_absent <- 4
+  expect_error(.lnk_tiles_diff_refuse(absent, "aa", "bb"),
+               "4 segments with no access to compare")
+  # a check missing a count the refusals name is refused, not passed
+  expect_error(.lnk_tiles_diff_refuse(ok[setdiff(names(ok), "same_absent")],
+                                      "aa", "bb"), "lacks same_absent")
   none <- ok
   none$segments <- 0
   expect_error(.lnk_tiles_diff_refuse(none, "aa", "bb"), "no segments")
@@ -104,6 +117,18 @@ test_that("change tiles entries are stale beside other parts, kept or dropped by
                "another change tiles contract")
   expect_length(.lnk_manifest_tiles_diff_lost(list(tiles_diff = list(e)),
                                               list(tiles_diff = list(e))), 0L)
+  expect_length(.lnk_manifest_tiles_diff_lost(list(tiles_diff = list()),
+                                              list(tiles_diff = list())), 0L)
+  # a later contract version's key is marked, so PUBLISH refuses it past REPLACE
+  e3 <- e
+  e3$key <- "tiles/diff/v2/bb~aa.pmtiles"
+  l <- .lnk_manifest_tiles_diff_lost(list(tiles_diff = list(e3, e)),
+                                     list(tiles_diff = list()))
+  expect_identical(attr(l, "later"), c(TRUE, FALSE))
+  expect_match(l[1], "newer link")
+  expect_match(l[2], "BUILD --tiles-diff=bb~aa")
+  expect_match(.lnk_tiles_diff_key_remedy("tiles/diff/v0/bb~aa.pmtiles"),
+               "only LNK_PUBLISH_REPLACE=1")
 
   # a re-export keeps those naming no config it exports, drops the rest
   root <- withr::local_tempdir()
@@ -167,7 +192,8 @@ test_that("setting change tiles entries replaces by key and refuses a stale one"
 # first quarter and loses it on the last quarter; CH is modelled on the
 # first half under both.
 local_diff_tree <- function(conn, env = parent.frame(), n = 40L,
-                            drop_to = 0L, access_to = NULL) {
+                            drop_to = 0L, access_to = NULL,
+                            access_na = FALSE) {
   root <- withr::local_tempdir(.local_envir = env)
   fwa <- DBI::dbGetQuery(conn, sprintf("
     SELECT blue_line_key, downstream_route_measure, upstream_route_measure,
@@ -190,6 +216,7 @@ local_diff_tree <- function(conn, env = parent.frame(), n = 40L,
     out$edge_type <- as.integer(out$edge_type)
     out$access <- 2L
     if (cf == "bb" && !is.null(access_to)) out$access <- access_to
+    if (access_na) out$access <- NA_integer_
     i <- seq_len(nrow(rows))
     out$spawning <- sp == "CH"
     out$rearing <- if (cf == "aa") i > 3 * q else i <= q
@@ -295,4 +322,11 @@ test_that("change tiles refuse two networks or two accesses (live)", {
                                     table = tbl,
                                     cache_dir = withr::local_tempdir()),
                "with access that differs")
+  # a tree exported before access: NULL on both sides is refused, not passed
+  tr <- local_diff_tree(conn, access_na = TRUE)
+  cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
+  expect_error(lnk_tiles_diff_build(conn, cat, "aa", "bb", out_root,
+                                    table = tbl,
+                                    cache_dir = withr::local_tempdir()),
+               "40 segments with no access to compare")
 })

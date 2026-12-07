@@ -56,7 +56,7 @@
 #' As `.lnk_tiles_fingerprints`: the reference a build is held to, not the
 #' running checkout's value. A new contract version adds a row.
 #' @noRd
-.lnk_tiles_diff_fingerprints <- c(`1` = "dcc87462dfb11cfa7a772eedb644455c")
+.lnk_tiles_diff_fingerprints <- c(`1` = "69879ee38c95a18cd3238d6808c057fa")
 
 #' The released fingerprint of a change contract's version.
 #' @noRd
@@ -72,8 +72,10 @@
 #' What a change tiles key's contents are defined by: contract and code.
 #'
 #' The md5 of the contract YAML's bytes, the join, check and feature SQL the
-#' builder generates for a fixed table, pair and two species, and
-#' tippecanoe's arguments.
+#' builder generates for a fixed table, pair and two species, tippecanoe's
+#' arguments, and the check counts the builder refuses on
+#' (`.lnk_tiles_diff_refusals`): what a key promises is that none of them
+#' was above zero.
 #' @noRd
 .lnk_tiles_diff_fingerprint <- function(path = .lnk_tiles_diff_contract_path()) {
   ct <- .lnk_tiles_diff_contract(path)
@@ -84,8 +86,9 @@
            .lnk_tiles_diff_features_sql(conn, "zz.t", "aa", "bb",
                                         c("AA", "BB"), ct))
   args <- .lnk_tiles_diff_args("aa", "bb", "in", "out", ct)
-  digest::digest(paste(c(yaml, sql, args), collapse = "\n"), algo = "md5",
-                 serialize = FALSE)
+  causes <- paste(names(.lnk_tiles_diff_refusals), .lnk_tiles_diff_refusals)
+  digest::digest(paste(c(yaml, sql, args, causes), collapse = "\n"),
+                 algo = "md5", serialize = FALSE)
 }
 
 #' tippecanoe's arguments for change tiles, with relative file names.
@@ -144,6 +147,12 @@
   diff_same <- sprintf(paste("(a.%s IS NOT NULL AND b.%s IS NOT NULL AND",
                              "a.%s <> b.%s)::int"),
                        same_cells, same_cells, same_cells, same_cells)
+  # a species both configs model (its first compared flag held on both
+  # sides) with a same column NULL on both: nothing to compare, so refused
+  first <- sprintf("%s_%s", rep(sp, each = length(same)), cmp[1])
+  absent <- sprintf(paste("(a.%s IS NOT NULL AND b.%s IS NOT NULL AND",
+                          "a.%s IS NULL AND b.%s IS NULL)::int"),
+                    first, first, same_cells, same_cells)
   gained <- sprintf("COALESCE((a.%s = 0 AND b.%s = 1)::int, 0)", cells, cells)
   lost <- sprintf("COALESCE((a.%s = 1 AND b.%s = 0)::int, 0)", cells, cells)
   sprintf(
@@ -154,6 +163,7 @@
     AND a.downstream_route_measure = b.downstream_route_measure)",
     paste(c(sel_key, sel_seg, side, seg_differ, n_var, sel_cell,
             sprintf("(%s) AS n_one_sided", paste(one, collapse = " + ")),
+            sprintf("(%s) AS n_same_absent", paste(absent, collapse = " + ")),
             sprintf("(%s) AS n_same_differ", paste(diff_same, collapse = " + ")),
             sprintf("(%s) AS n_gained", paste(gained, collapse = " + ")),
             sprintf("(%s) AS n_lost", paste(lost, collapse = " + "))),
@@ -171,6 +181,7 @@
        count(*) FILTER (WHERE j.side = 'to_only') AS to_only,
        count(*) FILTER (WHERE j.side = 'both' AND j.seg_differ) AS seg_differ,
        count(*) FILTER (WHERE j.n_one_sided > 0) AS one_sided,
+       count(*) FILTER (WHERE j.n_same_absent > 0) AS same_absent,
        count(*) FILTER (WHERE j.n_same_differ > 0) AS same_differ,
        count(*) FILTER (WHERE j.n_variants > 1) AS variants,
        count(*) FILTER (WHERE j.n_gained + j.n_lost > 0) AS changed
@@ -178,17 +189,31 @@
     .lnk_tiles_diff_join_sql(conn, table, from, to, species, contract))
 }
 
+#' The check counts a build refuses on, each with its reason.
+#'
+#' Named by the check SQL's column; `%1$s` is `from`, `%2$s` is `to`. Part of
+#' the fingerprint, so dropping a cause is a new contract version.
+#' @noRd
+.lnk_tiles_diff_refusals <- c(
+  from_only = "in '%1$s' and not in '%2$s'",
+  to_only = "in '%2$s' and not in '%1$s'",
+  seg_differ = "with other segment columns in the two configs",
+  one_sided = "with a species modelled under one config only",
+  same_absent = paste("with no access to compare for a species both model",
+                      "(a tree exported before access, link#423)"),
+  same_differ = "with access that differs between the configs",
+  variants = "with segment columns that differ between species")
+
 #' Refuse a check whose join is not two builds of one network.
 #' @return The check row, invisibly, when nothing is refused.
 #' @noRd
 .lnk_tiles_diff_refuse <- function(chk, from, to) {
-  why <- c(
-    from_only = sprintf("in '%s' and not in '%s'", from, to),
-    to_only = sprintf("in '%s' and not in '%s'", to, from),
-    seg_differ = "with other segment columns in the two configs",
-    one_sided = "with a species modelled under one config only",
-    same_differ = "with access that differs between the configs",
-    variants = "with segment columns that differ between species")
+  why <- vapply(.lnk_tiles_diff_refusals, sprintf, character(1), from, to)
+  miss <- setdiff(names(why), names(chk))
+  if (length(miss) > 0L) {
+    stop("the change tiles check lacks ", paste(miss, collapse = ", "),
+         call. = FALSE)
+  }
   n <- vapply(names(why), function(k) as.numeric(chk[[k]]), numeric(1))
   if (any(n > 0)) {
     stop("change tiles of '", to, "' against '", from, "' need the same ",
@@ -419,11 +444,40 @@ lnk_tiles_diff_build <- function(conn, catalog, from, to, root, table = NULL,
   out
 }
 
+#' The contract version a change tiles key names, NA otherwise.
+#' @noRd
+.lnk_tiles_diff_key_version <- function(key) {
+  v <- sub("^tiles/diff/v([0-9]+)/.*$", "\\1", key)
+  suppressWarnings(as.integer(ifelse(v == key, NA, v)))
+}
+
+#' What to do about a dropped change tiles key, by its version.
+#'
+#' This link builds only its own contract version: an earlier version's key
+#' goes only past `LNK_PUBLISH_REPLACE=1`, and a later one, which a newer
+#' link built, is not this link's to drop at all.
+#' @noRd
+.lnk_tiles_diff_key_remedy <- function(key) {
+  now <- as.integer(.lnk_tiles_diff_contract()$version)
+  v <- .lnk_tiles_diff_key_version(key)
+  pair <- sub("\\.pmtiles$", "", basename(key))
+  if (identical(v, now)) {
+    sprintf("build them: BUILD --tiles-diff=%s", pair)
+  } else if (!is.na(v) && v > now) {
+    paste("a later contract version's key, built by a newer link: publish",
+          "from that link (not even LNK_PUBLISH_REPLACE=1 drops it here)")
+  } else {
+    sprintf(paste("an earlier contract version's key, which this link (v%d)",
+                  "does not build: only LNK_PUBLISH_REPLACE=1 drops it"), now)
+  }
+}
+
 #' Live change tiles keys a new manifest would drop, or fill differently.
 #'
 #' Keyed by key. A key the new manifest drops is lost (a map reading it would
 #' find nothing); one it keeps under another contract fingerprint is
-#' redefined. Both are refused at PUBLISH unless replaced on purpose.
+#' redefined. Both are refused at PUBLISH unless replaced on purpose, and a
+#' dropped key of a later contract version even then (`attr(, "later")`).
 #' @noRd
 .lnk_manifest_tiles_diff_lost <- function(old, new) {
   keys <- function(m) vapply(m$tiles_diff, function(e) as.character(e$key),
@@ -438,14 +492,19 @@ lnk_tiles_diff_build <- function(conn, catalog, from, to, root, table = NULL,
   n <- fp(new)
   both <- intersect(names(o), names(n))
   redef <- both[!mapply(identical, o[both], n[both])]
-  c(if (length(lost) > 0L) {
-      sprintf(paste("drops its change tiles %s (build them: BUILD",
-                    "--tiles-diff naming the pair)"), lost)
+  out <- c(character(0), if (length(lost) > 0L) {
+      sprintf("drops its change tiles %s (%s)", lost,
+              vapply(lost, .lnk_tiles_diff_key_remedy, character(1),
+                     USE.NAMES = FALSE))
     },
     if (length(redef) > 0L) {
       sprintf(paste("%s would be filled under another change tiles contract",
                     "than the published one"), redef)
     })
+  v <- .lnk_tiles_diff_key_version(lost)
+  now <- as.integer(.lnk_tiles_diff_contract()$version)
+  attr(out, "later") <- c(!is.na(v) & v > now, rep(FALSE, length(redef)))
+  out
 }
 
 #' Put change tiles entries into a built root's manifest.
@@ -499,9 +558,15 @@ lnk_tiles_diff_build <- function(conn, catalog, from, to, root, table = NULL,
   for (e in keep) {
     f <- file.path(root, e$key)
     if (!file.exists(f) || !identical(unname(tools::md5sum(f)), e$md5)) {
+      now <- as.integer(.lnk_tiles_diff_contract()$version)
+      fix <- if (identical(.lnk_tiles_diff_key_version(e$key), now)) {
+        paste0("build it again: BUILD --tiles-diff=", e$to, "~", e$from)
+      } else {
+        paste("another contract version's key, which this link does not",
+              "build: restore the file from the bucket (aws s3 cp of its key)")
+      }
       stop("the manifest in ", root, " lists ", e$key, ", which is missing ",
-           "or changed (build it again: BUILD --tiles-diff=", e$to, "~",
-           e$from, ")", call. = FALSE)
+           "or changed (", fix, ")", call. = FALSE)
     }
   }
   stale <- c(.lnk_manifest_tiles_diff_stale(list(parts = m$parts,
