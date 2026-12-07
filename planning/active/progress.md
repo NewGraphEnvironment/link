@@ -31,3 +31,13 @@
   `test-lnk_publish.R` (123 pass); tiles_build 101, scenario_export 225, catalog 23, pretest 152 pass.
 - Gate map rows for the two new files (`none`).
 - Next: RUNBOOK §6d and NEWS; the `default` build is still modelling (prep done 00:17 UTC).
+
+## Phase 1 paused, 2026-12-07 00:3x UTC
+
+- Stopped the `default` run (only LSKE had started; `working_lske` is not one #584 uses). #584's session
+  (`link-584-e5`) is building BULK, MORR, ADMS, BABL, ELKR under `bcfishpass` with `LNK_KEEP_WORKING=1` and counts
+  rows in `working_<wsg>` after each build, so a run of ours on BULK or MORR would overwrite them. Messaged it for a
+  window; nothing touching BULK or MORR starts until it answers.
+- The build worktree is at 0.107.1 (with #583), not 0.106.1 as the plan first said; the GR rows are identical in
+  both configs there (findings).
+- Next: relaunch the same `default` command (`--focal=BULK,MORR`) when #584 gives the window; docs meanwhile.

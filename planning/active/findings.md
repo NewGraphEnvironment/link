@@ -40,11 +40,12 @@ watershed_group_code, length within 1 mm). Tokens `cut-full-top-5 acc-v9` on bot
 against `q-wet-fill`. So the diff layer can join on (blue_line_key, downstream_route_measure); the builder still
 refuses where the sets differ.
 
-## Grayling values on main at 0.106.1 (for the report)
+## Grayling values the builds read (main at 0.107.1, `a3e0b879`)
 
-`default_tuned` GR: spawn gradient 0.0249, spawn width min 4, spawn MAD min 0.2, rear gradient 0.0549, rear width
-min 1.5, rear MAD min 0.021. `default` GR the same except rear gradient 0.0349. #583 (backlog move 33) may move
-them; read `log_parameters_habitat_thresholds` of the builds for what was used.
+#583 (0.107.0) landed before the builds, so both configs' GR rows are identical at 0.107.1: spawn gradient max
+0.0249, spawn width min 3, spawn MAD min 0.2, rear gradient max 0.0549, rear width min 1.5, rear MAD min 0.021. A GR
+difference in the change tiles therefore comes from the model (`default_tuned` puts every group on `mad`, over wet's
+filled discharge) and not from a GR threshold. Read `log_parameters_habitat_thresholds` of the builds to confirm.
 
 ## PR #594 touches PUBLISH
 
@@ -55,4 +56,5 @@ which Phase 2 also changes for `tiles_diff`. Merge main in before the PR if it l
 
 | Error | Resolution |
 |-------|------------|
+| A build of BULK or MORR recreates `working_<wsg>`, which #584's session keeps (`LNK_KEEP_WORKING=1`) for its counts | stopped the first run after it touched only `working_lske`; asked #584's session for a window before building again |
 | `barriers_seed.R` from `zz480_default` refused: line-rule groups' builds not `default` as now (config_hash moved after 0.105.0) | model the 8 under `default` in this run; seed `default_tuned` from `zz593_default` |
