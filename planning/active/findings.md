@@ -36,3 +36,4 @@ The province publish (#577); any change to tiles contract v1; changing what `def
 
 | Error | Resolution |
 |-------|------------|
+| `barriers_seed.R` from `zz480_default` refused: line-rule groups' builds not `default` as now (config_hash moved after 0.105.0) | model the 8 under `default` in this run; seed `default_tuned` from `zz593_default` |

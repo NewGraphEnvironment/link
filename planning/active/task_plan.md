@@ -45,7 +45,7 @@ Decided in the plan (mechanism, promoted class; one line of why each):
 
 ## Phase 1: build both configs (background, parallel with Phase 2)
 
-- [ ] Clean detached worktree of origin/main at 0.106.1 (`~/Projects/repo/link-593-build`).
+- [x] Clean detached worktree of origin/main at 0.106.1 (`~/Projects/repo/link-593-build`, at `a3e0b879`).
 - [ ] `study_area_run.sh --config=default --schema=zz593_default --wsgs=BULK,MORR` (closure
       mode, `--pretest-note`, `R_LIBS` scratch fresh 0.58.0 with `FRESH_GIT_SHA`), decisions
       block read before spend; record run_uid, group list, minutes.
