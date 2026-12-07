@@ -58,3 +58,13 @@ which Phase 2 also changes for `tiles_diff`. Merge main in before the PR if it l
 |-------|------------|
 | A build of BULK or MORR recreates `working_<wsg>`, which #584's session keeps (`LNK_KEEP_WORKING=1`) for its counts | stopped the first run after it touched only `working_lske`; asked #584's session for a window before building again |
 | `barriers_seed.R` from `zz480_default` refused: line-rule groups' builds not `default` as now (config_hash moved after 0.105.0) | model the 8 under `default` in this run; seed `default_tuned` from `zz593_default` |
+
+## The `default` build's statement-bound hits (2026-12-07)
+
+Run `20261207_002646-6bd601b4` (m4, link 0.107.1 `a3e0b879`): KISP, KLUM and LSKE each hit the
+30 min statement bound in fresh's near-river walk (`CREATE TEMP TABLE pg_temp.frs_near_river_walk`),
+while another session's build loaded the same database: #487's stall shape. Stall samples:
+`data-raw/logs/study_area_run/20261207_002646_stall_{KISP,KLUM,LSKE}.tsv` in the build worktree.
+The other ten groups finished. Recovery: re-model the three under the run_uid with a longer bound,
+then `--recompute-only` over all 13 groups. Belongs in the evidence README, and as a stall
+instance in #487's body.
