@@ -28,7 +28,7 @@
 #' @param required_internal_formals Named list mapping each non-exported
 #'   `fresh` function link calls to its formal arguments, in order.
 #'   Defaults to `.lnk_fresh_required_internal_formals()`. Order is checked
-#'   here and not for exports because link calls three of the four
+#'   here and not for exports because link calls each of the three
 #'   internals positionally, so a reordered signature would bind its
 #'   arguments to the wrong formals without an error, and because fresh
 #'   promises nothing about an internal's arguments between releases. The
@@ -139,7 +139,7 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
   c("frs_aggregate", "frs_barriers_minimal", "frs_break_apply", "frs_break_find",
     "frs_candidates_pick",
     "frs_col_generate", "frs_col_join", "frs_db_conn",
-    "frs_habitat_classify",
+    "frs_habitat_classify", "frs_habitat_connect",
     "frs_habitat_overlay", "frs_habitat_predicates", "frs_network_features",
     "frs_order_child",
     "frs_params", "frs_point_snap", "frs_wsg_drainage", "frs_wsg_outlets")
@@ -172,11 +172,20 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 # no formal moving, and lnk_aggregate() relies on it (#564), so the 0.58.0
 # floor is what refuses a fresh that would walk upstream from both segments
 # at an overlap (doubling a crossing's totals where the two share codes).
+# R/lnk_pipeline_classify.R: frs_habitat_overlay(range_mode) and
+# R/lnk_pipeline_connect.R: frs_habitat_connect(known, known_col,
+# known_species, known_upstream, range_mode), both of fresh 0.59.0, the
+# bundle's range rule and its known-spawning trigger (#573, #132). fresh
+# 0.60.0's unique keys on the tables fresh writes change no formal, so only
+# the Imports floor refuses a fresh without them.
 .lnk_fresh_required_formals <- function() {
   list(frs_db_conn = "connect_timeout",
        frs_habitat_classify = "params_method",
        frs_habitat_predicates = c("model", "near_river_table",
                                   "near_river_lfid"),
+       frs_habitat_overlay = "range_mode",
+       frs_habitat_connect = c("known", "known_col", "known_species",
+                               "known_upstream", "range_mode"),
        frs_network_features = "result",
        frs_order_child = c("channel_width_max", "gradient_max"),
        frs_aggregate = c("where", "to"),
@@ -208,9 +217,8 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 }
 
 # Non-exported fresh functions link reaches via getFromNamespace(), each
-# with its formals in order (#504). Measured identical at fresh v0.55.1,
-# v0.56.0, v0.57.0 and v0.58.0, and link passes every one of them:
-# - .frs_run_connectivity in lnk_pipeline_connect(), by name.
+# with its formals in order (#504). Measured identical at fresh v0.55.1
+# to v0.60.1, and link passes every one of them:
 # - .frs_habitat_models in .lnk_wsg_model() (R/lnk_config.R, #299),
 #   positionally.
 # - .frs_near_river_specs in .lnk_near_river_pairs() (R/lnk_discharge.R,
@@ -220,6 +228,8 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 #   the formatter fresh stores a pair's numbers with (#364); positionally,
 #   through vapply().
 # Positional calls make the order load-bearing, so the order is pinned.
+# lnk_pipeline_connect() reached a fourth, .frs_run_connectivity, until it
+# called the exported frs_habitat_connect() of fresh 0.59.0 (#132).
 # A change to this list is a change to fresh's contract test of these
 # internals too (NewGraphEnvironment/fresh#329), which reads the same list.
 # data-raw/query_habitat_thresholds_mad.R reaches a fifth internal,
@@ -227,8 +237,6 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 # below, so it is not pinned here.
 .lnk_fresh_required_internal_formals <- function() {
   list(
-    .frs_run_connectivity = c("conn", "table", "habitat", "species",
-                              "params", "params_fresh", "verbose"),
     .frs_habitat_models = c("wsg_codes", "params_method"),
     .frs_near_river_specs = c("params", "species", "models"),
     .frs_sql_num = "x")

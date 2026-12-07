@@ -732,3 +732,84 @@ test_that("print shows paused species", {
   out <- paste(capture.output(print(cfg)), collapse = "\n")
   expect_match(out, "paused: +KO$|paused: +KO\n")
 })
+
+# -- the known-habitat range rule and trigger (#573, #132) --------------------
+
+local_child <- function(lines, env = parent.frame()) {
+  d <- withr::local_tempdir(.local_envir = env)
+  writeLines(c("name: child", "extends: default", lines),
+             file.path(d, "config.yaml"))
+  d
+}
+
+test_that("habitat_range_mode takes fresh's three modes and refuses others", {
+  for (m in c("contain", "contain_round", "overlap")) {
+    cfg <- lnk_config(local_child(c("pipeline:",
+                                    paste0("  habitat_range_mode: ", m))))
+    expect_identical(cfg$pipeline$habitat_range_mode, m)
+    expect_identical(.lnk_range_mode(cfg), m)
+  }
+  expect_error(lnk_config(local_child(c("pipeline:",
+                                        "  habitat_range_mode: round"))),
+               "config 'child': pipeline: habitat_range_mode must be one of")
+  expect_error(lnk_config(local_child(c("pipeline:",
+                                        "  habitat_range_mode: [a, b]"))),
+               "habitat_range_mode must be one of")
+  # Absent is contain, the rule before #573.
+  expect_identical(.lnk_range_mode(lnk_config("default")), "contain")
+})
+
+test_that("a child inherits its parent's habitat_range_mode and trigger", {
+  parent <- local_child(c("pipeline:", "  habitat_range_mode: overlap",
+                          "  known_spawning_connect:",
+                          "    species: [CH, CO]", "    upstream: [CO]"))
+  child <- withr::local_tempdir()
+  writeLines(c("name: grandchild", paste0("extends: ", parent)),
+             file.path(child, "config.yaml"))
+  cfg <- lnk_config(child)
+  expect_identical(cfg$pipeline$habitat_range_mode, "overlap")
+  expect_identical(cfg$pipeline$known_spawning_connect,
+                   list(species = c("CH", "CO"), upstream = "CO"))
+  # `~` removes the parent's trigger (the shallow merge of pipeline keys).
+  off <- withr::local_tempdir()
+  writeLines(c("name: off", paste0("extends: ", parent), "pipeline:",
+               "  known_spawning_connect: ~"),
+             file.path(off, "config.yaml"))
+  expect_null(lnk_config(off)$pipeline$known_spawning_connect)
+})
+
+test_that("known_spawning_connect is checked when the manifest loads", {
+  ok <- lnk_config(local_child(c("pipeline:", "  known_spawning_connect:",
+                                 "    species: [BT, CH]")))
+  # No upstream: every trigger species takes the upstream check.
+  expect_identical(ok$pipeline$known_spawning_connect,
+                   list(species = c("BT", "CH"), upstream = NULL))
+  empty_up <- lnk_config(local_child(c("pipeline:", "  known_spawning_connect:",
+                                       "    species: [BT]", "    upstream: []")))
+  expect_identical(empty_up$pipeline$known_spawning_connect$upstream,
+                   character(0))
+  bad <- list(
+    c("  known_spawning_connect: BT", "must be a map"),
+    c("  known_spawning_connect:\n    upstream: [BT]", "needs `species:`"),
+    c("  known_spawning_connect:\n    species: [BT]\n    up: [BT]",
+      "unknown key\\(s\\): up"),
+    c("  known_spawning_connect:\n    species: []", "`species:` must be"),
+    c("  known_spawning_connect:\n    species: [bt]", "`species:` must be"),
+    c("  known_spawning_connect:\n    species: [B1]", "`species:` must be"),
+    c("  known_spawning_connect:\n    species: [BT, BT]", "`species:` must be"),
+    c("  known_spawning_connect:\n    species: [BT]\n    upstream: [CH]",
+      "`upstream:` names species not in `species:`: CH"))
+  for (b in bad) {
+    expect_error(lnk_config(local_child(c("pipeline:", b[1]))),
+                 paste0("config 'child': pipeline: known_spawning_connect .*",
+                        b[2]), info = b[1])
+  }
+})
+
+test_that("known_spawning_connect is refused without a known-habitat file", {
+  d <- local_child(c("files:", "  user_habitat_classification: ~",
+                     "pipeline:", "  known_spawning_connect:",
+                     "    species: [CH]"))
+  expect_error(lnk_config(d),
+               "known_spawning_connect needs a user_habitat_classification file")
+})

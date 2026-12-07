@@ -15,14 +15,23 @@
 #'     `requires_connected: rearing` (e.g. SK spawning adjacent to
 #'     rearing lakes)
 #'
-#' Mutates `fresh.streams_habitat` in place, adjusting `spawning` /
+#' Mutates `<schema>.streams_habitat` in place, adjusting `spawning` /
 #' `rearing` booleans per species based on connectivity.
 #'
-#' `lnk_pipeline_connect` is a thin wrapper over fresh's internal
-#' `.frs_run_connectivity` orchestrator. Accessing fresh internals is
-#' an acknowledged fragility — a fresh issue will be filed to export a
-#' stable API for this composition. The wrapper isolates link from the
-#' internal name, so future renames in fresh affect one file here.
+#' Calls [fresh::frs_habitat_connect()], the step [fresh::frs_habitat()]
+#' runs. A bundle that sets `pipeline: known_spawning_connect:` also hands
+#' it the bundle's known habitat (`<schema>.user_habitat_classification`,
+#' written by [lnk_pipeline_prepare()]): a segment the table marks as known
+#' spawning then counts as spawning when a rearing cluster is tested, for
+#' the species the key lists under `species:` (each must have
+#' `cluster_rearing` in `loaded$parameters_fresh`), in the upstream check
+#' for those under `upstream:` (all of them when it is absent). Known
+#' spawning never sets `spawning` here. Segments are matched to the
+#' table's ranges by `pipeline: habitat_range_mode:` (`contain` when
+#' absent). Under a bundle that applies the overlay
+#' (`apply_habitat_overlay`), [lnk_pipeline_classify()] has already written
+#' known spawning into `spawning` by the same range rule, so the trigger
+#' adds nothing there.
 #'
 #' @param conn A [DBI::DBIConnection-class] object.
 #' @param aoi Character. Watershed group code (kept for signature
@@ -32,8 +41,9 @@
 #' @param cfg An `lnk_config` object from [lnk_config()].
 #' @param loaded Named list of tibbles from [lnk_load_overrides()].
 #'   Carries `parameters_fresh` and `wsg_species_presence`.
-#' @param schema Character. Working schema name (kept for signature
-#'   consistency; connectivity reads `fresh.streams_habitat` directly).
+#' @param schema Character. Working schema name: connectivity reads
+#'   `<schema>.streams` and `<schema>.user_habitat_classification`, and
+#'   updates `<schema>.streams_habitat`.
 #' @param species Character vector. Species to run connectivity for.
 #'   Default derives the same way as [lnk_pipeline_classify()].
 #' @param thresholds_csv Path to the habitat thresholds CSV. Default
@@ -95,16 +105,35 @@ lnk_pipeline_connect <- function(conn, aoi, cfg, loaded, schema,
     csv = thresholds_csv,
     rules_yaml = cfg$rules)
 
-  # Fresh's connectivity orchestrator is not exported. Accessing the
-  # internal name here keeps behavior bit-identical to the legacy
-  # compare script. Tracked for export in a fresh follow-up.
-  run_conn <- getFromNamespace(".frs_run_connectivity", "fresh")
-  run_conn(conn,
+  # Known spawning as a rearing trigger (#132), when the bundle asks for it.
+  ksc <- cfg$pipeline[["known_spawning_connect"]]
+  known <- NULL
+  if (!is.null(ksc)) {
+    pf <- loaded$parameters_fresh
+    clustered <- pf$species_code[
+      vapply(pf$cluster_rearing, isTRUE, logical(1))]
+    # fresh drops a listed species with no rearing cluster without a word.
+    none <- setdiff(ksc$species, clustered)
+    if (length(none) > 0L) {
+      stop("config '", cfg$name, "': pipeline: known_spawning_connect lists ",
+           paste(none, collapse = ", "), ", with no cluster_rearing in ",
+           "parameters_fresh, so known spawning would never reach it",
+           call. = FALSE)
+    }
+    known <- paste0(schema, ".user_habitat_classification")
+  }
+
+  fresh::frs_habitat_connect(conn,
     table = paste0(schema, ".streams"),
     habitat = paste0(schema, ".streams_habitat"),
     species = species,
     params = params,
     params_fresh = loaded$parameters_fresh,
+    known = known,
+    known_col = "spawning",
+    known_species = ksc$species,
+    known_upstream = ksc$upstream,
+    range_mode = .lnk_range_mode(cfg),
     verbose = FALSE)
 
   invisible(conn)
