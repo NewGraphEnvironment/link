@@ -46,18 +46,21 @@ Decided in the plan (mechanism, promoted class; one line of why each):
 ## Phase 1: build both configs (background, parallel with Phase 2)
 
 - [x] Clean detached worktree of origin/main at 0.107.1 (`~/Projects/repo/link-593-build`, at `a3e0b879`).
-- [ ] `study_area_run.sh --config=default --schema=zz593_default --wsgs=BULK,MORR` (closure
-      mode, `--pretest-note`, `R_LIBS` scratch fresh 0.58.0 with `FRESH_GIT_SHA`), decisions
-      block read before spend; record run_uid, group list, minutes.
-- [ ] `barriers_seed.R --from=default:zz593_default --to=default_tuned:zz593_default_tuned
-      --groups=<line-added groups> --targets=BULK,MORR --root=<scratch>`.
-- [ ] `study_area_run.sh --config=default_tuned --schema=zz593_default_tuned --wsgs=BULK,MORR`;
-      decisions block must read "no groups added (held)".
-- [ ] Check: both builds clean (`link_dirty` FALSE), same link sha, BULK and MORR segment sets
-      identical across schemas; record the grayling values `default_tuned` read
-      (`log_parameters_habitat_thresholds`): GR spawn gradient 0.0249, spawn MAD 0.2, rear
-      gradient 0.0549, rear MAD 0.021 at main today (default's GR rear gradient is 0.0349;
-      #583 may move default's).
+- [x] `study_area_run.sh --focal=BULK,MORR --config=default --schema=zz593_default` (closure
+      mode, `--pretest-note`, scratch fresh 0.58.0): run `20261207_002646-6bd601b4`, 13 groups
+      (5 closure + 8 line-rule). KISP, KLUM, LSKE hit the 30 min bound beside another session's
+      load; re-modelled under the run at 90 min (7.2, 4.8, 5.5 min), then `--recompute-only` over
+      all 13. Rows stamped `link_dirty` by run logs in the worktree root (findings): PUBLISH
+      takes `LNK_PUBLISH_ALLOW`.
+- [x] `barriers_seed.R --from=default:zz593_default --to=default_tuned:zz593_default_tuned
+      --groups=LKEL,LNAR,MSKE,NASR,UNAR,USKE,WORC,ZYMO --targets=KISP,KLUM,LSKE,BULK,MORR`
+      (the closure, not BULK and MORR: closure mode models it; findings).
+- [x] `study_area_run.sh --focal=BULK,MORR --config=default_tuned --schema=zz593_default_tuned`:
+      decisions read "no groups added"; run `20261207_033150-174f65e1`, 5 groups, 43 min, clean.
+- [x] Check: same link sha `a3e0b879` and tokens `cut-full-top-5 acc-v9` in both; BULK 42,531
+      and MORR 28,868 segments in each, none differing by line, measures, order or edge type;
+      `default_tuned` clean, `default` dirty by logs only; GR values in findings (identical in
+      both configs at 0.107.1).
 
 ## Phase 2: the diff layer (code)
 
