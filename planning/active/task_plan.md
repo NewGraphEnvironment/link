@@ -73,7 +73,7 @@ The Plan review (2026-12-06, `review-plan.md`) changed: the gate helper returns 
 - [x] `research/bcfishpass_comparison.md` and `research/dimensions_audit.md`: the ~50 km MORR steelhead figure (2026-04-30) replaced by 1a's and 1e's, dated.
 - [x] `NEWS.md` under the development heading; the PR body states `Bump: minor`.
 - [x] `CLAUDE.md`: a status block for the move (what landed, what is owed, the facts not worth re-deriving).
-- [ ] `devtools::document()`, `devtools::test()`, `lintr::lint_package()` compared per file against main, `devtools::check()`.
+- [x] `devtools::document()`, `devtools::test()`, `lintr::lint_package()` compared per file against main, `devtools::check()`.
 - [ ] `/code-check branch`, then `/planning-archive`, then `/gh-pr-push` (body: `Closes #573`, `Closes #132`, `Closes #584`).
 
 ## Owed at the end (reported, done after merge)
@@ -87,9 +87,9 @@ The Plan review (2026-12-06, `review-plan.md`) changed: the gate helper returns 
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the pin by the duplicate-key counts, the persist-key argument and a build compared equal with the keys absent; the range rule by a predicate test against fresh's text and a live gate-equals-overlay fixture; the trigger by the arguments test and MORR's segment attribution; the recoveries by 1a against 1e on the same groups.

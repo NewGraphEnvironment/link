@@ -60,7 +60,13 @@ The build session stopped on an API error after committing 1b-1d's code and the 
 - **`default` arms (spawning only):** BABL SK credited 96.64 (contain) → 97.73 (contain_round) → 97.76 (overlap) of 97.76 km on BABL's segments (2.7 km of the 100.47 km union lies in BABR). The trigger arm equals `default`.
 - **Stall:** two concurrent `default` builds sat in `frs_near_river_walk` for hours; serially 4 to 5 min each. Builds re-run one at a time (`run_serial.sh`).
 
-## Follow-up issue draft (owed after merge, on the owner's word): `default`'s range rule for known habitat
+## Release checks (2026-12-07)
+
+- `devtools::test()` on fresh 0.60.1: 7,907 pass, 11 skip, 1 failure explained above (passes alone).
+- `devtools::check()`: 0 errors, 0 warnings, 3 notes, all on code and docs this branch does not touch (`setNames` in the access and mapping-code functions, `lnk_rollup_wsg.Rd` line widths, top-level files).
+- `lintr` per file, line and linter against main: added lints are style in the evidence scripts, indentation in R/ and tests, one name over 30 characters (`.lnk_known_spawning_connect_check`), and "no visible function" for helpers this branch adds (lintr reads the installed link).
+- `/code-check branch`: five rounds, ended on an enumeration of the 92 factual claims among the 388 prose and comment lines the branch added (`review-verdict.md`). Rounds 1 to 4 found claims written from what a driver printed or a plan said rather than from the file cited; round 4 found one inside round 3's fix (the stall account), which was cut back to observations. No code defect in any round.
+ (owed after merge, on the owner's word): `default`'s range rule for known habitat
 
 `default` matches a segment to a known-habitat range by exact containment (#584 kept it, owner at the plan gate). Measured on BABL and MORR (`data-raw/logs/known_habitat_573/`), `contain_round` credits BABL sockeye known spawning 97.73 of 97.76 km (96.64 today) and adds spawning in BABL PK 1.08, MORR CO 2.47, SK 0.47 km; `overlap` credits all of it and adds BABL SK 1.98, PK 1.97, CH/CO/ST 0.89 each, MORR CO 3.07, SK 1.59, PK 0.62 km. Neither moves accessible or rearing km. The decision: whether `default` sets `habitat_range_mode`, and to which value. The trigger (`known_spawning_connect`) changes nothing under `default`, since its overlay writes known spawning before connect.
 
