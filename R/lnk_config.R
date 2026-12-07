@@ -64,7 +64,7 @@
 #'     a `known_spawning_connect` that is not a map of `species:` (the
 #'     species whose rearing cluster takes known spawning as a trigger) and
 #'     an optional `upstream:` (those of them whose upstream check takes
-#'     it; absent means all of them), each a list of alphabetic species
+#'     it; absent means all of them), each a list of distinct upper-case species
 #'     codes with `upstream:` within `species:`, or that a bundle declaring
 #'     no `user_habitat_classification` file sets.
 #'   - `provenance` — named list of per-file provenance metadata,

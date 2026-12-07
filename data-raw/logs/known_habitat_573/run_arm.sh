@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # run_arm.sh — link#584: the bcfishpass bundle's trigger on exact containment, for BULK and
-# ELKR only (the groups with segments that match a known spawning range under rounding alone,
-# round_only_matches.txt), to tell the trigger from the range rule. Written after the build
+# ELKR only, to tell the trigger from the range rule: of the groups whose listed species moved
+# in the after-build, these hold segments that match a known spawning range under rounding
+# alone (round_only_matches.txt; MORR's coho does too, and MORR coho did not move). Written after the build
 # (2026-12-07, after run_serial.sh) from the commands that ran it; build_bcfp_arm.log and the
 # two cmp_*trigger_contain* files are that run's output.
 set -euo pipefail

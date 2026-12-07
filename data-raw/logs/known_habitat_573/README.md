@@ -6,10 +6,10 @@ read from each schema's `log`. Each scratch schema was seeded with the barrier a
 rows of the groups its targets' walks read, copied by SQL from this host's persisted
 `fresh` / `fresh_default` builds (`seed.R`), leaving out the schema's own targets.
 `schema_groups.csv` lists, per schema, every group holding barrier rows and whether the
-schema built it or `seed.R` copied it. The rows a group read differ between arms: BULK is
-built in `zz584_bcfp_before` and `zz584_bcfp_after` and copied in `zz584_bcfp_keysabsent`
-(61,198 rows against 61,197); MORR is built in `zz584_bcfp_after` and copied in
-`zz584_bcfp_arm`.
+schema built it or `seed.R` copied it. Where a downstream group's rows came from differs
+between arms: BULK is built in `zz584_bcfp_before` and `zz584_bcfp_after` and copied in
+`zz584_bcfp_keysabsent` (61,198 rows against 61,197); MORR is built in `zz584_bcfp_after`
+and copied in `zz584_bcfp_arm`.
 
 | arm | tree | fresh | schema |
 |---|---|---|---|
@@ -69,9 +69,10 @@ Comparison reference: bcfishpass `v0.7.15-59-g7bafb952`, `model_run_id` 151.
 At 10:25 UTC two near-river walks (`CREATE TEMP TABLE pg_temp.frs_near_river_walk`), from
 BABL's and MORR's `default_branch` builds, had been active 3.8 h and 0.75 h, CPU-bound with
 no wait event and no blocker; they were ended (`stall_near_river_20261207.txt`, the
-`[wsg_stall]` samples in `glog_*_default_branch.log`). Each build then ran again one at a
-time, the `default` builds in 4.7 to 5.9 min (`run_serial.log`). Not explained here; it is
-the shape #487 records.
+`[wsg_stall]` samples in `glog_*_default_branch.log`). The builds left then ran one at a time,
+the `default` builds in 4.7 to 5.9 min (`run_serial.log`). Before that, MORR's
+`default_before` build had taken 255.3 min (`stream_morr.log`); its group log was not kept.
+Not explained here.
 
 ## Files
 
