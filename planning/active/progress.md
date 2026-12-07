@@ -61,3 +61,6 @@
   walked, all hold. One RUNBOOK sentence (tokens alone do not make two builds pass) fixed.
 - Verdict deferred: Phase 3 adds evidence and status text outside `planning/`, so a closing round 5 reviews those
   and this fix, then `review_verdict.sh` records `enumeration`, 5 rounds, inside-a-fix yes.
+- Build (01:06 UTC): LSKE TIMEOUT at the 30 min statement bound in `frs_near_river_walk` (#487's shape, beside
+  #584's BABL build loading the database); the run went on to KLUM. Owed after the run: re-model LSKE under its
+  run_uid (longer bound), then `study_area_run.sh --recompute-only --run-uid=<uid>` over the run.
