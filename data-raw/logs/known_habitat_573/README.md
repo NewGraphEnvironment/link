@@ -1,9 +1,15 @@
 # Known habitat in classify and connect, at fresh v0.60.1 (#584: #573, #132)
 
 Built 2026-12-07 into scratch schemas `zz584_*` of a local fwapg (FWA `fwapg_sha` 9d1ed83b;
-bcfishpass primitives `v0.7.15-52-gc9c26cd`, as stamped in each build's `log`). Every build
-of one bundle read the same downstream barrier and override rows, copied by SQL from this
-host's persisted `fresh` / `fresh_default` builds (`seed.R`).
+bcfishpass primitives `v0.7.15-52-gc9c26cd`, as stamped in each build's `log`). Each scratch
+schema was seeded once with the barrier and override rows of the groups its targets' walks
+read, copied by SQL from this host's persisted `fresh` / `fresh_default` builds (`seed.R`),
+leaving out the schema's own targets, which the build writes. So the rows a group read
+are not the same in every arm: in `zz584_bcfp_before` and `zz584_bcfp_after` BULK was built
+in the schema (at main and at the branch), while `zz584_bcfp_keysabsent`, which built MORR
+and BABL only, held BULK's rows from `fresh`; `zz584_bcfp_arm` was seeded for BULK and ELKR
+(19 groups from `fresh`, MORR among them; the seed line went to the terminal, not
+`build_bcfp_arm.log`). Every comparison below still came out as stated.
 
 | arm | tree | fresh | schema |
 |---|---|---|---|
