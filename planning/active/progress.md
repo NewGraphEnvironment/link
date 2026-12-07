@@ -41,3 +41,16 @@
 - The build worktree is at 0.107.1 (with #583), not 0.106.1 as the plan first said; the GR rows are identical in
   both configs there (findings).
 - Next: relaunch the same `default` command (`--focal=BULK,MORR`) when #584 gives the window; docs meanwhile.
+
+## /code-check branch, 2026-12-07 UTC
+
+- Round 1 (00:25): 3 findings, all fixed in `4adb62a8`: access NULL on both sides passed the same-access guard (now
+  `same_absent` refuses); a later contract version's change tiles key was not protected past REPLACE (now
+  `attr(, "later")`, version-aware remedies); refusal causes outside the fingerprint (now `.lnk_tiles_diff_refusals`,
+  fingerprint re-pinned `69879ee3…`).
+- Round 2 (00:34): 3 findings, two inside round 1's fixes (sprintf over formats with no placeholder warned on every
+  call; `rep(each =)` paired the wrong species with two same columns), plus no test of the refusal decision. All
+  fixed; the fingerprint did not move (one same column gives the same SQL).
+- Inside-a-fix found, so the loop ends only on an enumeration. Next: round 3, asking for the mechanism.
+- Build: `default` into `zz593_default` running since 00:26 UTC (`../link-593-build/run_default2.log`); #584's
+  session holds off BULK and MORR until told both runs are past them.

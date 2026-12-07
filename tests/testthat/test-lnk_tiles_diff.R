@@ -77,6 +77,26 @@ test_that("the refusal names every cause with its count", {
   bad$same_differ <- 1
   expect_error(.lnk_tiles_diff_refuse(bad, "aa", "bb"),
                "2 segments in 'aa' and not in 'bb'.*1 segments with access")
+  # each cause alone refuses, naming its reason, and no call warns
+  expect_no_warning(.lnk_tiles_diff_refuse(ok, "aa", "bb"))
+  for (k in names(.lnk_tiles_diff_refusals)) {
+    one <- ok
+    one[[k]] <- 1
+    expect_error(.lnk_tiles_diff_refuse(one, "aa", "bb"),
+                 paste0("1 segments ", sub("%1\\$s", "aa",
+                                           sub("%2\\$s", "bb",
+                                               .lnk_tiles_diff_refusals[[k]]))),
+                 fixed = TRUE, info = k)
+  }
+  # two same columns pair each species with its own flag
+  ct2 <- .lnk_tiles_diff_contract()
+  ct2$same_cols <- c("access", "lake_rearing")
+  j <- .lnk_tiles_diff_join_sql(DBI::ANSI(), "zz.t", "aa", "bb",
+                                c("BT", "CH"), ct2)
+  expect_match(j, "a.ch_spawning IS NOT NULL AND b.ch_spawning IS NOT NULL AND a.ch_lake_rearing IS NULL",
+               fixed = TRUE)
+  expect_false(grepl("a.bt_spawning IS NOT NULL AND b.bt_spawning IS NOT NULL AND a.ch_",
+                     j, fixed = TRUE))
   absent <- ok
   absent$same_absent <- 4
   expect_error(.lnk_tiles_diff_refuse(absent, "aa", "bb"),

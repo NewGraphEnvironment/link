@@ -149,7 +149,7 @@
                        same_cells, same_cells, same_cells, same_cells)
   # a species both configs model (its first compared flag held on both
   # sides) with a same column NULL on both: nothing to compare, so refused
-  first <- sprintf("%s_%s", rep(sp, each = length(same)), cmp[1])
+  first <- sprintf("%s_%s", rep(sp, times = length(same)), cmp[1])
   absent <- sprintf(paste("(a.%s IS NOT NULL AND b.%s IS NOT NULL AND",
                           "a.%s IS NULL AND b.%s IS NULL)::int"),
                     first, first, same_cells, same_cells)
@@ -208,7 +208,10 @@
 #' @return The check row, invisibly, when nothing is refused.
 #' @noRd
 .lnk_tiles_diff_refuse <- function(chk, from, to) {
-  why <- vapply(.lnk_tiles_diff_refusals, sprintf, character(1), from, to)
+  # by literal substitution, not sprintf(): most causes name neither config
+  why <- gsub("%2$s", to, gsub("%1$s", from, .lnk_tiles_diff_refusals,
+                               fixed = TRUE), fixed = TRUE)
+  names(why) <- names(.lnk_tiles_diff_refusals)
   miss <- setdiff(names(why), names(chk))
   if (length(miss) > 0L) {
     stop("the change tiles check lacks ", paste(miss, collapse = ", "),
