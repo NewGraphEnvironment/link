@@ -2029,6 +2029,10 @@ When wiring a new correction CSV or break source, add it alone and compare again
 - Issues and docs write column and table names in full: `linear_feature_id`, not `LFID`.
 - Write "New Graph Environment" or "newgraph", not the acronym; a config is named for what it is (`default`, not `nge`).
 
+### `RUNBOOK.md` ships with the package, so editing it is a release
+
+`RUNBOOK.md` is not in `.Rbuildignore`, so the built package carries it; a PR that edits it is a patch release at the least, never "no release". Check `.Rbuildignore` before writing "no file the package ships changed" in a PR body (#578 said so and was released as 0.106.1).
+
 ### Make a reviewer's copy with `git worktree`, never `cp -r`
 
 Give a `/code-check` reviewer, or any frozen copy, `git worktree add <path> <ref>` of fresh or link, never a `cp -r` of the checkout.

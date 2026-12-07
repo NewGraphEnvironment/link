@@ -32,6 +32,25 @@ A browser map cannot join two tile sources segment by segment, so showing the ch
 The province publish (#577); any change to tiles contract v1; changing what `default` or `default_tuned` read.
 
 
+## Segment identity across the two configs (measured on m4, 2026-12-06)
+
+At link 0.105.0, `default` and `default_tuned` builds of BULK and MORR (`zz480_default`, `zz480_default_tuned`)
+cut identical segments: 71,399 each, 0 mismatches on (blue_line_key, downstream_route_measure,
+watershed_group_code, length within 1 mm). Tokens `cut-full-top-5 acc-v9` on both; `grad-seg` with `q-fwapg`
+against `q-wet-fill`. So the diff layer can join on (blue_line_key, downstream_route_measure); the builder still
+refuses where the sets differ.
+
+## Grayling values on main at 0.106.1 (for the report)
+
+`default_tuned` GR: spawn gradient 0.0249, spawn width min 4, spawn MAD min 0.2, rear gradient 0.0549, rear width
+min 1.5, rear MAD min 0.021. `default` GR the same except rear gradient 0.0349. #583 (backlog move 33) may move
+them; read `log_parameters_habitat_thresholds` of the builds for what was used.
+
+## PR #594 touches PUBLISH
+
+Backlog move 35 (PR #594, PUBLISH's pool on a free port) changes `R/lnk_publish.R` / `data-raw/habitat_publish.R`,
+which Phase 2 also changes for `tiles_diff`. Merge main in before the PR if it lands first.
+
 ## Errors Encountered
 
 | Error | Resolution |
