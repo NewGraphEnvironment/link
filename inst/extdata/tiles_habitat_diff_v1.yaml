@@ -2,7 +2,7 @@
 #
 # One PMTiles file per pair of configs, at
 # <root>/tiles/diff/v1/<to>~<from>.pmtiles, one layer, one feature per segment
-# of the groups both configs hold: the segment's line, cut from its FWA
+# (the two configs must hold the same segments): the segment's line, cut from its FWA
 # feature (R/lnk_segment_lines.R), with its segment columns and, per species
 # modelled in its group under both configs, the columns below named
 # <species>_<column> in lower case (bt_spawning, ch_rearing, ...), each

@@ -1834,8 +1834,8 @@ the tiles test fails until an edit moves to a new version.
   `lnk_tiles_diff_build(from, to)` writes one PMTiles file per pair at
   `tiles/diff/v1/<to>~<from>.pmtiles`, layer `habitat_change`, so a map shows
   what a second config changes with one style rule rather than a join of two
-  tile sources, which a browser map cannot make. Every segment of the groups
-  both configs hold is a feature: per species modelled in its group under
+  tile sources, which a browser map cannot make. Every segment is a feature,
+  so the two configs must hold the same segments: per species modelled in its group under
   both, `<sp>_spawning` and `<sp>_rearing` are 1 (gained under `to`), -1
   (lost) or 0, and `n_gained` / `n_lost` count its cells, so `n_gained +
   n_lost > 0` draws what changed. Both configs' parts load into one scratch

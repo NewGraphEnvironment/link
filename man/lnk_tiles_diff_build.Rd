@@ -45,8 +45,8 @@ and rearing flags of config \code{to} differ from those of config \code{from}: p
 species, \verb{<species>_spawning} and \verb{<species>_rearing} are 1 where \code{to}
 gains the habitat, -1 where it loses it and 0 where the two agree, and
 \code{n_gained} and \code{n_lost} count a segment's gains and losses, so a map draws
-the change with one filter. Every segment of the groups both configs hold
-is a feature. The columns, layer and zooms are link's change tiles
+the change with one filter. Every segment is a feature, so the two configs
+must hold the same segments (export them for the same groups). The columns, layer and zooms are link's change tiles
 contract, \code{inst/extdata/tiles_habitat_diff_v1.yaml}; the file lands at
 \verb{<root>/tiles/diff/v1/<to>~<from>.pmtiles}.
 }

@@ -451,7 +451,7 @@ if ("--tiles" %in% commandArgs(trailingOnly = TRUE)) {
   })
   .lnk_manifest_tiles_set(root, tiles)
 }
-pairs <- split_csv(opt("tiles-diff"))
+pairs <- unique(split_csv(opt("tiles-diff")))
 if (length(pairs) > 0L) {
   # change tiles of <to> against <from>, from the parts in the root (#593)
   cat_built <- lnk_catalog(file.path(root, "manifest.json"))

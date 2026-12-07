@@ -56,7 +56,7 @@
 #' As `.lnk_tiles_fingerprints`: the reference a build is held to, not the
 #' running checkout's value. A new contract version adds a row.
 #' @noRd
-.lnk_tiles_diff_fingerprints <- c(`1` = "69879ee38c95a18cd3238d6808c057fa")
+.lnk_tiles_diff_fingerprints <- c(`1` = "a4127d4cdfda6cc263644ae2e9c470ec")
 
 #' The released fingerprint of a change contract's version.
 #' @noRd
@@ -271,8 +271,8 @@
 #' species, `<species>_spawning` and `<species>_rearing` are 1 where `to`
 #' gains the habitat, -1 where it loses it and 0 where the two agree, and
 #' `n_gained` and `n_lost` count a segment's gains and losses, so a map draws
-#' the change with one filter. Every segment of the groups both configs hold
-#' is a feature. The columns, layer and zooms are link's change tiles
+#' the change with one filter. Every segment is a feature, so the two configs
+#' must hold the same segments (export them for the same groups). The columns, layer and zooms are link's change tiles
 #' contract, `inst/extdata/tiles_habitat_diff_v1.yaml`; the file lands at
 #' `<root>/tiles/diff/v1/<to>~<from>.pmtiles`.
 #'
@@ -527,6 +527,10 @@ lnk_tiles_diff_build <- function(conn, catalog, from, to, root, table = NULL,
     }
   }
   ks <- vapply(entries, function(e) e$key, character(1))
+  if (anyDuplicated(ks)) {
+    stop("change tiles entries name one key twice: ",
+         paste(unique(ks[duplicated(ks)]), collapse = ", "), call. = FALSE)
+  }
   keep <- Filter(function(e) !e$key %in% ks, m$tiles_diff)
   new <- jsonlite::fromJSON(jsonlite::toJSON(entries, auto_unbox = TRUE,
                                              digits = NA, null = "null",

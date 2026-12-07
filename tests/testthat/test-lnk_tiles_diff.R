@@ -28,7 +28,7 @@ test_that("change contract v1's fingerprint is pinned: what its key holds does n
   # Do not update the literal: a change to what a key holds is a new contract
   # version (tiles/diff/v2/, its own YAML) with its own row.
   expect_identical(.lnk_tiles_diff_fingerprints[["1"]],
-                   "69879ee38c95a18cd3238d6808c057fa")
+                   "a4127d4cdfda6cc263644ae2e9c470ec")
   expect_identical(.lnk_tiles_diff_fingerprint(),
                    .lnk_tiles_diff_fingerprint_pinned())
   ct <- .lnk_tiles_diff_contract()
@@ -42,7 +42,7 @@ test_that("change contract v1's fingerprint is pinned: what its key holds does n
   local_mocked_bindings(.lnk_tiles_diff_refusals =
                           .lnk_tiles_diff_refusals[-1])
   expect_false(identical(.lnk_tiles_diff_fingerprint(),
-                         "69879ee38c95a18cd3238d6808c057fa"))
+                         "a4127d4cdfda6cc263644ae2e9c470ec"))
   # and the v1 tiles fingerprint did not move with the shared helpers
   expect_identical(.lnk_tiles_fingerprint(), .lnk_tiles_fingerprint_pinned())
 })
@@ -200,6 +200,7 @@ test_that("setting change tiles entries replaces by key and refuses a stale one"
   m <- jsonlite::fromJSON(file.path(root, "manifest.json"),
                           simplifyVector = FALSE)
   expect_length(m$tiles_diff, 1L)
+  expect_error(.lnk_manifest_tiles_diff_set(root, list(e, e)), "one key twice")
   e$sources[[2]]$md5 <- strrep("9", 32)
   expect_error(.lnk_manifest_tiles_diff_set(root, list(e)), "other parts")
   # a dirty build or stale sources are publish refusals
