@@ -65,21 +65,26 @@ Comparison reference: bcfishpass `v0.7.15-59-g7bafb952`, `model_run_id` 151.
 
 ## The stall
 
-Two `default` builds at once (BABL and MORR, two streams) each sat in fresh's near-river
-walk (`CREATE TEMP TABLE pg_temp.frs_near_river_walk`), CPU-bound with no wait event and no
-blocker, for 3.8 h and 0.75 h before they were ended; MORR's `default_before` build had taken
-255 min the same way. Run one at a time, each took 4 to 5 min
-(`stall_near_river_20261207.txt`, `glog_*_default_branch.log`, `run_serial.log`). Not
-explained here; it is the shape #487 records.
+Two `default` builds at once (BABL and MORR's `default_branch`, two streams) each sat in
+fresh's near-river walk (`CREATE TEMP TABLE pg_temp.frs_near_river_walk`), CPU-bound with no
+wait event and no blocker, for 3.8 h and 0.75 h before they were ended
+(`stall_near_river_20261207.txt`, the `[wsg_stall]` samples in `glog_*_default_branch.log`).
+MORR's `default_before` build had taken 255.3 min, beside BABL's `default_before` and then
+its `bcfishpass` build; its group log was not kept, so where that time went is not recorded.
+Run one at a time, the `default` builds took 4.7 to 5.0 min (MORR) and 5.7 to 5.9 min (BABL)
+(`run_serial.log`). Not explained here; it is the shape #487 records.
 
 ## Files
 
 - `build.sh`, `seed.R`, `run_streams.sh` (two streams; stopped at the stall), `run_serial.sh`
   (the rest, one at a time), `measure.R` (`km_*`, `morr_st_*`, `babl_sk_*`), `compare.R`
-  (`cmp_*`), `known_rows_diff.R` (`REF_PGHOST`, `REF_PGPORT`, `REF_PGUSER` name the reference).
+  (`cmp_*`), `km_tables.R` (`km_bcfp_before_vs_after.csv`, `km_default_arms.csv`), `run_arm.sh`
+  (the BULK and ELKR contain arm), `known_rows_diff.R` (`REF_PGHOST`, `REF_PGPORT`, `REF_PGUSER` name the reference).
   `round_only_matches.R`, `elkr_wct_changed.R`, `babl_sk_outside_babl.R` print the `.txt` of
   the same name.
 - `bundles/`: the measurement arms, each `extends:` a shipped bundle by relative path.
+- `ref_morr_st.csv`: bcfishpass's MORR steelhead rearing per blue line at the reference above,
+  read once by `measure.R` and reused by every MORR measurement.
 - `reach.md`: fresh's files reached from `wsg_run_one.R` at v0.60.1; `vocabulary.txt`: the
   tokens at main and the branch (none moves).
 - Logs: `build_before.log`, `run_streams.log`, `stream_*.log`, `run_serial.log`,

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# run_streams.sh — every build of link#584 after the bcfishpass before-build, in two
+# run_streams.sh — the builds of link#584 after the bcfishpass before-build (stopped at the
+# near-river stall; run_serial.sh ran the rest, run_arm.sh the BULK and ELKR arm), in two
 # streams that never build the same group at once (each run recreates working_<wsg>):
 # stream B builds BABL, stream M the other groups. Each scratch schema is seeded once
 # up front (seed.R), so the streams never seed one schema concurrently.
