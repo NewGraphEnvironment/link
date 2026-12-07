@@ -232,7 +232,7 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 # called the exported frs_habitat_connect() of fresh 0.59.0 (#132).
 # A change to this list is a change to fresh's contract test of these
 # internals too (NewGraphEnvironment/fresh#329), which reads the same list.
-# data-raw/query_habitat_thresholds_mad.R reaches a fifth internal,
+# data-raw/query_habitat_thresholds_mad.R reaches another internal,
 # fresh:::.frs_rule_to_sql, off the run path and outside the namespace walk
 # below, so it is not pinned here.
 .lnk_fresh_required_internal_formals <- function() {

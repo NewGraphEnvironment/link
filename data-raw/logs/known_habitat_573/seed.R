@@ -1,9 +1,10 @@
 #!/usr/bin/env Rscript
 # seed.R — give a scratch persist schema the barrier and override rows of the
 # groups its targets' access walks read (the line rule, R/lnk_wsg_deps.R),
-# copied by SQL from one of this host's persisted builds, so the before and
-# after builds of link#584 read the same downstream rows (data-raw/barriers_seed.R
-# refuses here: the persisted builds predate their bundles' current config_hash).
+# copied by SQL from one of this host's persisted builds, leaving out the schema's
+# own targets, which its builds write (schema_groups.csv records which is which;
+# data-raw/barriers_seed.R refuses here: the persisted builds predate their bundles'
+# current config_hash).
 #
 # Usage: LNK_LOAD=loadall Rscript seed.R <config> <schema> <source_schema> <A,B,...>
 args <- commandArgs(trailingOnly = TRUE)

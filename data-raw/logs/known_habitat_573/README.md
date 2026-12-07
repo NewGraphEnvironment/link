@@ -1,15 +1,15 @@
 # Known habitat in classify and connect, at fresh v0.60.1 (#584: #573, #132)
 
-Built 2026-12-07 into scratch schemas `zz584_*` of a local fwapg (FWA `fwapg_sha` 9d1ed83b;
-bcfishpass primitives `v0.7.15-52-gc9c26cd`, as stamped in each build's `log`). Each scratch
-schema was seeded once with the barrier and override rows of the groups its targets' walks
-read, copied by SQL from this host's persisted `fresh` / `fresh_default` builds (`seed.R`),
-leaving out the schema's own targets, which the build writes. So the rows a group read
-are not the same in every arm: in `zz584_bcfp_before` and `zz584_bcfp_after` BULK was built
-in the schema (at main and at the branch), while `zz584_bcfp_keysabsent`, which built MORR
-and BABL only, held BULK's rows from `fresh`; `zz584_bcfp_arm` was seeded for BULK and ELKR
-(19 groups from `fresh`, MORR among them; the seed line went to the terminal, not
-`build_bcfp_arm.log`). Every comparison below still came out as stated.
+Built 2026-12-07 into scratch schemas `zz584_*` of a local fwapg; every build's stamp
+(link and fresh sha, `fwapg_sha`, the bcfishpass primitives' version) is in `stamps.csv`,
+read from each schema's `log`. Each scratch schema was seeded with the barrier and override
+rows of the groups its targets' walks read, copied by SQL from this host's persisted
+`fresh` / `fresh_default` builds (`seed.R`), leaving out the schema's own targets.
+`schema_groups.csv` lists, per schema, every group holding barrier rows and whether the
+schema built it or `seed.R` copied it. The rows a group read differ between arms: BULK is
+built in `zz584_bcfp_before` and `zz584_bcfp_after` and copied in `zz584_bcfp_keysabsent`
+(61,198 rows against 61,197); MORR is built in `zz584_bcfp_after` and copied in
+`zz584_bcfp_arm`.
 
 | arm | tree | fresh | schema |
 |---|---|---|---|
@@ -31,9 +31,9 @@ Comparison reference: bcfishpass `v0.7.15-59-g7bafb952`, `model_run_id` 151.
   `cmp_negative_control_bcfp_vs_default_MORR.csv`).
 - **No duplicate keys.** Every build at 0.60.1 counts 0 rows sharing fresh 0.60.0's keys,
   and 0 with a NULL in one (`dupkeys.csv`); fresh refuses a duplicate itself, so the builds'
-  completing is the same proof. The 0.58.0 counts failed (no near-river table under
-  `bcfishpass`; the first query grouped near-river by `species_code`, which its key does not
-  hold); `build.sh` was fixed before the 0.60.1 builds.
+  completing is the same proof. The 0.58.0 builds' counts failed and `dupkeys.csv` holds only
+  that (psql's error text was removed from the file); `build.sh` was edited while the builds
+  ran, and the committed copy is the last.
 - **The `bcfishpass` bundle (trigger, `contain_round`)** against before, rearing km only
   (accessible and spawning do not move; `km_bcfp_before_vs_after.csv`):
   BABL CH +15.48, CO +2.58, ST +18.03; MORR ST +5.87; ELKR WCT +1.44; BULK CO +0.15;
@@ -53,9 +53,10 @@ Comparison reference: bcfishpass `v0.7.15-59-g7bafb952`, `model_run_id` 151.
 - **BABL sockeye known spawning under `default`:** the union of known ranges on BABL's lines
   is 100.47 km, of which 2.7 km lies in BABR (the known rows there sum to 2.77 km,
   `babl_sk_outside_babl.txt`). Of the 97.76 km on BABL's segments, `default`
-  credits 96.64 km by exact containment (today), 97.73 km under `contain_round` (the 1.09 km
-  of two segments a sub-metre end left out) and 97.76 km under `overlap` (one straddling
-  segment more) (`babl_sk_default_*.csv`). Nothing is cleared by connectivity or the gate.
+  credits 96.64 km under exact containment (today; 96.43 of it on segments the test matches),
+  97.73 km under `contain_round` (the 1.09 km of two segments a sub-metre end left out) and
+  97.76 km under `overlap` (one straddling segment more) (`babl_sk_default_*.csv`). Every
+  segment exact containment matches is credited.
 - **`default`'s arms against the branch build, spawning km only** (accessible and rearing do
   not move; `km_default_arms.csv`): `contain_round` adds BABL SK 1.09, PK 1.08; MORR CO 2.47,
   SK 0.47. `overlap` adds BABL SK 1.98, PK 1.97, CH 0.89, CO 0.89, ST 0.89; MORR CO 3.07,
@@ -65,23 +66,24 @@ Comparison reference: bcfishpass `v0.7.15-59-g7bafb952`, `model_run_id` 151.
 
 ## The stall
 
-Two `default` builds at once (BABL and MORR's `default_branch`, two streams) each sat in
-fresh's near-river walk (`CREATE TEMP TABLE pg_temp.frs_near_river_walk`), CPU-bound with no
-wait event and no blocker, for 3.8 h and 0.75 h before they were ended
-(`stall_near_river_20261207.txt`, the `[wsg_stall]` samples in `glog_*_default_branch.log`).
-MORR's `default_before` build had taken 255.3 min, beside BABL's `default_before` and then
-its `bcfishpass` build; its group log was not kept, so where that time went is not recorded.
-Run one at a time, the `default` builds took 4.7 to 5.0 min (MORR) and 5.7 to 5.9 min (BABL)
-(`run_serial.log`). Not explained here; it is the shape #487 records.
+At 10:25 UTC two near-river walks (`CREATE TEMP TABLE pg_temp.frs_near_river_walk`), from
+BABL's and MORR's `default_branch` builds, had been active 3.8 h and 0.75 h, CPU-bound with
+no wait event and no blocker; they were ended (`stall_near_river_20261207.txt`, the
+`[wsg_stall]` samples in `glog_*_default_branch.log`). Each build then ran again one at a
+time, the `default` builds in 4.7 to 5.9 min (`run_serial.log`). Not explained here; it is
+the shape #487 records.
 
 ## Files
 
 - `build.sh`, `seed.R`, `run_streams.sh` (two streams; stopped at the stall), `run_serial.sh`
-  (the rest, one at a time), `measure.R` (`km_*`, `morr_st_*`, `babl_sk_*`), `compare.R`
+  (the rest, one at a time), `measure.R` (`km_*`, `morr_st_*`, `babl_sk_*`; its two `not credited` categories were
+  renamed after the run in the script and in `babl_sk_bcfp_*.csv`, values unchanged), `compare.R`
   (`cmp_*`), `km_tables.R` (`km_bcfp_before_vs_after.csv`, `km_default_arms.csv`), `run_arm.sh`
   (the BULK and ELKR contain arm), `known_rows_diff.R` (`REF_PGHOST`, `REF_PGPORT`, `REF_PGUSER` name the reference).
   `round_only_matches.R`, `elkr_wct_changed.R`, `babl_sk_outside_babl.R` print the `.txt` of
   the same name.
+- `stamps.csv`, `schema_groups.csv`: read from the scratch schemas' `log` and `barriers` once
+  the builds were done.
 - `bundles/`: the measurement arms, each `extends:` a shipped bundle by relative path.
 - `ref_morr_st.csv`: bcfishpass's MORR steelhead rearing per blue line at the reference above,
   read once by `measure.R` and reused by every MORR measurement.

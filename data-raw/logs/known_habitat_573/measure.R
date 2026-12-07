@@ -109,8 +109,8 @@ if ("BABL" %in% groups) {
      cov AS (SELECT seg.*, greatest(0, least(seg.upstream_route_measure, u.u) - greatest(seg.downstream_route_measure, u.d)) AS m
              FROM seg JOIN u ON u.blue_line_key = seg.blue_line_key)
      SELECT CASE WHEN m_contain AND credited THEN 'contained, credited'
-                 WHEN m_contain AND access_sk = 0 THEN 'contained, cleared by the gate'
-                 WHEN m_contain THEN 'contained, cleared by connectivity'
+                 WHEN m_contain AND access_sk = 0 THEN 'contained, not credited, SK inaccessible'
+                 WHEN m_contain THEN 'contained, not credited, SK accessible'
                  WHEN m_round THEN 'sub-metre end'
                  WHEN m_overlap THEN 'straddling'
                  ELSE 'under 1 cm of overlap' END AS category,
