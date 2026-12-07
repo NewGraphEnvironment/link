@@ -813,3 +813,15 @@ test_that("known_spawning_connect is refused without a known-habitat file", {
   expect_error(lnk_config(d),
                "known_spawning_connect needs a user_habitat_classification file")
 })
+
+test_that("the bcfishpass bundle takes bcfishpass's join and trigger lists", {
+  cfg <- lnk_config("bcfishpass")
+  expect_identical(cfg$pipeline$habitat_range_mode, "contain_round")
+  expect_identical(cfg$pipeline$known_spawning_connect,
+                   list(species = c("BT", "CH", "CO", "ST", "WCT"),
+                        upstream = "BT"))
+  # default keeps exact containment and no trigger (owner, #584).
+  def <- lnk_config("default")
+  expect_null(def$pipeline$habitat_range_mode)
+  expect_null(def$pipeline$known_spawning_connect)
+})

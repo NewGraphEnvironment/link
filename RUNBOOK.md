@@ -496,6 +496,12 @@ KO's, for four reasons (`data-raw/access_disagree_349.R`, `research/access_colum
 **The gate, `lnk_habitat_gate()`**: where `access_<sp>` = 0, the five flags go FALSE on the
 **persist** per-species tables; rows `user_habitat_classification` marks keep `spawning` /
 `rearing` (known habitat, as `frs_habitat_overlay()` forces it), `accessible` still goes FALSE.
+A segment is matched to a known row as the overlay matched it: same blue line, and the bundle's
+`pipeline: habitat_range_mode` (#573; `contain` when absent: the segment's measures inside the
+row's; `contain_round`: the same on measures rounded to the metre, bcfishpass's join; `overlap`:
+any overlap past 1 cm). The gate holds its own copy of fresh's predicate (`.lnk_range_pred()`,
+held equal to fresh's `.frs_range_pred()` by a test) and reads the mode from the overlay table
+`.lnk_habitat_gate_overlay()` hands every caller (`attr(, "range_mode")`), so no caller passes it.
 It runs in `lnk_pipeline_run()` after the second persist (so mapping codes are built from
 persist after it), in `wsg_recompute_one.R` after `lnk_access(merge = TRUE)`, and in
 `habitat_variants_build.R`'s recompute and variant persists. Counts land on `log` /
@@ -2208,7 +2214,7 @@ next dispatch.**
     mainlines). They then go through the rearing cluster pass like any stream. So a lake's
     hectares and its km follow different tests. RB has `cluster_rearing = FALSE`, so
     its lake km follow none.
-  - **The spawning anchor is fresh's first rear L or W rule** (`.frs_run_connectivity()`).
+  - **The spawning anchor is fresh's first rear L or W rule** (`fresh::frs_habitat_connect()`).
     In the additive branch W comes before L. `lnk_rules_build()` refuses connected rearing,
     and an `area_only` anchor, on a species with `spawn_requires_connected = rearing`.
   - **Reservoirs:** fresh's rule compiler reads `fwa_lakes_poly` + `fwa_manmade_waterbodies_poly`,
@@ -2372,9 +2378,21 @@ next dispatch.**
   with no MAD range. To score a run made with a swapped method table, swap it on the
   same `cfg` object (`cfg$files$parameters_habitat_method$path`) before validating:
   `lnk_pipeline_classify(method_csv =)` is invisible to the validator.
-- **Connectivity reads no size model.** `.frs_run_connectivity` takes no
+- **Connectivity reads no size model.** `fresh::frs_habitat_connect()` takes no
   `params_method`; its one width test (`.frs_connected_waterbody`,
   `spawn_connected_cw_min`) is 0 for SK/KO in every bundle, so it is inert.
+- **Known spawning as a rearing trigger (#132).** `lnk_pipeline_connect()` calls the exported
+  `fresh::frs_habitat_connect()` (fresh 0.59.0; it called the internal `.frs_run_connectivity`
+  before, which is now a wrapper of it). A bundle that sets `pipeline: known_spawning_connect:`
+  (`species:`, and optionally `upstream:`) also passes `<schema>.user_habitat_classification`:
+  a segment it marks as known spawning counts as spawning when a rearing cluster is tested,
+  for the `species:` listed (each needs `cluster_rearing`, or connect stops), in the upstream
+  check only for those under `upstream:` (all of them when it is absent); it never sets
+  `spawning`. Segments match the table's ranges by `habitat_range_mode`. The `bcfishpass`
+  bundle sets it as bcfishpass's rearing models read `streams_habitat_known` (species BT, CH,
+  CO, ST, WCT; upstream BT; `contain_round`). `default` sets neither key: it applies the
+  overlay, which has already written known spawning into `spawning` before connect, and keeps
+  exact containment (owner, #584).
 
 ---
 
