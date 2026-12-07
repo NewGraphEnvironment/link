@@ -1,0 +1,74 @@
+# Known habitat in classify and connect, at fresh v0.60.1 (#584: #573, #132)
+
+Built 2026-12-07 into scratch schemas `zz584_*` of a local fwapg (FWA `fwapg_sha` 9d1ed83b;
+bcfishpass primitives `v0.7.15-52-gc9c26cd`, as stamped in each build's `log`). Every build
+of one bundle read the same downstream barrier and override rows, copied by SQL from this
+host's persisted `fresh` / `fresh_default` builds (`seed.R`).
+
+| arm | tree | fresh | schema |
+|---|---|---|---|
+| before | main `a3e0b879` (0.107.1) | 0.58.0 `6b13be42` | `zz584_bcfp_before`, `zz584_default_before` |
+| keys absent | branch `b81c98c4` (pin, keys, no bundle setting them) | 0.60.1 `6e016767` | `zz584_bcfp_keysabsent`, `zz584_default_branch` |
+| after | branch `426489ee` (the `bcfishpass` bundle sets both keys) | 0.60.1 | `zz584_bcfp_after` |
+| arms | `426489ee`, a bundle under `bundles/` | 0.60.1 | `zz584_default_arm` (one at a time), `zz584_bcfp_arm` |
+
+Comparison reference: bcfishpass `v0.7.15-59-g7bafb952`, `model_run_id` 151.
+
+## Results
+
+- **With neither key set, the pin moves nothing.** At main on 0.58.0 against the branch on
+  0.60.1: MORR and BABL identical in every compared table under both bundles
+  (`cmp_bcfp_before_vs_keysabsent.csv` 22 table-groups, `cmp_default_before_vs_branch.csv`
+  28; `streams`, `streams_access`, `streams_mapping_code`, each `streams_habitat_<sp>`, keyed
+  on line and start measure, geometry by md5). The comparison does see a difference where
+  there is one (`bcfishpass` against `default` on MORR: 9 of 11 tables differ).
+- **No duplicate keys.** Every build at 0.60.1 counts 0 rows sharing fresh 0.60.0's keys,
+  and 0 with a NULL in one (`dupkeys.csv`); fresh refuses a duplicate itself, so the builds'
+  completing is the same proof. The 0.58.0 counts failed (no near-river table under
+  `bcfishpass`; the first query grouped near-river by `species_code`, which its key does not
+  hold); `build.sh` was fixed before the 0.60.1 builds.
+- **The `bcfishpass` bundle (trigger, `contain_round`)** against before, rearing km only
+  (accessible and spawning do not move; `km_bcfp_before_vs_after.csv`):
+  BABL CH +15.48, CO +2.58, ST +18.03; MORR ST +5.87; ELKR WCT +1.44; BULK CO +0.15;
+  ADMS nothing (`cmp_bcfp_before_vs_after.csv`: 10 of 55 table-groups).
+  **Every change is the trigger:** BULK and ELKR built with the trigger on exact containment
+  (`bundles/bcfp_trigger_contain`) equal the after-build (`cmp_bcfp_trigger_contain_vs_after.csv`),
+  and in BABL and MORR no segment of a listed species matches a known spawning range under
+  `contain_round` that exact containment misses. ELKR's 9 changed segments lie on lines
+  holding one known `1` row and no negative row.
+- **MORR steelhead rearing against bcfishpass:** 1,169.4 km before against bcfishpass's
+  1,176.0 (gap −6.6 km; the 2026-04-30 figure was about 50), 1,175.3 after (gap −0.8 km)
+  (`morr_st_bcfp_before.csv`, `morr_st_bcfp_after.csv`). The 17 changed segments are the
+  trigger. The reference's 33 MORR steelhead known rows equal link's copy
+  (`known_rows_morr_st.txt`).
+- **BABL sockeye known spawning under `default`:** the union of known ranges on BABL's lines
+  is 100.47 km, of which 2.7 km lies in BABR. Of the 97.76 km on BABL's segments, `default`
+  credits 96.64 km by exact containment (today), 97.73 km under `contain_round` (the 1.09 km
+  of two segments a sub-metre end left out) and 97.76 km under `overlap` (one straddling
+  segment more) (`babl_sk_default_*.csv`). Nothing is cleared by connectivity or the gate.
+- **`default`'s arms against the branch build, spawning km only** (accessible and rearing do
+  not move; `km_default_arms.csv`): `contain_round` adds BABL SK 1.09, PK 1.08; MORR CO 2.47,
+  SK 0.47. `overlap` adds BABL SK 1.98, PK 1.97, CH 0.89, CO 0.89, ST 0.89; MORR CO 3.07,
+  SK 1.59, PK 0.62. **The trigger arm equals `default`** in MORR and BABL, as predicted: the
+  overlay writes known spawning before connect.
+- **Under `bcfishpass` BABL's sockeye spawning does not move** (the overlay is off there).
+
+## The stall
+
+Two `default` builds at once (BABL and MORR, two streams) each sat in fresh's near-river
+walk (`CREATE TEMP TABLE pg_temp.frs_near_river_walk`), CPU-bound with no wait event and no
+blocker, for 3.8 h and 0.75 h before they were ended; MORR's `default_before` build had taken
+255 min the same way. Run one at a time, each took 4 to 5 min
+(`stall_near_river_20261207.txt`, `glog_*_default_branch.log`, `run_serial.log`). Not
+explained here; it is the shape #487 records.
+
+## Files
+
+- `build.sh`, `seed.R`, `run_streams.sh` (two streams; stopped at the stall), `run_serial.sh`
+  (the rest, one at a time), `measure.R` (`km_*`, `morr_st_*`, `babl_sk_*`), `compare.R`
+  (`cmp_*`), `known_rows_diff.R` (`REF_PGHOST`, `REF_PGPORT`, `REF_PGUSER` name the reference).
+- `bundles/`: the measurement arms, each `extends:` a shipped bundle by relative path.
+- `reach.md`: fresh's files reached from `wsg_run_one.R` at v0.60.1; `vocabulary.txt`: the
+  tokens at main and the branch (none moves).
+- Logs: `build_before.log`, `run_streams.log`, `stream_*.log`, `run_serial.log`,
+  `build_bcfp_arm.log` (blank lines and `drop cascades` / `already exists` notices removed).

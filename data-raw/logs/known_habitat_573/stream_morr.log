@@ -1,0 +1,15 @@
+[build] default_before tree=/Users/airvine/Projects/repo/link-584-main head=a3e0b879 fresh=Version: 0.58.0 start=2026-12-07T05:17:12Z
+[wsg_run_one] MORR statement_timeout=0
+[wsg_run_one] MORR downstream check pass in 1.7 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.5, holders 0.1, fwa_absent 0.0, probe 0.2)
+[wsg_run_one] MORR done in 255.3 min (persist=zz584_default_before)
+[wsg_run_one] MORR kept working_morr (LNK_KEEP_WORKING=1)
+[build] default_before MORR 255 min
+[build] default_before done 2026-12-07T09:32:35Z
+[build] bcfp_keysabsent tree=/Users/airvine/Projects/repo/link-584-keysabsent head=b81c98c4 fresh=Version: 0.60.1 start=2026-12-07T09:32:35Z
+[wsg_run_one] MORR statement_timeout=0
+[wsg_run_one] MORR downstream check pass in 1.5 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.2, holders 0.1, fwa_absent 0.0, probe 0.2)
+[wsg_run_one] MORR done in 6.0 min (persist=zz584_bcfp_keysabsent)
+[wsg_run_one] MORR kept working_morr (LNK_KEEP_WORKING=1)
+[build] bcfp_keysabsent MORR 6 min
+[build] bcfp_keysabsent done 2026-12-07T09:38:39Z
+[build] default_branch tree=/Users/airvine/Projects/repo/link-584-keysabsent head=b81c98c4 fresh=Version: 0.60.1 start=2026-12-07T09:38:39Z

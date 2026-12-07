@@ -53,6 +53,17 @@ The build session stopped on an API error after committing 1b-1d's code and the 
 
 7,907 pass, 11 skip, 1 failure: `test-lnk_wsg_deps.R:33` counts every session's `lnk_deps_%` temp tables, and this move's build streams were seeding (`.lnk_wsg_deps_line()`) at the time. Alone it passes (4 of 4).
 
+## Measured (1d, 1e), 2026-12-07
+
+- **Keys absent:** MORR and BABL at main on 0.58.0 and at `b81c98c4` on 0.60.1 identical under both bundles (22 and 28 table-groups). No build at 0.60.1 holds a duplicate on fresh's keys (`dupkeys.csv`).
+- **`bcfishpass` after:** rearing only, BABL CH +15.48, CO +2.58, ST +18.03; MORR ST +5.87; ELKR WCT +1.44; BULK CO +0.15; ADMS none. All the trigger (BULK and ELKR rebuilt with the trigger on `contain` equal the after-build; BABL and MORR have no rounding-only match for a listed species). MORR ST gap to bcfishpass −6.6 → −0.8 km.
+- **`default` arms (spawning only):** BABL SK credited 96.64 (contain) → 97.73 (contain_round) → 97.76 (overlap) of 97.76 km on BABL's segments (2.7 km of the 100.47 km union lies in BABR). The trigger arm equals `default`.
+- **Stall:** two concurrent `default` builds sat in `frs_near_river_walk` for hours; serially 4 to 5 min each. Builds re-run one at a time (`run_serial.sh`).
+
+## Follow-up issue draft (owed after merge, on the owner's word): `default`'s range rule for known habitat
+
+`default` matches a segment to a known-habitat range by exact containment (#584 kept it, owner at the plan gate). Measured on BABL and MORR (`data-raw/logs/known_habitat_573/`), `contain_round` credits BABL sockeye known spawning 97.73 of 97.76 km (96.64 today) and adds spawning in BABL PK 1.08, MORR CO 2.47, SK 0.47 km; `overlap` credits all of it and adds BABL SK 1.98, PK 1.97, CH/CO/ST 0.89 each, MORR CO 3.07, SK 1.59, PK 0.62 km. Neither moves accessible or rearing km. The decision: whether `default` sets `habitat_range_mode`, and to which value. The trigger (`known_spawning_connect`) changes nothing under `default`, since its overlay writes known spawning before connect.
+
 ## Errors Encountered
 
 | Error | Resolution |
@@ -60,3 +71,5 @@ The build session stopped on an API error after committing 1b-1d's code and the 
 | `default_before` MORR: `LNK_RUN_LABEL accepts only A-Z a-z 0-9 . _ -` (a space in the label, from an invocation that left no header) | Re-run through `run_streams.sh` / `build.sh`, which label `link584-<label>` |
 | Duplicate-key query: `streams_habitat_near_river` absent under `bcfishpass`; `species_code` not a near-river column | `build.sh` checks the table exists and groups near-river on fresh's own key |
 | `measure.R`: `n_segments` read as `integer64` bits | Cast `count(...)::int` |
+| Two concurrent `default` builds stalled in fresh's near-river walk (hours, CPU-bound) | Stopped, backends terminated; the rest built one at a time with a 30 min statement bound (`run_serial.sh`) |
+| `test-lnk_wsg_deps.R:33` failed during the builds (another session's `lnk_deps_%` temp tables) | Passes alone; not a defect of this branch |

@@ -63,3 +63,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1 (1a, 1d-1f), 2026-12-07 — handover session
+
+- Took the branch over from the stopped build session; pushed its commits as they were.
+- 1a: the `default` before-builds, the duplicate-key counts, the pin's reasoning; MORR ST against the reference and its known rows.
+- 1d: keys absent equal main on both bundles. 1e: the `bcfishpass` after-build, the `default` arms, a `bcfishpass` contain arm for BULK and ELKR.
+- A concurrent-build stall in fresh's near-river walk stopped the two-stream run; the rest ran serially.
+- 1f: RUNBOOK §8d, research figures, NEWS, CLAUDE.md status.
+- Commits: 6d5da45c, and the evidence and documentation commit after it.
+- Next: document, lint against main, check, /code-check branch, archive, PR.

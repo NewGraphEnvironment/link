@@ -2738,10 +2738,11 @@ hand: a cloud host installs fresh at prep from the `Remotes:` pin, and a persist
 gets it when the run is launched with `--auto-install` (`worker_prep.sh`'s `install-fresh`
 stage), which re-checks its `RemoteSha` against the dispatcher's.
 
-**fresh's internals are pinned by ordered signature (link#504).** link reaches four
-non-exported fresh functions through `getFromNamespace()`: `.frs_run_connectivity`,
-`.frs_habitat_models`, `.frs_near_river_specs` and `.frs_sql_num`, the last three called
-positionally. `lnk_preflight_fresh()` checks each against
+**fresh's internals are pinned by ordered signature (link#504).** link reaches three
+non-exported fresh functions through `getFromNamespace()`: `.frs_habitat_models`,
+`.frs_near_river_specs` and `.frs_sql_num`, all three called positionally. A fourth,
+`.frs_run_connectivity`, left the list when `lnk_pipeline_connect()` moved to the exported
+`fresh::frs_habitat_connect()` (link#584). `lnk_preflight_fresh()` checks each against
 `.lnk_fresh_required_internal_formals()`: it passes when the declared formals are the
 installed function's leading formals, in order, and any formal after them has a default,
 and reports a mismatch as `mismatched_internal_formals` ("changed internal signatures").
@@ -2752,7 +2753,17 @@ guard (`.lnk_fresh_internal_callsites()`) finds every `getFromNamespace()` call 
 in link's namespace and requires the set to equal the pinned list; it refuses a call
 whose `x` or `ns` is not a literal, and does not see `get(…, envir = asNamespace("fresh"))`
 or `asNamespace("fresh")$x`. fresh's contract test of the same internals is
-NewGraphEnvironment/fresh#329. The pin is fresh v0.58.0 since the link release that closed #564:
+NewGraphEnvironment/fresh#329. The pin is fresh v0.60.1 since the link release that closed #584:
+fresh 0.59.0 added the overlay's `range_mode` and the exported `frs_habitat_connect(known =)`,
+which `habitat_range_mode` and `known_spawning_connect` reach, and 0.60.0 gave the tables
+fresh writes a unique key (`linear_feature_id, id_segment, species_code` on
+`streams_habitat`; that and `measure, threshold, distance_max` on the near-river table),
+refusing a table that already holds a duplicate and a write over ground already held.
+link writes each table once per build into a table emptied first (`overwrite` TRUE, and
+the near-river table dropped before classify), its own persist tables already carry a
+stricter key per group, and builds at main on 0.58.0 and at the pin with no bundle key set
+are identical row for row (`data-raw/logs/known_habitat_573/`). It was v0.58.0 from the
+link release that closed #564:
 `frs_aggregate()` places each point on one segment itself (fresh 0.57.2), so
 `lnk_aggregate()` no longer restricts the walk to its own pick, no persisted output
 moves and no per-crossing row moves (`data-raw/logs/fresh_pin_564/`). That change is
