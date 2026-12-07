@@ -19,3 +19,15 @@
   --pretest-note=...`, log `../link-593-build/run_default.log` (last line `exit=<n>`).
 - Next: when it exits 0, seed the 8 line-rule groups plus LSKE, KLUM, KISP into `zz593_default_tuned` from
   `zz593_default`, then run `default_tuned` (decisions block should read no groups added); meanwhile Phase 2 code.
+
+## Phase 2 code, 2026-12-06
+
+- `inst/extdata/tiles_habitat_diff_v1.yaml`, `R/lnk_tiles_diff.R` (`lnk_tiles_diff_build()`, pinned fingerprint
+  `dcc87462…`), manifest `tiles_diff` list (set, stale, contract, lost/redefined, carry on re-export, unlink),
+  `lnk_catalog()` attribute, `.lnk_publish_refusals()`, `habitat_publish.R` BUILD `--tiles-diff=<to>~<from>` and
+  PUBLISH put/version/delete/read-back; v1 tiles fingerprint unchanged (shared `.lnk_tiles_bands_check()`,
+  `.lnk_tippecanoe_args(name =)`).
+- Tests: `test-lnk_tiles_diff.R` (82 pass, live ones on local fwapg with tippecanoe), PUBLISH stub case in
+  `test-lnk_publish.R` (123 pass); tiles_build 101, scenario_export 225, catalog 23, pretest 152 pass.
+- Gate map rows for the two new files (`none`).
+- Next: RUNBOOK §6d and NEWS; the `default` build is still modelling (prep done 00:17 UTC).

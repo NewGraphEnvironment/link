@@ -61,24 +61,24 @@ Decided in the plan (mechanism, promoted class; one line of why each):
 
 ## Phase 2: the diff layer (code)
 
-- [ ] `inst/extdata/tiles_habitat_diff_v1.yaml`: layer `habitat_diff`, segment columns,
+- [x] `inst/extdata/tiles_habitat_diff_v1.yaml`: layer `habitat_diff`, segment columns,
       compared columns (`spawning`, `rearing`), bands and zooms as v1.
-- [ ] `R/lnk_tiles_diff.R`: `lnk_tiles_diff_build(conn, catalog, from, to, root, ...)`
+- [x] `R/lnk_tiles_diff.R`: `lnk_tiles_diff_build(conn, catalog, from, to, root, ...)`
       (exported, family export) reusing `.lnk_tiles_source_load()` (both configs into one
       scratch table), `.lnk_tiles_pivot_sql()`, `.lnk_segment_lines_sql()`,
       `.lnk_tiles_features_write()`, `.lnk_tippecanoe_version()`; its own pinned fingerprint;
       the refusals above; returns an entry like `lnk_tiles_build()`'s with `from`, `to`.
-- [ ] Manifest: a separate `tiles_diff` list, because every tiles helper keys on one
+- [x] Manifest: a separate `tiles_diff` list, because every tiles helper keys on one
       `e$config` (`.lnk_manifest_tiles_set`, `_stale`, `_lost`, `.lnk_manifest_previous_tiles`).
       New `.lnk_manifest_tiles_diff_set()` and `_stale()` (sources equal both configs' parts);
       the key sits under `tiles/` but outside `tiles/v1/`, so v1's contract check skips it;
       export (`lnk_scenario_export.R` ~:1180, :1196, :1506) drops a diff's file and entry when
       either config is re-exported and carries it otherwise; PUBLISH's lost/redefined
       judgement and `.lnk_publish_refusals()` cover diff entries (dirty build, stale sources).
-- [ ] `lnk_catalog()`: a `tiles_diff` attribute. `habitat_publish.R`: BUILD
+- [x] `lnk_catalog()`: a `tiles_diff` attribute. `habitat_publish.R`: BUILD
       `--tiles-diff=<to>~<from>` (after `--tiles`); PUBLISH puts, versions, lists as named
       (not stale), and reads back the diff entries; `verify_tree()` checks them.
-- [ ] Tests (`test-lnk_tiles_diff.R`, additions to the export/publish tests): SQL and refusals
+- [x] Tests (`test-lnk_tiles_diff.R`, additions to the export/publish tests): SQL and refusals
       on a fixture table, manifest carry/drop/stale, publish stub S3 put and read-back; DB and
       tippecanoe tests skip as `test-lnk_tiles_build.R`'s do.
 - [ ] RUNBOOK §6d ("The tiles"): the diff layer; NEWS under the development heading;

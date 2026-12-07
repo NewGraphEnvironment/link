@@ -1,0 +1,46 @@
+# link's habitat change tiles, contract v1 (link#593).
+#
+# One PMTiles file per pair of configs, at
+# <root>/tiles/diff/v1/<to>~<from>.pmtiles, one layer, one feature per segment
+# of the groups both configs hold: the segment's line, cut from its FWA
+# feature (R/lnk_segment_lines.R), with its segment columns and, per species
+# modelled in its group under both configs, the columns below named
+# <species>_<column> in lower case (bt_spawning, ch_rearing, ...), each
+# 1 (TRUE under <to>, FALSE under <from>: gained), -1 (lost) or 0 (the same).
+# A species not modelled in a segment's group has no value there. n_gained
+# and n_lost count the segment's 1 and -1 cells, so a map draws what changed
+# with one filter (n_gained + n_lost > 0). Every segment is a feature, the
+# unchanged ones included.
+#
+# The two configs must cut the same segments and give them the same access:
+# the builder refuses otherwise, since a change in a flag would then be a
+# change in the network, not in the habitat rules.
+#
+# A change to the layer, the columns, the bands or the zooms is a new
+# contract version and a new key (tiles/diff/v2/), never a change to v1's.
+version: 1
+layer: habitat_change
+segment_cols:
+  - blue_line_key
+  - downstream_route_measure
+  - upstream_route_measure
+  - watershed_group_code
+  - stream_order
+  - edge_type
+compare_cols:
+  - spawning
+  - rearing
+# Read on both sides and refused where it differs; not in the tiles.
+same_cols:
+  - access
+bands:
+  - {order_min: 8, minzoom: 5}
+  - {order_min: 7, minzoom: 6}
+  - {order_min: 6, minzoom: 7}
+  - {order_min: 5, minzoom: 8}
+  - {order_min: 4, minzoom: 9}
+  - {order_min: 3, minzoom: 10}
+  - {order_min: 2, minzoom: 11}
+  - {order_min: 1, minzoom: 12}
+minzoom: 5
+maxzoom: 14

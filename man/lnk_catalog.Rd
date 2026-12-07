@@ -22,10 +22,12 @@ Attributes: \code{manifest} (where it was read), \code{id}, \code{built}, \code{
 \code{datasets} (each dataset's column contract as the export wrote it),
 \code{configs} (per config: the log rows of each build, config hashes, the
 builds' tokens, discharge, bundles), \code{files} (the provenance and
-bundle files) and \code{tiles} (per config, its PMTiles file from
+bundle files), \code{tiles} (per config, its PMTiles file from
 \code{\link[=lnk_tiles_build]{lnk_tiles_build()}}: \code{key}, \code{md5}, \code{bytes}, \code{version_id} once
 published, the md5s of the parts it was built from, and how it was
-built; an empty list in a tree with none).
+built; an empty list in a tree with none) and \code{tiles_diff} (per pair of
+configs, its change tiles from \code{\link[=lnk_tiles_diff_build]{lnk_tiles_diff_build()}}, the same
+fields with \code{from} and \code{to}; an empty list in a tree with none).
 }
 \description{
 The manifest written by \code{\link[=lnk_scenario_export]{lnk_scenario_export()}} is the only index of a
@@ -55,6 +57,7 @@ Other export:
 \code{\link{lnk_downstream_files}()},
 \code{\link{lnk_downstream_load}()},
 \code{\link{lnk_scenario_export}()},
-\code{\link{lnk_tiles_build}()}
+\code{\link{lnk_tiles_build}()},
+\code{\link{lnk_tiles_diff_build}()}
 }
 \concept{export}

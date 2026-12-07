@@ -78,6 +78,7 @@ Other export:
 \code{\link{lnk_db_load}()},
 \code{\link{lnk_downstream_files}()},
 \code{\link{lnk_scenario_export}()},
-\code{\link{lnk_tiles_build}()}
+\code{\link{lnk_tiles_build}()},
+\code{\link{lnk_tiles_diff_build}()}
 }
 \concept{export}

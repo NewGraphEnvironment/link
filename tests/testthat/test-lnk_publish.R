@@ -522,3 +522,60 @@ test_that("PUBLISH will not drop a later contract version's tiles, even past REP
   expect_false(any(stub_log(d)$op %in% c("put-object", "delete-object")))
   expect_true(file.exists(file.path(d, "store", "habitat/fwa/v1", later)))
 })
+
+# ---- Change tiles (link#593) -------------------------------------------------
+
+test_that("PUBLISH puts change tiles, names their version, and refuses to drop them", {
+  publish_script()
+  d <- stub_aws()
+  root <- publish_tree()
+  mp <- file.path(root, "manifest.json")
+  m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
+  key <- "tiles/diff/v1/cfgy~cfgx.pmtiles"
+  dir.create(file.path(root, dirname(key)), recursive = TRUE)
+  writeLines("pmtiles stand-in", file.path(root, key))
+  m$tiles_diff <- list(list(
+    from = "cfgx", to = "cfgy", key = key,
+    bytes = file.size(file.path(root, key)),
+    md5 = unname(tools::md5sum(file.path(root, key))),
+    sources = lapply(m$parts, function(p) list(key = p$key, md5 = p$md5)),
+    build = list(link_dirty = FALSE,
+                 contract_fingerprint = .lnk_tiles_diff_fingerprint())))
+  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  lg <- stub_log(d)
+  puts <- lg[lg$op == "put-object", ]
+  td <- puts[puts$key == paste0("habitat/fwa/v1/", key), ]
+  expect_identical(nrow(td), 1L)
+  expect_identical(td$type, "application/vnd.pmtiles")
+  expect_gt(puts$start[puts$key == "habitat/fwa/v1/manifest.json"], td$end)
+  versions <- jsonlite::fromJSON(file.path(d, "versions.json"))
+  pub <- jsonlite::fromJSON(file.path(d, "store", "habitat/fwa/v1/manifest.json"),
+                            simplifyVector = FALSE)
+  expect_identical(pub$tiles_diff[[1]]$version_id,
+                   versions[[paste0("habitat/fwa/v1/", key)]])
+
+  # unchanged on a second publish: not put again, version from a listing
+  unlink(file.path(d, "log.jsonl"))
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  lg <- stub_log(d)
+  expect_false(any(grepl("^habitat/fwa/v1/tiles/", lg$key[lg$op == "put-object"])))
+  expect_match(r$out, "1 of 1 change tiles unchanged")
+
+  # a root without the live change tiles is refused, then published past REPLACE
+  m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
+  m$tiles_diff <- list()
+  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  unlink(file.path(root, key))
+  r <- run_publish(root)
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "drops its change tiles tiles/diff/v1/cfgy~cfgx.pmtiles")
+  withr::local_envvar(LNK_PUBLISH_REPLACE = "1")
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  expect_false(file.exists(file.path(d, "store", "habitat/fwa/v1", key)))
+})

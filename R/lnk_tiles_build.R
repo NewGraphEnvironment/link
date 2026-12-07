@@ -24,6 +24,14 @@
          paste(bad, collapse = ", "), call. = FALSE)
   }
   .lnk_validate_identifier(y$layer, "tiles layer")
+  .lnk_tiles_bands_check(y)
+  y
+}
+
+#' Refuse a tiles contract whose bands do not run from the highest stream
+#' order down to order 1, each within its zooms.
+#' @noRd
+.lnk_tiles_bands_check <- function(y) {
   order_min <- vapply(y$bands, function(b) as.integer(b$order_min), integer(1))
   minzoom <- vapply(y$bands, function(b) as.integer(b$minzoom), integer(1))
   if (is.unsorted(rev(order_min), strictly = TRUE) ||
@@ -32,7 +40,7 @@
     stop("tiles contract bands must run from the highest stream order down ",
          "to order 1, each within minzoom..maxzoom", call. = FALSE)
   }
-  y
+  invisible(y)
 }
 
 #' Where a config's tiles sit, relative to the export's root.
@@ -318,13 +326,16 @@
 #' tippecanoe writes its own command line into the file's metadata
 #' (`generator_options`), so the names are relative to the directory it runs
 #' in: an absolute path would put the builder's machine in a published file
-#' and make the same input give different bytes.
+#' and make the same input give different bytes. `name` is the file's
+#' description (`-N`); the change tiles pass their own.
 #' @noRd
 .lnk_tippecanoe_args <- function(config, input, output,
-                                 contract = .lnk_tiles_contract()) {
+                                 contract = .lnk_tiles_contract(),
+                                 name = sprintf("link habitat, config %s",
+                                                config)) {
   # warnings stay on (a tile it had to thin), the progress bar off
   c("-o", output, "--force", "--read-parallel", "--no-progress-indicator",
-    "-n", contract$layer, "-N", sprintf("link habitat, config %s", config),
+    "-n", contract$layer, "-N", name,
     "-l", contract$layer,
     "-Z", as.integer(contract$minzoom), "-z", as.integer(contract$maxzoom),
     unlist(contract$tippecanoe), input)
