@@ -79,3 +79,12 @@ groups finished: KISP, KLUM, LSKE re-modelled in 7.2, 4.8 and 5.5 min with nothi
 the database, then `--recompute-only` over all 13 (five line-rule groups recomputed unchecked).
 PUBLISH of `default` therefore needs `LNK_PUBLISH_ALLOW` with that reason (decided: a rebuild
 costs over an hour for a stamp the code does not move). Lesson: write run logs outside the tree.
+
+## Closure mode models the whole closure, so the seed's targets are the closure (2026-12-07)
+
+The plan said `default_tuned`'s run would model BULK and MORR only. `study_area_run.sh --focal`
+models the closure (LSKE, KLUM, KISP, BULK, MORR) whatever the schema holds; `--wsgs=` is for
+`--recompute-only`. A seed with `--targets=BULK,MORR` loaded only BULK's dependencies, so the
+preflight added LNAR, NASR, UNAR (read by KISP) and WORC (read by LSKE). `barriers_seed.R` refuses
+to seed a group the run models. Seeding the 8 line-rule groups with
+`--targets=KISP,KLUM,LSKE,BULK,MORR` left the preflight reading "no groups added".
