@@ -1,0 +1,110 @@
+# Task: Habitat map tiles: default against the tuned config on BULK and MORR, with a diff layer (#593)
+
+The habitat tiles trial (#566) published one layer for BULK and MORR: `default`, from a 2026-11-03 build (link 0.78.2). The owner wants to see on the map what changes when the thresholds tuned against fish observations are used instead (owner, 2026-12-06): "We want layers of default vs tuned so we can see what changes. Either toggle or symbology that shows the diffs."
+
+A browser map cannot join two tile sources segment by segment, so showing the change through symbology alone is hard. A layer that already carries the change per segment makes it one style rule.
+
+## Context
+
+The trial (#566, merged as v0.106.1) published one tiles layer for BULK and MORR: `default`
+from a 2026-11-03 build (link 0.78.2). The owner (2026-12-06) wants to see what changes under
+the tuned thresholds. At the plan gate the owner chose `default_tuned` (not `default_mad`), a
+rebuild of `default` at the same commit (so every difference is the config), and a diff layer.
+On builds at one commit (0.105.0) the two configs cut BULK and MORR into the same 71,399
+segments (same `cut-full-top-5 acc-v9` tokens), so a per-segment join is exact.
+
+## Decided at the gate (owner, 2026-12-06, in the pane, through AskUserQuestion)
+
+- "Tuned" is `default_tuned`: knowledge's tuned thresholds on mean annual discharge (wet's, main
+  stems filled), every group on `mad`.
+- `default` is rebuilt at the same commit and its trial tiles replaced.
+- A diff layer is built: a third PMTiles file, its own contract and key, not a change to v1.
+
+Decided in the plan (mechanism, promoted class; one line of why each):
+- Builds go into scratch schemas `zz593_default` and `zz593_default_tuned`, never the province
+  schemas (`fresh_default` is one 241-group build).
+- `default` is built by `study_area_run.sh` in closure mode (adds the line-rule groups once);
+  `default_tuned`'s schema is seeded from it with `barriers_seed.R` (the #480 path: same
+  `cut`/`acc` tokens), so its run models BULK and MORR only.
+- The pre-run gate is overridden with `--pretest-note` naming this two-group trial in scratch
+  schemas, as #480 did; the province's gate is untouched.
+- Builds run from a clean detached worktree of main (0.106.1), with fresh 0.58.0 from the
+  scratch library (the shared library holds 0.57.1), so they are nameable for PUBLISH.
+- Diff layer content: per species modelled in a segment's group under both configs,
+  `<sp>_spawning` and `<sp>_rearing` as +1 (gained in `default_tuned`), -1 (lost), 0 (same);
+  plus `n_gained` and `n_lost` (cells) so a map can filter "anything changed". Every segment of
+  the two groups is a feature (unchanged ones carry zeros), so the layer stands alone and a map
+  filters on `n_gained + n_lost > 0`. Segment columns as tiles v1. Access is not in it: the two
+  configs share `acc`, so access cannot differ (the builder refuses if it does).
+- The diff's key: `tiles/diff/v1/<to>~<from>.pmtiles` (here `default_tuned~default`); listed in
+  the manifest under its own `tiles_diff` list with both configs' parts as sources, the contract
+  version and fingerprint, and build stamps, mirroring a tiles entry.
+- The builder refuses rather than guess: a segment in one config with no match in the other,
+  segment columns that differ, a species modelled in a group under one config only, or access
+  that differs.
+
+## Phase 1: build both configs (background, parallel with Phase 2)
+
+- [ ] Clean detached worktree of origin/main at 0.106.1 (`~/Projects/repo/link-593-build`).
+- [ ] `study_area_run.sh --config=default --schema=zz593_default --wsgs=BULK,MORR` (closure
+      mode, `--pretest-note`, `R_LIBS` scratch fresh 0.58.0 with `FRESH_GIT_SHA`), decisions
+      block read before spend; record run_uid, group list, minutes.
+- [ ] `barriers_seed.R --from=default:zz593_default --to=default_tuned:zz593_default_tuned
+      --groups=<line-added groups> --targets=BULK,MORR --root=<scratch>`.
+- [ ] `study_area_run.sh --config=default_tuned --schema=zz593_default_tuned --wsgs=BULK,MORR`;
+      decisions block must read "no groups added (held)".
+- [ ] Check: both builds clean (`link_dirty` FALSE), same link sha, BULK and MORR segment sets
+      identical across schemas; record the grayling values `default_tuned` read
+      (`log_parameters_habitat_thresholds`): GR spawn gradient 0.0249, spawn MAD 0.2, rear
+      gradient 0.0549, rear MAD 0.021 at main today (default's GR rear gradient is 0.0349;
+      #583 may move default's).
+
+## Phase 2: the diff layer (code)
+
+- [ ] `inst/extdata/tiles_habitat_diff_v1.yaml`: layer `habitat_diff`, segment columns,
+      compared columns (`spawning`, `rearing`), bands and zooms as v1.
+- [ ] `R/lnk_tiles_diff.R`: `lnk_tiles_diff_build(conn, catalog, from, to, root, ...)`
+      (exported, family export) reusing `.lnk_tiles_source_load()` (both configs into one
+      scratch table), `.lnk_tiles_pivot_sql()`, `.lnk_segment_lines_sql()`,
+      `.lnk_tiles_features_write()`, `.lnk_tippecanoe_version()`; its own pinned fingerprint;
+      the refusals above; returns an entry like `lnk_tiles_build()`'s with `from`, `to`.
+- [ ] Manifest: a separate `tiles_diff` list, because every tiles helper keys on one
+      `e$config` (`.lnk_manifest_tiles_set`, `_stale`, `_lost`, `.lnk_manifest_previous_tiles`).
+      New `.lnk_manifest_tiles_diff_set()` and `_stale()` (sources equal both configs' parts);
+      the key sits under `tiles/` but outside `tiles/v1/`, so v1's contract check skips it;
+      export (`lnk_scenario_export.R` ~:1180, :1196, :1506) drops a diff's file and entry when
+      either config is re-exported and carries it otherwise; PUBLISH's lost/redefined
+      judgement and `.lnk_publish_refusals()` cover diff entries (dirty build, stale sources).
+- [ ] `lnk_catalog()`: a `tiles_diff` attribute. `habitat_publish.R`: BUILD
+      `--tiles-diff=<to>~<from>` (after `--tiles`); PUBLISH puts, versions, lists as named
+      (not stale), and reads back the diff entries; `verify_tree()` checks them.
+- [ ] Tests (`test-lnk_tiles_diff.R`, additions to the export/publish tests): SQL and refusals
+      on a fixture table, manifest carry/drop/stale, publish stub S3 put and read-back; DB and
+      tippecanoe tests skip as `test-lnk_tiles_build.R`'s do.
+- [ ] RUNBOOK §6d ("The tiles"): the diff layer; NEWS under the development heading;
+      `Bump: minor` in the PR body.
+
+## Phase 3: export, tile, publish, read back
+
+- [ ] Seed a root from `s3://fresh-bc/habitat-trial/fwa/v1`; BUILD
+      `--configs=default:zz593_default,default_tuned:zz593_default_tuned --wsgs=BULK,MORR
+      --tiles --tiles-diff=default_tuned~default` from a clean worktree at the branch head.
+- [ ] Read back each tiles file at z14 against its schema's rows, and the diff file against
+      the two schemas' flags (extend `data-raw/logs/tiles_trial_566/check.R` into
+      `data-raw/logs/tiles_tuned_593/`); counts of segments gained and lost per species.
+- [ ] PUBLISH to the trial prefix; md5 of each downloaded file against the manifest; presigned
+      read works, unsigned read gets 403.
+- [ ] Evidence README with the three keys, what each layer is, the grayling values used.
+
+## Validation
+
+- [ ] Tests pass; `devtools::check()`; `lintr` on changed files; `pkgdown::check_pkgdown()`
+- [ ] `/code-check branch` (three-round floor)
+- [ ] PWF checkboxes match landed work; `/planning-archive`; `/gh-pr-push`
+
+## Owed at the end (reported, done after merge)
+
+- [ ] Tell the Wedzin Kwa webmap (infrastructure repository; not edited here) the three keys
+      and what each layer is.
+- [ ] Drop `zz593_*` schemas, the build worktree and the scratch roots on the owner's word.
+- [ ] When the trial ends, delete every object version under `habitat-trial/`.
