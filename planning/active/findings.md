@@ -33,7 +33,30 @@ Backlog move 34 in `planning/backlog.md`. Run `/planning-init <this issue>`: one
 - `data-raw/pretest_inputs.csv` maps fresh's `frs_habitat.R`, `frs_habitat_overlay.R`, `frs_cluster.R` to `segments`, `utils.R` to `any`; `frs_network_segment.R`, `frs_channel_width.R`, `frs_feature_index.R` are `none`, cited at v0.44.0/v0.46.0.
 - `research/dimensions_audit.md` and `research/bcfishpass_comparison.md` cite a ~50 km MORR ST gap from 2026-04-30, not re-measured.
 
+## Handover (2026-12-07)
+
+The build session stopped on an API error after committing 1b-1d's code and the `bcfishpass` before-build; a second session took the branch over, pushed it as it stood, and ran the rest.
+
+## The pin: fresh v0.60.1 (1a)
+
+- **Code read.** Every link call of `fresh::frs_habitat_classify()` (`R/lnk_pipeline_classify.R`, the only one; `habitat_variants_build.R` re-classifies through it) leaves `overwrite` at its default `TRUE`, which deletes the job's rows before writing, and `lnk_pipeline_classify()` drops `<schema>.streams_habitat_near_river` before the call. So no link path writes onto ground a fresh-written table already holds, and none can raise under 0.60.0's keys. `data-raw/compare_adms.R` calls `fresh::frs_habitat()` and is off the run path: named, not fixed.
+- **Persist keys.** link's persist tables carry primary keys on `(id_segment, watershed_group_code)` (`streams_near_river` adds `measure, threshold, distance_max`) and are filled by plain INSERTs from the working tables, so every group already persisted had no duplicate on a key at least as strict as fresh's within a group.
+- **Counts.** `dupkeys.csv`: the count query failed for the `bcfishpass` before-builds (they make no near-river table) and for the `default` before-builds (the query grouped near-river by `species_code`, which fresh's near-river key does not hold: it is `linear_feature_id, id_segment, measure, threshold, distance_max`). Both were fixed in `build.sh`; the 0.60.1 builds carry counts, and a duplicate there would have stopped the build itself, since fresh 0.60.0 refuses one.
+- **Chosen: v0.60.1**, by the move's rule.
+
+## Measured before (1a)
+
+- **MORR steelhead rearing under `bcfishpass` against bcfishpass** (reference `v0.7.15-59-g7bafb952`, `model_run_id` 151): link 1,169.4 km, bcfishpass 1,176.0 km, gap −6.6 km (`morr_st_bcfp_before.csv`). The ~50 km of 2026-04-30 is gone. The reference's 33 MORR steelhead known rows equal link's copy (`known_rows_morr_st.txt`).
+- **BABL sockeye known spawning**: 100.5 km (union of ranges) on BABL's lines.
+
+## Test suite on fresh 0.60.1 (2026-12-07)
+
+7,907 pass, 11 skip, 1 failure: `test-lnk_wsg_deps.R:33` counts every session's `lnk_deps_%` temp tables, and this move's build streams were seeding (`.lnk_wsg_deps_line()`) at the time. Alone it passes (4 of 4).
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| `default_before` MORR: `LNK_RUN_LABEL accepts only A-Z a-z 0-9 . _ -` (a space in the label, from an invocation that left no header) | Re-run through `run_streams.sh` / `build.sh`, which label `link584-<label>` |
+| Duplicate-key query: `streams_habitat_near_river` absent under `bcfishpass`; `species_code` not a near-river column | `build.sh` checks the table exists and groups near-river on fresh's own key |
+| `measure.R`: `n_segments` read as `integer64` bits | Cast `count(...)::int` |

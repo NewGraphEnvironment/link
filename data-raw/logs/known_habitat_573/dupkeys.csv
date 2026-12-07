@@ -1,0 +1,25 @@
+label,wsg,habitat_dup_fresh_key,habitat_null_key,habitat_dup_persist_key,near_river_dup_fresh_key,near_river_null_key
+ERROR:  relation "working_bulk.streams_habitat_near_river" does not exist
+LINE 6:       (SELECT count(*) FROM (SELECT 1 FROM working_bulk.stre...
+                                                   ^
+bcfp_before,BULK,dupkey query failed
+ERROR:  relation "working_morr.streams_habitat_near_river" does not exist
+LINE 6:       (SELECT count(*) FROM (SELECT 1 FROM working_morr.stre...
+                                                   ^
+bcfp_before,MORR,dupkey query failed
+ERROR:  relation "working_adms.streams_habitat_near_river" does not exist
+LINE 6:       (SELECT count(*) FROM (SELECT 1 FROM working_adms.stre...
+                                                   ^
+bcfp_before,ADMS,dupkey query failed
+ERROR:  relation "working_babl.streams_habitat_near_river" does not exist
+LINE 6:       (SELECT count(*) FROM (SELECT 1 FROM working_babl.stre...
+                                                   ^
+bcfp_before,BABL,dupkey query failed
+ERROR:  relation "working_elkr.streams_habitat_near_river" does not exist
+LINE 6:       (SELECT count(*) FROM (SELECT 1 FROM working_elkr.stre...
+                                                   ^
+bcfp_before,ELKR,dupkey query failed
+ERROR:  column "species_code" does not exist
+LINE 6: ...ear_river GROUP BY linear_feature_id, id_segment, species_co...
+                                                             ^
+default_before,BABL,dupkey query failed
