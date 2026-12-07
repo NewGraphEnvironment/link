@@ -81,8 +81,8 @@ Decided in the plan (mechanism, promoted class; one line of why each):
 - [x] Tests (`test-lnk_tiles_diff.R`, additions to the export/publish tests): SQL and refusals
       on a fixture table, manifest carry/drop/stale, publish stub S3 put and read-back; DB and
       tippecanoe tests skip as `test-lnk_tiles_build.R`'s do.
-- [ ] RUNBOOK §6d ("The tiles"): the diff layer; NEWS under the development heading;
-      `Bump: minor` in the PR body.
+- [x] RUNBOOK §6d ("The tiles"): the diff layer. NEWS is written at the release by /gh-pr-merge in this repo
+      (no development heading); `Bump: minor` in the PR body.
 
 ## Phase 3: export, tile, publish, read back
 
