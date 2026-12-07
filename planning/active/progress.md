@@ -54,3 +54,10 @@
 - Inside-a-fix found, so the loop ends only on an enumeration. Next: round 3, asking for the mechanism.
 - Build: `default` into `zz593_default` running since 00:26 UTC (`../link-593-build/run_default2.log`); #584's
   session holds off BULK and MORR until told both runs are past them.
+- Round 3 (00:42): named the mechanism (one fact in two hand-kept forms, the guard comparing only what both hold)
+  and enumerated its reach; 2 findings (a repeated `--tiles-diff` key, contract wording on "groups both configs
+  hold"), fixed in `a1d24c58`, fingerprint re-pinned `a4127d4c…`.
+- Round 4 (00:51): no code defect; round 3's enumeration re-walked at HEAD, every row holds; 16 key/name merges
+  walked, all hold. One RUNBOOK sentence (tokens alone do not make two builds pass) fixed.
+- Verdict deferred: Phase 3 adds evidence and status text outside `planning/`, so a closing round 5 reviews those
+  and this fix, then `review_verdict.sh` records `enumeration`, 5 rounds, inside-a-fix yes.

@@ -1844,8 +1844,9 @@ the tiles test fails until an edit moves to a new version.
   config only, segment columns that differ, a species modelled in a group
   under one config only, access that differs, or no access to compare (a
   tree exported before #423): a change in a flag would then be a change in
-  the network, not in the habitat rules, and two configs with the same `cut`
-  and `acc` tokens pass. The causes are part of the fingerprint, so dropping
+  the network, not in the habitat rules. Two builds pass when they share the
+  `cut` and `acc` tokens and were made at one commit from the same inputs
+  for the same groups (the tokens do not name data vintage). The causes are part of the fingerprint, so dropping
   one is a new contract version. Its own contract
   (`inst/extdata/tiles_habitat_diff_v1.yaml`) and fingerprint
   (`.lnk_tiles_diff_fingerprints`), the same rules as the tiles'. The
