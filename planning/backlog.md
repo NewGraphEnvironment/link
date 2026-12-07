@@ -129,7 +129,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | done: https://github.com/NewGraphEnvironment/link/pull/586 | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
 | - [x] 33 | #583 | 43: grayling's and chinook's `default` thresholds from the evidence (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/595 | E | — | opus |
 | - [ ] 34 | #584 | 44: known habitat in classify and connect, at a new fresh pin (2 issues) | open | E | 33 | opus |
-| - [ ] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | open | J | — | opus |
+| - [x] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/594 | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
 | - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34 | opus |
@@ -867,7 +867,7 @@ can move output.
 
 ### 45. The publish test's flake
 
-- [ ] Carried by move 35, #585
+- [x] Carried by move 35, #585 (merged in https://github.com/NewGraphEnvironment/link/pull/594)
 
 **Touches:** `tests/testthat/test-lnk_publish.R`, `tests/testthat/fixtures/publish_488/aws`
 
@@ -878,7 +878,7 @@ itself is a defect, said so before it is fixed. No gate.
 
 ### 46. `research/species_presence.md` under the limit
 
-- [ ] Carried by move 35, #585
+- [x] Carried by move 35, #585 (merged in https://github.com/NewGraphEnvironment/link/pull/594)
 
 **Touches:** `research/species_presence.md`, `research/README.md`, `data-raw/wsg_species_presence_map.R`, `data-raw/logs/presence_range_515/README.md` (and the repo's CLAUDE.md status blocks, in words as most batches leave that file off this line)
 

@@ -174,6 +174,85 @@ test_that("a listing reads every row, and an empty one is empty", {
   expect_identical(unname(e), unname(tools::md5sum(file.path(d, "store", c("p/q/one", "p/two")))))
 })
 
+# A process listening on 127.0.0.1 alone (as Ollama does on 11434), on a port
+# the OS picks; its port is returned and it is killed when `env` ends.
+local_loopback_listener <- function(env = parent.frame()) {
+  skip_if(!nzchar(Sys.which("python3")), "python3 not on PATH")
+  d <- withr::local_tempdir(.local_envir = env)
+  py <- file.path(d, "listen.py")
+  writeLines(c(
+    "import socket, sys, time",
+    "s = socket.socket()",
+    "s.bind(('127.0.0.1', 0))",
+    "s.listen(8)",
+    "open(sys.argv[1] + '.tmp', 'w').write(str(s.getsockname()[1]))",
+    "import os; os.replace(sys.argv[1] + '.tmp', sys.argv[1])",
+    "time.sleep(120)"), py)
+  pf <- file.path(d, "port")
+  pid_f <- file.path(d, "pid")
+  system2("sh", c("-c", shQuote(sprintf("python3 %s %s & echo $! > %s",
+                                        shQuote(py), shQuote(pf), shQuote(pid_f)))),
+          wait = TRUE)
+  withr::defer(tools::pskill(as.integer(readLines(pid_f))), envir = env)
+  for (i in 1:100) if (!file.exists(pf)) Sys.sleep(0.05)
+  expect_true(file.exists(pf))
+  as.integer(readLines(pf, warn = FALSE))
+}
+
+# A port this session can bind, held until `env` ends, as another pool's
+# master would hold it.
+local_held_port <- function(env = parent.frame()) {
+  for (p in 11000L + sample.int(1000L, 50L) - 1L) {
+    s <- tryCatch(serverSocket(p), error = function(e) NULL)
+    if (!is.null(s)) {
+      withr::defer(close(s), envir = env)
+      return(p)
+    }
+  }
+  skip("no port to hold")
+}
+
+test_that("the pool's port is one no other listener holds (link#575)", {
+  lo <- local_loopback_listener()
+  held <- local_held_port()
+  # a port that binds and refuses a localhost connection now, checked here
+  # rather than assumed (another listener may sit in the range)
+  open_now <- function(p) {
+    s <- tryCatch(serverSocket(p), error = function(e) NULL)
+    if (is.null(s)) return(FALSE)
+    close(s)
+    con <- tryCatch(suppressWarnings(socketConnection(
+      "localhost", p, open = "r+b", timeout = 2)), error = function(e) NULL)
+    if (is.null(con)) return(TRUE)
+    close(con)
+    FALSE
+  }
+  cand <- setdiff(11000L + sample.int(1000L, 50L) - 1L, c(lo, held))
+  free <- Filter(open_now, cand)[1]
+  if (is.na(free)) skip("no free port in the range to test with")
+  expect_identical(.lnk_free_port(c(lo, held, free)), free)
+  expect_error(.lnk_free_port(c(lo, held)), "no free port for the aws pool among 2 tried")
+})
+
+test_that("the pool starts where parallel's own port is taken by a loopback listener (link#575)", {
+  d <- stub_aws()
+  lo <- local_loopback_listener()
+  # parallel's default port is the one taken; a pool on it would stall
+  # setup_timeout and then fail with "workers failed to connect" on macOS,
+  # and fail its bind at once on Linux
+  opts <- utils::getFromNamespace("defaultClusterOptions", "parallel")
+  old <- mget(c("port", "setup_timeout"), envir = opts)
+  withr::defer(list2env(old, envir = opts))
+  list2env(list(port = lo, setup_timeout = 10), envir = opts)
+  f <- file.path(d, "x.txt")
+  writeLines("x", f)
+  calls <- lapply(sprintf("k/%02d", 1:4), function(k) {
+    .lnk_publish_put_call("b", k, f, "text/plain", unname(tools::md5sum(f)))
+  })
+  expect_length(.lnk_publish_run(calls, jobs = 2L), 4L)
+  expect_identical(nrow(stub_log(d)), 4L)
+})
+
 # ---- PUBLISH end to end, on the stub (link#488) ------------------------------
 
 publish_script <- function() {
@@ -255,7 +334,8 @@ test_that("a second PUBLISH skips unchanged per-group parts and names their vers
   publish_script()
   d <- stub_aws()
   root <- publish_tree()
-  expect_equal(run_publish(root)$status, 0L)
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
   v1 <- jsonlite::fromJSON(file.path(d, "versions.json"))
   unlink(file.path(d, "log.jsonl"))
   r <- run_publish(root)
@@ -275,7 +355,7 @@ test_that("a failed part put stops PUBLISH before the manifest", {
   d <- stub_aws()
   withr::local_envvar(STUB_FAIL_KEY = "species=SK")
   r <- run_publish(publish_tree())
-  expect_false(r$status == 0L)
+  expect_false(r$status == 0L, info = r$out)
   expect_match(r$out, "put habitat/fwa/v1/segment/config=cfgx/species=SK/part-100.parquet")
   lg <- stub_log(d)
   expect_false("habitat/fwa/v1/manifest.json" %in% lg$key[lg$op == "put-object"])
@@ -287,7 +367,7 @@ test_that("a put answered with no VersionId stops PUBLISH before the manifest", 
   d <- stub_aws()
   withr::local_envvar(STUB_NONE_KEY = "watershed_group_code=G2")
   r <- run_publish(publish_tree())
-  expect_false(r$status == 0L)
+  expect_false(r$status == 0L, info = r$out)
   expect_match(r$out, "G2/part.parquet has no VersionId")
   expect_false(file.exists(file.path(d, "store", "habitat/fwa/v1/manifest.json")))
 })
@@ -383,7 +463,8 @@ test_that("PUBLISH refuses a root that would drop a config's live tiles", {
   publish_script()
   d <- stub_aws()
   root <- publish_tree_tiles()
-  expect_equal(run_publish(root)$status, 0L)
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
   mp <- file.path(root, "manifest.json")
   m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
   m$tiles <- list()
@@ -391,7 +472,7 @@ test_that("PUBLISH refuses a root that would drop a config's live tiles", {
                        null = "null", na = "null")
   unlink(file.path(d, "log.jsonl"))
   r <- run_publish(root)
-  expect_false(r$status == 0L)
+  expect_false(r$status == 0L, info = r$out)
   expect_match(r$out, "config 'cfgx' drops its tiles")
   expect_match(r$out, "build them: BUILD --configs naming 'cfgx', with --tiles")
   expect_no_match(r$out, "Seed the root")
@@ -402,7 +483,8 @@ test_that("PUBLISH refuses to fill a published tiles key under another contract"
   publish_script()
   d <- stub_aws()
   root <- publish_tree_tiles()
-  expect_equal(run_publish(root)$status, 0L)
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
   mp <- file.path(root, "manifest.json")
   m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
   m$tiles[[1]]$build$contract_fingerprint <- strrep("a", 32)
@@ -410,7 +492,7 @@ test_that("PUBLISH refuses to fill a published tiles key under another contract"
                        null = "null", na = "null")
   unlink(file.path(d, "log.jsonl"))
   r <- run_publish(root)
-  expect_false(r$status == 0L)
+  expect_false(r$status == 0L, info = r$out)
   expect_match(r$out, "would be filled under another tiles contract")
   expect_false(any(stub_log(d)$op == "put-object"))
 })
@@ -427,14 +509,15 @@ test_that("PUBLISH will not drop a later contract version's tiles, even past REP
   m$tiles[[1]]$key <- later
   jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
                        null = "null", na = "null")
-  expect_equal(run_publish(root)$status, 0L)
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
   m$tiles <- list()
   jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
                        null = "null", na = "null")
   unlink(file.path(d, "log.jsonl"))
   withr::local_envvar(LNK_PUBLISH_REPLACE = "1")
   r <- run_publish(root)
-  expect_false(r$status == 0L)
+  expect_false(r$status == 0L, info = r$out)
   expect_match(r$out, "drop tiles a newer link published")
   expect_false(any(stub_log(d)$op %in% c("put-object", "delete-object")))
   expect_true(file.exists(file.path(d, "store", "habitat/fwa/v1", later)))

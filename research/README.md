@@ -48,7 +48,7 @@ renamed.
 | [`habitat_rearing_km.md`](habitat_rearing_km.md) | Lake and wetland rearing connected to spawning, lake connection lines, and what `rearing_km` means |
 | [`habitat_validation.md`](habitat_validation.md) | Scoring a run against fish observations (`lnk_habitat_validate()`): capture, cost, miss reasons, absences; `default` vs `bcfishpass` baseline |
 | [`species_pooling.md`](species_pooling.md) | Which observation species count as evidence for which model species, by region: the state of knowledge behind `species_pooling.csv` |
-| [`species_presence.md`](species_presence.md) | Which groups each species is modelled in: what a presence cell decides, the rule it is checked by (one record since 1950, releases and exclusions out, pooling applied), the 351 flags and their patterns, the codes the pipeline drops, and the review tracker (#402) |
+| [`species_presence.md`](species_presence.md) | Which groups each species is modelled in: what a presence cell decides, the rule it is checked by (one record since 1950, releases and exclusions out, pooling applied), the first run's 351 flags, the codes the check does not count, the measures each record gets, the decisions in force (record rules; cells added, removed and kept; eleven waiting on the literature, #590), the review tracker (#402), and the lift thresholds |
 
 ## Runs, scope and infrastructure
 
