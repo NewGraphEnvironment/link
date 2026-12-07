@@ -232,7 +232,7 @@ lnk_habitat_gate <- function(conn, aoi, table_habitat, table_access,
 #' fresh's `.frs_range_pred()` (fresh 0.59.0, `R/utils.R`), text for text,
 #' the three spaces before `<=` in `contain` included: the gate must keep
 #' exactly the flags the overlay set. Kept here rather than called from
-#' fresh at run time, which would pin a fifth fresh internal for one
+#' fresh at run time, which would pin a fourth fresh internal for one
 #' `sprintf()`; `test-lnk_habitat_gate.R` holds the two equal for every mode.
 #' @noRd
 .lnk_range_pred <- function(mode = .lnk_range_modes(), seg = "s", src = "k") {

@@ -27,7 +27,8 @@ Comparison reference: bcfishpass `v0.7.15-59-g7bafb952`, `model_run_id` 151.
   (`cmp_bcfp_before_vs_keysabsent.csv` 22 table-groups, `cmp_default_before_vs_branch.csv`
   28; `streams`, `streams_access`, `streams_mapping_code`, each `streams_habitat_<sp>`, keyed
   on line and start measure, geometry by md5). The comparison does see a difference where
-  there is one (`bcfishpass` against `default` on MORR: 9 of 11 tables differ).
+  there is one (`bcfishpass` against `default` on MORR: 9 of 11 tables differ,
+  `cmp_negative_control_bcfp_vs_default_MORR.csv`).
 - **No duplicate keys.** Every build at 0.60.1 counts 0 rows sharing fresh 0.60.0's keys,
   and 0 with a NULL in one (`dupkeys.csv`); fresh refuses a duplicate itself, so the builds'
   completing is the same proof. The 0.58.0 counts failed (no near-river table under
@@ -39,16 +40,19 @@ Comparison reference: bcfishpass `v0.7.15-59-g7bafb952`, `model_run_id` 151.
   ADMS nothing (`cmp_bcfp_before_vs_after.csv`: 10 of 55 table-groups).
   **Every change is the trigger:** BULK and ELKR built with the trigger on exact containment
   (`bundles/bcfp_trigger_contain`) equal the after-build (`cmp_bcfp_trigger_contain_vs_after.csv`),
-  and in BABL and MORR no segment of a listed species matches a known spawning range under
-  `contain_round` that exact containment misses. ELKR's 9 changed segments lie on lines
-  holding one known `1` row and no negative row.
+  and in BABL (CH, CO, ST) and MORR (CH, ST) no segment matches a known spawning range under
+  `contain_round` that exact containment misses; MORR coho has 11 such segments and does
+  not move in the after-build (`round_only_matches.txt`, on the after-build's segments).
+  ELKR's 9 changed segments lie on lines holding one known WCT row each, a `1`, and no
+  negative row (`elkr_wct_changed.txt`).
 - **MORR steelhead rearing against bcfishpass:** 1,169.4 km before against bcfishpass's
   1,176.0 (gap −6.6 km; the 2026-04-30 figure was about 50), 1,175.3 after (gap −0.8 km)
   (`morr_st_bcfp_before.csv`, `morr_st_bcfp_after.csv`). The 17 changed segments are the
   trigger. The reference's 33 MORR steelhead known rows equal link's copy
   (`known_rows_morr_st.txt`).
 - **BABL sockeye known spawning under `default`:** the union of known ranges on BABL's lines
-  is 100.47 km, of which 2.7 km lies in BABR. Of the 97.76 km on BABL's segments, `default`
+  is 100.47 km, of which 2.7 km lies in BABR (the known rows there sum to 2.77 km,
+  `babl_sk_outside_babl.txt`). Of the 97.76 km on BABL's segments, `default`
   credits 96.64 km by exact containment (today), 97.73 km under `contain_round` (the 1.09 km
   of two segments a sub-metre end left out) and 97.76 km under `overlap` (one straddling
   segment more) (`babl_sk_default_*.csv`). Nothing is cleared by connectivity or the gate.
@@ -73,6 +77,8 @@ explained here; it is the shape #487 records.
 - `build.sh`, `seed.R`, `run_streams.sh` (two streams; stopped at the stall), `run_serial.sh`
   (the rest, one at a time), `measure.R` (`km_*`, `morr_st_*`, `babl_sk_*`), `compare.R`
   (`cmp_*`), `known_rows_diff.R` (`REF_PGHOST`, `REF_PGPORT`, `REF_PGUSER` name the reference).
+  `round_only_matches.R`, `elkr_wct_changed.R`, `babl_sk_outside_babl.R` print the `.txt` of
+  the same name.
 - `bundles/`: the measurement arms, each `extends:` a shipped bundle by relative path.
 - `reach.md`: fresh's files reached from `wsg_run_one.R` at v0.60.1; `vocabulary.txt`: the
   tokens at main and the branch (none moves).

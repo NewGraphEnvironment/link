@@ -2757,7 +2757,8 @@ NewGraphEnvironment/fresh#329. The pin is fresh v0.60.1 since the link release t
 fresh 0.59.0 added the overlay's `range_mode` and the exported `frs_habitat_connect(known =)`,
 which `habitat_range_mode` and `known_spawning_connect` reach, and 0.60.0 gave the tables
 fresh writes a unique key (`linear_feature_id, id_segment, species_code` on
-`streams_habitat`; that and `measure, threshold, distance_max` on the near-river table),
+`streams_habitat`; `linear_feature_id, id_segment, measure, threshold, distance_max` on the
+near-river table, which holds no `species_code`),
 refusing a table that already holds a duplicate and a write over ground already held.
 link writes each table once per build into a table emptied first (`overwrite` TRUE, and
 the near-river table dropped before classify), its own persist tables already carry a
