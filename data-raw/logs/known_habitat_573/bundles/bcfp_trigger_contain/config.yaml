@@ -1,0 +1,7 @@
+# link#584 measurement arm: the bcfishpass bundle's trigger on exact
+# containment, to tell the trigger from the range rule.
+name: bcfp_trigger_contain
+extends: ../../../../../inst/extdata/configs/bcfishpass
+pipeline:
+  schema: zz584_bcfp_arm
+  habitat_range_mode: contain

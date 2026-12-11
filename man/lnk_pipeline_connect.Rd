@@ -27,8 +27,9 @@ already AOI-scoped).}
 \item{loaded}{Named list of tibbles from \code{\link[=lnk_load_overrides]{lnk_load_overrides()}}.
 Carries \code{parameters_fresh} and \code{wsg_species_presence}.}
 
-\item{schema}{Character. Working schema name (kept for signature
-consistency; connectivity reads \code{fresh.streams_habitat} directly).}
+\item{schema}{Character. Working schema name: connectivity reads
+\verb{<schema>.streams} and \verb{<schema>.user_habitat_classification}, and
+updates \verb{<schema>.streams_habitat}.}
 
 \item{species}{Character vector. Species to run connectivity for.
 Default derives the same way as \code{\link[=lnk_pipeline_classify]{lnk_pipeline_classify()}}.}
@@ -60,14 +61,23 @@ parameters
 rearing lakes)
 }
 
-Mutates \code{fresh.streams_habitat} in place, adjusting \code{spawning} /
+Mutates \verb{<schema>.streams_habitat} in place, adjusting \code{spawning} /
 \code{rearing} booleans per species based on connectivity.
 
-\code{lnk_pipeline_connect} is a thin wrapper over fresh's internal
-\code{.frs_run_connectivity} orchestrator. Accessing fresh internals is
-an acknowledged fragility — a fresh issue will be filed to export a
-stable API for this composition. The wrapper isolates link from the
-internal name, so future renames in fresh affect one file here.
+Calls \code{\link[fresh:frs_habitat_connect]{fresh::frs_habitat_connect()}}, the step \code{\link[fresh:frs_habitat]{fresh::frs_habitat()}}
+runs. A bundle that sets \verb{pipeline: known_spawning_connect:} also hands
+it the bundle's known habitat (\verb{<schema>.user_habitat_classification},
+written by \code{\link[=lnk_pipeline_prepare]{lnk_pipeline_prepare()}}): a segment the table marks as known
+spawning then counts as spawning when a rearing cluster is tested, for
+the species the key lists under \verb{species:} (each must have
+\code{cluster_rearing} in \code{loaded$parameters_fresh}), in the upstream check
+for those under \verb{upstream:} (all of them when it is absent). Known
+spawning never sets \code{spawning} here. Segments are matched to the
+table's ranges by \verb{pipeline: habitat_range_mode:} (\code{contain} when
+absent). Under a bundle that applies the overlay
+(\code{apply_habitat_overlay}), \code{\link[=lnk_pipeline_classify]{lnk_pipeline_classify()}} has already written
+known spawning into \code{spawning} by the same range rule, so the trigger
+adds nothing there.
 }
 \examples{
 \dontrun{

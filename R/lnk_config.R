@@ -49,14 +49,24 @@
 #'     (`apply_habitat_overlay`, `break_order`, `observation_breaks`,
 #'     `observation_upstream`, `observation_record_date`, `cluster`,
 #'     `spawn_connected`,
-#'     `discharge_fill`, `discharge_source`, `gradient`). A
+#'     `discharge_fill`, `discharge_source`, `gradient`,
+#'     `habitat_range_mode`, `known_spawning_connect`). A
 #'     `discharge_source` other than `fwapg` or `wet`, an
 #'     `observation_breaks` other than `all` or `top_per_species`, an
 #'     `observation_upstream` other than `province` or `group_gated`, an
 #'     `observation_record_date` other than `any` or `lift_floor`, or a
 #'     `gradient` map whose `source` is not `segment` or `parent` (or with
 #'     an unknown key, or for `parent` without `minimal_config` and
-#'     `schema_full`), is an error at load.
+#'     `schema_full`), is an error at load. So is a `habitat_range_mode`
+#'     other than `contain`, `contain_round` or `overlap` (how a segment is
+#'     matched to a range of the known-habitat table, in the overlay, the
+#'     habitat gate and the connectivity step; absent means `contain`), and
+#'     a `known_spawning_connect` that is not a map of `species:` (the
+#'     species whose rearing cluster takes known spawning as a trigger) and
+#'     an optional `upstream:` (those of them whose upstream check takes
+#'     it; absent means all of them), each a list of distinct upper-case species
+#'     codes with `upstream:` within `species:`, or that a bundle declaring
+#'     no `user_habitat_classification` file sets.
 #'   - `provenance` — named list of per-file provenance metadata,
 #'     keyed by file path relative to `dir`. Drift detection against
 #'     these checksums lives in [lnk_config_verify()].
@@ -123,6 +133,14 @@ lnk_config <- function(name_or_path) {
   }
 
   files <- .lnk_config_resolve_files(manifest$files, dir)
+  # The trigger reads the bundle's known table, so a bundle without one
+  # cannot ask for it (the pipeline check below never sees `files`).
+  if (!is.null(manifest$pipeline[["known_spawning_connect"]]) &&
+      is.null(files[["user_habitat_classification"]])) {
+    stop("config '", manifest$name, "': pipeline: known_spawning_connect ",
+         "needs a user_habitat_classification file, and the bundle declares ",
+         "none", call. = FALSE)
+  }
   rules_species <- names(.lnk_yaml_read(rules_path))
   modelled <- .lnk_species_modelled(files$species_modelled$path, rules_species)
 
@@ -439,12 +457,79 @@ print.lnk_config <- function(x, ...) {
   if (!is.null(pipeline[["gradient"]])) {
     .lnk_gradient_check(pipeline[["gradient"]], paste0("config '", name, "'"))
   }
+  if (!is.null(pipeline[["habitat_range_mode"]])) {
+    .lnk_range_mode_check(pipeline[["habitat_range_mode"]],
+                          paste0("config '", name, "'"))
+  }
+  if (!is.null(pipeline[["known_spawning_connect"]])) {
+    pipeline[["known_spawning_connect"]] <- .lnk_known_spawning_connect_check(
+      pipeline[["known_spawning_connect"]], paste0("config '", name, "'"))
+  }
   v <- pipeline$cabd_additions_barriers
   if (!is.null(v) && !(is.logical(v) && length(v) == 1L && !is.na(v))) {
     stop("config '", name, "': pipeline: cabd_additions_barriers must be ",
          "true or false", call. = FALSE)
   }
   pipeline
+}
+
+# How a segment is matched to a known-habitat range (#573): fresh's three
+# modes (frs_habitat_overlay(range_mode), fresh 0.59.0). One key serves the
+# overlay, the habitat gate and the connectivity step's known spawning, which
+# fresh reads with the same test.
+.lnk_range_modes <- function() c("contain", "contain_round", "overlap")
+
+.lnk_range_mode_check <- function(x, where) {
+  if (!is.character(x) || length(x) != 1L || !x %in% .lnk_range_modes()) {
+    stop(where, ": pipeline: habitat_range_mode must be one of ",
+         paste(.lnk_range_modes(), collapse = ", "), "; got ",
+         paste(format(x), collapse = " "), call. = FALSE)
+  }
+  invisible(x)
+}
+
+# The range rule a bundle reads: its key, else `contain` (exact containment,
+# what link did before #573).
+.lnk_range_mode <- function(cfg) {
+  cfg$pipeline[["habitat_range_mode"]] %||% "contain"
+}
+
+# Known spawning as a rearing trigger in the connectivity step (#132):
+# `species:` (whose rearing cluster takes it) and `upstream:` (those of them
+# whose upstream check takes it; absent means all). Returned with both as
+# character vectors (`upstream` NULL when absent), as fresh's
+# frs_habitat_connect(known_species, known_upstream) reads them.
+.lnk_known_spawning_connect_check <- function(x, where) {
+  bad <- function(msg) {
+    stop(where, ": pipeline: known_spawning_connect ", msg, call. = FALSE)
+  }
+  if (!is.list(x) || is.null(names(x)) || any(!nzchar(names(x)))) {
+    bad("must be a map with `species:` and optionally `upstream:`")
+  }
+  extra <- setdiff(names(x), c("species", "upstream"))
+  if (length(extra) > 0L) {
+    bad(paste0("has unknown key(s): ", paste(extra, collapse = ", ")))
+  }
+  codes <- function(v, key, empty_ok) {
+    if (is.list(v) && length(v) == 0L) v <- character(0)
+    if (!is.character(v) || anyNA(v) || (!empty_ok && length(v) == 0L) ||
+        !all(grepl("^[A-Z]+$", v)) || anyDuplicated(v)) {
+      bad(paste0("`", key, ":` must be a list of distinct upper-case ",
+                 "species codes"))
+    }
+    v
+  }
+  if (is.null(x[["species"]])) bad("needs `species:`")
+  sp <- codes(x[["species"]], "species", empty_ok = FALSE)
+  up <- if ("upstream" %in% names(x)) {
+    codes(x[["upstream"]], "upstream", empty_ok = TRUE)
+  }
+  out_of <- setdiff(up, sp)
+  if (length(out_of) > 0L) {
+    bad(paste0("`upstream:` names species not in `species:`: ",
+               paste(out_of, collapse = ", ")))
+  }
+  list(species = sp, upstream = up)
 }
 
 # The species a bundle models: its rules species less those its

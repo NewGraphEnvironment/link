@@ -142,7 +142,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 11 | #479 | 16: what blocks access at a barrier (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/521 | C | 3, 10, 16 | fable then opus |
 | - [x] 12 | #480 | 17, 18, 19: thresholds from knowledge's table, MAD everywhere, the PARS vignette (7 issues) | done: https://github.com/NewGraphEnvironment/link/pull/586 | C | 3, 11, 16, 22, 23, 24, 27, 28 | opus |
 | - [x] 33 | #583 | 43: grayling's and chinook's `default` thresholds from the evidence (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/595 | E | — | opus |
-| - [ ] 34 | #584 | 44: known habitat in classify and connect, at a new fresh pin (2 issues) | open | E | 33 | opus |
+| - [x] 34 | #584 | 44: known habitat in classify and connect, at a new fresh pin (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/599 | E | 33 | opus |
 | - [x] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/594 | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
@@ -869,7 +869,7 @@ also shows, beside #580's evidence, link's own use rate against loosening GR's r
 
 ### 44. Known habitat in classify and connect, at a new fresh pin
 
-- [ ] Carried by move 34, #584
+- [x] Carried by move 34, #584 (merged in https://github.com/NewGraphEnvironment/link/pull/599)
 
 **Touches:** `DESCRIPTION`, `R/lnk_pipeline_classify.R`, `R/lnk_pipeline_connect.R`, `R/lnk_habitat_gate.R`, `R/lnk_preflight_fresh.R`, `R/lnk_config.R`, `tests/testthat/test-lnk_config.R`, `inst/extdata/configs/dictionary_parameters_fresh.csv`, `inst/extdata/configs/README.md`, `data-raw/pretest_inputs.csv`, `tests/testthat/test-lnk_pipeline_classify.R`, `tests/testthat/test-lnk_pipeline_connect.R`, `tests/testthat/test-lnk_habitat_gate.R`, `tests/testthat/test-lnk_preflight_fresh.R`, `inst/extdata/configs/bcfishpass/config.yaml`, `inst/extdata/configs/default/config.yaml`, `RUNBOOK.md`, a new `data-raw/logs/known_habitat_573/`
 

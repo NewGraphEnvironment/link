@@ -1,0 +1,15 @@
+"group","table","n_a","n_b","only_a","only_b","differ"
+"BABL","streams",32135,32135,0,0,0
+"BABL","streams_access",32135,32135,0,0,0
+"BABL","streams_habitat_bt",32135,32135,0,0,0
+"BABL","streams_habitat_ch",32135,32135,0,0,0
+"BABL","streams_habitat_cm",0,0,0,0,0
+"BABL","streams_habitat_co",32135,32135,0,0,0
+"BABL","streams_habitat_gr",0,0,0,0,0
+"BABL","streams_habitat_ko",0,0,0,0,0
+"BABL","streams_habitat_pk",32135,32135,0,0,1
+"BABL","streams_habitat_rb",32135,32135,0,0,0
+"BABL","streams_habitat_sk",32135,32135,0,0,2
+"BABL","streams_habitat_st",32135,32135,0,0,0
+"BABL","streams_habitat_wct",0,0,0,0,0
+"BABL","streams_mapping_code",32135,32135,0,0,2

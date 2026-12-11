@@ -1,0 +1,69 @@
+[build] bcfp_before tree=/Users/airvine/Projects/repo/link-584-main head=a3e0b879 fresh=Version: 0.58.0 start=2026-12-07T00:09:35Z
+NOTICE:  schema "zz584_bcfp_before" already exists, skipping
+NOTICE:  relation "streams" already exists, skipping
+NOTICE:  relation "streams_habitat_bt" already exists, skipping
+NOTICE:  relation "streams_habitat_ch" already exists, skipping
+NOTICE:  relation "streams_habitat_cm" already exists, skipping
+NOTICE:  relation "streams_habitat_co" already exists, skipping
+NOTICE:  relation "streams_habitat_pk" already exists, skipping
+NOTICE:  relation "streams_habitat_sk" already exists, skipping
+NOTICE:  relation "streams_habitat_st" already exists, skipping
+NOTICE:  relation "streams_habitat_wct" already exists, skipping
+NOTICE:  relation "barriers" already exists, skipping
+NOTICE:  relation "barrier_overrides" already exists, skipping
+NOTICE:  relation "barrier_override_evidence" already exists, skipping
+NOTICE:  relation "streams_access" already exists, skipping
+NOTICE:  relation "streams_mapping_code" already exists, skipping
+NOTICE:  relation "streams_near_river" already exists, skipping
+NOTICE:  relation "pscis" already exists, skipping
+NOTICE:  schema "zz584_bcfp_before" already exists, skipping
+NOTICE:  relation "log" already exists, skipping
+NOTICE:  relation "log_recompute" already exists, skipping
+NOTICE:  relation "log_input" already exists, skipping
+NOTICE:  relation "log_parameters_fresh" already exists, skipping
+NOTICE:  relation "log_parameters_habitat_thresholds" already exists, skipping
+NOTICE:  relation "log_dimensions" already exists, skipping
+NOTICE:  relation "log_parameters_barrier_lifts" already exists, skipping
+NOTICE:  relation "log_parameters_barrier_rules" already exists, skipping
+NOTICE:  schema "pg_temp" does not exist, skipping
+NOTICE:  schema "pg_temp" does not exist, skipping
+NOTICE:  schema "pg_temp" does not exist, skipping
+seed zz584_bcfp_before from fresh: 37 groups: BABR,BBAR,BULL,CANO,CHWK,CLRH,COLR,COTR,DOGC,FRCN,HARR,KHOR,KISP,KLUM,KOTL,KOTR,LARL,LFRA,LKEL,LSKE,MFRA,MORK,MSKE,NARC,REVL,SETN,SHUL,SMAR,STHM,TABR,TAKL,THOM,TWAC,UARL,UFRA,USKE,ZYMO
+  barriers: 1746252 rows; columns not in source: none
+  barrier_overrides: 1079 rows; columns not in source: none
+[wsg_run_one] BULK statement_timeout=0
+[wsg_run_one] BULK downstream check warn in 3.2 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.2, holders 1.8, fwa_absent 0.0, probe 0.2)
+[wsg_run_one] BULK done in 5.2 min (persist=zz584_bcfp_before)
+[wsg_run_one] BULK kept working_bulk (LNK_KEEP_WORKING=1)
+DETAIL:  drop cascades to table working_bulk.crossing_fixes
+[build] bcfp_before BULK 5 min
+[wsg_run_one] MORR statement_timeout=0
+[wsg_run_one] MORR downstream check pass in 1.7 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.4, holders 0.1, fwa_absent 0.0, probe 0.2)
+[wsg_run_one] MORR done in 6.9 min (persist=zz584_bcfp_before)
+[wsg_run_one] MORR kept working_morr (LNK_KEEP_WORKING=1)
+DETAIL:  drop cascades to table working_morr.crossing_fixes
+[build] bcfp_before MORR 6 min
+[wsg_run_one] ADMS statement_timeout=0
+[wsg_run_one] ADMS downstream check pass in 1.4 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.0, holders 0.0, fwa_absent 0.0, probe 0.3)
+[wsg_run_one] ADMS done in 4.1 min (persist=zz584_bcfp_before)
+[wsg_run_one] ADMS kept working_adms (LNK_KEEP_WORKING=1)
+DETAIL:  drop cascades to table working_adms.crossing_fixes
+[build] bcfp_before ADMS 4 min
+[wsg_run_one] BABL statement_timeout=0
+[wsg_run_one] BABL downstream check pass in 1.7 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.5, holders 0.0, fwa_absent 0.0, probe 0.2)
+[wsg_run_one] BABL done in 73.2 min (persist=zz584_bcfp_before)
+[wsg_run_one] BABL kept working_babl (LNK_KEEP_WORKING=1)
+DETAIL:  drop cascades to table working_babl.crossing_fixes
+[build] bcfp_before BABL 73 min
+[wsg_run_one] ELKR statement_timeout=0
+[wsg_run_one] ELKR downstream check pass in 1.8 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.5, holders 0.0, fwa_absent 0.0, probe 0.2, persisted 0.0)
+[wsg_run_one] ELKR done in 4.4 min (persist=zz584_bcfp_before)
+[wsg_run_one] ELKR kept working_elkr (LNK_KEEP_WORKING=1)
+DETAIL:  drop cascades to table working_elkr.crossing_fixes
+[build] bcfp_before ELKR 4 min
+[build] bcfp_before done 2026-12-07T01:47:49Z
+seed zz584_default_before from fresh_default: 9 groups: BABR,BULK,KISP,KLUM,LKEL,LSKE,MSKE,TAKL,USKE
+  barriers: 418179 rows; columns not in source: none
+  barrier_overrides: 1536 rows; columns not in source: none
+[build] default_before MORR FAILED
+wsg_run_one.R: LNK_RUN_LABEL accepts only A-Z a-z 0-9 . _ - (got 'link584 default_before').
