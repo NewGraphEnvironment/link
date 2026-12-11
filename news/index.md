@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.108.0
 
 - **Known habitat reaches fresh’s range rule and its connectivity step,
   at fresh v0.60.1**
@@ -47,6 +47,8 @@
     (`load_all()` refuses anything below the floor); the pre-run gate
     before the next provincial run (`R/`, `inst/extdata/`, `DESCRIPTION`
     changed).
+- **The README’s Ecosystem table gains the `peek` row**, re-rendered
+  from the shared registry.
 
 ## link 0.107.1
 
