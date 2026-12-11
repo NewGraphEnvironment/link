@@ -72,7 +72,7 @@ No plan gate was held in the planning pane: these are the move's own decisions a
 - [x] Tests pass
 - [x] `/code-check branch`: three rounds (1 and 2 Clean; 3 found one NEWS claim short of its evidence, reworded; none inside a fix), `review-verdict.md`
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved:
 
