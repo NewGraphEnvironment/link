@@ -30,6 +30,11 @@
 - NEWS bullet under `# link (development version)`
 - Real run of the width-to-MAD script still not done: database down at 17:28 UTC
 
+## Code check, 2026-12-11
+
+- `/code-check branch`, three rounds, no `review-round*` round found a defect inside a previous fix: round 1 Clean (22 s); round 2 Clean (15 mutants of the two guards killed, callers checked); round 3 one fragile finding, NEWS said "the new call starts both workers" where only the `makeCluster()` call ran, not the branch's `start_cluster()`: reworded, with the "Not run" line naming it
+- No fourth round: the one finding sat in the original NEWS text, not in a fix; every NEWS sentence was checked by hand against `findings.md` afterwards
+
 ### Resume
 
 ```

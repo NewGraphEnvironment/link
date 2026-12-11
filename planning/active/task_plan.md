@@ -60,7 +60,7 @@ No plan gate was held in the planning pane: these are the move's own decisions a
 
 - [x] Run `test-driver_config.R`, `test-lnk_publish.R`, `test-lnk_presence.R` and `test-lnk_wsg_downstream_check.R` from the source tree (the last two read `habitat_variants_build.R`), with the three variables above; read the skip count, and say which skips are database skips. With a database up, these tests create a `working` schema and scratch schemas: expected.
 - [x] A NEWS bullet under a new `# link (development version)` heading above `# link 0.108.0`; no version change in the branch. Commit it.
-- [ ] Then, with everything committed: `git diff --name-only origin/main...HEAD` holds no path that `PRETEST_LINK_PATHS` (`data-raw/pretest.R`) covers, so no gate record is voided.
+- [x] Then, with everything committed: `git diff --name-only origin/main...HEAD` holds no path that `PRETEST_LINK_PATHS` (`data-raw/pretest.R`) covers, so no gate record is voided.
 - [ ] The PR body says `Bump: patch` and closes #600, #591 and #596.
 
 ## Owed at the end (reported, done after merge)
@@ -69,9 +69,9 @@ No plan gate was held in the planning pane: these are the move's own decisions a
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check branch`: three rounds (1 and 2 Clean; 3 found one NEWS claim short of its evidence, reworded; none inside a fix), `review-verdict.md`
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
