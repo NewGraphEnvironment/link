@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.108.0
 
 - **Known habitat reaches fresh's range rule and its connectivity step, at fresh v0.60.1** ([#573](https://github.com/NewGraphEnvironment/link/issues/573), [#132](https://github.com/NewGraphEnvironment/link/issues/132); backlog move 34, [#584](https://github.com/NewGraphEnvironment/link/issues/584)).
   - **`pipeline: habitat_range_mode`** (`contain`, `contain_round`, `overlap`; `contain` when absent) says how a segment matches a known-habitat range, in `fresh::frs_habitat_overlay()`, in `lnk_habitat_gate()` (which keeps its own copy of fresh's predicate, held equal to it by a test, and reads the rule from what `.lnk_habitat_gate_overlay()` hands it, so no caller changes) and in the connectivity step.
@@ -7,6 +7,7 @@
   - **`default` keeps exact containment and no trigger** (owner, at the plan gate). Measured as scratch bundles: BABL's known sockeye spawning credited goes from 96.6 to 97.7 km under `contain_round` and 97.8 under `overlap`, of 97.8 km on BABL's segments; the trigger changes nothing under a bundle that applies the overlay, which writes known spawning before connect.
   - **fresh v0.60.1 moves nothing with neither key set:** MORR and BABL at main on 0.58.0 and at this release equal row for row under both bundles, and no build at 0.60.1 holds a duplicate on fresh 0.60.0's new keys. No output token moves; `config_hash` moves for `bcfishpass` only. Evidence: `data-raw/logs/known_habitat_573/`.
   - **Owed:** fresh 0.60.1 into each host's shared library and a re-prep (`load_all()` refuses anything below the floor); the pre-run gate before the next provincial run (`R/`, `inst/extdata/`, `DESCRIPTION` changed).
+- **The README's Ecosystem table gains the `peek` row**, re-rendered from the shared registry.
 
 # link 0.107.1
 
