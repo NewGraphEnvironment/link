@@ -59,7 +59,8 @@ flags agree with the access a consumer reads.</p>
 <span>  <span class="va">table_streams</span>,</span>
 <span>  <span class="va">species</span>,</span>
 <span>  overlay <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  table_access_prior <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  table_access_prior <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  range_mode <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">overlay</span>, <span class="st">"range_mode"</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/Control.html" class="external-link">%||%</a></span> <span class="st">"contain"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -104,6 +105,15 @@ and <code>length_metre</code>).</p></dd>
 <code>id_segment</code>, <code>watershed_group_code</code> and <code>access_&lt;sp&gt;</code> as they were before
 the recompute that precedes this call. <code>NULL</code> leaves <code>n_lifted_settled</code> NA.</p></dd>
 
+
+<dt id="arg-range-mode">range_mode<a class="anchor" aria-label="anchor" href="#arg-range-mode"></a></dt>
+<dd><p>Character. How a segment is matched to an overlay row's
+range: <code>"contain"</code>, <code>"contain_round"</code> or <code>"overlap"</code>. Defaults to the
+bundle's, which the pipeline's overlay table carries (a data frame from
+link's internal <code>.lnk_habitat_gate_overlay()</code>), else <code>"contain"</code>: a
+table passed straight from <code>loaded$user_habitat_classification</code> carries
+none, so pass the bundle's mode with it.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -125,8 +135,12 @@ one, and this step makes the habitat flags follow it.</p>
 <code>spawning</code> / <code>rearing</code> (bcfishpass forces known habitat whatever the model
 says, and so does <code><a href="https://newgraphenvironment.github.io/fresh/reference/frs_habitat_overlay.html" class="external-link">fresh::frs_habitat_overlay()</a></code>); their <code>accessible</code> is
 still set FALSE. Pass the loaded table as <code>overlay</code> when the bundle applies
-the overlay. The match is the overlay's own: same <code>blue_line_key</code>, the
-segment's measure range inside the overlay row's.</p>
+the overlay. The match is the overlay's own: same <code>blue_line_key</code>, and the
+segment matched to the overlay row's range by <code>range_mode</code>, the bundle's
+<code>pipeline: habitat_range_mode</code> (#573), as <code><a href="https://newgraphenvironment.github.io/fresh/reference/frs_habitat_overlay.html" class="external-link">fresh::frs_habitat_overlay()</a></code>
+matches it: <code>"contain"</code>, the segment's measure range inside the row's;
+<code>"contain_round"</code>, the same on measures rounded to the metre;
+<code>"overlap"</code>, any overlap of more than 1 cm.</p>
 <p>The settle is one-way. A segment it blanks gets its habitat back only from
 a re-model of the group: when a later recompute lifts a segment
 (<code>access_&lt;sp&gt;</code> 0 to 1 or 2) whose <code>accessible</code> is FALSE, its habitat is
@@ -165,7 +179,8 @@ missing until then. Pass the access values from before the recompute as
 <span class="r-in"><span>  table_access  <span class="op">=</span> <span class="st">"fresh_default.streams_access"</span>,</span></span>
 <span class="r-in"><span>  table_streams <span class="op">=</span> <span class="st">"fresh_default.streams"</span>,</span></span>
 <span class="r-in"><span>  species <span class="op">=</span> <span class="fu"><a href="lnk_pipeline_species.html">lnk_pipeline_species</a></span><span class="op">(</span><span class="va">cfg</span>, <span class="va">loaded</span>, <span class="st">"DUNC"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  overlay <span class="op">=</span> <span class="va">loaded</span><span class="op">$</span><span class="va">user_habitat_classification</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  overlay <span class="op">=</span> <span class="va">loaded</span><span class="op">$</span><span class="va">user_habitat_classification</span>,</span></span>
+<span class="r-in"><span>  range_mode <span class="op">=</span> <span class="va">cfg</span><span class="op">$</span><span class="va">pipeline</span><span class="op">$</span><span class="va">habitat_range_mode</span> <span class="op"><a href="https://rdrr.io/r/base/Control.html" class="external-link">%||%</a></span> <span class="st">"contain"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

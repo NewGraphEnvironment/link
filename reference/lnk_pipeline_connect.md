@@ -48,8 +48,9 @@ lnk_pipeline_connect(
 
 - schema:
 
-  Character. Working schema name (kept for signature consistency;
-  connectivity reads `fresh.streams_habitat` directly).
+  Character. Working schema name: connectivity reads `<schema>.streams`
+  and `<schema>.user_habitat_classification`, and updates
+  `<schema>.streams_habitat`.
 
 - species:
 
@@ -79,14 +80,28 @@ lnk_pipeline_connect(
   `requires_connected: rearing` (e.g. SK spawning adjacent to rearing
   lakes)
 
-Mutates `fresh.streams_habitat` in place, adjusting `spawning` /
+Mutates `<schema>.streams_habitat` in place, adjusting `spawning` /
 `rearing` booleans per species based on connectivity.
 
-`lnk_pipeline_connect` is a thin wrapper over fresh's internal
-`.frs_run_connectivity` orchestrator. Accessing fresh internals is an
-acknowledged fragility — a fresh issue will be filed to export a stable
-API for this composition. The wrapper isolates link from the internal
-name, so future renames in fresh affect one file here.
+Calls
+[`fresh::frs_habitat_connect()`](https://newgraphenvironment.github.io/fresh/reference/frs_habitat_connect.html),
+the step
+[`fresh::frs_habitat()`](https://newgraphenvironment.github.io/fresh/reference/frs_habitat.html)
+runs. A bundle that sets `pipeline: known_spawning_connect:` also hands
+it the bundle's known habitat (`<schema>.user_habitat_classification`,
+written by
+[`lnk_pipeline_prepare()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_prepare.md)):
+a segment the table marks as known spawning then counts as spawning when
+a rearing cluster is tested, for the species the key lists under
+`species:` (each must have `cluster_rearing` in
+`loaded$parameters_fresh`), in the upstream check for those under
+`upstream:` (all of them when it is absent). Known spawning never sets
+`spawning` here. Segments are matched to the table's ranges by
+`pipeline: habitat_range_mode:` (`contain` when absent). Under a bundle
+that applies the overlay (`apply_habitat_overlay`),
+[`lnk_pipeline_classify()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_classify.md)
+has already written known spawning into `spawning` by the same range
+rule, so the trigger adds nothing there.
 
 ## See also
 

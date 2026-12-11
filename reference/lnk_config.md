@@ -46,14 +46,24 @@ An `lnk_config` S3 list with these slots:
 - `pipeline` — named list of pipeline knobs (`apply_habitat_overlay`,
   `break_order`, `observation_breaks`, `observation_upstream`,
   `observation_record_date`, `cluster`, `spawn_connected`,
-  `discharge_fill`, `discharge_source`, `gradient`). A
-  `discharge_source` other than `fwapg` or `wet`, an
-  `observation_breaks` other than `all` or `top_per_species`, an
-  `observation_upstream` other than `province` or `group_gated`, an
-  `observation_record_date` other than `any` or `lift_floor`, or a
-  `gradient` map whose `source` is not `segment` or `parent` (or with an
-  unknown key, or for `parent` without `minimal_config` and
-  `schema_full`), is an error at load.
+  `discharge_fill`, `discharge_source`, `gradient`,
+  `habitat_range_mode`, `known_spawning_connect`). A `discharge_source`
+  other than `fwapg` or `wet`, an `observation_breaks` other than `all`
+  or `top_per_species`, an `observation_upstream` other than `province`
+  or `group_gated`, an `observation_record_date` other than `any` or
+  `lift_floor`, or a `gradient` map whose `source` is not `segment` or
+  `parent` (or with an unknown key, or for `parent` without
+  `minimal_config` and `schema_full`), is an error at load. So is a
+  `habitat_range_mode` other than `contain`, `contain_round` or
+  `overlap` (how a segment is matched to a range of the known-habitat
+  table, in the overlay, the habitat gate and the connectivity step;
+  absent means `contain`), and a `known_spawning_connect` that is not a
+  map of `species:` (the species whose rearing cluster takes known
+  spawning as a trigger) and an optional `upstream:` (those of them
+  whose upstream check takes it; absent means all of them), each a list
+  of distinct upper-case species codes with `upstream:` within
+  `species:`, or that a bundle declaring no
+  `user_habitat_classification` file sets.
 
 - `provenance` — named list of per-file provenance metadata, keyed by
   file path relative to `dir`. Drift detection against these checksums

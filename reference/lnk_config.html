@@ -81,14 +81,24 @@ dispatch ingest via <code><a href="https://newgraphenvironment.github.io/crate/r
 (<code>apply_habitat_overlay</code>, <code>break_order</code>, <code>observation_breaks</code>,
 <code>observation_upstream</code>, <code>observation_record_date</code>, <code>cluster</code>,
 <code>spawn_connected</code>,
-<code>discharge_fill</code>, <code>discharge_source</code>, <code>gradient</code>). A
+<code>discharge_fill</code>, <code>discharge_source</code>, <code>gradient</code>,
+<code>habitat_range_mode</code>, <code>known_spawning_connect</code>). A
 <code>discharge_source</code> other than <code>fwapg</code> or <code>wet</code>, an
 <code>observation_breaks</code> other than <code>all</code> or <code>top_per_species</code>, an
 <code>observation_upstream</code> other than <code>province</code> or <code>group_gated</code>, an
 <code>observation_record_date</code> other than <code>any</code> or <code>lift_floor</code>, or a
 <code>gradient</code> map whose <code>source</code> is not <code>segment</code> or <code>parent</code> (or with
 an unknown key, or for <code>parent</code> without <code>minimal_config</code> and
-<code>schema_full</code>), is an error at load.</p></li>
+<code>schema_full</code>), is an error at load. So is a <code>habitat_range_mode</code>
+other than <code>contain</code>, <code>contain_round</code> or <code>overlap</code> (how a segment is
+matched to a range of the known-habitat table, in the overlay, the
+habitat gate and the connectivity step; absent means <code>contain</code>), and
+a <code>known_spawning_connect</code> that is not a map of <code>species:</code> (the
+species whose rearing cluster takes known spawning as a trigger) and
+an optional <code>upstream:</code> (those of them whose upstream check takes
+it; absent means all of them), each a list of distinct upper-case species
+codes with <code>upstream:</code> within <code>species:</code>, or that a bundle declaring
+no <code>user_habitat_classification</code> file sets.</p></li>
 <li><p><code>provenance</code> — named list of per-file provenance metadata,
 keyed by file path relative to <code>dir</code>. Drift detection against
 these checksums lives in <code><a href="lnk_config_verify.html">lnk_config_verify()</a></code>.</p></li>

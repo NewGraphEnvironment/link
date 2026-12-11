@@ -36,6 +36,24 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong>Known habitat reaches fresh’s range rule and its connectivity step, at fresh v0.60.1</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/573" class="external-link">#573</a>, <a href="https://github.com/NewGraphEnvironment/link/issues/132" class="external-link">#132</a>; backlog move 34, <a href="https://github.com/NewGraphEnvironment/link/issues/584" class="external-link">#584</a>).
+<ul><li>
+<strong><code>pipeline: habitat_range_mode</code></strong> (<code>contain</code>, <code>contain_round</code>, <code>overlap</code>; <code>contain</code> when absent) says how a segment matches a known-habitat range, in <code><a href="https://newgraphenvironment.github.io/fresh/reference/frs_habitat_overlay.html" class="external-link">fresh::frs_habitat_overlay()</a></code>, in <code><a href="../reference/lnk_habitat_gate.html">lnk_habitat_gate()</a></code> (which keeps its own copy of fresh’s predicate, held equal to it by a test, and reads the rule from what <code>.lnk_habitat_gate_overlay()</code> hands it, so no caller changes) and in the connectivity step.</li>
+<li>
+<strong><code>pipeline: known_spawning_connect</code></strong> (<code>species:</code> and <code>upstream:</code> lists) hands the bundle’s known spawning to <code><a href="https://newgraphenvironment.github.io/fresh/reference/frs_habitat_connect.html" class="external-link">fresh::frs_habitat_connect()</a></code> as a rearing trigger. <code><a href="../reference/lnk_pipeline_connect.html">lnk_pipeline_connect()</a></code> now calls that exported function in every bundle, in place of the internal <code>.frs_run_connectivity</code>, so link pins three fresh internals, not four.</li>
+<li>
+<strong>The <code>bcfishpass</code> bundle takes bcfishpass’s own join and lists</strong> (<code>contain_round</code>; species BT, CH, CO, ST, WCT, upstream BT). Its rearing rises where known spawning sits: BABL chinook +15.5 km, coho +2.6, steelhead +18.0; MORR steelhead +5.9; ELKR westslope cutthroat +1.4; BULK coho +0.1; ADMS nothing. Every change is the trigger. MORR steelhead rearing now sits 0.8 km under bcfishpass’s, from 6.6 (the 2026-04 gap of about 50 km had already closed).</li>
+<li>
+<strong><code>default</code> keeps exact containment and no trigger</strong> (owner, at the plan gate). Measured as scratch bundles: BABL’s known sockeye spawning credited goes from 96.6 to 97.7 km under <code>contain_round</code> and 97.8 under <code>overlap</code>, of 97.8 km on BABL’s segments; the trigger changes nothing under a bundle that applies the overlay, which writes known spawning before connect.</li>
+<li>
+<strong>fresh v0.60.1 moves nothing with neither key set:</strong> MORR and BABL at main on 0.58.0 and at this release equal row for row under both bundles, and no build at 0.60.1 holds a duplicate on fresh 0.60.0’s new keys. No output token moves; <code>config_hash</code> moves for <code>bcfishpass</code> only. Evidence: <code>data-raw/logs/known_habitat_573/</code>.</li>
+<li>
+<strong>Owed:</strong> fresh 0.60.1 into each host’s shared library and a re-prep (<code>load_all()</code> refuses anything below the floor); the pre-run gate before the next provincial run (<code>R/</code>, <code>inst/extdata/</code>, <code>DESCRIPTION</code> changed).</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.107.1" id="link-01071">link 0.107.1<a class="anchor" aria-label="anchor" href="#link-01071"></a></h2>
 <ul><li>
 <strong>PUBLISH’s pool starts on a port nothing else holds</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/575" class="external-link">#575</a>). parallel picks a pool’s master port at random between 11000 and 11999 and does not check it. On macOS, where another program listens on that port on <code>127.0.0.1</code> alone (Ollama’s 11434 is in the range), the pool’s workers reached that program, and PUBLISH stalled four minutes before failing; on Linux the same port fails the pool’s bind at once, as does a port a second pool holds. Either stopped PUBLISH before its manifest. <code>.lnk_publish_run()</code> now takes the first of 50 random ports in that range that it can bind and that refuses a <code>localhost</code> connection. Found by running <code>test-lnk_publish.R</code> in loops, where both failures occurred unforced within ten runs.</li>

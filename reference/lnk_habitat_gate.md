@@ -16,7 +16,8 @@ lnk_habitat_gate(
   table_streams,
   species,
   overlay = NULL,
-  table_access_prior = NULL
+  table_access_prior = NULL,
+  range_mode = attr(overlay, "range_mode") %||% "contain"
 )
 ```
 
@@ -63,6 +64,15 @@ lnk_habitat_gate(
   recompute that precedes this call. `NULL` leaves `n_lifted_settled`
   NA.
 
+- range_mode:
+
+  Character. How a segment is matched to an overlay row's range:
+  `"contain"`, `"contain_round"` or `"overlap"`. Defaults to the
+  bundle's, which the pipeline's overlay table carries (a data frame
+  from link's internal `.lnk_habitat_gate_overlay()`), else `"contain"`:
+  a table passed straight from `loaded$user_habitat_classification`
+  carries none, so pass the bundle's mode with it.
+
 ## Value
 
 A data frame, one row per species and flag: `species`, `flag`,
@@ -88,8 +98,13 @@ the model says, and so does
 [`fresh::frs_habitat_overlay()`](https://newgraphenvironment.github.io/fresh/reference/frs_habitat_overlay.html));
 their `accessible` is still set FALSE. Pass the loaded table as
 `overlay` when the bundle applies the overlay. The match is the
-overlay's own: same `blue_line_key`, the segment's measure range inside
-the overlay row's.
+overlay's own: same `blue_line_key`, and the segment matched to the
+overlay row's range by `range_mode`, the bundle's
+`pipeline: habitat_range_mode` (#573), as
+[`fresh::frs_habitat_overlay()`](https://newgraphenvironment.github.io/fresh/reference/frs_habitat_overlay.html)
+matches it: `"contain"`, the segment's measure range inside the row's;
+`"contain_round"`, the same on measures rounded to the metre;
+`"overlap"`, any overlap of more than 1 cm.
 
 The settle is one-way. A segment it blanks gets its habitat back only
 from a re-model of the group: when a later recompute lifts a segment
@@ -132,6 +147,7 @@ lnk_habitat_gate(conn, aoi = "DUNC",
   table_access  = "fresh_default.streams_access",
   table_streams = "fresh_default.streams",
   species = lnk_pipeline_species(cfg, loaded, "DUNC"),
-  overlay = loaded$user_habitat_classification)
+  overlay = loaded$user_habitat_classification,
+  range_mode = cfg$pipeline$habitat_range_mode %||% "contain")
 } # }
 ```

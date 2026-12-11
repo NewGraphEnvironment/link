@@ -90,8 +90,9 @@ Carries <code>parameters_fresh</code> and <code>wsg_species_presence</code>.</p>
 
 
 <dt id="arg-schema">schema<a class="anchor" aria-label="anchor" href="#arg-schema"></a></dt>
-<dd><p>Character. Working schema name (kept for signature
-consistency; connectivity reads <code>fresh.streams_habitat</code> directly).</p></dd>
+<dd><p>Character. Working schema name: connectivity reads
+<code>&lt;schema&gt;.streams</code> and <code>&lt;schema&gt;.user_habitat_classification</code>, and
+updates <code>&lt;schema&gt;.streams_habitat</code>.</p></dd>
 
 
 <dt id="arg-species">species<a class="anchor" aria-label="anchor" href="#arg-species"></a></dt>
@@ -121,13 +122,22 @@ parameters</p></li>
 <li><p><code>cluster_spawning</code> — enables spawn clustering for rules with
 <code>requires_connected: rearing</code> (e.g. SK spawning adjacent to
 rearing lakes)</p></li>
-</ul><p>Mutates <code>fresh.streams_habitat</code> in place, adjusting <code>spawning</code> /
+</ul><p>Mutates <code>&lt;schema&gt;.streams_habitat</code> in place, adjusting <code>spawning</code> /
 <code>rearing</code> booleans per species based on connectivity.</p>
-<p><code>lnk_pipeline_connect</code> is a thin wrapper over fresh's internal
-<code>.frs_run_connectivity</code> orchestrator. Accessing fresh internals is
-an acknowledged fragility — a fresh issue will be filed to export a
-stable API for this composition. The wrapper isolates link from the
-internal name, so future renames in fresh affect one file here.</p>
+<p>Calls <code><a href="https://newgraphenvironment.github.io/fresh/reference/frs_habitat_connect.html" class="external-link">fresh::frs_habitat_connect()</a></code>, the step <code><a href="https://newgraphenvironment.github.io/fresh/reference/frs_habitat.html" class="external-link">fresh::frs_habitat()</a></code>
+runs. A bundle that sets <code>pipeline: known_spawning_connect:</code> also hands
+it the bundle's known habitat (<code>&lt;schema&gt;.user_habitat_classification</code>,
+written by <code><a href="lnk_pipeline_prepare.html">lnk_pipeline_prepare()</a></code>): a segment the table marks as known
+spawning then counts as spawning when a rearing cluster is tested, for
+the species the key lists under <code>species:</code> (each must have
+<code>cluster_rearing</code> in <code>loaded$parameters_fresh</code>), in the upstream check
+for those under <code>upstream:</code> (all of them when it is absent). Known
+spawning never sets <code>spawning</code> here. Segments are matched to the
+table's ranges by <code>pipeline: habitat_range_mode:</code> (<code>contain</code> when
+absent). Under a bundle that applies the overlay
+(<code>apply_habitat_overlay</code>), <code><a href="lnk_pipeline_classify.html">lnk_pipeline_classify()</a></code> has already written
+known spawning into <code>spawning</code> by the same range rule, so the trigger
+adds nothing there.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
