@@ -45,6 +45,34 @@ parallel picks a pool's master port at random between 11000 and 11999 (`parallel
 - `data-raw/query_width_mad_equivalent.R:64` holds the default, line 69 creates the directory, and lines 149-186 write `width_mad_equivalent.csv`, `width_mad_conversion.csv` and `stamp.txt`. The header's usage line is `[--out=data-raw/logs/habitat_thresholds_307]`. No other file runs the script.
 - Neither script is in `PRETEST_LINK_PATHS` (`data-raw/pretest.R:109`).
 
+## Phase 1: the live run against a held port (2026-12-11, m4, R 4.5.2)
+
+The local fwapg did not answer the probe (`psql` connect timed out at 10 s), so the plan's no-database path was taken: **the branch's `start_cluster()` itself was not run.**
+
+A `python3` listener on `127.0.0.1` alone held port 59468, set as parallel's default port with `setup_timeout = 10`.
+
+Old, `start_cluster(2L)` evaluated from `origin/main` (7887c429)'s parsed script:
+
+```
+variants: starting 2 workers
+starting worker pid=20404 on localhost:59468 at 10:17:52.867
+starting worker pid=20403 on localhost:59468 at 10:17:52.867
+Error in socketConnection(master, port = port, blocking = TRUE, open = "a+b",  :
+  cannot open the connection
+... (both workers; then `Execution halted`)
+result after 20 s:
+ Cluster setup failed. 2 of 2 workers failed to connect.
+```
+
+New, `parallel::makeCluster(2L, outfile = "", port = .lnk_free_port())`, same port still held:
+
+```
+starting worker pid=20758 on localhost:11768 at 10:18:12.924
+starting worker pid=20759 on localhost:11768 at 10:18:12.924
+started 2 workers in 0.1 s; port used <-localhost:11768
+stopped
+```
+
 ## The same shape elsewhere (not changed by this move)
 
 Found by grepping top-level `data-raw/*.R` for `opt("out", ...)`; each default directory holds tracked files (`git ls-files`):

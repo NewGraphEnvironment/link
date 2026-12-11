@@ -181,6 +181,28 @@ test_that("the variants drivers take no default variants file and refuse a ladde
   }
 })
 
+test_that("the variants builder starts its pool on a port nothing else holds (link#591)", {
+  exprs <- parse(driver_path("habitat_variants_build.R"), keep.source = FALSE)
+  hits <- list()
+  walk <- function(e) {
+    if (is.call(e)) {
+      h <- e[[1]]
+      if (is.call(h) && identical(h[[1]], as.name("::"))) h <- h[[3]]
+      if (is.name(h) &&
+            as.character(h) %in% c("makeCluster", "makePSOCKcluster")) {
+        hits[[length(hits) + 1L]] <<- e
+      }
+      for (a in as.list(e)[-1]) if (!missing(a)) walk(a)
+    }
+  }
+  for (e in exprs) walk(e)
+  expect_gte(length(hits), 1L)
+  for (cl in hits) {
+    expect_identical(cl[["port"]], quote(.lnk_free_port()),
+                     info = deparse(cl)[1])
+  }
+})
+
 test_that("barriers_seed.R refuses before any database (link#480)", {
   # A group the next run models cannot also be seeded.
   r <- run_r_driver("barriers_seed.R", c("--from=default:a", "--to=default_tuned:b",

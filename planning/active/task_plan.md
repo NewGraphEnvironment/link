@@ -21,17 +21,17 @@ No plan gate was held in the planning pane: these are the move's own decisions a
 
 ## Phase 1: Batch 47, the variants pool on a free port (#591)
 
-- [ ] Before building: `source <soul>/skills/_shared/soul_shared.sh && T=$(soul_published_tree <soul> --offline-falls-back-to-head) && bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 600 600-backlog-move-36-two-data-raw-scripts-mad --batch 47`, all in one command since shell state does not persist (`<soul>` is the soul checkout). Expected: `FREE #591`. On a non-zero exit or any line not starting `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
-- [ ] Failing test first, in `tests/testthat/test-driver_config.R`: parse `habitat_variants_build.R` (through `driver_path()`) and walk every call. Copy the walker in `tests/testthat/test-lnk_presence.R` (about line 187): its `if (!missing(a))` is needed, because a walker without it dies on this script's `x[cond, ]`. Take the call's name from `h <- e[[1]]`, using `h[[3]]` when `h` is a `::` call; for every `makeCluster` / `makePSOCKcluster` hit require `identical(e[["port"]], quote(.lnk_free_port()))`, and `expect_gte(length(hits), 1L)` so a rename cannot pass it empty. Red on the current script (one hit, no `port`).
-- [ ] `data-raw/habitat_variants_build.R:1110`, in `start_cluster()`: `cl <- parallel::makeCluster(n, outfile = "", port = .lnk_free_port())`, with a one-line comment naming link#575. Nothing under `R/` changes. The test goes green.
-- [ ] Live proof, both ways, from the repo root after `load_all()`:
+- [x] Before building: `source <soul>/skills/_shared/soul_shared.sh && T=$(soul_published_tree <soul> --offline-falls-back-to-head) && bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 600 600-backlog-move-36-two-data-raw-scripts-mad --batch 47`, all in one command since shell state does not persist (`<soul>` is the soul checkout). Expected: `FREE #591`. On a non-zero exit or any line not starting `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
+- [x] Failing test first, in `tests/testthat/test-driver_config.R`: parse `habitat_variants_build.R` (through `driver_path()`) and walk every call. Copy the walker in `tests/testthat/test-lnk_presence.R` (about line 187): its `if (!missing(a))` is needed, because a walker without it dies on this script's `x[cond, ]`. Take the call's name from `h <- e[[1]]`, using `h[[3]]` when `h` is a `::` call; for every `makeCluster` / `makePSOCKcluster` hit require `identical(e[["port"]], quote(.lnk_free_port()))`, and `expect_gte(length(hits), 1L)` so a rename cannot pass it empty. Red on the current script (one hit, no `port`).
+- [x] `data-raw/habitat_variants_build.R:1110`, in `start_cluster()`: `cl <- parallel::makeCluster(n, outfile = "", port = .lnk_free_port())`, with a one-line comment naming link#575. Nothing under `R/` changes. The test goes green.
+- [x] Live proof, both ways, from the repo root after `load_all()`:
   - A listener on `127.0.0.1` alone, in `python3` (R's `serverSocket()` cannot bind loopback only), as `local_loopback_listener()` in `test-lnk_publish.R` does; stop it afterwards. Set parallel's default port to it: `list2env(list(port = lo, setup_timeout = 10), envir = utils::getFromNamespace("defaultClusterOptions", "parallel"))`.
   - In the global environment define `say` (a `message()` wrapper taking `sprintf` arguments), `variant_helpers <- character(0)` and `conn_args` (the script's local-docker values), then evaluate only the `start_cluster <- function ...` expression taken from a parsed script. Never source the whole script.
   - Old: parse `git show origin/main:data-raw/habitat_variants_build.R` from text. `start_cluster(2L)` fails, and the error must say `workers failed to connect` (any other error proves nothing). The orphaned workers then print `Execution halted`; that is expected.
   - New: the branch's definition starts two workers; stop them. They only read `pg_backend_pid()`, so nothing is written.
   - No database: the old run needs none. For the new side, call `parallel::makeCluster(2L, outfile = "", port = .lnk_free_port())` against the same held port, stop it, and say `start_cluster()` itself was not run.
   - Put both outputs in `findings.md`.
-- [ ] Commit, naming #591.
+- [x] Commit, naming #591.
 
 ## Phase 2: Batch 48, `--out` required in the width-to-MAD script (#596)
 

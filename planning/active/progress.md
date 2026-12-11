@@ -7,6 +7,15 @@
 - Scaffolded PWF baseline from issue #600 with the drafted phases
 - Next: parked 2026-12-11; paste the block under ### Resume into a fresh session
 
+## Phase 1, 2026-12-11
+
+- Resumed in `link-600`; nothing had moved on main since the park, the issue holds no gate answers, no open decisions
+- `members_check.sh --batch 47`: `FREE #591`
+- Parse test red (one `makeCluster` hit, no `port`), then green with `port = .lnk_free_port()`
+- Live run against a held loopback port: old fails `2 of 2 workers failed to connect`, new starts two workers. Database did not answer, so `start_cluster()` itself was not run on the new side (`findings.md`)
+- Commit: "Variants pool starts on a port nothing else holds (#591)"
+- Next: Phase 2 (#596)
+
 ### Resume
 
 ```
