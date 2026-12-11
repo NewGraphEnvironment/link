@@ -24,6 +24,12 @@
 - Commit: "width-to-MAD script requires --out (#596)"
 - Next: Phase 3
 
+## Phase 3, 2026-12-11
+
+- Four test files: 0 failed, 0 errors; skips are all database skips (findings.md)
+- NEWS bullet under `# link (development version)`
+- Real run of the width-to-MAD script still not done: database down at 17:28 UTC
+
 ### Resume
 
 ```

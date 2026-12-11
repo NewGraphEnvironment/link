@@ -79,6 +79,17 @@ stopped
 - `Rscript data-raw/query_width_mad_equivalent.R --out=<scratch dir>` from the repo root passes the check, `load_all()` and the setup lines, creates the directory, and stops at the connection (`timeout expired` on localhost:5432). #307's directory is unchanged.
 - **The real run against `fresh_default` has not run:** the local fwapg did not answer, and both containers report `unhealthy`.
 
+## Phase 3: the four test files (2026-12-11, m4, source tree, `R_LIBS` to fresh 0.60.1, `NOT_CRAN=true`, `R_ENVIRON_USER=/dev/null`)
+
+| file | tests | passed | failed | errors | skipped |
+|---|---|---|---|---|---|
+| test-driver_config.R | 14 | 81 | 0 | 0 | 1 |
+| test-lnk_publish.R | 20 | 111 | 0 | 0 | 0 |
+| test-lnk_presence.R | 14 | 146 | 0 | 0 | 0 |
+| test-lnk_wsg_downstream_check.R | 45 | 72 | 0 | 0 | 17 |
+
+Every skip is a database skip (`skip_if_no_db()`: the local fwapg did not answer, both containers `unhealthy`): the one in `test-driver_config.R` is "wsg_recompute_one.R writes the reason on its prefixed failure line", the 17 in the downstream check are its `(DB)` and dam-guard tests. The real run of `query_width_mad_equivalent.R` against `fresh_default` was probed again at 17:28 UTC and the database still did not answer: not run.
+
 ## The same shape elsewhere (not changed by this move)
 
 Found by grepping top-level `data-raw/*.R` for `opt("out", ...)`; each default directory holds tracked files (`git ls-files`):
