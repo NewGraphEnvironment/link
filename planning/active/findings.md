@@ -73,6 +73,12 @@ started 2 workers in 0.1 s; port used <-localhost:11768
 stopped
 ```
 
+## Phase 2: what ran without the database (2026-12-11, m4)
+
+- The refusal test is red on the old script (both refusal cases die at `load_all()` in the empty directory, "Could not find a root 'DESCRIPTION'"; `git status` on `data-raw/logs/habitat_thresholds_307` empty) and green on the new one (7 expectations).
+- `Rscript data-raw/query_width_mad_equivalent.R --out=<scratch dir>` from the repo root passes the check, `load_all()` and the setup lines, creates the directory, and stops at the connection (`timeout expired` on localhost:5432). #307's directory is unchanged.
+- **The real run against `fresh_default` has not run:** the local fwapg did not answer, and both containers report `unhealthy`.
+
 ## The same shape elsewhere (not changed by this move)
 
 Found by grepping top-level `data-raw/*.R` for `opt("out", ...)`; each default directory holds tracked files (`git ls-files`):

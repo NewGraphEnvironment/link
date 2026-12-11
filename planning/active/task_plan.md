@@ -35,8 +35,8 @@ No plan gate was held in the planning pane: these are the move's own decisions a
 
 ## Phase 2: Batch 48, `--out` required in the width-to-MAD script (#596)
 
-- [ ] Before building: the same `members_check.sh` command with `--batch 48` (expected: `FREE #596`).
-- [ ] Failing test first, in `tests/testthat/test-driver_config.R`, in this shape. Do **not** call `run_r_driver()` or `driver_path()` after changing directory (their path is relative, so the test would skip), and do not copy the file's `with_dir(testthat::test_path("..", ".."), ...)`, which runs the script from the repo root:
+- [x] Before building: the same `members_check.sh` command with `--batch 48` (expected: `FREE #596`).
+- [x] Failing test first, in `tests/testthat/test-driver_config.R`, in this shape. Do **not** call `run_r_driver()` or `driver_path()` after changing directory (their path is relative, so the test would skip), and do not copy the file's `with_dir(testthat::test_path("..", ".."), ...)`, which runs the script from the repo root:
 
   ```r
   p <- driver_path("query_width_mad_equivalent.R")   # before any chdir
@@ -51,10 +51,10 @@ No plan gate was held in the planning pane: these are the move's own decisions a
   - `--out=x`: the output does **not** hold `is required` and does hold `DESCRIPTION` (it got past the check and stopped at `load_all()`, which finds no package there). Without this case a script that always refuses would pass.
   - After all three, `d` is still empty.
   - The red run must show failures, not skips. On the current script every case dies at `load_all()` there and writes nothing. Never run the old script from the repo root: that rewrites #307's directory.
-- [ ] `data-raw/query_width_mad_equivalent.R`: move `opt()` above the `load_all()` block; right after it, `dir_out <- opt("out", "")` and, when empty, `stop("--out=<dir> is required: ...", call. = FALSE)`; delete the defaulted `dir_out` line (now line 64).
-- [ ] Same file's header: the usage block shows `--out=<dir>` as required (not `[--out=data-raw/logs/habitat_thresholds_307]`), and the parenthetical "(and by default it writes into #307's committed directory; pass --out=)" goes. It wraps over two lines (about 15-16); keep the full stop and the `#302 measured ...` sentence that follows.
-- [ ] It still runs: `--out=<absolute scratch dir outside the repo>` against the local fwapg exits 0 and writes `width_mad_equivalent.csv`, `width_mad_conversion.csv` and `stamp.txt` there, and `git status --porcelain data-raw/logs/habitat_thresholds_307` prints nothing. Values are not compared with #307's (the persist schema has been rebuilt since). If the database does not answer the probe or holds no `fresh_default`, say it was not run; the `--out=x` test case still shows the argument is accepted.
-- [ ] Commit, naming #596.
+- [x] `data-raw/query_width_mad_equivalent.R`: move `opt()` above the `load_all()` block; right after it, `dir_out <- opt("out", "")` and, when empty, `stop("--out=<dir> is required: ...", call. = FALSE)`; delete the defaulted `dir_out` line (now line 64).
+- [x] Same file's header: the usage block shows `--out=<dir>` as required (not `[--out=data-raw/logs/habitat_thresholds_307]`), and the parenthetical "(and by default it writes into #307's committed directory; pass --out=)" goes. It wraps over two lines (about 15-16); keep the full stop and the `#302 measured ...` sentence that follows.
+- [ ] It still runs: `--out=<absolute scratch dir outside the repo>` against the local fwapg exits 0 and writes `width_mad_equivalent.csv`, `width_mad_conversion.csv` and `stamp.txt` there, and `git status --porcelain data-raw/logs/habitat_thresholds_307` prints nothing. Values are not compared with #307's (the persist schema has been rebuilt since). If the database does not answer the probe or holds no `fresh_default`, say it was not run; the `--out=x` test case still shows the argument is accepted. **Not run yet (2026-12-11, 17:19 UTC): the local fwapg did not answer (both containers `unhealthy`, left alone); retry the probe at Phase 3.**
+- [x] Commit, naming #596.
 
 ## Phase 3: Close out
 

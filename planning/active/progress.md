@@ -16,6 +16,14 @@
 - Commit: "Variants pool starts on a port nothing else holds (#591)"
 - Next: Phase 2 (#596)
 
+## Phase 2, 2026-12-11
+
+- `members_check.sh --batch 48`: `FREE #596`
+- Refusal test red (no `--out=<dir> is required`; failures, not skips), then green with `--out` read before `load_all()`; header's usage and the "by default it writes into #307's directory" parenthetical updated
+- Real run into a scratch directory not done: database did not answer; retry at Phase 3
+- Commit: "width-to-MAD script requires --out (#596)"
+- Next: Phase 3
+
 ### Resume
 
 ```

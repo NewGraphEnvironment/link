@@ -203,6 +203,30 @@ test_that("the variants builder starts its pool on a port nothing else holds (li
   }
 })
 
+test_that("the width-to-MAD script refuses to run without --out (link#596)", {
+  p <- driver_path("query_width_mad_equivalent.R")   # before the chdir
+  # Run from an empty directory: load_all() finds no package there, so no run
+  # here can reach a database or write the committed record.
+  d <- withr::local_tempdir()
+  withr::local_dir(d)
+  run <- function(args) {
+    out <- suppressWarnings(system2(
+      file.path(R.home("bin"), "Rscript"), c(shQuote(p), args),
+      stdout = TRUE, stderr = TRUE))
+    list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L)
+  }
+  for (args in list(character(), "--out=")) {
+    r <- run(args)
+    expect_gt(r$status, 0L)
+    expect_match(r$out, "--out=<dir> is required", fixed = TRUE)
+  }
+  # A named --out gets past the check and stops at load_all().
+  r <- run("--out=x")
+  expect_no_match(r$out, "is required", fixed = TRUE)
+  expect_match(r$out, "DESCRIPTION", fixed = TRUE)
+  expect_identical(list.files(d, all.files = TRUE, no.. = TRUE), character(0))
+})
+
 test_that("barriers_seed.R refuses before any database (link#480)", {
   # A group the next run models cannot also be seeded.
   r <- run_r_driver("barriers_seed.R", c("--from=default:a", "--to=default_tuned:b",
