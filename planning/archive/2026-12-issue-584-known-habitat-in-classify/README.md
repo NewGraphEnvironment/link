@@ -17,11 +17,11 @@ Backlog move 34 (#584) landed batch 44: #573 and #132. link pins fresh v0.60.1. 
 
 - The pre-run gate before the next provincial run (`R/`, `inst/extdata/`, `DESCRIPTION` and the fresh pin changed); move 17 waits on this move.
 - fresh at the new tag into each host's shared library, and a re-prep (`load_all()` refuses anything below the floor).
-- Tell fresh's maintainers, on the issue that tracks fresh's contract test of link's internals, that link no longer calls `.frs_run_connectivity`, and that a link test now reads `.frs_range_pred()` (fresh runs link's tests in its own CI).
-- An issue for `data-raw/pretest_inputs.csv` mapping fresh's `inst/extdata/crossings.csv` to `none` while `.lnk_pipeline_load_crossings()` reads it.
-- With open decision option (a): the follow-up issue for `default`'s range rule and trigger, carrying 1e's numbers.
+- ~~Tell fresh's maintainers about `.frs_run_connectivity` and `.frs_range_pred()`~~: dropped (owner, 2026-12-11; fresh's CI already runs link's tests).
+- An issue for `data-raw/pretest_inputs.csv` mapping fresh's `inst/extdata/crossings.csv` to `none` while `.lnk_pipeline_load_crossings()` reads it: filed as #604.
+- With open decision option (a): the follow-up issue for `default`'s range rule and trigger, carrying 1e's numbers: filed as #603.
 - Drop the `zz584_*` schemas, the `working_*` schemas the builds kept, the scratch libraries and worktrees, on the host that ran them.
 
-The follow-up issue for `default`'s range rule is drafted in this archive's `findings.md` ("Follow-up issue draft"), to be filed on the owner's word.
+The follow-up issue for `default`'s range rule is #603 (filed 2026-12-11).
 
 Closed by: the pull request for branch 584-backlog-move-34-known-habitat-in-classif
