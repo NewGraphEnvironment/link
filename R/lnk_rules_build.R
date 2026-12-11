@@ -628,7 +628,7 @@ lnk_rules_build <- function(csv,
     }
 
     # fresh anchors waterbody-connected spawning on the species' first
-    # rear L or W rule (.frs_run_connectivity()) and reads `rearing` there.
+    # rear L or W rule (fresh::frs_habitat_connect()) and reads `rearing` there.
     # An area_only anchor is not `rearing`, so spawning would lose it.
     # Read the anchor the way fresh does rather than assume it is the lake.
     if (identical(spawn_rc, "rearing")) {

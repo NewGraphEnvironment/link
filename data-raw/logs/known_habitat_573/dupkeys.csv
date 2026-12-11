@@ -1,0 +1,25 @@
+label,wsg,habitat_dup_fresh_key,habitat_null_key,habitat_dup_persist_key,near_river_dup_fresh_key,near_river_null_key
+bcfp_before,BULK,dupkey query failed
+bcfp_before,MORR,dupkey query failed
+bcfp_before,ADMS,dupkey query failed
+bcfp_before,BABL,dupkey query failed
+bcfp_before,ELKR,dupkey query failed
+default_before,BABL,dupkey query failed
+bcfp_keysabsent,BABL,0,0,0,no table,no table
+default_before,MORR,dupkey query failed
+bcfp_keysabsent,MORR,0,0,0,no table,no table
+default_branch,MORR,0,0,0,0,0
+default_branch,BABL,0,0,0,0,0
+bcfp_after,BULK,0,0,0,no table,no table
+bcfp_after,ADMS,0,0,0,no table,no table
+bcfp_after,ELKR,0,0,0,no table,no table
+bcfp_after,MORR,0,0,0,no table,no table
+bcfp_after,BABL,0,0,0,no table,no table
+default_contain_round,MORR,0,0,0,0,0
+default_contain_round,BABL,0,0,0,0,0
+default_overlap,MORR,0,0,0,0,0
+default_overlap,BABL,0,0,0,0,0
+default_trigger,MORR,0,0,0,0,0
+default_trigger,BABL,0,0,0,0,0
+bcfp_trigger_contain,BULK,0,0,0,no table,no table
+bcfp_trigger_contain,ELKR,0,0,0,no table,no table

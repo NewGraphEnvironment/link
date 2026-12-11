@@ -1,0 +1,50 @@
+[setup] start 2026-12-07T05:04:27Z
+NOTICE:  schema "zz584_default_before" already exists, skipping
+NOTICE:  relation "streams" already exists, skipping
+NOTICE:  relation "streams_habitat_bt" already exists, skipping
+NOTICE:  relation "streams_habitat_ch" already exists, skipping
+NOTICE:  relation "streams_habitat_cm" already exists, skipping
+NOTICE:  relation "streams_habitat_co" already exists, skipping
+NOTICE:  relation "streams_habitat_pk" already exists, skipping
+NOTICE:  relation "streams_habitat_sk" already exists, skipping
+NOTICE:  relation "streams_habitat_st" already exists, skipping
+NOTICE:  relation "streams_habitat_wct" already exists, skipping
+NOTICE:  relation "streams_habitat_rb" already exists, skipping
+NOTICE:  relation "streams_habitat_gr" already exists, skipping
+NOTICE:  relation "streams_habitat_ko" already exists, skipping
+NOTICE:  relation "barriers" already exists, skipping
+NOTICE:  relation "barrier_overrides" already exists, skipping
+NOTICE:  relation "barrier_override_evidence" already exists, skipping
+NOTICE:  relation "streams_access" already exists, skipping
+NOTICE:  relation "streams_mapping_code" already exists, skipping
+NOTICE:  relation "streams_near_river" already exists, skipping
+NOTICE:  relation "pscis" already exists, skipping
+NOTICE:  schema "zz584_default_before" already exists, skipping
+NOTICE:  relation "log" already exists, skipping
+NOTICE:  relation "log_recompute" already exists, skipping
+NOTICE:  relation "log_input" already exists, skipping
+NOTICE:  relation "log_parameters_fresh" already exists, skipping
+NOTICE:  relation "log_parameters_habitat_thresholds" already exists, skipping
+NOTICE:  relation "log_dimensions" already exists, skipping
+NOTICE:  relation "log_parameters_barrier_lifts" already exists, skipping
+NOTICE:  relation "log_parameters_barrier_rules" already exists, skipping
+seed zz584_default_before from fresh_default: 9 groups: BABR,BULK,KISP,KLUM,LKEL,LSKE,MSKE,TAKL,USKE
+  barriers: 418179 rows; columns not in source: none
+  barrier_overrides: 1536 rows; columns not in source: none
+NOTICE:  schema "zz584_bcfp_keysabsent" already exists, skipping
+seed zz584_bcfp_keysabsent from fresh: 9 groups: BABR,BULK,KISP,KLUM,LKEL,LSKE,MSKE,TAKL,USKE
+  barriers: 418908 rows; columns not in source: none
+  barrier_overrides: 74 rows; columns not in source: none
+NOTICE:  schema "zz584_default_branch" already exists, skipping
+seed zz584_default_branch from fresh_default: 9 groups: BABR,BULK,KISP,KLUM,LKEL,LSKE,MSKE,TAKL,USKE
+  barriers: 418179 rows; columns not in source: none
+  barrier_overrides: 1536 rows; columns not in source: none
+NOTICE:  schema "zz584_bcfp_after" already exists, skipping
+seed zz584_bcfp_after from fresh: 37 groups: BABR,BBAR,BULL,CANO,CHWK,CLRH,COLR,COTR,DOGC,FRCN,HARR,KHOR,KISP,KLUM,KOTL,KOTR,LARL,LFRA,LKEL,LSKE,MFRA,MORK,MSKE,NARC,REVL,SETN,SHUL,SMAR,STHM,TABR,TAKL,THOM,TWAC,UARL,UFRA,USKE,ZYMO
+  barriers: 1746252 rows; columns not in source: none
+  barrier_overrides: 1079 rows; columns not in source: none
+NOTICE:  schema "zz584_default_arm" already exists, skipping
+seed zz584_default_arm from fresh_default: 9 groups: BABR,BULK,KISP,KLUM,LKEL,LSKE,MSKE,TAKL,USKE
+  barriers: 418179 rows; columns not in source: none
+  barrier_overrides: 1536 rows; columns not in source: none
+[setup] done 2026-12-07T05:17:12Z

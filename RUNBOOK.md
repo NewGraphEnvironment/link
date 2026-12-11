@@ -496,6 +496,12 @@ KO's, for four reasons (`data-raw/access_disagree_349.R`, `research/access_colum
 **The gate, `lnk_habitat_gate()`**: where `access_<sp>` = 0, the five flags go FALSE on the
 **persist** per-species tables; rows `user_habitat_classification` marks keep `spawning` /
 `rearing` (known habitat, as `frs_habitat_overlay()` forces it), `accessible` still goes FALSE.
+A segment is matched to a known row as the overlay matched it: same blue line, and the bundle's
+`pipeline: habitat_range_mode` (#573; `contain` when absent: the segment's measures inside the
+row's; `contain_round`: the same on measures rounded to the metre, bcfishpass's join; `overlap`:
+any overlap past 1 cm). The gate holds its own copy of fresh's predicate (`.lnk_range_pred()`,
+held equal to fresh's `.frs_range_pred()` by a test) and reads the mode from the overlay table
+`.lnk_habitat_gate_overlay()` hands every caller (`attr(, "range_mode")`), so no caller passes it.
 It runs in `lnk_pipeline_run()` after the second persist (so mapping codes are built from
 persist after it), in `wsg_recompute_one.R` after `lnk_access(merge = TRUE)`, and in
 `habitat_variants_build.R`'s recompute and variant persists. Counts land on `log` /
@@ -2208,7 +2214,7 @@ next dispatch.**
     mainlines). They then go through the rearing cluster pass like any stream. So a lake's
     hectares and its km follow different tests. RB has `cluster_rearing = FALSE`, so
     its lake km follow none.
-  - **The spawning anchor is fresh's first rear L or W rule** (`.frs_run_connectivity()`).
+  - **The spawning anchor is fresh's first rear L or W rule** (`fresh::frs_habitat_connect()`).
     In the additive branch W comes before L. `lnk_rules_build()` refuses connected rearing,
     and an `area_only` anchor, on a species with `spawn_requires_connected = rearing`.
   - **Reservoirs:** fresh's rule compiler reads `fwa_lakes_poly` + `fwa_manmade_waterbodies_poly`,
@@ -2372,9 +2378,21 @@ next dispatch.**
   with no MAD range. To score a run made with a swapped method table, swap it on the
   same `cfg` object (`cfg$files$parameters_habitat_method$path`) before validating:
   `lnk_pipeline_classify(method_csv =)` is invisible to the validator.
-- **Connectivity reads no size model.** `.frs_run_connectivity` takes no
+- **Connectivity reads no size model.** `fresh::frs_habitat_connect()` takes no
   `params_method`; its one width test (`.frs_connected_waterbody`,
   `spawn_connected_cw_min`) is 0 for SK/KO in every bundle, so it is inert.
+- **Known spawning as a rearing trigger (#132).** `lnk_pipeline_connect()` calls the exported
+  `fresh::frs_habitat_connect()` (fresh 0.59.0; it called the internal `.frs_run_connectivity`
+  before, which is now a wrapper of it). A bundle that sets `pipeline: known_spawning_connect:`
+  (`species:`, and optionally `upstream:`) also passes `<schema>.user_habitat_classification`:
+  a segment it marks as known spawning counts as spawning when a rearing cluster is tested,
+  for the `species:` listed (each needs `cluster_rearing`, or connect stops), in the upstream
+  check only for those under `upstream:` (all of them when it is absent); it never sets
+  `spawning`. Segments match the table's ranges by `habitat_range_mode`. The `bcfishpass`
+  bundle sets it as bcfishpass's rearing models read `streams_habitat_known` (species BT, CH,
+  CO, ST, WCT; upstream BT; `contain_round`). `default` sets neither key: it applies the
+  overlay, which has already written known spawning into `spawning` before connect, and keeps
+  exact containment (owner, #584).
 
 ---
 
@@ -2720,10 +2738,11 @@ hand: a cloud host installs fresh at prep from the `Remotes:` pin, and a persist
 gets it when the run is launched with `--auto-install` (`worker_prep.sh`'s `install-fresh`
 stage), which re-checks its `RemoteSha` against the dispatcher's.
 
-**fresh's internals are pinned by ordered signature (link#504).** link reaches four
-non-exported fresh functions through `getFromNamespace()`: `.frs_run_connectivity`,
-`.frs_habitat_models`, `.frs_near_river_specs` and `.frs_sql_num`, the last three called
-positionally. `lnk_preflight_fresh()` checks each against
+**fresh's internals are pinned by ordered signature (link#504).** link reaches three
+non-exported fresh functions through `getFromNamespace()`: `.frs_habitat_models`,
+`.frs_near_river_specs` and `.frs_sql_num`, all three called positionally. A fourth,
+`.frs_run_connectivity`, left the list when `lnk_pipeline_connect()` moved to the exported
+`fresh::frs_habitat_connect()` (link#584). `lnk_preflight_fresh()` checks each against
 `.lnk_fresh_required_internal_formals()`: it passes when the declared formals are the
 installed function's leading formals, in order, and any formal after them has a default,
 and reports a mismatch as `mismatched_internal_formals` ("changed internal signatures").
@@ -2734,7 +2753,18 @@ guard (`.lnk_fresh_internal_callsites()`) finds every `getFromNamespace()` call 
 in link's namespace and requires the set to equal the pinned list; it refuses a call
 whose `x` or `ns` is not a literal, and does not see `get(…, envir = asNamespace("fresh"))`
 or `asNamespace("fresh")$x`. fresh's contract test of the same internals is
-NewGraphEnvironment/fresh#329. The pin is fresh v0.58.0 since the link release that closed #564:
+NewGraphEnvironment/fresh#329. The pin is fresh v0.60.1 since the link release that closed #584:
+fresh 0.59.0 added the overlay's `range_mode` and the exported `frs_habitat_connect(known =)`,
+which `habitat_range_mode` and `known_spawning_connect` reach, and 0.60.0 gave the tables
+fresh writes a unique key (`linear_feature_id, id_segment, species_code` on
+`streams_habitat`; `linear_feature_id, id_segment, measure, threshold, distance_max` on the
+near-river table, which holds no `species_code`),
+refusing a table that already holds a duplicate and a write over ground already held.
+link writes each table once per build into a table emptied first (`overwrite` TRUE, and
+the near-river table dropped before classify), its own persist tables already carry a
+stricter key per group, and builds at main on 0.58.0 and at the pin with no bundle key set
+are identical row for row (`data-raw/logs/known_habitat_573/`). It was v0.58.0 from the
+link release that closed #564:
 `frs_aggregate()` places each point on one segment itself (fresh 0.57.2), so
 `lnk_aggregate()` no longer restricts the walk to its own pick, no persisted output
 moves and no per-crossing row moves (`data-raw/logs/fresh_pin_564/`). That change is

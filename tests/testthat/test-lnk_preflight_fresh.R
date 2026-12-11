@@ -55,6 +55,11 @@ test_that("a pre-0.35.0 frs_habitat_classify signature is caught (#286)", {
     NULL
   }
   ns$frs_habitat_predicates <- function(sp_params) NULL
+  # fresh 0.58.0's frs_habitat_overlay, before the range rule (#573);
+  # frs_habitat_connect arrived with it in 0.59.0, so it is absent here (#132)
+  ns$frs_habitat_overlay <- function(conn, from, to, bridge, species,
+                                     habitat_types, by, species_col,
+                                     verbose) NULL
   # fresh 0.54.0's frs_db_conn, before the connect timeout (#288)
   ns$frs_db_conn <- function(dbname = NULL, host = NULL, port = NULL,
                              user = NULL, password = NULL) {
@@ -80,6 +85,11 @@ test_that("a pre-0.35.0 frs_habitat_classify signature is caught (#286)", {
                 "frs_habitat_predicates(model)",
                 "frs_habitat_predicates(near_river_table)",
                 "frs_habitat_predicates(near_river_lfid)",
+                "frs_habitat_overlay(range_mode)",
+                "frs_habitat_connect(known)", "frs_habitat_connect(known_col)",
+                "frs_habitat_connect(known_species)",
+                "frs_habitat_connect(known_upstream)",
+                "frs_habitat_connect(range_mode)",
                 "frs_network_features(result)",
                 "frs_order_child(channel_width_max)",
                 "frs_order_child(gradient_max)",
@@ -97,7 +107,7 @@ test_that("a pre-0.35.0 frs_habitat_classify signature is caught (#286)", {
 test_that("the internals' formals list and the internals list agree", {
   expect_identical(names(.lnk_fresh_required_internal_formals()),
                    .lnk_fresh_required_internal())
-  expect_length(.lnk_fresh_required_internal(), 4L)
+  expect_length(.lnk_fresh_required_internal(), 3L)
 })
 
 test_that("each declared internal's formals equal the installed fresh's (#504)", {
@@ -146,16 +156,15 @@ test_that("a changed internal signature fails and is named (#504)", {
 })
 
 test_that("lnk_preflight_fresh fails and reports a changed internal signature", {
-  # Against the real fresh: a declared order the installed .frs_run_connectivity
+  # Against the real fresh: a declared order the installed .frs_habitat_models
   # does not have, as a reorder in fresh would present.
   skip_if_not_installed("fresh")
-  want <- list(.frs_run_connectivity = c("table", "conn", "habitat", "species",
-                                         "params", "params_fresh", "verbose"))
+  want <- list(.frs_habitat_models = c("params_method", "wsg_codes"))
   res <- lnk_preflight_fresh(required_internal_formals = want, quiet = TRUE)
   expect_false(res$ok)
   expect_length(res$mismatched_internal_formals, 1L)
   expect_match(res$mismatched_internal_formals,
-               "^\\.frs_run_connectivity\\(want: table, conn, ")
+               "^\\.frs_habitat_models\\(want: params_method, wsg_codes; ")
   expect_match(res$message, "changed internal signatures", fixed = TRUE)
 })
 

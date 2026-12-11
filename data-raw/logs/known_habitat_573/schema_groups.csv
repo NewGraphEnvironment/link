@@ -1,0 +1,150 @@
+schema,watershed_group_code,barrier_rows,source
+zz584_bcfp_before,ADMS,31027,built in this schema
+zz584_bcfp_before,BABL,21800,built in this schema
+zz584_bcfp_before,BABR,35898,copied by seed.R
+zz584_bcfp_before,BBAR,50503,copied by seed.R
+zz584_bcfp_before,BULK,61198,built in this schema
+zz584_bcfp_before,BULL,35702,copied by seed.R
+zz584_bcfp_before,CANO,30790,copied by seed.R
+zz584_bcfp_before,CHWK,9804,copied by seed.R
+zz584_bcfp_before,CLRH,67441,copied by seed.R
+zz584_bcfp_before,COLR,52888,copied by seed.R
+zz584_bcfp_before,COTR,16656,copied by seed.R
+zz584_bcfp_before,DOGC,19069,copied by seed.R
+zz584_bcfp_before,ELKR,65308,built in this schema
+zz584_bcfp_before,FRCN,63543,copied by seed.R
+zz584_bcfp_before,HARR,35733,copied by seed.R
+zz584_bcfp_before,KHOR,58764,copied by seed.R
+zz584_bcfp_before,KISP,58244,copied by seed.R
+zz584_bcfp_before,KLUM,56080,copied by seed.R
+zz584_bcfp_before,KOTL,92824,copied by seed.R
+zz584_bcfp_before,KOTR,64672,copied by seed.R
+zz584_bcfp_before,LARL,75568,copied by seed.R
+zz584_bcfp_before,LFRA,41306,copied by seed.R
+zz584_bcfp_before,LKEL,5507,copied by seed.R
+zz584_bcfp_before,LSKE,55338,copied by seed.R
+zz584_bcfp_before,MFRA,9175,copied by seed.R
+zz584_bcfp_before,MORK,78998,copied by seed.R
+zz584_bcfp_before,MORR,39325,built in this schema
+zz584_bcfp_before,MSKE,66622,copied by seed.R
+zz584_bcfp_before,NARC,7469,copied by seed.R
+zz584_bcfp_before,REVL,55132,copied by seed.R
+zz584_bcfp_before,SETN,148106,copied by seed.R
+zz584_bcfp_before,SHUL,40842,copied by seed.R
+zz584_bcfp_before,SMAR,60478,copied by seed.R
+zz584_bcfp_before,STHM,29820,copied by seed.R
+zz584_bcfp_before,TABR,5593,copied by seed.R
+zz584_bcfp_before,TAKL,16857,copied by seed.R
+zz584_bcfp_before,THOM,50378,copied by seed.R
+zz584_bcfp_before,TWAC,6611,copied by seed.R
+zz584_bcfp_before,UARL,59695,copied by seed.R
+zz584_bcfp_before,UFRA,75980,copied by seed.R
+zz584_bcfp_before,USKE,63165,copied by seed.R
+zz584_bcfp_before,ZYMO,45001,copied by seed.R
+zz584_bcfp_keysabsent,BABL,21800,built in this schema
+zz584_bcfp_keysabsent,BABR,35898,copied by seed.R
+zz584_bcfp_keysabsent,BULK,61197,copied by seed.R
+zz584_bcfp_keysabsent,KISP,58244,copied by seed.R
+zz584_bcfp_keysabsent,KLUM,56080,copied by seed.R
+zz584_bcfp_keysabsent,LKEL,5507,copied by seed.R
+zz584_bcfp_keysabsent,LSKE,55338,copied by seed.R
+zz584_bcfp_keysabsent,MORR,39325,built in this schema
+zz584_bcfp_keysabsent,MSKE,66622,copied by seed.R
+zz584_bcfp_keysabsent,TAKL,16857,copied by seed.R
+zz584_bcfp_keysabsent,USKE,63165,copied by seed.R
+zz584_bcfp_after,ADMS,31027,built in this schema
+zz584_bcfp_after,BABL,21800,built in this schema
+zz584_bcfp_after,BABR,35898,copied by seed.R
+zz584_bcfp_after,BBAR,50503,copied by seed.R
+zz584_bcfp_after,BULK,61198,built in this schema
+zz584_bcfp_after,BULL,35702,copied by seed.R
+zz584_bcfp_after,CANO,30790,copied by seed.R
+zz584_bcfp_after,CHWK,9804,copied by seed.R
+zz584_bcfp_after,CLRH,67441,copied by seed.R
+zz584_bcfp_after,COLR,52888,copied by seed.R
+zz584_bcfp_after,COTR,16656,copied by seed.R
+zz584_bcfp_after,DOGC,19069,copied by seed.R
+zz584_bcfp_after,ELKR,65308,built in this schema
+zz584_bcfp_after,FRCN,63543,copied by seed.R
+zz584_bcfp_after,HARR,35733,copied by seed.R
+zz584_bcfp_after,KHOR,58764,copied by seed.R
+zz584_bcfp_after,KISP,58244,copied by seed.R
+zz584_bcfp_after,KLUM,56080,copied by seed.R
+zz584_bcfp_after,KOTL,92824,copied by seed.R
+zz584_bcfp_after,KOTR,64672,copied by seed.R
+zz584_bcfp_after,LARL,75568,copied by seed.R
+zz584_bcfp_after,LFRA,41306,copied by seed.R
+zz584_bcfp_after,LKEL,5507,copied by seed.R
+zz584_bcfp_after,LSKE,55338,copied by seed.R
+zz584_bcfp_after,MFRA,9175,copied by seed.R
+zz584_bcfp_after,MORK,78998,copied by seed.R
+zz584_bcfp_after,MORR,39325,built in this schema
+zz584_bcfp_after,MSKE,66622,copied by seed.R
+zz584_bcfp_after,NARC,7469,copied by seed.R
+zz584_bcfp_after,REVL,55132,copied by seed.R
+zz584_bcfp_after,SETN,148106,copied by seed.R
+zz584_bcfp_after,SHUL,40842,copied by seed.R
+zz584_bcfp_after,SMAR,60478,copied by seed.R
+zz584_bcfp_after,STHM,29820,copied by seed.R
+zz584_bcfp_after,TABR,5593,copied by seed.R
+zz584_bcfp_after,TAKL,16857,copied by seed.R
+zz584_bcfp_after,THOM,50378,copied by seed.R
+zz584_bcfp_after,TWAC,6611,copied by seed.R
+zz584_bcfp_after,UARL,59695,copied by seed.R
+zz584_bcfp_after,UFRA,75980,copied by seed.R
+zz584_bcfp_after,USKE,63165,copied by seed.R
+zz584_bcfp_after,ZYMO,45001,copied by seed.R
+zz584_bcfp_arm,BULK,61198,built in this schema
+zz584_bcfp_arm,BULL,35702,copied by seed.R
+zz584_bcfp_arm,CANO,30790,copied by seed.R
+zz584_bcfp_arm,CLRH,67441,copied by seed.R
+zz584_bcfp_arm,COLR,52888,copied by seed.R
+zz584_bcfp_arm,ELKR,65308,built in this schema
+zz584_bcfp_arm,KHOR,58764,copied by seed.R
+zz584_bcfp_arm,KISP,58244,copied by seed.R
+zz584_bcfp_arm,KLUM,56080,copied by seed.R
+zz584_bcfp_arm,KOTL,92824,copied by seed.R
+zz584_bcfp_arm,KOTR,64672,copied by seed.R
+zz584_bcfp_arm,LARL,75568,copied by seed.R
+zz584_bcfp_arm,LKEL,5507,copied by seed.R
+zz584_bcfp_arm,LSKE,55338,copied by seed.R
+zz584_bcfp_arm,MORR,39325,copied by seed.R
+zz584_bcfp_arm,MSKE,66622,copied by seed.R
+zz584_bcfp_arm,REVL,55132,copied by seed.R
+zz584_bcfp_arm,SMAR,60478,copied by seed.R
+zz584_bcfp_arm,UARL,59695,copied by seed.R
+zz584_bcfp_arm,USKE,63165,copied by seed.R
+zz584_bcfp_arm,ZYMO,45001,copied by seed.R
+zz584_default_before,BABL,21680,built in this schema
+zz584_default_before,BABR,35798,copied by seed.R
+zz584_default_before,BULK,61005,copied by seed.R
+zz584_default_before,KISP,58191,copied by seed.R
+zz584_default_before,KLUM,55939,copied by seed.R
+zz584_default_before,LKEL,5489,copied by seed.R
+zz584_default_before,LSKE,55241,copied by seed.R
+zz584_default_before,MORR,39232,built in this schema
+zz584_default_before,MSKE,66561,copied by seed.R
+zz584_default_before,TAKL,16838,copied by seed.R
+zz584_default_before,USKE,63117,copied by seed.R
+zz584_default_branch,BABL,21680,built in this schema
+zz584_default_branch,BABR,35798,copied by seed.R
+zz584_default_branch,BULK,61005,copied by seed.R
+zz584_default_branch,KISP,58191,copied by seed.R
+zz584_default_branch,KLUM,55939,copied by seed.R
+zz584_default_branch,LKEL,5489,copied by seed.R
+zz584_default_branch,LSKE,55241,copied by seed.R
+zz584_default_branch,MORR,39232,built in this schema
+zz584_default_branch,MSKE,66561,copied by seed.R
+zz584_default_branch,TAKL,16838,copied by seed.R
+zz584_default_branch,USKE,63117,copied by seed.R
+zz584_default_arm,BABL,21680,built in this schema
+zz584_default_arm,BABR,35798,copied by seed.R
+zz584_default_arm,BULK,61005,copied by seed.R
+zz584_default_arm,KISP,58191,copied by seed.R
+zz584_default_arm,KLUM,55939,copied by seed.R
+zz584_default_arm,LKEL,5489,copied by seed.R
+zz584_default_arm,LSKE,55241,copied by seed.R
+zz584_default_arm,MORR,39232,built in this schema
+zz584_default_arm,MSKE,66561,copied by seed.R
+zz584_default_arm,TAKL,16838,copied by seed.R
+zz584_default_arm,USKE,63117,copied by seed.R

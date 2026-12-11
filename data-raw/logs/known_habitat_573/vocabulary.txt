@@ -1,0 +1,11 @@
+lnk_vocabulary_resolve() at main (a3e0b879, fresh 0.58.0) and at this branch (fresh 0.60.1), 2026-12-07:
+neither new key is read by a token spec, so no token moves and vocabulary.csv gains no row.
+
+main   bcfishpass  cut-full-ssf-all-4 acc-bcfp-6 grad-seg q-fwapg
+main   default     cut-full-top-5 acc-v9 grad-seg q-fwapg
+branch bcfishpass  cut-full-ssf-all-4 acc-bcfp-6 grad-seg q-fwapg
+branch default     cut-full-top-5 acc-v9 grad-seg q-fwapg
+branch bundles/bcfp_trigger_contain   cut-full-ssf-all-4 acc-bcfp-6 grad-seg q-fwapg
+branch bundles/default_contain_round  cut-full-top-5 acc-v9 grad-seg q-fwapg
+branch bundles/default_overlap        cut-full-top-5 acc-v9 grad-seg q-fwapg
+branch bundles/default_trigger        cut-full-top-5 acc-v9 grad-seg q-fwapg

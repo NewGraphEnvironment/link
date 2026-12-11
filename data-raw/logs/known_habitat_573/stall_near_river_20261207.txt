@@ -1,0 +1,3 @@
+# active statements at 2026-12-07T10:25:43Z, two near-river walks run concurrently (BABL default_branch, MORR default_branch)
+23041 | 03:48:22.431989 |  |  | CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_widt
+40977 | 00:44:56.150724 |  |  | CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_widt

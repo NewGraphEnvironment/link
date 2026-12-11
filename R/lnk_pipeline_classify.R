@@ -143,7 +143,9 @@ lnk_pipeline_classify <- function(conn, aoi, cfg, loaded, schema,
   # columns. The target `fresh.streams_habitat` is keyed by
   # `id_segment` only, and the source is keyed by `(blue_line_key,
   # drm)` with range `[drm, urm]` — so we need a 3-way bridge through
-  # `fresh.streams` for range containment. Requires fresh >= 0.22.0.
+  # `fresh.streams`, a segment matched to a range by the bundle's
+  # `pipeline: habitat_range_mode` (`contain` when absent; fresh 0.59.0,
+  # #573), the rule lnk_habitat_gate() keeps the overlay's flags by.
   apply_overlay <- isTRUE(cfg$pipeline$apply_habitat_overlay %||% TRUE)
   if (!is.null(loaded$user_habitat_classification) && apply_overlay) {
     fresh::frs_habitat_overlay(conn,
@@ -153,6 +155,7 @@ lnk_pipeline_classify <- function(conn, aoi, cfg, loaded, schema,
       species = species,
       species_col = "species_code",
       habitat_types = c("spawning", "rearing"),
+      range_mode = .lnk_range_mode(cfg),
       verbose = FALSE)
   }
 
