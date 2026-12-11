@@ -95,6 +95,20 @@ research check (2 files flagged: `species_presence.md`, placed in batch 46, and 
 sections, a historical file move 24 left as it is) · the pass's own issue, #589 · no umbrella filed: #588 joins
 move 33, and move 29 opens
 
+**Verified:** 2026-12-11 against 32 open issues · **Produced by:** a read of the six open issues the file
+did not place (#598, #597, #596, #593, #591, #590) and their comments (one carried any: #597's in-flight note,
+whose branch never reached `origin`, so this pass is that sweep); the twelve issues the owner closed on
+2026-12-11 (#2, #20, #21, #52, #115, #130, #133, #169, #213, #322, #343, #389), each read with its closing
+comment and taken out of the singles; each new premise against `origin/main` (07d45c41): `data-raw/query_width_mad_equivalent.R`
+still defaults `--out` to #307's directory, `data-raw/habitat_variants_build.R`'s `start_cluster()` still calls
+`parallel::makeCluster(n, outfile = "")` with no port while PUBLISH's pool passes `.lnk_free_port()`, neither
+script is on the pre-run gate's paths, and `default_minimal`'s `config.yaml` sets no discharge key; #593 is in
+flight on its own branch; open work in the knowledge repository on the minimal network's flows
+(`repo:NewGraphEnvironment/knowledge is:open wet discharge minimal`: the retune #598 is for, open, which leaves
+the method table to be named); the research check (1 file flagged: the 2026-05-11 parity record on sections, a
+historical file move 24 left as it is) · the pass's own issue, #597 · two umbrellas filed, for moves 36 and 37; #590 joins move 29 as batch 49, and #389's last box, the province-wide `default_mad` run, rides
+move 17 (#502's body lists it)
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -132,7 +146,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/594 | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
@@ -146,18 +160,20 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 28 | #552 | 37, 40: a link-owned table of fish observations, and a barrier rule that reads our own field assessments (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/569 | E | 23, 26, 27 | fable then opus |
 | - [x] 31 | #571 | 41: fresh 0.58.0, and `lnk_aggregate()` without its own segment pick (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/576 | I | — | opus |
 | - [x] 32 | #572 | 42: the first row of link's own observations, the Duncan cutthroat (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/581 | E | 31 | sonnet |
-| - [ ] 29 | #553 | 38: kokanee back in `default` (1 issue) | open | E | 12, 23, 26, 27, 28, 31, 32, 33, 34, 35 | opus |
+| - [ ] 29 | #553 | 38, 49: kokanee back in `default`, eleven salmon and steelhead presence cells (2 issues) | open | E | 12, 23, 26, 27, 28, 31, 32, 33, 34, 35 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
+| - [ ] 36 | #600 | 47, 48: two `data-raw/` scripts made safe to re-run (2 issues) | open | K | — | sonnet |
+| - [ ] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | open | E | 29, 34 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the BULK and MORR tiles trial (in flight on its own branch), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (in flight on its own branch), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
 What knowledge waits on, placed (#468's table): #460, #462 and #463 in batch 1; #400 in batch 2; #434 in
-batch 3; #402 and rainbow trout's return in batch 5; #346 in batch 17 (closed by move 12) and #343 as a single; rainbow trout's return (#497, knowledge#148) in batch 24; the province-wide `default_parent` build (#490, knowledge#220's member 2) in batch 25; grayling's proposed `default` (#580) and chinook's rearing MAD floor (#588) in batch 43. #444 is closed: its table is
+batch 3; #402 and rainbow trout's return in batch 5; #346 in batch 17 (closed by move 12) and #343 (closed 2026-12-11, its MAD minima knowledge's to fit); rainbow trout's return (#497, knowledge#148) in batch 24; the province-wide `default_parent` build (#490, knowledge#220's member 2) in batch 25; grayling's proposed `default` (#580) and chinook's rearing MAD floor (#588) in batch 43. #444 is closed: its table is
 built and knowledge#120 reads it.
 
 ## Order
@@ -210,6 +226,10 @@ built and knowledge#120 reads it.
 | 44 | #584 | known habitat in classify and connect: #573, #132 | 2 | the pin, 0.60.1 or 0.59.0; each bundle's `range_mode`; which bundles pass known spawning to connect | — | one fresh pin and one pre-run gate pay for both; both hand the bundle's known habitat to fresh |
 | 45 | #585 | the publish test's flake: #575 | 1 | — | likely | cheap; a red publish test should mean the refusal broke, not the stub |
 | 46 | #585 | `research/species_presence.md` under the limit: #582 | 1 | — | likely | one research check; before move 29 adds kokanee's story to the file |
+| 47 | #600 | the variants pool on a free port: #591 | 1 | — | likely | one line in the variants builder, with the helper PUBLISH's pool already uses |
+| 48 | #600 | `--out` required in the width-to-MAD script: #596 | 1 | — | likely | one argument check; the same small `data-raw/` review as batch 47 |
+| 49 | #553 | eleven salmon and steelhead presence cells: #590 | 1 | each cell's call from a source; whether McPhail (2007) is got first | — | the same presence overlay, review tracker and `acc` row as batch 38 |
+| 50 | #601 | a minimal-network bundle on wet's discharge: #598 | 1 | a child of `default_minimal` or keys on it; whose method table (knowledge's retune names it); the provincial run's decisions | — | one bundle and one build give knowledge's retune its flows |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -563,7 +583,8 @@ provincial builds stale.
 schema at a quiet time, `snapshot_bcfp.sh --force` per host, the variants bases, the next PUBLISH's minutes)
 comes first; then #490 (a provincial `default` run and a provincial `default_minimal` run at one `acc`, one link commit and
 one fresh, `streams_parent` rebuilt, then a province-wide `default_parent` build into
-`fresh_default_parent`). Every re-model owed since 0.82.0 rides the `default` run; the pre-run gate runs on
+`fresh_default_parent`), and, folded in by the owner on 2026-12-11, the province-wide `default_mad` run
+(`study_area_run.sh --config=default_mad`), #389's last box (its other boxes landed in PR #586). Every re-model owed since 0.82.0 rides the `default` run; the pre-run gate runs on
 each bundle first, and every host's primitives are re-snapshotted. Gate: the operator's word, and the run
 decisions stated per run; whether move 11's `acc` row goes in first. It waits on moves 31 and 34 (the fresh pin the
 builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again).
@@ -887,28 +908,74 @@ limits, deleting what later findings superseded; `data-raw/wsg_species_presence_
 `CLAUDE.md`'s status blocks cite its sections by heading, so each citation follows its heading). No gate. Before move 29, which adds kokanee's story to the
 file.
 
+### 47. The variants pool on a free port
+
+- [ ] Carried by move 36, #600
+
+**Touches:** `data-raw/habitat_variants_build.R`
+
+#591 (`start_cluster()` calls `parallel::makeCluster(n, outfile = "")` on parallel's unchecked random port;
+pass `port = .lnk_free_port()`, the helper `R/lnk_publish.R` added for PUBLISH's pool in move 35). The script
+loads link with `load_all()`, so the helper is in reach, and it is outside the pre-run gate's paths. No gate.
+
+### 48. `--out` required in the width-to-MAD script
+
+- [ ] Carried by move 36, #600
+
+**Touches:** `data-raw/query_width_mad_equivalent.R`
+
+#596 (the script defaults `--out` to `data-raw/logs/habitat_thresholds_307/`, #307's committed evidence, so a
+re-run without `--out` rewrites it; the issue recommends refusing to run without `--out`, as the drivers refuse
+without `--config`). Outside the pre-run gate's paths. No gate beyond the issue's recommended option.
+
+### 49. Eleven salmon and steelhead presence cells from the literature
+
+- [ ] Carried by move 29, #553
+
+**Touches:** `inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv`, `inst/extdata/configs/default/wsg_species_presence_review.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/vocabulary.csv`, `research/species_presence.md`, a new `data-raw/logs/presence_literature_590/`
+
+#590 (OKAN and SIML steelhead, ATLL and KUSR chinook, TESR chum and TUTR steelhead in the Yukon, and five chum
+and chinook cells in the Mackenzie, each left unmarked by the first presence review until a literature review):
+each cell's call from a source, a changed cell an overlay row with its reason. Filed by move 35 at the owner's
+answer to its plan gate, so it joins move 29, whose batch 38 edits the same overlay, tracker and `acc` row: one
+new `acc` row pays for both. Gate: each cell's call; whether McPhail (2007), not in the library, is got first.
+
+### 50. A minimal-network bundle on wet's discharge with the fill
+
+- [ ] Carried by move 37, #601
+
+**Touches:** `inst/extdata/configs/default_minimal/config.yaml`, a new `inst/extdata/configs/default_minimal_wet/config.yaml`, `inst/extdata/vocabulary.csv`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_vocabulary.R`, `RUNBOOK.md`, a new `data-raw/logs/minimal_wet_598/`
+
+#598 (a minimal-network build reading wet's annual pick with the main-stem fill, `discharge_source: wet` and
+`discharge_fill: true`, so the knowledge repository can retune its published flow thresholds on the discharge
+`default_tuned` reads them on; the fill reaches only groups whose classification reads discharge, and
+`default`'s method table puts every group on `cw`, so which method table the bundle reads decides where the
+fill applies). Then a provincial run of it. Gate: a new child of `default_minimal` or keys on it; which method
+table, which the knowledge repository's retune names; the provincial run's decisions, on the operator's word.
+It waits on moves 34 and 29, which edit its test and vocabulary files.
+
 ## Singles
 
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key; fresh's half is its open move giving `id_segment` its identity at assignment (its two earlier issues closed).
-- #115: gradient classes derived from `access_gradient_max` would move cuts (a `cut` token), within the bcfishpass class set #326 enforces.
 - #366: the downstream checks reviewed against fwapg's walk measurement; waits on fwapg#36.
-- #169: simplify `lnk_persist_init()` once a clean snapshot lands in the infrastructure repository (#204, which it pulled against, closed 2026-11-27).
-- #133: non-FWA column names; waits on fresh#44.
-- #213: a link-against-link mapping-code compare; unblocked since #212 closed (2026-11-23), its compare still unbuilt.
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
-- #130: BULK SK's upstream-spawning over-credit, parked as the only outlier; close as an accepted divergence or measure more groups.
 - #332: a desktop GeoPackage of the export; after move 5, with its QGIS consumer.
-- #52: channel-class break positions against gradient thresholds; research.
-- #21: growing-season degree days as an intrinsic variable; research, its temperature input is outside link.
-- #20: literature and observation evidence for each departure from bcfishpass; knowledge now holds the literature evidence table.
-- #2: a fish passage literature store; knowledge now holds the literature stores.
 - #270: fwapg's load trace as `loader` rows; move 6 (PR #485) shipped the wrapper, which can be checked only at the next Freshwater Atlas reload.
-- #343: GR, RB and KO MAD minima on wet's discharge; move 12 (PR #586) left it open in batch 17, its work moving to the knowledge repository: marked done by hand once the knowledge issue move 12 drafted is filed, on the owner's word.
-- #322: WCT thresholds from observations, scored on held-out groups; left open in batch 17 by move 12 (PR #586) the same way, done by hand once that knowledge issue is filed.
-- #389: `default_mad`, written and proved on five groups by move 12 (PR #586); its last item, the province-wide `default_mad` run beside the other bundles, rides move 17's provincial runs on the operator's word.
 
 ## Closed and transferred
 
+- #2: closed 2026-12-11 as superseded: the knowledge repository built the fish passage literature store.
+- #20: closed 2026-12-11 as superseded: the knowledge repository's habitat-modelling store and its literature evidence table do this work; its parent, #19, is closed.
+- #21: closed 2026-12-11 as transferred: growing-season degree days against age-0 length is open in the knowledge repository; the temperature input is outside link.
+- #52: closed 2026-12-11 as superseded: habitat classified on reach-scale gradient with the fine breaks kept for access shipped as the minimal network (#415) and `default_parent` (#463, 0.81.0).
+- #115: closed 2026-12-11, not worth it: since #326 `lnk_pipeline_prepare()` refuses any access class outside the gradient-class set, so deriving the set would mint a cut token and change nothing a reader sees.
+- #130: closed 2026-12-11 as an accepted divergence: BULK sockeye is the only outlier, and its figures predate #326.
+- #133: closed 2026-12-11, not worth it for now: nothing feeds link non-FWA data; reopen when something does.
+- #169: closed 2026-12-11, not worth it: `lnk_persist_init()` now carries the species-column additions, the evidence-key migration and the view key, and the snapshot it waited on has not landed.
+- #213: closed 2026-12-11, not worth it: `bcfishpass` and `default` cut streams differently since #326 and #396, so an exact-key compare would drop most rows; #593's diff layer and `data-raw/habitat_diff_segments.R` compare link against link.
+- #322: closed 2026-12-11 as transferred to the knowledge repository: link retired its threshold ladders in 0.106.0 (#480), so westslope cutthroat calibration is knowledge's (the issue taking it over is drafted in move 12's archived findings).
+- #343: closed 2026-12-11 as transferred to the knowledge repository on the same grounds as #322 (GR, RB and KO MAD minima).
+- #389: closed 2026-12-11 as done: every box but the province-wide `default_mad` run landed in PR #586 (0.106.0); that run is folded into move 17 (batch 25), whose umbrella lists it.
 - #548: deleted between this pass's two listings (2026-12-03); it was the public read of `habitat/` for published builds, on the publish track, and its text is kept privately, outside this repository.
 - #335: closed 2026-12-01 by PR #559 (0.101.0), which writes one PMTiles file per config; publishing the tiles is owed on the operator's word, as #566 on the publish track.
 - #279: superseded by #508 (consolidate the six grown research files) and #509 (re-verify and date the ten undated ones), which carry its two open asks; PR #503 (move 3) did the rest; closed 2026-11-23.
