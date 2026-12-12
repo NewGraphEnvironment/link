@@ -1,0 +1,9 @@
+## Outcome
+
+The second backlog sweep of 2026-12-11 placed the three issues filed from move 34's build. #603 (`default`'s known-habitat range rule) became move 38 (#608, batch 51, `opus`), waiting on moves 29 and 37, with which it shares `default`'s `config.yaml`, `test-lnk_config.R` and `RUNBOOK.md`. #604 (drop the read of fresh's crossings CSV, option 1, with the misc append and the in-place updates beside it) and #605 (a temp-table test scoped to its session) became move 39 (#609, batches 52 and 53, `sonnet`), clashing with nothing. Move 17 waits on move 39 so its pre-run gate runs once after #604's `R/` change; move 38 lands before move 17 where it can, not as a wait (owner, at the plan gate, 2026-12-12). #591, #596 and #600 closed by PR #607 (move 36) between the report and the go and went to `## Closed and transferred`. Review learned one thing worth keeping for later sweeps: describe a shared artifact by counting what it covers, not by the member a batch cares about. Batch 52 first called line 129 of `data-raw/pretest_inputs.csv` the misc file's "gate row", though it is one pattern over four override files (rounds 2 and 3). It also counted a load test as reaching the removed `lnk_override()` call, though its fixture returns first (round 4; the clause was cut). That test (`tests/testthat/test-lnk_pipeline_load.R`, the "no-op when no PSCIS fixes match" block) stays green after #604 whatever the build does, so move 39's plan should rewrite or drop it.
+
+## Measurement
+
+34 open issues frozen at the report (link 0.108.0, `origin/main` 7887c429); 3 placed this pass, 30 by earlier passes, 3 closed before the go, #606 the pass's own. Coverage, the tick check on a copy, `lanes` (new pairs `CLASH 29 38`, `CLASH 37 38` only) and the public scan all passed. `/code-check branch`: 4 rounds, ended on an enumeration of 12 claims (`review-enumeration.md`).
+
+Closed by: the pull request for branch 606-backlog-sweep-2026-12-11

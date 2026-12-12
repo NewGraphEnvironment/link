@@ -109,6 +109,20 @@ the method table to be named); the research check (1 file flagged: the 2026-05-1
 historical file move 24 left as it is) · the pass's own issue, #597 · two umbrellas filed, for moves 36 and 37; #590 joins move 29 as batch 49, and #389's last box, the province-wide `default_mad` run, rides
 move 17 (#502's body lists it)
 
+**Verified:** 2026-12-11 (second pass) against 34 open issues · **Produced by:** a read of the three open
+issues the file did not place (#605, #604, #603) and their comments (none carried any); each premise against
+`origin/main` (7887c429, link 0.108.0): `tests/testthat/test-lnk_wsg_deps.R` reads `pg_class` for
+`lnk_deps_%` temp tables with no `relnamespace` test; `.lnk_pipeline_load_crossings()` still reads fresh's
+`crossings.csv`, appends the misc crossings to the table it writes, and `.lnk_pipeline_apply_fixes()` and
+`.lnk_pipeline_apply_pscis()` still update that table, which `.lnk_crossings_union()` drops and rebuilds, while
+the staging tables they also write (`crossing_fixes`, `pscis_fixes`) are what the union's overrides read;
+`data-raw/pretest_inputs.csv` maps the CSV to `none`; `default` sets no `habitat_range_mode`, which
+`tests/testthat/test-lnk_config.R` pins to `contain`; open work in fresh on the overlay
+(`repo:NewGraphEnvironment/fresh is:open range_mode`, `... known habitat`: a move whose overlay test could change
+which indicator rows count, open) and none in fresh or the knowledge repository on the crossings CSV; the
+research check (1 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it
+is) · the pass's own issue, #606 · two umbrellas filed, for moves 38 and 39; move 17 waits on move 39, and move 38 lands before it where it can (owner, #606, 2026-12-12); #591, #596 and #600 closed by PR #607 (move 36) between the report and the go
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -146,7 +160,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/594 | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
@@ -164,6 +178,8 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 | - [x] 36 | #600 | 47, 48: two `data-raw/` scripts made safe to re-run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/607 | K | — | sonnet |
 | - [ ] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | open | E | 29, 34 | opus |
+| - [ ] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | open | E | 29, 37 | opus |
+| - [ ] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | open | L | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -230,6 +246,9 @@ built and knowledge#120 reads it.
 | 48 | #600 | `--out` required in the width-to-MAD script: #596 | 1 | — | likely | one argument check; the same small `data-raw/` review as batch 47 |
 | 49 | #553 | eleven salmon and steelhead presence cells: #590 | 1 | each cell's call from a source; whether McPhail (2007) is got first | — | the same presence overlay, review tracker and `acc` row as batch 38 |
 | 50 | #601 | a minimal-network bundle on wet's discharge: #598 | 1 | a child of `default_minimal` or keys on it; whose method table (knowledge's retune names it); the provincial run's decisions | — | one bundle and one build give knowledge's retune its flows |
+| 51 | #608 | `default`'s known-habitat range rule: #603 | 1 | which rule `default` takes (`contain`, `contain_round` or `overlap`); whether `default_extrabreaks` and `default_rearbreaks` follow it; whether MORR's and BULK's known reaches are measured before the choice | — | one bundle key and one measured build; it moves `config_hash` for the `default` family, so before move 17's provincial runs where it can |
+| 52 | #609 | the crossings CSV read dropped: #604 | 1 | — | likely | the load stops reading a file the union throws away, so the gate's `none` row holds by construction |
+| 53 | #609 | a temp-table test scoped to its session: #605 | 1 | — | likely | one predicate; the same small review and test run as batch 52 |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -587,7 +606,7 @@ one fresh, `streams_parent` rebuilt, then a province-wide `default_parent` build
 (`study_area_run.sh --config=default_mad`), #389's last box (its other boxes landed in PR #586). Every re-model owed since 0.82.0 rides the `default` run; the pre-run gate runs on
 each bundle first, and every host's primitives are re-snapshotted. Gate: the operator's word, and the run
 decisions stated per run; whether move 11's `acc` row goes in first. It waits on moves 31 and 34 (the fresh pin the
-builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again).
+builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), and move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it where it can, as batch 38 does: a wait on it would hold the runs on moves 29 and 37 as well.
 knowledge waits on it: knowledge#220
 lists this build as member 2 of its publish umbrella.
 
@@ -954,6 +973,59 @@ fill applies). Then a provincial run of it. Gate: a new child of `default_minima
 table, which the knowledge repository's retune names; the provincial run's decisions, on the operator's word.
 It waits on moves 34 and 29, which edit its test and vocabulary files.
 
+### 51. `default`'s known-habitat range rule
+
+- [ ] Carried by move 38, #608
+
+**Touches:** `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default_extrabreaks/config.yaml`, `inst/extdata/configs/default_rearbreaks/config.yaml`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_habitat_gate.R`, `tests/testthat/test-lnk_pipeline_classify.R`, `tests/testthat/test-lnk_pipeline_connect.R`, `RUNBOOK.md`, a new `data-raw/logs/known_habitat_603/`
+
+#603 (`default` matches a segment to a known spawning range by exact containment, which credits 96.64 of BABL's
+97.76 km of listed sockeye spawning; `contain_round` credits 97.73 and `overlap` 97.76, measured in
+`data-raw/logs/known_habitat_573/`). Move 34 left `default` at `contain` at its plan gate, and the issue carries
+the measured arms. The change sets `pipeline: habitat_range_mode` in `default`'s `config.yaml` (its `provenance:`
+block checksums data files only, so no checksum moves) and its README's list of departures from bcfishpass;
+`config_hash` moves for the `default` family, and no output token moves. Five tests use `default` as the bundle
+with no key (`test-lnk_config.R`'s two, and one each in the gate, classify and connect tests), so they take
+another bundle with no key for that case and pin `default` to the chosen rule. Done when: those tests pass, every
+`default`-family bundle loads, and the chosen rule's credited km are recorded in the new log directory. Gate: which rule; whether the two standalone `default_*` copies
+follow it (neither has a vocabulary row, so neither builds); whether MORR's and BULK's known reaches are measured
+first. fresh's open move on the overlay (its indicator matching) could change which rows the rule decides, so the
+build measures on the pin in force and says so. It waits on moves 29 and 37, which edit `default`'s
+`config.yaml`, `test-lnk_config.R` and `RUNBOOK.md`, and lands before move 17's provincial runs where it can.
+
+### 52. The crossings CSV read dropped
+
+- [ ] Carried by move 39, #609
+
+**Touches:** `R/lnk_pipeline_load.R`, `R/lnk_crossings_apply_overrides.R`, `R/lnk_pipeline_run.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_classify.R`, `R/lnk_pipeline_connect.R`, `man/lnk_pipeline_load.Rd`, `man/lnk_pipeline_run.Rd`, `man/lnk_pipeline_break.Rd`, `man/lnk_pipeline_classify.Rd`, `man/lnk_pipeline_connect.Rd`, `tests/testthat/test-lnk_pipeline_load.R`, `data-raw/pretest_inputs.csv`, `data-raw/exp_gradient_extra_breaks.R`, `research/bcfp_table_map.md`, a new `data-raw/logs/crossings_csv_604/`
+
+#604 (`.lnk_pipeline_load_crossings()` reads fresh's 533k-row `crossings.csv` into `<working>.crossings`, which
+`.lnk_crossings_union()` drops and rebuilds from the database primitives before anything reads it). Decided here,
+a mechanism: the issue's option 1, drop the read. The pass found the read is not alone: the misc crossings
+appended to that table, the `UPDATE` of `barrier_status` in `.lnk_pipeline_apply_fixes()` and the
+`lnk_override()` call in `.lnk_pipeline_apply_pscis()` all write the table the union drops (and would error on
+it once it is gone), while the staging tables beside them (`crossing_fixes`, `pscis_fixes`) are what the union
+and `.lnk_crossings_apply_overrides()` read, and stay. The misc crossings have no staging table and the union no
+misc branch, so after the change `user_crossings_misc` is read by nothing, as its rows already reach no output:
+the batch takes `user_crossings_misc` out of the gate's `crossings` row (`data-raw/pretest_inputs.csv` line 129, one pattern that also covers the modelled fixes, the PSCIS status overrides and the xref, which stay on it) into a row of its own mapped to `none` (the gate takes the input of every row a file matches, so a `none` row beside line 129 alone changes nothing), and files an issue for the union's missing misc branch (bcfishpass inserts
+them; adding them changes output, so it is outside this batch's proof). The `lnk_override()` call's orphan and
+duplicate messages go with it. `lnk_pipeline_load()`'s documented outputs and `lnk_pipeline_run()`'s description of it change with it. Anything that runs load, prepare and break with
+no crossings step now fails at the break's crossings source: `data-raw/exp_gradient_extra_breaks.R` and the
+`\dontrun` examples of break, classify and connect gain `lnk_pipeline_crossings()`. The gate's `none` row for the
+CSV becomes true by construction. Proof: persisted tables digest equal before and after under both configs, on a
+group with PSCIS overrides and modelled fixes (BULK) and one with misc rows (USKE or QUES). It changes `R/`, so
+the pre-run gate runs again before move 17, which waits on this move.
+
+### 53. A temp-table test scoped to its session
+
+- [ ] Carried by move 39, #609
+
+**Touches:** `tests/testthat/test-lnk_wsg_deps.R`
+
+#605 (the test's `pg_class` query for `lnk_deps_%` temp tables counts every session's, so it fails while another
+session runs `.lnk_wsg_deps_line()`, as it did during move 34's build). The fix the issue names:
+`AND relnamespace = pg_my_temp_schema()`. It shares move 39 with batch 52 for one small review and one test run.
+
 ## Singles
 
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key; fresh's half is its open move giving `id_segment` its identity at assignment (its two earlier issues closed).
@@ -964,6 +1036,9 @@ It waits on moves 34 and 29, which edit its test and vocabulary files.
 
 ## Closed and transferred
 
+- #600: closed 2026-12-12 by PR #607 (0.108.1), move 36's merge, between this pass's report and its go.
+- #591: closed 2026-12-12 by PR #607 (0.108.1), batch 47: the variants pool starts on a free port.
+- #596: closed 2026-12-12 by PR #607 (0.108.1), batch 48: the width-to-MAD script requires `--out`.
 - #2: closed 2026-12-11 as superseded: the knowledge repository built the fish passage literature store.
 - #20: closed 2026-12-11 as superseded: the knowledge repository's habitat-modelling store and its literature evidence table do this work; its parent, #19, is closed.
 - #21: closed 2026-12-11 as transferred: growing-season degree days against age-0 length is open in the knowledge repository; the temperature input is outside link.
