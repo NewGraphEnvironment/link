@@ -120,8 +120,7 @@ and `.lnk_crossings_apply_overrides()` read, and stay. The misc crossings have n
 misc branch, so after the change `user_crossings_misc` is read by nothing, as its rows already reach no output:
 the batch takes `user_crossings_misc` out of the gate's `crossings` row (`data-raw/pretest_inputs.csv` line 129, one pattern that also covers the modelled fixes, the PSCIS status overrides and the xref, which stay on it) into a row of its own mapped to `none` (the gate takes the input of every row a file matches, so a `none` row beside line 129 alone changes nothing), and files an issue for the union's missing misc branch (bcfishpass inserts
 them; adding them changes output, so it is outside this batch's proof). The `lnk_override()` call's orphan and
-duplicate messages go with it. `lnk_pipeline_load()`'s documented outputs, `lnk_pipeline_run()`'s description of
-it, and the two load tests the removed code reaches (one matches the `UPDATE` SQL, one counts `lnk_override()` calls) change with it. Anything that runs load, prepare and break with
+duplicate messages go with it. `lnk_pipeline_load()`'s documented outputs and `lnk_pipeline_run()`'s description of it change with it. Anything that runs load, prepare and break with
 no crossings step now fails at the break's crossings source: `data-raw/exp_gradient_extra_breaks.R` and the
 `\dontrun` examples of break, classify and connect gain `lnk_pipeline_crossings()`. The gate's `none` row for the
 CSV becomes true by construction. Proof: persisted tables digest equal before and after under both configs, on a
@@ -192,8 +191,7 @@ and `.lnk_crossings_apply_overrides()` read, and stay. The misc crossings have n
 misc branch, so after the change `user_crossings_misc` is read by nothing, as its rows already reach no output:
 the batch takes `user_crossings_misc` out of the gate's `crossings` row (`data-raw/pretest_inputs.csv` line 129, one pattern that also covers the modelled fixes, the PSCIS status overrides and the xref, which stay on it) into a row of its own mapped to `none` (the gate takes the input of every row a file matches, so a `none` row beside line 129 alone changes nothing), and files an issue for the union's missing misc branch (bcfishpass inserts
 them; adding them changes output, so it is outside this batch's proof). The `lnk_override()` call's orphan and
-duplicate messages go with it. `lnk_pipeline_load()`'s documented outputs, `lnk_pipeline_run()`'s description of
-it, and the two load tests the removed code reaches (one matches the `UPDATE` SQL, one counts `lnk_override()` calls) change with it. Anything that runs load, prepare and break with
+duplicate messages go with it. `lnk_pipeline_load()`'s documented outputs and `lnk_pipeline_run()`'s description of it change with it. Anything that runs load, prepare and break with
 no crossings step now fails at the break's crossings source: `data-raw/exp_gradient_extra_breaks.R` and the
 `\dontrun` examples of break, classify and connect gain `lnk_pipeline_crossings()`. The gate's `none` row for the
 CSV becomes true by construction. Proof: persisted tables digest equal before and after under both configs, on a
