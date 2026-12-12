@@ -546,9 +546,11 @@ test_that("the acc digest moves with observation_upstream (#401)", {
 test_that("pausing a species moves the acc spec (#432)", {
   cfg <- lnk_config("default")
   loaded <- lnk_load_overrides(cfg)
-  paused <- .lnk_vocabulary_spec_acc(cfg, loaded)
-  cfg$species <- c(cfg$species, cfg$species_paused)
-  expect_false(identical(paused, .lnk_vocabulary_spec_acc(cfg, loaded)))
+  modelled <- .lnk_vocabulary_spec_acc(cfg, loaded)
+  # default pauses nothing since #516, so pause KO by hand.
+  cfg$species <- setdiff(cfg$species, "KO")
+  cfg$species_paused <- "KO"
+  expect_false(identical(modelled, .lnk_vocabulary_spec_acc(cfg, loaded)))
 })
 
 test_that("a mixed-floor lift rule refuses before a run opens; bcfishpass still resolves (#236)", {

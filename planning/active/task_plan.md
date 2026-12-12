@@ -26,20 +26,20 @@ Explored and drafted on 2026-12-11 in a session the coordinator dispatched; no p
 
 ## Phase 2: Batch 38, kokanee's records re-measured and the tracker seeded
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 553 553-backlog-move-29-kokanee-back-in-default --batch 38` (T from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch, write the line under `## Open decisions` and stop
-- [ ] `data-raw/wsg_species_presence_check.R --seed-tracker --out=data-raw/logs/presence_check_516 --evidence=data-raw/logs/presence_check_402/evidence`; record in its README the newest `fresh_default.log` run (the barriers the measures read) and the bcfishobs load, and any new rows the seed added (default issue `#402`)
-- [ ] `data-raw/logs/presence_check_516/kokanee_rule.R` (no database): check `presence_check_501/measures.csv`'s md5, reproduce knowledge's table (126 / 11 / 0 and its variant rows) and stop on any miss; apply the rule to the new `measures.csv`; write `kokanee_calls.csv` (group, call, the columns it read, the earlier call) and list every group whose call moved
-- [ ] If the undecided list moved from decision 4's eleven, put the new list to the owner before Phase 3
-- [ ] Province-wide scale, from the presence table and records alone (as #501's README did): the groups where KO's 0.15 access gradient now cuts alone (no CH, CM, CO, PK, SK or GR after the presence groups expand), and the groups where KO's record tops newly cut
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 553 553-backlog-move-29-kokanee-back-in-default --batch 38` (T from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch, write the line under `## Open decisions` and stop
+- [x] `data-raw/wsg_species_presence_check.R --seed-tracker --out=data-raw/logs/presence_check_516 --evidence=data-raw/logs/presence_check_402/evidence`; record in its README the newest `fresh_default.log` run (the barriers the measures read) and the bcfishobs load, and any new rows the seed added (default issue `#402`)
+- [x] `data-raw/logs/presence_check_516/kokanee_rule.R` (no database): check `presence_check_501/measures.csv`'s md5, reproduce knowledge's table (126 / 11 / 0 and its variant rows) and stop on any miss; apply the rule to the new `measures.csv`; write `kokanee_calls.csv` (group, call, the columns it read, the earlier call) and list every group whose call moved
+- [x] If the undecided list moved from decision 4's eleven, put the new list to the owner before Phase 3 (it did not: the same eleven)
+- [x] Province-wide scale, from the presence table and records alone (as #501's README did): the groups where KO's 0.15 access gradient now cuts alone (no CH, CM, CO, PK, SK or GR after the presence groups expand), and the groups where KO's record tops newly cut
 
 ## Phase 3: Batch 38, kokanee's cells and its return
 
-- [ ] Overlay rows `ko,t` for every group decided present, each reason naming the rule, the measure that met it and the knowledge review; CARP per decision 5; KOTL, NATR, PARS reasons rewritten
-- [ ] Decide the 138 KO tracker rows in `wsg_species_presence_review.csv` (`add` / `keep` / `remove`, reviewer, date, story opening with the reason); no seed after this
-- [ ] `species_modelled.csv`: KO `t` (row `KO,t,,,#516`, as RB's)
-- [ ] Confirm `lnk_wsg_resolve()`'s run list under `default` stays 241 (the review found the five groups outside it hold no KO record)
-- [ ] Tests: `test-lnk_config.R:714-734` ("default and default_tuned pause KO" becomes "pause nothing"; "print shows paused species" on a local paused bundle); `test-lnk_pipeline_species.R:121-133` (KO now in KOTL; the pause shown on a local paused bundle); `test-lnk_vocabulary.R:546-552` (pause KO by hand, `cfg$species <- setdiff(cfg$species, "KO")`, since `species_paused` is now empty)
-- [ ] The paused-species example in `R/lnk_pipeline_species.R:58`, then `devtools::document()` (`man/lnk_pipeline_species.Rd`)
+- [x] Overlay rows `ko,t` for every group decided present, each reason naming the rule, the measure that met it and the knowledge review; CARP per decision 5; KOTL, NATR, PARS reasons rewritten
+- [x] Decide the 138 KO tracker rows in `wsg_species_presence_review.csv` (`add` / `keep` / `remove`, reviewer, date, story opening with the reason); no seed after this
+- [x] `species_modelled.csv`: KO `t` (row `KO,t,,,#516`, as RB's)
+- [x] Confirm `lnk_wsg_resolve()`'s run list under `default` stays 241 (the review found the five groups outside it hold no KO record)
+- [x] Tests: `test-lnk_config.R:714-734` ("default and default_tuned pause KO" becomes "pause nothing"; "print shows paused species" on a local paused bundle); `test-lnk_pipeline_species.R:121-133` (KO now in KOTL; the pause shown on a local paused bundle); `test-lnk_vocabulary.R:546-552` (pause KO by hand, `cfg$species <- setdiff(cfg$species, "KO")`, since `species_paused` is now empty)
+- [x] The paused-species example in `R/lnk_pipeline_species.R:58`, then `devtools::document()` (`man/lnk_pipeline_species.Rd`)
 
 ## Phase 4: Batch 49, eleven presence cells from the literature
 
