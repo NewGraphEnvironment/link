@@ -60,3 +60,6 @@ mandate; the merge stays with me.
 ## Phase 2 (filing), 2026-12-12
 - Completed: umbrellas filed as #608 (move 38) and #609 (move 39), label `umbrella`, bodies as the report showed them; their numbers written in place of #9038 and #9039; every open move ticks cleanly on a copy; `lanes` prints the two planned new pairs (`CLASH 29 38`, `CLASH 37 38`) and no other new one; every open move's model is a rubric word; `prwaits` lists no row; no closure to comment
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+
+## /code-check branch, 2026-12-12
+- Four rounds: round 1 clean; rounds 2 and 3 found batch 52's "gate row" for the misc file to be line 129 of `data-raw/pretest_inputs.csv`, shared with three other override files (fixed: the misc file leaves that pattern for a `none` row of its own), and round 2 the plan's claim that no new issue touches an open move's files (fixed: `task_plan.md` names move 37's clash); round 4 found the "two load tests" clause from that fix still short (cut). Ended on an enumeration of 12 claims (`review-enumeration.md`); verdict at c0968189. #609's body carries both changes.
