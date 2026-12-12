@@ -1,3 +1,10 @@
+# link (development version)
+
+- **Two `data-raw/` scripts are safe to re-run** (backlog move 36, [#600](https://github.com/NewGraphEnvironment/link/issues/600))
+  - **The variants builder's worker pool starts on a port nothing else holds** ([#591](https://github.com/NewGraphEnvironment/link/issues/591)). `habitat_variants_build.R --jobs` passes `.lnk_free_port()` to `makeCluster()`, as PUBLISH's pool has since 0.107.1, so a start where another program listens on parallel's random port no longer stalls and fails. Against a loopback listener holding the default port, the old `start_cluster()` failed with "2 of 2 workers failed to connect", and `makeCluster()` with the new `port` argument started both workers. A test parses the script and requires a `port` on every cluster start.
+  - **`query_width_mad_equivalent.R` requires `--out=<dir>`** ([#596](https://github.com/NewGraphEnvironment/link/issues/596)). It defaulted to #307's committed evidence directory, so a re-run without it rewrote that record. It now refuses before it loads the package or writes anything. An explicit `--out=` is still honoured. A test runs it from an empty directory with no `--out`, with an empty one, and with a named one.
+  - No output or token moves; neither script is on the pre-run gate's paths. Not run, because the local fwapg did not answer: the branch's own `start_cluster()` (its `makeCluster()` call was) and the width-to-MAD script against the database.
+
 # link 0.108.0
 
 - **Known habitat reaches fresh's range rule and its connectivity step, at fresh v0.60.1** ([#573](https://github.com/NewGraphEnvironment/link/issues/573), [#132](https://github.com/NewGraphEnvironment/link/issues/132); backlog move 34, [#584](https://github.com/NewGraphEnvironment/link/issues/584)).
