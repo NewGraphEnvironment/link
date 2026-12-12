@@ -11,6 +11,7 @@ Sweep: 2 moves, 3 batches, 0 closures, 34/34 placed
 - No plan gate in this pane: a coordinator dispatched this session, so the report below parks for the coordinator's plan gate, which never passes a sweep plan. The owner's yes to this report is the go (2026-12-11).
 - #604's two options are a mechanism, decided in the plan: option 1, drop the read (no reader of the CSV-derived table exists). Batch 52 says what else goes with it.
 - The flagged research file (the 2026-05-11 parity record, on sections) gets no issue: it is a dated historical record move 24 left as it is, as every pass since has recorded.
+- Move 17 and move 38 (owner, #606's body, "Answered at the plan gate, 2026-12-12"): move 17 waits on move 39 only; move 38 lands before it where it can.
 
 ## The report
 
@@ -71,17 +72,13 @@ The two bodies are in `findings.md` under "Umbrella bodies".
 
 Public repo: the file and the umbrella bodies will be scanned before writing (a scan of the draft file is clean).
 
-## Open decisions
-
-- Move 17 and move 38: the report has move 17 wait on move 39 only, with move 38 landing before it where it can (the provincial `default` run then carries whatever range rule is in force, and a later rule change means another re-model). The alternative is move 17 waiting on move 38 too, which holds the provincial runs until moves 29 and 37 have merged as well. Recommended: the first.
-
 ## Build phases (after the owner's go)
 
 ### Phase 1: Write the pass
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5 (the re-list, the `GO-*` lines applied as facts), writing `planning/backlog.md` from `findings.md`'s "Draft additions to planning/backlog.md", with stand-in umbrellas #9038 and #9039; then step 5's coverage check with `SWEEP_ISSUE=606`
-- [ ] `/backlog-sweep` step 6: draft the two umbrella bodies to `$GD/umbrella_38.md` and `$GD/umbrella_39.md` after the go stamp, `UMBRELLAS=2`, then the scan
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] `/backlog-sweep` step 5 (the re-list, the `GO-*` lines applied as facts), writing `planning/backlog.md` from `findings.md`'s "Draft additions to planning/backlog.md", with stand-in umbrellas #9038 and #9039; then step 5's coverage check with `SWEEP_ISSUE=606`
+- [x] `/backlog-sweep` step 6: draft the two umbrella bodies to `$GD/umbrella_38.md` and `$GD/umbrella_39.md` after the go stamp, `UMBRELLAS=2`, then the scan
 
 ### Phase 2: File and finish
 
@@ -92,8 +89,8 @@ Public repo: the file and the umbrella bodies will be scanned before writing (a 
 
 ## Validation
 
-- [ ] Step 5's coverage check passes (`SWEEP_ISSUE=606`)
-- [ ] Step 6's scan clean
+- [x] Step 5's coverage check passes (`SWEEP_ISSUE=606`)
+- [x] Step 6's scan clean
 - [ ] Every open move ticks cleanly on a copy (step 7)
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work

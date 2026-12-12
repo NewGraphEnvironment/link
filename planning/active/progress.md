@@ -52,3 +52,7 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-12
+- Completed: owner's gate answer recorded (move 17 waits on move 39 only); frozen set rewritten from findings.md (34); step 5's re-list: GO-CLOSED #591, #596, #600 (PR #607, move 36, merged after the report), written to `## Closed and transferred`, no GO-NEW, no GO-MERGED; the pass written into `planning/backlog.md` (moves 38 and 39 as stand-ins #9038, #9039; move 17's waits gain 39; batch 25's prose; batches 51 to 53); coverage check passes (`SWEEP_ISSUE=606`); two umbrella bodies drafted after the go stamp; public scan clean
+- Next: Phase 2, file the umbrellas
