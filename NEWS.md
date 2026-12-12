@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.108.1
 
 - **Two `data-raw/` scripts are safe to re-run** (backlog move 36, [#600](https://github.com/NewGraphEnvironment/link/issues/600))
   - **The variants builder's worker pool starts on a port nothing else holds** ([#591](https://github.com/NewGraphEnvironment/link/issues/591)). `habitat_variants_build.R --jobs` passes `.lnk_free_port()` to `makeCluster()`, as PUBLISH's pool has since 0.107.1, so a start where another program listens on parallel's random port no longer stalls and fails. Against a loopback listener holding the default port, the old `start_cluster()` failed with "2 of 2 workers failed to connect", and `makeCluster()` with the new `port` argument started both workers. A test parses the script and requires a `port` on every cluster start.
