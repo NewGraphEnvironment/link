@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.108.1
 
 - **Two `data-raw/` scripts are safe to re-run** (backlog move 36,
   [\#600](https://github.com/NewGraphEnvironment/link/issues/600))
