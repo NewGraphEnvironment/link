@@ -82,8 +82,8 @@ Public repo: the file and the umbrella bodies will be scanned before writing (a 
 
 ### Phase 2: File and finish
 
-- [ ] Step 7: wait for nothing (the Plan review ran before the park, `review-plan.md`); write the owner's answer on move 17 into the file first; file the two umbrellas; write their numbers in place of #9038 and #9039 in the Moves table, the `## Order` rows and the batch carry lines; the tick check on a copy; `lanes` again; the model check. No closures to comment.
-- [ ] Step 8 on this branch, never the default branch: open any move whose PR has merged (`prwaits`), commit `planning/backlog.md`; no push to `main`
+- [x] Step 7: wait for nothing (the Plan review ran before the park, `review-plan.md`); write the owner's answer on move 17 into the file first; file the two umbrellas; write their numbers in place of #9038 and #9039 in the Moves table, the `## Order` rows and the batch carry lines; the tick check on a copy; `lanes` again; the model check. No closures to comment.
+- [x] Step 8 on this branch, never the default branch: open any move whose PR has merged (`prwaits`), commit `planning/backlog.md`; no push to `main`
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #606` outside any code span
 
@@ -91,7 +91,7 @@ Public repo: the file and the umbrella bodies will be scanned before writing (a 
 
 - [x] Step 5's coverage check passes (`SWEEP_ISSUE=606`)
 - [x] Step 6's scan clean
-- [ ] Every open move ticks cleanly on a copy (step 7)
+- [x] Every open move ticks cleanly on a copy (step 7)
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

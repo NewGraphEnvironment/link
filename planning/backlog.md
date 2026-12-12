@@ -178,8 +178,8 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 | - [x] 36 | #600 | 47, 48: two `data-raw/` scripts made safe to re-run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/607 | K | — | sonnet |
 | - [ ] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | open | E | 29, 34 | opus |
-| - [ ] 38 | #9038 | 51: `default`'s known-habitat range rule (1 issue) | open | E | 29, 37 | opus |
-| - [ ] 39 | #9039 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | open | L | — | sonnet |
+| - [ ] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | open | E | 29, 37 | opus |
+| - [ ] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | open | L | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -246,9 +246,9 @@ built and knowledge#120 reads it.
 | 48 | #600 | `--out` required in the width-to-MAD script: #596 | 1 | — | likely | one argument check; the same small `data-raw/` review as batch 47 |
 | 49 | #553 | eleven salmon and steelhead presence cells: #590 | 1 | each cell's call from a source; whether McPhail (2007) is got first | — | the same presence overlay, review tracker and `acc` row as batch 38 |
 | 50 | #601 | a minimal-network bundle on wet's discharge: #598 | 1 | a child of `default_minimal` or keys on it; whose method table (knowledge's retune names it); the provincial run's decisions | — | one bundle and one build give knowledge's retune its flows |
-| 51 | #9038 | `default`'s known-habitat range rule: #603 | 1 | which rule `default` takes (`contain`, `contain_round` or `overlap`); whether `default_extrabreaks` and `default_rearbreaks` follow it; whether MORR's and BULK's known reaches are measured before the choice | — | one bundle key and one measured build; it moves `config_hash` for the `default` family, so before move 17's provincial runs where it can |
-| 52 | #9039 | the crossings CSV read dropped: #604 | 1 | — | likely | the load stops reading a file the union throws away, so the gate's `none` row holds by construction |
-| 53 | #9039 | a temp-table test scoped to its session: #605 | 1 | — | likely | one predicate; the same small review and test run as batch 52 |
+| 51 | #608 | `default`'s known-habitat range rule: #603 | 1 | which rule `default` takes (`contain`, `contain_round` or `overlap`); whether `default_extrabreaks` and `default_rearbreaks` follow it; whether MORR's and BULK's known reaches are measured before the choice | — | one bundle key and one measured build; it moves `config_hash` for the `default` family, so before move 17's provincial runs where it can |
+| 52 | #609 | the crossings CSV read dropped: #604 | 1 | — | likely | the load stops reading a file the union throws away, so the gate's `none` row holds by construction |
+| 53 | #609 | a temp-table test scoped to its session: #605 | 1 | — | likely | one predicate; the same small review and test run as batch 52 |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -975,7 +975,7 @@ It waits on moves 34 and 29, which edit its test and vocabulary files.
 
 ### 51. `default`'s known-habitat range rule
 
-- [ ] Carried by move 38, #9038
+- [ ] Carried by move 38, #608
 
 **Touches:** `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default_extrabreaks/config.yaml`, `inst/extdata/configs/default_rearbreaks/config.yaml`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_habitat_gate.R`, `tests/testthat/test-lnk_pipeline_classify.R`, `tests/testthat/test-lnk_pipeline_connect.R`, `RUNBOOK.md`, a new `data-raw/logs/known_habitat_603/`
 
@@ -995,7 +995,7 @@ build measures on the pin in force and says so. It waits on moves 29 and 37, whi
 
 ### 52. The crossings CSV read dropped
 
-- [ ] Carried by move 39, #9039
+- [ ] Carried by move 39, #609
 
 **Touches:** `R/lnk_pipeline_load.R`, `R/lnk_crossings_apply_overrides.R`, `R/lnk_pipeline_run.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_classify.R`, `R/lnk_pipeline_connect.R`, `man/lnk_pipeline_load.Rd`, `man/lnk_pipeline_run.Rd`, `man/lnk_pipeline_break.Rd`, `man/lnk_pipeline_classify.Rd`, `man/lnk_pipeline_connect.Rd`, `tests/testthat/test-lnk_pipeline_load.R`, `data-raw/pretest_inputs.csv`, `data-raw/exp_gradient_extra_breaks.R`, `research/bcfp_table_map.md`, a new `data-raw/logs/crossings_csv_604/`
 
@@ -1019,7 +1019,7 @@ the pre-run gate runs again before move 17, which waits on this move.
 
 ### 53. A temp-table test scoped to its session
 
-- [ ] Carried by move 39, #9039
+- [ ] Carried by move 39, #609
 
 **Touches:** `tests/testthat/test-lnk_wsg_deps.R`
 

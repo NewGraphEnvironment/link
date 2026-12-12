@@ -56,3 +56,7 @@ mandate; the merge stays with me.
 ## Phase 1, 2026-12-12
 - Completed: owner's gate answer recorded (move 17 waits on move 39 only); frozen set rewritten from findings.md (34); step 5's re-list: GO-CLOSED #591, #596, #600 (PR #607, move 36, merged after the report), written to `## Closed and transferred`, no GO-NEW, no GO-MERGED; the pass written into `planning/backlog.md` (moves 38 and 39 as stand-ins #9038, #9039; move 17's waits gain 39; batch 25's prose; batches 51 to 53); coverage check passes (`SWEEP_ISSUE=606`); two umbrella bodies drafted after the go stamp; public scan clean
 - Next: Phase 2, file the umbrellas
+
+## Phase 2 (filing), 2026-12-12
+- Completed: umbrellas filed as #608 (move 38) and #609 (move 39), label `umbrella`, bodies as the report showed them; their numbers written in place of #9038 and #9039; every open move ticks cleanly on a copy; `lanes` prints the two planned new pairs (`CLASH 29 38`, `CLASH 37 38`) and no other new one; every open move's model is a rubric word; `prwaits` lists no row; no closure to comment
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
