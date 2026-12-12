@@ -49,3 +49,4 @@ Joined by the 2026-12-11 backlog pass (#597): filed by move 35 at the owner's an
 
 | Error | Resolution |
 |-------|------------|
+| m4's `fresh-db` wedged (2026-12-11/12): Docker could not exec into it ("OCI runtime exec failed … setns"), Postgres took a TCP connection and never answered, `docker restart` could not kill it | Owner chose a Docker restart (2026-12-12). The VM process was stopped, every Docker process ended and Docker Desktop reopened; `fresh-db` and `fresh-db-rebuild` (no restart policy) started by hand; recovery replayed nothing; both healthy at 15:45 UTC |
