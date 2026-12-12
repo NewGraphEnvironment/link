@@ -36,6 +36,17 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong>Two <code>data-raw/</code> scripts are safe to re-run</strong> (backlog move 36, <a href="https://github.com/NewGraphEnvironment/link/issues/600" class="external-link">#600</a>)
+<ul><li>
+<strong>The variants builder’s worker pool starts on a port nothing else holds</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/591" class="external-link">#591</a>). <code>habitat_variants_build.R --jobs</code> passes <code>.lnk_free_port()</code> to <code>makeCluster()</code>, as PUBLISH’s pool has since 0.107.1, so a start where another program listens on parallel’s random port no longer stalls and fails. Against a loopback listener holding the default port, the old <code>start_cluster()</code> failed with “2 of 2 workers failed to connect”, and <code>makeCluster()</code> with the new <code>port</code> argument started both workers. A test parses the script and requires a <code>port</code> on every cluster start.</li>
+<li>
+<strong><code>query_width_mad_equivalent.R</code> requires <code>--out=&lt;dir&gt;</code></strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/596" class="external-link">#596</a>). It defaulted to <a href="https://github.com/NewGraphEnvironment/link/issues/307" class="external-link">#307</a>’s committed evidence directory, so a re-run without it rewrote that record. It now refuses before it loads the package or writes anything. An explicit <code>--out=</code> is still honoured. A test runs it from an empty directory with no <code>--out</code>, with an empty one, and with a named one.</li>
+<li>No output or token moves; neither script is on the pre-run gate’s paths. Not run, because the local fwapg did not answer: the branch’s own <code>start_cluster()</code> (its <code>makeCluster()</code> call was) and the width-to-MAD script against the database.</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.108.0" id="link-01080">link 0.108.0<a class="anchor" aria-label="anchor" href="#link-01080"></a></h2>
 <ul><li>
 <strong>Known habitat reaches fresh’s range rule and its connectivity step, at fresh v0.60.1</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/573" class="external-link">#573</a>, <a href="https://github.com/NewGraphEnvironment/link/issues/132" class="external-link">#132</a>; backlog move 34, <a href="https://github.com/NewGraphEnvironment/link/issues/584" class="external-link">#584</a>).
