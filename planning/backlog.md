@@ -162,7 +162,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 32 | #572 | 42: the first row of link's own observations, the Duncan cutthroat (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/581 | E | 31 | sonnet |
 | - [ ] 29 | #553 | 38, 49: kokanee back in `default`, eleven salmon and steelhead presence cells (2 issues) | open | E | 12, 23, 26, 27, 28, 31, 32, 33, 34, 35 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
-| - [ ] 36 | #600 | 47, 48: two `data-raw/` scripts made safe to re-run (2 issues) | open | K | — | sonnet |
+| - [x] 36 | #600 | 47, 48: two `data-raw/` scripts made safe to re-run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/607 | K | — | sonnet |
 | - [ ] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | open | E | 29, 34 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -910,7 +910,7 @@ file.
 
 ### 47. The variants pool on a free port
 
-- [ ] Carried by move 36, #600
+- [x] Carried by move 36, #600 (merged in https://github.com/NewGraphEnvironment/link/pull/607)
 
 **Touches:** `data-raw/habitat_variants_build.R`
 
@@ -920,7 +920,7 @@ loads link with `load_all()`, so the helper is in reach, and it is outside the p
 
 ### 48. `--out` required in the width-to-MAD script
 
-- [ ] Carried by move 36, #600
+- [x] Carried by move 36, #600 (merged in https://github.com/NewGraphEnvironment/link/pull/607)
 
 **Touches:** `data-raw/query_width_mad_equivalent.R`
 
