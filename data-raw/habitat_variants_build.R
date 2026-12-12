@@ -1107,7 +1107,8 @@ variant_helpers <- c("variant_pass", "variant_pass_lb", "working_prefix",
                      "base_bundle", "loaded")
 start_cluster <- function(n) {
   say("variants: starting %d workers", n)
-  cl <- parallel::makeCluster(n, outfile = "")
+  # parallel's own port is random and unchecked; a held one stalls the pool (link#575)
+  cl <- parallel::makeCluster(n, outfile = "", port = .lnk_free_port())
   ok <- FALSE
   on.exit(if (!ok) parallel::stopCluster(cl))
   parallel::clusterCall(cl, setwd, getwd())

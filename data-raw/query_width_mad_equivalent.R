@@ -10,10 +10,9 @@
 # biological stream size two ways. Since #583 GR's spawning width is 3 m and
 # its 0.2 m3/s, converted at 4 m, is kept as a placeholder: the script reads
 # the widths from `default`'s file, so a re-run converts 3 m for GR spawning,
-# which is not the pinned value (and by default it writes into #307's
-# committed directory; pass --out=). #302 measured the relation once with an ad-hoc query
-# (data-raw/logs/habitat_thresholds_302/width_mad_equivalent.txt); this is
-# that query with a producer.
+# which is not the pinned value. #302 measured the relation once with an
+# ad-hoc query (data-raw/logs/habitat_thresholds_302/width_mad_equivalent.txt);
+# this is that query with a producer.
 #
 # Method, as #302 ran it:
 #   - segments: `schema`.streams on stream edges (1000/1100/2000/2300)
@@ -29,24 +28,19 @@
 #     rearing is lake-only, so KO converts its spawning floor only.
 #   - Every `*_mad_max` is open (9999), as #302 decided.
 #
-#   Rscript data-raw/query_width_mad_equivalent.R \
+#   Rscript data-raw/query_width_mad_equivalent.R --out=<dir> \
 #     [--species=BT,GR,KO,RB] [--schema=fresh_default]
 #     [--discharge-source=fwapg|wet]  (link#331; default fwapg, #307's)
 #     [--common]   only lines both sources value, so a fwapg/wet comparison
 #                  is on one set of lines (link#331)
-#     [--out=data-raw/logs/habitat_thresholds_307]
 #
-# Writes to --out:
+# Writes to --out, which has no default, so a re-run cannot overwrite a
+# committed record unasked (link#596):
 #   width_mad_equivalent.csv   n, q25, median, q75 of mad_m3s per width bin
 #   width_mad_conversion.csv   per species x stage: width minimum -> MAD minimum
 #   stamp.txt                  environment stamp
 #
 # Read-only against docker fwapg (:5432).
-
-suppressPackageStartupMessages({
-  pkgload::load_all(quiet = TRUE)
-  library(DBI)
-})
 
 opt <- function(name, default = NULL) {
   a <- grep(paste0("^--", name, "="), commandArgs(trailingOnly = TRUE),
@@ -54,6 +48,17 @@ opt <- function(name, default = NULL) {
   if (length(a) == 0L) return(default)
   sub(paste0("^--", name, "="), "", a[length(a)])
 }
+dir_out <- opt("out", "")
+if (!nzchar(dir_out)) {
+  stop("--out=<dir> is required: the directory to write the results to",
+       call. = FALSE)
+}
+
+suppressPackageStartupMessages({
+  pkgload::load_all(quiet = TRUE)
+  library(DBI)
+})
+
 split_csv <- function(x) {
   v <- toupper(trimws(strsplit(x, ",")[[1]]))
   v[nzchar(v)]
@@ -61,7 +66,6 @@ split_csv <- function(x) {
 
 species <- split_csv(opt("species", "BT,GR,KO,RB"))
 schema <- opt("schema", "fresh_default")
-dir_out <- opt("out", file.path("data-raw", "logs", "habitat_thresholds_307"))
 src <- .lnk_discharge_source_check(opt("discharge-source", "fwapg"),
                                    "--discharge-source")
 rel <- .lnk_discharge_rel(src)
