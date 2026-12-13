@@ -6,6 +6,10 @@
 # Usage: R_LIBS=<lib> Rscript timing.R <link worktree> <arm> <reps> <out csv>
 args <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(args) == 4L, dir.exists(args[1]))
+# rows accumulate across arms, so an arm already there is an earlier run's
+if (file.exists(args[4]) && args[2] %in% utils::read.csv(args[4])$arm) {
+  stop(args[4], " already holds arm '", args[2], "': remove it and time every arm again")
+}
 suppressPackageStartupMessages(pkgload::load_all(args[1], quiet = TRUE))
 conn <- DBI::dbConnect(RPostgres::Postgres(), dbname = "fwapg", host = "localhost",
                        port = 5432L, user = "postgres", password = "postgres")

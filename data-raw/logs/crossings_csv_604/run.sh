@@ -9,7 +9,12 @@
 #    no working_<wsg> of a group it builds exists (one this run did not make
 #    belongs to someone else): asked at launch and again before each build,
 #    because another session can make one meanwhile; a schema found then is
-#    left alone and that build fails. It then waits up to QUIET_MAX_MIN minutes
+#    left alone and that build fails. A working schema is digested or dropped
+#    only while its comment names this step's run uid (lnk_pipeline_run()
+#    stamps it): another session's build of the group replaces the schema, and
+#    then it is left alone and the group fails. This step's digest CSVs from an
+#    earlier run are removed at launch, so compare.R cannot read them. It then
+#    waits up to QUIET_MAX_MIN minutes
 #    (default 20) for three probes a minute apart that find no other client
 #    running a statement, and builds either way: nothing here is a timing, and
 #    a digest does not depend on load.
@@ -57,6 +62,18 @@ for b in $BUILDS; do
   free "$(echo "${b#*:}" | tr '[:upper:]' '[:lower:]')" || exit 2
 done
 
+exists() {  # exists <w>
+  [ "$(psqlq "SELECT to_regnamespace('working_$1') IS NOT NULL")" = "t" ]
+}
+ours() {  # ours <w>: working_<w> carries this step's run uid, or say it does not
+  local c
+  c=$(psqlq "SELECT coalesce(obj_description(to_regnamespace('working_$1'), 'pg_namespace'), '')") || return 1
+  case "$c" in *"; run 609_${STEP}") return 0 ;; esac
+  echo "[run] $(stamp) working_$1 is not this step's (comment: '$c'); left alone" >&2
+  return 1
+}
+
+rm -f "$DIR"/working_"$STEP"_*.csv "$DIR"/persist_*_"$STEP".csv "$DIR"/compare.csv
 printf 'step\tconfig\twsg\tstart_utc\tend_utc\texit\tload_start\tload_end\n' > "$STATUS"
 
 quiet=0; waited=0
@@ -90,15 +107,22 @@ run() {  # run <config> <wsg>
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$STEP" "$config" "$wsg" "$s" "$e" "$rc" "$l0" "$(loadavg)" >> "$STATUS"
     echo "[run] $e $STEP $config $wsg exit=$rc (try $try)"
     if [ "$rc" -eq 0 ]; then
+      ours "$w" || return 1
       Rscript "$DIR/digest.R" working "working_$w" "$DIR/working_${STEP}_${config}_${wsg}.csv" || return 1
       if [ "${MUTATE_KEEP:-0}" = 1 ] && [ "$config" = default ] && [ "$wsg" = BULK ]; then
         psqlq "DROP SCHEMA IF EXISTS zz609_mut_working CASCADE; CREATE SCHEMA zz609_mut_working;
                CREATE TABLE zz609_mut_working.crossings AS SELECT * FROM working_${w}.crossings" > /dev/null || return 1
       fi
+      # asked again: a build of this group by another session since the digest
+      # began would have replaced what was read
+      ours "$w" || return 1
       psqlq "DROP SCHEMA working_${w} CASCADE" > /dev/null 2>&1 || return 1
       return 0
     fi
-    psqlq "DROP SCHEMA IF EXISTS working_${w} CASCADE" > /dev/null 2>&1
+    if exists "$w"; then
+      ours "$w" || return 1
+      psqlq "DROP SCHEMA working_${w} CASCADE" > /dev/null 2>&1 || return 1
+    fi
   done
   return 1
 }
