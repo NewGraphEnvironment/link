@@ -8,12 +8,9 @@ population from sockeye records, and how far does modelling KO again reach?
 before its own changes), `default`:
 
 - `wsg_species_presence_check.R --seed-tracker --out=data-raw/logs/presence_check_516
-  --evidence=data-raw/logs/presence_check_402/evidence`. The measures read
-  `fresh_default.barriers` from run `20261103_163715-269b585a` (241 groups,
-  0.78.2) and `bcfishobs.observations` loaded 2026-12-01 (loader version id
-  `1796104172116`). `measures.csv` is byte-identical to
+  --evidence=data-raw/logs/presence_check_402/evidence`. `measures.csv` is byte-identical to
   `presence_check_542/measures.csv` (2026-12-04; md5 `554af23a…`). The seed added
-  no row and refreshed the stories of the 138 pending KO rows (two changed text).
+  no row and refreshed the stories of the 138 pending KO rows.
 - `kokanee_rule.R` (no database) first reproduces every count the knowledge
   repository published (`research/kokanee_sockeye.md` at `eea8bb0a`) from the
   measures it read (`presence_check_501/measures.csv`, md5-checked) and stops on

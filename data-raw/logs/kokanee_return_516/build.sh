@@ -11,7 +11,9 @@ SHIP=$1; MAIN=$2; TMP=$3
 WSGS="BRID KUSR KOTL"
 mk() {  # name ref
   local d="$TMP/wt_$1"
-  [ -d "$d" ] || git worktree add -q --detach "$d" "$2"
+  if [ -d "$d" ]; then   # reuse only a tree at this ref, or the README credits a sha it did not build
+    [ "$(git -C "$d" rev-parse HEAD)" = "$(git rev-parse "$2^{commit}")" ] || { echo "REFUSE: $d is not at $2" >&2; exit 1; }
+  else git worktree add -q --detach "$d" "$2"; fi
   echo "$d"
 }
 D_MAIN=$(mk main "$MAIN"); D_SHIP=$(mk ship "$SHIP")
