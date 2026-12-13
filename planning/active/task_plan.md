@@ -93,9 +93,9 @@ Explored and drafted on 2026-12-11 in a session the coordinator dispatched; no p
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (full suite: one failure, the presence digest, re-pinned and its file re-run clean; `R CMD check` 0 errors, 0 warnings, 3 notes older than the branch)
+- [x] `/code-check` clean (once over the branch, five rounds, ended on round 3's enumeration; `review-verdict.md`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
