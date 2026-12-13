@@ -81,3 +81,9 @@ mandate; the merge stays with me.
 - `after/`: KO 129 present, 11 kept, 0 unsupported; 95 flags, all `keep`; no pending row
 - RUNBOOK §7, `research/kokanee_presence.md` (new), `species_presence.md`, research README
 - Proof (BRID, KUSR, KOTL; main 5532336b vs ffc49ec4): only KO / CH move on identical segments, but KOTL BT (5.0 km) and WCT (1.4 km) rearing, each on or joining a line KO's cuts split; KOTL 24.6 vs 4.8 min, cause not measured. Scratch schemas and proof worktrees dropped
+
+## Validation, 2026-12-13
+- Full suite: one failure, the pinned digest of `default`'s loaded presence table; re-pinned after proving exactly 128 cells moved (126 KO added, CARP KO removed, KUSR CH added)
+- `/code-check branch` round 1 (`review-round1.md`): absolute paths in two stamps, machine state in public text, one timing; all fixed (`43c2b9c0`); it also found the plan's decided bullets cut by an earlier edit of mine, restored
+- Decision 8 (the Liard chum cells) written into #553's body
+- Next: `R CMD check` result, `/code-check branch` rounds 2 and 3 (base `5532336b`), the verdict, `/planning-archive`, `/gh-pr-push` with `Bump: minor` and the knowledge note drafted in the body
