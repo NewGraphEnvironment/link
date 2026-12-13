@@ -39,6 +39,19 @@ Backlog move 39 (#609) took the staging out. Written in terms of the package's o
 - `R/lnk_crossings_union.R` and `R/lnk_pipeline_pscis_build.R` said the load stages the xref staging table; the PSCIS build does (already so before this move). Corrected.
 - `data-raw/exp_gradient_extra_breaks.R`: gained the crossings step, and reads dams from the local `cabd.dams` when there is no tunnel (instead of dropping dams, which the crossings step refuses). **Not run** (an old experiment that writes `working_adms` and `fresh_default_extrabreaks`).
 
+## Phase 3 (2026-12-12): the temp-table check, three ways
+
+A scratch R script ran `test-lnk_wsg_deps.R` with `testthat::test_file()` under `load_all()`, on the local fwapg. "Held" means a second connection in the same R session had `CREATE TEMP TABLE lnk_deps_seg (x int)` open; "leak" means a copy of the test file with `CREATE TEMP TABLE lnk_deps_leak (x int)` on the test's own connection just before the check.
+
+| Case | Query | Other connection | Own leak | First test (passed / failed) |
+|---|---|---|---|---|
+| a | old (`relpersistence = 't'`) | held | none | 1 / 1 |
+| b | new (`relnamespace = pg_my_temp_schema()`) | held | none | 2 / 0 |
+| c | new | none | leaked | 1 / 1 |
+| - | new | none | none | 2 / 0 |
+
+The other two tests in the file passed in every case.
+
 ## Errors Encountered
 
 | Error | Resolution |

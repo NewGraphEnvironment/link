@@ -42,8 +42,8 @@ No plan gate in this pane: parked for the coordinator's plan gate, after a Plan 
 
 ## Phase 3: Batch 53, the temp-table test scoped to its session (#605)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 609 609-backlog-move-39-the-crossings-csv-read-d --batch 53`; on a non-zero exit or any line but `FREE`, build nothing of this batch and stop.
-- [ ] `tests/testthat/test-lnk_wsg_deps.R` (the "temp tables it builds are gone" check): add `AND relnamespace = pg_my_temp_schema()` to the `pg_class` query. Prove it fires and passes: (a) restore the old query and show it counts a `lnk_deps_*` temp table another connection holds open; (b) with the new query, the same other connection holds one open and the check passes; (c) with the new query, a leaked `lnk_deps_*` temp table of this connection fails it (a temp table `lnk_deps_leak` created on the test's own connection; a mutant of `.lnk_wsg_deps_line()` would have to drop its `on.exit` line, since the call also drops at its start). The commands and outputs go in `findings.md`.
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 609 609-backlog-move-39-the-crossings-csv-read-d --batch 53`; on a non-zero exit or any line but `FREE`, build nothing of this batch and stop.
+- [x] `tests/testthat/test-lnk_wsg_deps.R` (the "temp tables it builds are gone" check): add `AND relnamespace = pg_my_temp_schema()` to the `pg_class` query. Prove it fires and passes: (a) restore the old query and show it counts a `lnk_deps_*` temp table another connection holds open; (b) with the new query, the same other connection holds one open and the check passes; (c) with the new query, a leaked `lnk_deps_*` temp table of this connection fails it (a temp table `lnk_deps_leak` created on the test's own connection; a mutant of `.lnk_wsg_deps_line()` would have to drop its `on.exit` line, since the call also drops at its start). The commands and outputs go in `findings.md`.
 
 ## Phase 4: Release bookkeeping and review
 

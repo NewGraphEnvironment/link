@@ -26,10 +26,11 @@ test_that("the line rule lists every group on a line of the reader's codes", {
     wsg = c("AAAA", "BBBB", "CCCC", "CCCC"),
     dep = c("BBBB", "AAAA", "AAAA", "BBBB"),
     stringsAsFactors = FALSE))
-  # the temp tables it builds are gone
+  # the temp tables it builds are gone, from this session: another session
+  # running the function holds its own of the same names (link#605)
   left <- DBI::dbGetQuery(conn,
     "SELECT relname FROM pg_class WHERE relname LIKE 'lnk_deps_%'
-       AND relpersistence = 't'")
+       AND relnamespace = pg_my_temp_schema()")
   expect_equal(nrow(left), 0L)
 })
 

@@ -9,6 +9,8 @@
 
 - 2026-12-12 (resumed): nothing moved on main since the park. Phase 1 done: tests red on main, then the load stages only; gate map split; docs and five `.Rd` regenerated. `load`, `pretest`, `pipeline_run`, `pscis_build` test files: 0 failed.
 
+- 2026-12-12: Phase 3 done (the temp-table check scoped to its session, proven three ways). Phase 2's builds running.
+
 ### Resume
 
 ```
