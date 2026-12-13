@@ -219,9 +219,9 @@ test_that("a load of BULK stages the overrides and no crossings table (#604, DB)
   cfg <- lnk_config("default")
   lnk_pipeline_load(conn, "BULK", cfg, lnk_load_overrides(cfg), s)
 
-  tables <- DBI::dbGetQuery(conn, sprintf(
-    "SELECT table_name FROM information_schema.tables
-      WHERE table_schema = %s", DBI::dbQuoteString(conn, s)))$table_name
+  sql <- sprintf("SELECT table_name FROM information_schema.tables
+                   WHERE table_schema = %s", DBI::dbQuoteString(conn, s))
+  tables <- DBI::dbGetQuery(conn, sql)$table_name
   expect_setequal(tables,
                   c("crossing_fixes", "pscis_fixes", "crossing_assessments_link"))
 })

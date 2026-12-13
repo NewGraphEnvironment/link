@@ -11,6 +11,8 @@
 
 - 2026-12-12: Phase 3 done (the temp-table check scoped to its session, proven three ways). Phase 2's builds running.
 
+- 2026-12-12: Phase 2 done (165 equal digests); #611 filed; NEWS and the status block written; suite, check, pkgdown and lint run. Next: the last review round, archive, PR.
+
 ### Resume
 
 ```

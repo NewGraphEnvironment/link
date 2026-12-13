@@ -12,7 +12,9 @@
 #    left alone and that build fails. A working schema is digested or dropped
 #    only while its comment names this step's run uid (lnk_pipeline_run()
 #    stamps it): another session's build of the group replaces the schema, and
-#    then it is left alone and the group fails. This step's digest CSVs from an
+#    then it is left alone and the group fails. It also refuses while this
+#    step's persist schemas exist, whose rows from an earlier run the persist
+#    digests would read. This step's digest CSVs from an
 #    earlier run are removed at launch, so compare.R cannot read them. It then
 #    waits up to QUIET_MAX_MIN minutes
 #    (default 20) for three probes a minute apart that find no other client
@@ -60,6 +62,10 @@ free() {  # free <w>: no working_<w> exists, or say why not
 
 for b in $BUILDS; do
   free "$(echo "${b#*:}" | tr '[:upper:]' '[:lower:]')" || exit 2
+done
+for s in "zz609_${STEP}" "zz609_bcfp_${STEP}"; do
+  n=$(psqlq "SELECT count(*) FROM pg_namespace WHERE nspname = '$s'") || exit 2
+  [ "$n" = "0" ] || { echo "[run] $s exists, and its persist digest would read an earlier run's rows: drop it first" >&2; exit 2; }
 done
 
 exists() {  # exists <w>

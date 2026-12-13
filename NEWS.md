@@ -5,7 +5,7 @@
   - **A run that skips the crossings step now fails at `lnk_pipeline_break()`**, which reads `<schema>.crossings`. The examples of break, classify and connect gain `lnk_pipeline_crossings()`, with `conn_tunnel` on `lnk_pipeline_prepare()` for the dams it needs.
   - **`user_crossings_misc` reaches no table.** Its rows already reached no output. The union's missing misc branch is [#611](https://github.com/NewGraphEnvironment/link/issues/611).
   - **The pre-run gate maps the misc file and `R/lnk_override.R` to `none`.**
-  - PROOF_LINE
+  - **No output moves.** BULK and USKE built under `default` and `bcfishpass` before and after give 165 equal table digests: every persisted table but the logs, and the working crossings, override-staging and barrier tables. The load step alone on BULK went from 1.3 to 1.8 s to under 0.1 s. Evidence: `data-raw/logs/crossings_csv_604/`.
 - **The line-rule test reads this session's temp tables only** ([#605](https://github.com/NewGraphEnvironment/link/issues/605)). It failed while another session ran the same function.
 
 # link 0.108.1

@@ -17,6 +17,17 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-12) — the load stages crossing overrides only; a temp-table test scoped to its session (#609)
+
+**Backlog move 39 (#609) lands batches 52 and 53: #604 and #605.** `lnk_pipeline_load()` writes `crossing_fixes`, `pscis_fixes` and the field assessments, and no `<schema>.crossings`: it had read fresh's `crossings.csv` into a table the crossings step dropped. `user_crossings_misc` reaches no table; the union's missing misc branch is #611. No output or token moves (165 equal digests, `data-raw/logs/crossings_csv_604/`).
+
+**Owed:** the pre-run gate before the next provincial run (`R/` and `data-raw/pretest_inputs.csv` changed; move 17 waits on it).
+
+**Facts not worth re-deriving:**
+- **A script that runs load, prepare and break needs `lnk_pipeline_crossings()` before the break,** and that step needs `<schema>.dams`, which prepare writes only with `conn_tunnel` set (`conn_tunnel = conn` reads the local `cabd.dams`).
+- **`user_crossings_misc` is loaded and never checked:** a missing file fails `lnk_load_overrides()`, a file with an unterminated quote loads as 0 rows.
+- **Scratch builds beside another session share `working_<wsg>`.** Read whose it is from the schema's comment (`lnk_pipeline_run()` stamps the run uid) before digesting or dropping one.
+
 ## Status (2026-12-07) — known habitat reaches fresh's range rule and connectivity step; fresh v0.60.1 (#584)
 
 **Backlog move 34 (#584) lands batch 44: #573 and #132.** link pins fresh v0.60.1. `pipeline: habitat_range_mode` (`contain` / `contain_round` / `overlap`, `contain` absent) reaches `frs_habitat_overlay()`, `lnk_habitat_gate()` (its own copy of fresh's predicate, `.lnk_range_pred()`, held equal by a test; the rule arrives as `attr(, "range_mode")` on what `.lnk_habitat_gate_overlay()` returns) and the connectivity join. `pipeline: known_spawning_connect` (`species:`, `upstream:`) hands known spawning to `fresh::frs_habitat_connect()`, which `lnk_pipeline_connect()` now calls in every bundle (`.frs_run_connectivity` left the pinned internals: three remain). The `bcfishpass` bundle sets `contain_round` and the trigger (BT, CH, CO, ST, WCT; upstream BT); `default` sets neither (owner, plan gate). No token moves; `config_hash` moves for `bcfishpass`. Mechanics: RUNBOOK §3, §7, §8d. Evidence: `data-raw/logs/known_habitat_573/`.

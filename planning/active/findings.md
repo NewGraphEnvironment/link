@@ -52,7 +52,19 @@ A scratch R script ran `test-lnk_wsg_deps.R` with `testthat::test_file()` under 
 
 The other two tests in the file passed in every case.
 
+## Phase 2 (2026-12-12): equal digests
+
+Evidence: `data-raw/logs/crossings_csv_604/` (its README). 165 table digests equal before and after, 0 differ; a flipped `barrier_status` and a 1 mm length change both change a digest; `lnk_pipeline_load()` alone on BULK 1.30–1.77 s before, 0.04–0.08 s after.
+
+## Phase 4 (2026-12-12): checks on the branch
+
+- `devtools::test()`: 7973 passed, 0 failed, 0 errors, 10 skipped, 7 warnings (from `test-driver_config.R`, `test-lnk_csv_sync.R` and `test-lnk_pipeline_access.R`, none touched here).
+- `devtools::check()`: 0 errors, 0 warnings, 3 notes (top-level files, `setNames` import, `lnk_rollup_wsg.Rd` line width), in code and files this branch does not change. `pkgdown::check_pkgdown()`: no problems.
+- `lintr::lint_package()`: 4729 on main, 4722 on the branch. New: indentation notes in the proof scripts under `data-raw/logs/crossings_csv_604/`, left as the scripts that ran.
+- The misc-branch issue is #611. Its body corrects the draft above: 42 rows in 14 groups (the draft listed 8), mostly culverts and beaver dams, and nothing checks the file's content.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| A proof launch waiting for a quiet database had to be stopped twice for code-check fixes | No build had started either time; relaunched with the committed script |
