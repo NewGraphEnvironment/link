@@ -46,8 +46,9 @@ judge <- function(m) {
   sk <- m[m$species_code == "SK", ]
   p <- ko[!is.na(ko$flag) & ko$flag == "absent_recorded", ]
   p <- p[order(p$watershed_group_code, method = "radix"), ]
-  if (any(p$n_known_sockeye_lake > p$n_lake_records) ||
-      any(p$n_ko_no_lake > p$n_above_barrier)) {
+  bad <- any(p$n_known_sockeye_lake > p$n_lake_records) ||
+    any(p$n_ko_no_lake > p$n_above_barrier)
+  if (bad) {
     stop("a subset count exceeds its set")
   }
   lake_other <- p$n_lake_records - p$n_known_sockeye_lake > 0
@@ -61,6 +62,7 @@ judge <- function(m) {
   }
   rule <- lake_other | above_lake
   a1 <- p$n_lake_records > 0 | p$n_sites >= 2
+  sockeye_only <- p$n_lake_records > 0 & p$n_lake_records == p$n_known_sockeye_lake
   list(
     p = p, lake_other = lake_other, above_lake = above_lake,
     call = classify(rule),
@@ -71,8 +73,7 @@ judge <- function(m) {
       hist_zone = sum(rule & p$n_hist_zone > 0),
       lake_or_two_sites = sum(a1),
       above_with_lake = sum(above_lake),
-      lake_or_two_sites_less_sockeye_only = sum(
-        a1 & !(p$n_lake_records > 0 & p$n_lake_records == p$n_known_sockeye_lake))
+      lake_or_two_sites_less_sockeye_only = sum(a1 & !sockeye_only)
     ),
     a1 = a1
   )
@@ -133,13 +134,13 @@ calls <- data.frame(
 utils::write.csv(calls, file.path(dir_out, "kokanee_calls.csv"), row.names = FALSE,
                  na = "")
 moved <- calls[is.na(calls$call_earlier) | calls$call != calls$call_earlier, ]
+tab <- table(calls$call)
 lines <- c(
   sprintf("kokanee rule (#516): %s md5 %s reproduces knowledge's counts", f_old, md5_old),
   sprintf("new measures: %s md5 %s", f_new, unname(tools::md5sum(f_new))),
   sprintf("pending KO groups (absent_recorded): %d", nrow(q)),
-  sprintf("calls: %s", paste(sprintf("%s %d", names(table(calls$call)),
-                                      as.integer(table(calls$call))),
-                              collapse = "; ")),
+  sprintf("calls: %s", paste(sprintf("%s %d", names(tab), as.integer(tab)),
+                             collapse = "; ")),
   sprintf("undecided: %s",
           paste(calls$watershed_group_code[calls$call == "undecided"],
                 collapse = ", ")),
