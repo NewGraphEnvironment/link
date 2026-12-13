@@ -19,13 +19,13 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-12-12) — the load stages crossing overrides only; a temp-table test scoped to its session (#609)
 
-**Backlog move 39 (#609) lands batches 52 and 53: #604 and #605.** `lnk_pipeline_load()` writes `crossing_fixes`, `pscis_fixes` and the field assessments, and no `<schema>.crossings`: it had read fresh's `crossings.csv` into a table the crossings step dropped. `user_crossings_misc` reaches no table; the union's missing misc branch is #611. No output or token moves (165 equal digests, `data-raw/logs/crossings_csv_604/`).
+**Backlog move 39 (#609) lands batches 52 and 53: #604 and #605.** `lnk_pipeline_load()` writes `crossing_fixes`, `pscis_fixes` and the field assessments, and no `<schema>.crossings`: it had read fresh's `crossings.csv` into a table the crossings step dropped. `user_crossings_misc` reaches no table; the union's missing misc branch is #611. No output moves (165 table comparisons equal: 163 digests, and `pscis_fixes` absent on both sides for USKE under each bundle; `data-raw/logs/crossings_csv_604/`), and no token does: no vocabulary row or spec input changed.
 
 **Owed:** the pre-run gate before the next provincial run (`R/` and `data-raw/pretest_inputs.csv` changed; move 17 waits on it).
 
 **Facts not worth re-deriving:**
 - **A script that runs load, prepare and break needs `lnk_pipeline_crossings()` before the break,** and that step needs `<schema>.dams`, which prepare writes only with `conn_tunnel` set (`conn_tunnel = conn` reads the local `cabd.dams`).
-- **`user_crossings_misc` is loaded and never checked:** a missing file fails `lnk_load_overrides()`, a file with an unterminated quote loads as 0 rows.
+- **`user_crossings_misc` is loaded and nothing validates its rows;** a missing file fails `lnk_load_overrides()`.
 - **Scratch builds beside another session share `working_<wsg>`.** Read whose it is from the schema's comment (`lnk_pipeline_run()` stamps the run uid) before digesting or dropping one.
 
 ## Status (2026-12-07) — known habitat reaches fresh's range rule and connectivity step; fresh v0.60.1 (#584)

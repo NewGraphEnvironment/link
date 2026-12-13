@@ -54,14 +54,27 @@ The other two tests in the file passed in every case.
 
 ## Phase 2 (2026-12-12): equal digests
 
-Evidence: `data-raw/logs/crossings_csv_604/` (its README). 165 table digests equal before and after, 0 differ; a flipped `barrier_status` and a 1 mm length change both change a digest; `lnk_pipeline_load()` alone on BULK 1.30–1.77 s before, 0.04–0.08 s after.
+Evidence: `data-raw/logs/crossings_csv_604/` (its README). 165 table comparisons equal before and after, 0 differ (163 digests, and `pscis_fixes` absent on both sides for USKE under each bundle); a flipped `barrier_status` and a 1 mm length change both change a digest; `lnk_pipeline_load()` alone on BULK 1.30–1.77 s before, 0.04–0.08 s after.
 
 ## Phase 4 (2026-12-12): checks on the branch
 
 - `devtools::test()`: 7973 passed, 0 failed, 0 errors, 10 skipped, 7 warnings (from `test-driver_config.R`, `test-lnk_csv_sync.R` and `test-lnk_pipeline_access.R`, none touched here).
 - `devtools::check()`: 0 errors, 0 warnings, 3 notes (top-level files, `setNames` import, `lnk_rollup_wsg.Rd` line width), in code and files this branch does not change. `pkgdown::check_pkgdown()`: no problems.
-- `lintr::lint_package()`: 4729 on main, 4722 on the branch. New: indentation notes in the proof scripts under `data-raw/logs/crossings_csv_604/`, left as the scripts that ran.
-- The misc-branch issue is #611. Its body corrects the draft above: 42 rows in 14 groups (the draft listed 8), mostly culverts and beaver dams, and nothing checks the file's content.
+- `lintr::lint_package()`: 4729 on main, 4721 on the branch. New: indentation notes in the proof scripts under `data-raw/logs/crossings_csv_604/`, left as the scripts that ran.
+- The misc-branch issue is #611. Its body corrects the draft above: 42 rows in 14 groups (the draft listed 8), mostly culverts and beaver dams, and nothing validates the file's rows.
+
+## Code-check round 4: the four claims and what replaced them
+
+Each re-checked against its source after the edit.
+
+| Claim | Was | Now | Source |
+|---|---|---|---|
+| comparison count | "165 equal digests" (NEWS, proof README, status block, findings) | 165 comparisons: 163 digests, 2 tables absent on both sides | `compare.csv` |
+| tokens | "no output or token moves (165 equal digests)" | tokens argued from the code: no vocabulary row or spec input changed | `git diff` on `inst/` is empty |
+| digest scope | "override-staging" tables | the five working tables named; `crossing_assessments_link` is in no digest | `digest.R` |
+| misc file | "an unterminated quote loads as 0 rows" (status block, #611) | cut: nothing validates the rows. On the 42-row file a stray quote fails the load (line 3), or loads 9 or 29 rows with a warning (lines 10, 30) | re-run on copies of the file |
+| lint count | 4722 | 4721 | re-run on the final tree |
+| three unrecorded statements (proof README) | no other statement active; another session building; two launches stopped | replaced by what `timing.csv`, `run_*.out` and the commit times show | those files |
 
 ## Errors Encountered
 
