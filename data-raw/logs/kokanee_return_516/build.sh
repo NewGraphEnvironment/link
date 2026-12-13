@@ -13,6 +13,7 @@ mk() {  # name ref
   local d="$TMP/wt_$1"
   if [ -d "$d" ]; then   # reuse only a tree at this ref, or the README credits a sha it did not build
     [ "$(git -C "$d" rev-parse HEAD)" = "$(git rev-parse "$2^{commit}")" ] || { echo "REFUSE: $d is not at $2" >&2; exit 1; }
+    [ -z "$(git -C "$d" status --porcelain)" ] || { echo "REFUSE: $d has uncommitted changes" >&2; exit 1; }
   else git worktree add -q --detach "$d" "$2"; fi
   echo "$d"
 }

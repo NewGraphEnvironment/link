@@ -23,7 +23,7 @@ nor the knowledge repository's stores, and is owed.
 - Roberge et al. (2002) and Ford et al. (1995) were searched and give no
   group-scale statement for these cells.
 - The records: `presence_check_516/measures.csv` and their life stages in
-  `bcfishobs.observations` (where the records give a life stage, none is a spawning stage).
+  `bcfishobs.observations`.
 
 **Calls** (`calls.csv`: each call, its source quote and page, the range layer and
 the records). `decide.py` writes them into the tracker and the overlay and refuses
