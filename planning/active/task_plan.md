@@ -141,7 +141,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [ ] Comment on #609 that #611 is the misc-branch issue its parked plan's Phase 4 files, so move 39 names it and
   files nothing
 - [ ] Step 8 on this branch, never on `main`: `prwaits` / `unwait`, then commit `planning/backlog.md`
-  ("Backlog pass: 1 move, 1 batch, 0 closures"); no ledger write (link is not soul); the report names each
+  ("Backlog pass: 1 move, 1 batch, 0 closures"); no ledger write (only the skills repository keeps an answer ledger); the report names each
   `GO-NEW` issue left for the next pass and each move a `GO-MERGED` PR opened
 
 ## Phase 4: Review and land
