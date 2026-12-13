@@ -39,14 +39,13 @@ Joined by the 2026-12-11 backlog pass (#597): filed by move 35 at the owner's an
 - KO's `parameters_fresh` row: access gradient 0.15, observation species `KO` only; `dimensions.csv` residence `resident`; KO is in no presence group (`presence_groups.csv`).
 - The overlay holds four test-value `ko,t` rows (CARP, KOTL, NATR, PARS; reason "#106"). The tracker holds 138 pending KO rows: 137 `absent_recorded`, CARP `present_unsupported`.
 - The eleven #590 cells are tracker rows decided `keep` on 2026-11-01, stories saying "left unmarked until the literature review" or "strays at most (not checked against a source)".
-- Knowledge's rule (`research/kokanee_sockeye.md`, 16d874fb) reads `n_lake_records`, `n_known_sockeye_lake`, `n_above_barrier`, `n_ko_no_lake`, `n_counting` from link's `presence_check_501/measures.csv` (link 0.95.1). `R/lnk_presence_measures.R:443` computes `n_ko_no_lake`. A later check exists: `data-raw/logs/presence_check_542/` (2026-12-04).
+- Knowledge's rule (`research/kokanee_sockeye.md`, 16d874fb) reads `n_lake_records`, `n_known_sockeye_lake`, `n_above_barrier`, `n_ko_no_lake`, `n_counting` from link's `presence_check_501/measures.csv` (link 0.89.0 at `4a3df5ed`). `R/lnk_presence_measures.R:443` computes `n_ko_no_lake`. A later check exists: `data-raw/logs/presence_check_542/` (2026-12-04).
 - Token pins on `acc-v9`: `tests/testthat/test-lnk_vocabulary.R:270,274`, `tests/testthat/test-lnk_log.R:745`.
 - Text saying `default` pauses KO: `RUNBOOK.md:1948`, `R/lnk_pipeline_species.R:58` (example), `tests/testthat/test-lnk_config.R:714-734`.
 - `research/species_presence.md` is 3,594 words.
--.
 
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
-| The local fwapg stopped answering queries (2026-12-11/12) | The owner chose a Docker restart (2026-12-12); the database came back with nothing to replay |
+| The local database stopped answering queries (2026-12-11/12) | Restarted on the owner's word (2026-12-12); it came back with nothing to replay |

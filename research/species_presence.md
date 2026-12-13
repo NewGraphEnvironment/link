@@ -1,6 +1,6 @@
 # Species presence: which groups each species is modelled in
 
-**Verified:** 2026-12-13 (tracker and overlay counts re-read; record counts are dated measurements of bcfishobs: 2026-10-31 (`presence_check_402/`), 2026-11-23 (`presence_check_501/after/`), 2026-12-04 (`presence_check_542/`), 2026-12-12 (`presence_check_516/after/`); the pipeline description read against the code on 2026-11-29) · **Issues:** #402 (this), #497 and #501 (rainbow trout and steelhead), #515 and #590 (the literature), #516 (kokanee's return), #542 (link's own records), #431 (the overlay), #470 (the record rule), #425 to #427 (alias codes and lift thresholds), #582 (this consolidation) · **Produced by:** `.lnk_presence_check()` (`R/lnk_presence_check.R`) and `.lnk_presence_measures()` (`R/lnk_presence_measures.R`) through `data-raw/wsg_species_presence_check.R` (bcfishobs 375,962 rows at the first run); historical zones from `data-raw/presence_evidence_load.R` (retrieved 2026-10-31); range codes from `data-raw/logs/presence_range_515/` (read 2026-11-29) and `data-raw/logs/presence_literature_590/` (read 2026-12-13) · **Status:** provisional: 248 cells added, 12 removed, 96 kept, none pending; the 2026-12-12 check flags 95 cells, all kept
+**Verified:** 2026-12-13 (tracker and overlay counts re-read; record counts are dated measurements of bcfishobs: 2026-10-31 (`presence_check_402/`), 2026-11-23 (`presence_check_501/after/`), 2026-12-04 (`presence_check_542/`), 2026-12-12 (`presence_check_516/`) and 2026-12-13 (`presence_check_516/after/`); the pipeline description read against the code on 2026-11-29) · **Issues:** #402 (this), #497 and #501 (rainbow trout and steelhead), #515 and #590 (the literature), #516 (kokanee's return), #542 (link's own records), #431 (the overlay), #470 (the record rule), #425 to #427 (alias codes and lift thresholds), #582 (this consolidation) · **Produced by:** `.lnk_presence_check()` (`R/lnk_presence_check.R`) and `.lnk_presence_measures()` (`R/lnk_presence_measures.R`) through `data-raw/wsg_species_presence_check.R` (bcfishobs 375,962 rows at the first run); historical zones from `data-raw/presence_evidence_load.R` (retrieved 2026-10-31); range codes from `data-raw/logs/presence_range_515/` (read 2026-11-29) and `data-raw/logs/presence_literature_590/` (read 2026-12-13) · **Status:** provisional: 248 cells added, 12 removed, 96 kept, none pending; the 2026-12-12 check flags 95 cells, all kept
 
 ## What a presence cell decides
 
@@ -118,7 +118,7 @@ The operator set the record rules from `measures.csv` and `recall.csv` and decid
 
 **Kokanee (2026-12-12, #516; [`kokanee_presence.md`](kokanee_presence.md)):** 129 groups present by the knowledge repository's rule, eleven with records kept absent.
 
-All six #515 cells keep the value bcfishpass's copy gives them, so they have no overlay row. The 2026-12-12 check flags 95 cells, every one decided `keep`.
+All six #515 cells keep the value bcfishpass's copy gives them, so they have no overlay row. The 2026-12-13 check, on the decided tables, flags 95 cells, every one decided `keep`.
 
 ## The tracker
 

@@ -41,7 +41,7 @@ Explored and drafted on 2026-12-11 in a session the coordinator dispatched; no p
 
 - [x] Read the owner's answers in #553's body (`### Answered at the plan gate`), record them under "Decided at the gate", and move them out of `## Open decisions`. If the body has no such section, stop: the gate was not held
 - [x] `pkgload::load_all()` succeeds from a scratch library holding fresh 0.60.1; if the library is gone, stop and ask (install fresh 0.60.1 into the shared library, or another host)
-- [x] Database gate: `docker ps` shows the local fwapg container healthy (both fwapg containers read "unhealthy" on 2026-12-11), `psql -h localhost -p 5432 -U postgres -d fwapg -c 'select 1'` answers within 20 s, and the disk has room; on any failure, stop and ask (repair the database, free space, or move to m1). Checked again before each build in Phase 6
+- [x] Database gate: the local fwapg answers a `select 1` within 20 s and the disk has room; on any failure, stop and ask. Checked again before each build in Phase 6
 
 ## Phase 2: Batch 38, kokanee's records re-measured and the tracker seeded
 

@@ -63,7 +63,7 @@ mandate; the merge stays with me.
 ## Phase 1, 2026-12-12
 - Resumed in worktree `link-553`; merged origin/main (v0.108.1; only `CLAUDE.md` and `NEWS.md` moved among the plan's files)
 - Recorded the owner's seven gate answers (issue body, 2026-12-12); no open decisions remain
-- `load_all()` from a scratch library (fresh 0.60.1); fwapg was wedged and Docker was restarted on the owner's word
+- `load_all()` from a scratch library (fresh 0.60.1); the local database stopped answering and was restarted on the owner's word
 
 ## Phases 2 and 3, 2026-12-12
 - Both members FREE; the check re-run (`presence_check_516`) gives measures byte-identical to 2026-12-04's; the seed added nothing
