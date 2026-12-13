@@ -1,3 +1,13 @@
+# link (development version)
+
+- **The load stages the crossing overrides and builds no crossings table** (backlog move 39, [#609](https://github.com/NewGraphEnvironment/link/issues/609))
+  - **`lnk_pipeline_load()` no longer reads fresh's province-wide `crossings.csv`** ([#604](https://github.com/NewGraphEnvironment/link/issues/604)). It wrote the group's rows, the misc crossings and two overrides into `<schema>.crossings`, which `lnk_pipeline_crossings()` drops and rebuilds from the database primitives. It now writes `crossing_fixes`, `pscis_fixes` and the field assessments only, and no longer prints `lnk_override()`'s orphan and duplicate report.
+  - **A run that skips the crossings step now fails at `lnk_pipeline_break()`**, which reads `<schema>.crossings`. The examples of break, classify and connect gain `lnk_pipeline_crossings()`, with `conn_tunnel` on `lnk_pipeline_prepare()` for the dams it needs.
+  - **`user_crossings_misc` reaches no table.** Its rows already reached no output. The union's missing misc branch is [#611](https://github.com/NewGraphEnvironment/link/issues/611).
+  - **The pre-run gate maps the misc file and `R/lnk_override.R` to `none`.**
+  - PROOF_LINE
+- **The line-rule test reads this session's temp tables only** ([#605](https://github.com/NewGraphEnvironment/link/issues/605)). It failed while another session ran the same function.
+
 # link 0.108.1
 
 - **Two `data-raw/` scripts are safe to re-run** (backlog move 36, [#600](https://github.com/NewGraphEnvironment/link/issues/600))
