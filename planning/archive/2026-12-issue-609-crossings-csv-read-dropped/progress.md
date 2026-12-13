@@ -13,6 +13,8 @@
 
 - 2026-12-12: Phase 2 done (165 equal digests); #611 filed; NEWS and the status block written; suite, check, pkgdown and lint run. Next: the last review round, archive, PR.
 
+- 2026-12-12: Phase 4 done. `/code-check branch`: 4 rounds, ended by enumeration (`review-verdict.md`). Archived; the PR next.
+
 ### Resume
 
 ```

@@ -51,8 +51,8 @@ No plan gate in this pane: parked for the coordinator's plan gate, after a Plan 
 - [x] `CLAUDE.md`: one status block (2026-12-12) for move 39, with what is owed (the pre-run gate; the misc-branch issue) and facts not worth re-deriving.
 - [x] File the misc-branch issue from the draft in `findings.md`, in this repo, naming move 39, placed nowhere in `planning/backlog.md`; its number goes in the NEWS bullet and the new `none` row's reason.
 - [x] `devtools::test()` (error grep), `lintr::lint_package()` (compared against `origin/main` per file and linter), `devtools::check()` clean of new notes, `pkgdown::check_pkgdown()`.
-- [ ] `/code-check branch` (three-round floor).
-- [ ] `/planning-archive`, then `/gh-pr-push`; the PR body carries `Closes #604`, `Closes #605` and `Bump: patch`, and names the pre-run gate as owed.
+- [x] `/code-check branch` (three-round floor).
+- [x] `/planning-archive`, then `/gh-pr-push`; the PR body carries `Closes #604`, `Closes #605` and `Bump: patch`, and names the pre-run gate as owed.
 
 ## Owed at the end (reported, done after merge)
 
@@ -61,9 +61,9 @@ No plan gate in this pane: parked for the coordinator's plan gate, after a Plan 
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification, change by change: batch 52 is proved by equal digests of every persisted table and the working crossings tables before and after, on BULK and USKE under both configs, with a mutation check that the digest sees a flipped `barrier_status`, plus the unit tests above going red on main and green on the branch. Batch 53 is proved by the three-case run in Phase 3. Whether a test fires is shown by restoring the old behaviour (`code-check.md`, "Restore the bug and prove the guard fires").
