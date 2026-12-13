@@ -75,3 +75,9 @@ mandate; the merge stays with me.
 - McPhail (2007) held nowhere: owed (decision 6). Read the *Field Key* (OCR'd), the generalized range layer (`ranges_eleven.R`), Roberge et al. 2002, Ford et al. 1995 and the records
 - KUSR CH added (the *Field Key*: chinook spawn in Bennett Lake's tributaries); the other ten kept absent; the owner kept the three Liard chum cells absent
 - `calls.csv` and `decide.py` wrote the eleven tracker rows and KUSR's overlay row
+
+## Phases 5 and 6, 2026-12-13
+- `acc-v10` (next) for the five `default`-family bundles, `acc-v9` retired (next); pins, `default_mad` README, `habitat_thresholds.md`; checksums by hand
+- `after/`: KO 129 present, 11 kept, 0 unsupported; 95 flags, all `keep`; no pending row
+- RUNBOOK §7, `research/kokanee_presence.md` (new), `species_presence.md`, research README
+- Proof (BRID, KUSR, KOTL; main 5532336b vs ffc49ec4): only KO / CH move on identical segments, but KOTL BT (5.0 km) and WCT (1.4 km) rearing, each on or joining a line KO's cuts split; KOTL 24.6 vs 4.8 min, cause not measured. Scratch schemas and proof worktrees dropped

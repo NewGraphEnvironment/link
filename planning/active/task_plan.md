@@ -53,27 +53,26 @@ Explored and drafted on 2026-12-11 in a session the coordinator dispatched; no p
 
 ## Phase 5: Token, provenance, docs
 
-- [ ] `inst/extdata/vocabulary.csv`: `acc-v10` (`introduced` `next`), its definition naming KO modelled, the kokanee rule and any batch 49 cell that changed; `acc-v9` `retired` `next`. Commit it before any Phase 6 ship build (the resolver refuses a spec with no token)
-- [ ] `lnk_vocabulary_resolve()` on `default`, `default_tuned`, `default_minimal`, `default_parent`, `default_mad` (all `acc-v10`; `cut`, `grad`, `flow` unchanged: `cut-full-top-5`, minimal `cut-min-2`) and on `bcfishpass`, `default_extrabreaks`, `default_rearbreaks` (unchanged)
-- [ ] Token pins: `test-lnk_vocabulary.R:270,274`, `test-lnk_log.R:745`, and any other `acc-v9` a grep finds in tests; `inst/extdata/configs/default_mad/README.md:23` and `research/habitat_thresholds.md:11`, which state `acc-v9` in the present tense
-- [ ] `config.yaml` checksums by hand under `provenance:`; `config_hash` moves for the `default` family
-- [ ] `data-raw/wsg_species_presence_check.R --out=data-raw/logs/presence_check_516/after` (no seed) on the decided tables
-- [ ] `RUNBOOK.md` §7 ("Pausing a species": `default` pauses nothing since this release; the record rule's KO line; line 2011's example); `research/kokanee_presence.md` (new); `research/species_presence.md` (lines 3, 7, 50, 117, 119 and "The decisions in force"); `research/README.md` index row; soul's research check passes on both files
-- [ ] `CLAUDE.md` status block; `NEWS.md`: a `# link (development version)` heading above `# link 0.108.1` and the bullet under it (no version change; PR body `Bump: minor`)
+- [x] `inst/extdata/vocabulary.csv`: `acc-v10` (`introduced` `next`), its definition naming KO modelled, the kokanee rule and any batch 49 cell that changed; `acc-v9` `retired` `next`. Commit it before any Phase 6 ship build (the resolver refuses a spec with no token)
+- [x] `lnk_vocabulary_resolve()` on `default`, `default_tuned`, `default_minimal`, `default_parent`, `default_mad` (all `acc-v10`; `cut`, `grad`, `flow` unchanged: `cut-full-top-5`, minimal `cut-min-2`) and on `bcfishpass`, `default_extrabreaks`, `default_rearbreaks` (unchanged)
+- [x] Token pins: `test-lnk_vocabulary.R:270,274`, `test-lnk_log.R:745`, and any other `acc-v9` a grep finds in tests; `inst/extdata/configs/default_mad/README.md:23` and `research/habitat_thresholds.md:11`, which state `acc-v9` in the present tense
+- [x] `config.yaml` checksums by hand under `provenance:`; `config_hash` moves for the `default` family
+- [x] `data-raw/wsg_species_presence_check.R --out=data-raw/logs/presence_check_516/after` (no seed) on the decided tables
+- [x] `RUNBOOK.md` §7 ("Pausing a species": `default` pauses nothing since this release; the record rule's KO line; line 2011's example); `research/kokanee_presence.md` (new); `research/species_presence.md` (lines 3, 7, 50, 117, 119 and "The decisions in force"); `research/README.md` index row; soul's research check passes on both files
+- [x] `CLAUDE.md` status block; `NEWS.md`: a `# link (development version)` heading above `# link 0.108.1` and the bullet under it (no version change; PR body `Bump: minor`)
 
 ## Phase 6: Proof builds
 
-- [ ] Phase 1's database gate again; pick small groups: KOTL (KO already present: the unpause alone), one group newly present on a lake record above a barrier, one group where KO's 0.15 gradient cuts alone (from Phase 2's scale list), and one batch 49 group if a cell changed
-- [ ] Build each under `default` from a `git worktree` of `origin/main` into `zz553_main` and from this branch (with `acc-v10` committed) into `zz553_ship`, one at a time, `LNK_GUARD_DOWNSTREAM=warn`, the same `R_LIBS`
-- [ ] `data-raw/logs/kokanee_return_516/compare.R`: segments (expected to move where KO's gradient or tops cut), KO accessible km (code 2), KO spawning and rearing km, KO lifts, and every other column on segments identical in both states (expected: nothing but KO, and a changed cell's species); README with the numbers, the stamp and the tokens
-- [ ] Drop `zz553_main`, `zz553_ship` and their `working_*` schemas once `compare.R` has written its CSVs
+- [x] Phase 1's database gate again; pick small groups: KOTL (KO already present: the unpause alone), one group newly present on a lake record above a barrier, one group where KO's 0.15 gradient cuts alone (from Phase 2's scale list), and one batch 49 group if a cell changed
+- [x] Build each under `default` from a `git worktree` of `origin/main` into `zz553_main` and from this branch (with `acc-v10` committed) into `zz553_ship`, one at a time, `LNK_GUARD_DOWNSTREAM=warn`, the same `R_LIBS`
+- [x] `data-raw/logs/kokanee_return_516/compare.R`: segments (expected to move where KO's gradient or tops cut), KO accessible km (code 2), KO spawning and rearing km, KO lifts, and every other column on segments identical in both states (expected: nothing but KO, and a changed cell's species); README with the numbers, the stamp and the tokens
+- [x] Drop `zz553_main`, `zz553_ship` and their `working_*` schemas once `compare.R` has written its CSVs
 
 ## Owed at the end (reported, done after merge)
 
 - [ ] The pre-run gate before the next provincial run (`inst/extdata/` changed), whose re-model moves every `default`-family group to `acc-v10`: `default_minimal` before `default_parent` (`lnk_gradient_parent` refuses a minimal build at another `acc`), then `streams_parent` rebuilt
 - [ ] Tell the knowledge repository its kokanee rule is in `default` (drafted in the PR body, on the owner's word)
 - [ ] McPhail (2007), if decision 6 left it owed
-- [ ] Drop the proof worktrees on m4 after the merge
 
 ## Validation
 
