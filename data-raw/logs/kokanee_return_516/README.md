@@ -49,5 +49,5 @@ differences. `build.log` is the run.
   take their own gradients, and the rearing clusters along those lines follow.
   BT rearing in KOTL moves from 2,166.7 to 2,161.6 km, BT spawning from 1,027.0
   to 1,029.1 km, and BT accessible km not at all.
-- **KOTL took 24.6 min on the branch against 4.8 on main** (one build each).
+- **KOTL took 24.6 min on the branch against 4.8 on main** (one build each, by its `log` row; `build.log` rounds the first to 24.7).
   The cause was not measured.

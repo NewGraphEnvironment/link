@@ -7,8 +7,8 @@ A Plan-type review read the drafted plan against #553, #516, #590, the knowledge
 
 ## Blockers
 
-- **B1. m4 cannot `load_all()` link here:** fresh 0.57.1 in the shared library against DESCRIPTION's 0.60.1 floor (probed: `packageVersion("fresh")` 0.57.1). Folded: Phase 1, and R runs from `~/Projects/repo/.rlib-584-v0601` (fresh 0.60.1 alone); the build stops and asks if that library is gone.
-- **B2. m4's fwapg reads unhealthy and the disk is at 16 GB free** (probed: `docker ps` shows `fresh-db` and `fresh-db-rebuild` "unhealthy"; `df` 16 GB). Folded: Phase 1's database gate, re-checked before each build, and scratch schemas dropped as soon as the comparison is written.
+- **B1. m4 cannot `load_all()` link here:** fresh 0.57.1 in the shared library against DESCRIPTION's 0.60.1 floor (probed: `packageVersion("fresh")` 0.57.1). Folded: Phase 1, and R runs from a scratch library holding fresh 0.60.1 (fresh 0.60.1 alone); the build stops and asks if that library is gone.
+- **B2. The local fwapg read unhealthy and the disk was nearly full** (probed). Folded: Phase 1's database gate, re-checked before each build, and scratch schemas dropped as soon as the comparison is written.
 
 ## Scope and owner forks
 

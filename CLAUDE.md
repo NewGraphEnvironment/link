@@ -25,8 +25,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **The 2026-12-12 measures are byte-identical to 2026-12-04's** (`presence_check_542/`), and `kokanee_rule.R` reproduces every count knowledge published from the 0.89.0 measures it read, so no call moved.
-- **On m4, `fresh-db` wedged on 2026-12-11** (Docker could not exec into it; Postgres took a connection and never answered; `docker restart` could not kill it). A Docker Desktop restart fixed it (owner, 2026-12-12); neither fwapg container has a restart policy, so both were started by hand.
-- **KO moves other species' rearing only where its cuts split a line:** KOTL BT 5.0 km and WCT 1.4 km on identical segments, each on or joining a split line; KOTL's build took 24.6 min against 4.8 on main, cause not measured.
+- **KO moves other species' rearing only where its cuts split a line:** KOTL BT 5.0 km and WCT 1.4 km on identical segments, each on or joining a split line; KOTL's build took about 25 min against 5 on main, cause not measured.
 - **KUSR holds grayling, so it was in the run before its chinook cell;** CH's 0.15 gradient sits where GR's already cut.
 
 ## Status (2026-12-07) — known habitat reaches fresh's range rule and connectivity step; fresh v0.60.1 (#584)

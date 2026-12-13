@@ -43,10 +43,10 @@ Joined by the 2026-12-11 backlog pass (#597): filed by move 35 at the owner's an
 - Token pins on `acc-v9`: `tests/testthat/test-lnk_vocabulary.R:270,274`, `tests/testthat/test-lnk_log.R:745`.
 - Text saying `default` pauses KO: `RUNBOOK.md:1948`, `R/lnk_pipeline_species.R:58` (example), `tests/testthat/test-lnk_config.R:714-734`.
 - `research/species_presence.md` is 3,594 words.
-- m4's disk had 16 GB free on 2026-12-11 (`df -h ~`).
+-.
 
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
-| m4's `fresh-db` wedged (2026-12-11/12): Docker could not exec into it ("OCI runtime exec failed … setns"), Postgres took a TCP connection and never answered, `docker restart` could not kill it | Owner chose a Docker restart (2026-12-12). The VM process was stopped, every Docker process ended and Docker Desktop reopened; `fresh-db` and `fresh-db-rebuild` (no restart policy) started by hand; recovery replayed nothing; both healthy at 15:45 UTC |
+| The local fwapg stopped answering queries (2026-12-11/12) | The owner chose a Docker restart (2026-12-12); the database came back with nothing to replay |

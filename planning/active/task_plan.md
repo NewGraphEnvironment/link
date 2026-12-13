@@ -6,7 +6,24 @@ Two batches, one PR, one new `acc` row: batch 38 (#516, kokanee back in `default
 
 ## Decided at the gate
 
-Explored and drafted on 2026-12-11 in a session the coordinator dispatched; no plan gate in this pane, so every owner fork is under `### The owner's answers at the plan gate (issue body, "Answered at the plan gate, 2026-12-12")
+Explored and drafted on 2026-12-11 in a session the coordinator dispatched; no plan gate in this pane, so every owner fork was put to the owner at the plan gate. A Plan review ran before the baseline (`review-plan.md`); what it changed is folded in here and in the phases. Mechanism decided here (promoted class), one line of why each:
+
+- **Knowledge's rule is applied by a committed script, never by hand,** in link's own measure columns (`n_lake_records`, `n_known_sockeye_lake`, `n_above_barrier`, `n_ko_no_lake`, `n_counting`; `R/lnk_presence_measures.R:439-446`). Whether link adopts it is open decision 1.
+- **The rule's counts are already measured, so the gate decides the final list.** The review reproduced knowledge's 126 present / 11 undecided / 0 from `presence_check_501/measures.csv` (md5 `234bf7d8…`, taken at 0.89.0 `4a3df5ed` and unchanged to v0.95.1), and the same 126 / 11 and the same 11 groups from `presence_check_542/measures.csv` (2026-12-04, after link's own observations): since then only one WCT row of `observations_link.csv` changed, and the measures read no lifts (`R/lnk_presence_measures.R:24`). The Phase 2 re-run confirms against the database as it stands (`bcfishobs`, and `fresh_default.barriers`, which the measures read, `R/lnk_presence_measures.R:285`) and refreshes the tracker stories.
+- **The script checks the input by md5, not a version label,** and stops on a miss.
+- **A yes to question 1b (sockeye records above a barrier) does not land in this PR.** It needs pooling scoped by position, a cut-token move and edits to `R/lnk_observation_records.R`, `R/lnk_presence_measures.R` and `dictionary_species_pooling.csv`; #553 says such a piece is filed as its own issue naming move 29. This PR is `KO` records only either way; a yes files that issue.
+- **Only the `acc` token moves.** The cut spec (`R/lnk_vocabulary.R:213-233`) reads the record rule's digest, which sets every presence column true and never reads `cfg$species` (`R/lnk_observation_records.R:267-277`); the acc spec reads `cfg$species` and the presence table (`R/lnk_vocabulary.R:310`). New row `acc-v10` (`introduced` `next`); `acc-v9` `retired` `next`. `default`, `default_tuned`, `default_minimal`, `default_parent`, `default_mad` move to it; `bcfishpass`, `default_extrabreaks`, `default_rearbreaks` do not; `grad` and `flow` do not.
+- **Each changed cell is an overlay row** (`overrides/wsg_species_presence_overlay.csv`), never an edit to bcfishpass's copy; each decided tracker row's story opens with its reason, as #501 did.
+- **The three test-value KO rows with records** (KOTL, NATR, PARS) stay `t`; their overlay reason is rewritten from "link models kokanee" (#106) to the record rule. `RUNBOOK.md:2011`, which quotes PARS's reason as an example, is updated with it.
+- **`config.yaml` checksums are rewritten by hand under `provenance:`** (`species_modelled.csv`, `overrides/wsg_species_presence_overlay.csv`: checksum and `synced`); `regen_provenance.R` rebuilds and re-dates `rules.yaml` and moves `bcfishpass`, as #572 and #583 found.
+- **Kokanee's story goes in a new `research/kokanee_presence.md`**, with a one-paragraph outcome in `research/species_presence.md`'s "The decisions in force": that file has about 180 prose words of headroom under the research check's 3,000 (2,820, tables excluded), not enough for the rule, its counts and the eleven groups.
+- **Proof builds are two-state** (`origin/main` against this branch): this move changes no record rule and the cut spec does not move, so a third "paused" state would isolate only KO's own observation tops in new groups. Scratch schemas are dropped as soon as `compare.R` has written its CSVs, to spare the host's disk.
+- **R runs from a scratch library holding fresh 0.60.1 alone**, as move 34 did: the host's shared library holds a fresh below DESCRIPTION's 0.60.1 floor, so `load_all()` refuses, and installing into the shared library changes the machine for every session, so it is not done here; if the scratch library is gone, the build stops and asks.
+- **The database connection is hard-coded** to the local docker fwapg in `data-raw/wsg_species_presence_check.R:87` and `data-raw/wsg_run_one.R:74`, so the host's own connection settings do not reach it.
+- **The tracker is seeded once, in Phase 2, before any decision** (`--seed-tracker`): the merge refreshes only pending rows (`R/lnk_presence_check.R:442-446`), so it is never seeded again while a row this move has written a story for is pending.
+- **The eleven literature cells are read with the Zotero skills** (`/lit-search`, `/zotero-api`), not the zotero MCP; looking for McPhail (2007) in the library and the knowledge repository's stores is mechanism, getting it if neither holds it is open decision 6.
+
+### The owner's answers at the plan gate (issue body, "Answered at the plan gate, 2026-12-12")
 
 1. **Knowledge's kokanee rule is adopted** for the 137 pending `absent_recorded` rows: present where a counting `KO` record is in a lake not on DFO's known sockeye lake list, or above a barrier blocking O. nerka with a lake above it (126 present, 11 undecided, 0 not supported, as measured), no record count.
 2. **Sockeye records above a barrier: no.** This PR counts `KO` records only; no issue is filed for question 1b.
@@ -23,8 +40,8 @@ Explored and drafted on 2026-12-11 in a session the coordinator dispatched; no p
 ## Phase 1: The host can run this
 
 - [x] Read the owner's answers in #553's body (`### Answered at the plan gate`), record them under "Decided at the gate", and move them out of `## Open decisions`. If the body has no such section, stop: the gate was not held
-- [x] `R_LIBS=~/Projects/repo/.rlib-584-v0601 Rscript -e 'pkgload::load_all()'` succeeds; if the library is gone, stop and ask (install fresh 0.60.1 into the shared library, or another host)
-- [x] Database gate: `docker ps` shows `fresh-db` healthy (both fwapg containers read "unhealthy" on 2026-12-11), `psql -h localhost -p 5432 -U postgres -d fwapg -c 'select 1'` answers within 20 s, and `df -h ~` shows at least 10 GB free; on any failure, stop and ask (repair the database, free space, or move to m1). Checked again before each build in Phase 6
+- [x] `pkgload::load_all()` succeeds from a scratch library holding fresh 0.60.1; if the library is gone, stop and ask (install fresh 0.60.1 into the shared library, or another host)
+- [x] Database gate: `docker ps` shows the local fwapg container healthy (both fwapg containers read "unhealthy" on 2026-12-11), `psql -h localhost -p 5432 -U postgres -d fwapg -c 'select 1'` answers within 20 s, and the disk has room; on any failure, stop and ask (repair the database, free space, or move to m1). Checked again before each build in Phase 6
 
 ## Phase 2: Batch 38, kokanee's records re-measured and the tracker seeded
 
