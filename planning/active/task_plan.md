@@ -16,6 +16,8 @@ Explored and drafted on 2026-12-11 in a session the coordinator dispatched; no p
 6. **McPhail (2007) is not waited for:** if neither the Zotero library nor the knowledge repository's stores holds it, the eleven cells are settled from what is held, each call provisional and naming its sources, and McPhail (2007) is owed.
 7. **The rule for the eleven batch 49 calls is accepted now:** a cell is present only where a source names a native population there, or the records show spawning or a population (several years at several sites); a stray or an introduction stays absent. The build asks only where a source contradicts it, and reports each call with its sources in the PR.
 
+8. **The Liard chum cells (BEAV, LIAR, LMUS) stay absent** (owner, 2026-12-13, asked under decision 7 because the *Field Key* names "a sporadic run of chum salmon … in the lower Liard"): a sporadic run is not a population a group can be marked for, and each group holds one record.
+
 **Moved on main since the park (2026-12-11 resume):** only `CLAUDE.md` and `NEWS.md` (move 36, v0.108.1); the development heading goes above `# link 0.108.1`.
 
 ## Phase 1: The host can run this
@@ -43,11 +45,11 @@ Explored and drafted on 2026-12-11 in a session the coordinator dispatched; no p
 
 ## Phase 4: Batch 49, eleven presence cells from the literature
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 553 553-backlog-move-29-kokanee-back-in-default --batch 49`; on a non-zero exit or any line but `FREE`, build nothing of this batch, write the line under `## Open decisions` and stop
-- [ ] Look for McPhail (2007) in Zotero and the knowledge repository's stores; act on decision 6
-- [ ] Read the sources for each cell: native, stray or introduced, and whether the records show a population; quotes with page numbers into `data-raw/logs/presence_literature_590/` (a README and one table of calls, each with its source)
-- [ ] Apply decision 7: write the calls under its rule (ask only where a source contradicts it), or put all eleven to the owner in one question if decision 7 chose that
-- [ ] Each tracker story names its source and call; a changed cell is an overlay row with its reason
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 553 553-backlog-move-29-kokanee-back-in-default --batch 49`; on a non-zero exit or any line but `FREE`, build nothing of this batch, write the line under `## Open decisions` and stop
+- [x] Look for McPhail (2007) in Zotero and the knowledge repository's stores; act on decision 6
+- [x] Read the sources for each cell: native, stray or introduced, and whether the records show a population; quotes with page numbers into `data-raw/logs/presence_literature_590/` (a README and one table of calls, each with its source)
+- [x] Apply decision 7: write the calls under its rule (ask only where a source contradicts it), or put all eleven to the owner in one question if decision 7 chose that
+- [x] Each tracker story names its source and call; a changed cell is an overlay row with its reason
 
 ## Phase 5: Token, provenance, docs
 

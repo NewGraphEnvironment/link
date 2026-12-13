@@ -1,0 +1,13 @@
+"wsg","species","range_code","share"
+"OKAN","ST","Core",0.004
+"SIML","ST","Core",0.002
+"ATLL","CH","Core",1
+"KUSR","CH","Core",0.999
+"TESR","CM","Core",1
+"TUTR","ST","(none)",0
+"BEAV","CM","Core",0.999
+"BEAV","CM","Peripheral",0.001
+"LIAR","CM","Core",0.002
+"LIAR","CM","Peripheral",0.998
+"LMUS","CM","Core",1
+"ULRD","CM","Peripheral",0.999

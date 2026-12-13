@@ -70,3 +70,8 @@ mandate; the merge stays with me.
 - `kokanee_rule.R` reproduces every count knowledge published, then calls 126 present and the same 11 undecided; `decide.py` wrote 126 overlay rows, kept KOTL/NATR/PARS, removed CARP, decided all 138 KO tracker rows
 - KO `t` in `species_modelled.csv`; run list stays 241; reach: KO's gradient alone in 21 groups, 660 lines gain a KO top
 - Tests rewritten for no paused species; provenance and token failures wait for Phase 5
+
+## Phase 4, 2026-12-13
+- McPhail (2007) held nowhere: owed (decision 6). Read the *Field Key* (OCR'd), the generalized range layer (`ranges_eleven.R`), Roberge et al. 2002, Ford et al. 1995 and the records
+- KUSR CH added (the *Field Key*: chinook spawn in Bennett Lake's tributaries); the other ten kept absent; the owner kept the three Liard chum cells absent
+- `calls.csv` and `decide.py` wrote the eleven tracker rows and KUSR's overlay row
