@@ -7,6 +7,8 @@
 - Scaffolded PWF baseline from issue #609 with the drafted phases
 - Next: parked 2026-12-12; paste the block under ### Resume into a fresh session
 
+- 2026-12-12 (resumed): nothing moved on main since the park. Phase 1 done: tests red on main, then the load stages only; gate map split; docs and five `.Rd` regenerated. `load`, `pretest`, `pipeline_run`, `pscis_build` test files: 0 failed.
+
 ### Resume
 
 ```

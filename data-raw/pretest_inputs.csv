@@ -60,10 +60,10 @@ link,^R/lnk_barriers_emit\.R$,dams,stages and locates every barrier row
 link,^R/lnk_pipeline_crossings\.R$,crossings,"builds, matches and snaps the group's crossings"
 link,^R/lnk_crossings_union\.R$,crossings,"builds, matches and snaps the group's crossings"
 link,^R/lnk_crossings_apply_overrides\.R$,crossings,"builds, matches and snaps the group's crossings"
-link,^R/lnk_pipeline_load\.R$,crossings,"builds, matches and snaps the group's crossings"
+link,^R/lnk_pipeline_load\.R$,crossings,stages the crossing overrides the crossings step applies
 link,^R/lnk_pipeline_pscis_build\.R$,crossings,"builds, matches and snaps the group's crossings"
 link,^R/lnk_points_snap\.R$,crossings,"builds, matches and snaps the group's crossings"
-link,^R/lnk_override\.R$,crossings,"builds, matches and snaps the group's crossings"
+link,^R/lnk_override\.R$,none,"not reached from wsg_run_one.R's entry points since the load stages the overrides only (#604; test-pretest.R checks)"
 link,^R/lnk_wsg_downstream_check\.R$,dams,tests each dam below the group's outlet
 link,^R/lnk_wsg_resolve\.R$,dams,tests each dam below the group's outlet
 link,^R/lnk_access\.R$,unexercised,"the recompute's access merge (wsg_recompute_one.R), not run by the gate"
@@ -126,7 +126,8 @@ link,^inst/extdata/configs/{config}/species_modelled\.csv$,gradient,"which rules
 link,^inst/extdata/configs/{config}/presence_groups\.csv$,segments,"which present species make another present: a promoted species the bundle models breaks the streams at its barriers (#292)"
 link,^inst/extdata/configs/{config}/presence_groups\.csv$,gradient,"which present species make another present: a promoted species the bundle models breaks the streams at its barriers (#292)"
 link,^inst/extdata/configs/{config}/wsg_species_presence_review\.csv$,none,"the presence review tracker (#402): not declared under files:, so no run reads it"
-link,^inst/extdata/configs/{config}/overrides/(user_modelled_crossing_fixes[_0-9]*|user_pscis_barrier_status|pscis_modelledcrossings_streams_xref|user_crossings_misc)\.csv$,crossings,crossing corrections
+link,^inst/extdata/configs/{config}/overrides/(user_modelled_crossing_fixes[_0-9]*|user_pscis_barrier_status|pscis_modelledcrossings_streams_xref)\.csv$,crossings,crossing corrections
+link,^inst/extdata/configs/{config}/overrides/user_crossings_misc\.csv$,none,"declared and loaded, but no table reads it: the crossings union has no misc branch (move 39, #604)"
 link,^inst/extdata/configs/{config}/overrides/(cabd_[a-z_]+)\.csv$,dams,"dam additions, exclusions and passability"
 link,^inst/extdata/configs/{config}/overrides/(user_barriers_definite|user_barriers_definite_control|observation_exclusions|observation_exclusions_link)\.csv$,observations,barrier controls and observation exclusions
 link,^inst/extdata/configs/{config}/overrides/(user_barriers_definite|user_barriers_definite_control|observation_exclusions|observation_exclusions_link)\.csv$,gradient,barrier controls and observation exclusions

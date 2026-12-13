@@ -31,6 +31,14 @@ bcfishpass inserts the misc crossings into its `crossings` table (`smnorris/bcfi
 
 Backlog move 39 (#609) took the staging out. Written in terms of the package's own behaviour; nothing here is posted upstream.
 
+## Phase 1 (2026-12-12)
+
+- Red on main: the 9 new tests in `test-lnk_pipeline_load.R` and the misc rows of the map test in `test-pretest.R` (4 bundles) failed before the change; the other three override files already mapped to `crossings`.
+- `user_crossings_misc` after the change: `lnk_load_overrides()` still reads it, and a **missing** file fails the load, but a malformed one does not. A copy of the `bcfishpass` bundle with the file replaced by `user_crossing_misc_id,blue_line_key` / `1,"unterminated` loaded it as 0 rows x 2 columns with no error or warning. So nothing checks its content; before this move the only check was that it could be appended to the CSV crossings.
+- `pretest_reach()` from `wsg_run_one.R`'s entry points: `lnk_override.R` not reached, `lnk_pipeline_load.R` reached. Row 66 moved to `none`.
+- `R/lnk_crossings_union.R` and `R/lnk_pipeline_pscis_build.R` said the load stages the xref staging table; the PSCIS build does (already so before this move). Corrected.
+- `data-raw/exp_gradient_extra_breaks.R`: gained the crossings step, and reads dams from the local `cabd.dams` when there is no tunnel (instead of dropping dams, which the crossings step refuses). **Not run** (an old experiment that writes `working_adms` and `fresh_default_extrabreaks`).
+
 ## Errors Encountered
 
 | Error | Resolution |

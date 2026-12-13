@@ -21,7 +21,8 @@
 #' run's `<persist_schema>.log` row.
 #'
 #' 1. [lnk_pipeline_setup()] — create per-WSG working schema.
-#' 2. [lnk_pipeline_load()] — crossings + modelled fixes + PSCIS status.
+#' 2. [lnk_pipeline_load()] — stages the modelled crossing fixes, PSCIS
+#'    status overrides and field assessments.
 #' 3. [lnk_pipeline_prepare()] — falls, definite + control, habitat
 #'    confirms, gradient barriers, natural barriers, barrier overrides,
 #'    per-model minimal reduction, base segments. Passes `conn` as
