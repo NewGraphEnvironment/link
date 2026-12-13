@@ -7,7 +7,9 @@
 #
 # 1. Refuses unless the library holds the fresh version link pins, and unless
 #    no working_<wsg> of a group it builds exists (one this run did not make
-#    belongs to someone else). It then waits up to QUIET_MAX_MIN minutes
+#    belongs to someone else): asked at launch and again before each build,
+#    because another session can make one meanwhile; a schema found then is
+#    left alone and that build fails. It then waits up to QUIET_MAX_MIN minutes
 #    (default 20) for three probes a minute apart that find no other client
 #    running a statement, and builds either way: nothing here is a timing, and
 #    a digest does not depend on load.
@@ -45,10 +47,14 @@ got=$(R_LIBS="$LIB" Rscript -e 'cat(as.character(packageVersion("fresh")))')
 echo "[run] $(stamp) $STEP: link $(git -C "$WT" rev-parse HEAD), fresh $got ($FSHA)"
 [ -z "$(git -C "$WT" status --porcelain)" ] || { echo "[run] $WT is not clean" >&2; exit 2; }
 
+free() {  # free <w>: no working_<w> exists, or say why not
+  local n
+  n=$(psqlq "SELECT count(*) FROM pg_namespace WHERE nspname = 'working_$1'") || return 1
+  [ "$n" = "0" ] || { echo "[run] $(stamp) working_$1 exists and this run did not make it; left alone" >&2; return 1; }
+}
+
 for b in $BUILDS; do
-  w=$(echo "${b#*:}" | tr '[:upper:]' '[:lower:]')
-  n=$(psqlq "SELECT count(*) FROM pg_namespace WHERE nspname = 'working_$w'") || exit 2
-  [ "$n" = "0" ] || { echo "[run] working_$w exists and this run did not make it; build nothing" >&2; exit 2; }
+  free "$(echo "${b#*:}" | tr '[:upper:]' '[:lower:]')" || exit 2
 done
 
 printf 'step\tconfig\twsg\tstart_utc\tend_utc\texit\tload_start\tload_end\n' > "$STATUS"
@@ -70,6 +76,7 @@ run() {  # run <config> <wsg>
   if [ "$config" = default ]; then schema="zz609_${STEP}"; else schema="zz609_bcfp_${STEP}"; fi
   log="$DIR/${STEP}_${config}_${wsg}.log"
   for try in 1 2; do
+    free "$w" || return 1
     s=$(stamp); l0=$(loadavg)
     ( cd "$WT" || exit 1
       R_LIBS="$LIB" FRESH_GIT_SHA="$FSHA" LNK_LOAD=loadall LNK_KEEP_WORKING=1 \
