@@ -27,7 +27,7 @@ No plan gate in this pane: a coordinator dispatched this park after the owner's 
 - [x] Commit the bundle, tests and docs before any build: the drivers refuse a dirty tree.
 - [x] Proof build, evidence in `data-raw/logs/minimal_wet_598/` with a README indexing it and a `run.sh` adapted from `data-raw/logs/minimal_breaks_415/run.sh`. On the host whose local fwapg builds it (name it in the README): `df -h` on the fwapg data directory first; `lnk_preflight_discharge()` against the local fwapg with explicit `lnk_db_conn(host = "localhost", ...)` arguments; if wet's annual pick is not loaded, stop and ask the operator before running `data-raw/discharge_wet_load.R`, which changes a shared database. Each arm: `R_LIBS=~/Projects/repo/.rlib-584-v0601` (fresh 0.60.1 alone; the shared library is below the floor), `LNK_LOAD=loadall`, `LNK_SCHEMA=zz598_minimal` or `zz598_<name>`, `LNK_RUN_LABEL` and `LNK_RUN_UID`, `LNK_GUARD_DOWNSTREAM=warn`, `PGOPTIONS='-c statement_timeout=30min'` with `LNK_STATEMENT_TIMEOUT_MIN=30`, then `Rscript data-raw/wsg_run_one.R <WSG> <config>`, for BULK (wet values it, fwapg none: `data-raw/logs/default_mad_389/control_coverage.csv`) and PARS (both value it). Run the arms one at a time: both use `working_<wsg>`. Record: every segment's line and measures identical between the arms (the cut reads no discharge); each group's log row (`discharge_source`, `discharge_fill`, `discharge_lines`, `discharge_lines_no_flow`, the four tokens) and which wet load it read (`log_input.table_comment`); edge-1250 segments per `mad_m3s_source` tier, from `.lnk_discharge_sql(wsg, fill = <the logged fill>, source = "wet")` joined to `zz598_*.streams` by `linear_feature_id` as the export does (`mad_m3s` is not persisted); spawning and rearing km per species on both arms (`data-raw/logs/default_mad_389/km.R`), and under option b also on the filled edge-1250 segments, which shows the fill reached classification. Under option a, record that habitat is identical and nothing was filled. Do not compare km against `default_mad_389`'s builds as like for like: they predate #583 (CH and GR values) and #553 (KO modelled); quote them for BT, RB and the salmon other than CH only, labelled as across those changes.
 - [x] `NEWS.md`: a `# link (development version)` heading with the release's bullet (`Bump: minor`), and a `CLAUDE.md` Status block in the form of the recent ones. Under option b, a section in `research/minimal_network.md` on what the bundle reads and the proof's numbers.
-- [ ] `/code-check` on the branch's diff; then `/planning-archive`, then `/gh-pr-push` with `Bump: minor` in the body and the knowledge note drafted there.
+- [x] `/code-check` on the branch's diff; then `/planning-archive`, then `/gh-pr-push` with `Bump: minor` in the body and the knowledge note drafted there.
 
 ## Owed at the end (reported, done after merge)
 
@@ -38,9 +38,9 @@ No plan gate in this pane: a coordinator dispatched this park after the owner's 
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: the bundle's tests pin its keys, files, tokens and whether the fill applies; `lnk_config_verify()` over every bundle catches a bad checksum; the proof shows identical segments between the arms (so only discharge and, under option b, the size model differ), the tiers that filled edge-1250 lines and, under option b, the habitat on those lines.

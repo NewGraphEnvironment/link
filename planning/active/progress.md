@@ -70,3 +70,5 @@ mandate; the merge stays with me.
 - Completed: members check (FREE #598); the owner's plan-gate answers recorded (1 b, 2 a); bundle `default_minimal_mad`, tests, docs (`1a8681f6`); proof builds of BULK and PARS under both bundles on m4 (`data-raw/logs/minimal_wet_598/`); NEWS, CLAUDE.md status, research section
 - Commits: 1a8681f6, and the evidence commit after it
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+- `/code-check branch`: six rounds, ended on an enumeration (round 5, 53 claims; round 6 verified its fixes and the merge of v0.110.0). Every finding was in prose: a CSV with no producer, a comparison with #389's builds that dropped its label (cut back after a second finding), claims scoped wider than two groups, and the no-flow sentence the known-habitat overlay contradicts. Verdict `planning/active/review-verdict.md` at `7d8ebed3`.
+- Tests: full suite against the local fwapg at `16f2947a`, 8,024 passed, 0 failed, 11 skipped; re-run on the merged tree.
