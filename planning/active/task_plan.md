@@ -142,7 +142,8 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [ ] Step 7: file move 40's umbrella with the body scanned in Phase 2; write its number in place of `#99999`
   in the Moves row, the Order row and batch 54's carry line; run the tick check, `lanes` and the model check
   (no closures to comment on)
-- [ ] Edit #502's body (move 17's umbrella): the 2026-12-13 pass adds move 40, and through it moves 37 and 38,
+- [ ] Edit #502's body (move 17's umbrella) with `planning/active/issue_body_edits.py` (drafted after round 4,
+  reviewed in round 5): the 2026-12-13 pass adds move 40, and through it moves 37 and 38,
   so move 38 lands before the runs (it said "where it can, and is not a wait"); edit #608's body the same way
   (its "where it can" twice); and #537's (move 25's umbrella), which gains a wait on move 40; found by code-check
   round 3 and the second enumeration
@@ -150,13 +151,15 @@ public repo: the file and the umbrella bodies will be scanned before writing.
   comment on #609 is dropped (see the decisions)
 - [ ] Step 8 on this branch, never on `main`: `prwaits` / `unwait`, then commit `planning/backlog.md`
   ("Backlog pass: 1 move, 1 batch, 0 closures"); no ledger write (only the skills repository keeps an answer ledger); the report names each
-  `GO-NEW` issue left for the next pass and each move a `GO-MERGED` PR opened
+  `GO-NEW` issue left for the next pass and each move a `GO-MERGED` PR opened;
+  and it names #615 and #616, filed by move 29's build after step 5's re-list, as left for the next pass
 
 ## Phase 4: Review and land
 
-- [ ] `/code-check` again only if Phase 3 changed `planning/backlog.md` beyond the umbrella numbers
+- [ ] `/code-check` round 5 over the branch after Phase 3, with the three edited bodies and the filed umbrella,
+  then the verdict (the loop has had defects inside fixes, so an enumeration ends it)
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #612` outside any code span (no
-  agreed closures to add)
+  agreed closures to add), and naming #615 and #616 as filed after the re-list and left for the next pass
 
 ## Validation
 
