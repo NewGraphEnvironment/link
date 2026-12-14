@@ -118,7 +118,7 @@ the same. That is an upstream regression: from July 2023 they had their own
 `BARRIER` crossings insert, which stopped matching in v0.7.7 when they moved to
 `cabd_additions.csv` (NewGraphEnvironment/bcfishpass#15). Flip the bundle once
 upstream restores them; a restored insert must not reuse the `1200000000`
-offset, which `user_crossings_misc` also uses. `default`
+offset, which bcfishpass gives the `user_crossings_misc` rows. `default`
 sets `pipeline: cabd_additions_barriers`, which gives each placeholder whose
 `barrier_ind` is true code 1, so it becomes an anthropogenic barrier. They are
 numbered `1200000001`-`5` in CSV order (`.lnk_dams_usa_sql()`, shared with the
@@ -1894,6 +1894,13 @@ per group:
   table's codes, so its `species_code_remap` of the cutthroat aliases renames only records
   already coded `CT` (`smnorris/bcfishpass@3bd2824`; on its output 0 of 2,004 alias records
   in SQAM, LFRA and VICT reach its upstream arrays, `data-raw/logs/record_rule_470/`).
+- **Kokanee and sockeye** (`default`, link#516). A `KO` record counts as KO only, and a sockeye
+  record never counts as KO. Which groups mark KO is the knowledge repository's kokanee rule
+  (its `research/kokanee_sockeye.md`), applied to link's presence measures: present where a
+  counting `KO` record lies in a lake not on DFO's list of known sockeye lakes, or above a
+  barrier that blocks O. nerka with a lake above it; introduced kokanee count. 129 groups at
+  #516; eleven with records stay absent (every lake record in a known sockeye lake, or no lake
+  record and none above such a barrier; `data-raw/logs/presence_check_516/`).
 - **Whose group.** A record counts as what its own group's presence and pooling say, as presence
   already worked: a DV record in a pooled upper-Skeena group counts as BT for every barrier
   and segment downstream of it, in the lower Skeena too.
@@ -1945,10 +1952,11 @@ out of `cfg$species` and lists them in `cfg$species_paused`; a bundle without
 the file models every rules species. It refuses a code with no rules entry, a
 rules species with no row, a value other than `t`/`f`, a duplicate, a paused row
 without its reason or date, and pausing every species. `extends:` inherits the
-file, so `default_tuned` pauses what `default` pauses. `default` pauses KO (its
-presence column was never sourced), since `acc-v5`. RB was paused with it until
-#501 (`acc-v7`), which settled how its records are told from steelhead's (§7,
-"The record rule").
+file, so `default_tuned` pauses what `default` pauses. `default` pauses nothing
+since #516 (`acc-v10`). It paused KO from `acc-v5`, while its presence column was
+four test values, until the knowledge repository's kokanee rule sourced it (§7,
+"The record rule"), and RB with it until #501 (`acc-v7`), which settled how its
+records are told from steelhead's.
 
 What a paused species does, and does not do:
 
@@ -2008,7 +2016,7 @@ wsg_species_presence:
 
 ```
 watershed_group_code,column,value,reason,issue
-PARS,ko,t,link models kokanee; bcfishpass's presence table has no KO column,#106
+NATR,ko,t,"kept present in the #516 review (2026-12-12; the knowledge repository's kokanee rule, research/kokanee_sockeye.md): 5 above a barrier that blocks O. nerka with a lake above it.",#516
 ```
 
 - **One row per cell, each with a reason.** The first column is named for the

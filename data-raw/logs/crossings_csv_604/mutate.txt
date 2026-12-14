@@ -1,0 +1,9 @@
+working crossings (zz609_mut_working), one barrier_status flipped:
+  before the flip: "crossings","",5578,"fd794e42f075aee70dfdc8f886f211a0",15
+  after the flip:  "crossings","",5578,"8ee0eb0e154b1b95da9f3016b42fefc1",15
+persisted streams (zz609_mut), one length_metre moved by 1 mm:
+  before: "streams","BULK",42531,"5361f4d97a8095f0a3ad5f0c6a8ad9e1",21
+"streams","USKE",27245,"c92e62fc29147b6d69ee9c6f012c6639",21
+  after:  "streams","BULK",42531,"5361f4d97a8095f0a3ad5f0c6a8ad9e1",21
+"streams","USKE",27245,"aa530ad0d8e7e97af1626f77e8502339",21
+both mutations seen

@@ -6,10 +6,6 @@
 #' [lnk_pipeline_load()] has already staged as `<schema>.pscis_fixes` +
 #' `<schema>.crossing_fixes`.
 #'
-#' Mirrors the same row-level effects as the existing override path in
-#' [lnk_pipeline_load()] when crossings come from `fresh::extdata/crossings.csv`,
-#' just routed against the primitives-build crossings table instead.
-#'
 #' @param conn A DBI connection.
 #' @param schema Working schema. Must contain `<schema>.crossings`
 #'   (output of `.lnk_crossings_union()`). Optionally

@@ -1,0 +1,6 @@
+kokanee rule (#516): data-raw/logs/presence_check_501/measures.csv md5 234bf7d848428d2fde292946b9cac88d reproduces knowledge's counts
+new measures: data-raw/logs/presence_check_516/measures.csv md5 554af23ae736c47edde130574965e2f7
+pending KO groups (absent_recorded): 137
+calls: present 126; undecided 11
+undecided: ADMS, DRIR, KISP, LHAF, LPCE, MCGR, MORR, STUR, SUST, TABR, UTRE
+groups whose call moved from the earlier measures: none

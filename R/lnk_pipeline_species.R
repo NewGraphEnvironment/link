@@ -55,12 +55,14 @@
 #' loaded <- lnk_load_overrides(cfg)
 #' lnk_pipeline_species(cfg, loaded, "BULK")
 #'
-#' # default pauses KO: KOTL's kokanee is left out unless paused = TRUE
+#' # A paused species is left out unless paused = TRUE. default pauses none,
+#' # so pause KO here by hand: KOTL's kokanee drops out of the first call.
 #' cfg <- lnk_config("default")
 #' loaded <- lnk_load_overrides(cfg)
+#' cfg$species <- setdiff(cfg$species, "KO")
+#' cfg$species_paused <- "KO"
 #' lnk_pipeline_species(cfg, loaded, "KOTL")
 #' lnk_pipeline_species(cfg, loaded, "KOTL", paused = TRUE)
-#' lnk_pipeline_species(cfg, loaded, "ADMS")
 lnk_pipeline_species <- function(cfg, loaded, aoi, paused = FALSE) {
   if (!inherits(cfg, "lnk_config")) {
     stop("cfg must be an lnk_config object (from lnk_config())",

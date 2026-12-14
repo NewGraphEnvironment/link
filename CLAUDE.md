@@ -17,11 +17,33 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-13) — kokanee modelled in `default` again; eleven salmon and steelhead cells from the literature (#553)
+
+**Backlog move 29 (#553) lands batches 38 and 49: #516 and #590.** `default`'s KO column is sourced by the knowledge repository's kokanee rule (owner, plan gate 2026-12-12): present where a counting `KO` record lies in a lake not on DFO's known sockeye lake list, or above an O. nerka barrier with a lake above it; `KO` records only, introduced kokanee counted. 126 groups added, KOTL, NATR, PARS kept, CARP removed, eleven with records kept absent: KO in 129 groups, `species_modelled.csv` pauses nothing, no tracker row pending. #590: KUSR CH added (McPhail and Carveth's *Field Key*: chinook spawn in Bennett Lake's tributaries), ten kept absent, the lower Liard chum on the owner's word. `acc-v10` (`next`) for the five `default`-family bundles, `acc-v9` retired (`next`); checksums by hand. Mechanics: RUNBOOK §7 ("The record rule", "Pausing a species"). Write-up: `research/kokanee_presence.md`. Evidence: `data-raw/logs/presence_check_516/`, `data-raw/logs/presence_literature_590/`, `data-raw/logs/kokanee_return_516/`.
+
+**Owed:** the merging session fills `next` at the release; the pre-run gate before the next provincial run (`inst/extdata/` changed), whose re-model moves every `default`-family group to `acc-v10` (`default_minimal` before `default_parent`), then `streams_parent` rebuilt; McPhail (2007) read against the eleven #590 calls (all provisional); tell the knowledge repository its kokanee rule is in `default` (drafted in the PR body, on the owner's word).
+
+**Facts not worth re-deriving:**
+- **The 2026-12-12 measures are byte-identical to 2026-12-04's** (`presence_check_542/`), and `kokanee_rule.R` reproduces every count knowledge published from the 0.89.0 measures it read, so no call moved.
+- **KO moves other species' rearing only where its cuts split a line:** KOTL BT 5.0 km and WCT 1.4 km on identical segments, each on or joining a split line; KOTL's build took about 25 min against 5 on main, cause not measured.
+- **KUSR holds grayling, so it was in the run before its chinook cell;** CH's 0.15 gradient sits where GR's already cut.
+
+## Status (2026-12-12) — the load stages crossing overrides only; a temp-table test scoped to its session (#609)
+
+**Backlog move 39 (#609) lands batches 52 and 53: #604 and #605.** `lnk_pipeline_load()` writes `crossing_fixes`, `pscis_fixes` and the field assessments, and no `<schema>.crossings`: it had read fresh's `crossings.csv` into a table the crossings step dropped. `user_crossings_misc` reaches no table; the union's missing misc branch is #611. No output moves (165 table comparisons equal: 163 digests, and `pscis_fixes` absent on both sides for USKE under each bundle; `data-raw/logs/crossings_csv_604/`), and no token does: no vocabulary row or spec input changed.
+
+**Owed:** the pre-run gate before the next provincial run (`R/` and `data-raw/pretest_inputs.csv` changed; move 17 waits on it).
+
+**Facts not worth re-deriving:**
+- **A script that runs load, prepare and break needs `lnk_pipeline_crossings()` before the break,** and that step needs `<schema>.dams`, which prepare writes only with `conn_tunnel` set (`conn_tunnel = conn` reads the local `cabd.dams`).
+- **`user_crossings_misc` is loaded and nothing validates its rows;** a missing file fails `lnk_load_overrides()`.
+- **Scratch builds beside another session share `working_<wsg>`.** Read whose it is from the schema's comment (`lnk_pipeline_run()` stamps the run uid) before digesting or dropping one.
+
 ## Status (2026-12-07) — known habitat reaches fresh's range rule and connectivity step; fresh v0.60.1 (#584)
 
 **Backlog move 34 (#584) lands batch 44: #573 and #132.** link pins fresh v0.60.1. `pipeline: habitat_range_mode` (`contain` / `contain_round` / `overlap`, `contain` absent) reaches `frs_habitat_overlay()`, `lnk_habitat_gate()` (its own copy of fresh's predicate, `.lnk_range_pred()`, held equal by a test; the rule arrives as `attr(, "range_mode")` on what `.lnk_habitat_gate_overlay()` returns) and the connectivity join. `pipeline: known_spawning_connect` (`species:`, `upstream:`) hands known spawning to `fresh::frs_habitat_connect()`, which `lnk_pipeline_connect()` now calls in every bundle (`.frs_run_connectivity` left the pinned internals: three remain). The `bcfishpass` bundle sets `contain_round` and the trigger (BT, CH, CO, ST, WCT; upstream BT); `default` sets neither (owner, plan gate). No token moves; `config_hash` moves for `bcfishpass`. Mechanics: RUNBOOK §3, §7, §8d. Evidence: `data-raw/logs/known_habitat_573/`.
 
-**Owed:** fresh 0.60.1 into each host's shared library and a re-prep; the pre-run gate before the next provincial run (move 17 waits on it); the owner's choice of `default`'s range rule (#603, carrying the measured arms); the vestigial `crossings.csv` read (#604); drop the `zz584_*` schemas, `.rlib-584-v0601` and the `link-584-*` / `fresh-584-v0601` worktrees on the host that built them.
+**Owed:** fresh 0.60.1 into each host's shared library and a re-prep; the pre-run gate before the next provincial run (move 17 waits on it); the owner's choice of `default`'s range rule (#603, carrying the measured arms); drop the `zz584_*` schemas, `.rlib-584-v0601` and the `link-584-*` / `fresh-584-v0601` worktrees on the host that built them.
 
 **Facts not worth re-deriving:**
 - **Under `bcfishpass` every change is the trigger;** `contain_round` adds nothing in ADMS, BULK, BABL, ELKR, MORR (the overlay is off there, so the rule reaches only the trigger's join: BULK and ELKR rebuilt on exact containment equal the after-build; in BABL and in MORR's chinook and steelhead no listed segment matches under rounding alone; MORR coho has 11 such segments and does not move). Rearing only: BABL CH +15.5, ST +18.0 km. MORR ST is 0.8 km under bcfishpass's, from 6.6; the April "~50 km" gap had already closed.
@@ -87,7 +109,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 **Facts not worth re-deriving:**
 - **Arms A (old code, fresh 0.57.0) and B (this release, fresh 0.58.0) give identical per-point rows** on one build each of ADMS, BBAR, BULK (`default`) and ADMS (`bcfishpass`): 426,821 rows over every crossing plus a synthetic point at every overlap start. Timed once each in the order A, B, C, arm B was no slower than arm C (both warm); against arm A, run first, the order may account for the gap. The pin moves none of 54 persisted table-group digests.
 - **Dropping the restriction on an older fresh does not always double:** where the lower segment carries another `localcode`, the walk adds what lies above that code instead (ADMS SK `syn_700262505` kept its total; 823 rows with no habitat above them gained some). Where both share codes it doubles exactly (BBAR's 4 real crossings at an overlap).
-- **`crossings.csv` from fresh is read and discarded:** `.lnk_crossings_union()` drops and rebuilds `crossings` from the database primitives (R/lnk_crossings_union.R:120), so `pretest_inputs.csv`'s `none` row for it is right in effect, and a count of overlap crossings from that CSV is only a proxy (BBAR 5 there, 6 in the build).
+- **fresh's `crossings.csv` is not what a build holds** (the load read and discarded it until move 39, #604): `.lnk_crossings_union()` builds `crossings` from the database primitives, so a count of overlap crossings from that CSV is only a proxy (BBAR 5 there, 6 in the build).
 - **The fwapg of the host that ran the proof holds 121 leftover `working_<wsg>` schemas from earlier runs** (ELKR, ALBN, COTR, GUIC, UBTN among them), which the move left alone; `lnk_working_schemas()` lists them for the operator.
 
 ## Status (2026-12-03) — link's own fish records and field assessments are bundle files a run reads (#552)
@@ -1604,17 +1626,17 @@ Open follow-ups: #189 (data-drive species residence from `dimensions.csv` — se
 
 ```
 bcfishpass CSVs (overrides)  ─┐
-fresh CSV (crossings)        ─┤→ link (interpret, score) → break_source spec → fresh
+DB primitives (crossings)    ─┤→ link (interpret, score) → break_source spec → fresh
 bcdata (PSCIS assessments)   ─┘
 ```
 
 link is connectivity-system agnostic. Column names are configurable parameters with BC/PSCIS defaults. The same functions work for any jurisdiction's crossing data.
 
-## Data Sources (no DB required for core pipeline)
+## Data Sources
 
 | Data | Source | How |
 |------|--------|-----|
-| Crossings (province-wide) | `fresh::system.file("extdata", "crossings.csv")` | 533k rows, all WSGs |
+| Crossings | database primitives: PSCIS, CABD dams, modelled stream crossings | `lnk_pipeline_crossings()`, per group |
 | Override CSVs | `bcfishpass/data/` directory | Filter by `watershed_group_code` |
 | PSCIS assessments | `bcdata::bcdc_get_data("7ecfafa6-...")` | BC Data Catalogue API |
 | Habitat thresholds | `fresh::system.file("extdata", "parameters_habitat_thresholds.csv")` | Species-specific |
@@ -1698,7 +1720,7 @@ Note: `<owner>/<repo>@<sha>` references a commit; this does **not** trigger GitH
 Six-phase bcfishpass-reproducing pipeline, driven by `lnk_config()` + `lnk_load_overrides()`. Every phase that reads a data table takes both `cfg` (manifest) and `loaded` (the named list from `lnk_load_overrides()`). Callers materialize once and thread `loaded` through.
 - `lnk_pipeline_run(conn, aoi, cfg, loaded, schema, dams, cleanup_working, mapping_code)` — modelling umbrella; chains all phases below plus `lnk_persist_init` + `lnk_barriers_unify` + `lnk_persist_write` into one per-WSG call. Writes `<persist_schema>.streams`, `streams_habitat_<sp>`, `barriers`. With `mapping_code = TRUE` additionally writes `streams_access` + `streams_mapping_code` (tunnel-free; v0.40.0). This is the modelling boundary — comparison is separate (`lnk_compare_rollup`, `lnk_compare_run`).
 - `lnk_pipeline_setup(conn, schema, overwrite)` — create per-run working schema.
-- `lnk_pipeline_load(conn, aoi, cfg, loaded, schema)` — crossings + modelled fixes + PSCIS status overrides. Reads `loaded$user_modelled_crossing_fixes`, `loaded$user_pscis_barrier_status`, `loaded$user_crossings_misc`.
+- `lnk_pipeline_load(conn, aoi, cfg, loaded, schema)` — stages the modelled crossing fixes, PSCIS status overrides and field assessments for `lnk_pipeline_crossings()`; builds no crossings table. Reads `loaded$user_modelled_crossing_fixes`, `loaded$user_pscis_barrier_status`, `loaded$crossing_assessments_link`.
 - `lnk_pipeline_prepare(conn, aoi, cfg, loaded, schema)` — falls, definite + control, habitat confirms, gradient barriers, `natural_barriers`, barrier overrides, per-model minimal reduction, base segments. Manifest-key gating via `loaded$user_barriers_definite_control` and `loaded$user_habitat_classification` (no DB probes).
 - `lnk_pipeline_break(conn, aoi, cfg, loaded, schema)` — sequential `frs_break_apply` in config-defined order: observations → gradient minimal → **barriers_definite (separate break source)** → habitat endpoints → crossings.
 - `lnk_pipeline_classify(conn, aoi, cfg, loaded, schema)` — assembles `fresh.streams_breaks` (gradient FULL + falls + **barriers_definite** + crossings, WSG-filtered) and runs `frs_habitat_classify()`. `barriers_definite` enters here directly because bcfishpass appends user-definite post-filter (not via observation override).
@@ -1778,12 +1800,12 @@ frs_habitat(conn,
 
 The same steps replicate what bcfishpass does, for any `watershed_group_code`:
 
-1. Load crossings from `fresh::system.file("extdata", "crossings.csv")`, filter to WSG
-2. Load overrides from `bcfishpass/data/` CSVs, filter to WSG
-3. `lnk_load()` → `lnk_override()` (validate + apply)
-4. Get PSCIS via `bcdata::bcdc_get_data()`, match with `lnk_match()` (+ xref CSV)
-5. `lnk_pipeline_crossings()` (barrier rules) → `frs_habitat()`
-6. Falls as `list(table = "working.falls", label = "blocked")`
+1. `lnk_load_overrides()` reads the bundle's CSVs
+2. `lnk_pipeline_setup()`, then `lnk_pipeline_load()` (stages the crossing overrides) and `lnk_pipeline_prepare()`
+3. `lnk_pipeline_crossings()` builds the crossings from the database primitives and applies the overrides and the barrier rules
+4. `lnk_pipeline_break()`, `lnk_pipeline_classify()`, `lnk_pipeline_connect()`
+
+`lnk_pipeline_run()` chains these and persists the result.
 
 To run the entire province: loop over watershed groups. Or pass any AOI with `species` for sub-basin work.
 
