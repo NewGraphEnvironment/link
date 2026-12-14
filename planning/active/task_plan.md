@@ -32,8 +32,8 @@ sweep decides and names; the one ordering only the owner can set (move 17 behind
 - Move 17's provincial runs wait on move 40 (#611's choice) as well as on move 39: **(a)**, answered by the owner at
   the plan gate on #612 (2026-12-13). Move 17's `waits on` gains 40, and through it moves 29, 37 and 38.
 - Since the park (resumed 2026-12-13), moves 29 (PR 613) and 39 (PR 614) merged: #516, #553, #590, #604, #605 and
-  #609 closed. They are `GO-CLOSED` at step 5. Move 39 named #611 as its misc-branch issue in its archive and filed
-  nothing, so Phase 3's comment on #609 (now closed) is not needed. Move 40 keeps 29 and 39 in `waits on` (ticked,
+  #609 closed. They are `GO-CLOSED` at step 5. Move 39 filed #611 itself during its build (its Phase 4), so #611 is that
+  issue and nothing was filed twice; Phase 3's comment on #609 (now closed) is not needed. Move 40 keeps 29 and 39 in `waits on` (ticked,
   so they hold nothing) and the Verified block says move 39 has merged rather than "parked".
 
 ## The report
@@ -138,8 +138,8 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [ ] Step 7: file move 40's umbrella with the body scanned in Phase 2; write its number in place of `#99999`
   in the Moves row, the Order row and batch 54's carry line; run the tick check, `lanes` and the model check
   (no closures to comment on)
-- [x] Not needed: move 39 merged before the build (PR 614), naming #611 as its misc-branch issue and filing nothing
-  (comment on #609 dropped; see the decisions)
+- [x] Not needed: move 39 filed #611 itself as its misc-branch issue and merged before the build (PR 614), so the
+  comment on #609 is dropped (see the decisions)
 - [ ] Step 8 on this branch, never on `main`: `prwaits` / `unwait`, then commit `planning/backlog.md`
   ("Backlog pass: 1 move, 1 batch, 0 closures"); no ledger write (only the skills repository keeps an answer ledger); the report names each
   `GO-NEW` issue left for the next pass and each move a `GO-MERGED` PR opened

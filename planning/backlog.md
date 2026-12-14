@@ -132,10 +132,10 @@ table the union drops; `.lnk_dams_usa_sql()` numbers the CABD placeholder dams f
 `bcfishpass` and `default` copies of `overrides/user_crossings_misc.csv` hold 42 rows in 14 groups (31 culverts,
 7 beaver dams, 2 log jams, a sediment plug and a weir; 26 `POTENTIAL`, 16 `BARRIER`), `default_extrabreaks` and
 `default_rearbreaks` an older 26-row copy in 11 groups, and the four bundles extending `default` inherit it;
-move 39 parked on its own branch at the read and merged by PR #614 (0.108.2) before the go, its archive naming
-#611 as the misc-branch issue it left to its own move; #611 names move 39 as where it was found, so it joins a new move; open work upstream in bcfishpass
-(`repo:smnorris/bcfishpass is:open user_crossings_misc`: two issues, one that the file's natural obstructions are
-counted as road crossings and belong in a natural-barrier table, one on the USA dam placeholders, whose ids share
+move 39 in its build at the read, which filed #611 as the misc-branch issue it left to its own move, then merged
+by PR #614 (0.108.2) before the go; #611 names move 39 as where it was found, so it joins a new move; open work upstream in bcfishpass
+(`repo:smnorris/bcfishpass is:open user_crossings_misc`: two issues, one on how the file's natural obstructions
+are typed, one on the USA dam placeholders, whose ids share
 the range #611's misc branch must avoid), and the second in the fork of bcfishpass, none in fresh, crate or the
 knowledge repository; crate's snapshot contract issue, which move 15 waits on, still open; the research check (1
 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it is) · the pass's own
@@ -269,7 +269,7 @@ built and knowledge#120 reads it.
 | 51 | #608 | `default`'s known-habitat range rule: #603 | 1 | which rule `default` takes (`contain`, `contain_round` or `overlap`); whether `default_extrabreaks` and `default_rearbreaks` follow it; whether MORR's and BULK's known reaches are measured before the choice | — | one bundle key and one measured build; it moves `config_hash` for the `default` family, so before move 17's provincial runs where it can |
 | 52 | #609 | the crossings CSV read dropped: #604 | 1 | — | likely | the load stops reading a file the union throws away, so the gate's `none` row holds by construction |
 | 53 | #609 | a temp-table test scoped to its session: #605 | 1 | — | likely | one predicate; the same small review and test run as batch 52 |
-| 54 | #99999 | the misc crossings: #611 | 1 | add a misc branch to the union (the issue's option 1, with its own proof and parity read) or take the file out of the four bundles (option 2) | — | one decision on a file every bundle declares and no output reads; now that move 39 has stopped the load staging it |
+| 54 | #99999 | the misc crossings: #611 | 1 | add a misc branch to the union (the issue's option 1, with its own proof and parity read) or take the file out of the four bundles (option 2) | — | one decision on a file eight bundles carry (four declare it, four inherit it) and no output reads; now that move 39 has stopped the load staging it |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -627,7 +627,7 @@ one fresh, `streams_parent` rebuilt, then a province-wide `default_parent` build
 (`study_area_run.sh --config=default_mad`), #389's last box (its other boxes landed in PR #586). Every re-model owed since 0.82.0 rides the `default` run; the pre-run gate runs on
 each bundle first, and every host's primitives are re-snapshotted. Gate: the operator's word, and the run
 decisions stated per run; whether move 11's `acc` row goes in first. It waits on moves 31 and 34 (the fresh pin the
-builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), and move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it where it can, as batch 38 does: a wait on it would hold the runs on moves 29 and 37 as well.
+builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 29, 37 and 38, so the runs wait on them through it.
 knowledge waits on it: knowledge#220
 lists this build as member 2 of its publish umbrella.
 
@@ -732,7 +732,7 @@ check flags 22 files: grown (`words` or `sections`) and undated as those issues 
 #201 (carry barrier ingredients and classify access late, per species, with an evidence-based dam override),
 #83 (species-dependent dam handling). Move 11 split them out: one issue replacing both is drafted in #479's
 archived plan, to be filed once the owner has read it. Gate: that read; a deliberate departure from
-bcfishpass.
+bcfishpass. It waits on move 40, which also edits `R/lnk_barriers_unify.R` (#612's pass).
 
 ### 35. The vocabulary fill without the Imports floors
 
@@ -1055,8 +1055,8 @@ session runs `.lnk_wsg_deps_line()`, as it did during move 34's build). The fix 
 
 #611 (`.lnk_crossings_union()` has no branch for `user_crossings_misc`, so its 42 rows reach no output, while
 bcfishpass inserts them into its `crossings` with source `USER_CROSSINGS_MISC`). Gate: the issue's two options,
-read beside an open upstream issue in bcfishpass that the file's ten natural obstructions (beaver dams, log jams,
-a sediment plug) are counted there as resource-road crossings and belong in a natural-barrier table. Option 1
+read beside an open upstream issue in bcfishpass on how the file's ten natural obstructions (beaver dams, log
+jams, a sediment plug) are typed, where bcfishpass counts them as resource-road crossings. Option 1
 adds a misc source: a branch in the union, its rows staged again where the union can read them (since move 39 the
 load no longer writes them), `barrier_status` from the row, an id range of its own (bcfishpass's offset,
 `1200000000`, is where link numbers its CABD placeholder dams, and misc ids 3 to 5 collide), the new source in
