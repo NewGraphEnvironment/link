@@ -9,6 +9,8 @@ The `default` bundle on a minimal network. It is a **thin** bundle: `config.yaml
 
 Every file and every other pipeline key resolves to `configs/default/`, so `lnk_config("default_minimal")$chain` lists both. Its tokens are `default`'s except for the cut, `cut-min`. `subsurfaceflow` stays off, as `default` leaves it.
 
+Its child `default_minimal_mad` (`configs/default_minimal_mad/`) is this network with every group on mean annual discharge, read from wet's discharge with main stems filled.
+
 ## Why
 
 A segment's gradient is the elevation drop over its own length, so each cut moves the gradient a habitat rule reads. Observation cuts put a segment boundary at a fish record, and crossing and habitat end point cuts fall at places unrelated to the stream's form. This network keeps the gradient barriers where a species' access changes, falls and user-definite barriers, so thresholds can be tuned with no record cutting the segment it is scored on.
