@@ -97,7 +97,7 @@ Raw numbers: `lifts.csv` (per species and per group), `lifts_obs.csv`.
 
 - **Segments and accessible km are identical,** every segment matched by line and measures.
 - **The fill values few main stems in these groups,** because wet values nearly every one: 4 edge 1250 segments in BULK (0.25 km) and 6 in PARS (0.34 km). fwapg values none of BULK's.
-- **Habitat moves as `default_mad` moved `default` on the full network:** BT, RB, CM, PK and ST spawning and rearing within 0.5 percentage points of #389's change (BT rearing in PARS +14.2 % here, +14.0 % there), CO and SK by more (SK rearing −8.9 % against −25.5 %). CH and GR are not compared, their values having moved since #389's builds.
+- **The switch to `mad` moves most species as it moved `default` on the full network:** BT, RB, CM, PK and ST spawning and rearing within 0.5 percentage points of #389's change (BT rearing in PARS +14.2 % here, +14.0 % there), CO rearing and SK by more (SK rearing −8.9 % against −25.5 %). CH and GR are not compared, their values having moved since #389's builds.
 
 ## What is not measured
 

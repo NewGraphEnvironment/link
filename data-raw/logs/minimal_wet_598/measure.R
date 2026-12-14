@@ -9,6 +9,7 @@
 #   tiers.csv     edge 1250 segments and km per mad_m3s_source tier, as the export joins it
 #   km.csv        accessible, spawning and rearing km per species per arm
 #   filled_km.csv spawning and rearing km on edge 1250 segments the fill valued, per arm
+#   km_change.csv spawning and rearing change per species, beside #389's (from the CSVs only)
 suppressMessages(pkgload::load_all(quiet = TRUE))
 here <- "data-raw/logs/minimal_wet_598"
 conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
@@ -138,3 +139,28 @@ for (w in wsgs) {
 fk <- do.call(rbind, fk)
 print(fk)
 utils::write.csv(fk, file.path(here, "filled_km.csv"), row.names = FALSE)
+
+# 6. Spawning and rearing change per species, beside #389's default to
+#    default_mad change on the full network (data-raw/logs/default_mad_389/
+#    km.csv; CH and GR values moved since those builds, #583). Reads only CSVs.
+km_change <- function(km, a, b) {
+  x <- km[km$bundle == a, ]
+  y <- km[km$bundle == b, ]
+  m <- merge(x, y, by = c("species", "wsg"), suffixes = c(".a", ".b"))
+  do.call(rbind, lapply(c("spawning_km", "rearing_km"), function(col) {
+    va <- suppressWarnings(as.numeric(m[[paste0(col, ".a")]]))
+    vb <- suppressWarnings(as.numeric(m[[paste0(col, ".b")]]))
+    data.frame(species = m$species, wsg = m$wsg, metric = col,
+               pct = ifelse(is.na(va) | is.na(vb) | va == 0, NA,
+                            round(100 * (vb - va) / va, 1)))
+  }))
+}
+new <- km_change(utils::read.csv(file.path(here, "km.csv")),
+                 "default_minimal", "default_minimal_mad")
+old <- km_change(utils::read.csv("data-raw/logs/default_mad_389/km.csv"),
+                 "default", "default_mad")
+kc <- merge(new, old, by = c("species", "wsg", "metric"), all.x = TRUE,
+            suffixes = c("_minimal_mad_vs_minimal", "_default_mad_vs_default_389"))
+kc <- kc[order(kc$species, kc$wsg, match(kc$metric, c("spawning_km", "rearing_km"))), ]
+print(kc)
+utils::write.csv(kc, file.path(here, "km_change.csv"), row.names = FALSE)
