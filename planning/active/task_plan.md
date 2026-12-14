@@ -6,6 +6,10 @@ A backlog sweep, run as planned work. This plan is the sweep's report; the owner
 
 Sweep: 1 moves, 1 batches, 0 closures, 34/34 placed
 
+The report below is the one the owner read (2026-12-13). Moves 29 and 39 merged after the go and before the
+build, so where it calls either open, parked or in flight, or quotes a draft edit, `planning/backlog.md` as
+written and the last bullet of the decisions supersede it.
+
 ## Decided at the gate
 
 No plan gate in this pane: the session was dispatched by the coordinator (`dispatch:link_sweep-612`), so the
@@ -23,8 +27,8 @@ sweep decides and names; the one ordering only the owner can set (move 17 behind
   `R/lnk_barriers_unify.R`, and a move behind an owner's read would otherwise hold move 40 indefinitely.
 - No open move fits #611: move 39 is the move it came from, move 25 waits on the owner, and moves 29, 37 and 38
   change presence, a bundle and a range rule. So the pass adds a move.
-- #611 is the misc-branch issue move 39's parked plan says it files (its Phase 4); the build comments that on
-  #609, so move 39 does not file it twice.
+- #611 is the misc-branch issue move 39's parked plan says it files (its Phase 4). At the read the plan was to
+  comment that on #609; move 39's build filed #611 itself, so the comment is dropped (last bullet below).
 - Lane L (move 39's), model `opus`: multi-file code with a real design choice (the rubric's default clause).
 - The research check flags one file, `research/provincial_parity_2026_05_11.md` (sections). Four earlier passes
   left it as a historical record move 24 left as it is; this pass does the same and proposes no issue.

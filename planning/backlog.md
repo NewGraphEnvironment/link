@@ -133,14 +133,14 @@ table the union drops; `.lnk_dams_usa_sql()` numbers the CABD placeholder dams f
 7 beaver dams, 2 log jams, a sediment plug and a weir; 26 `POTENTIAL`, 16 `BARRIER`), `default_extrabreaks` and
 `default_rearbreaks` an older 26-row copy in 11 groups, and the four bundles extending `default` inherit it;
 move 39 in its build at the read, which filed #611 as the misc-branch issue it left to its own move, then merged
-by PR #614 (0.108.2) before the go; #611 names move 39 as where it was found, so it joins a new move; open work upstream in bcfishpass
+by PR #614 (0.108.2) after the go, before the build; #611 names move 39 as where it was found, so it joins a new move; open work upstream in bcfishpass
 (`repo:smnorris/bcfishpass is:open user_crossings_misc`: two issues, one on how the file's natural obstructions
 are typed, one on the USA dam placeholders, whose ids share
 the range #611's misc branch must avoid), and the second in the fork of bcfishpass, none in fresh, crate or the
 knowledge repository; crate's snapshot contract issue, which move 15 waits on, still open; the research check (1
 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it is) · the pass's own
 issue, #612 · one umbrella filed, for move 40; move 25 waits on move 40, and move 17 waits on move 40 (owner, #612, 2026-12-13); #516, #553, #590,
-#604, #605 and #609 closed by PR #613 (move 29) and PR #614 (move 39) between the report and the go
+#604, #605 and #609 closed by PR #613 (move 29) and PR #614 (move 39) after the go, before the build
 
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
@@ -627,7 +627,7 @@ one fresh, `streams_parent` rebuilt, then a province-wide `default_parent` build
 (`study_area_run.sh --config=default_mad`), #389's last box (its other boxes landed in PR #586). Every re-model owed since 0.82.0 rides the `default` run; the pre-run gate runs on
 each bundle first, and every host's primitives are re-snapshotted. Gate: the operator's word, and the run
 decisions stated per run; whether move 11's `acc` row goes in first. It waits on moves 31 and 34 (the fresh pin the
-builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 29, 37 and 38, so the runs wait on them through it.
+builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 37 and 38, so the runs wait on them through it.
 knowledge waits on it: knowledge#220
 lists this build as member 2 of its publish umbrella.
 
@@ -1069,9 +1069,9 @@ reference. Option 2 takes the file out of the four bundles that declare it, thei
 the gate's map; it moves `config_hash` for those four and the four extending `default`. Either changes what
 move 17's provincial runs would build, so move 17 waits on this move. No open move fits it: move 39 is the move it
 came from, move 25's barrier ingredients wait on the owner and touch `R/lnk_barriers_unify.R`, so move 25 waits
-on this one, and moves 29, 37 and 38 change presence, a bundle and a range rule. It waits on moves 29, 37 and 38
-(the `default` family's `config.yaml` files and `RUNBOOK.md`) and on move 39, whose batch 52 edits the load,
-the gate's map and the test pinning the misc file to `none`.
+on this one, and moves 37 and 38 change a bundle and a range rule. It waits on moves 37 and 38 (the `default`
+family's `config.yaml` files and `RUNBOOK.md`); moves 29 (presence) and 39 (the load, the gate's map and the test
+pinning the misc file to `none`), which it clashed with at the read, have merged since.
 
 ## Singles
 
@@ -1083,10 +1083,10 @@ the gate's map and the test pinning the misc file to `none`.
 
 ## Closed and transferred
 
-- #553: closed 2026-12-14 by PR #613 (0.109.0), move 29's merge, between this pass's report and its go.
+- #553: closed 2026-12-14 by PR #613 (0.109.0), move 29's merge, after this pass's go and before its build.
 - #516: closed 2026-12-14 by PR #613 (0.109.0), batch 38: kokanee back in `default`.
 - #590: closed 2026-12-14 by PR #613 (0.109.0), batch 49: eleven salmon and steelhead presence cells from the literature.
-- #609: closed 2026-12-14 by PR #614 (0.108.2), move 39's merge, between this pass's report and its go.
+- #609: closed 2026-12-14 by PR #614 (0.108.2), move 39's merge, after this pass's go and before its build.
 - #604: closed 2026-12-14 by PR #614 (0.108.2), batch 52: the load stages the crossing overrides only.
 - #605: closed 2026-12-14 by PR #614 (0.108.2), batch 53: the temp-table test reads its own session's tables.
 - #600: closed 2026-12-12 by PR #607 (0.108.1), move 36's merge, between this pass's report and its go.

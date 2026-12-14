@@ -63,6 +63,9 @@ New clashes the draft makes, each answered by a `waits on`:
 
 ## Draft edits to `planning/backlog.md`
 
+As drafted at the read. The build wrote them with the changes moves 29 and 39's merges and the review rounds
+asked for (`review-round1.md`, `review-round2.md`); `planning/backlog.md` as written is the record.
+
 The build writes exactly these, with `#99999` replaced by move 40's umbrella number once filed. Under the open
 decision's (b), the Verified block's last clause reads "move 40 waits on move 17" instead, move 17's row is left
 as it is, and move 40's `waits on` gains 17; batch 54's sentence "so move 17 waits on this move" becomes "so it
