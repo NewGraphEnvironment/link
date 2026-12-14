@@ -104,8 +104,11 @@ Decided in the plan (mechanism, promoted class; one line of why each):
 
 ## Validation
 
-- [ ] Tests pass; `devtools::check()`; `lintr` on changed files; `pkgdown::check_pkgdown()`
-- [ ] `/code-check branch` (three-round floor)
+- [x] Tests pass; `devtools::check()` 0 errors, 0 warnings, 3 notes all on files this branch does not
+      touch; `lintr` on changed files against main: 2 added indentation lints, each the pattern its
+      file already carries; `pkgdown::check_pkgdown()` no problems
+- [x] `/code-check branch`: 9 rounds, ended on round 6's enumeration of Phase 3's claims
+      (inside-a-fix yes), verdict at `d4a9fcc8`
 - [ ] PWF checkboxes match landed work; `/planning-archive`; `/gh-pr-push`
 
 ## Owed at the end (reported, done after merge)
