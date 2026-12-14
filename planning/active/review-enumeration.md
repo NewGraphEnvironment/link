@@ -26,3 +26,24 @@ read against the merged state:
 
 Nothing in the set sits above its source. The plan files carry a line saying the written file supersedes the
 report and the draft edits.
+
+## Second enumeration, after round 3
+
+Round 3 showed the first set was bounded to the diff: a changed fact also falsifies unchanged lines, issue bodies
+and the plan files. **Set, by construction:** every line of `planning/backlog.md` naming move 17, 25, 29, 37, 38,
+39 or 40, "where it can" or the misc file (`grep -n` over the whole file, 40 lines past the Verified blocks); the
+bodies of the umbrellas whose order the answer or the merges change (#502, #537, #601, #608) and #611; every
+section of `task_plan.md`, `findings.md` and `progress.md`.
+
+- `planning/backlog.md`: Order row 51 and batch 51's "where it can" fixed (move 17 waits on move 38 through 40);
+  the mentions in ticked batches (37, 38, 39's own 46, 49, 52, 53, and the history lines at 778, 845, 868, 949,
+  981) are records of done moves and stay. Batch 54's Touches gains `tests/testthat/test-lnk_pipeline_load.R`
+  (PR 614 pins the load's writes there); `lanes` unchanged. Move 37's clash reason corrected. Holds.
+- #502: says move 38 lands "where it can, and is not a wait" and lists waits to move 39: edit (Phase 3).
+- #608: "where it can" twice: edit (Phase 3). #537: gains a wait on move 40: edit (Phase 3).
+- #601: "waits on moves 34 and 29": true (both ticked). #611: "Since backlog move 39 the load no longer stages
+  the file": true since PR 614. Hold.
+- `task_plan.md`: the two decision bullets that called moves 29 and 39 open now say "at the read"; the note at the
+  top covers decisions and report. `findings.md`: a superseding note under "What the read measured".
+  `progress.md`: the build's entry added. Hold.
+- #615 and #616 (filed after the go): named in the Verified block as left for the next pass, as step 5 says.

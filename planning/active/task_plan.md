@@ -6,7 +6,7 @@ A backlog sweep, run as planned work. This plan is the sweep's report; the owner
 
 Sweep: 1 moves, 1 batches, 0 closures, 34/34 placed
 
-The report below is the one the owner read (2026-12-13). Moves 29 and 39 merged after the go and before the
+This plan, its decisions and the report below, is the one the owner read (2026-12-13). Moves 29 and 39 merged after the go and before the
 build, so where it calls either open, parked or in flight, or quotes a draft edit, `planning/backlog.md` as
 written and the last bullet of the decisions supersede it.
 
@@ -21,11 +21,11 @@ sweep decides and names; the one ordering only the owner can set (move 17 behind
   have move 39's merge tick it undone.
 - #611's own two options (a misc branch in the union, or the file out of the bundles) are move 40's plan gate,
   not this sweep's: the sweep places the issue and decides nothing in it.
-- Move 40 waits on moves 29, 37, 38 and 39, the four open moves it clashes with (`lanes` on the draft:
+- Move 40 waits on moves 29, 37, 38 and 39, the four moves open at the read that it clashes with (`lanes` on the draft:
   `findings.md`, "Lanes"). The open moves keep their places, as the sweep's default has it.
 - Move 25 (dams and barrier ingredients, waiting on the owner) waits on move 40: both edit
   `R/lnk_barriers_unify.R`, and a move behind an owner's read would otherwise hold move 40 indefinitely.
-- No open move fits #611: move 39 is the move it came from, move 25 waits on the owner, and moves 29, 37 and 38
+- No move open at the read fits #611: move 39 is the move it came from, move 25 waits on the owner, and moves 29, 37 and 38
   change presence, a bundle and a range rule. So the pass adds a move.
 - #611 is the misc-branch issue move 39's parked plan says it files (its Phase 4). At the read the plan was to
   comment that on #609; move 39's build filed #611 itself, so the comment is dropped (last bullet below).
@@ -142,6 +142,10 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [ ] Step 7: file move 40's umbrella with the body scanned in Phase 2; write its number in place of `#99999`
   in the Moves row, the Order row and batch 54's carry line; run the tick check, `lanes` and the model check
   (no closures to comment on)
+- [ ] Edit #502's body (move 17's umbrella): the 2026-12-13 pass adds move 40, and through it moves 37 and 38,
+  so move 38 lands before the runs (it said "where it can, and is not a wait"); edit #608's body the same way
+  (its "where it can" twice); and #537's (move 25's umbrella), which gains a wait on move 40; found by code-check
+  round 3 and the second enumeration
 - [x] Not needed: move 39 filed #611 itself as its misc-branch issue and merged before the build (PR 614), so the
   comment on #609 is dropped (see the decisions)
 - [ ] Step 8 on this branch, never on `main`: `prwaits` / `unwait`, then commit `planning/backlog.md`

@@ -9,6 +9,18 @@
   frozen set and the exact draft edits in `findings.md`
 - Next: parked 2026-12-13; paste the block under ### Resume into a fresh session
 
+## Build, 2026-12-14 (UTC)
+
+- Resumed in the worktree `link-612`; merged origin/main twice (moves 29 and 39 had merged after the go; the
+  second merge took move 29's tick). Owner's answer to decision 1, from #612's body: (a).
+- Phase 1: frozen set written from `findings.md` (34). Phase 2: step 5's re-list read six `GO-CLOSED` (#516,
+  #553, #590, #604, #605, #609), no `GO-NEW`, no `GO-MERGED`; the draft edits written (commit 5022d07e),
+  coverage 34/34; umbrella body drafted from the file; public scan clean.
+- `/code-check`: round 1 (4 findings, fixed in ed34474a), round 2 (3, one inside round 1's fix;
+  fixed with an enumeration of the added lines in f88abd29), round 3 (8: the enumeration was bounded to the diff,
+  and missed unchanged lines, issue bodies and the plan files).
+- #615 and #616 were filed by move 29's build after the go: left for the next pass.
+
 ### Resume
 
 ```

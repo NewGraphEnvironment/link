@@ -140,7 +140,8 @@ the range #611's misc branch must avoid), and the second in the fork of bcfishpa
 knowledge repository; crate's snapshot contract issue, which move 15 waits on, still open; the research check (1
 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it is) · the pass's own
 issue, #612 · one umbrella filed, for move 40; move 25 waits on move 40, and move 17 waits on move 40 (owner, #612, 2026-12-13); #516, #553, #590,
-#604, #605 and #609 closed by PR #613 (move 29) and PR #614 (move 39) after the go, before the build
+#604, #605 and #609 closed by PR #613 (move 29) and PR #614 (move 39) after the go, before the build; #615 and
+#616, filed by move 29's build after the go, are left for the next pass
 
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
@@ -266,7 +267,7 @@ built and knowledge#120 reads it.
 | 48 | #600 | `--out` required in the width-to-MAD script: #596 | 1 | — | likely | one argument check; the same small `data-raw/` review as batch 47 |
 | 49 | #553 | eleven salmon and steelhead presence cells: #590 | 1 | each cell's call from a source; whether McPhail (2007) is got first | — | the same presence overlay, review tracker and `acc` row as batch 38 |
 | 50 | #601 | a minimal-network bundle on wet's discharge: #598 | 1 | a child of `default_minimal` or keys on it; whose method table (knowledge's retune names it); the provincial run's decisions | — | one bundle and one build give knowledge's retune its flows |
-| 51 | #608 | `default`'s known-habitat range rule: #603 | 1 | which rule `default` takes (`contain`, `contain_round` or `overlap`); whether `default_extrabreaks` and `default_rearbreaks` follow it; whether MORR's and BULK's known reaches are measured before the choice | — | one bundle key and one measured build; it moves `config_hash` for the `default` family, so before move 17's provincial runs where it can |
+| 51 | #608 | `default`'s known-habitat range rule: #603 | 1 | which rule `default` takes (`contain`, `contain_round` or `overlap`); whether `default_extrabreaks` and `default_rearbreaks` follow it; whether MORR's and BULK's known reaches are measured before the choice | — | one bundle key and one measured build; it moves `config_hash` for the `default` family, so before move 17's provincial runs, which wait on it through move 40 (owner, #612, 2026-12-13) |
 | 52 | #609 | the crossings CSV read dropped: #604 | 1 | — | likely | the load stops reading a file the union throws away, so the gate's `none` row holds by construction |
 | 53 | #609 | a temp-table test scoped to its session: #605 | 1 | — | likely | one predicate; the same small review and test run as batch 52 |
 | 54 | #99999 | the misc crossings: #611 | 1 | add a misc branch to the union (the issue's option 1, with its own proof and parity read) or take the file out of the four bundles (option 2) | — | one decision on a file eight bundles carry (four declare it, four inherit it) and no output reads; now that move 39 has stopped the load staging it |
@@ -1012,7 +1013,8 @@ another bundle with no key for that case and pin `default` to the chosen rule. D
 follow it (neither has a vocabulary row, so neither builds); whether MORR's and BULK's known reaches are measured
 first. fresh's open move on the overlay (its indicator matching) could change which rows the rule decides, so the
 build measures on the pin in force and says so. It waits on moves 29 and 37, which edit `default`'s
-`config.yaml`, `test-lnk_config.R` and `RUNBOOK.md`, and lands before move 17's provincial runs where it can.
+`config.yaml`, `test-lnk_config.R` and `RUNBOOK.md`, and lands before move 17's provincial runs, which wait on it
+through move 40 (owner, #612, 2026-12-13).
 
 ### 52. The crossings CSV read dropped
 
@@ -1051,7 +1053,7 @@ session runs `.lnk_wsg_deps_line()`, as it did during move 34's build). The fix 
 
 - [ ] Carried by move 40, #99999
 
-**Touches:** `R/lnk_crossings_union.R`, `R/lnk_pipeline_crossings.R`, `R/lnk_pipeline_load.R`, `R/lnk_barrier_rules.R`, `R/lnk_barriers_views.R`, `R/lnk_barriers_unify.R`, `R/lnk_vocabulary.R`, `man/lnk_pipeline_crossings.Rd`, `man/lnk_pipeline_load.Rd`, `man/lnk_barriers_views.Rd`, `man/lnk_barriers_unify.Rd`, `tests/testthat/test-lnk_crossings_union.R`, `tests/testthat/test-lnk_pipeline_crossings.R`, `tests/testthat/test-lnk_csv_sync.R`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_log.R`, `tests/testthat/test-pretest.R`, `data-raw/pretest_inputs.csv`, `inst/extdata/vocabulary.csv`, `inst/extdata/configs/dictionary_parameters_barrier_rules.csv`, `inst/extdata/configs/README.md`, `inst/extdata/configs/default/parameters_barrier_rules.csv`, `inst/extdata/configs/bcfishpass/config.yaml`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default_extrabreaks/config.yaml`, `inst/extdata/configs/default_rearbreaks/config.yaml`, `inst/extdata/configs/bcfishpass/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default_extrabreaks/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default_rearbreaks/overrides/user_crossings_misc.csv`, `research/bcfp_table_map.md`, `RUNBOOK.md`, `NOTICE.md`, `CLAUDE.md`, a new `data-raw/logs/crossings_misc_611/`
+**Touches:** `R/lnk_crossings_union.R`, `R/lnk_pipeline_crossings.R`, `R/lnk_pipeline_load.R`, `R/lnk_barrier_rules.R`, `R/lnk_barriers_views.R`, `R/lnk_barriers_unify.R`, `R/lnk_vocabulary.R`, `tests/testthat/test-lnk_pipeline_load.R`, `man/lnk_pipeline_crossings.Rd`, `man/lnk_pipeline_load.Rd`, `man/lnk_barriers_views.Rd`, `man/lnk_barriers_unify.Rd`, `tests/testthat/test-lnk_crossings_union.R`, `tests/testthat/test-lnk_pipeline_crossings.R`, `tests/testthat/test-lnk_csv_sync.R`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_log.R`, `tests/testthat/test-pretest.R`, `data-raw/pretest_inputs.csv`, `inst/extdata/vocabulary.csv`, `inst/extdata/configs/dictionary_parameters_barrier_rules.csv`, `inst/extdata/configs/README.md`, `inst/extdata/configs/default/parameters_barrier_rules.csv`, `inst/extdata/configs/bcfishpass/config.yaml`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default_extrabreaks/config.yaml`, `inst/extdata/configs/default_rearbreaks/config.yaml`, `inst/extdata/configs/bcfishpass/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default_extrabreaks/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default_rearbreaks/overrides/user_crossings_misc.csv`, `research/bcfp_table_map.md`, `RUNBOOK.md`, `NOTICE.md`, `CLAUDE.md`, a new `data-raw/logs/crossings_misc_611/`
 
 #611 (`.lnk_crossings_union()` has no branch for `user_crossings_misc`, so its 42 rows reach no output, while
 bcfishpass inserts them into its `crossings` with source `USER_CROSSINGS_MISC`). Gate: the issue's two options,
@@ -1069,8 +1071,8 @@ reference. Option 2 takes the file out of the four bundles that declare it, thei
 the gate's map; it moves `config_hash` for those four and the four extending `default`. Either changes what
 move 17's provincial runs would build, so move 17 waits on this move. No open move fits it: move 39 is the move it
 came from, move 25's barrier ingredients wait on the owner and touch `R/lnk_barriers_unify.R`, so move 25 waits
-on this one, and moves 37 and 38 change a bundle and a range rule. It waits on moves 37 and 38 (the `default`
-family's `config.yaml` files and `RUNBOOK.md`); moves 29 (presence) and 39 (the load, the gate's map and the test
+on this one, and moves 37 and 38 change a bundle and a range rule. It waits on moves 37 (`vocabulary.csv`, its
+test and `RUNBOOK.md`) and 38 (the `default` family's `config.yaml` files and `RUNBOOK.md`); moves 29 (presence) and 39 (the load, the gate's map and the test
 pinning the misc file to `none`), which it clashed with at the read, have merged since.
 
 ## Singles

@@ -8,6 +8,11 @@ A backlog sweep, run as planned work (`/backlog-sweep`, "At scale the sweep is p
 
 ## What the read measured (2026-12-13, `origin/main` 5532336b, link 0.108.1)
 
+As measured at the read. Since then move 39's build, in progress at the read, filed #611 itself and merged
+(PR 614), and move 29 merged (PR 613), both after the go; the decisions' last bullet in `task_plan.md` and
+`planning/backlog.md` as written record it. The lines below on move 39 being parked, and on its not filing #611,
+are superseded.
+
 - Open issues: 34. Unplaced by `backlog_moves.sh unplaced`: #611 and this sweep (#612, exempt by number).
 - #611 has no comments. Its premise holds on `origin/main`:
   - `R/lnk_crossings_union.R` unions three branches, `PSCIS`, `CABD` and `MODELLED_CROSSINGS`; no misc branch.
