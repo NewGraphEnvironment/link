@@ -123,6 +123,25 @@ which indicator rows count, open) and none in fresh or the knowledge repository 
 research check (1 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it
 is) · the pass's own issue, #606 · two umbrellas filed, for moves 38 and 39; move 17 waits on move 39, and move 38 lands before it where it can (owner, #606, 2026-12-12); #591, #596 and #600 closed by PR #607 (move 36) between the report and the go
 
+**Verified:** 2026-12-13 against 34 open issues · **Produced by:** a read of the one open issue the file
+did not place (#611) and its comments (none carried any); its premise against `origin/main` (5532336b, link
+0.108.1): `.lnk_crossings_union()` builds `<schema>.crossings` from PSCIS, CABD dams and modelled crossings with
+no misc branch, and `.lnk_crossing_sources` (barrier rules) and the `anthropogenic_unified` view name only those
+three; `.lnk_pipeline_load_crossings()` appends the misc rows (id `user_crossing_misc_id + 1200000000`) to the
+table the union drops; `.lnk_dams_usa_sql()` numbers the CABD placeholder dams from `1200000001`; the
+`bcfishpass` and `default` copies of `overrides/user_crossings_misc.csv` hold 42 rows in 14 groups (31 culverts,
+7 beaver dams, 2 log jams, a sediment plug and a weir; 26 `POTENTIAL`, 16 `BARRIER`), `default_extrabreaks` and
+`default_rearbreaks` an older 26-row copy in 11 groups, and the four bundles extending `default` inherit it;
+move 39 parked on its own branch at the read and merged by PR #614 (0.108.2) before the go, its archive naming
+#611 as the misc-branch issue it left to its own move; #611 names move 39 as where it was found, so it joins a new move; open work upstream in bcfishpass
+(`repo:smnorris/bcfishpass is:open user_crossings_misc`: two issues, one that the file's natural obstructions are
+counted as road crossings and belong in a natural-barrier table, one on the USA dam placeholders, whose ids share
+the range #611's misc branch must avoid), and the second in the fork of bcfishpass, none in fresh, crate or the
+knowledge repository; crate's snapshot contract issue, which move 15 waits on, still open; the research check (1
+file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it is) · the pass's own
+issue, #612 · one umbrella filed, for move 40; move 25 waits on move 40, and move 17 waits on move 40 (owner, #612, 2026-12-13); #516, #553, #590,
+#604, #605 and #609 closed by PR #613 (move 29) and PR #614 (move 39) between the report and the go
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -160,14 +179,14 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/594 | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39, 40 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
 | - [x] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | done: https://github.com/NewGraphEnvironment/link/pull/544 | E | — | opus |
 | - [x] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/558 | E | 22, 24, 26 | fable then opus |
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
-| - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | — | fable |
+| - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | 40 | fable |
 | - [x] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/560 | H | — | sonnet |
 | - [x] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/562 | C | — | opus |
 | - [x] 30 | #565 | 39: two research files back under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/568 | C | 27 | sonnet |
@@ -180,6 +199,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [ ] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | open | E | 29, 34 | opus |
 | - [ ] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | open | E | 29, 37 | opus |
 | - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
+| - [ ] 40 | #99999 | 54: the misc crossings in the union, or out of the bundles (1 issue) | open | L | 29, 37, 38, 39 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -249,6 +269,7 @@ built and knowledge#120 reads it.
 | 51 | #608 | `default`'s known-habitat range rule: #603 | 1 | which rule `default` takes (`contain`, `contain_round` or `overlap`); whether `default_extrabreaks` and `default_rearbreaks` follow it; whether MORR's and BULK's known reaches are measured before the choice | — | one bundle key and one measured build; it moves `config_hash` for the `default` family, so before move 17's provincial runs where it can |
 | 52 | #609 | the crossings CSV read dropped: #604 | 1 | — | likely | the load stops reading a file the union throws away, so the gate's `none` row holds by construction |
 | 53 | #609 | a temp-table test scoped to its session: #605 | 1 | — | likely | one predicate; the same small review and test run as batch 52 |
+| 54 | #99999 | the misc crossings: #611 | 1 | add a misc branch to the union (the issue's option 1, with its own proof and parity read) or take the file out of the four bundles (option 2) | — | one decision on a file every bundle declares and no output reads; now that move 39 has stopped the load staging it |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -1026,6 +1047,32 @@ the pre-run gate runs again before move 17, which waits on this move.
 session runs `.lnk_wsg_deps_line()`, as it did during move 34's build). The fix the issue names:
 `AND relnamespace = pg_my_temp_schema()`. It shares move 39 with batch 52 for one small review and one test run.
 
+### 54. The misc crossings in the union, or out of the bundles
+
+- [ ] Carried by move 40, #99999
+
+**Touches:** `R/lnk_crossings_union.R`, `R/lnk_pipeline_crossings.R`, `R/lnk_pipeline_load.R`, `R/lnk_barrier_rules.R`, `R/lnk_barriers_views.R`, `R/lnk_barriers_unify.R`, `R/lnk_vocabulary.R`, `man/lnk_pipeline_crossings.Rd`, `man/lnk_pipeline_load.Rd`, `man/lnk_barriers_views.Rd`, `man/lnk_barriers_unify.Rd`, `tests/testthat/test-lnk_crossings_union.R`, `tests/testthat/test-lnk_pipeline_crossings.R`, `tests/testthat/test-lnk_csv_sync.R`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_log.R`, `tests/testthat/test-pretest.R`, `data-raw/pretest_inputs.csv`, `inst/extdata/vocabulary.csv`, `inst/extdata/configs/dictionary_parameters_barrier_rules.csv`, `inst/extdata/configs/README.md`, `inst/extdata/configs/default/parameters_barrier_rules.csv`, `inst/extdata/configs/bcfishpass/config.yaml`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default_extrabreaks/config.yaml`, `inst/extdata/configs/default_rearbreaks/config.yaml`, `inst/extdata/configs/bcfishpass/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default_extrabreaks/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default_rearbreaks/overrides/user_crossings_misc.csv`, `research/bcfp_table_map.md`, `RUNBOOK.md`, `NOTICE.md`, `CLAUDE.md`, a new `data-raw/logs/crossings_misc_611/`
+
+#611 (`.lnk_crossings_union()` has no branch for `user_crossings_misc`, so its 42 rows reach no output, while
+bcfishpass inserts them into its `crossings` with source `USER_CROSSINGS_MISC`). Gate: the issue's two options,
+read beside an open upstream issue in bcfishpass that the file's ten natural obstructions (beaver dams, log jams,
+a sediment plug) are counted there as resource-road crossings and belong in a natural-barrier table. Option 1
+adds a misc source: a branch in the union, its rows staged again where the union can read them (since move 39 the
+load no longer writes them), `barrier_status` from the row, an id range of its own (bcfishpass's offset,
+`1200000000`, is where link numbers its CABD placeholder dams, and misc ids 3 to 5 collide), the new source in
+the barrier rules' source list, dictionary and README, in `default`'s rule scopes (every rule there names
+`CABD` or `PSCIS;MODELLED_CROSSINGS`, so a misc row would match none), in the `anthropogenic_unified` view, and in
+the cut spec so a token moves (`.lnk_vocabulary_spec_cut()` names no crossing source today); whether the natural
+obstructions go in as crossings or as natural barriers is part of the gate. It changes output in the groups the
+rows sit in, so it carries its own proof there (USKE, MSKE, QUES among them) and a parity read against the
+reference. Option 2 takes the file out of the four bundles that declare it, their provenance, `NOTICE.md` and
+the gate's map; it moves `config_hash` for those four and the four extending `default`. Either changes what
+move 17's provincial runs would build, so move 17 waits on this move. No open move fits it: move 39 is the move it
+came from, move 25's barrier ingredients wait on the owner and touch `R/lnk_barriers_unify.R`, so move 25 waits
+on this one, and moves 29, 37 and 38 change presence, a bundle and a range rule. It waits on moves 29, 37 and 38
+(the `default` family's `config.yaml` files and `RUNBOOK.md`) and on move 39, whose batch 52 edits the load,
+the gate's map and the test pinning the misc file to `none`.
+
 ## Singles
 
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key; fresh's half is its open move giving `id_segment` its identity at assignment (its two earlier issues closed).
@@ -1036,6 +1083,12 @@ session runs `.lnk_wsg_deps_line()`, as it did during move 34's build). The fix 
 
 ## Closed and transferred
 
+- #553: closed 2026-12-14 by PR #613 (0.109.0), move 29's merge, between this pass's report and its go.
+- #516: closed 2026-12-14 by PR #613 (0.109.0), batch 38: kokanee back in `default`.
+- #590: closed 2026-12-14 by PR #613 (0.109.0), batch 49: eleven salmon and steelhead presence cells from the literature.
+- #609: closed 2026-12-14 by PR #614 (0.108.2), move 39's merge, between this pass's report and its go.
+- #604: closed 2026-12-14 by PR #614 (0.108.2), batch 52: the load stages the crossing overrides only.
+- #605: closed 2026-12-14 by PR #614 (0.108.2), batch 53: the temp-table test reads its own session's tables.
 - #600: closed 2026-12-12 by PR #607 (0.108.1), move 36's merge, between this pass's report and its go.
 - #591: closed 2026-12-12 by PR #607 (0.108.1), batch 47: the variants pool starts on a free port.
 - #596: closed 2026-12-12 by PR #607 (0.108.1), batch 48: the width-to-MAD script requires `--out`.

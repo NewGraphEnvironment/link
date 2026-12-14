@@ -10,7 +10,7 @@ Sweep: 1 moves, 1 batches, 0 closures, 34/34 placed
 
 No plan gate in this pane: the session was dispatched by the coordinator (`dispatch:link_sweep-612`), so the
 coordinator puts this report to the owner, and the owner's yes is the go. Each decision below is a mechanism the
-sweep decides and names; the one ordering only the owner can set (move 17 behind move 40) is under `## Open decisions`.
+sweep decides and names; the one ordering only the owner can set (move 17 behind move 40) was put to the owner and is answered below.
 
 - #611 joins a new move 40, not move 39, though its files match move 39's: its body names move 39 as where it was
   found, and an issue from a move joins another one, so a pass run before move 39 merges cannot fold it back and
@@ -29,12 +29,12 @@ sweep decides and names; the one ordering only the owner can set (move 17 behind
 - The research check flags one file, `research/provincial_parity_2026_05_11.md` (sections). Four earlier passes
   left it as a historical record move 24 left as it is; this pass does the same and proposes no issue.
 - No closures: no open issue's premise was disproved, superseded or left with no consequence by this read.
-
-## Open decisions
-
-1. Move 17's provincial runs wait on move 40 (#611's choice), as well as on move 39?
-   a. Yes: move 17's `waits on` gains 40, and through it moves 29, 37 and 38, which move 40 waits on; until now move 17 waited on move 39 alone of the open moves, and move 38 only "where it can". Either of #611's options changes what the runs build (option 1 adds misc crossings to 14 groups' output, option 2 moves `config_hash` for eight bundles), so running first means re-modelling after. Recommended.
-   b. No: move 17 waits on 39 only, and move 40 waits on move 17 (both edit `CLAUDE.md`); move 40 lands after the provincial runs, and the groups it touches (every `default`-family group, under option 2) re-model then.
+- Move 17's provincial runs wait on move 40 (#611's choice) as well as on move 39: **(a)**, answered by the owner at
+  the plan gate on #612 (2026-12-13). Move 17's `waits on` gains 40, and through it moves 29, 37 and 38.
+- Since the park (resumed 2026-12-13), moves 29 (PR 613) and 39 (PR 614) merged: #516, #553, #590, #604, #605 and
+  #609 closed. They are `GO-CLOSED` at step 5. Move 39 named #611 as its misc-branch issue in its archive and filed
+  nothing, so Phase 3's comment on #609 (now closed) is not needed. Move 40 keeps 29 and 39 in `waits on` (ticked,
+  so they hold nothing) and the Verified block says move 39 has merged rather than "parked".
 
 ## The report
 
@@ -120,15 +120,15 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Restore the pass's state
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there; refuse when that section is missing or empty
 
 ## Phase 2: Write the pass
 
-- [ ] `/backlog-sweep` step 5: re-list against the frozen set, apply each `GO-CLOSED` / `GO-NEW` / `GO-MERGED` as
+- [x] `/backlog-sweep` step 5: re-list against the frozen set, apply each `GO-CLOSED` / `GO-NEW` / `GO-MERGED` as
   the step says, then write `findings.md`'s five "Draft edits" into `planning/backlog.md` (move 17's row per the
   answer to the open decision), and run the coverage check with `SWEEP_ISSUE=612`
-- [ ] `/backlog-sweep` step 6: draft move 40's umbrella body to `$GD/umbrella_40.md` (batch 54's prose and Touches
+- [x] `/backlog-sweep` step 6: draft move 40's umbrella body to `$GD/umbrella_40.md` (batch 54's prose and Touches
   copied from the file), `UMBRELLAS=1`, then the public scan of the file and the body; a body the scan makes you
   rewrite is not the one the owner read, so it goes under `## Open decisions` and stops the build before step 7
 - [ ] `/code-check` on `planning/backlog.md` and the umbrella body, before anything is filed (its fixes land in both)
@@ -138,8 +138,8 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [ ] Step 7: file move 40's umbrella with the body scanned in Phase 2; write its number in place of `#99999`
   in the Moves row, the Order row and batch 54's carry line; run the tick check, `lanes` and the model check
   (no closures to comment on)
-- [ ] Comment on #609 that #611 is the misc-branch issue its parked plan's Phase 4 files, so move 39 names it and
-  files nothing
+- [x] Not needed: move 39 merged before the build (PR 614), naming #611 as its misc-branch issue and filing nothing
+  (comment on #609 dropped; see the decisions)
 - [ ] Step 8 on this branch, never on `main`: `prwaits` / `unwait`, then commit `planning/backlog.md`
   ("Backlog pass: 1 move, 1 batch, 0 closures"); no ledger write (only the skills repository keeps an answer ledger); the report names each
   `GO-NEW` issue left for the next pass and each move a `GO-MERGED` PR opened
