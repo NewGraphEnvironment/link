@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.108.2
 
 - **The load stages the crossing overrides and builds no crossings table** (backlog move 39, [#609](https://github.com/NewGraphEnvironment/link/issues/609))
   - **`lnk_pipeline_load()` no longer reads fresh's province-wide `crossings.csv`** ([#604](https://github.com/NewGraphEnvironment/link/issues/604)). It wrote the group's rows, the misc crossings and two overrides into `<schema>.crossings`, which `lnk_pipeline_crossings()` drops and rebuilds from the database primitives. It now writes `crossing_fixes`, `pscis_fixes` and the field assessments only, and no longer prints `lnk_override()`'s orphan and duplicate report.
