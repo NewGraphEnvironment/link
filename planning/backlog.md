@@ -193,7 +193,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 28 | #552 | 37, 40: a link-owned table of fish observations, and a barrier rule that reads our own field assessments (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/569 | E | 23, 26, 27 | fable then opus |
 | - [x] 31 | #571 | 41: fresh 0.58.0, and `lnk_aggregate()` without its own segment pick (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/576 | I | — | opus |
 | - [x] 32 | #572 | 42: the first row of link's own observations, the Duncan cutthroat (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/581 | E | 31 | sonnet |
-| - [ ] 29 | #553 | 38, 49: kokanee back in `default`, eleven salmon and steelhead presence cells (2 issues) | open | E | 12, 23, 26, 27, 28, 31, 32, 33, 34, 35 | opus |
+| - [x] 29 | #553 | 38, 49: kokanee back in `default`, eleven salmon and steelhead presence cells (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/613 | E | 12, 23, 26, 27, 28, 31, 32, 33, 34, 35 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 | - [x] 36 | #600 | 47, 48: two `data-raw/` scripts made safe to re-run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/607 | K | — | sonnet |
 | - [ ] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | open | E | 29, 34 | opus |
@@ -778,7 +778,7 @@ plan decides whether this table reads them or they read it. Waits on move 23, wh
 
 ### 38. Kokanee back in `default`
 
-- [ ] Carried by move 29, #553
+- [x] Carried by move 29, #553 (merged in https://github.com/NewGraphEnvironment/link/pull/613)
 
 **Touches:** `inst/extdata/configs/default/species_modelled.csv`, `inst/extdata/configs/default/species_pooling.csv`, `inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv`, `inst/extdata/configs/default/wsg_species_presence_review.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/dictionary_species_pooling.csv`, `R/lnk_observation_records.R`, `R/lnk_pipeline_species.R`, `R/lnk_presence_measures.R`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_vocabulary.R`, `inst/extdata/vocabulary.csv`, `RUNBOOK.md`, `research/species_presence.md`
 
@@ -970,7 +970,7 @@ without `--config`). Outside the pre-run gate's paths. No gate beyond the issue'
 
 ### 49. Eleven salmon and steelhead presence cells from the literature
 
-- [ ] Carried by move 29, #553
+- [x] Carried by move 29, #553 (merged in https://github.com/NewGraphEnvironment/link/pull/613)
 
 **Touches:** `inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv`, `inst/extdata/configs/default/wsg_species_presence_review.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/vocabulary.csv`, `research/species_presence.md`, a new `data-raw/logs/presence_literature_590/`
 
