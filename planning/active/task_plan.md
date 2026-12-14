@@ -48,8 +48,8 @@ Decided in the plan (mechanism, promoted class; one line of why each):
 - [x] Clean detached worktree of origin/main at 0.107.1 (`~/Projects/repo/link-593-build`, at `a3e0b879`).
 - [x] `study_area_run.sh --focal=BULK,MORR --config=default --schema=zz593_default` (closure
       mode, `--pretest-note`, scratch fresh 0.58.0): run `20261207_002646-6bd601b4`, 13 groups
-      (5 closure + 8 line-rule). KISP, KLUM, LSKE hit the 30 min bound beside another session's
-      load; re-modelled under the run at 90 min (KISP 5.5, KLUM 4.8, LSKE 7.2 min), then `--recompute-only` over
+      (5 closure + 8 line-rule). KISP, KLUM, LSKE hit the 30 min bound (LSKE and KLUM beside another
+      session's load, KISP alone for its last 20 min); re-modelled under the run at 90 min (KISP 5.5, KLUM 4.8, LSKE 7.2 min), then `--recompute-only` over
       all 13. Rows stamped `link_dirty` by run logs in the worktree root (findings): PUBLISH
       takes `LNK_PUBLISH_ALLOW`.
 - [x] `barriers_seed.R --from=default:zz593_default --to=default_tuned:zz593_default_tuned

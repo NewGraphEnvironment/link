@@ -1,7 +1,8 @@
 # Habitat tiles, `default` against `default_tuned`, on BULK and MORR (link#593)
 
 **Verified:** 2026-12-14 · **Issue:** #593 (after #566's trial) · **Produced by:**
-`data-raw/habitat_publish.R` BUILD and PUBLISH, `check.R` (this directory).
+`data-raw/habitat_publish.R` BUILD and PUBLISH, `check.R` (this directory); `readback.txt`
+by hand (`aws s3 cp`, `md5`, `aws s3 presign`, `curl` range reads), the commands not kept.
 
 The owner (2026-12-06) asked to see what the tuned thresholds change on the trial's two
 groups: both configs as tiles, and a layer of the differences. At the plan gate they chose
@@ -55,8 +56,10 @@ host's local fwapg, into scratch schemas:
 
 - `default` into `zz593_default`, run `20261207_002646-6bd601b4`: the closure of BULK and
   MORR (BULK, MORR, KISP, KLUM, LSKE) plus 8 groups the line rule added. KISP, KLUM and
-  LSKE hit the 30 min statement bound in fresh's near-river walk while another session's
-  build loaded the database (#487's stall shape); re-modelled under the run with a 90 min
+  LSKE hit the 30 min statement bound in fresh's near-river walk (#487's stall shape):
+  LSKE and KLUM while another session's build loaded the database; KISP's statement began
+  under that load and was the only active session for at least its last 20 minutes (its
+  stall samples); re-modelled under the run with a 90 min
   bound they took 5.5 (KISP), 4.8 (KLUM) and 7.2 min (LSKE), then the run was recomputed over all 13 groups.
 - `default_tuned` into `zz593_default_tuned`, run `20261207_033150-174f65e1`: the 8
   line-rule groups seeded from `zz593_default` (`barriers_seed.R`, same `cut-full-top-5

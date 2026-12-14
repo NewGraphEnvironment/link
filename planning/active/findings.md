@@ -63,7 +63,8 @@ which Phase 2 also changes for `tiles_diff`. Merge main in before the PR if it l
 
 Run `20261207_002646-6bd601b4` (m4, link 0.107.1 `a3e0b879`): KISP, KLUM and LSKE each hit the
 30 min statement bound in fresh's near-river walk (`CREATE TEMP TABLE pg_temp.frs_near_river_walk`),
-while another session's build loaded the same database: #487's stall shape. Stall samples:
+#487's stall shape: LSKE and KLUM while another session's build loaded the same database; KISP's
+statement began under that load, and its samples read no other active session for its last 20 min. Stall samples:
 `data-raw/logs/study_area_run/20261207_002646_stall_{KISP,KLUM,LSKE}.tsv` in the build worktree.
 The other ten groups finished. Recovery: re-model the three under the run_uid with a longer bound,
 then `--recompute-only` over all 13 groups. Belongs in the evidence README, and as a stall
@@ -85,6 +86,7 @@ costs over an hour for a stamp the code does not move). Lesson: write run logs o
 The plan said `default_tuned`'s run would model BULK and MORR only. `study_area_run.sh --focal`
 models the closure (LSKE, KLUM, KISP, BULK, MORR) whatever the schema holds; `--wsgs=` is for
 `--recompute-only`. A seed with `--targets=BULK,MORR` loaded only BULK's dependencies, so the
-preflight added LNAR, NASR, UNAR (read by KISP) and WORC (read by LSKE). `barriers_seed.R` refuses
-to seed a group the run models. Seeding the 8 line-rule groups with
+preflight added LNAR, NASR, UNAR (read by KISP) and WORC (read by LSKE). `barriers_seed.R` refuses a
+group named in both `--groups` and `--targets` (the first seed did load KISP, KLUM and LSKE, which
+the run then re-modelled). Seeding the 8 line-rule groups with
 `--targets=KISP,KLUM,LSKE,BULK,MORR` left the preflight reading "no groups added".
