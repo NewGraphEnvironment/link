@@ -1,0 +1,6 @@
+# link#584 measurement arm: default crediting any segment that overlaps a known range.
+name: default_overlap
+extends: ../../../../../inst/extdata/configs/default
+pipeline:
+  schema: zz584_default_arm
+  habitat_range_mode: overlap

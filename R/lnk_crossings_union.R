@@ -7,15 +7,15 @@
 #' downstream uses.
 #'
 #' Source-precedence: PSCIS > CABD > modelled. Modelled crossings whose
-#' `modelled_crossing_id` appears in `<schema>.pscis_modelledcrossings_streams_xref`
-#' (loaded by [lnk_pipeline_load()]) are excluded from the modelled
-#' branch — they're already represented by their PSCIS counterpart.
+#' `modelled_crossing_id` a PSCIS row of `<schema>.pscis` carries (by the
+#' snap, or by the bundle's `pscis_modelledcrossings_streams_xref.csv`) are
+#' excluded from the modelled branch — they're already represented by their
+#' PSCIS counterpart.
 #'
 #' @param conn A DBI connection.
 #' @param schema Working schema. Receives `<schema>.crossings` and reads
 #'   `<schema>.pscis` (built by the PSCIS snap, score and pick, which
-#'   snaps through [lnk_points_snap()]) plus optional `<schema>.pscis_modelledcrossings_streams_xref` (from
-#'   [lnk_pipeline_load()] — treated as empty when absent).
+#'   snaps through [lnk_points_snap()], with the xref CSV already applied).
 #' @param aoi Watershed group code.
 #' @param modelled_table Fully-qualified `<schema>.<table>` of the
 #'   modelled stream crossings primitive. Default

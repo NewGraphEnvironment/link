@@ -1,0 +1,6 @@
+# link#584 measurement arm: default with bcfishpass's range rule.
+name: default_contain_round
+extends: ../../../../../inst/extdata/configs/default
+pipeline:
+  schema: zz584_default_arm
+  habitat_range_mode: contain_round

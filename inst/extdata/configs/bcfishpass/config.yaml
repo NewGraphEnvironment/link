@@ -83,6 +83,25 @@ pipeline:
   # this to per-bundle values (e.g. fresh_bcfp + fresh_default).
   schema: fresh
   apply_habitat_overlay: no
+  # habitat_range_mode — how a segment is matched to a range of
+  # user_habitat_classification (contain, contain_round or overlap; absent
+  # means contain). bcfishpass matches on measures rounded to the metre
+  # (model/02_habitat_linear/sql/load_habitat_known.sql,
+  # smnorris/bcfishpass@7bafb952, the reference at model_run_id 151). With
+  # the overlay off here it reaches only the connectivity step's known
+  # spawning below (#573).
+  habitat_range_mode: contain_round
+  # known_spawning_connect — known spawning counts as spawning when a rearing
+  # cluster is tested (fresh::frs_habitat_connect(known =), fresh 0.59.0;
+  # #132), as bcfishpass's rearing models read streams_habitat_known
+  # (model/02_habitat_linear/sql/load_habitat_linear_{bt,ch,co,st,wct}.sql,
+  # smnorris/bcfishpass@7bafb952). `species:` are its rearing models; `upstream:`
+  # the one whose spawning-upstream check reads known spawning (BT). Known
+  # spawning never sets `spawning` itself. The known table holds no BT rows
+  # today, so BT in either list moves nothing yet.
+  known_spawning_connect:
+    species: [BT, CH, CO, ST, WCT]
+    upstream: [BT]
   # gradient_classes — optional override for the network-break gradient
   # vector consumed by fresh::frs_break_find via lnk_pipeline_prepare.
   # Names are integer-encoded class labels (gradient × 10000, zero-padded

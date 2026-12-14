@@ -67,12 +67,14 @@ test_that("default's presence overlay keeps every species cell (#431)", {
   # loader reads it: the same cells, column order and types. Re-pinned at
   # #501, whose review moved exactly 12 cells: BT added in CHIL, CLWR, EUCH,
   # LKEC, LSAL, MFRA, MUSK, SALR, STUL; DV in VICT; RB removed in LPRO, UPET.
+  # Re-pinned at #553, which moved exactly 128: KO added in the 126 groups
+  # kokanee's rule marks and removed in CARP (#516), CH added in KUSR (#590).
   for (b in c("default", "default_tuned")) {
     p <- lnk_load_overrides(lnk_config(b))$wsg_species_presence
     cols <- c("watershed_group_code", link:::.lnk_presence_species_cols(p))
     expect_identical(
       digest::digest(as.data.frame(p)[, cols], algo = "sha256"),
-      "1af21ed55a8f627417db1c5789f09a60da58a69e26314d49556077724f56ded0",
+      "02286ef41b3e9704f78ac70d970d2530bb035c9f1e179492f21d3735876b0310",
       info = b)
   }
 })

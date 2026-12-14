@@ -60,10 +60,10 @@ link,^R/lnk_barriers_emit\.R$,dams,stages and locates every barrier row
 link,^R/lnk_pipeline_crossings\.R$,crossings,"builds, matches and snaps the group's crossings"
 link,^R/lnk_crossings_union\.R$,crossings,"builds, matches and snaps the group's crossings"
 link,^R/lnk_crossings_apply_overrides\.R$,crossings,"builds, matches and snaps the group's crossings"
-link,^R/lnk_pipeline_load\.R$,crossings,"builds, matches and snaps the group's crossings"
+link,^R/lnk_pipeline_load\.R$,crossings,stages the crossing overrides the crossings step applies
 link,^R/lnk_pipeline_pscis_build\.R$,crossings,"builds, matches and snaps the group's crossings"
 link,^R/lnk_points_snap\.R$,crossings,"builds, matches and snaps the group's crossings"
-link,^R/lnk_override\.R$,crossings,"builds, matches and snaps the group's crossings"
+link,^R/lnk_override\.R$,none,"not reached from wsg_run_one.R's entry points since the load stages the overrides only (#604; test-pretest.R checks)"
 link,^R/lnk_wsg_downstream_check\.R$,dams,tests each dam below the group's outlet
 link,^R/lnk_wsg_resolve\.R$,dams,tests each dam below the group's outlet
 link,^R/lnk_access\.R$,unexercised,"the recompute's access merge (wsg_recompute_one.R), not run by the gate"
@@ -127,7 +127,8 @@ link,^inst/extdata/configs/{config}/species_modelled\.csv$,gradient,"which rules
 link,^inst/extdata/configs/{config}/presence_groups\.csv$,segments,"which present species make another present: a promoted species the bundle models breaks the streams at its barriers (#292)"
 link,^inst/extdata/configs/{config}/presence_groups\.csv$,gradient,"which present species make another present: a promoted species the bundle models breaks the streams at its barriers (#292)"
 link,^inst/extdata/configs/{config}/wsg_species_presence_review\.csv$,none,"the presence review tracker (#402): not declared under files:, so no run reads it"
-link,^inst/extdata/configs/{config}/overrides/(user_modelled_crossing_fixes[_0-9]*|user_pscis_barrier_status|pscis_modelledcrossings_streams_xref|user_crossings_misc)\.csv$,crossings,crossing corrections
+link,^inst/extdata/configs/{config}/overrides/(user_modelled_crossing_fixes[_0-9]*|user_pscis_barrier_status|pscis_modelledcrossings_streams_xref)\.csv$,crossings,crossing corrections
+link,^inst/extdata/configs/{config}/overrides/user_crossings_misc\.csv$,none,"declared and loaded, but no table reads it: the crossings union has no misc branch (#611)"
 link,^inst/extdata/configs/{config}/overrides/(cabd_[a-z_]+)\.csv$,dams,"dam additions, exclusions and passability"
 link,^inst/extdata/configs/{config}/overrides/(user_barriers_definite|user_barriers_definite_control|observation_exclusions|observation_exclusions_link)\.csv$,observations,barrier controls and observation exclusions
 link,^inst/extdata/configs/{config}/overrides/(user_barriers_definite|user_barriers_definite_control|observation_exclusions|observation_exclusions_link)\.csv$,gradient,barrier controls and observation exclusions
@@ -162,18 +163,18 @@ fresh,^R/(utils|frs_col_generate|frs_col_join|frs_db_query)\.R$,any,helpers ever
 fresh,^R/fresh-package\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_aggregate\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_categorize\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
-fresh,^R/frs_channel_width\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
+fresh,^R/frs_channel_width\.R$,none,"not reached from link's modelling path at fresh v0.44.0, v0.46.0 and v0.60.1 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md, data-raw/logs/known_habitat_573/reach.md)"
 fresh,^R/frs_classify\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_clip\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_db_conn\.R$,any,"lnk_db_conn() connects through frs_db_conn() once per group whatever the group holds, from link 0.87.0 (#288; call graph at fresh v0.55.1, data-raw/logs/fresh_pin_481/reach.md)"
 fresh,^R/frs_extract\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_feature_find\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
-fresh,^R/frs_feature_index\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
+fresh,^R/frs_feature_index\.R$,none,"not reached from link's modelling path at fresh v0.44.0, v0.46.0 and v0.60.1 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md, data-raw/logs/known_habitat_573/reach.md)"
 fresh,^R/frs_lake_fetch\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_migration_trial\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_network_downstream\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_network_prune\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
-fresh,^R/frs_network_segment\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
+fresh,^R/frs_network_segment\.R$,none,"not reached from link's modelling path at fresh v0.44.0, v0.46.0 and v0.60.1 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md, data-raw/logs/known_habitat_573/reach.md)"
 fresh,^R/frs_network_upstream\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_network\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"
 fresh,^R/frs_order_filter\.R$,none,"not reached from link's modelling path at fresh v0.44.0 and v0.46.0 (call graph, data-raw/logs/pretest_372/reach.md, data-raw/logs/prefilter_409/reach.md)"

@@ -1,0 +1,13 @@
+    wsg species_code n_contain n_round n_round_only
+1  ADMS           CH        84      84            0
+2  ADMS           CO       416     416            0
+3  BABL           CH         9       9            0
+4  BABL           CO        29      29            0
+5  BABL           ST        16      16            0
+6  BULK           CH       118     119            1
+7  BULK           CO       330     359           29
+8  BULK           ST       203     203            0
+9  ELKR          WCT       472     496           24
+10 MORR           CH       445     445            0
+11 MORR           CO       358     369           11
+12 MORR           ST       353     353            0

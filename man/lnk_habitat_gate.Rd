@@ -12,7 +12,8 @@ lnk_habitat_gate(
   table_streams,
   species,
   overlay = NULL,
-  table_access_prior = NULL
+  table_access_prior = NULL,
+  range_mode = attr(overlay, "range_mode") \%||\% "contain"
 )
 }
 \arguments{
@@ -37,6 +38,13 @@ and \code{length_metre}).}
 \item{table_access_prior}{Character or \code{NULL}. Schema-qualified table of
 \code{id_segment}, \code{watershed_group_code} and \verb{access_<sp>} as they were before
 the recompute that precedes this call. \code{NULL} leaves \code{n_lifted_settled} NA.}
+
+\item{range_mode}{Character. How a segment is matched to an overlay row's
+range: \code{"contain"}, \code{"contain_round"} or \code{"overlap"}. Defaults to the
+bundle's, which the pipeline's overlay table carries (a data frame from
+link's internal \code{.lnk_habitat_gate_overlay()}), else \code{"contain"}: a
+table passed straight from \code{loaded$user_habitat_classification} carries
+none, so pass the bundle's mode with it.}
 }
 \value{
 A data frame, one row per species and flag: \code{species}, \code{flag},
@@ -63,8 +71,12 @@ Rows that \code{user_habitat_classification} marks as known habitat keep their
 \code{spawning} / \code{rearing} (bcfishpass forces known habitat whatever the model
 says, and so does \code{\link[fresh:frs_habitat_overlay]{fresh::frs_habitat_overlay()}}); their \code{accessible} is
 still set FALSE. Pass the loaded table as \code{overlay} when the bundle applies
-the overlay. The match is the overlay's own: same \code{blue_line_key}, the
-segment's measure range inside the overlay row's.
+the overlay. The match is the overlay's own: same \code{blue_line_key}, and the
+segment matched to the overlay row's range by \code{range_mode}, the bundle's
+\code{pipeline: habitat_range_mode} (#573), as \code{\link[fresh:frs_habitat_overlay]{fresh::frs_habitat_overlay()}}
+matches it: \code{"contain"}, the segment's measure range inside the row's;
+\code{"contain_round"}, the same on measures rounded to the metre;
+\code{"overlap"}, any overlap of more than 1 cm.
 
 The settle is one-way. A segment it blanks gets its habitat back only from
 a re-model of the group: when a later recompute lifts a segment
@@ -84,7 +96,8 @@ lnk_habitat_gate(conn, aoi = "DUNC",
   table_access  = "fresh_default.streams_access",
   table_streams = "fresh_default.streams",
   species = lnk_pipeline_species(cfg, loaded, "DUNC"),
-  overlay = loaded$user_habitat_classification)
+  overlay = loaded$user_habitat_classification,
+  range_mode = cfg$pipeline$habitat_range_mode \%||\% "contain")
 }
 
 }

@@ -1,0 +1,124 @@
+[wsg_run_one] MORR statement_timeout=0
+[wsg_run_one] MORR downstream check pass in 1.4 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.1, holders 0.0, fwa_absent 0.0, probe 0.2)
+NOTICE:  schema "zz584_default_branch" already exists, skipping
+NOTICE:  relation "log" already exists, skipping
+NOTICE:  relation "log_recompute" already exists, skipping
+NOTICE:  relation "log_input" already exists, skipping
+NOTICE:  relation "log_parameters_fresh" already exists, skipping
+NOTICE:  relation "log_parameters_habitat_thresholds" already exists, skipping
+NOTICE:  relation "log_dimensions" already exists, skipping
+NOTICE:  relation "log_parameters_barrier_lifts" already exists, skipping
+NOTICE:  relation "log_parameters_barrier_rules" already exists, skipping
+NOTICE:  schema "working_morr" does not exist, skipping
+NOTICE:  schema "working_morr" does not exist, skipping
+NOTICE:  schema "working_morr" does not exist, skipping
+NOTICE:  schema "working_morr" does not exist, skipping
+NOTICE:  schema "fresh" already exists, skipping
+Override validation: working_morr.pscis_fixes vs working_morr.crossings
+  Total overrides:  1
+  Valid (matched):  1
+  Orphans:          0
+  Duplicates:       0
+Updated 1 of 1599 rows (barrier_status)
+NOTICE:  table "barriers_definite" does not exist, skipping
+NOTICE:  table "observations_link_rows" does not exist, skipping
+NOTICE:  table "observations_link" does not exist, skipping
+NOTICE:  table "observations_province" does not exist, skipping
+NOTICE:  table "observations" does not exist, skipping
+NOTICE:  table "streams_blk" does not exist, skipping
+NOTICE:  table "gradient_barriers_raw" does not exist, skipping
+NOTICE:  table "natural_barriers" does not exist, skipping
+NOTICE:  table "barrier_overrides" does not exist, skipping
+NOTICE:  table "barrier_override_evidence" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "lnk_bo_pairs" does not exist, skipping
+NOTICE:  table "barriers_bt" does not exist, skipping
+NOTICE:  table "barriers_bt_min" does not exist, skipping
+NOTICE:  table "barriers_ch" does not exist, skipping
+NOTICE:  table "barriers_ch_min" does not exist, skipping
+NOTICE:  table "barriers_cm" does not exist, skipping
+NOTICE:  table "barriers_cm_min" does not exist, skipping
+NOTICE:  table "barriers_co" does not exist, skipping
+NOTICE:  table "barriers_co_min" does not exist, skipping
+NOTICE:  table "barriers_pk" does not exist, skipping
+NOTICE:  table "barriers_pk_min" does not exist, skipping
+NOTICE:  table "barriers_sk" does not exist, skipping
+NOTICE:  table "barriers_sk_min" does not exist, skipping
+NOTICE:  table "barriers_st" does not exist, skipping
+NOTICE:  table "barriers_st_min" does not exist, skipping
+NOTICE:  table "barriers_rb" does not exist, skipping
+NOTICE:  table "barriers_rb_min" does not exist, skipping
+NOTICE:  table "gradient_barriers_minimal" does not exist, skipping
+NOTICE:  table "streams" does not exist, skipping
+NOTICE:  table "streams_habitat" does not exist, skipping
+NOTICE:  table "zz_lnk_discharge_join" does not exist, skipping
+NOTICE:  table "cabd_exclusions" does not exist, skipping
+NOTICE:  table "cabd_blkey_xref" does not exist, skipping
+NOTICE:  table "cabd_passability_status_updates" does not exist, skipping
+NOTICE:  table "cabd_additions" does not exist, skipping
+NOTICE:  table "cabd_dams_raw" does not exist, skipping
+NOTICE:  table "dams" does not exist, skipping
+NOTICE:  table "pscis_modelledcrossings_streams_xref" does not exist, skipping
+NOTICE:  table "zz_lnk_points_snap_94986" does not exist, skipping
+NOTICE:  table "pscis_stream_candidates" does not exist, skipping
+NOTICE:  table "pscis_streams_150m" does not exist, skipping
+NOTICE:  table "pscis_picked" does not exist, skipping
+NOTICE:  table "pscis" does not exist, skipping
+NOTICE:  table "crossing_assessments_link_join" does not exist, skipping
+NOTICE:  table "crossings_lookup" does not exist, skipping
+NOTICE:  table "barriers_anthropogenic" does not exist, skipping
+NOTICE:  table "barriers_pscis" does not exist, skipping
+NOTICE:  table "barriers_dams" does not exist, skipping
+NOTICE:  table "barriers_remediations" does not exist, skipping
+NOTICE:  table "observations_breaks" does not exist, skipping
+NOTICE:  table "habitat_endpoints" does not exist, skipping
+NOTICE:  table "crossings_breaks" does not exist, skipping
+NOTICE:  table "streams_breaks" does not exist, skipping
+NOTICE:  table "streams_habitat_near_river" does not exist, skipping
+NOTICE:  relation "streams_id_segment_idx" already exists, skipping
+NOTICE:  table "frs_near_river_walk" does not exist, skipping
+[wsg_stall] MORR	sampled_utc	wsg	role	pid	leader_pid	blocks_pid	state	wait_event_type	wait_event	query_start	query	load1	load5	load15	n_active
+[wsg_stall] MORR	2026-12-07T09:51:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.04	3.86	4.15	2
+[wsg_stall] MORR	2026-12-07T09:52:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	2.94	3.7	4.06	2
+[wsg_stall] MORR	2026-12-07T09:53:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	2.62	3.49	3.96	2
+[wsg_stall] MORR	2026-12-07T09:54:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.54	3.62	3.98	2
+[wsg_stall] MORR	2026-12-07T09:55:41Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.1	3.46	3.89	2
+[wsg_stall] MORR	2026-12-07T09:56:41Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.72	3.62	3.92	2
+[wsg_stall] MORR	2026-12-07T09:57:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3	3.44	3.83	2
+[wsg_stall] MORR	2026-12-07T09:58:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	2.73	3.27	3.74	2
+[wsg_stall] MORR	2026-12-07T09:59:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.29	3.34	3.73	2
+[wsg_stall] MORR	2026-12-07T10:00:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.38	3.4	3.73	2
+[wsg_stall] MORR	2026-12-07T10:01:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.3	3.34	3.69	2
+[wsg_stall] MORR	2026-12-07T10:02:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.55	3.4	3.68	2
+[wsg_stall] MORR	2026-12-07T10:03:41Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	5.32	3.9	3.84	2
+[wsg_stall] MORR	2026-12-07T10:04:41Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	4.19	3.82	3.82	2
+[wsg_stall] MORR	2026-12-07T10:05:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.5	3.7	3.77	2
+[wsg_stall] MORR	2026-12-07T10:06:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.3	3.61	3.73	2
+[wsg_stall] MORR	2026-12-07T10:07:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.79	3.65	3.73	2
+[wsg_stall] MORR	2026-12-07T10:08:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.7	3.62	3.71	2
+[wsg_stall] MORR	2026-12-07T10:09:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.65	3.56	3.68	2
+[wsg_stall] MORR	2026-12-07T10:10:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.53	3.55	3.67	2
+[wsg_stall] MORR	2026-12-07T10:11:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	4.71	3.9	3.79	2
+[wsg_stall] MORR	2026-12-07T10:12:41Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.49	3.72	3.73	2
+[wsg_stall] MORR	2026-12-07T10:13:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.1	3.57	3.67	2
+[wsg_stall] MORR	2026-12-07T10:14:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	2.61	3.33	3.57	2
+[wsg_stall] MORR	2026-12-07T10:15:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.35	3.42	3.59	2
+[wsg_stall] MORR	2026-12-07T10:16:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.07	3.33	3.54	2
+[wsg_stall] MORR	2026-12-07T10:17:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.75	3.43	3.56	2
+[wsg_stall] MORR	2026-12-07T10:18:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.21	3.36	3.52	2
+[wsg_stall] MORR	2026-12-07T10:19:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	3.09	3.31	3.49	2
+[wsg_stall] MORR	2026-12-07T10:20:41Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	2.86	3.2	3.44	2
+[wsg_stall] MORR	2026-12-07T10:21:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	2.67	3.08	3.38	2
+[wsg_stall] MORR	2026-12-07T10:22:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	2.34	2.91	3.29	2
+[wsg_stall] MORR	2026-12-07T10:23:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	4.81	3.49	3.48	2
+[wsg_stall] MORR	2026-12-07T10:24:42Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	12.12	5.6	4.25	2
+[wsg_stall] MORR	2026-12-07T10:25:43Z	MORR	leader	40977			active			2026-12-07T09:40:47Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	17.3	7.84	5.16	2

@@ -1,0 +1,13 @@
+[run] 2026-12-13T04:47:08Z before: link 5532336b72da93046a50434cc6e7c831ca7c634b, fresh 0.60.1 (6e01676727c30fe822358457bd579c5cc3010aa4)
+[run] 2026-12-13T04:57:08Z start (quiet probes 0, waited 10 min)
+[run] 2026-12-13T05:05:23Z before default BULK exit=0 (try 1)
+[digest] working working_bulk: 27 tables, 27 rows -> working_before_default_BULK.csv
+[run] 2026-12-13T05:09:45Z before default USKE exit=0 (try 1)
+[digest] working working_uske: 27 tables, 27 rows -> working_before_default_USKE.csv
+[run] 2026-12-13T05:14:32Z before bcfishpass BULK exit=0 (try 1)
+[digest] working working_bulk: 26 tables, 26 rows -> working_before_bcfishpass_BULK.csv
+[run] 2026-12-13T05:17:55Z before bcfishpass USKE exit=0 (try 1)
+[digest] working working_uske: 26 tables, 26 rows -> working_before_bcfishpass_USKE.csv
+[digest] persist zz609_before: 19 tables, 32 rows -> persist_default_before.csv
+[digest] persist zz609_bcfp_before: 16 tables, 27 rows -> persist_bcfishpass_before.csv
+[run] 2026-12-13T05:18:05Z RUN609_before_DONE

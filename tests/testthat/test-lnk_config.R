@@ -711,15 +711,11 @@ test_that("species_modelled refuses a malformed tracker", {
   expect_error(lnk_config(dir), "missing column")
 })
 
-test_that("default and default_tuned pause KO; other bundles pause nothing", {
+test_that("no shipped bundle pauses a species since kokanee's return (#516)", {
   rules_sp <- c("BT", "CH", "CM", "CO", "PK", "SK", "ST", "WCT", "KO", "RB", "GR")
-  for (b in c("default", "default_tuned")) {
-    cfg <- lnk_config(b)
-    # RB is modelled again since #501
-    expect_identical(cfg$species, setdiff(rules_sp, "KO"), info = b)
-    expect_identical(cfg$species_paused, "KO", info = b)
-  }
-  for (b in c("default_extrabreaks", "default_rearbreaks")) {
+  # KO is modelled again since #516 (RB since #501)
+  for (b in c("default", "default_tuned", "default_minimal", "default_parent",
+              "default_mad", "default_extrabreaks", "default_rearbreaks")) {
     expect_identical(lnk_config(b)$species, rules_sp, info = b)
     expect_identical(lnk_config(b)$species_paused, character(0), info = b)
   }
@@ -727,8 +723,104 @@ test_that("default and default_tuned pause KO; other bundles pause nothing", {
                    c("BT", "CH", "CM", "CO", "PK", "SK", "ST", "WCT"))
 })
 
-test_that("print shows paused species", {
-  cfg <- lnk_config("default")
+test_that("print shows paused species, and no paused line when none is", {
+  cfg <- lnk_config(local_paused_bundle(c(
+    "BT,t,,,", "CH,t,,,", "KO,f,Not sourced,2026-11-01,#432")))
   out <- paste(capture.output(print(cfg)), collapse = "\n")
   expect_match(out, "paused: +KO$|paused: +KO\n")
+  out <- paste(capture.output(print(lnk_config("default"))), collapse = "\n")
+  expect_no_match(out, "paused:")
+})
+
+# -- the known-habitat range rule and trigger (#573, #132) --------------------
+
+local_child <- function(lines, env = parent.frame()) {
+  d <- withr::local_tempdir(.local_envir = env)
+  writeLines(c("name: child", "extends: default", lines),
+             file.path(d, "config.yaml"))
+  d
+}
+
+test_that("habitat_range_mode takes fresh's three modes and refuses others", {
+  for (m in c("contain", "contain_round", "overlap")) {
+    cfg <- lnk_config(local_child(c("pipeline:",
+                                    paste0("  habitat_range_mode: ", m))))
+    expect_identical(cfg$pipeline$habitat_range_mode, m)
+    expect_identical(.lnk_range_mode(cfg), m)
+  }
+  expect_error(lnk_config(local_child(c("pipeline:",
+                                        "  habitat_range_mode: round"))),
+               "config 'child': pipeline: habitat_range_mode must be one of")
+  expect_error(lnk_config(local_child(c("pipeline:",
+                                        "  habitat_range_mode: [a, b]"))),
+               "habitat_range_mode must be one of")
+  # Absent is contain, the rule before #573.
+  expect_identical(.lnk_range_mode(lnk_config("default")), "contain")
+})
+
+test_that("a child inherits its parent's habitat_range_mode and trigger", {
+  parent <- local_child(c("pipeline:", "  habitat_range_mode: overlap",
+                          "  known_spawning_connect:",
+                          "    species: [CH, CO]", "    upstream: [CO]"))
+  child <- withr::local_tempdir()
+  writeLines(c("name: grandchild", paste0("extends: ", parent)),
+             file.path(child, "config.yaml"))
+  cfg <- lnk_config(child)
+  expect_identical(cfg$pipeline$habitat_range_mode, "overlap")
+  expect_identical(cfg$pipeline$known_spawning_connect,
+                   list(species = c("CH", "CO"), upstream = "CO"))
+  # `~` removes the parent's trigger (the shallow merge of pipeline keys).
+  off <- withr::local_tempdir()
+  writeLines(c("name: off", paste0("extends: ", parent), "pipeline:",
+               "  known_spawning_connect: ~"),
+             file.path(off, "config.yaml"))
+  expect_null(lnk_config(off)$pipeline$known_spawning_connect)
+})
+
+test_that("known_spawning_connect is checked when the manifest loads", {
+  ok <- lnk_config(local_child(c("pipeline:", "  known_spawning_connect:",
+                                 "    species: [BT, CH]")))
+  # No upstream: every trigger species takes the upstream check.
+  expect_identical(ok$pipeline$known_spawning_connect,
+                   list(species = c("BT", "CH"), upstream = NULL))
+  empty_up <- lnk_config(local_child(c("pipeline:", "  known_spawning_connect:",
+                                       "    species: [BT]", "    upstream: []")))
+  expect_identical(empty_up$pipeline$known_spawning_connect$upstream,
+                   character(0))
+  bad <- list(
+    c("  known_spawning_connect: BT", "must be a map"),
+    c("  known_spawning_connect:\n    upstream: [BT]", "needs `species:`"),
+    c("  known_spawning_connect:\n    species: [BT]\n    up: [BT]",
+      "unknown key\\(s\\): up"),
+    c("  known_spawning_connect:\n    species: []", "`species:` must be"),
+    c("  known_spawning_connect:\n    species: [bt]", "`species:` must be"),
+    c("  known_spawning_connect:\n    species: [B1]", "`species:` must be"),
+    c("  known_spawning_connect:\n    species: [BT, BT]", "`species:` must be"),
+    c("  known_spawning_connect:\n    species: [BT]\n    upstream: [CH]",
+      "`upstream:` names species not in `species:`: CH"))
+  for (b in bad) {
+    expect_error(lnk_config(local_child(c("pipeline:", b[1]))),
+                 paste0("config 'child': pipeline: known_spawning_connect .*",
+                        b[2]), info = b[1])
+  }
+})
+
+test_that("known_spawning_connect is refused without a known-habitat file", {
+  d <- local_child(c("files:", "  user_habitat_classification: ~",
+                     "pipeline:", "  known_spawning_connect:",
+                     "    species: [CH]"))
+  expect_error(lnk_config(d),
+               "known_spawning_connect needs a user_habitat_classification file")
+})
+
+test_that("the bcfishpass bundle takes bcfishpass's join and trigger lists", {
+  cfg <- lnk_config("bcfishpass")
+  expect_identical(cfg$pipeline$habitat_range_mode, "contain_round")
+  expect_identical(cfg$pipeline$known_spawning_connect,
+                   list(species = c("BT", "CH", "CO", "ST", "WCT"),
+                        upstream = "BT"))
+  # default keeps exact containment and no trigger (owner, #584).
+  def <- lnk_config("default")
+  expect_null(def$pipeline$habitat_range_mode)
+  expect_null(def$pipeline$known_spawning_connect)
 })

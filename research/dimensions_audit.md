@@ -3,7 +3,7 @@
 **Verified:** 2026-11-29 (historical record: not re-audited; checked only that its outcome is in the bundle and that its successor file holds the finding) · **Issues:** audit of 2026-04-30; follow-ups #310, #326, #364 · **Produced by:** a read of the per-species `load_habitat_linear_<sp>.sql` files in bcfishpass (2026-04-30)
 **Status:** HISTORICAL. The two mismatches it found are fixed, and its open question 4 is answered. The per-species rear-rule table, brought up to date and checked against the current bcfishpass SQL and the bundle, is in `research/bcfishpass_methodology.md`; how `default` departs is in `research/default_vs_bcfishpass.md`.
 
-**Outcome, checked 2026-11-29 against `inst/extdata/configs/bcfishpass/dimensions.csv`:** ST and CO `rear_stream_in_waterbody` are `yes` (actions 1 and 2 done). `rear_stream_order_bypass` is `yes` for BT, CH, CO, ST and WCT and `no` for CM, PK and SK (open question 4 and action 3 settled by #326). In `default`, ST and CO have `rear_stream_in_waterbody = yes` and `rear_wetland = yes`, BT has `rear_all_edges = no` and ST and WCT `rear_wetland = yes` (open questions 1 to 3 settled in the `default` bundle; the reasoning is in `research/default_vs_bcfishpass.md`). The "~50 km MORR ST under-credit" is the 2026-04-30 measurement and was not re-measured.
+**Outcome, checked 2026-11-29 against `inst/extdata/configs/bcfishpass/dimensions.csv`:** ST and CO `rear_stream_in_waterbody` are `yes` (actions 1 and 2 done). `rear_stream_order_bypass` is `yes` for BT, CH, CO, ST and WCT and `no` for CM, PK and SK (open question 4 and action 3 settled by #326). In `default`, ST and CO have `rear_stream_in_waterbody = yes` and `rear_wetland = yes`, BT has `rear_all_edges = no` and ST and WCT `rear_wetland = yes` (open questions 1 to 3 settled in the `default` bundle; the reasoning is in `research/default_vs_bcfishpass.md`). The "~50 km MORR ST under-credit" is the 2026-04-30 measurement; re-measured 2026-12-07 (#584, `data-raw/logs/known_habitat_573/`) the bundle sat 6.6 km under bcfishpass (1,169.4 against 1,176.0 km, reference `v0.7.15-59-g7bafb952`), and 0.8 km under once it passed known spawning to the connectivity step as bcfishpass does.
 
 Triggered 2026-04-30 by finding `rear_stream_in_waterbody = no` for **all** species when bcfp's per-species rear rule has different waterbody handling depending on species. Systematic per-column, per-species review.
 
@@ -36,7 +36,7 @@ No mismatches in `spawn_stream_in_waterbody` column today (all `no` correctly). 
 
 | species | column | current | should be (parity) | impact |
 |---|---|---|---|---|
-| **ST** | `rear_stream_in_waterbody` | `no` | **`yes`** | ~50 km MORR ST under-credit gap. Stream-edge segments inside waterbody polygons (waterbody_key set, edge=1000) currently dropped by link's `in_waterbody:false`; bcfp credits them. |
+| **ST** | `rear_stream_in_waterbody` | `no` | **`yes`** | ~50 km MORR ST under-credit gap (2026-04-30; 6.6 km on 2026-12-07, 0.8 km after #584). Stream-edge segments inside waterbody polygons (waterbody_key set, edge=1000) currently dropped by link's `in_waterbody:false`; bcfp credits them. |
 | **CO** | `rear_stream_in_waterbody` | `no` | **`yes`** | similar to ST; bcfp's CO rule is permissive |
 
 **No other column-level mismatches detected** in this audit pass.

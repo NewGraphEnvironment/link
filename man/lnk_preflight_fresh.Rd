@@ -29,7 +29,7 @@ long before it took \code{params_method}. Defaults to
 \item{required_internal_formals}{Named list mapping each non-exported
 \code{fresh} function link calls to its formal arguments, in order.
 Defaults to \code{.lnk_fresh_required_internal_formals()}. Order is checked
-here and not for exports because link calls three of the four
+here and not for exports because link calls each of the three
 internals positionally, so a reordered signature would bind its
 arguments to the wrong formals without an error, and because fresh
 promises nothing about an internal's arguments between releases. The

@@ -97,3 +97,67 @@ test_that("lnk_pipeline_connect: an explicit thresholds_csv wins over the bundle
     capture_th_csv_connect(cfg, thresholds_csv = explicit_csv),
     explicit_csv)
 })
+
+# -- the exported connectivity step and known spawning (#132) -----------------
+
+# Connect with fresh mocked; returns the arguments frs_habitat_connect got.
+connect_args <- function(cfg, loaded = list(
+                           parameters_fresh = data.frame(
+                             species_code = c("BT", "CH", "CO", "ST", "WCT"),
+                             cluster_rearing = TRUE))) {
+  got <- NULL
+  local_mocked_bindings(
+    frs_params = function(...) list(),
+    frs_habitat_connect = function(...) {
+      got <<- list(...)
+      invisible(NULL)
+    },
+    .package = "fresh"
+  )
+  lnk_pipeline_connect("mock", aoi = "BULK", cfg = cfg, loaded = loaded,
+                       schema = "w_bulk", species = "CH")
+  got
+}
+
+test_that("without the trigger, connect passes no known table", {
+  got <- connect_args(lnk_config("default"))
+  expect_null(got$known)
+  expect_null(got$known_species)
+  expect_null(got$known_upstream)
+  expect_identical(got$range_mode, "contain")
+  expect_identical(got$table, "w_bulk.streams")
+  expect_identical(got$habitat, "w_bulk.streams_habitat")
+  skip_if_not_installed("fresh")
+  expect_true(all(setdiff(names(got), "") %in%
+                    names(formals(fresh::frs_habitat_connect))))
+})
+
+# A bundle with the trigger and a range rule, as the bcfishpass bundle sets.
+cfg_trigger <- function() {
+  cfg <- lnk_config("bcfishpass")
+  cfg$pipeline$habitat_range_mode <- "contain_round"
+  cfg$pipeline$known_spawning_connect <-
+    list(species = c("BT", "CH", "CO", "ST", "WCT"), upstream = "BT")
+  cfg
+}
+
+test_that("a bundle with the trigger hands connect its known spawning and lists", {
+  got <- connect_args(cfg_trigger())
+  expect_identical(got$known, "w_bulk.user_habitat_classification")
+  expect_identical(got$known_col, "spawning")
+  expect_identical(got$known_species, c("BT", "CH", "CO", "ST", "WCT"))
+  expect_identical(got$known_upstream, "BT")
+  expect_identical(got$range_mode, "contain_round")
+  skip_if_not_installed("fresh")
+  expect_true(all(setdiff(names(got), "") %in%
+                    names(formals(fresh::frs_habitat_connect))))
+})
+
+test_that("a trigger species with no rearing cluster is refused", {
+  # fresh would drop it without a word.
+  pf <- data.frame(species_code = c("BT", "CH", "CO", "ST", "WCT"),
+                   cluster_rearing = c(TRUE, TRUE, FALSE, TRUE, NA))
+  expect_error(connect_args(cfg_trigger(),
+                            loaded = list(parameters_fresh = pf)),
+               "lists CO, WCT, with no cluster_rearing")
+})

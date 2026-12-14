@@ -1,0 +1,10 @@
+# link#584 measurement arm: default's exact containment with the known-spawning
+# trigger on, as the bcfishpass bundle lists it (predicted to change nothing:
+# default applies the overlay before connect).
+name: default_trigger
+extends: ../../../../../inst/extdata/configs/default
+pipeline:
+  schema: zz584_default_arm
+  known_spawning_connect:
+    species: [BT, CH, CO, ST, WCT]
+    upstream: [BT]

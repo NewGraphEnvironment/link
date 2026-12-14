@@ -1,0 +1,18 @@
+bt differing: 13 on a re-cut line: 8 | main->ship TRUE: 0 FALSE: 13 
+  line 356462323 differ 3 recut main 0 ship 0 rear km recut main 0 ship 0 
+  line 356462521 differ 1 recut main 0 ship 0 rear km recut main 0 ship 0 
+  line 356507720 differ 1 recut main 1 ship 2 rear km recut main 0.248 ship 0 
+  line 356534461 differ 1 recut main 1 ship 2 rear km recut main 0.035 ship 0 
+  line 356541239 differ 3 recut main 1 ship 2 rear km recut main 0.271 ship 0.189 
+  line 356542002 differ 1 recut main 0 ship 0 rear km recut main 0 ship 0 
+  line 356550663 differ 1 recut main 1 ship 2 rear km recut main 1.3 ship 0.559 
+  line 356550946 differ 1 recut main 1 ship 2 rear km recut main 0.086 ship 0 
+  line 356566570 differ 1 recut main 1 ship 2 rear km recut main 0.571 ship 0.489 
+wct differing: 4 on a re-cut line: 3 | main->ship TRUE: 3 FALSE: 1 
+  line 356460074 differ 1 recut main 0 ship 0 rear km recut main 0 ship 0 
+  line 356477525 differ 1 recut main 1 ship 2 rear km recut main 0 ship 0.009 
+  line 356564456 differ 2 recut main 1 ship 2 rear km recut main 0 ship 0.082 
+356462323 300.625474.330225.665626.420354 parent or child recut lines: 1 
+356462521 300.625474.330225.665626.420354.287688 parent or child recut lines: 0 
+356542002 300.625474.330225.307768.866347 parent or child recut lines: 1 
+356460074 300.625474.365118.634738.317840.201582.113776.458939.384490 parent or child recut lines: 1 

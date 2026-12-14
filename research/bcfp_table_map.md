@@ -34,7 +34,7 @@ link and bcfishpass read the same files; link redistributes them under its bundl
 | `wsg_species_presence.csv` | which species exist per group | read at model selection | `lnk_presence()` (salmon and char groups expand) |
 | `cabd_exclusions`, `cabd_blkey_xref`, `cabd_passability_status_updates`, `cabd_additions` | CABD dam edits | `load_dams.sql` | `lnk_pipeline_prepare()` mirrors it |
 
-`user_crossings_misc.csv` is staged but `.lnk_crossings_union()` has no branch for it, so it never reaches `<schema>.crossings`.
+`user_crossings_misc.csv` is declared and loaded, but no table reads it: `.lnk_crossings_union()` has no branch for it, so it never reaches `<schema>.crossings` (link#604 removed the load's staging of it).
 
 ## bcfishpass's crossings build
 

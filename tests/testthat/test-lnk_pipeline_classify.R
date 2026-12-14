@@ -303,3 +303,40 @@ test_that("width_known_below_min with no width or gradient minimum errors", {
       rear_ranges = list(channel_width = c(1.5, 9999))),
     "no rearing gradient_max is set")
 })
+
+# -- the overlay's range rule (#573) ------------------------------------------
+
+overlay_args <- function(cfg) {
+  local_mocked_bindings(
+    .lnk_pipeline_classify_build_breaks = function(...) invisible(NULL),
+    .lnk_db_execute = function(...) invisible(NULL)
+  )
+  got <- NULL
+  local_mocked_bindings(
+    frs_params = function(...) list(),
+    frs_habitat_classify = function(...) invisible(NULL),
+    frs_habitat_overlay = function(...) {
+      got <<- list(...)
+      invisible(NULL)
+    },
+    .package = "fresh"
+  )
+  csv <- withr::local_tempfile(fileext = ".csv")
+  writeLines(c("watershed_group_code,model", "BULK,cw"), csv)
+  lnk_pipeline_classify("mock", aoi = "BULK", cfg = cfg,
+                        loaded = list(user_habitat_classification =
+                                        data.frame(species_code = "CH")),
+                        schema = "w_bulk", species = "CH", method_csv = csv)
+  got
+}
+
+test_that("the overlay reads the bundle's range rule, contain when absent", {
+  got <- overlay_args(lnk_config("default"))
+  expect_identical(got$range_mode, "contain")
+  cfg <- lnk_config("default")
+  cfg$pipeline$habitat_range_mode <- "overlap"
+  expect_identical(overlay_args(cfg)$range_mode, "overlap")
+  skip_if_not_installed("fresh")
+  expect_true(all(setdiff(names(got), "") %in%
+                    names(formals(fresh::frs_habitat_overlay))))
+})
