@@ -204,6 +204,9 @@
 - [`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md)
   : Build a config's habitat tiles from a published export
 
+- [`lnk_tiles_diff_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_diff_build.md)
+  : Build habitat change tiles: one config against another
+
 - [`lnk_vocabulary_read()`](https://newgraphenvironment.github.io/link/reference/lnk_vocabulary_read.md)
   : Read link's output vocabulary
 

@@ -2201,6 +2201,38 @@ edit moves to a new version.
   for `habitat/`, so deleting it means deleting every object version.
   BULK and MORR: 2.8 min to build, 20.1 MB, 0.2 min to publish
   (`data-raw/logs/tiles_trial_566/`).
+- **Change tiles: one config against another (#593).**
+  `lnk_tiles_diff_build(from, to)` writes one PMTiles file per pair at
+  `tiles/diff/v1/<to>~<from>.pmtiles`, layer `habitat_change`, so a map
+  shows what a second config changes with one style rule rather than a
+  join of two tile sources, which a browser map cannot make. Every
+  segment is a feature, so the two configs must hold the same segments:
+  per species modelled in its group under both, `<sp>_spawning` and
+  `<sp>_rearing` are 1 (gained under `to`), -1 (lost) or 0, and
+  `n_gained` / `n_lost` count its cells, so `n_gained + n_lost > 0`
+  draws what changed. Both configs’ parts load into one scratch table
+  (md5-checked, as for the tiles) and are joined on the segment key, so
+  the two must cut the same network: the builder refuses a segment under
+  one config only, segment columns that differ, a species modelled in a
+  group under one config only, access that differs, or no access to
+  compare (a tree exported before \#423): a change in a flag would then
+  be a change in the network, not in the habitat rules. Two builds pass
+  when they share the `cut` and `acc` tokens and were made at one commit
+  from the same inputs for the same groups (the tokens do not name data
+  vintage). The causes are part of the fingerprint, so dropping one is a
+  new contract version. Its own contract
+  (`inst/extdata/tiles_habitat_diff_v1.yaml`) and fingerprint
+  (`.lnk_tiles_diff_fingerprints`), the same rules as the tiles’. The
+  manifest lists them in `tiles_diff[]` (the tiles’ fields with `from`,
+  `to`, and `segments_changed`; sources are both configs’ parts); BUILD
+  makes them with `--tiles-diff=<to>~<from>` after `--tiles`; an export
+  naming either config drops them, file too, and carries them forward
+  otherwise; PUBLISH puts, versions, reads back and refuses to drop or
+  redefine them as it does tiles (`.lnk_manifest_tiles_diff_lost()`; a
+  later contract version’s key even past `LNK_PUBLISH_REPLACE=1`), and a
+  dirty build or stale sources are refusals.
+  [`lnk_catalog()`](https://newgraphenvironment.github.io/link/reference/lnk_catalog.md)
+  returns them as `tiles_diff`.
 
 **Not yet:** public read (#548, an infrastructure change after the
 account’s budget and anomaly alerts; it will grant `s3:GetObjectVersion`
