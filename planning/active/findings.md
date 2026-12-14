@@ -65,7 +65,7 @@ Run `20261207_002646-6bd601b4` (m4, link 0.107.1 `a3e0b879`): KISP, KLUM and LSK
 30 min statement bound in fresh's near-river walk (`CREATE TEMP TABLE pg_temp.frs_near_river_walk`),
 #487's stall shape: LSKE and KLUM while another session's build loaded the same database; KISP's
 statement began under that load, and its samples read no other active session for its last 20 min. Stall samples:
-`data-raw/logs/study_area_run/20261207_002646_stall_{KISP,KLUM,LSKE}.tsv` in the build worktree.
+`data-raw/logs/tiles_tuned_593/stall/20261207_002646_stall_{KISP,KLUM,LSKE}.tsv`.
 The other ten groups finished. Recovery: re-model the three under the run_uid with a longer bound,
 then `--recompute-only` over all 13 groups. Belongs in the evidence README, and as a stall
 instance in #487's body.

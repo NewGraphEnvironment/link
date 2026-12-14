@@ -77,7 +77,8 @@ was `a3e0b879` unchanged. PUBLISH refused it; the owner published past the refus
   computed from the two schemas.
 - `publish.log`: `LNK_PUBLISH=1 habitat_publish.R --root=<root> --target=s3://fresh-bc/habitat-trial/fwa/v1`.
 - `stall/`: the driver's stall samples for KISP, KLUM and LSKE, taken about once a minute
-  once each statement had run 10 minutes (`n_active`: other active sessions at the reading).
+  once each statement had run 10 minutes (columns as RUNBOOK §8d, "A stalled statement leaves
+  samples", describes them).
 - `readback.txt`: the published manifest's md5s and version ids against the downloaded
   files, a presigned range read (206) and an unsigned one (403) per key.
 
