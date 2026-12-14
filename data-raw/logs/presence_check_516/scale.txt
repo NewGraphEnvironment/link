@@ -1,0 +1,4 @@
+KO present after this move: 129 groups
+KO's 0.15 gradient alone (no other present modelled species at 0.15): 21 groups: BRID, BULL, CANO, CLRH, COLR, DUNC, GRNL, KETL, KHOR, KOTL, LARL, LEUT, LNRS, MURT, REVL, SIML, SLOC, SMAR, UARL, UEUT, UNRS
+groups with a KO record on a line: 129; lines with a KO record: 1310
+lines whose KO top lies more than 1 m from every other present modelled species' top: 660, in 108 groups

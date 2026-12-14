@@ -121,10 +121,13 @@ test_that("lnk_pipeline_species works against the bundled bcfishpass config", {
 test_that("paused species are left out unless paused = TRUE (#432)", {
   cfg <- lnk_config("default")
   loaded <- lnk_load_overrides(cfg)
-  # MURT's only rules species present is RB, modelled again since #501.
-  expect_identical(lnk_pipeline_species(cfg, loaded, "MURT"), "RB")
-  expect_identical(lnk_pipeline_species(cfg, loaded, "MURT", paused = TRUE), "RB")
-  # KOTL holds KO, which default pauses, and RB, which it models.
+  # default models KO again since #516: KOTL holds KO and RB.
+  expect_true(all(c("KO", "RB") %in% lnk_pipeline_species(cfg, loaded, "KOTL")))
+  expect_identical(lnk_pipeline_species(cfg, loaded, "KOTL"),
+                   lnk_pipeline_species(cfg, loaded, "KOTL", paused = TRUE))
+  # Paused by hand, KO is left out unless paused = TRUE.
+  cfg$species <- setdiff(cfg$species, "KO")
+  cfg$species_paused <- "KO"
   expect_false("KO" %in% lnk_pipeline_species(cfg, loaded, "KOTL"))
   expect_true("RB" %in% lnk_pipeline_species(cfg, loaded, "KOTL"))
   expect_true(all(c("KO", "RB") %in%

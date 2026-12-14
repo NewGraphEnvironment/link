@@ -17,6 +17,17 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-13) — kokanee modelled in `default` again; eleven salmon and steelhead cells from the literature (#553)
+
+**Backlog move 29 (#553) lands batches 38 and 49: #516 and #590.** `default`'s KO column is sourced by the knowledge repository's kokanee rule (owner, plan gate 2026-12-12): present where a counting `KO` record lies in a lake not on DFO's known sockeye lake list, or above an O. nerka barrier with a lake above it; `KO` records only, introduced kokanee counted. 126 groups added, KOTL, NATR, PARS kept, CARP removed, eleven with records kept absent: KO in 129 groups, `species_modelled.csv` pauses nothing, no tracker row pending. #590: KUSR CH added (McPhail and Carveth's *Field Key*: chinook spawn in Bennett Lake's tributaries), ten kept absent, the lower Liard chum on the owner's word. `acc-v10` (`next`) for the five `default`-family bundles, `acc-v9` retired (`next`); checksums by hand. Mechanics: RUNBOOK §7 ("The record rule", "Pausing a species"). Write-up: `research/kokanee_presence.md`. Evidence: `data-raw/logs/presence_check_516/`, `data-raw/logs/presence_literature_590/`, `data-raw/logs/kokanee_return_516/`.
+
+**Owed:** the merging session fills `next` at the release; the pre-run gate before the next provincial run (`inst/extdata/` changed), whose re-model moves every `default`-family group to `acc-v10` (`default_minimal` before `default_parent`), then `streams_parent` rebuilt; McPhail (2007) read against the eleven #590 calls (all provisional); tell the knowledge repository its kokanee rule is in `default` (drafted in the PR body, on the owner's word).
+
+**Facts not worth re-deriving:**
+- **The 2026-12-12 measures are byte-identical to 2026-12-04's** (`presence_check_542/`), and `kokanee_rule.R` reproduces every count knowledge published from the 0.89.0 measures it read, so no call moved.
+- **KO moves other species' rearing only where its cuts split a line:** KOTL BT 5.0 km and WCT 1.4 km on identical segments, each on or joining a split line; KOTL's build took about 25 min against 5 on main, cause not measured.
+- **KUSR holds grayling, so it was in the run before its chinook cell;** CH's 0.15 gradient sits where GR's already cut.
+
 ## Status (2026-12-12) — the load stages crossing overrides only; a temp-table test scoped to its session (#609)
 
 **Backlog move 39 (#609) lands batches 52 and 53: #604 and #605.** `lnk_pipeline_load()` writes `crossing_fixes`, `pscis_fixes` and the field assessments, and no `<schema>.crossings`: it had read fresh's `crossings.csv` into a table the crossings step dropped. `user_crossings_misc` reaches no table; the union's missing misc branch is #611. No output moves (165 table comparisons equal: 163 digests, and `pscis_fixes` absent on both sides for USKE under each bundle; `data-raw/logs/crossings_csv_604/`), and no token does: no vocabulary row or spec input changed.
