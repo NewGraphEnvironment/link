@@ -163,7 +163,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Validation
 
-- [x] Tests pass (no code changes: `planning/backlog.md` only)
+- [x] No test run: no code changed (`planning/` files only)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
