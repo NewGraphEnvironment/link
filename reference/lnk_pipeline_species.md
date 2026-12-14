@@ -105,13 +105,14 @@ loaded <- lnk_load_overrides(cfg)
 lnk_pipeline_species(cfg, loaded, "BULK")
 #> [1] "BT" "CH" "CO" "PK" "SK" "ST"
 
-# default pauses KO: KOTL's kokanee is left out unless paused = TRUE
+# A paused species is left out unless paused = TRUE. default pauses none,
+# so pause KO here by hand: KOTL's kokanee drops out of the first call.
 cfg <- lnk_config("default")
 loaded <- lnk_load_overrides(cfg)
+cfg$species <- setdiff(cfg$species, "KO")
+cfg$species_paused <- "KO"
 lnk_pipeline_species(cfg, loaded, "KOTL")
 #> [1] "BT"  "WCT" "RB" 
 lnk_pipeline_species(cfg, loaded, "KOTL", paused = TRUE)
 #> [1] "BT"  "WCT" "RB"  "KO" 
-lnk_pipeline_species(cfg, loaded, "ADMS")
-#> [1] "BT" "CH" "CO" "PK" "SK" "RB"
 ```

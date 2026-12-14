@@ -1,5 +1,51 @@
 # Changelog
 
+## link (development version)
+
+- **Kokanee are modelled in `default` again, and eleven salmon and
+  steelhead presence cells are settled from the literature**
+  ([\#516](https://github.com/NewGraphEnvironment/link/issues/516),
+  [\#590](https://github.com/NewGraphEnvironment/link/issues/590);
+  backlog move 29,
+  [\#553](https://github.com/NewGraphEnvironment/link/issues/553)).
+  - **Kokanee’s presence column is sourced by a rule.** The knowledge
+    repository’s review of telling kokanee from sockeye records offers
+    one, which the owner adopted: a group is present where a counting
+    `KO` record lies in a lake not on DFO’s list of known sockeye lakes,
+    or above a barrier that blocks O. nerka with a lake above it. `KO`
+    records only, introduced kokanee counted.
+    `data-raw/logs/presence_check_516/kokanee_rule.R` first reproduces
+    every count the review published, then calls 126 groups present;
+    KOTL, NATR and PARS (test values) meet it and stay; CARP (a test
+    value with no record) is removed; eleven groups with records stay
+    absent (every lake record in a known sockeye lake, or none in a lake
+    or above such a barrier). KO is present in 129 groups, all 138
+    pending tracker rows are decided, and `species_modelled.csv` pauses
+    nothing.
+  - **Eleven cells read against the literature**
+    (`data-raw/logs/presence_literature_590/`): chinook are added in
+    KUSR, where McPhail and Carveth’s *Field Key* (1993) has them
+    spawning in Bennett Lake’s tributaries; the other ten stay absent,
+    among them the lower Liard chum, where the key names only “a
+    sporadic run” (owner). McPhail (2007) is not held, so every call is
+    provisional.
+  - **`acc-v10` replaces `acc-v9`** for `default`, `default_tuned`,
+    `default_minimal`, `default_parent` and `default_mad`; their `cut`,
+    `grad` and `flow` tokens do not move, nor do any other bundle’s.
+    `config_hash` moves for the `default` family.
+  - **Measured on three groups built from main and from this release**
+    (`data-raw/logs/kokanee_return_516/`): on segments identical in
+    both, only KO moves in BRID (546.2 km accessible) and only chinook
+    in KUSR (1,337.8 km accessible, segments unchanged); in KOTL (KO
+    1,997.9 km) BT rearing also moves on 13 identical segments (5.0 km)
+    and WCT rearing on 4 (1.4 km), each on or joining a line KO’s new
+    cuts split. Province-wide, KO’s gradient barriers are new cuts in 21
+    groups, and its top record on 660 lines in 108 groups lies more than
+    1 m from every other modelled species’ top
+    (`presence_check_516/scale.txt`).
+  - Write-ups: `research/kokanee_presence.md` (new) and
+    `research/species_presence.md`; RUNBOOK §7.
+
 ## link 0.108.2
 
 - **The load stages the crossing overrides and builds no crossings
