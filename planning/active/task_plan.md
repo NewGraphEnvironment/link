@@ -142,8 +142,8 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Step 7: file move 40's umbrella with the body scanned in Phase 2; write its number in place of `#99999`
   in the Moves row, the Order row and batch 54's carry line; run the tick check, `lanes` and the model check
   (no closures to comment on)
-- [x] Edit #502's body (move 17's umbrella) with `planning/active/issue_body_edits.py` (drafted after round 4,
-  reviewed in round 5): the 2026-12-13 pass adds move 40, and through it moves 37 and 38,
+- [x] Edit #502's body (move 17's umbrella) with `planning/active/issue_body_edits.py` (drafted after round 4;
+  published 2026-12-14 02:59Z, before round 5 ran, which then found all three consistent with the file): the 2026-12-13 pass adds move 40, and through it moves 37 and 38,
   so move 38 lands before the runs (it said "where it can, and is not a wait"); edit #608's body the same way
   (its "where it can" twice); and #537's (move 25's umbrella), which gains a wait on move 40; found by code-check
   round 3 and the second enumeration

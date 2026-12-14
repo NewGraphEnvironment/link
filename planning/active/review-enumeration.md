@@ -47,3 +47,19 @@ section of `task_plan.md`, `findings.md` and `progress.md`.
   top covers decisions and report. `findings.md`: a superseding note under "What the read measured".
   `progress.md`: the build's entry added. Hold.
 - #615 and #616 (filed after the go): named in the Verified block as left for the next pass, as step 5 says.
+
+## Third enumeration, after round 5
+
+Round 4 found the outward text not yet drafted; round 5 read every artifact this pass published. **Set, by
+construction:** every outward artifact the pass produced: `planning/backlog.md` (as pushed, c69ede53), #617's body
+as filed, the bodies of #502, #537 and #608 as edited, and the PR body still to come (it names `Closes #612` and
+#615 and #616 as left for the next pass, per Phase 4's box).
+
+- #617: batch 54's prose and Touches byte-equal to the file (script). Holds.
+- #608: batch 51's prose byte-equal to the file; both "where it can" phrases replaced. Holds.
+- #502 and #537: agree with Moves rows 17 and 25 and batches 25 and 34. Holds.
+- The file: `free`/`next` name #601, `prwaits` empty, five `lanes` clashes each answered, `unplaced` on the live
+  31 open issues prints only #615 and #616 (left by design). Holds.
+- The planning record: round 5's two findings (the progress entry, the timing of the body edits) fixed here.
+
+Nothing in the set sits above its source.

@@ -20,6 +20,13 @@
   fixed with an enumeration of the added lines in f88abd29), round 3 (8: the enumeration was bounded to the diff,
   and missed unchanged lines, issue bodies and the plan files).
 - #615 and #616 were filed by move 29's build after the go: left for the next pass.
+- Round 4 (2 findings, both plan gaps: the body edits undrafted, #615 and #616 missing from step 8 and the PR
+  body), fixed in 986d811a with `issue_body_edits.py`.
+- Phase 3 (2026-12-14 UTC): filed move 40's umbrella as #617 (02:58Z) and wrote it into the file; tick, `lanes` and
+  model checks clean; edited the bodies of #502, #537 and #608 (02:59Z, read back equal), before round 5 had
+  reviewed them; step 8: no PR waits, the pass committed (c69ede53) and pushed; `next` names #601.
+- Round 5 (2 findings, both in the planning record), fixed with the third enumeration's close; the verdict ends
+  the loop on the enumeration.
 
 ### Resume
 
