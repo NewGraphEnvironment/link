@@ -1,0 +1,5 @@
+step	config	wsg	start_utc	end_utc	exit	load_start	load_end
+after	default	BULK	2026-12-13T05:24:06Z	2026-12-13T05:31:46Z	0	3.30	5.62
+after	default	USKE	2026-12-13T05:31:48Z	2026-12-13T05:35:52Z	0	5.41	2.66
+after	bcfishpass	BULK	2026-12-13T05:35:54Z	2026-12-13T05:40:15Z	0	2.66	3.65
+after	bcfishpass	USKE	2026-12-13T05:40:17Z	2026-12-13T05:44:05Z	0	4.00	3.16

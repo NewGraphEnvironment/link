@@ -1,0 +1,13 @@
+"config","wsg","file","rows"
+"default","BULK","user_modelled_crossing_fixes",524
+"default","BULK","user_pscis_barrier_status",589
+"default","BULK","user_crossings_misc",0
+"default","USKE","user_modelled_crossing_fixes",85
+"default","USKE","user_pscis_barrier_status",0
+"default","USKE","user_crossings_misc",14
+"bcfishpass","BULK","user_modelled_crossing_fixes",524
+"bcfishpass","BULK","user_pscis_barrier_status",589
+"bcfishpass","BULK","user_crossings_misc",0
+"bcfishpass","USKE","user_modelled_crossing_fixes",85
+"bcfishpass","USKE","user_pscis_barrier_status",0
+"bcfishpass","USKE","user_crossings_misc",14

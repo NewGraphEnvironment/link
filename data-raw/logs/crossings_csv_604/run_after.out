@@ -1,0 +1,14 @@
+[run] 2026-12-13T05:18:05Z after: link 4feb480a648b5ba3ddbddae59aafb18f0207c168, fresh 0.60.1 (6e01676727c30fe822358457bd579c5cc3010aa4)
+[run] 2026-12-13T05:24:06Z start (quiet probes 3, waited 6 min)
+[run] 2026-12-13T05:31:46Z after default BULK exit=0 (try 1)
+[digest] working working_bulk: 27 tables, 27 rows -> working_after_default_BULK.csv
+NOTICE:  schema "zz609_mut_working" does not exist, skipping
+[run] 2026-12-13T05:35:52Z after default USKE exit=0 (try 1)
+[digest] working working_uske: 27 tables, 27 rows -> working_after_default_USKE.csv
+[run] 2026-12-13T05:40:15Z after bcfishpass BULK exit=0 (try 1)
+[digest] working working_bulk: 26 tables, 26 rows -> working_after_bcfishpass_BULK.csv
+[run] 2026-12-13T05:44:05Z after bcfishpass USKE exit=0 (try 1)
+[digest] working working_uske: 26 tables, 26 rows -> working_after_bcfishpass_USKE.csv
+[digest] persist zz609_after: 19 tables, 32 rows -> persist_default_after.csv
+[digest] persist zz609_bcfp_after: 16 tables, 27 rows -> persist_bcfishpass_after.csv
+[run] 2026-12-13T05:44:13Z RUN609_after_DONE

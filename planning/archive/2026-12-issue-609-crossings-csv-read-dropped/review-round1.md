@@ -1,0 +1,16 @@
+## Checklist read
+
+- code-check-python.md: in full.
+- code-check.md: the prose of every H3 under `## Mechanisms` (table rows skipped), and `Do not edit files a long test run is reading`; the other H3s under `Rules that stand alone`, `Security` and `Spreadsheets and PDFs` not read.
+- code-check-r.md (by heading): `A skip_if_not() skips only its own test_that() block`; `A function(...) mock hides arguments the real callee no longer accepts`; `Under R CMD check, tests run from a temp dir against the INSTALLED package`; `Tests that silently do not run`; `A data-raw/ script must load the source tree`; `read.delim() quotes by default`; `sort() and order() collate by LC_COLLATE`; `load_all() refuses an installed dependency below the Imports: floor`; `testthat counts an uncaught error under error`; `A database driver's value is not a base R type`; `An information_schema lookup by the literal table name`; `Postgres row order is never fixed`; `Rscript reads a script as it runs` (several of these only in part). The rest not read.
+- code-check-shell.md (by heading): `A destructive setup and its undo`; `A second trap`; `exit inside a loop condition`; `A failed cd`; `a && b || c`; `Put cleanup on the EXIT trap`; `psql does not interpolate`; `grep -c prints the count`; `mktemp template`; `BSD vs GNU sed/grep`; `stat and date are GNU`; `A verification command can be shadowed`; `Over Tailscale SSH`; `pipefail fails cmd | head`; `A variable in a sed replacement` (several of these only in part). The rest not read.
+- code-check-spatial.md (by heading): none; the diff uses no terra, sf, bcdata or GDAL, so no section was read.
+
+index, diff and changed files read from file (the long markdown in the changed files was read around the diff's hunks and by grep, not end to end).
+
+## Findings
+
+- **[severity: fragile]** data-raw/logs/crossings_csv_604/run.sh:48-52 (with 57-65, 67-95) — The `working_<wsg>` ownership guard runs once for all four builds, before the quiet wait of up to 20 minutes. `run()` does not check again. Another session on the same database that creates `working_bulk` or `working_uske` during the wait or during an earlier build loses it: `wsg_run_one.R` goes through `lnk_pipeline_setup(overwrite = TRUE)`, and lines 91 and 94 then `DROP SCHEMA ... CASCADE`. The other direction also holds: `digest.R working` could digest a schema the other session is rewriting. The script's header says it refuses to touch a working schema this run did not make, and it only does so for schemas present at launch. The fix is to repeat the `pg_namespace` check inside `run()` before each build attempt, and to return failure without dropping anything. The script is running now, so do not edit it until that run ends; meanwhile confirm no other session builds BULK or USKE.
+  - **Rule:** code-check.md "A proxy is not the property" ; code-check.md "A guard that fails toward pass"
+
+No other issues found. Checked and holding: nothing reads `<schema>.crossings` between the load and `.lnk_crossings_union()`; `.lnk_pipeline_break_crossings()` is called unconditionally, so the NEWS statement that a run skipping the crossings step fails at the break holds for every `break_order`; `crossing_fixes` and `pscis_fixes` are staged with the same columns the union and `.lnk_crossings_apply_overrides()` read.

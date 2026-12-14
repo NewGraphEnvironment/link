@@ -111,7 +111,8 @@ token for is refused before anything is written, and the tokens go in the
 run's \verb{<persist_schema>.log} row.
 \enumerate{
 \item \code{\link[=lnk_pipeline_setup]{lnk_pipeline_setup()}} — create per-WSG working schema.
-\item \code{\link[=lnk_pipeline_load]{lnk_pipeline_load()}} — crossings + modelled fixes + PSCIS status.
+\item \code{\link[=lnk_pipeline_load]{lnk_pipeline_load()}} — stages the modelled crossing fixes, PSCIS
+status overrides and field assessments.
 \item \code{\link[=lnk_pipeline_prepare]{lnk_pipeline_prepare()}} — falls, definite + control, habitat
 confirms, gradient barriers, natural barriers, barrier overrides,
 per-model minimal reduction, base segments. Passes \code{conn} as

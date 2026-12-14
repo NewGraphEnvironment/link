@@ -179,7 +179,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 36 | #600 | 47, 48: two `data-raw/` scripts made safe to re-run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/607 | K | — | sonnet |
 | - [ ] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | open | E | 29, 34 | opus |
 | - [ ] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | open | E | 29, 37 | opus |
-| - [ ] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | open | L | — | sonnet |
+| - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -995,7 +995,7 @@ build measures on the pin in force and says so. It waits on moves 29 and 37, whi
 
 ### 52. The crossings CSV read dropped
 
-- [ ] Carried by move 39, #609
+- [x] Carried by move 39, #609 (merged in https://github.com/NewGraphEnvironment/link/pull/614)
 
 **Touches:** `R/lnk_pipeline_load.R`, `R/lnk_crossings_apply_overrides.R`, `R/lnk_pipeline_run.R`, `R/lnk_pipeline_break.R`, `R/lnk_pipeline_classify.R`, `R/lnk_pipeline_connect.R`, `man/lnk_pipeline_load.Rd`, `man/lnk_pipeline_run.Rd`, `man/lnk_pipeline_break.Rd`, `man/lnk_pipeline_classify.Rd`, `man/lnk_pipeline_connect.Rd`, `tests/testthat/test-lnk_pipeline_load.R`, `data-raw/pretest_inputs.csv`, `data-raw/exp_gradient_extra_breaks.R`, `research/bcfp_table_map.md`, a new `data-raw/logs/crossings_csv_604/`
 
@@ -1018,7 +1018,7 @@ the pre-run gate runs again before move 17, which waits on this move.
 
 ### 53. A temp-table test scoped to its session
 
-- [ ] Carried by move 39, #609
+- [x] Carried by move 39, #609 (merged in https://github.com/NewGraphEnvironment/link/pull/614)
 
 **Touches:** `tests/testthat/test-lnk_wsg_deps.R`
 

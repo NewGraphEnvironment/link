@@ -44,9 +44,9 @@
 #'
 #' @param conn A DBI connection.
 #' @param aoi Watershed group code (e.g. `"ADMS"`).
-#' @param schema Working schema name (must exist + have
-#'   `<schema>.pscis_modelledcrossings_streams_xref` staged by
-#'   `lnk_pipeline_load()` for Step 5).
+#' @param schema Working schema name (must exist). For Step 5 it receives
+#'   `<schema>.pscis_modelledcrossings_streams_xref`, staged here from
+#'   `loaded`.
 #' @param pscis_table Source PSCIS table. Default
 #'   `"whse_fish.pscis_assessment_svw"`.
 #' @param modelled_table Source modelled crossings table. Default
@@ -81,9 +81,9 @@
   )
 
   # Stage pscis_modelledcrossings_streams_xref from `loaded` into the
-  # working schema if available. lnk_pipeline_load doesn't currently
-  # stage this CSV (only pscis_fixes, crossing_fixes, etc.); we own
-  # the staging here so Step 5 has the table to UPDATE from.
+  # working schema if available. lnk_pipeline_load doesn't stage this CSV
+  # (only pscis_fixes, crossing_fixes, etc.); we own the staging here so
+  # Step 5 has the table to UPDATE from.
   if (!is.null(loaded) && !is.null(loaded$pscis_modelledcrossings_streams_xref)) {
     xref_df <- loaded$pscis_modelledcrossings_streams_xref
     .lnk_db_execute(conn, sprintf(

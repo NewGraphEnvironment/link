@@ -34,7 +34,7 @@ conn_ref <- if (nzchar(tunnel_pass)) {
     user = Sys.getenv("PG_USER_SHARE", "newgraph"),
     password = tunnel_pass)
 } else {
-  message("PG_PASS_SHARE not set — running without dams pull from bcfp tunnel")
+  message("PG_PASS_SHARE not set — reading dams from the local cabd.dams")
   NULL
 }
 if (!is.null(conn_ref)) {
@@ -69,8 +69,13 @@ DBI::dbExecute(conn, sprintf(
 link::lnk_pipeline_setup(conn, schema, overwrite = TRUE)
 link::lnk_pipeline_load(conn, aoi = WSG, cfg = cfg, loaded = loaded,
                         schema = schema)
+# The crossings step needs <schema>.dams, which prepare writes only when it
+# has a connection to read cabd.dams from.
 link::lnk_pipeline_prepare(conn, aoi = WSG, cfg = cfg, loaded = loaded,
-                           schema = schema, conn_tunnel = conn_ref)
+                           schema = schema,
+                           conn_tunnel = if (is.null(conn_ref)) conn else conn_ref)
+link::lnk_pipeline_crossings(conn, aoi = WSG, cfg = cfg, loaded = loaded,
+                             schema = schema)
 link::lnk_pipeline_break(conn, aoi = WSG, cfg = cfg, loaded = loaded,
                          schema = schema)
 
