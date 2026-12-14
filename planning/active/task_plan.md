@@ -102,7 +102,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 4: Commit
 
-- [ ] Step 8 on this branch, never the default branch (no answer ledger: this is not soul); commit subject "Backlog pass: 1 move, 1 batch, 0 closures", with a body and the `Co-Authored-By` trailer
+- [ ] Step 8 on this branch, never the default branch (no answer ledger: that step is for the skills repository only); commit subject "Backlog pass: 1 move, 1 batch, 0 closures", with a body and the `Co-Authored-By` trailer
 
 ## Phase 5: Review and ship
 
