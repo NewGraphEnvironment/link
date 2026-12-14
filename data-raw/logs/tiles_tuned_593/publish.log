@@ -1,0 +1,42 @@
+2026-12-14T02:27:07Z PUBLISH <root> -> s3://fresh-bc/habitat-trial/fwa/v1
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpzItsIQ/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpzItsIQ/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpzItsIQ/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpzItsIQ/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+2026-12-14T02:27:07Z PUBLISH past 4 refusal(s): link#593 trial: the default builds read link_dirty only because the driver's own run logs sat untracked in the build worktree's root; the code is a3e0b879 unchanged (git status listed nothing else outside data-raw/logs), and default_tuned built clean at the same commit
+2026-12-14T02:27:10Z checks: 23 keys listed, 85 of 94 files new, 0 of 8 per-group parts and 0 of 2 tiles unchanged in 3.0 s
+2026-12-14T02:27:10Z checks: 0 of 1 change tiles unchanged in 0.0 s
+2026-12-14T02:27:24Z put 85 new files, 16 parts, 8 of 8 per-group parts, 2 of 2 tiles, the dependency map (8 at once) in 14.2 s
+2026-12-14T02:27:24Z versions recorded for 16 parts, 8 per-group parts and 2 tiles in 0.0 s
+2026-12-14T02:27:25Z put manifest.json in 1.1 s
+2026-12-14T02:27:27Z 0 stale keys deleted in 1.9 s
+2026-12-14T02:27:29Z read back in 1.4 s
+2026-12-14T02:27:29Z published 16 parts, 8 per-group parts and 2 tiles; 0 stale keys deleted; 0.4 min in all

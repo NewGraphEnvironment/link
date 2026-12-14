@@ -556,6 +556,11 @@ test_that("PUBLISH puts change tiles, names their version, and refuses to drop t
                             simplifyVector = FALSE)
   expect_identical(pub$tiles_diff[[1]]$version_id,
                    versions[[paste0("habitat/fwa/v1/", key)]])
+  # the summary lines name the change tiles beside the tiles
+  expect_match(r$out, "tiles, 1 of 1 change tiles")
+  expect_match(r$out, "versions recorded for .* tiles, 1 change tiles")
+  expect_match(r$out, "published .* tiles, 1 change tiles;")
+  expect_false(grepl("argument not used|arguments not used", r$out))
 
   # unchanged on a second publish: not put again, version from a listing
   unlink(file.path(d, "log.jsonl"))
@@ -578,4 +583,7 @@ test_that("PUBLISH puts change tiles, names their version, and refuses to drop t
   r <- run_publish(root)
   expect_equal(r$status, 0L, info = r$out)
   expect_false(file.exists(file.path(d, "store", "habitat/fwa/v1", key)))
+  # with no change tiles the summary lines carry no change tiles clause
+  expect_false(grepl("change tiles;", r$out))
+  expect_false(grepl("versions recorded for .*change tiles", r$out))
 })

@@ -248,6 +248,12 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # file twice from one input, #335), so an ETag already their md5 is them
   tl_same <- vapply(m$tiles, function(p) identical(have(p$key), p$md5),
                     logical(1))
+  # The change tiles' clause in a summary line; empty when the manifest has none.
+  td_clause <- function(n, of = NULL) {
+    if (length(m$tiles_diff) == 0L) return("")
+    paste0(", ", if (is.null(of)) n else sprintf("%d of %d", n, of),
+           " change tiles")
+  }
   td_same <- vapply(m$tiles_diff, function(p) identical(have(p$key), p$md5),
                     logical(1))
   step_done(sprintf("checks: %d keys listed, %d of %d files new, %d of %d per-group parts and %d of %d tiles unchanged",
@@ -288,9 +294,10 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   put_version <- vapply(res, .lnk_publish_put_version, character(1))
   names(put_version) <- vapply(calls, function(x) sub("^put ", "", x$label),
                                character(1))
-  step_done(sprintf("put %d new files, %d parts, %d of %d per-group parts, %d of %d tiles%s (%d at once)",
+  step_done(sprintf("put %d new files, %d parts, %d of %d per-group parts, %d of %d tiles%s%s (%d at once)",
                     length(new_files), length(m$parts), sum(!gp_same),
                     length(m$group_parts), sum(!tl_same), length(m$tiles),
+                    td_clause(sum(!td_same), length(m$tiles_diff)),
                     if (!is.null(m$dependencies)) ", the dependency map" else "",
                     min(jobs, length(calls))))
 
@@ -343,8 +350,9 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     unlink(tmp_man)
     stop("could not write the versioned manifest", call. = FALSE)
   }
-  step_done(sprintf("versions recorded for %d parts, %d per-group parts and %d tiles",
-                    length(m$parts), length(m$group_parts), length(m$tiles)))
+  step_done(sprintf("versions recorded for %d parts, %d per-group parts and %d tiles%s",
+                    length(m$parts), length(m$group_parts), length(m$tiles),
+                    td_clause(length(m$tiles_diff))))
   .lnk_publish_run(list(.lnk_publish_put_call(
     bucket, paste(prefix, "manifest.json", sep = "/"), f_man,
     "application/json", unname(tools::md5sum(f_man)),
@@ -400,8 +408,10 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
          call. = FALSE)
   }
   step_done("read back")
-  stamp(sprintf("published %d parts, %d per-group parts and %d tiles; %d stale keys deleted; %.1f min in all",
-                nrow(pub), length(m$group_parts), length(m$tiles), length(stale),
+  stamp(sprintf("published %d parts, %d per-group parts and %d tiles%s; %d stale keys deleted; %.1f min in all",
+                nrow(pub), length(m$group_parts), length(m$tiles),
+                td_clause(length(m$tiles_diff)),
+                length(stale),
                 as.numeric(difftime(Sys.time(), t_all, units = "mins"))))
   quit(save = "no")
 }
