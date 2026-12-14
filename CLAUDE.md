@@ -28,7 +28,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 - **`default_tuned` takes rearing away on BULK and MORR:** BT −2,537 km net, ST −1,954, CH −1,180, CO −947; spawning down for CH, CO, PK, RB, SK and ST, up for BT (+183) and CM (+157). The model moves with the thresholds (`mad` over wet's discharge), so a change is the config as a whole. Neither group models grayling.
 - **A closure run (`--focal`) models the whole closure whatever the schema holds,** so `barriers_seed.R`'s `--targets` are the closure groups, not the focal ones; with only the focal ones, the run still adds the line-rule groups the closure reads.
 - **A driver's log written into the build worktree's root stamps every row `link_dirty`** (`lnk_stamp()` counts any path but `data-raw/logs`), and PUBLISH then refuses the build. Write run logs outside the tree.
-- **KISP, KLUM and LSKE hit the 30 min statement bound in fresh's near-river walk** (#487's stall shape), LSKE and KLUM while another session's build loaded the database; KISP's statement began under that load and ran alone for at least its last 20 minutes. Re-run, they took 4.8 to 7.2 min.
+- **KISP, KLUM and LSKE hit the 30 min statement bound in fresh's near-river walk** (#487's stall shape), LSKE and KLUM while another session's build loaded the database. Re-run, they took 4.8 to 7.2 min.
 
 ## Status (2026-12-06) — `default`'s grayling and chinook values from knowledge's baselines register (#583)
 

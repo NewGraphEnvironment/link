@@ -56,10 +56,8 @@ host's local fwapg, into scratch schemas:
 
 - `default` into `zz593_default`, run `20261207_002646-6bd601b4`: the closure of BULK and
   MORR (BULK, MORR, KISP, KLUM, LSKE) plus 8 groups the line rule added. KISP, KLUM and
-  LSKE hit the 30 min statement bound in fresh's near-river walk (#487's stall shape):
-  LSKE and KLUM while another session's build loaded the database; KISP's statement began
-  under that load and was the only active session for at least its last 20 minutes (its
-  stall samples); re-modelled under the run with a 90 min
+  LSKE hit the 30 min statement bound in fresh's near-river walk (#487's stall shape), LSKE
+  and KLUM while another session's build loaded the database (stall samples in `stall/`); re-modelled under the run with a 90 min
   bound they took 5.5 (KISP), 4.8 (KLUM) and 7.2 min (LSKE), then the run was recomputed over all 13 groups.
 - `default_tuned` into `zz593_default_tuned`, run `20261207_033150-174f65e1`: the 8
   line-rule groups seeded from `zz593_default` (`barriers_seed.R`, same `cut-full-top-5
@@ -78,6 +76,8 @@ was `a3e0b879` unchanged. PUBLISH refused it; the owner published past the refus
   driver against the schemas, segment by segment, and the change layer against the change
   computed from the two schemas.
 - `publish.log`: `LNK_PUBLISH=1 habitat_publish.R --root=<root> --target=s3://fresh-bc/habitat-trial/fwa/v1`.
+- `stall/`: the driver's stall samples for KISP, KLUM and LSKE, taken about once a minute
+  once each statement had run 10 minutes (`n_active`: other active sessions at the reading).
 - `readback.txt`: the published manifest's md5s and version ids against the downloaded
   files, a presigned range read (206) and an unsigned one (403) per key.
 
