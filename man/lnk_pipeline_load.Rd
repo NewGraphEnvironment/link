@@ -2,7 +2,7 @@
 % Please edit documentation in R/lnk_pipeline_load.R
 \name{lnk_pipeline_load}
 \alias{lnk_pipeline_load}
-\title{Load Crossings and Apply Crossing-Level Overrides}
+\title{Stage Crossing-Level Overrides}
 \usage{
 lnk_pipeline_load(conn, aoi, cfg, loaded, schema)
 }
@@ -18,9 +18,9 @@ will come as a follow-up.}
 \item{cfg}{An \code{lnk_config} object from \code{\link[=lnk_config]{lnk_config()}}.}
 
 \item{loaded}{Named list of tibbles from \code{\link[=lnk_load_overrides]{lnk_load_overrides()}}.
-Carries the override CSVs (\code{user_crossings_misc},
-\code{user_modelled_crossing_fixes}, \code{user_pscis_barrier_status}) this
-phase needs.}
+Carries the override CSVs (\code{user_modelled_crossing_fixes},
+\code{user_pscis_barrier_status}, \code{crossing_assessments_link}) this phase
+stages.}
 
 \item{schema}{Character. Working schema name (validated). Must
 already exist — call \code{\link[=lnk_pipeline_setup]{lnk_pipeline_setup()}} first.}
@@ -29,29 +29,29 @@ already exist — call \code{\link[=lnk_pipeline_setup]{lnk_pipeline_setup()}} f
 \code{conn} invisibly, for pipe chaining.
 }
 \description{
-Second phase of the habitat classification pipeline. Loads the
-anthropogenic crossing table for an AOI and applies the two
-crossing-level override types from the config bundle:
+Second phase of the habitat classification pipeline. Stages, in the
+working schema, the config bundle's crossing-level corrections for an
+AOI. It builds no crossings table: \code{\link[=lnk_pipeline_crossings]{lnk_pipeline_crossings()}} builds
+\verb{<schema>.crossings} from the database primitives (PSCIS assessments,
+CABD dams, modelled stream crossings) and applies them there:
 }
 \details{
 \enumerate{
-\item \strong{Modelled crossing fixes} — imagery/field corrections where
-\code{structure = "NONE"} or \code{structure = "OBS"} force the crossing's
-\code{barrier_status} to \code{"PASSABLE"}. These are modelled culverts
-that, on inspection, turned out to be open channels or
-observation-only points.
+\item \strong{Modelled crossing fixes} — imagery/field corrections of modelled
+crossings (\code{structure}). A modelled crossing with a structure other
+than \code{"OBS"} is left out of the crossings table; an \code{"OBS"} one is
+set \code{"PASSABLE"}.
 \item \strong{PSCIS barrier status overrides} — expert-curated
-\code{user_barrier_status} values replace the modelled
-\code{barrier_status} for a PSCIS crossing.
+\code{user_barrier_status} values replace the assessed \code{barrier_status}
+of a PSCIS crossing.
 }
 
 The \code{barrier_status} column on \verb{<schema>.crossings} is the
 bcfishpass-parity label — \verb{\{PASSABLE, POTENTIAL, BARRIER, UNKNOWN\}}
-— derived from PSCIS field \code{current_barrier_result_code} plus the
-override CSV. Which crossings count as human-made barriers is a
-separate question, answered by the bundle's barrier rules
-(\code{parameters_barrier_rules.csv}, link#341), which may read this
-status or the assessment's measurements.
+— from the crossing's source and these overrides. Which crossings count
+as human-made barriers is a separate question, answered by the bundle's
+barrier rules (\code{parameters_barrier_rules.csv}, link#341), which may read
+this status or the assessment's measurements.
 
 Falls, user-identified definite barriers, observation exclusions,
 and habitat classification CSVs are loaded by
@@ -59,8 +59,6 @@ and habitat classification CSVs are loaded by
 
 Writes to these tables under the caller's working schema:
 \itemize{
-\item \verb{<schema>.crossings} — base crossings + misc crossings, with
-overridden \code{barrier_status} applied
 \item \verb{<schema>.crossing_fixes} — modelled fixes for the AOI (only
 when the config bundle has fixes matching this AOI)
 \item \verb{<schema>.pscis_fixes} — PSCIS status overrides for the AOI
@@ -82,9 +80,9 @@ lnk_pipeline_setup(conn, schema)
 lnk_pipeline_load(conn, aoi = "BULK", cfg = cfg, loaded = loaded,
                   schema = schema)
 
-# Inspect the result
+# Inspect what was staged
 DBI::dbGetQuery(conn, sprintf(
-  "SELECT barrier_status, count(*) FROM \%s.crossings GROUP BY 1", schema))
+  "SELECT structure, count(*) FROM \%s.crossing_fixes GROUP BY 1", schema))
 
 DBI::dbDisconnect(conn)
 }
