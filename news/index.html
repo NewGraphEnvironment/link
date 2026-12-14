@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.109.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.110.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,9 +32,24 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.110.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.110.0" id="link-01100">link 0.110.0<a class="anchor" aria-label="anchor" href="#link-01100"></a></h2>
+<ul><li>
+<strong>Change tiles: one config’s habitat against another’s, segment by segment</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/593" class="external-link">#593</a>).
+<ul><li>
+<strong><code>lnk_tiles_diff_build(from, to)</code></strong> (new export) writes <code>tiles/diff/v1/&lt;to&gt;~&lt;from&gt;.pmtiles</code>, layer <code>habitat_change</code>: per segment and species, <code>&lt;sp&gt;_spawning</code> and <code>&lt;sp&gt;_rearing</code> read +1 (<code>to</code> has it and <code>from</code> does not), -1 or 0, with <code>n_gained</code> and <code>n_lost</code>. Every segment is a feature, so a map shows the change with one filter (<code>n_gained + n_lost &gt; 0</code>). Its contract is <code>inst/extdata/tiles_habitat_diff_v1.yaml</code>, with its fingerprint pinned.</li>
+<li>
+<strong>It refuses rather than guess:</strong> a segment in one config only, segment columns that differ, a species modelled in a group under one config only, and access absent on both sides or differing.</li>
+<li>
+<strong>The export, <code><a href="../reference/lnk_catalog.html">lnk_catalog()</a></code> and PUBLISH carry change tiles:</strong> the manifest lists them under <code>tiles_diff[]</code>, with stale and lost checks; <code>habitat_publish.R</code> BUILD takes <code>--tiles-diff=&lt;to&gt;~&lt;from&gt;</code>, and PUBLISH puts, versions and reads them back. Mechanics: RUNBOOK §6d, “Change tiles: one config against another”.</li>
+<li>
+<strong>BULK and MORR under <code>default</code> and <code>default_tuned</code> are published to the trial prefix</strong> <code>s3://fresh-bc/habitat-trial/fwa/v1</code>, with their change tiles: both configs built at one commit cut the two groups into the same 71,399 segments, 13,715 of which change. <code>default_tuned</code> takes rearing away for every species that rears there (bull trout −2,537 km net, steelhead −1,954, chinook −1,180, coho −947). Evidence: <code>data-raw/logs/tiles_tuned_593/</code>.</li>
+<li>No modelling output or vocabulary token moves.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.109.0" id="link-01090">link 0.109.0<a class="anchor" aria-label="anchor" href="#link-01090"></a></h2>
 <ul><li>

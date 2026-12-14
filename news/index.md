@@ -1,5 +1,37 @@
 # Changelog
 
+## link 0.110.0
+
+- **Change tiles: one config’s habitat against another’s, segment by
+  segment**
+  ([\#593](https://github.com/NewGraphEnvironment/link/issues/593)).
+  - **`lnk_tiles_diff_build(from, to)`** (new export) writes
+    `tiles/diff/v1/<to>~<from>.pmtiles`, layer `habitat_change`: per
+    segment and species, `<sp>_spawning` and `<sp>_rearing` read +1
+    (`to` has it and `from` does not), -1 or 0, with `n_gained` and
+    `n_lost`. Every segment is a feature, so a map shows the change with
+    one filter (`n_gained + n_lost > 0`). Its contract is
+    `inst/extdata/tiles_habitat_diff_v1.yaml`, with its fingerprint
+    pinned.
+  - **It refuses rather than guess:** a segment in one config only,
+    segment columns that differ, a species modelled in a group under one
+    config only, and access absent on both sides or differing.
+  - **The export,
+    [`lnk_catalog()`](https://newgraphenvironment.github.io/link/reference/lnk_catalog.md)
+    and PUBLISH carry change tiles:** the manifest lists them under
+    `tiles_diff[]`, with stale and lost checks; `habitat_publish.R`
+    BUILD takes `--tiles-diff=<to>~<from>`, and PUBLISH puts, versions
+    and reads them back. Mechanics: RUNBOOK §6d, “Change tiles: one
+    config against another”.
+  - **BULK and MORR under `default` and `default_tuned` are published to
+    the trial prefix** `s3://fresh-bc/habitat-trial/fwa/v1`, with their
+    change tiles: both configs built at one commit cut the two groups
+    into the same 71,399 segments, 13,715 of which change.
+    `default_tuned` takes rearing away for every species that rears
+    there (bull trout −2,537 km net, steelhead −1,954, chinook −1,180,
+    coho −947). Evidence: `data-raw/logs/tiles_tuned_593/`.
+  - No modelling output or vocabulary token moves.
+
 ## link 0.109.0
 
 - **Kokanee are modelled in `default` again, and eleven salmon and
