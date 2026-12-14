@@ -62,8 +62,18 @@
         e$config, e$config))
     }
   }
+  for (e in m$tiles_diff) {
+    if (flag(e$build$link_dirty)) {
+      out <- c(out, sprintf(paste(
+        "%s: change tiles built from a dirty link tree (build them again",
+        "from a clean checkout: BUILD --tiles-diff=%s~%s)"),
+        e$key, e$to, e$from))
+    }
+  }
   out <- c(out, .lnk_manifest_tiles_stale(m),
-           .lnk_manifest_tiles_contract_stale(m$tiles))
+           .lnk_manifest_tiles_contract_stale(m$tiles),
+           .lnk_manifest_tiles_diff_stale(m),
+           .lnk_manifest_tiles_diff_contract_stale(m$tiles_diff))
   unique(out)
 }
 
