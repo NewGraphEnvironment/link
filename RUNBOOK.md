@@ -127,7 +127,7 @@ from July 2023 they had their own `BARRIER` crossings insert, which
 stopped matching in v0.7.7 when they moved to `cabd_additions.csv`
 (NewGraphEnvironment/bcfishpass#15). Flip the bundle once upstream
 restores them; a restored insert must not reuse the `1200000000` offset,
-which `user_crossings_misc` also uses. `default` sets
+which bcfishpass gives the `user_crossings_misc` rows. `default` sets
 `pipeline: cabd_additions_barriers`, which gives each placeholder whose
 `barrier_ind` is true code 1, so it becomes an anthropogenic barrier.
 They are numbered `1200000001`-`5` in CSV order (`.lnk_dams_usa_sql()`,

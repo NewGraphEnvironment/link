@@ -152,7 +152,8 @@ is written, and the tokens go in the run's `<persist_schema>.log` row.
     — create per-WSG working schema.
 
 2.  [`lnk_pipeline_load()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_load.md)
-    — crossings + modelled fixes + PSCIS status.
+    — stages the modelled crossing fixes, PSCIS status overrides and
+    field assessments.
 
 3.  [`lnk_pipeline_prepare()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_prepare.md)
     — falls, definite + control, habitat confirms, gradient barriers,

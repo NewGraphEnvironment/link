@@ -141,7 +141,7 @@
   : Build crossings + barriers\_\* tables from primitives
 
 - [`lnk_pipeline_load()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_load.md)
-  : Load Crossings and Apply Crossing-Level Overrides
+  : Stage Crossing-Level Overrides
 
 - [`lnk_pipeline_mapping_code()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_mapping_code.md)
   : Build per-segment per-species mapping_code strings (bcfp parity)

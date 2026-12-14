@@ -1,8 +1,12 @@
-# Load Crossings and Apply Crossing-Level Overrides
+# Stage Crossing-Level Overrides
 
-Second phase of the habitat classification pipeline. Loads the
-anthropogenic crossing table for an AOI and applies the two
-crossing-level override types from the config bundle:
+Second phase of the habitat classification pipeline. Stages, in the
+working schema, the config bundle's crossing-level corrections for an
+AOI. It builds no crossings table:
+[`lnk_pipeline_crossings()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_crossings.md)
+builds `<schema>.crossings` from the database primitives (PSCIS
+assessments, CABD dams, modelled stream crossings) and applies them
+there:
 
 ## Usage
 
@@ -35,9 +39,9 @@ lnk_pipeline_load(conn, aoi, cfg, loaded, schema)
 
   Named list of tibbles from
   [`lnk_load_overrides()`](https://newgraphenvironment.github.io/link/reference/lnk_load_overrides.md).
-  Carries the override CSVs (`user_crossings_misc`,
-  `user_modelled_crossing_fixes`, `user_pscis_barrier_status`) this
-  phase needs.
+  Carries the override CSVs (`user_modelled_crossing_fixes`,
+  `user_pscis_barrier_status`, `crossing_assessments_link`) this phase
+  stages.
 
 - schema:
 
@@ -51,23 +55,21 @@ lnk_pipeline_load(conn, aoi, cfg, loaded, schema)
 
 ## Details
 
-1.  **Modelled crossing fixes** — imagery/field corrections where
-    `structure = "NONE"` or `structure = "OBS"` force the crossing's
-    `barrier_status` to `"PASSABLE"`. These are modelled culverts that,
-    on inspection, turned out to be open channels or observation-only
-    points.
+1.  **Modelled crossing fixes** — imagery/field corrections of modelled
+    crossings (`structure`). A modelled crossing with a structure other
+    than `"OBS"` is left out of the crossings table; an `"OBS"` one is
+    set `"PASSABLE"`.
 
 2.  **PSCIS barrier status overrides** — expert-curated
-    `user_barrier_status` values replace the modelled `barrier_status`
-    for a PSCIS crossing.
+    `user_barrier_status` values replace the assessed `barrier_status`
+    of a PSCIS crossing.
 
 The `barrier_status` column on `<schema>.crossings` is the
 bcfishpass-parity label — `{PASSABLE, POTENTIAL, BARRIER, UNKNOWN}` —
-derived from PSCIS field `current_barrier_result_code` plus the override
-CSV. Which crossings count as human-made barriers is a separate
-question, answered by the bundle's barrier rules
-(`parameters_barrier_rules.csv`, link#341), which may read this status
-or the assessment's measurements.
+from the crossing's source and these overrides. Which crossings count as
+human-made barriers is a separate question, answered by the bundle's
+barrier rules (`parameters_barrier_rules.csv`, link#341), which may read
+this status or the assessment's measurements.
 
 Falls, user-identified definite barriers, observation exclusions, and
 habitat classification CSVs are loaded by
@@ -75,9 +77,6 @@ habitat classification CSVs are loaded by
 where they are consumed, not here.
 
 Writes to these tables under the caller's working schema:
-
-- `<schema>.crossings` — base crossings + misc crossings, with
-  overridden `barrier_status` applied
 
 - `<schema>.crossing_fixes` — modelled fixes for the AOI (only when the
   config bundle has fixes matching this AOI)
@@ -120,9 +119,9 @@ lnk_pipeline_setup(conn, schema)
 lnk_pipeline_load(conn, aoi = "BULK", cfg = cfg, loaded = loaded,
                   schema = schema)
 
-# Inspect the result
+# Inspect what was staged
 DBI::dbGetQuery(conn, sprintf(
-  "SELECT barrier_status, count(*) FROM %s.crossings GROUP BY 1", schema))
+  "SELECT structure, count(*) FROM %s.crossing_fixes GROUP BY 1", schema))
 
 DBI::dbDisconnect(conn)
 } # }

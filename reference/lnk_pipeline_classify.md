@@ -125,7 +125,9 @@ schema <- "working_bulk"
 
 lnk_pipeline_setup(conn, schema)
 lnk_pipeline_load(conn, "BULK", cfg, loaded, schema)
-lnk_pipeline_prepare(conn, "BULK", cfg, loaded, schema)
+lnk_pipeline_prepare(conn, "BULK", cfg, loaded, schema,
+                     conn_tunnel = conn)  # writes <schema>.dams
+lnk_pipeline_crossings(conn, "BULK", cfg, loaded, schema)
 lnk_pipeline_break(conn, "BULK", cfg, loaded, schema)
 lnk_pipeline_classify(conn, "BULK", cfg, loaded, schema)
 
