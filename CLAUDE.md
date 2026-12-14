@@ -26,7 +26,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 **Facts not worth re-deriving:**
 - **The fill reaches a group only where its classification reads discharge,** so a `default_minimal` child setting only the two discharge keys on `default`'s all-`cw` table would build, log and export wet unfilled under the same `q-wet-fill` token.
 - **In BULK and PARS the fill values only 10 edge 1250 segments (0.6 km):** wet values nearly every main stem there; fwapg values none of BULK's.
-- **On the minimal network the switch to `mad` moves BT, RB, CM, PK and ST as it did on the full network** (within 0.5 percentage points of #389's change, whose builds predate #553, `acc-v10` and fresh 0.60.1), CO rearing and SK by more (SK rearing −8.9 % against −25.5 %); segments and accessible km do not move.
+- **In BULK and PARS, on the minimal network the switch to `mad` moves BT, RB, CM, PK and ST as it did on the full network** (within 0.5 percentage points of #389's change, whose builds predate #553, `acc-v10` and fresh 0.60.1), CO rearing and SK by more (SK rearing −8.9 % against −25.5 %); segments and accessible km do not move.
 
 ## Status (2026-12-13) — kokanee modelled in `default` again; eleven salmon and steelhead cells from the literature (#553)
 

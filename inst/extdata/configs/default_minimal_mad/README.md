@@ -17,7 +17,7 @@ The fill reaches only a group whose classification reads discharge. `default`'s 
 
 ## What changes against `default_minimal`
 
-The segments and access are `default_minimal`'s: the cuts read no discharge. Habitat differs as `default_mad`'s differs from `default`'s (`configs/default_mad/README.md`, "What changes against `default`"): streams are sized by the MAD ranges in `default`'s thresholds, a line with no wet value after the fill holds no stream habitat (each run logs `<schema>.log.discharge_lines` and `discharge_lines_no_flow` per group), and the MAD maxima cap the largest rivers. What reads differently on the minimal network's longer segments is in `configs/default_minimal/README.md`.
+The segments and access are `default_minimal`'s: the cuts read no discharge. Habitat differs as `default_mad`'s differs from `default`'s (`configs/default_mad/README.md`, "What changes against `default`"): streams are sized by the MAD ranges in `default`'s thresholds, a line with no wet value after the fill holds no stream habitat outside known-habitat ranges (each run logs `<schema>.log.discharge_lines` and `discharge_lines_no_flow` per group), and the MAD maxima cap the largest rivers. What reads differently on the minimal network's longer segments is in `configs/default_minimal/README.md`.
 
 Every host that runs this bundle needs wet's table loaded (`data-raw/discharge_wet_load.R`); `lnk_preflight_discharge()` reports it.
 

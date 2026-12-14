@@ -10,7 +10,7 @@ description: |
   `default_minimal`'s as `default_mad`'s differ from `default`'s; the cuts,
   access and everything else are `default_minimal`'s. Where a line has no wet
   value even after the fill, every MAD test fails and the line holds no stream
-  habitat; the run log counts those lines per group
+  habitat outside known-habitat ranges; the run log counts those lines per group
   (<schema>.log.discharge_lines_no_flow, link#387).
 
 extends: default_minimal
