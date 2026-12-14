@@ -156,16 +156,16 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 4: Review and land
 
-- [ ] `/code-check` round 5 over the branch after Phase 3, with the three edited bodies and the filed umbrella,
+- [x] `/code-check` round 5 over the branch after Phase 3, with the three edited bodies and the filed umbrella,
   then the verdict (the loop has had defects inside fixes, so an enumeration ends it)
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #612` outside any code span (no
   agreed closures to add), and naming #615 and #616 as filed after the re-list and left for the next pass
 
 ## Validation
 
-- [ ] Tests pass (no code changes: `planning/backlog.md` only)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (no code changes: `planning/backlog.md` only)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Proof of the pass: the coverage check prints all 34 frozen issues placed; the tick check ticks every open move
