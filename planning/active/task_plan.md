@@ -135,21 +135,21 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] `/backlog-sweep` step 6: draft move 40's umbrella body to `$GD/umbrella_40.md` (batch 54's prose and Touches
   copied from the file), `UMBRELLAS=1`, then the public scan of the file and the body; a body the scan makes you
   rewrite is not the one the owner read, so it goes under `## Open decisions` and stops the build before step 7
-- [ ] `/code-check` on `planning/backlog.md` and the umbrella body, before anything is filed (its fixes land in both)
+- [x] `/code-check` on `planning/backlog.md` and the umbrella body, before anything is filed (its fixes land in both)
 
 ## Phase 3: File and check
 
-- [ ] Step 7: file move 40's umbrella with the body scanned in Phase 2; write its number in place of `#99999`
+- [x] Step 7: file move 40's umbrella with the body scanned in Phase 2; write its number in place of `#99999`
   in the Moves row, the Order row and batch 54's carry line; run the tick check, `lanes` and the model check
   (no closures to comment on)
-- [ ] Edit #502's body (move 17's umbrella) with `planning/active/issue_body_edits.py` (drafted after round 4,
+- [x] Edit #502's body (move 17's umbrella) with `planning/active/issue_body_edits.py` (drafted after round 4,
   reviewed in round 5): the 2026-12-13 pass adds move 40, and through it moves 37 and 38,
   so move 38 lands before the runs (it said "where it can, and is not a wait"); edit #608's body the same way
   (its "where it can" twice); and #537's (move 25's umbrella), which gains a wait on move 40; found by code-check
   round 3 and the second enumeration
 - [x] Not needed: move 39 filed #611 itself as its misc-branch issue and merged before the build (PR 614), so the
   comment on #609 is dropped (see the decisions)
-- [ ] Step 8 on this branch, never on `main`: `prwaits` / `unwait`, then commit `planning/backlog.md`
+- [x] Step 8 on this branch, never on `main`: `prwaits` / `unwait`, then commit `planning/backlog.md`
   ("Backlog pass: 1 move, 1 batch, 0 closures"); no ledger write (only the skills repository keeps an answer ledger); the report names each
   `GO-NEW` issue left for the next pass and each move a `GO-MERGED` PR opened;
   and it names #615 and #616, filed by move 29's build after step 5's re-list, as left for the next pass
