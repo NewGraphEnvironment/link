@@ -1,0 +1,25 @@
+default: key tiles/v1/config=default.pmtiles, 20541869 bytes, md5 6d1d440b02506d4d80ca38e092b777e1, 71399 features, species bt,ch,cm,co,pk,rb,sk,st; link 0.107.1 70f3674bb91ba40fd7a658d506017afd1d5b5870 dirty FALSE; sources equal the root's parts: TRUE
+default: 71399 segments in the schema, 71399 read back, 0 cells differ
+default_tuned: key tiles/v1/config=default_tuned.pmtiles, 20533803 bytes, md5 8e6b0b6cbc7e044cf800272c21f50625, 71399 features, species bt,ch,cm,co,pk,rb,sk,st; link 0.107.1 70f3674bb91ba40fd7a658d506017afd1d5b5870 dirty FALSE; sources equal the root's parts: TRUE
+default_tuned: 71399 segments in the schema, 71399 read back, 0 cells differ
+change: key tiles/diff/v1/default_tuned~default.pmtiles, 19103333 bytes, md5 bdb94f82dd578dade3ea9c9ffb926f07, 71399 features, 13715 changed, species BT,CH,CM,CO,PK,RB,SK,ST; sources equal both configs' parts: TRUE
+change: 0 cells differ from the change computed from the schemas; 0 segments' n_gained/n_lost differ; 13715 segments changed here, 13715 in the entry
+
+km gained and lost under default_tuned, by species and stage (both groups):
+ species    stage  km_from    km_to km_gained  km_lost
+      BT  rearing 5266.992 2729.662    10.503 2547.835
+      CH  rearing 3696.953 2516.650   388.073 1568.376
+      CM  rearing    0.000    0.000     0.000    0.000
+      CO  rearing 4252.499 3305.722   285.189 1231.966
+      PK  rearing    0.000    0.000     0.000    0.000
+      RB  rearing 5414.890 5300.014   394.989  509.866
+      SK  rearing  506.893  471.434     0.000   35.458
+      ST  rearing 4512.768 2558.277   240.079 2194.570
+      BT spawning 2815.725 2999.090   422.287  238.920
+      CH spawning 1913.043 1483.777    10.251  439.516
+      CM spawning 1861.918 2018.688   219.694   62.925
+      CO spawning 2758.018 1957.249    18.696  819.465
+      PK spawning 2835.739 1609.909     7.453 1233.282
+      RB spawning 2884.395 2732.718   132.757  284.434
+      SK spawning  302.877  245.642     2.971   60.206
+      ST spawning 1961.666 1531.261     9.760  440.164

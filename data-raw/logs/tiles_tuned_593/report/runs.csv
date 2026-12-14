@@ -1,0 +1,5 @@
+"config","wsg","run_id","run_uid","config_hash","thresholds_logged","discharge_fill","discharge_source","model","link_dirty","recomputes"
+"default","BULK","m4-20261207T021017.153-ca7934","20261207_002646-6bd601b4","sha256:41d388d20d1f1793a707719aeaaa20c50ff5cab35fc89c6f66a0d98679955ffb",TRUE,FALSE,"fwapg","cw",TRUE,1
+"default","MORR","m4-20261207T021829.241-3af5c5","20261207_002646-6bd601b4","sha256:41d388d20d1f1793a707719aeaaa20c50ff5cab35fc89c6f66a0d98679955ffb",TRUE,FALSE,"fwapg","cw",TRUE,1
+"default_tuned","BULK","m4-20261207T035926.741-d3f990","20261207_033150-174f65e1","sha256:35a26fcf58028243bc80676cd878231d3db749804f7d2da1605a5a56c3f884b2",TRUE,TRUE,"wet","mad",FALSE,1
+"default_tuned","MORR","m4-20261207T040803.033-bbf82d","20261207_033150-174f65e1","sha256:35a26fcf58028243bc80676cd878231d3db749804f7d2da1605a5a56c3f884b2",TRUE,TRUE,"wet","mad",FALSE,1
