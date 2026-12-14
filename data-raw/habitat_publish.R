@@ -490,7 +490,10 @@ if (length(v$bad) > 0L) {
 }
 cat_local <- lnk_catalog(file.path(root, "manifest.json"))
 stamp("built ", nrow(cat_local), " parts, ",
-      length(v$manifest$tiles), " tiles and ",
+      length(v$manifest$tiles), " tiles, ",
+      if (length(v$manifest$tiles_diff) > 0L)
+        paste0(length(v$manifest$tiles_diff), " change tiles, ") else "",
+      "and ",
       length(v$manifest$files), " provenance/bundle files in ",
       format(round(difftime(Sys.time(), t0, units = "mins"), 1)),
       "; all verify")

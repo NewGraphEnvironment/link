@@ -9,4 +9,5 @@ tiles/diff/v1/default_tuned~default.pmtiles  bdb94f82dd578dade3ea9c9ffb926f07  b
 
 The first 7 bytes of the change tiles file read through the presigned URL: "PMTiles".
 manifest publish_allowed.reason: the default builds read link_dirty only because the driver's own
-run logs sat untracked in the build worktree's root (findings; the four refusals are listed there).
+run logs sat untracked in the build worktree's root. The four refusals it published past, each link_dirty:
+`default` BULK and MORR's model runs and their two recomputes (publish_allowed.refusals in the manifest).

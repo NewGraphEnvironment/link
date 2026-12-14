@@ -71,11 +71,11 @@ instance in #487's body.
 
 ## The `default` build is stamped dirty by run logs, not code (2026-12-07)
 
-All 13 `zz593_default.log` rows and 23 `log_recompute` rows read `link_dirty` TRUE at
+All 17 `zz593_default.log` rows (13 groups; four are timed-out or stopped attempts) and 23 `log_recompute` rows read `link_dirty` TRUE at
 `a3e0b879`. The only untracked files outside `data-raw/logs/` were the driver logs written to the
 build worktree's root (`run_default*.log`, `remodel_*.log`, `recompute_default.log`); `lnk_stamp()`
 counts any path but `data-raw/logs`. Moved out before the `default_tuned` build. The recompute's
-groups finished: KISP, KLUM, LSKE re-modelled in 7.2, 4.8 and 5.5 min with nothing else loading
+groups finished: KISP, KLUM and LSKE re-modelled in 5.5, 4.8 and 7.2 min with nothing else loading
 the database, then `--recompute-only` over all 13 (five line-rule groups recomputed unchecked).
 PUBLISH of `default` therefore needs `LNK_PUBLISH_ALLOW` with that reason (decided: a rebuild
 costs over an hour for a stamp the code does not move). Lesson: write run logs outside the tree.

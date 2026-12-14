@@ -43,7 +43,7 @@ BULK nor MORR models grayling, so none of the three files carries a GR column.
 | downloaded md5 against the manifest | equal for all three |
 
 Kilometres gained and lost under `default_tuned`, both groups (`change_km.csv` by group):
-rearing goes down for each of the six species that rear here (CM and PK have none; BT −2,538 km net, ST −1,954, CH −1,180,
+rearing goes down for each of the six species that rear here (CM and PK have none; BT −2,537 km net, ST −1,954, CH −1,180,
 CO −947, RB −115, SK −35), spawning goes down for CH, CO, PK, RB, SK and ST and up for BT
 (+183) and CM (+157). The model moves with the thresholds (`mad` over wet's discharge for
 every group), so a change is the config as a whole, not one threshold.
@@ -57,7 +57,7 @@ host's local fwapg, into scratch schemas:
   MORR (BULK, MORR, KISP, KLUM, LSKE) plus 8 groups the line rule added. KISP, KLUM and
   LSKE hit the 30 min statement bound in fresh's near-river walk while another session's
   build loaded the database (#487's stall shape); re-modelled under the run with a 90 min
-  bound they took 7.2, 4.8 and 5.5 min, then the run was recomputed over all 13 groups.
+  bound they took 5.5 (KISP), 4.8 (KLUM) and 7.2 min (LSKE), then the run was recomputed over all 13 groups.
 - `default_tuned` into `zz593_default_tuned`, run `20261207_033150-174f65e1`: the 8
   line-rule groups seeded from `zz593_default` (`barriers_seed.R`, same `cut-full-top-5
   acc-v9` tokens), then the five closure groups modelled, 43 min.
@@ -69,7 +69,7 @@ was `a3e0b879` unchanged. PUBLISH refused it; the owner published past the refus
 
 ## Files
 
-- `build.log`: `habitat_publish.R --root=<root> --configs=default:zz593_default,default_tuned:zz593_default_tuned --wsgs=BULK,MORR --tiles --tiles-diff=default_tuned~default --report=report`, into a root seeded from the trial prefix.
+- `build.log`: `habitat_publish.R --root=<root> --configs=default:zz593_default,default_tuned:zz593_default_tuned --wsgs=BULK,MORR --tiles --tiles-diff=default_tuned~default --report=data-raw/logs/tiles_tuned_593/report`, into a root seeded from the trial prefix.
 - `report/parts.csv`, `report/runs.csv`: the driver's report of the export.
 - `check.R`, `check.txt`, `change_km.csv`: each tiles file read at z14 with GDAL's PMTiles
   driver against the schemas, segment by segment, and the change layer against the change

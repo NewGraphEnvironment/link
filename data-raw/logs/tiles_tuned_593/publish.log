@@ -1,6 +1,6 @@
 2026-12-14T02:27:07Z PUBLISH <root> -> s3://fresh-bc/habitat-trial/fwa/v1
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /tmp/RtmpzItsIQ/duckdb
+ℹ <tmp>/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -8,7 +8,7 @@ This is removed when the R session ends.
 ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 ℹ See ?duckdb_storage for details and alternatives.
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /tmp/RtmpzItsIQ/duckdb
+ℹ <tmp>/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -16,7 +16,7 @@ This is removed when the R session ends.
 ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 ℹ See ?duckdb_storage for details and alternatives.
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /tmp/RtmpzItsIQ/duckdb
+ℹ <tmp>/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -24,7 +24,7 @@ This is removed when the R session ends.
 ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 ℹ See ?duckdb_storage for details and alternatives.
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /tmp/RtmpzItsIQ/duckdb
+ℹ <tmp>/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
