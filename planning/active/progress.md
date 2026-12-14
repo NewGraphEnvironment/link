@@ -65,3 +65,8 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-14
+- Completed: members check (FREE #598); the owner's plan-gate answers recorded (1 b, 2 a); bundle `default_minimal_mad`, tests, docs (`1a8681f6`); proof builds of BULK and PARS under both bundles on m4 (`data-raw/logs/minimal_wet_598/`); NEWS, CLAUDE.md status, research section
+- Commits: 1a8681f6, and the evidence commit after it
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`

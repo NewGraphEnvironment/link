@@ -1,0 +1,5 @@
+step	wsg	schema	start_utc	end_utc	minutes	exit	n_segments
+minimal	BULK	zz598_minimal	2026-12-14T16:56:01Z	2026-12-14T17:02:31Z	6.50	0	36371
+minimal_mad	BULK	zz598_minimal_mad	2026-12-14T17:02:32Z	2026-12-14T17:08:32Z	6.00	0	36371
+minimal	PARS	zz598_minimal	2026-12-14T17:08:32Z	2026-12-14T17:13:55Z	5.38	0	41977
+minimal_mad	PARS	zz598_minimal_mad	2026-12-14T17:13:55Z	2026-12-14T17:19:31Z	5.60	0	41977
