@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.108.2
 
 - **The load stages the crossing overrides and builds no crossings
   table** (backlog move 39,
