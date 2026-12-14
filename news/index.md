@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.109.0
 
 - **Kokanee are modelled in `default` again, and eleven salmon and
   steelhead presence cells are settled from the literature**
