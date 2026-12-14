@@ -740,7 +740,8 @@
 #' @noRd
 .lnk_manifest_write <- function(root, parts, files, configs,
                                 built = Sys.time(), group_parts = NULL,
-                                dependencies = NULL, tiles = NULL) {
+                                dependencies = NULL, tiles = NULL,
+                                tiles_diff = NULL) {
   m <- list(
     manifest_version = 1L,
     id = sub("/segment$", "", .lnk_export_dataset()),
@@ -769,6 +770,8 @@
     dependencies = dependencies,
     # one PMTiles file per config, built after the export (link#335)
     tiles = if (is.null(tiles)) list() else tiles,
+    # one PMTiles file per pair of configs, built after the tiles (link#593)
+    tiles_diff = if (is.null(tiles_diff)) list() else tiles_diff,
     files = files
   )
   path <- file.path(root, "manifest.json")
@@ -1180,6 +1183,8 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
     # its tiles were built from the parts just replaced (link#335)
     unlink(Sys.glob(file.path(root, "tiles", "v*",
                               paste0("config=", cf, ".pmtiles"))))
+    # and so were the change tiles naming it (link#593)
+    .lnk_tiles_diff_unlink(root, cf)
   }
   .lnk_export_dependencies_swap(root, stage)
   parts <- do.call(rbind, parts)
@@ -1196,7 +1201,8 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
   invisible(.lnk_manifest_write(root, parts, files, cfg_entries, built,
                                 group_parts = group_parts,
                                 dependencies = dependencies,
-                                tiles = prev$tiles))
+                                tiles = prev$tiles,
+                                tiles_diff = prev$tiles_diff))
 }
 
 #' Groups the export asked for and no schema of the config exported, one
@@ -1453,7 +1459,7 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
 .lnk_manifest_previous <- function(root, configs) {
   path <- file.path(root, "manifest.json")
   empty <- list(parts = NULL, files = NULL, group_parts = NULL,
-                configs = list(), tiles = NULL)
+                configs = list(), tiles = NULL, tiles_diff = NULL)
   if (!file.exists(path)) return(empty)
   m <- jsonlite::fromJSON(path, simplifyVector = FALSE)
   keep_parts <- Filter(function(p) !p$config %in% configs, m$parts)
@@ -1503,7 +1509,8 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
   list(parts = parts, files = files,
        group_parts = .lnk_manifest_previous_groups(root, m, configs),
        configs = keep_cfg,
-       tiles = .lnk_manifest_previous_tiles(root, m, configs))
+       tiles = .lnk_manifest_previous_tiles(root, m, configs),
+       tiles_diff = .lnk_manifest_previous_tiles_diff(root, m, configs))
 }
 
 #' The tiles a re-export keeps: those of the configs it does not name.

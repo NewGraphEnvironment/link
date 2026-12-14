@@ -17,6 +17,19 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-14) — change tiles: one config against another; BULK and MORR under `default` and `default_tuned` at the trial prefix (#593)
+
+**`lnk_tiles_diff_build(from, to)` writes `tiles/diff/v1/<to>~<from>.pmtiles`, layer `habitat_change`: per segment and species, `<sp>_spawning` and `<sp>_rearing` as +1 (`to` has it, `from` does not), -1 or 0, with `n_gained` and `n_lost`; every segment is a feature.** Contract `inst/extdata/tiles_habitat_diff_v1.yaml` (fingerprint pinned, the refusal causes included); the manifest lists entries under `tiles_diff[]`; `habitat_publish.R` BUILD `--tiles-diff=<to>~<from>`, PUBLISH puts, versions and reads them back. It refuses rather than guess: a segment in one config only, segment columns that differ, a species modelled in a group under one config only, access absent on both sides or differing. Mechanics: RUNBOOK §6d, "Change tiles: one config against another". Published on the owner's word (plan gate, 2026-12-06) to `s3://fresh-bc/habitat-trial/fwa/v1`: `default` (rebuilt at 0.107.1, replacing #566's tiles), `default_tuned`, and their change tiles; 71,399 segments, 13,715 changed; read back with 0 differences. Evidence: `data-raw/logs/tiles_tuned_593/`.
+
+**Owed:** tell the Wedzin Kwa webmap (the infrastructure repository) the three keys and layers; drop the `zz593_default` and `zz593_default_tuned` schemas, the build and export worktrees and the scratch roots on the host that built them, on the owner's word; delete every object version under `habitat-trial/` when the trial ends.
+
+**Facts not worth re-deriving:**
+- **Two configs sharing `cut` and `acc` tokens cut a group into the same segments when built at one commit from the same inputs for the same groups:** BULK 42,531 and MORR 28,868 segments in both builds here, none differing in line, measures, order or edge type.
+- **`default_tuned` takes rearing away on BULK and MORR:** BT −2,537 km net, ST −1,954, CH −1,180, CO −947; spawning down for CH, CO, PK, RB, SK and ST, up for BT (+183) and CM (+157). The model moves with the thresholds (`mad` over wet's discharge), so a change is the config as a whole. Neither group models grayling.
+- **A closure run (`--focal`) models the whole closure whatever the schema holds,** so `barriers_seed.R`'s `--targets` are the closure groups, not the focal ones; with only the focal ones, the run still adds the line-rule groups the closure reads.
+- **A driver's log written into the build worktree's root stamps every row `link_dirty`** (`lnk_stamp()` counts any path but `data-raw/logs`), and PUBLISH then refuses the build. Write run logs outside the tree.
+- **KISP, KLUM and LSKE hit the 30 min statement bound in fresh's near-river walk** (#487's stall shape), LSKE and KLUM while another session's build loaded the database. Re-run, they took 4.8 to 7.2 min.
+
 ## Status (2026-12-13) — kokanee modelled in `default` again; eleven salmon and steelhead cells from the literature (#553)
 
 **Backlog move 29 (#553) lands batches 38 and 49: #516 and #590.** `default`'s KO column is sourced by the knowledge repository's kokanee rule (owner, plan gate 2026-12-12): present where a counting `KO` record lies in a lake not on DFO's known sockeye lake list, or above an O. nerka barrier with a lake above it; `KO` records only, introduced kokanee counted. 126 groups added, KOTL, NATR, PARS kept, CARP removed, eleven with records kept absent: KO in 129 groups, `species_modelled.csv` pauses nothing, no tracker row pending. #590: KUSR CH added (McPhail and Carveth's *Field Key*: chinook spawn in Bennett Lake's tributaries), ten kept absent, the lower Liard chum on the owner's word. `acc-v10` (`next`) for the five `default`-family bundles, `acc-v9` retired (`next`); checksums by hand. Mechanics: RUNBOOK §7 ("The record rule", "Pausing a species"). Write-up: `research/kokanee_presence.md`. Evidence: `data-raw/logs/presence_check_516/`, `data-raw/logs/presence_literature_590/`, `data-raw/logs/kokanee_return_516/`.
@@ -2063,6 +2076,10 @@ When wiring a new correction CSV or break source, add it alone and compare again
 - Parameters are noun first: `gradient_recompute`, not `recompute_gradient`.
 - Issues and docs write column and table names in full: `linear_feature_id`, not `LFID`.
 - Write "New Graph Environment" or "newgraph", not the acronym; a config is named for what it is (`default`, not `nge`).
+
+### `RUNBOOK.md` ships with the package, so editing it is a release
+
+`RUNBOOK.md` is not in `.Rbuildignore`, so the built package carries it; a PR that edits it is a patch release at the least, never "no release". Check `.Rbuildignore` before writing "no file the package ships changed" in a PR body (#578 said so and was released as 0.106.1).
 
 ### Make a reviewer's copy with `git worktree`, never `cp -r`
 
