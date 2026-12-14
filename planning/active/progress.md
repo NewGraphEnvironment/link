@@ -64,3 +64,13 @@
 - Build (01:06 UTC): LSKE TIMEOUT at the 30 min statement bound in `frs_near_river_walk` (#487's shape, beside
   #584's BABL build loading the database); the run went on to KLUM. Owed after the run: re-model LSKE under its
   run_uid (longer bound), then `study_area_run.sh --recompute-only --run-uid=<uid>` over the run.
+
+## Phase 3, 2026-12-07 to 2026-12-14
+- Completed: `default` recovered (KISP, KLUM, LSKE re-modelled, recompute over 13 groups);
+  `default_tuned` seeded and built (43 min); segments identical; BUILD 3.0 min; read back 0
+  differences; owner ran PUBLISH with the override (the default build's run logs in the
+  worktree root stamped it dirty); read back from the bucket; PUBLISH's summary lines name the
+  change tiles (pinned, fails on the old driver); evidence README.
+- Commits: c1012216, 5d676f91, 70f3674b, 27783a08, 141db713, 90317f88, and this one.
+- Next: /code-check round 5 over Phase 3 (check.R, the driver's summary lines, the README),
+  then the verdict (enumeration, 5 rounds, inside-a-fix yes), archive, CLAUDE.md status, PR.

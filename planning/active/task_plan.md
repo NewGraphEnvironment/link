@@ -89,15 +89,18 @@ Decided in the plan (mechanism, promoted class; one line of why each):
 
 ## Phase 3: export, tile, publish, read back
 
-- [ ] Seed a root from `s3://fresh-bc/habitat-trial/fwa/v1`; BUILD
+- [x] Seeded a root from `s3://fresh-bc/habitat-trial/fwa/v1`; BUILD
       `--configs=default:zz593_default,default_tuned:zz593_default_tuned --wsgs=BULK,MORR
-      --tiles --tiles-diff=default_tuned~default` from a clean worktree at the branch head.
-- [ ] Read back each tiles file at z14 against its schema's rows, and the diff file against
-      the two schemas' flags (extend `data-raw/logs/tiles_trial_566/check.R` into
-      `data-raw/logs/tiles_tuned_593/`); counts of segments gained and lost per species.
-- [ ] PUBLISH to the trial prefix; md5 of each downloaded file against the manifest; presigned
-      read works, unsigned read gets 403.
-- [ ] Evidence README with the three keys, what each layer is, the grayling values used.
+      --tiles --tiles-diff=default_tuned~default` from a clean worktree at `70f3674b`: 3.0 min,
+      all verify (`141db713`).
+- [x] Read back at z14 (`check.R`): both configs 71,399 segments, 0 cells differ; the change
+      layer equals the change computed from the schemas, 13,715 segments changed;
+      `change_km.csv` by species, stage and group.
+- [x] PUBLISH to the trial prefix, run by the owner past the dirty-build refusal
+      (`LNK_PUBLISH_ALLOW`, auto mode refused the override): md5s equal, presigned 206,
+      unsigned 403 (`90317f88`). PUBLISH's summary lines now name the change tiles.
+- [x] Evidence README with the three keys, what each layer is, the grayling values used
+      (GR is not modelled in BULK or MORR, so no file carries a GR column).
 
 ## Validation
 
