@@ -143,6 +143,22 @@ issue, #612 · one umbrella filed, for move 40; move 25 waits on move 40, and mo
 #604, #605 and #609 closed by PR #613 (move 29) and PR #614 (move 39) after the go, before the build; #615 and
 #616, filed by move 29's build after the go, are left for the next pass
 
+**Verified:** 2026-12-14 against 31 open issues · **Produced by:** a read of the two open issues the file
+did not place (#615, #616) and their comments (none carried any); each premise against `origin/main` (c53bfc39,
+link 0.109.0): `lnk_presence()` builds `is_present` as `function(sp) sp %in% present`, `present` holding the
+presence table's species column names (lower case in every bundled table), so `"BT"` reads `FALSE` with no
+warning, while the package's own runs pass its readers (three calls in `R/lnk_pipeline_access.R`, and mapping
+code through `.lnk_presence_fn()` in `R/lnk_pipeline_mapping_code.R`) lower-case codes; `data-raw/logs/kokanee_return_516/README.md` records
+KOTL at 24.7 min on move 29's branch against 4.8 on main, one build each, with no step timed; the outside waits
+re-read: crate's snapshot contract (move 15), fwapg's decision on the default downstream walk (#366) and fresh's
+move giving `id_segment` its identity at assignment (#203), all still open; no open work in fresh or the
+knowledge repository on `lnk_presence()`'s species codes or on kokanee build time (`repo:NewGraphEnvironment/fresh
+is:open is_present`, `... lnk_presence`, `... kokanee build`, `... near_river slow`, and the same in the
+knowledge repository); the research check (2 files flagged: `upstream_input_provenance.md` on age, verified
+2026-10-13, for which one research issue is filed after a search found none on it, and the 2026-05-11 parity record on sections, a historical
+file move 24 left as it is) · the pass's own issue, #620 · one umbrella filed, for move 41; #616 joins the speed
+track; #593 closed by PR #618 (0.110.0) after the report, before the go
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -200,12 +216,13 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/621 | E | 29, 34 | opus |
 | - [ ] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | open | E | 29, 37 | opus |
 | - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
+| - [ ] 41 | #622 | 55: upper-case species codes in `lnk_presence()` (1 issue) | open | M | — | sonnet |
 | - [ ] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | open | L | 29, 37, 38, 39 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (in flight on its own branch), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (KOTL's `default` build took about five times as long once kokanee was modelled, cause not measured; a step-timed rebuild of KOTL says which step, and the next provincial run's per-group minutes whether other kokanee groups slowed), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -271,6 +288,7 @@ built and knowledge#120 reads it.
 | 52 | #609 | the crossings CSV read dropped: #604 | 1 | — | likely | the load stops reading a file the union throws away, so the gate's `none` row holds by construction |
 | 53 | #609 | a temp-table test scoped to its session: #605 | 1 | — | likely | one predicate; the same small review and test run as batch 52 |
 | 54 | #617 | the misc crossings: #611 | 1 | add a misc branch to the union (the issue's option 1, with its own proof and parity read) or take the file out of the four bundles (option 2) | — | one decision on a file eight bundles carry (four declare it, four inherit it) and no output reads; now that move 39 has stopped the load staging it |
+| 55 | #622 | upper-case species codes in `lnk_presence()`: #615 | 1 | — | likely | one function and its test; the package's own runs pass lower case, so no output moves; a refusal goes to the owner, and the build is then not headless |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -1075,6 +1093,27 @@ on this one, and moves 37 and 38 change a bundle and a range rule. It waits on m
 test and `RUNBOOK.md`) and 38 (the `default` family's `config.yaml` files and `RUNBOOK.md`); moves 29 (presence) and 39 (the load, the gate's map and the test
 pinning the misc file to `none`), which it clashed with at the read, have merged since.
 
+### 55. Upper-case species codes in `lnk_presence()`
+
+- [ ] Carried by move 41, #622
+
+**Touches:** `R/lnk_presence.R`, `tests/testthat/test-lnk_presence.R`, `man/lnk_presence.Rd`, `R/lnk_pipeline_mapping_code.R`, `tests/testthat/test-lnk_pipeline_mapping_code.R`
+
+#615 (`lnk_presence()`'s `is_present(sp)` is `sp %in% present`, where `present` holds the presence table's
+species column names, lower case in every bundled table, so `is_present("BT")` returns `FALSE` with no warning,
+as one evidence script read every species absent during move 29). The issue's two options: fold case inside
+`is_present()` (`tolower(sp)`), or refuse a code that is not lower case. A mechanism, so the plan decides it and
+names it; the issue calls folding the smaller change, and mapping code's other presence form already folds
+(`.lnk_presence_fn()`'s named-logical branch, from #351), which a test holds equal to `lnk_presence()`, so a
+refusal edits that reader and its test too. The package's own runs pass lower-case codes, so no persisted output and no
+token moves. `lnk_pipeline_access()`, `lnk_pipeline_mapping_code()` and
+`lnk_mapping_code()`, all exported, pass their species to `is_present()` as given, so an outside caller passing
+upper-case codes with an `lnk_presence()` object gets a silent skip or an empty mapping code today. Done when:
+`is_present()` given an upper-case code answers or refuses, a test pins it, and the roxygen `@return` bullet and
+example say which. Should the plan choose to refuse, those outside callers of `lnk_presence()` and of the three
+functions get an error where they got `FALSE`, a skip or an empty code, so the plan puts that choice to the owner,
+and the build is no longer one to run headless. No open move touches these files.
+
 ## Singles
 
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key; fresh's half is its open move giving `id_segment` its identity at assignment (its two earlier issues closed).
@@ -1085,6 +1124,7 @@ pinning the misc file to `none`), which it clashed with at the read, have merged
 
 ## Closed and transferred
 
+- #593: closed 2026-12-14 by PR #618 (0.110.0), on the publish track: the change tiles of `default` against `default_tuned` on BULK and MORR, after this pass's report and before its go.
 - #553: closed 2026-12-14 by PR #613 (0.109.0), move 29's merge, after this pass's go and before its build.
 - #516: closed 2026-12-14 by PR #613 (0.109.0), batch 38: kokanee back in `default`.
 - #590: closed 2026-12-14 by PR #613 (0.109.0), batch 49: eleven salmon and steelhead presence cells from the literature.
