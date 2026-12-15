@@ -9,13 +9,19 @@
 #   Rscript data-raw/habitat_publish.R --root=<dir> \
 #     --configs=default:fresh_default[,bcfishpass:fresh] \
 #     [--wsgs=DUNC,KOTL] [--species=BT,RB] [--replace] [--report=<dir>] \
-#     [--tiles]
+#     [--tiles] [--tiles-diff=<to>~<from>,...]
 #
 # --tiles: after the export, build each exported config's PMTiles
 # (lnk_tiles_build(), link#335; tippecanoe on the PATH) at
 # tiles/v1/config=<config>.pmtiles and list them in the manifest. Without it
 # an exported config has no tiles: they were built from the parts it
 # replaced, and PUBLISH refuses to drop live tiles.
+# --tiles-diff=<to>~<from>: after that, build the change tiles of config <to>
+# against config <from> (lnk_tiles_diff_build(), link#593) at
+# tiles/diff/v1/<to>~<from>.pmtiles; both configs' parts must be in the root.
+# An export naming either config drops its change tiles, as it drops tiles.
+# PUBLISH puts, versions, deletes and reads back change tiles as it does tiles,
+# and refuses to drop a live change tiles key unless LNK_PUBLISH_REPLACE=1.
 #
 # --wsgs / --species into a root that already holds more of a config stop
 # unless --replace: an export replaces each config it names wholesale.
@@ -105,7 +111,7 @@ root <- normalizePath(root, mustWork = FALSE)
 verify_tree <- function(root) {
   m <- jsonlite::fromJSON(file.path(root, "manifest.json"),
                           simplifyVector = FALSE)
-  ent <- c(m$parts, m$group_parts, m$files, m$tiles,
+  ent <- c(m$parts, m$group_parts, m$files, m$tiles, m$tiles_diff,
            if (!is.null(m$dependencies)) list(m$dependencies))
   bad <- Filter(Negate(is.null), lapply(ent, function(e) {
     f <- file.path(root, e$key)
@@ -196,10 +202,13 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     lost <- .lnk_manifest_regressions(live_m, m, live_names)
     # tiles lines carry their own remedies (#335)
     tl_lost <- .lnk_manifest_tiles_lost(live_m, m, live_names)
-    lost_tiles <- c(tl_lost, .lnk_manifest_tiles_redefined(live_m, m))
+    td_lost <- .lnk_manifest_tiles_diff_lost(live_m, m)
+    lost_tiles <- c(tl_lost, .lnk_manifest_tiles_redefined(live_m, m),
+                    td_lost)
     # a later contract version's key, which a newer link published: not this
     # link's to drop, REPLACE or not
-    later <- tl_lost[attr(tl_lost, "later") %||% logical(0)]
+    later <- c(tl_lost[attr(tl_lost, "later") %||% logical(0)],
+               td_lost[attr(td_lost, "later") %||% logical(0)])
     if (length(later) > 0L) {
       stop("this root would drop tiles a newer link published: ",
            paste(later, collapse = "; "), call. = FALSE)
@@ -239,10 +248,22 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # file twice from one input, #335), so an ETag already their md5 is them
   tl_same <- vapply(m$tiles, function(p) identical(have(p$key), p$md5),
                     logical(1))
+  # The change tiles' clause in a summary line; empty when the manifest has none.
+  td_clause <- function(n, of = NULL) {
+    if (length(m$tiles_diff) == 0L) return("")
+    paste0(", ", if (is.null(of)) n else sprintf("%d of %d", n, of),
+           " change tiles")
+  }
+  td_same <- vapply(m$tiles_diff, function(p) identical(have(p$key), p$md5),
+                    logical(1))
   step_done(sprintf("checks: %d keys listed, %d of %d files new, %d of %d per-group parts and %d of %d tiles unchanged",
                     length(etags), length(new_files), length(m$files),
                     sum(gp_same), length(m$group_parts), sum(tl_same),
                     length(m$tiles)))
+  if (length(m$tiles_diff) > 0L) {
+    step_done(sprintf("checks: %d of %d change tiles unchanged", sum(td_same),
+                      length(m$tiles_diff)))
+  }
 
   # Every put on one pool (LNK_PUBLISH_JOBS at once), each with --content-md5
   # so S3 refuses a body that does not hash to the manifest's md5, and each
@@ -264,7 +285,7 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
              .lnk_publish_put_call(bucket, paste(prefix, p$key, sep = "/"),
                                    file.path(root, p$key), pq, p$md5)
            }),
-    lapply(m$tiles[!tl_same], function(p) {
+    lapply(c(m$tiles[!tl_same], m$tiles_diff[!td_same]), function(p) {
       .lnk_publish_put_call(bucket, paste(prefix, p$key, sep = "/"),
                             file.path(root, p$key), "application/vnd.pmtiles",
                             p$md5)
@@ -273,9 +294,10 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   put_version <- vapply(res, .lnk_publish_put_version, character(1))
   names(put_version) <- vapply(calls, function(x) sub("^put ", "", x$label),
                                character(1))
-  step_done(sprintf("put %d new files, %d parts, %d of %d per-group parts, %d of %d tiles%s (%d at once)",
+  step_done(sprintf("put %d new files, %d parts, %d of %d per-group parts, %d of %d tiles%s%s (%d at once)",
                     length(new_files), length(m$parts), sum(!gp_same),
                     length(m$group_parts), sum(!tl_same), length(m$tiles),
+                    td_clause(sum(!td_same), length(m$tiles_diff)),
                     if (!is.null(m$dependencies)) ", the dependency map" else "",
                     min(jobs, length(calls))))
 
@@ -285,9 +307,10 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # local copy is what is read back; the manifest cannot name its own version
   # (list-object-versions).
   latest <- character(0)
-  if (any(gp_same) || any(tl_same)) {
+  if (any(gp_same) || any(tl_same) || any(td_same)) {
     dirs <- unique(sub("/.*$", "", vapply(c(m$group_parts[gp_same],
-                                            m$tiles[tl_same]),
+                                            m$tiles[tl_same],
+                                            m$tiles_diff[td_same]),
                                           function(p) p$key, character(1))))
     for (d in dirs) {
       latest <- c(latest, .lnk_publish_list(bucket, paste0(prefix, "/", d, "/"),
@@ -312,6 +335,9 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   for (i in seq_along(m$tiles)) {
     m$tiles[[i]]$version_id <- version(m$tiles[[i]]$key)
   }
+  for (i in seq_along(m$tiles_diff)) {
+    m$tiles_diff[[i]]$version_id <- version(m$tiles_diff[[i]]$key)
+  }
   if (!is.null(m$dependencies)) {
     m$dependencies$version_id <- version(m$dependencies$key)
   }
@@ -324,15 +350,17 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     unlink(tmp_man)
     stop("could not write the versioned manifest", call. = FALSE)
   }
-  step_done(sprintf("versions recorded for %d parts, %d per-group parts and %d tiles",
-                    length(m$parts), length(m$group_parts), length(m$tiles)))
+  step_done(sprintf("versions recorded for %d parts, %d per-group parts and %d tiles%s",
+                    length(m$parts), length(m$group_parts), length(m$tiles),
+                    td_clause(length(m$tiles_diff))))
   .lnk_publish_run(list(.lnk_publish_put_call(
     bucket, paste(prefix, "manifest.json", sep = "/"), f_man,
     "application/json", unname(tools::md5sum(f_man)),
     c("--cache-control", "no-cache"))))
   step_done("put manifest.json")
 
-  named <- paste(prefix, vapply(c(m$parts, m$group_parts, m$tiles),
+  named <- paste(prefix, vapply(c(m$parts, m$group_parts, m$tiles,
+                                  m$tiles_diff),
                                 function(p) p$key, character(1)), sep = "/")
   stale <- character(0)
   for (d in c("segment", "barriers", "barrier_overrides", "tiles")) {
@@ -372,9 +400,18 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     stop("the published manifest does not list the local tiles",
          call. = FALSE)
   }
+  td_keys <- function(mf) {
+    vapply(mf$tiles_diff, function(p) paste(p$key, p$md5), character(1))
+  }
+  if (!identical(td_keys(pub_m), td_keys(m))) {
+    stop("the published manifest does not list the local change tiles",
+         call. = FALSE)
+  }
   step_done("read back")
-  stamp(sprintf("published %d parts, %d per-group parts and %d tiles; %d stale keys deleted; %.1f min in all",
-                nrow(pub), length(m$group_parts), length(m$tiles), length(stale),
+  stamp(sprintf("published %d parts, %d per-group parts and %d tiles%s; %d stale keys deleted; %.1f min in all",
+                nrow(pub), length(m$group_parts), length(m$tiles),
+                td_clause(length(m$tiles_diff)),
+                length(stale),
                 as.numeric(difftime(Sys.time(), t_all, units = "mins"))))
   quit(save = "no")
 }
@@ -424,6 +461,26 @@ if ("--tiles" %in% commandArgs(trailingOnly = TRUE)) {
   })
   .lnk_manifest_tiles_set(root, tiles)
 }
+pairs <- unique(split_csv(opt("tiles-diff")))
+if (length(pairs) > 0L) {
+  # change tiles of <to> against <from>, from the parts in the root (#593)
+  cat_built <- lnk_catalog(file.path(root, "manifest.json"))
+  diffs <- lapply(pairs, function(pr) {
+    cf <- strsplit(pr, "~", fixed = TRUE)[[1]]
+    if (length(cf) != 2L || !all(nzchar(cf))) {
+      stop("--tiles-diff takes <to>~<from>, not '", pr, "'", call. = FALSE)
+    }
+    t1 <- Sys.time()
+    e <- lnk_tiles_diff_build(conn, cat_built, from = cf[2], to = cf[1], root,
+                              link_state = link_state)
+    stamp(sprintf("change tiles %s: %d segments, %d changed, %.1f MB in %.1f min",
+                  e$key, as.integer(e$features),
+                  as.integer(e$segments_changed), e$bytes / 1e6,
+                  as.numeric(difftime(Sys.time(), t1, units = "mins"))))
+    e
+  })
+  .lnk_manifest_tiles_diff_set(root, diffs)
+}
 DBI::dbDisconnect(conn)
 
 v <- verify_tree(root)
@@ -433,7 +490,10 @@ if (length(v$bad) > 0L) {
 }
 cat_local <- lnk_catalog(file.path(root, "manifest.json"))
 stamp("built ", nrow(cat_local), " parts, ",
-      length(v$manifest$tiles), " tiles and ",
+      length(v$manifest$tiles), " tiles, ",
+      if (length(v$manifest$tiles_diff) > 0L)
+        paste0(length(v$manifest$tiles_diff), " change tiles, ") else "",
+      "and ",
       length(v$manifest$files), " provenance/bundle files in ",
       format(round(difftime(Sys.time(), t0, units = "mins"), 1)),
       "; all verify")

@@ -17,6 +17,19 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-14) — change tiles: one config against another; BULK and MORR under `default` and `default_tuned` at the trial prefix (#593)
+
+**`lnk_tiles_diff_build(from, to)` writes `tiles/diff/v1/<to>~<from>.pmtiles`, layer `habitat_change`: per segment and species, `<sp>_spawning` and `<sp>_rearing` as +1 (`to` has it, `from` does not), -1 or 0, with `n_gained` and `n_lost`; every segment is a feature.** Contract `inst/extdata/tiles_habitat_diff_v1.yaml` (fingerprint pinned, the refusal causes included); the manifest lists entries under `tiles_diff[]`; `habitat_publish.R` BUILD `--tiles-diff=<to>~<from>`, PUBLISH puts, versions and reads them back. It refuses rather than guess: a segment in one config only, segment columns that differ, a species modelled in a group under one config only, access absent on both sides or differing. Mechanics: RUNBOOK §6d, "Change tiles: one config against another". Published on the owner's word (plan gate, 2026-12-06) to `s3://fresh-bc/habitat-trial/fwa/v1`: `default` (rebuilt at 0.107.1, replacing #566's tiles), `default_tuned`, and their change tiles; 71,399 segments, 13,715 changed; read back with 0 differences. Evidence: `data-raw/logs/tiles_tuned_593/`.
+
+**Owed:** tell the Wedzin Kwa webmap (the infrastructure repository) the three keys and layers; drop the `zz593_default` and `zz593_default_tuned` schemas, the build and export worktrees and the scratch roots on the host that built them, on the owner's word; delete every object version under `habitat-trial/` when the trial ends.
+
+**Facts not worth re-deriving:**
+- **Two configs sharing `cut` and `acc` tokens cut a group into the same segments when built at one commit from the same inputs for the same groups:** BULK 42,531 and MORR 28,868 segments in both builds here, none differing in line, measures, order or edge type.
+- **`default_tuned` takes rearing away on BULK and MORR:** BT −2,537 km net, ST −1,954, CH −1,180, CO −947; spawning down for CH, CO, PK, RB, SK and ST, up for BT (+183) and CM (+157). The model moves with the thresholds (`mad` over wet's discharge), so a change is the config as a whole. Neither group models grayling.
+- **A closure run (`--focal`) models the whole closure whatever the schema holds,** so `barriers_seed.R`'s `--targets` are the closure groups, not the focal ones; with only the focal ones, the run still adds the line-rule groups the closure reads.
+- **A driver's log written into the build worktree's root stamps every row `link_dirty`** (`lnk_stamp()` counts any path but `data-raw/logs`), and PUBLISH then refuses the build. Write run logs outside the tree.
+- **KISP, KLUM and LSKE hit the 30 min statement bound in fresh's near-river walk** (#487's stall shape), LSKE and KLUM while another session's build loaded the database. Re-run, they took 4.8 to 7.2 min.
+
 ## Status (2026-12-13) — kokanee modelled in `default` again; eleven salmon and steelhead cells from the literature (#553)
 
 **Backlog move 29 (#553) lands batches 38 and 49: #516 and #590.** `default`'s KO column is sourced by the knowledge repository's kokanee rule (owner, plan gate 2026-12-12): present where a counting `KO` record lies in a lake not on DFO's known sockeye lake list, or above an O. nerka barrier with a lake above it; `KO` records only, introduced kokanee counted. 126 groups added, KOTL, NATR, PARS kept, CARP removed, eleven with records kept absent: KO in 129 groups, `species_modelled.csv` pauses nothing, no tracker row pending. #590: KUSR CH added (McPhail and Carveth's *Field Key*: chinook spawn in Bennett Lake's tributaries), ten kept absent, the lower Liard chum on the owner's word. `acc-v10` (`next`) for the five `default`-family bundles, `acc-v9` retired (`next`); checksums by hand. Mechanics: RUNBOOK §7 ("The record rule", "Pausing a species"). Write-up: `research/kokanee_presence.md`. Evidence: `data-raw/logs/presence_check_516/`, `data-raw/logs/presence_literature_590/`, `data-raw/logs/kokanee_return_516/`.
@@ -2064,6 +2077,10 @@ When wiring a new correction CSV or break source, add it alone and compare again
 - Issues and docs write column and table names in full: `linear_feature_id`, not `LFID`.
 - Write "New Graph Environment" or "newgraph", not the acronym; a config is named for what it is (`default`, not `nge`).
 
+### `RUNBOOK.md` ships with the package, so editing it is a release
+
+`RUNBOOK.md` is not in `.Rbuildignore`, so the built package carries it; a PR that edits it is a patch release at the least, never "no release". Check `.Rbuildignore` before writing "no file the package ships changed" in a PR body (#578 said so and was released as 0.106.1).
+
 ### Make a reviewer's copy with `git worktree`, never `cp -r`
 
 Give a `/code-check` reviewer, or any frozen copy, `git worktree add <path> <ref>` of fresh or link, never a `cp -r` of the checkout.
@@ -2174,13 +2191,12 @@ mid-flight edit and a real regression look identical in a summary line. **A comm
 ### Spawning is your call, not the user's
 
 Deciding to spawn a subagent is an engineering judgment, the same kind as choosing
-to write a test or run a grep. **Do not ask permission for it.** The user is usually not
-positioned to answer, and under **Always Away** the work stalls until they wake up, for an
-answer that was yours to make.
+to write a test or run a grep. **Do not ask permission for it.** Under **Always Away** the work
+stalls until the user wakes up, for an answer that was yours to make.
 
 This does not soften `karpathy.md` §1's asks — *"if uncertain, ask"*. Those are about
 **what the user wants**: intent, scope, an ambiguous requirement, a tradeoff only they can
-weigh. This is about **how you carry it out**. Ask about intent; decide about mechanism.
+weigh. Ask about intent; decide about mechanism.
 
 #### Standing authorization: the harness bars the Agent tool by default on Opus 5
 
@@ -2223,7 +2239,7 @@ precondition. If a result must precede the next step, run it synchronously
 
 With nothing of the task left while a review or a long run is in flight, wait or finish without
 asking, and name the free moves (`planning/backlog.md`, `umbrella.sh next`) in the report. A
-waiting session starts none; a move starts in a fresh session.
+waiting session starts none.
 
 *7 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
@@ -2490,18 +2506,19 @@ session reads the body, not this conversation.
 ### What still interrupts, and where it goes
 
 A decision that permanently shapes stored data — a key, an identifier, a schema
-choice, a deprecation shim versus a hard rename — is the user's, and it goes to the
+choice, a shim or a hard rename — goes to the user at the
 **plan gate**, batched, as two or three concrete options with the recommended one
-first and the consequence stated, including a word or field an upstream contract lacks. Found mid-run, it is still the user's:
-ask it the same way, commit, and continue on the phases that do not depend on it
+first and the consequence stated, including a word or field an upstream contract lacks. Found mid-run, still theirs:
+ask it the same way, commit, and go on with the phases that do not need it
 (`planning.md`, "When Something Keeps Failing": escalating is not stopping).
 
 In plan mode, ask the "this changes what I build" forks together before `ExitPlanMode`.
 **Ask only a real fork** (stored data, a post outside our repos, a machine change bar the first-party install `newgraph.md` allows, a merge, scope
 and priority); do anything else and report it. A question opens with what is happening (what
-started, where, what it does first) and a link to catch up from, then the options.
+started, where, what it does first), a link to catch up from, then the options. A count it
+quotes names what it counts.
 
-*8 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+*9 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Record the owner's answers; promote a class only on the record
 
@@ -2564,11 +2581,12 @@ rather than propose (no imperative, a polite one included), and leave them every
 
 ### Review and thank outside PRs
 
-Edit the default `CONTRIBUTING.md` in `NewGraphEnvironment/.github`. Review outside pull requests
-as ours, asking for `Assisted-by:` if AI helped; thank the author in `NEWS.md` where kept, and as
-`ctb` if substantial.
+Default contributor files: `NewGraphEnvironment/.github`. Review an outside PR as ours, by its
+template: first ask, once, when "AI use" is blank or missing, and for `Assisted-by:` where it names
+a tool a commit lacks; then close what the guide says we may, with its reason. Thank in `NEWS.md`
+where kept, `ctb` if we judge it earned.
 
-*4 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+*5 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Credit Claude; a session link only on a cloud PR in a private repo
 
@@ -4303,7 +4321,7 @@ reconciliation, every time.
 **How to apply:** `gh issue view N --json body -q .body` into a file, revise,
 `gh issue edit N --body-file`. Name what changed and why when the correction is
 load-bearing — the goal is a body that reads correctly top to bottom, not an
-erasure of history. Comments are for genuine commentary: a merge notice, a
+erasure of history (a public scrub names neither, below). Comments are for genuine commentary: a merge notice, a
 cross-repo pointer, a question. Applies to PR bodies too. Commit messages are
 immutable history and are never rewritten this way.
 
@@ -4372,6 +4390,13 @@ organisation, and it names internal work as it does so.
 - **One exception: the R&D tracking cross-reference.** `/gh-pr-push` writes it into PR
   bodies, resolved from the tracking issues' titles. It stays: it is deliberate claim
   tagging, and the only private pointer this rule allows.
+- **Say what is built and where it goes, never why work is kept private or when it opens:**
+  licence questions about others' data, those reasons and plans to open it stay in private records.
+- **Name the work, not a campaign** ("habitat map", not "publish").
+- **Write about another project's work as its maintainer would read it:** what we do with it,
+  never a review of their licence or choices.
+- **A scrub's public trace is neutral:** its commit, PR, issue, NEWS and `planning/` describe
+  the change ("tighten descriptions"), never what was removed or why.
 - **A scrub covers the surfaces you were editing; re-grep the others before merging.** The
   issue body is drafted at plan time and the code later, so scrubbing the tree and the PR
   body leaves the body untouched. `/gh-pr-merge` step 3b is the moment to grep it, then
@@ -4395,7 +4420,7 @@ This is the public-repo half of the rule that keeps project and client identifie
 public text. Both apply wherever the destination is public, whichever repo the session is
 running in.
 
-*22 lines of evidence for this rule are in `conventions/feature-workflow.md`.*
+*29 lines of evidence for this rule are in `conventions/feature-workflow.md`.*
 
 
 # LLM Behavioral Guidelines
