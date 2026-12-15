@@ -1,3 +1,11 @@
+# link (development version)
+
+- **`default_minimal_mad`: the minimal network on wet's discharge with the main-stem fill** ([#598](https://github.com/NewGraphEnvironment/link/issues/598); backlog move 37, [#601](https://github.com/NewGraphEnvironment/link/issues/601)).
+  - **A new bundle,** `extends: default_minimal` (the first shipped bundle three deep), with `default_mad`'s method table (every group on `mad`, a byte copy), `discharge_source: wet`, `discharge_fill: true` and its own schema, `fresh_default_minimal_mad`. It gives the knowledge repository's flow retune a build on the discharge `default_tuned` and `default_mad` classify on, on the network its published thresholds were tuned on. The fill reaches a group only where its classification reads discharge, so on `default`'s all-`cw` table the two keys alone would fill nothing (owner, plan gate).
+  - **No vocabulary row:** it resolves `cut-min-2 acc-v10 grad-seg q-wet-fill` from existing rows. No other bundle's tokens or `config_hash` move.
+  - **Measured on BULK and PARS** (`data-raw/logs/minimal_wet_598/`): segments and accessible km identical to `default_minimal`'s; the run logs wet, the fill and its coverage (BULK 440 of 26,099 lines with no flow, PARS 490 of 31,095); the switch to `mad` moves BT, RB, CM, PK and ST spawning and rearing within 0.5 percentage points of #389's change on the full network, CO rearing and SK by more (SK rearing −8.9 % against −25.5 %); #389's builds predate #553, `acc-v10` and fresh 0.60.1, so the comparison is across those changes too. Every host that runs it needs wet's table loaded.
+  - Mechanics: RUNBOOK §6b and §7; write-up: `research/minimal_network.md`.
+
 # link 0.110.0
 
 - **Change tiles: one config's habitat against another's, segment by segment** ([#593](https://github.com/NewGraphEnvironment/link/issues/593)).

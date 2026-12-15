@@ -279,6 +279,15 @@ test_that("each shipped config resolves to its tokens", {
     c(cut = "cut-full-top-5", acc = "acc-v10", grad = "grad-seg",
       flow = "q-wet-fill"))
   expect_identical(
+    lnk_vocabulary_resolve(lnk_config("default_minimal")),
+    c(cut = "cut-min-2", acc = "acc-v10", grad = "grad-seg",
+      flow = "q-fwapg"))
+  # default_minimal_mad shares default_minimal's cut and default_tuned's flow.
+  expect_identical(
+    lnk_vocabulary_resolve(lnk_config("default_minimal_mad")),
+    c(cut = "cut-min-2", acc = "acc-v10", grad = "grad-seg",
+      flow = "q-wet-fill"))
+  expect_identical(
     lnk_vocabulary_resolve(lnk_config("bcfishpass")),
     c(cut = "cut-full-ssf-all-4", acc = "acc-bcfp-6", grad = "grad-seg",
       flow = "q-fwapg"))
@@ -322,6 +331,17 @@ test_that("default_minimal differs from default only in its cut token (#415)", {
   # only the cuts differ, and that must hold when default's acc token moves.
   others <- c("acc", "grad", "flow")
   expect_identical(minimal[others], def[others])
+})
+
+test_that("default_minimal_mad differs from default_minimal only in its flow token (#598)", {
+  mm <- lnk_vocabulary_resolve(lnk_config("default_minimal_mad"))
+  minimal <- lnk_vocabulary_resolve(lnk_config("default_minimal"))
+  expect_identical(mm[["flow"]], "q-wet-fill")
+  # Compared with default_minimal, not named: the two networks are compared
+  # because only the discharge and size model differ, and that must hold
+  # when default_minimal's other tokens move.
+  others <- c("cut", "acc", "grad")
+  expect_identical(mm[others], minimal[others])
 })
 
 test_that("grad-parent-2 is live and only default_parent resolves to it (#444, #463, #386)", {

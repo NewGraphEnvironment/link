@@ -264,8 +264,9 @@
 
 #' Whether a bundle fills discharge (`cfg$pipeline$discharge_fill`, #305)
 #'
-#' Absent means `FALSE`: `default_tuned` and `default_mad` set it, so `default`,
-#' `bcfishpass` and the bundles with `extends: ~` keep the raw table.
+#' Absent means `FALSE`: `default_tuned`, `default_mad` and `default_minimal_mad`
+#' set it, so `default`, `default_minimal`, `bcfishpass` and the bundles with
+#' `extends: ~` keep the raw table.
 #' @noRd
 .lnk_discharge_fill <- function(cfg) {
   isTRUE(cfg$pipeline$discharge_fill)

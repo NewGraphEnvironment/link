@@ -1,0 +1,5 @@
+"bundle","watershed_group_code","run_id","link_sha","link_dirty","fresh_version","config_name","discharge_source","discharge_fill","discharge_lines","discharge_lines_no_flow","token_cut","token_acc","token_grad","token_flow"
+"default_minimal","BULK","m4-20261214T165605.002-0e6c6f","1a8681f6fede9f6227dcd9047ee8ad1ad953bc95",FALSE,"0.60.1","default_minimal","fwapg",FALSE,0,0,"cut-min-2","acc-v10","grad-seg","q-fwapg"
+"default_minimal","PARS","m4-20261214T170836.299-42d5ff","1a8681f6fede9f6227dcd9047ee8ad1ad953bc95",FALSE,"0.60.1","default_minimal","fwapg",FALSE,0,0,"cut-min-2","acc-v10","grad-seg","q-fwapg"
+"default_minimal_mad","BULK","m4-20261214T170235.659-ecb9da","1a8681f6fede9f6227dcd9047ee8ad1ad953bc95",FALSE,"0.60.1","default_minimal_mad","wet",TRUE,26099,440,"cut-min-2","acc-v10","grad-seg","q-wet-fill"
+"default_minimal_mad","PARS","m4-20261214T171359.351-6243a1","1a8681f6fede9f6227dcd9047ee8ad1ad953bc95",FALSE,"0.60.1","default_minimal_mad","wet",TRUE,31095,490,"cut-min-2","acc-v10","grad-seg","q-wet-fill"

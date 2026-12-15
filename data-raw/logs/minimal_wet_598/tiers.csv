@@ -1,0 +1,8 @@
+"bundle","wsg","tier","n_segments","km"
+"default_minimal","BULK","none",1118,436.23
+"default_minimal","PARS","modelled",1898,674.07
+"default_minimal","PARS","none",6,0.34
+"default_minimal_mad","BULK","fill_upstream",4,0.25
+"default_minimal_mad","BULK","modelled",1114,435.97
+"default_minimal_mad","PARS","fill_upstream",6,0.34
+"default_minimal_mad","PARS","modelled",1898,674.07

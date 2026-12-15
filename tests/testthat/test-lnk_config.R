@@ -387,6 +387,63 @@ test_that("default_mad is default on mad everywhere, on wet's filled discharge",
                    lnk_vocabulary_resolve(lnk_config("default_tuned")))
 })
 
+# -- default_minimal_mad: the minimal network on mad, wet filled (#598) --------
+
+test_that("default_minimal_mad is default_minimal on mad, on wet's filled discharge", {
+  cfg <- lnk_config("default_minimal_mad")
+  m <- lnk_config("default_minimal")
+  def <- lnk_config("default")
+  # The first shipped bundle three deep.
+  expect_identical(cfg$extends, "default_minimal")
+  expect_identical(cfg$chain, c(cfg$dir, m$chain))
+  expect_identical(cfg$pipeline$schema, "fresh_default_minimal_mad")
+  expect_identical(.lnk_discharge_source(cfg), "wet")
+  expect_true(.lnk_discharge_fill(cfg))
+  # Its pipeline is default_minimal's plus the two discharge keys; the cuts
+  # are default_minimal's.
+  own_keys <- c("schema", "discharge_source", "discharge_fill")
+  expect_setequal(names(cfg$pipeline),
+                  c(names(m$pipeline), "discharge_source", "discharge_fill"))
+  expect_identical(cfg$pipeline[setdiff(names(cfg$pipeline), own_keys)],
+                   m$pipeline[setdiff(names(cfg$pipeline), own_keys)])
+  expect_identical(.lnk_break_order(cfg), .lnk_break_order(m))
+  # Only the method table is its own, a byte copy of default_mad's.
+  own <- "parameters_habitat_method"
+  expect_identical(cfg$files[[own]]$path,
+                   file.path(cfg$dir, "parameters_habitat_method.csv"))
+  expect_identical(cfg$files[setdiff(names(cfg$files), own)],
+                   m$files[setdiff(names(m$files), own)])
+  expect_identical(
+    unname(tools::md5sum(cfg$files[[own]]$path)),
+    unname(tools::md5sum(lnk_config("default_mad")$files[[own]]$path)))
+  expect_identical(cfg$rules, def$rules)
+  expect_identical(cfg$dimensions, def$dimensions)
+  # Its provenance names its own copy, not default's inherited one.
+  expect_identical(.lnk_provenance_path(cfg, "parameters_habitat_method.csv"),
+                   file.path(cfg$dir, "parameters_habitat_method.csv"))
+  # Every group of the presence table on mad: an unlisted group falls back
+  # to cw.
+  pm <- .lnk_habitat_method_read(cfg$files$parameters_habitat_method$path)
+  pres <- utils::read.csv(def$files$wsg_species_presence$path,
+                          check.names = FALSE, stringsAsFactors = FALSE)
+  wsgs <- unique(pres$watershed_group_code)
+  expect_setequal(pm$watershed_group_code, wsgs)
+  expect_true(all(pm$model == "mad"))
+  v <- lnk_config_verify(cfg)
+  expect_false(any(v$byte_drift | v$shape_drift | v$missing))
+
+  # What the bundle is for: the fill reaches every group, where on
+  # default_minimal (every group on cw) it reaches none.
+  skip_if_not_installed("fresh")
+  expect_false(.lnk_discharge_read_rules(cfg))
+  expect_true(all(vapply(wsgs, function(w) .lnk_discharge_fill_applied(cfg, w),
+                         logical(1))))
+  m_fill <- m
+  m_fill$pipeline$discharge_fill <- TRUE
+  expect_false(any(vapply(wsgs, function(w) .lnk_discharge_fill_applied(m_fill, w),
+                          logical(1))))
+})
+
 # -- default_minimal: the same model on a minimal network (#415) --------------
 
 test_that("default_minimal extends default and overrides only schema and cuts", {
@@ -715,7 +772,8 @@ test_that("no shipped bundle pauses a species since kokanee's return (#516)", {
   rules_sp <- c("BT", "CH", "CM", "CO", "PK", "SK", "ST", "WCT", "KO", "RB", "GR")
   # KO is modelled again since #516 (RB since #501)
   for (b in c("default", "default_tuned", "default_minimal", "default_parent",
-              "default_mad", "default_extrabreaks", "default_rearbreaks")) {
+              "default_mad", "default_minimal_mad", "default_extrabreaks",
+              "default_rearbreaks")) {
     expect_identical(lnk_config(b)$species, rules_sp, info = b)
     expect_identical(lnk_config(b)$species_paused, character(0), info = b)
   }

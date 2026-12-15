@@ -1,0 +1,36 @@
+name: default_minimal_mad
+description: |
+  The `default_minimal` bundle (default on a minimal network, link#415) with
+  every watershed group on mean annual discharge (`mad`), read from wet's
+  discharge with main stems filled (link#598): the flows `default_tuned` and
+  `default_mad` classify on, on the network the knowledge repository's
+  published thresholds were tuned on, so they can be retuned on the discharge
+  they are used with. Streams are sized by the MAD ranges in default's
+  parameters_habitat_thresholds.csv, so habitat flags differ from
+  `default_minimal`'s as `default_mad`'s differ from `default`'s; the cuts,
+  access and everything else are `default_minimal`'s. Where a line has no wet
+  value even after the fill, every MAD test fails and the line holds no stream
+  habitat outside known-habitat ranges; the run log counts those lines per group
+  (<schema>.log.discharge_lines_no_flow, link#387).
+
+extends: default_minimal
+
+files:
+  parameters_habitat_method:
+    path: parameters_habitat_method.csv
+
+pipeline:
+  schema: fresh_default_minimal_mad
+  # Edge 1250 lines (main flow through double-line rivers) with no value take
+  # one along the network (link#305; see default_tuned/config.yaml).
+  discharge_fill: true
+  # wet's annual pick (link#331). Every host that runs this bundle needs
+  # wet's table: data-raw/discharge_wet_load.R.
+  discharge_source: wet
+
+provenance:
+  parameters_habitat_method.csv:
+    source: link (hand-authored; link#598). A byte copy of default_mad's, every group of default's presence table on `mad`
+    synced: '2026-12-14'
+    checksum: sha256:baad3ec24578d1ec48af80a581fa056965cd20c963b0e027b06354b01badc972
+    shape_checksum: sha256:cf285e3c204249a6b628424979ef780baa271add44cc8ea6512a44d6671a9eb5
