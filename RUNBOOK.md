@@ -1388,11 +1388,14 @@ record above its start, and segments are longer), rearing (the
 connectivity pass drops less), the user habitat overlay (no cut at a
 range’s end) and the crossing fields (no cut at a crossing). Observation
 lifts still move its cuts: on the four groups 0 to 1.2 % of km.
+`default_minimal_mad` (#598) is the same network on `mad` and wet’s
+filled discharge, so it shares the cut, acc and grad tokens and reads
+`q-wet-fill`.
 
 | Source set | Cuts at | Status |
 |----|----|----|
 | `full` | observations, access-gradient positions, falls, user-definite barriers, habitat end points, crossings | `cut-full-top`, `cut-full-ssf-all` |
-| `min` | gradient barriers where a modelled species’ access changes, falls, user-definite barriers | `cut-min` (`default_minimal`, \#415) |
+| `min` | gradient barriers where a modelled species’ access changes, falls, user-definite barriers | `cut-min` (`default_minimal`, \#415; `default_minimal_mad`, \#598) |
 | a barriers-only set | falls and user-definite barriers, no access-gradient cuts | room in the pattern; named when built |
 | a no-cut set | FWA’s own segments | room in the pattern; named when built |
 
@@ -2620,6 +2623,12 @@ too.
   `fresh_default_minimal`. Its `break_order` replaces the parent’s list,
   because `pipeline:` merges one key at a time; `break_order: ~` is
   refused at manifest load.
+- **`default_minimal_mad` is the first shipped bundle three deep**
+  (#598: `extends: default_minimal`, which extends `default`): its own
+  method table, the two discharge keys and its schema; `cfg$chain` lists
+  all three directories, and its provenance entry points
+  [`lnk_config_verify()`](https://newgraphenvironment.github.io/link/reference/lnk_config_verify.md)
+  at its own copy of the method table.
 - **`default_tuned` is a thin bundle** (`extends: default`). Inherited
   provenance entries carry `.dir`, `cfg$chain` lists the extends
   directories, and `.lnk_config_hash()` hashes every `config.yaml` on
@@ -2822,14 +2831,14 @@ dispatch.**
   `default`’s buckets keep only polygons connected to same-species
   spawning, except SK’s and KO’s (their spawning is anchored on their
   lake rearing). In `default` they are inert until a group is moved to
-  `mad`; `default_tuned` and `default_mad` put every group on `mad`
-  (#480). At `default`’s values the two models agreed within about 5 %
-  for these species on \#307’s build (NATR, ADMS, fwapg’s discharge
-  without the fill), but not on wet’s with the fill: in PARS `mad` reads
-  BT and RB rearing 12–14 % above `cw`, and over PARS and TESR’s Yukon
-  groups GR spawning 11.5 % below it since \#583
-  (`data-raw/logs/grayling_default_580/km.csv`); nor for the salmon,
-  whose MAD minima were never converted
+  `mad`; `default_tuned`, `default_mad` and `default_minimal_mad` put
+  every group on `mad` (#480, \#598). At `default`’s values the two
+  models agreed within about 5 % for these species on \#307’s build
+  (NATR, ADMS, fwapg’s discharge without the fill), but not on wet’s
+  with the fill: in PARS `mad` reads BT and RB rearing 12–14 % above
+  `cw`, and over PARS and TESR’s Yukon groups GR spawning 11.5 % below
+  it since \#583 (`data-raw/logs/grayling_default_580/km.csv`); nor for
+  the salmon, whose MAD minima were never converted
   (`data-raw/logs/default_mad_389/`). Read
   `research/habitat_discharge.md` before moving one. link also skips the
   stream-order rearing bypass (`frs_order_child`) for a `mad` group —
@@ -2858,11 +2867,11 @@ dispatch.**
   stream habitat with no error. BULK has none in the local fwapg; 123
   groups have any. Check `count(mad_m3s)` before moving a group.
 - **River-polygon main stems are filled under `discharge_fill`** (#305;
-  `default_tuned` and `default_mad`, absent means off). Inside covered
-  groups, 22 % of edge 1250 km has no value: rows missing from the table
-  or rows with a NULL value, almost all order 4+. \#300 measured that
-  gap as `mad`’s most-used loss. An edge 1250 line with no value takes,
-  in order:
+  `default_tuned`, `default_mad` and `default_minimal_mad`, absent means
+  off). Inside covered groups, 22 % of edge 1250 km has no value: rows
+  missing from the table or rows with a NULL value, almost all order 4+.
+  \#300 measured that gap as `mad`’s most-used loss. An edge 1250 line
+  with no value takes, in order:
   1.  the nearest valued line upstream on its `blue_line_key` (a lower
       bound);
   2.  else the nearest valued line downstream on it;
@@ -2923,6 +2932,17 @@ dispatch.**
     `default_tuned` the filled thresholds together with
     `default_tuned`’s own dimensions (CH rearing’s near-river pair at
     `both`). A group missing from its method table falls back to `cw`.
+  - **`default_minimal_mad`** (#598) is `default_minimal` with
+    `default_mad`’s method table (a byte copy) and its two discharge
+    keys (`fresh_default_minimal_mad`), so the knowledge repository’s
+    flow thresholds, tuned on a `default_minimal` build (fwapg,
+    unfilled, every group `cw`), can be retuned on wet’s filled
+    discharge on the same network. Set beside `default_minimal` it
+    measures the switch to `mad` on the minimal network; its segments
+    and access equal `default_minimal`’s. A child of `default_minimal`
+    setting only the two keys would fill nothing: the fill reaches a
+    group only where classification reads discharge, and `default`’s
+    table is all `cw`.
   - **Every host that runs a wet config needs wet’s table**, `cw` groups
     included, because prepare joins discharge for every group; prepare
     stops with the load command when it is missing.
