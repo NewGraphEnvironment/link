@@ -12,12 +12,12 @@ No plan gate in this pane: a running coordinator dispatched this park (the coord
 
 - #615 gets a move of its own (move 41, batch 55): no open move touches its files, and the `lanes` check reads it free beside every open move. Its row sits between move 38's and move 40's, since rows are in the order to take them and the ranking below puts it above move 40.
 - #616 joins the speed track rather than a move: it is a measurement of provincial-run minutes (a step-timed KOTL rebuild, then the next provincial run's per-group minutes), which is what the speed track carries, and it shares no files with any move. The build attaches it with `umbrella.sh attach`, which labels it `track:speed` and adds it to that track's umbrella table.
-- Batch 55's gate is `—`: folding case or refusing an upper-case code is a mechanism, so move 41's own plan decides it and names it.
+- Batch 55's gate is `—`: folding case or refusing an upper-case code is a mechanism, so move 41's own plan decides it and names it; a refusal goes to the owner, and the build is then not headless (added after the go, code-check round 6).
 - One research issue is filed for `research/upstream_input_provenance.md` (flagged on age). The 2026-05-11 parity record, flagged on sections, is the historical file move 24 left as it is, as every pass since has said; no issue for it.
 
 ## The report
 
-*Corrected after the go (code-check rounds 1 to 3, `review-round1.md` to `review-round3.md`): three passages below read as first drafted. "Every reader in the package passes lower-case codes" holds only for the package's own runs: `lnk_pipeline_access()`, `lnk_pipeline_mapping_code()` and `lnk_mapping_code()` are exported and pass species to `is_present()` as given. Mapping code does not lower-case its species itself; its persist caller does. A refusal goes to the owner, and the umbrella says so. The filed text, #622 and batch 55 of `planning/backlog.md`, carries the corrections.*
+*Corrected after the go (code-check rounds 1 to 3, `review-round1.md` to `review-round3.md`): three passages below read as first drafted. "Every reader in the package passes lower-case codes" holds only for the package's own runs: `lnk_pipeline_access()`, `lnk_pipeline_mapping_code()` and `lnk_mapping_code()` are exported and pass species to `is_present()` as given. The clause saying mapping code lower-cases its species before it asks was cut. A refusal goes to the owner, and the umbrella says so. The filed text, #622 and batch 55 of `planning/backlog.md`, carries the corrections.*
 
 ### Proposed closures
 
