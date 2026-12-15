@@ -1,0 +1,362 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] HARR prologue 1.26 s
+NOTICE:  table "zz_lnk_access_prior_harr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_harr" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] HARR habitat gate: 1259 segments (442.445 km) settled
+[wsg_recompute_one] HARR recomputed in 0.21 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] ELKR prologue 1.26 s
+NOTICE:  table "zz_lnk_access_prior_elkr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_elkr" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] ELKR habitat gate: 296 segments (121.795 km) settled
+[wsg_recompute_one] ELKR recomputed in 0.29 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] LFRA prologue 1.26 s
+NOTICE:  table "zz_lnk_access_prior_lfra" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lfra" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] LFRA habitat gate: 953 segments (346.951 km) settled
+[wsg_recompute_one] LFRA recomputed in 0.28 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] BABL prologue 1.29 s
+NOTICE:  table "zz_lnk_access_prior_babl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_babl" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] BABL habitat gate: 384 segments (130.439 km) settled
+[wsg_recompute_one] BABL recomputed in 2.00 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] KISP prologue 1.33 s
+NOTICE:  table "zz_lnk_access_prior_kisp" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kisp" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] KISP habitat gate: 999 segments (381.666 km) settled
+[wsg_recompute_one] KISP recomputed in 0.42 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] BULL prologue 1.26 s
+NOTICE:  table "zz_lnk_access_prior_bull" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bull" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] BULL habitat gate: 141 segments (50.456 km) settled
+[wsg_recompute_one] BULL recomputed in 0.15 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] STHM prologue 1.32 s
+NOTICE:  table "zz_lnk_access_prior_sthm" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sthm" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] STHM habitat gate: 314 segments (105.244 km) settled
+[wsg_recompute_one] STHM recomputed in 0.19 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] MSKE prologue 1.30 s
+NOTICE:  table "zz_lnk_access_prior_mske" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mske" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] MSKE habitat gate: 1324 segments (828.232 km) settled
+[wsg_recompute_one] MSKE recomputed in 0.51 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] BULK prologue 1.31 s
+NOTICE:  table "zz_lnk_access_prior_bulk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bulk" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] BULK habitat gate: 530 segments (151.218 km) settled
+[wsg_recompute_one] BULK recomputed in 0.52 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] LARL prologue 1.27 s
+NOTICE:  table "zz_lnk_access_prior_larl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_larl" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] LARL habitat gate: 346 segments (119.837 km) settled
+[wsg_recompute_one] LARL recomputed in 0.25 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] KLUM prologue 1.31 s
+NOTICE:  table "zz_lnk_access_prior_klum" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_klum" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] KLUM habitat gate: 1912 segments (747.034 km) settled
+[wsg_recompute_one] KLUM recomputed in 0.41 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] THOM prologue 1.33 s
+NOTICE:  table "zz_lnk_access_prior_thom" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_thom" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] THOM habitat gate: 1654 segments (218.100 km) settled
+[wsg_recompute_one] THOM recomputed in 0.30 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] FRCN prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_frcn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_frcn" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] FRCN habitat gate: 1257 segments (275.041 km) settled
+[wsg_recompute_one] FRCN recomputed in 0.39 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] ADMS prologue 1.23 s
+NOTICE:  table "zz_lnk_access_prior_adms" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_adms" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] ADMS habitat gate: 351 segments (99.713 km) settled
+[wsg_recompute_one] ADMS recomputed in 0.82 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] KOTL prologue 1.28 s
+NOTICE:  table "zz_lnk_access_prior_kotl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kotl" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] KOTL habitat gate: 483 segments (166.643 km) settled
+[wsg_recompute_one] KOTL recomputed in 0.28 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] LSKE prologue 1.33 s
+NOTICE:  table "zz_lnk_access_prior_lske" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lske" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] LSKE habitat gate: 2275 segments (793.878 km) settled
+[wsg_recompute_one] LSKE recomputed in 0.48 min (persist=fresh_parity441)
+[1] 0
+[1] 0
+[wsg_recompute_one] BABR prologue 1.30 s
+NOTICE:  table "zz_lnk_access_prior_babr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_babr" does not exist, skipping
+
+Warning messages:
+1: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+2: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+3: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+4: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+5: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+6: In st_read.DBIObject(conn, query = query) :
+  Could not find a simple features geometry column. Will return a `data.frame`.
+[wsg_recompute_one] BABR habitat gate: 530 segments (338.688 km) settled
+[wsg_recompute_one] BABR recomputed in 0.35 min (persist=fresh_parity441)
