@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.111.0
 
 - **`default_minimal_mad`: the minimal network on wet's discharge with the main-stem fill** ([#598](https://github.com/NewGraphEnvironment/link/issues/598); backlog move 37, [#601](https://github.com/NewGraphEnvironment/link/issues/601)).
   - **A new bundle,** `extends: default_minimal` (the first shipped bundle three deep), with `default_mad`'s method table (every group on `mad`, a byte copy), `discharge_source: wet`, `discharge_fill: true` and its own schema, `fresh_default_minimal_mad`. It gives the knowledge repository's flow retune a build on the discharge `default_tuned` and `default_mad` classify on, on the network its published thresholds were tuned on. The fill reaches a group only where its classification reads discharge, so on `default`'s all-`cw` table the two keys alone would fill nothing (owner, plan gate).
