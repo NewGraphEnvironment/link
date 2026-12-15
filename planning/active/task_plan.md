@@ -108,13 +108,13 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 5: Review and ship
 
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md` (step 7's umbrella numbers included)
+- [x] `/code-check branch` after the last edit to `planning/backlog.md` (step 7's umbrella numbers included)
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #620` outside any code span (no agreed closures)
 
 ## Validation
 
 - [ ] Tests pass (no code changes: the pass edits `planning/backlog.md` only)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
