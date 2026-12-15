@@ -1,0 +1,15 @@
+no FISS absence rule for: CO, GR, ST; not assessed
+17:40:36 validating default (score480_default), buffer 0 m
+17:41:05 validating default (score480_default), buffer 100 m
+17:41:33 validating default_tuned (score480_default_tuned), buffer 0 m
+17:42:12 validating default_tuned (score480_default_tuned), buffer 100 m
+17:42:41 validating default_mad (score480_default_mad), buffer 0 m
+17:43:10 validating default_mad (score480_default_mad), buffer 100 m
+17:44:02 default_tuned: user_habitat_classification spawning reaches for CH in its groups, skipped
+17:44:06 default_tuned: user_habitat_classification spawning reaches for CO in its groups, skipped
+17:44:12 default_tuned: user_habitat_classification spawning reaches for ST in its groups, skipped
+17:44:35 default_mad: user_habitat_classification spawning reaches for CH in its groups, skipped
+17:44:38 default_mad: user_habitat_classification spawning reaches for CO in its groups, skipped
+17:44:44 default_mad: user_habitat_classification spawning reaches for ST in its groups, skipped
+17:44:51 wrote data-raw/logs/default_tuned_480
+exit=0
