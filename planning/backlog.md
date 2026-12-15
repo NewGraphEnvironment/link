@@ -197,7 +197,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 29 | #553 | 38, 49: kokanee back in `default`, eleven salmon and steelhead presence cells (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/613 | E | 12, 23, 26, 27, 28, 31, 32, 33, 34, 35 | opus |
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 | - [x] 36 | #600 | 47, 48: two `data-raw/` scripts made safe to re-run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/607 | K | — | sonnet |
-| - [ ] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | open | E | 29, 34 | opus |
+| - [x] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/621 | E | 29, 34 | opus |
 | - [ ] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | open | E | 29, 37 | opus |
 | - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
 | - [ ] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | open | L | 29, 37, 38, 39 | opus |
@@ -983,7 +983,7 @@ new `acc` row pays for both. Gate: each cell's call; whether McPhail (2007), not
 
 ### 50. A minimal-network bundle on wet's discharge with the fill
 
-- [ ] Carried by move 37, #601
+- [x] Carried by move 37, #601 (merged in https://github.com/NewGraphEnvironment/link/pull/621)
 
 **Touches:** `inst/extdata/configs/default_minimal/config.yaml`, a new `inst/extdata/configs/default_minimal_wet/config.yaml`, `inst/extdata/vocabulary.csv`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_vocabulary.R`, `RUNBOOK.md`, a new `data-raw/logs/minimal_wet_598/`
 
