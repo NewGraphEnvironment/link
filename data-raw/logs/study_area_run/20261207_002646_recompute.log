@@ -1,0 +1,114 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] WORC prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_worc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_worc" does not exist, skipping
+
+[wsg_recompute_one] WORC FAILED (post-condition): WORC BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+WORC BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+[WARN] recompute WSG WORC failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] MORR prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_morr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_morr" does not exist, skipping
+
+[wsg_recompute_one] MORR FAILED (post-condition): MORR BLOCKED (link#386) — 3 modelled group(s) touching a line on MORR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KISP, KLUM, LSKE.
+MORR BLOCKED (link#386) — 3 modelled group(s) touching a line on MORR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KISP, KLUM, LSKE.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG MORR failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] UNAR prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_unar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_unar" does not exist, skipping
+
+[wsg_recompute_one] UNAR downstream check override in 1.3 s
+[wsg_recompute_one] UNAR habitat gate: 1107 segments (772.183 km) settled
+[wsg_recompute_one] UNAR recomputed in 2.29 min (persist=zz593_default)
+[1] 0
+[1] 0
+[wsg_recompute_one] NASR prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_nasr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nasr" does not exist, skipping
+
+[wsg_recompute_one] NASR downstream check override in 1.9 s
+[wsg_recompute_one] NASR habitat gate: 1070 segments (555.186 km) settled
+[wsg_recompute_one] NASR recomputed in 0.32 min (persist=zz593_default)
+[1] 0
+[1] 0
+[wsg_recompute_one] MSKE prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_mske" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mske" does not exist, skipping
+
+[wsg_recompute_one] MSKE FAILED (post-condition): MSKE BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+MSKE BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+[WARN] recompute WSG MSKE failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] USKE prologue 1.02 s
+NOTICE:  table "zz_lnk_access_prior_uske" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_uske" does not exist, skipping
+
+[wsg_recompute_one] USKE FAILED (post-condition): USKE BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+USKE BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+[WARN] recompute WSG USKE failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] BULK prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_bulk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bulk" does not exist, skipping
+
+[wsg_recompute_one] BULK FAILED (post-condition): BULK BLOCKED (link#386) — 3 modelled group(s) touching a line on BULK's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KISP, KLUM, LSKE.
+BULK BLOCKED (link#386) — 3 modelled group(s) touching a line on BULK's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KISP, KLUM, LSKE.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG BULK failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] LNAR prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_lnar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lnar" does not exist, skipping
+
+[wsg_recompute_one] LNAR FAILED (post-condition): LNAR BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+LNAR BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+[WARN] recompute WSG LNAR failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] ZYMO prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_zymo" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_zymo" does not exist, skipping
+
+[wsg_recompute_one] ZYMO FAILED (post-condition): ZYMO BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+ZYMO BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+[WARN] recompute WSG ZYMO failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] LKEL prologue 1.00 s
+NOTICE:  table "zz_lnk_access_prior_lkel" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lkel" does not exist, skipping
+
+[wsg_recompute_one] LKEL FAILED (post-condition): LKEL BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+LKEL BLOCKED (link#546) — recomputed as a group the line rule added to the run, but its downstream check names groups of the run itself: KISP, KLUM, LSKE. A run group it reads holds no barrier rows here, has no FWA streams, or holds a blocking dam not persisted as a barrier, so the run's own build or consolidate lost it.
+[WARN] recompute WSG LKEL failed (rc=1; continuing)

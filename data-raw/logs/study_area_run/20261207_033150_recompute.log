@@ -1,0 +1,50 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] MORR prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_morr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_morr" does not exist, skipping
+
+[wsg_recompute_one] MORR downstream check pass in 1.5 s
+[wsg_recompute_one] MORR habitat gate: 1313 segments (653.351 km) settled
+[wsg_recompute_one] MORR recomputed in 0.57 min (persist=zz593_default_tuned)
+[1] 0
+[1] 0
+[wsg_recompute_one] KISP prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_kisp" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kisp" does not exist, skipping
+
+[wsg_recompute_one] KISP downstream check pass in 1.4 s
+[wsg_recompute_one] KISP habitat gate: 1104 segments (437.282 km) settled
+[wsg_recompute_one] KISP recomputed in 0.57 min (persist=zz593_default_tuned)
+[1] 0
+[1] 0
+[wsg_recompute_one] BULK prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_bulk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bulk" does not exist, skipping
+
+[wsg_recompute_one] BULK downstream check pass in 1.1 s
+[wsg_recompute_one] BULK habitat gate: 620 segments (190.626 km) settled
+[wsg_recompute_one] BULK recomputed in 0.68 min (persist=zz593_default_tuned)
+[1] 0
+[1] 0
+[wsg_recompute_one] KLUM prologue 1.05 s
+NOTICE:  table "zz_lnk_access_prior_klum" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_klum" does not exist, skipping
+
+[wsg_recompute_one] KLUM downstream check pass in 2.1 s
+[wsg_recompute_one] KLUM habitat gate: 2043 segments (812.297 km) settled
+[wsg_recompute_one] KLUM recomputed in 0.49 min (persist=zz593_default_tuned)
+[1] 0
+[1] 0
+[wsg_recompute_one] LSKE prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_lske" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lske" does not exist, skipping
+
+[wsg_recompute_one] LSKE downstream check pass in 1.4 s
+[wsg_recompute_one] LSKE habitat gate: 2440 segments (905.085 km) settled
+[wsg_recompute_one] LSKE recomputed in 0.51 min (persist=zz593_default_tuned)

@@ -1,0 +1,52 @@
+wsg	dep	dep_host	clock	recompute_start	dep_landed	verdict
+BULK	KISP	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+BULK	KLUM	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+BULK	LKEL	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:24:52Z	ok
+BULK	LSKE	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+BULK	MORR	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:23:28Z	ok
+BULK	MSKE	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:39:48Z	ok
+BULK	USKE	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:51:25Z	ok
+BULK	ZYMO	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:58:18Z	ok
+LKEL	KISP	dispatcher	database	2026-12-07T02:59:02Z		dep_never_landed
+LKEL	KLUM	dispatcher	database	2026-12-07T02:59:02Z		dep_never_landed
+LKEL	LSKE	dispatcher	database	2026-12-07T02:59:02Z		dep_never_landed
+LKEL	MSKE	dispatcher	database	2026-12-07T02:59:02Z	2026-12-07T02:39:48Z	ok
+LKEL	USKE	dispatcher	database	2026-12-07T02:59:02Z	2026-12-07T02:51:25Z	ok
+LNAR	KISP	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+LNAR	NASR	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:42:28Z	ok
+LNAR	UNAR	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:46:40Z	ok
+MORR	BULK	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:18:23Z	ok
+MORR	KISP	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+MORR	KLUM	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+MORR	LKEL	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:24:52Z	ok
+MORR	LSKE	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+MORR	MSKE	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:39:48Z	ok
+MORR	USKE	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:51:25Z	ok
+MSKE	KISP	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+MSKE	KLUM	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+MSKE	LKEL	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:24:52Z	ok
+MSKE	LSKE	dispatcher	database	2026-12-07T02:58:22Z		dep_never_landed
+MSKE	USKE	dispatcher	database	2026-12-07T02:58:22Z	2026-12-07T02:51:25Z	ok
+NASR	LNAR	dispatcher	database	2026-12-07T02:46:42Z	2026-12-07T02:35:10Z	ok
+NASR	UNAR	dispatcher	database	2026-12-07T02:46:42Z	2026-12-07T02:46:40Z	ok
+UNAR	LNAR	dispatcher	database	2026-12-07T02:46:42Z	2026-12-07T02:35:10Z	ok
+UNAR	NASR	dispatcher	database	2026-12-07T02:46:42Z	2026-12-07T02:42:28Z	ok
+USKE	KISP	dispatcher	database	2026-12-07T02:58:57Z		dep_never_landed
+USKE	KLUM	dispatcher	database	2026-12-07T02:58:57Z		dep_never_landed
+USKE	LKEL	dispatcher	database	2026-12-07T02:58:57Z	2026-12-07T02:24:52Z	ok
+USKE	LSKE	dispatcher	database	2026-12-07T02:58:57Z		dep_never_landed
+USKE	MSKE	dispatcher	database	2026-12-07T02:58:57Z	2026-12-07T02:39:48Z	ok
+WORC	KISP	dispatcher	database	2026-12-07T02:58:58Z		dep_never_landed
+WORC	KLUM	dispatcher	database	2026-12-07T02:58:58Z		dep_never_landed
+WORC	LKEL	dispatcher	database	2026-12-07T02:58:58Z	2026-12-07T02:24:52Z	ok
+WORC	LSKE	dispatcher	database	2026-12-07T02:58:58Z		dep_never_landed
+WORC	MSKE	dispatcher	database	2026-12-07T02:58:58Z	2026-12-07T02:39:48Z	ok
+WORC	USKE	dispatcher	database	2026-12-07T02:58:58Z	2026-12-07T02:51:25Z	ok
+ZYMO	BULK	dispatcher	database	2026-12-07T02:58:50Z	2026-12-07T02:18:23Z	ok
+ZYMO	KISP	dispatcher	database	2026-12-07T02:58:50Z		dep_never_landed
+ZYMO	KLUM	dispatcher	database	2026-12-07T02:58:50Z		dep_never_landed
+ZYMO	LKEL	dispatcher	database	2026-12-07T02:58:50Z	2026-12-07T02:24:52Z	ok
+ZYMO	LSKE	dispatcher	database	2026-12-07T02:58:50Z		dep_never_landed
+ZYMO	MORR	dispatcher	database	2026-12-07T02:58:50Z	2026-12-07T02:23:28Z	ok
+ZYMO	MSKE	dispatcher	database	2026-12-07T02:58:50Z	2026-12-07T02:39:48Z	ok
+ZYMO	USKE	dispatcher	database	2026-12-07T02:58:50Z	2026-12-07T02:51:25Z	ok

@@ -1,0 +1,17 @@
+wsg	dep	dep_host	clock	recompute_start	dep_landed	verdict
+BULK	KISP	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T03:59:22Z	ok
+BULK	KLUM	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T03:53:13Z	ok
+BULK	LSKE	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T03:48:11Z	ok
+BULK	MORR	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T04:14:18Z	ok
+KISP	BULK	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T04:07:57Z	ok
+KISP	KLUM	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T03:53:13Z	ok
+KISP	LSKE	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T03:48:11Z	ok
+KISP	MORR	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T04:14:18Z	ok
+KLUM	KISP	dispatcher	database	2026-12-07T03:59:28Z	2026-12-07T03:59:22Z	ok
+KLUM	LSKE	dispatcher	database	2026-12-07T03:59:28Z	2026-12-07T03:48:11Z	ok
+LSKE	KISP	dispatcher	database	2026-12-07T03:59:28Z	2026-12-07T03:59:22Z	ok
+LSKE	KLUM	dispatcher	database	2026-12-07T03:59:28Z	2026-12-07T03:53:13Z	ok
+MORR	BULK	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T04:07:57Z	ok
+MORR	KISP	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T03:59:22Z	ok
+MORR	KLUM	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T03:53:13Z	ok
+MORR	LSKE	dispatcher	database	2026-12-07T04:14:22Z	2026-12-07T03:48:11Z	ok

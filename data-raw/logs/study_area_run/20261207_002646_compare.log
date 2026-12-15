@@ -1,0 +1,17 @@
+[study_area_compare] 13 rows across 2/2 WSGs -> /Users/airvine/Projects/repo/link-593-build/data-raw/logs/study_area_run/20261207_002646_compare.csv
+# A tibble: 13 × 7
+   wsg   species total_segs match_pct n_diffs top_pattern      top_pattern_count
+ * <chr> <chr>        <int>     <dbl>   <int> <chr>                        <int>
+ 1 BULK  BT           42364      94.2    2477 " | ACCESS;ASSE…               332
+ 2 BULK  CH           42364      95.4    1960 "REAR;NONE | AC…               862
+ 3 BULK  CM           42364      87.6    5267 "SPAWN;NONE | A…              3742
+ 4 BULK  CO           42364      95.0    2126 "REAR;NONE | AC…               651
+ 5 BULK  PK           42364      99.2     343 "ACCESS;NONE | "               107
+ 6 BULK  SK           42364      98.8     503 "ACCESS;NONE | "               108
+ 7 BULK  ST           42364      95.2    2046 "REAR;NONE | AC…               768
+ 8 MORR  BT           28827      94.7    1519 "REAR;NONE | AC…               733
+ 9 MORR  CH           28827      91.6    2421 "REAR;NONE | AC…              2085
+10 MORR  CO           28827      91.2    2532 "REAR;NONE | AC…              1848
+11 MORR  PK           28827      99.8      62 "ACCESS;NONE | "                31
+12 MORR  SK           28827      97.6     698 "SPAWN;NONE | A…               601
+13 MORR  ST           28827      91.8    2372 "REAR;NONE | AC…              1970

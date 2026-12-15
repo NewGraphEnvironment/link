@@ -1,0 +1,1 @@
+[recompute_audit] 10 recomputed groups, 51 dependency pairs in the run: 29 ok, 22 whose dependency never landed, 0 started by the fallback pool, 0 with no recompute row, 0 with no recorded start, 0 EARLY

@@ -1,0 +1,3 @@
+  focal BULK,MORR: 5 kept
+    BT,CH,CM,CO,PK,RB,SK,ST: 4 groups (LSKE,KLUM,KISP,BULK)
+    BT,CH,CO,PK,RB,SK,ST: 1 group (MORR)

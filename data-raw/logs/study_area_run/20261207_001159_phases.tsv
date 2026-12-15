@@ -1,0 +1,5 @@
+run_uid	phase	host	start_utc	end_utc	minutes	groups	status
+20261207_001159-09376aac	refresh						skipped
+20261207_001159-09376aac	views		2026-12-07T00:12:25Z	2026-12-07T00:12:27Z	0.0		ok
+20261207_001159-09376aac	prep		2026-12-07T00:11:59Z	2026-12-07T00:17:23Z	5.4	13	ok
+20261207_001159-09376aac	model	dispatcher	2026-12-07T00:17:24Z	2026-12-07T00:22:37Z	5.2		failed
