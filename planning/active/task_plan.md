@@ -89,20 +89,20 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Set up the pass on the build machine
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
 
 ## Phase 2: Write the pass and scan it
 
-- [ ] `/backlog-sweep` step 5 (re-list, apply each `GO-CLOSED` / `GO-NEW` / `GO-MERGED` as a fact; write the Verified block, the move 41 row between moves 38 and 40, the Order row 55, the batch 55 section and the speed track line as drafted in `findings.md`; coverage check with `SWEEP_ISSUE=620`), then step 6 (one umbrella body drafted after the go, `UMBRELLAS=1`, then the public scan); run `public_leak_scan` on the research issue's body too, from a file not named `umbrella_*.md`
-- [ ] `/code-check` on the staged `planning/backlog.md` and the two drafted bodies, before anything is filed: a fix after the filing would mean editing the filed issue too
+- [x] `/backlog-sweep` step 5 (re-list, apply each `GO-CLOSED` / `GO-NEW` / `GO-MERGED` as a fact; write the Verified block, the move 41 row between moves 38 and 40, the Order row 55, the batch 55 section and the speed track line as drafted in `findings.md`; coverage check with `SWEEP_ISSUE=620`), then step 6 (one umbrella body drafted after the go, `UMBRELLAS=1`, then the public scan); run `public_leak_scan` on the research issue's body too, from a file not named `umbrella_*.md`
+- [x] `/code-check` on the staged `planning/backlog.md` and the two drafted bodies, before anything is filed: a fix after the filing would mean editing the filed issue too
 
 ## Phase 3: File and place
 
-- [ ] Step 7: file the move 41 umbrella (the file names it, in place of the stand-in), file the research issue, and attach #616 to the speed track (`umbrella.sh attach <the speed track's umbrella> link#616 speed`, the umbrella found by `umbrella.sh list`); no closure is agreed, so no closure comment; the tick check, `lanes` and the model check over the written file
+- [x] Step 7: file the move 41 umbrella (the file names it, in place of the stand-in), file the research issue, and attach #616 to the speed track (`umbrella.sh attach <the speed track's umbrella> link#616 speed`, the umbrella found by `umbrella.sh list`); no closure is agreed, so no closure comment; the tick check, `lanes` and the model check over the written file
 
 ## Phase 4: Commit
 
-- [ ] Step 8 on this branch, never the default branch (no answer ledger: that step is for the skills repository only); commit subject "Backlog pass: 1 move, 1 batch, 0 closures", with a body and the `Co-Authored-By` trailer
+- [x] Step 8 on this branch, never the default branch (no answer ledger: that step is for the skills repository only); commit subject "Backlog pass: 1 move, 1 batch, 0 closures", with a body and the `Co-Authored-By` trailer
 
 ## Phase 5: Review and ship
 
