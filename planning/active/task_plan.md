@@ -17,6 +17,8 @@ No plan gate in this pane: a running coordinator dispatched this park (the coord
 
 ## The report
 
+*Corrected after the go (code-check rounds 1 to 3, `review-round1.md` to `review-round3.md`): three passages below read as first drafted. "Every reader in the package passes lower-case codes" holds only for the package's own runs: `lnk_pipeline_access()`, `lnk_pipeline_mapping_code()` and `lnk_mapping_code()` are exported and pass species to `is_present()` as given. Mapping code does not lower-case its species itself; its persist caller does. A refusal goes to the owner, and the umbrella says so. The filed text, #622 and batch 55 of `planning/backlog.md`, carries the corrections.*
+
 ### Proposed closures
 
 None. Every outside wait the file names was re-read and is still open: crate's self-describing snapshot contract (move 15), fwapg's decision on the default downstream walk (#366), and fresh's move giving `id_segment` its identity at assignment (#203). No premise of an open issue was found moved by `origin/main` (c53bfc39, link 0.109.0).

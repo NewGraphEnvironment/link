@@ -59,3 +59,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 to 4, 2026-12-15 (UTC)
+
+- Resumed in the worktree `link-620`; merged origin/main (v0.110.0, #593's archive the only planned path that moved): eda70fd1
+- Phase 1: step 0 run again; the frozen set (31) written from findings.md
+- Phase 2: step 5's re-list read #593 closed since the report (PR #618), written to `## Closed and transferred` and its publish-track mention updated; the pass written as drafted; coverage clean; step 6's scan clean on the file and both bodies
+- `/code-check` on the staged file and the two bodies, four rounds: round 1 restored the report's refusal-goes-to-the-owner condition and split #616's measurements; round 2 corrected which callers lower-case species (inside round 1's fix); round 3 enumerated 49 claims and found the route list short a second time, so it was cut; round 4 re-checked clean
+- Phase 3: filed #622 (move 41 umbrella) and #623 (the research issue); #616 attached to the speed track's umbrella in the skills repository; `#622` written in place of the stand-in; tick, lanes, model and coverage checks clean
+- Phase 4: committed the pass: 40da4734 (its message says 47 claims; round 3's table holds 49)
+- Next: Phase 5, `/code-check branch` (round 5 onward), `/planning-archive`, `/gh-pr-push`
