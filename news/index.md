@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.111.0
 
 - **`default_minimal_mad`: the minimal network on wet’s discharge with
   the main-stem fill**
