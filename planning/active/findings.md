@@ -1,0 +1,29 @@
+# Findings — Backlog move 41: Upper-case species codes in `lnk_presence()` (#622)
+
+## Issue context
+
+`lnk_presence()`'s `is_present(sp)` is `sp %in% present`; `present` is `names(raw_present)[raw_present]`, the presence table's column names, lower case in every bundled table. Given `"BT"` it returns `FALSE` with no warning (#615). The issue's two options: fold case, or refuse a non-lower-case code.
+
+## What reads `is_present`
+
+- `R/lnk_pipeline_access.R:175`, `:218`, `:239`: `isTRUE(presence$is_present(s))` over `names(barriers_per_sp)`, lower case from the pipeline.
+- `R/lnk_pipeline_mapping_code.R:269-272`: `.lnk_presence_fn()` returns `presence$is_present` for an `lnk_presence` object; its named-logical branch already folds (`tolower(names(presence))`, `tolower(sp)`), from #351.
+- `tests/testthat/test-lnk_pipeline_access.R:541` passes a hand-made `list(is_present = function(sp) sp != "sk")`, which the change does not touch.
+- Scripts under `data-raw/logs/` call `is_present(tolower(...))` already; none depends on the unfolded behaviour.
+
+## Plan review (2026-12-15)
+
+No blockers. Folded in: fold both sides of `is_present` (a table with an upper-case column kept answering `TRUE`; Gap 2, probed: `.lnk_presence_species_cols` does not lower-case names); the two mapping-code functions keep lower-case species arguments and say so (Gap 1, probed: `lnk_pipeline_mapping_code.R:202-213` builds `has_barriers_<sp>_dnstr` and `spawning_<sp>` from `sp` as given, so an upper-case set reads `ACCESS` on a missing column once `is_present` stops answering `FALSE`); only the upper-case and mixed assertions fail on the unfolded function, the rest are pins (Ordering); the `groups` gap goes to the owner as an open decision (Gap 3). Fold over refuse: agreed. Inputs `NULL`, `NA`, `character(0)`, factor and numeric behave as before.
+
+## Draft: issue for the `groups` gap (not filed)
+
+Title: `lnk_presence(groups =)` ignores upper-case species codes silently. Body: `lnk_presence()` matches `groups` members to the presence table's columns with `intersect(groups[[g]], species_cols)`, so `groups = list(salmon = c("CH", "CM"))` promotes nothing and raises nothing; the bundle path (`.lnk_presence_groups()`) lower-cases first and is not affected. Same family as #615 (`is_present()` and upper-case codes), found while planning move 41. Options: fold case (`tolower(groups[[g]])`), or refuse a non-lower-case member. Done when a hand-built upper-case group promotes or errors, a test pins it, and the roxygen `groups` bullet says which.
+
+## Not changed here (until the owner answers)
+
+`lnk_presence(groups = )` matches species lower case: an upper-case group member (`groups = list(salmon = c("CH", ...))`) is dropped by `intersect(groups[[g]], species_cols)` and promotes nothing, silently. The bundles' own `.lnk_presence_groups()` lower-cases its input, so only a hand-built `groups` argument reaches it. A different argument from #615's; left for the owner to ask for.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
