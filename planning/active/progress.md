@@ -73,6 +73,6 @@ mandate; the merge stays with me.
 - Members check: `FREE #615`. No plan file had moved on main since the park
 - `is_present()` folds case on both sides; roxygen text says so and that the residence sets take lower-case codes
 - New tests failed on the old line (6 failures, upper-case and mixed only) and pass on the fold; the plan's `devtools::test(filter = ...)` command, run as written, covers seven test files: 496 pass, 0 fail, 0 skip (5 tibble deprecation warnings from `test-lnk_pipeline_access.R` mocks). Code-check round 1: the first run's filter covered five of them, recorded as four
-- Lint on the five changed R files equal to `origin/main` by file, linter and line (38 each)
+- Lint on the five changed R files equal to `origin/main` by file, linter and line (37 each; first recorded as 38, which counted the header line)
 - Run with `R_LIBS` on fresh 0.60.1 (the shared library is below the floor)
 - Next: `/code-check branch`, archive, PR

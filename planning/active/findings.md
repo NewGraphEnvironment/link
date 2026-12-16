@@ -25,7 +25,7 @@ Title: `lnk_presence(groups =)` ignores upper-case species codes silently. Body:
 
 ## Measured at Phase 1 (2026-12-16): upper-case species in the mapping-code functions
 
-On the test fixture's blocked segment (`has_barriers_bt_dnstr` TRUE), `lnk_pipeline_mapping_code(species_resident = "BT")` gives `ACCESS` with `presence = NULL` (also before this change) and, after the fold, with an `lnk_presence` object (it gave `""` before, as for every segment). The plan's limit (Gap 1), documented in the `@param` text, not changed. `lnk_pipeline_access()` has no analogue: its output columns take the caller's names and its observation match upper-cases, so upper-case names behave as with `presence = NULL`.
+On the test fixture's blocked segment (`has_barriers_bt_dnstr` TRUE), `lnk_pipeline_mapping_code(species_resident = "BT")` gives `ACCESS` with `presence = NULL` (also before this change) and, after the fold, with an `lnk_presence` object (it gave `""` before, as for every segment). The plan's limit (Gap 1), documented in the `@param` text, not changed. `lnk_pipeline_access()` has no analogue: its output columns take the caller's names and its observation match upper-cases, so upper-case names behave as lower-case names do with the same `presence` argument (with an `lnk_presence` object an absent species reads -9, as its lower-case name does).
 
 ## Errors Encountered
 
