@@ -9,11 +9,11 @@
 - `R/lnk_pipeline_access.R:175`, `:218`, `:239`: `isTRUE(presence$is_present(s))` over `names(barriers_per_sp)`, lower case from the pipeline.
 - `R/lnk_pipeline_mapping_code.R:269-272`: `.lnk_presence_fn()` returns `presence$is_present` for an `lnk_presence` object; its named-logical branch already folds (`tolower(names(presence))`, `tolower(sp)`), from #351.
 - `tests/testthat/test-lnk_pipeline_access.R:541` passes a hand-made `list(is_present = function(sp) sp != "sk")`, which the change does not touch.
-- Scripts under `data-raw/logs/` call `is_present(tolower(...))` already; none depends on the unfolded behaviour.
+- The four `is_present()` calls in scripts under `data-raw/logs/` pass lower-case codes (three `tolower(...)`, one the literal `"ko"`); none depends on the unfolded behaviour.
 
 ## Plan review (2026-12-15)
 
-No blockers. Folded in: fold both sides of `is_present` (a table with an upper-case column kept answering `TRUE`; Gap 2, probed: `.lnk_presence_species_cols` does not lower-case names); the two mapping-code functions keep lower-case species arguments and say so (Gap 1, probed: `lnk_pipeline_mapping_code.R:202-213` builds `has_barriers_<sp>_dnstr` and `spawning_<sp>` from `sp` as given, so an upper-case set reads `ACCESS` on a missing column once `is_present` stops answering `FALSE`); only the upper-case and mixed assertions fail on the unfolded function, the rest are pins (Ordering); the `groups` gap goes to the owner as an open decision (Gap 3). Fold over refuse: agreed. Inputs `NULL`, `NA`, `character(0)`, factor and numeric behave as before.
+No blockers. Folded in: fold both sides of `is_present` (a table with an upper-case column kept answering `TRUE`; Gap 2, probed: `.lnk_presence_species_cols` does not lower-case names); the two mapping-code functions keep lower-case species arguments and say so (Gap 1, probed: `lnk_pipeline_mapping_code.R` (lines 186 and 201-202 on this branch) builds `has_barriers_<sp>_dnstr` and `spawning_<sp>` from `sp` as given, so an upper-case set reads `ACCESS` on a missing column once `is_present` stops answering `FALSE`); only the upper-case and mixed assertions fail on the unfolded function, the rest are pins (Ordering); the `groups` gap goes to the owner as an open decision (Gap 3). Fold over refuse: agreed. Inputs `NULL`, `NA`, `character(0)`, factor and numeric behave as before.
 
 ## Issue for the `groups` gap (filed as link#626, 2026-12-16)
 
