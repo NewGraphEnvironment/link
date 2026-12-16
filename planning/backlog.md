@@ -159,6 +159,23 @@ knowledge repository); the research check (2 files flagged: `upstream_input_prov
 file move 24 left as it is) · the pass's own issue, #620 · one umbrella filed, for move 41; #616 joins the speed
 track; #593 closed by PR #618 (0.110.0) after the report, before the go
 
+**Verified:** 2026-12-15 against 30 open issues · **Produced by:** a read of the one open issue the file
+did not place (#623) and its comments (none carried any); its premise against `origin/main` (98975d2b, link
+0.111.0): `research/upstream_input_provenance.md`'s `**Verified:**` line reads 2026-10-13, and its table under
+"What pins each input today" still says `bcfishobs_sha` pins the bcfishobs code, while `R/lnk_stamp.R` has set
+that field to `NA` since #451 retired it, and `R/lnk_log.R` logs `bcfp_date_completed` (0.82.0, #446) beside
+`bcfp_model_version` and `bcfp_pin_source`, which the table's bcfishpass row does not name; the fwapg fork read 0
+commits ahead of and 1 behind its upstream (the file says 5 behind), the bcfishobs fork identical to its upstream; the outside waits re-read: crate's snapshot contract (move 15), fwapg's decision on the default
+downstream walk (#366) and fresh's move giving `id_segment` its identity at assignment (#203), all still open;
+open work in crate, fwapg, bcfishobs and fresh on provenance and loading (`repo:NewGraphEnvironment/crate is:open
+receipt`, `... snapshot`, `repo:NewGraphEnvironment/fwapg is:open load`, `repo:NewGraphEnvironment/bcfishobs
+is:open`, `repo:NewGraphEnvironment/fresh is:open provenance`): crate's snapshot contract and its receipt
+issues, and in fwapg an issue on dropping frozen tables from its loader, which could change the loader's URL
+shapes the file tabulates, none of them a prerequisite for re-reading the file; the research check (2 files
+flagged: `upstream_input_provenance.md` on age, whose issue #623 the last pass filed, and the 2026-05-11 parity
+record on sections, a historical file move 24 left as it is) · the pass's own issue, #625 · one umbrella filed,
+for move 42; #626, filed after the report, is left for the next pass
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -217,6 +234,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [ ] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | open | E | 29, 37 | opus |
 | - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
 | - [ ] 41 | #622 | 55: upper-case species codes in `lnk_presence()` (1 issue) | open | M | — | sonnet |
+| - [ ] 42 | #627 | 56: `research/upstream_input_provenance.md` re-read against the code (1 issue) | open | N | — | sonnet |
 | - [ ] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | open | L | 29, 37, 38, 39 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -289,6 +307,7 @@ built and knowledge#120 reads it.
 | 53 | #609 | a temp-table test scoped to its session: #605 | 1 | — | likely | one predicate; the same small review and test run as batch 52 |
 | 54 | #617 | the misc crossings: #611 | 1 | add a misc branch to the union (the issue's option 1, with its own proof and parity read) or take the file out of the four bundles (option 2) | — | one decision on a file eight bundles carry (four declare it, four inherit it) and no output reads; now that move 39 has stopped the load staging it |
 | 55 | #622 | upper-case species codes in `lnk_presence()`: #615 | 1 | — | likely | one function and its test; the package's own runs pass lower case, so no output moves; a refusal goes to the owner, and the build is then not headless |
+| 56 | #627 | `research/upstream_input_provenance.md` re-read against the code: #623 | 1 | — | likely | one research file read against the code that stamps and records each input (`R/lnk_stamp.R`, `R/lnk_log.R`, `R/lnk_artifact.R`, `R/lnk_preflight_vintage.R`, `data-raw/snapshot_bcfp.sh`, `data-raw/snapshot_bcfp_lib.sh`, `data-raw/artifact_record.R`, `data-raw/fwapg_load_capture.sh`), and its forks re-probed; no code moves |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -1113,6 +1132,31 @@ upper-case codes with an `lnk_presence()` object gets a silent skip or an empty 
 example say which. Should the plan choose to refuse, those outside callers of `lnk_presence()` and of the three
 functions get an error where they got `FALSE`, a skip or an empty code, so the plan puts that choice to the owner,
 and the build is no longer one to run headless. No open move touches these files.
+
+### 56. `research/upstream_input_provenance.md` re-read against the code
+
+- [ ] Carried by move 42, #627
+
+**Touches:** `research/upstream_input_provenance.md`, `research/README.md`
+
+#623 (the research check flags the file on age: its `**Verified:**` line reads 2026-10-13). Re-read each
+section against `origin/main` and the code it describes, all read only: `R/lnk_stamp.R`, `R/lnk_log.R`,
+`R/lnk_artifact.R`, `R/lnk_preflight_vintage.R`, `data-raw/snapshot_bcfp.sh`, `data-raw/snapshot_bcfp_lib.sh`
+(`cabd_load()`), `data-raw/artifact_record.R` and `data-raw/fwapg_load_capture.sh`. Revise each statement in
+place (`research/README.md`'s row only if the file's scope moves), date the line per section, and read the new
+text for host names before it is committed (the file already names hosts in its provenance lines). Stale at the
+read (2026-12-15, against 98975d2b), each to be corrected and not only re-dated: (a) the bcfishobs row, since
+`R/lnk_stamp.R` sets `bcfishobs_sha` to `NA` (#451 retired it); (b) the bcfishpass row, which does not name
+`bcfp_date_completed` (0.82.0, #446); (c) the snapshot-primitives row, which gives the `api` inputs "load time
+and row count only" while `R/lnk_artifact.R` records a `content_md5` for them (#465) and runs copy it as
+`artifact_content_md5`; (d) the FWA row, since #270's wrapper `data-raw/fwapg_load_capture.sh` shipped in
+0.82.0 and has not yet run against a real load; (e) the Related list, since #273's change detection shipped in
+`R/lnk_preflight_vintage.R`; (f) the line saying `R/lnk_pipeline_break.R` still carries `fwa_obstacles_sp`,
+which it no longer does; (g) the fork table, re-probed with each fork's own default branch (fwapg read 0 ahead
+and 1 behind its upstream, and `gh api repos/smnorris/bcfishobs/compare/main...NewGraphEnvironment:bcfishobs:master`
+read identical). No gate: the file says what the code does, and nothing in it decides a rule. Done when (a)
+to (g) are each corrected and the research check reads the file `OK`. No open move touches either file (moves
+17 and 40 edit other files under `research/`).
 
 ## Singles
 
