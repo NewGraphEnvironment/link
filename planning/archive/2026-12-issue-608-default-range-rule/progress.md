@@ -81,6 +81,6 @@ mandate; the merge stays with me.
 ## Phase 1, 2026-12-16
 - Owner's gate answers read from #608's body: 1 (a) `contain_round`, 2 (a), 3 (a); members check FREE #603
 - Config, README, tests (mutation-checked: removing the key fails 8 assertions), RUNBOOK: `c468d152`
-- BABL and MORR built at main and the branch into `zz608_main` / `zz608_branch`; BABL at main timed out at the 30 min bound in fresh's KO connected-waterbody step, re-run under 180 min (124 and 122 min); only spawning (and the mapping codes that follow it) moves, equal to #584's arm: `663fa711`
+- BABL and MORR built at main and the branch into `zz608_main` / `zz608_branch`; BABL at main timed out at the 30 min bound in fresh's KO connected-waterbody step, re-run under 180 min (124 and 122 min); only spawning (and the mapping codes that follow it) moves, equal to #584's arm: `30da8714`
 - Full suite 0 failed, 8,164 passed; lint unchanged against main; pkgdown clean
 - Next: /code-check branch, archive, PR; an issue draft for BABL's KO step in findings.md
