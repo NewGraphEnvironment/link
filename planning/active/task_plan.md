@@ -42,7 +42,7 @@ No plan gate in this pane: this park was started by `/backlog-dispatch` under a 
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`): three rounds, ended on an enumeration
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 - [ ] `/gh-pr-push`, the PR body carrying `Closes #603` and `Closes #608` and `Bump: minor`
