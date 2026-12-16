@@ -29,14 +29,15 @@ No plan gate in this pane: drafted by the session that explored the code, parked
 
 - [x] `NOT_CRAN=true Rscript -e 'devtools::test(filter = "lnk_presence|lnk_pipeline_mapping_code|lnk_pipeline_access|lnk_mapping_code")'` passes; `lintr::lint_package()` adds no lint over `origin/main` (per file, linter and line)
 - [x] Restore the unfolded `is_present` and watch the upper-case and mixed tests fail (the pins pass), then put the fold back
-- [ ] `/code-check branch`
-- [ ] `/planning-archive`, then `/gh-pr-push` with `Bump: patch` in the body (no NEWS or version edit; `/gh-pr-merge` releases) and `Closes #622`, `Closes #615` outside any code span
+- [x] `/code-check branch`
+- [x] `/planning-archive`
+- [ ] `/gh-pr-push` with `Bump: patch` in the body (no NEWS or version edit; `/gh-pr-merge` releases) and `Closes #622`, `Closes #615` outside any code span
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: the new tests fail on the unfolded function and pass on the fold; the existing `lnk_presence`, access and mapping-code tests pass unchanged, which is the proof the pipeline's lower-case calls are untouched.
