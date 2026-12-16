@@ -66,3 +66,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-15 (build)
+- Resumed in worktree link-625; nothing on the plan's files moved on main since the park; #625 holds no answered decisions, and the plan had none open
+- Step 5 re-list: no frozen issue closed; #626 (filed after the report) left for the next pass, named on the `**Verified:**` line
+- Wrote the four edits; coverage 30/30 (#625 exempt); scan clean on `planning/backlog.md` and the umbrella draft
+- Filed move 42's umbrella, #627; tick check clean; lanes: move 42 `FREE` with every open move, no new `CLASH`; models in the rubric; no PR-waits
+- Commits: the pass (`Backlog pass: 1 move, 1 batch, 0 closures`)
+- Next: `/code-check branch`, archive, PR
