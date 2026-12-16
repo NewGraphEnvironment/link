@@ -74,3 +74,8 @@ mandate; the merge stays with me.
 - Filed move 42's umbrella, #627; tick check clean; lanes: move 42 `FREE` with every open move, no new `CLASH`; models in the rubric; no PR-waits
 - Commits: the pass (`Backlog pass: 1 move, 1 batch, 0 closures`)
 - Next: `/code-check branch`, archive, PR
+
+## Code-check, 2026-12-15
+- `/code-check branch`, six rounds: 1 and 2 clean; 3 found batch 56's (g) comparing only each fork's default branch; 4 found the fix's "branch the builds check out" true for fwapg only (inside a fix); 5, an enumeration of 50 claims, found the cut's `fwapg_sha` sentence true for the driver's route only; 6, an enumeration of 74 claims, found none false and one plan row recording an owed step as done (reworded)
+- (g) cut to the measured fork compares; same text in #627's body
+- Commits: 2f86887b, 925a0e19, 112789cb, and this round's

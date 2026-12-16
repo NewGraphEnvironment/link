@@ -119,4 +119,4 @@ to (g) are each corrected and the research check reads the file `OK`. No open mo
 
 | Error | Resolution |
 |-------|------------|
-| Batch 56's (g) found short of its source three times (code-check rounds 3, 4 and 5): a default-branch-only fork compare, then "the branch link's builds check out" for both forks, then `fwapg_sha` as the dispatcher's checkout | Cut to the measured compares (`skills/code-check`: a sentence found short again after one rewording is cut, not reworded); the passage is named for the owner in the PR body |
+| Batch 56's (g) found short of its source three times (code-check rounds 3, 4 and 5): a default-branch-only fork compare, then "the branch link's builds check out" for both forks, then `fwapg_sha` as the dispatcher's checkout | Cut to the measured compares (`skills/code-check`: a sentence found short again after one rewording is cut, not reworded); the passage is owed to the owner in the PR body, at the `/gh-pr-push` box in `task_plan.md` |
