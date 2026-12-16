@@ -132,5 +132,5 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Lanes: move 42 `FREE` with every open move; no new `CLASH`
 - [x] Public scan clean on `planning/backlog.md` and the umbrella draft
 - [x] `/code-check` clean
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
