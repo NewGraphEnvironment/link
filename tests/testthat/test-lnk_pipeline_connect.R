@@ -124,7 +124,11 @@ test_that("without the trigger, connect passes no known table", {
   expect_null(got$known)
   expect_null(got$known_species)
   expect_null(got$known_upstream)
-  expect_identical(got$range_mode, "contain")
+  # default takes bcfishpass's join (#608); a bundle with no key is contain.
+  expect_identical(got$range_mode, "contain_round")
+  cfg <- lnk_config("default")
+  cfg$pipeline$habitat_range_mode <- NULL
+  expect_identical(connect_args(cfg)$range_mode, "contain")
   expect_identical(got$table, "w_bulk.streams")
   expect_identical(got$habitat, "w_bulk.streams_habitat")
   skip_if_not_installed("fresh")

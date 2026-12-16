@@ -195,6 +195,16 @@ pipeline:
   # crossings, so absent means false and the bcfishpass bundle keeps that
   # (link#244, link#367). Also read by lnk_wsg_downstream_check().
   cabd_additions_barriers: true
+  # habitat_range_mode — how a segment is matched to a range of
+  # user_habitat_classification (contain, contain_round or overlap; absent
+  # means contain): contain takes a segment whose measures lie inside the
+  # range's, contain_round the same on measures rounded to the metre
+  # (bcfishpass's join), overlap any segment overlapping it past 1 cm.
+  # contain_round on the owner's word (link#603, #608): on BABL it credits
+  # 97.73 of the 97.76 km of listed sockeye spawning on BABL's segments,
+  # against 96.64 under contain (data-raw/logs/known_habitat_603/). A child
+  # writing `habitat_range_mode: ~` goes back to contain.
+  habitat_range_mode: contain_round
   cluster:
     three_phase: yes
   spawn_connected:

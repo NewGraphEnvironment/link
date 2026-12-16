@@ -1,0 +1,25 @@
+# lnk_config() and lnk_vocabulary_resolve() over every bundle under inst/extdata/configs/,
+# at main (98975d2b) and this branch, fresh 0.60.1 (R_LIBS=.rlib-584-v0601), m4, 2026-12-16.
+# Produced by vocabulary.R <repo> <out.csv>. The tokens are equal at both; only range_mode moves.
+## main
+"bundle","range_mode","tokens"
+"bcfishpass","contain_round","cut-full-ssf-all-4 acc-bcfp-6 grad-seg q-fwapg"
+"default","(absent)","cut-full-top-5 acc-v10 grad-seg q-fwapg"
+"default_extrabreaks","(absent)","no row: config 'default_extrabreaks': no cut token in inst/extdata/vocabulary.cs"
+"default_mad","(absent)","cut-full-top-5 acc-v10 grad-seg q-wet-fill"
+"default_minimal","(absent)","cut-min-2 acc-v10 grad-seg q-fwapg"
+"default_minimal_mad","(absent)","cut-min-2 acc-v10 grad-seg q-wet-fill"
+"default_parent","(absent)","cut-full-top-5 acc-v10 grad-parent-2 q-fwapg"
+"default_rearbreaks","(absent)","no row: config 'default_rearbreaks': no cut token in inst/extdata/vocabulary.csv"
+"default_tuned","(absent)","cut-full-top-5 acc-v10 grad-seg q-wet-fill"
+## branch
+"bundle","range_mode","tokens"
+"bcfishpass","contain_round","cut-full-ssf-all-4 acc-bcfp-6 grad-seg q-fwapg"
+"default","contain_round","cut-full-top-5 acc-v10 grad-seg q-fwapg"
+"default_extrabreaks","(absent)","no row: config 'default_extrabreaks': no cut token in inst/extdata/vocabulary.cs"
+"default_mad","contain_round","cut-full-top-5 acc-v10 grad-seg q-wet-fill"
+"default_minimal","contain_round","cut-min-2 acc-v10 grad-seg q-fwapg"
+"default_minimal_mad","contain_round","cut-min-2 acc-v10 grad-seg q-wet-fill"
+"default_parent","contain_round","cut-full-top-5 acc-v10 grad-parent-2 q-fwapg"
+"default_rearbreaks","(absent)","no row: config 'default_rearbreaks': no cut token in inst/extdata/vocabulary.csv"
+"default_tuned","contain_round","cut-full-top-5 acc-v10 grad-seg q-wet-fill"
