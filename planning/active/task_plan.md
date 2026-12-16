@@ -31,7 +31,7 @@ No plan gate in this pane: this park was started by `/backlog-dispatch` under a 
 - [x] `RUNBOOK.md`: the gate paragraph (§3, near line 500) and the known-spawning paragraph (near line 2441: "`default` sets neither key … keeps exact containment (owner, #584)") say `default`'s rule and cite #603, and that a child writing `habitat_range_mode: ~` goes back to `contain`.
 - [x] Measurement into a new `data-raw/logs/known_habitat_603/` (skipped under decision 1 (c), where the README records the choice and points at `known_habitat_573/`'s arms): check `df -h` first (30 GB free on 2026-12-15); seed `zz608_main` and `zz608_branch` as `known_habitat_573/seed.R` does (copy and adapt the scripts; they carry #584's paths and labels); build BABL and MORR under `default` from a clean `git worktree` of `main` (no key) and of the branch, one group at a time, `R_LIBS=~/Projects/repo/.rlib-584-v0601`, `FRESH_GIT_SHA` set, `LNK_SCHEMA` set (without it a build writes to `default`'s `schema: fresh`), `LNK_RUN_LABEL=link608-<arm>`, `LNK_GUARD_DOWNSTREAM=warn` (the stale seeds warn: record it), run logs outside the build trees (a log in the tree stamps `link_dirty`); before each group, read whose `working_<wsg>` is there (`lnk_working_schemas()`, the schema's comment) and drop nothing another session holds; a near-river walk past 30 min is a stall like #584's, ended and re-run alone, not waited on; measure per group and species accessible, spawning and rearing km, and BABL sockeye known spawning by match category (as `measure.R`'s `babl_sk_*`); compare every persisted table between the arms (as `compare.R`), expecting spawning flags alone to move; confirm on the branch build which segment(s) the rule adds and their lengths against the listed reach. README: stamps (link and fresh sha, `fwapg_sha`, primitives), the seeds' groups and the build each came from (so the absolute km are read as context and the differences as the result), the pin in force and that fresh's open move on the overlay's indicator matching could change which rows the rule decides, results, file list.
 - [x] `NEWS.md`: add `# link (development version)` above `# link 0.111.0` (none exists; precedent `16f2947a`) and the bullet under it. `CLAUDE.md`: a status block for move 38 (Owed: the pre-run gate before the next provincial run, `inst/extdata/` changed; the provincial runs re-model the `default` family at the new `config_hash`; drop `zz608_*` and the worktrees on the owner's word), and settle move 34's Owed line (`CLAUDE.md:70`, "the owner's choice of `default`'s range rule (#603 …)") as done by this move.
-- [ ] `devtools::document()`, `devtools::test()` with `NOT_CRAN=true`, `lintr` per file against a worktree of `origin/main`, `pkgdown::check_pkgdown()`.
+- [x] `devtools::document()`, `devtools::test()` with `NOT_CRAN=true`, `lintr` per file against a worktree of `origin/main`, `pkgdown::check_pkgdown()`.
 
 ## Owed at the end (reported, done after merge)
 
@@ -41,7 +41,7 @@ No plan gate in this pane: this park was started by `/backlog-dispatch` under a 
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
