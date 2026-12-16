@@ -23,7 +23,7 @@ decides; these builds measure the rule on fresh 0.60.1.
 
 ## Results
 
-- **Only spawning moves, on exactly the segments the rule adds.** Of 28 table-groups
+- **Only spawning, and the mapping codes that follow it, move, on exactly the segments the rule adds.** Of 28 table-groups
   (`streams`, `streams_access`, `streams_mapping_code`, each `streams_habitat_<sp>`, keyed on
   line and start measure, geometry by md5; `cmp_main_vs_branch.csv`), six differ: BABL PK and
   SK, MORR CO and SK habitat, and both groups' mapping codes, whose habitat token follows the

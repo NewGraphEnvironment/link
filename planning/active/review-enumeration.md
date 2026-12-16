@@ -29,3 +29,23 @@ less assignments and expectations in code. Each claim was checked against its so
 | a child writing `~` goes back to `contain` | RUNBOOK, CLAUDE.md, NEWS, config comment, tests | `R/lnk_config.R:271-273`; `test-lnk_config.R` | holds |
 | `default` sets no trigger | RUNBOOK, CLAUDE.md | `test-lnk_config.R` (NULL) | holds |
 | NEWS "so BABL fails a run" | NEWS | one attempt | reworded to "failed its build" |
+
+## After round 3
+
+Round 3 found the set above was built by a case-sensitive word filter and left out
+`planning/`, so it missed a host disk figure in `task_plan.md` (round 1's fix had reached
+only the logs) and "only spawning moves" in NEWS and CLAUDE.md, which the mapping-code
+change contradicts. Rebuilt by construction, with no word filter:
+
+- **Host specs, whole diff:** every added line of every file the branch changes, searched
+  for a size in GB/TB, `df -h` output or a disk device: the `task_plan.md` figure and round
+  3's quote of it, both redacted; nothing else.
+- **Claims, every added prose sentence:** all added lines of `NEWS.md`, `CLAUDE.md`,
+  `RUNBOOK.md`, `inst/extdata/configs/default/README.md`, `known_habitat_603/README.md` and
+  `vocabulary.txt`; every added comment line in `config.yaml`, the four test files and the
+  move's scripts; every line this session added to `findings.md` and `progress.md` since the
+  park (`228d9cec`): 168 lines, each read against its source. Two more failed and were fixed
+  (the README bullet's bold lead and `progress.md`, "only spawning moves"); the rest hold.
+  Left out, with reason: `task_plan.md` (the parked plan, reviewed by the Plan review before
+  the park; only its checkboxes and decisions moved here) and the `review-*.md` files (the
+  reviewers' own records).

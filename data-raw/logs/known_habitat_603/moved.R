@@ -2,7 +2,8 @@
 # moved.R — every segment whose spawning or rearing flag differs between two builds of
 # the same groups (link#608), keyed on line and start measure, with its length, and how
 # much of it lies inside a known range of user_habitat_classification for its species
-# (the union of the ranges with that life stage on its line) and how it matches one.
+# (known_overlap_m_summed: summed over the rows with that life stage on its line, so it
+# exceeds the union where rows overlap) and how it matches one.
 # Usage: LNK_LOAD=loadall Rscript moved.R <schema_a> <schema_b> <config> <G1,G2,...> <out.csv>
 args <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(args) == 5L)
