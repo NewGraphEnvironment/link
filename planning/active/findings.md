@@ -27,6 +27,12 @@ Title: `lnk_presence(groups =)` ignores upper-case species codes silently. Body:
 
 On the test fixture's blocked segment (`has_barriers_bt_dnstr` TRUE), `lnk_pipeline_mapping_code(species_resident = "BT")` gives `ACCESS` with `presence = NULL` (also before this change) and, after the fold, with an `lnk_presence` object (it gave `""` before, as for every segment). The plan's limit (Gap 1), documented in the `@param` text, not changed. `lnk_pipeline_access()` has no analogue: its output columns take the caller's names and its observation match upper-cases, so upper-case names behave as lower-case names do with the same `presence` argument (with an `lnk_presence` object an absent species reads -9, as its lower-case name does).
 
+## Found in code-check round 4, not changed here (on `origin/main` too)
+
+In `lnk_pipeline_mapping_code()`, when `access` has no `has_barriers_<sp>_dnstr` column, `has_barriers_raw` is a length-1 `FALSE`, so `accessible` and `token2` are length 1 and only the first segment keeps its barrier token. Reproduced with `species_resident = "bt"` on three segments, each with an anthropogenic barrier downstream and no `has_barriers_bt_dnstr` column: `ACCESS;MODELLED`, `ACCESS`, `ACCESS`. Whether any persisted build reaches it was not checked. The upper-case case in the section above reaches the same line.
+
+Draft issue, not filed (needs the owner's word). Title: `lnk_pipeline_mapping_code()` keeps the barrier token on the first segment only when a species has no `has_barriers` column. Body: when `access` has no `has_barriers_<sp>_dnstr` column, the function uses a single `FALSE` in its place, so `token2` has length 1 and every segment after the first loses its barrier token, with no error. Three accessible segments with an anthropogenic barrier downstream give `ACCESS;MODELLED`, `ACCESS`, `ACCESS`. Options: repeat the `FALSE` over the segments, or refuse an `access` without the column. Done when a test with more than one segment pins it.
+
 ## Errors Encountered
 
 | Error | Resolution |
