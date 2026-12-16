@@ -43,8 +43,8 @@ No plan gate in this pane: this park was started by `/backlog-dispatch` under a 
 
 - [x] Tests pass
 - [x] `/code-check` clean (once over the branch with `/code-check branch`): three rounds, ended on an enumeration
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 - [ ] `/gh-pr-push`, the PR body carrying `Closes #603` and `Closes #608` and `Bump: minor`
 
 Verification: the five tests pass and pin `default`'s rule; every `default`-family bundle loads and inherits it; tokens equal at main and the branch; the BABL and MORR builds differ from main only in spawning flags on segments matching a known range under the new rule and not under exact containment, and the credited km are in `known_habitat_603/`.
