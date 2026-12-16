@@ -14,29 +14,23 @@ No plan gate in this pane: drafted by the session that explored the code, parked
 - No output, token, `config_hash` or persisted table moves; the pipeline's own calls pass lower-case codes.
 - **Fold both sides** (Plan review, Gap 2; mechanism): `is_present` is `function(sp) tolower(sp) %in% tolower(present)`, so a hand-built presence table with an upper-case column (`BT`) keeps answering `TRUE` for `"BT"`, as it does today. `present` and `absent` stay as returned, and the `@return` bullets say they carry the table's own spelling, lower case in every bundled table.
 - **The two mapping-code functions keep taking lower-case species arguments** (Plan review, Gap 1; mechanism): `lnk_pipeline_mapping_code()` and `lnk_mapping_code()` build `has_barriers_<sp>_dnstr` and `spawning_<sp>` names from `species_resident` / `species_anadromous` as given, so an upper-case `species_resident = "BT"` with an `lnk_presence` object returns `""` today and would return a bogus `ACCESS;...` after the fold (the same output they already give with `presence = NULL`). The plan documents that those arguments are lower case in their `@param` text and passes no upper-case species set through `mc_build` in a test; it does not lower-case the sets (that would move `mapping_code_<sp>` column names for upper-case callers). So the fold answers `is_present()`; it does not make an upper-case species set work in the two mapping-code functions.
+- **The `groups` gap is its own issue** (owner, answered at the plan gate 2026-12-16: decision 1 a): filed as link#626, naming move 41, with the body drafted in `findings.md`. This PR does not change `groups` matching.
 
 ## Phase 1: Batch 55, upper-case species codes in `is_present()`
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 622 622-backlog-move-41-upper-case-species-codes --batch 55` (T from `soul_published_tree`); on any line but `FREE #615`, build nothing and write the line under `## Open decisions`
-- [ ] Tests first: in `tests/testthat/test-lnk_presence.R`, `is_present("BT")`, `is_present(c("BT", "st", "Cm"))` and a mixed vector equal the lower-case answers on ADMS (TRUE FALSE TRUE) and on an absent species, and a table with an upper-case `BT` column answers `TRUE` for `"bt"` and `"BT"`: these fail on the unfolded function. Pins that already pass: `is_present(character(0))` stays `logical(0)`, `is_present(NA_character_)` is `FALSE`, `is_present(NULL)` is `logical(0)`
-- [ ] In `tests/testthat/test-lnk_pipeline_mapping_code.R`: `.lnk_presence_fn()` of an `lnk_presence` object and of the equal named logical vector answer alike for upper-case, lower-case and mixed codes (the #351 test's pair, extended; fails on the unfolded function), and a mapping code built with the `lnk_presence` object and lower-case species is unchanged (a pin). No test passes upper-case `species_resident`
-- [ ] `R/lnk_presence.R`: `is_present = function(sp) tolower(sp) %in% tolower(present)`; the `@return` bullets say `is_present` folds case and that `present` / `absent` keep the table's spelling, and the example shows `is_present("BT")`; the example block stays `\dontrun` as it is (it reads a bundle)
-- [ ] `R/lnk_pipeline_mapping_code.R` and `R/lnk_mapping_code.R`: the `.lnk_presence_fn()` comment says an `lnk_presence` object's `is_present` and the named-logical form both fold case (a hand-made `is_present` is its own); the `species_resident` / `species_anadromous` `@param` text says lower-case codes; no code change
-- [ ] `devtools::document()` touches `man/lnk_presence.Rd`, `man/lnk_pipeline_mapping_code.Rd` and `man/lnk_mapping_code.Rd` only, and carries the text above
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 622 622-backlog-move-41-upper-case-species-codes --batch 55` (T from `soul_published_tree`); on any line but `FREE #615`, build nothing and write the line under `## Open decisions`
+- [x] Tests first: in `tests/testthat/test-lnk_presence.R`, `is_present("BT")`, `is_present(c("BT", "st", "Cm"))` and a mixed vector equal the lower-case answers on ADMS (TRUE FALSE TRUE) and on an absent species, and a table with an upper-case `BT` column answers `TRUE` for `"bt"` and `"BT"`: these fail on the unfolded function. Pins that already pass: `is_present(character(0))` stays `logical(0)`, `is_present(NA_character_)` is `FALSE`, `is_present(NULL)` is `logical(0)`
+- [x] In `tests/testthat/test-lnk_pipeline_mapping_code.R`: `.lnk_presence_fn()` of an `lnk_presence` object and of the equal named logical vector answer alike for upper-case, lower-case and mixed codes (the #351 test's pair, extended; fails on the unfolded function), and a mapping code built with the `lnk_presence` object and lower-case species is unchanged (a pin). No test passes upper-case `species_resident`
+- [x] `R/lnk_presence.R`: `is_present = function(sp) tolower(sp) %in% tolower(present)`; the `@return` bullets say `is_present` folds case and that `present` / `absent` keep the table's spelling, and the example shows `is_present("BT")`; the example block stays `\dontrun` as it is (it reads a bundle)
+- [x] `R/lnk_pipeline_mapping_code.R` and `R/lnk_mapping_code.R`: the `.lnk_presence_fn()` comment says an `lnk_presence` object's `is_present` and the named-logical form both fold case (a hand-made `is_present` is its own); the `species_resident` / `species_anadromous` `@param` text says lower-case codes; no code change
+- [x] `devtools::document()` touches `man/lnk_presence.Rd`, `man/lnk_pipeline_mapping_code.Rd` and `man/lnk_mapping_code.Rd` only, and carries the text above
 
 ## Phase 2: Verify and ship
 
-- [ ] `NOT_CRAN=true Rscript -e 'devtools::test(filter = "lnk_presence|lnk_pipeline_mapping_code|lnk_pipeline_access|lnk_mapping_code")'` passes; `lintr::lint_package()` adds no lint over `origin/main` (per file, linter and line)
-- [ ] Restore the unfolded `is_present` and watch the upper-case and mixed tests fail (the pins pass), then put the fold back
+- [x] `NOT_CRAN=true Rscript -e 'devtools::test(filter = "lnk_presence|lnk_pipeline_mapping_code|lnk_pipeline_access|lnk_mapping_code")'` passes; `lintr::lint_package()` adds no lint over `origin/main` (per file, linter and line)
+- [x] Restore the unfolded `is_present` and watch the upper-case and mixed tests fail (the pins pass), then put the fold back
 - [ ] `/code-check branch`
 - [ ] `/planning-archive`, then `/gh-pr-push` with `Bump: patch` in the body (no NEWS or version edit; `/gh-pr-merge` releases) and `Closes #622`, `Closes #615` outside any code span
-
-## Open decisions
-
-1. The `groups` argument of `lnk_presence()` is matched lower case too (`intersect(groups[[g]], species_cols)`, `R/lnk_presence.R:111`): a hand-built upper-case group member promotes nothing, silently, the same family as #615 on a different argument. The bundle path is safe (`.lnk_presence_groups()` lower-cases). Move 41's issue says each other piece is filed as its own issue naming move 41, but an issue is not filed without its body reviewed, and fixing it here would change `present` for hand-built upper-case groups. What do you want done with it?
-   a. File it as its own issue naming move 41, body drafted in `findings.md` (recommended)
-   b. Fold `tolower(groups[[g]])` into this PR, with its own test
-   c. Leave it unfiled
 
 ## Validation
 

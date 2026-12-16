@@ -66,3 +66,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-16
+
+- Gate answer recorded (decision 1 a): the `groups` gap filed as link#626
+- Members check: `FREE #615`. No plan file had moved on main since the park
+- `is_present()` folds case on both sides; roxygen text says so and that the residence sets take lower-case codes
+- New tests failed on the old line (6 failures, upper-case and mixed only) and pass on the fold; four test files 338 pass, 0 fail, 0 skip (5 tibble deprecation warnings from `test-lnk_pipeline_access.R` mocks)
+- Lint on the five changed R files equal to `origin/main` by file, linter and line (38 each)
+- Run with `R_LIBS` on fresh 0.60.1 (the shared library is below the floor)
+- Next: `/code-check branch`, archive, PR

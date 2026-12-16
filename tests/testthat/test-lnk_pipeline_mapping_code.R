@@ -83,6 +83,12 @@ test_that("a named logical presence works as an lnk_presence does (#351)", {
   # A species the vector does not name is absent.
   expect_true(all(mc_build(presence = c(bt = TRUE))$mapping_code_ch == ""))
   expect_error(mc_build(presence = "bt"), "named logical")
+  # Both forms answer alike whatever the case of the code asked (#615).
+  from_object <- .lnk_presence_fn(pres)
+  from_vector <- .lnk_presence_fn(c(bt = TRUE, ch = FALSE))
+  for (sp in c("bt", "BT", "Bt", "ch", "CH")) {
+    expect_identical(from_object(sp), from_vector(sp), info = sp)
+  }
 })
 
 test_that("a missing habitat column reads 0, a missing habitat row stays NA (#153)", {

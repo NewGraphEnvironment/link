@@ -43,10 +43,13 @@ A list with:
 \item \code{aoi}: echo of input.
 \item \code{row}: the raw 1-row tibble for \code{aoi}.
 \item \code{present}: character vector of species codes present after
-group expansion.
-\item \code{absent}: character vector of species codes not present.
+group expansion, spelled as the presence table's columns are (lower
+case in every bundled table).
+\item \code{absent}: character vector of species codes not present, spelled the
+same way.
 \item \code{is_present(sp)}: vectorised function returning \code{TRUE} for
-species in \code{present}.
+species in \code{present}, whatever the case of \code{sp} or of the table's
+columns, so \code{is_present("BT")} answers as \code{is_present("bt")} does.
 }
 }
 \description{
@@ -76,6 +79,7 @@ pres <- lnk_presence(loaded$wsg_species_presence, "ADMS")
 pres$present                           # bt, ch, co, sk + cm, pk (group-expanded)
 pres$absent                            # st, wct, gr, ko
 pres$is_present(c("bt", "st", "cm"))   # TRUE FALSE TRUE
+pres$is_present("BT")                  # TRUE: the case of a code is ignored
 
 # ELKR — salmon all NULL, no group expansion fires.
 pres <- lnk_presence(loaded$wsg_species_presence, "ELKR")

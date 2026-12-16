@@ -15,15 +15,20 @@
 
 No blockers. Folded in: fold both sides of `is_present` (a table with an upper-case column kept answering `TRUE`; Gap 2, probed: `.lnk_presence_species_cols` does not lower-case names); the two mapping-code functions keep lower-case species arguments and say so (Gap 1, probed: `lnk_pipeline_mapping_code.R:202-213` builds `has_barriers_<sp>_dnstr` and `spawning_<sp>` from `sp` as given, so an upper-case set reads `ACCESS` on a missing column once `is_present` stops answering `FALSE`); only the upper-case and mixed assertions fail on the unfolded function, the rest are pins (Ordering); the `groups` gap goes to the owner as an open decision (Gap 3). Fold over refuse: agreed. Inputs `NULL`, `NA`, `character(0)`, factor and numeric behave as before.
 
-## Draft: issue for the `groups` gap (not filed)
+## Issue for the `groups` gap (filed as link#626, 2026-12-16)
 
 Title: `lnk_presence(groups =)` ignores upper-case species codes silently. Body: `lnk_presence()` matches `groups` members to the presence table's columns with `intersect(groups[[g]], species_cols)`, so `groups = list(salmon = c("CH", "CM"))` promotes nothing and raises nothing; the bundle path (`.lnk_presence_groups()`) lower-cases first and is not affected. Same family as #615 (`is_present()` and upper-case codes), found while planning move 41. Options: fold case (`tolower(groups[[g]])`), or refuse a non-lower-case member. Done when a hand-built upper-case group promotes or errors, a test pins it, and the roxygen `groups` bullet says which.
 
-## Not changed here (until the owner answers)
+## Not changed here (link#626)
 
-`lnk_presence(groups = )` matches species lower case: an upper-case group member (`groups = list(salmon = c("CH", ...))`) is dropped by `intersect(groups[[g]], species_cols)` and promotes nothing, silently. The bundles' own `.lnk_presence_groups()` lower-cases its input, so only a hand-built `groups` argument reaches it. A different argument from #615's; left for the owner to ask for.
+`lnk_presence(groups = )` matches species lower case: an upper-case group member (`groups = list(salmon = c("CH", ...))`) is dropped by `intersect(groups[[g]], species_cols)` and promotes nothing, silently. The bundles' own `.lnk_presence_groups()` lower-cases its input, so only a hand-built `groups` argument reaches it. A different argument from #615's; the owner chose its own issue (plan gate, 2026-12-16), link#626.
+
+## Measured at Phase 1 (2026-12-16): upper-case species in the mapping-code functions
+
+On the test fixture's blocked segment (`has_barriers_bt_dnstr` TRUE), `lnk_pipeline_mapping_code(species_resident = "BT")` gives `ACCESS` with `presence = NULL` (also before this change) and, after the fold, with an `lnk_presence` object (it gave `""` before, as for every segment). The plan's limit (Gap 1), documented in the `@param` text, not changed. `lnk_pipeline_access()` has no analogue: its output columns take the caller's names and its observation match upper-cases, so upper-case names behave as with `presence = NULL`.
 
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| Heading-anchored slice of `task_plan.md` matched `## Open decisions` inside a checkbox and cut both phases | restored the file; match headings as whole lines |
