@@ -164,8 +164,7 @@ did not place (#623) and its comments (none carried any); its premise against `o
 0.111.0): `research/upstream_input_provenance.md`'s `**Verified:**` line reads 2026-10-13, and its table under
 "What pins each input today" still says `bcfishobs_sha` pins the bcfishobs code, while `R/lnk_stamp.R` has set
 that field to `NA` since #451 retired it, and `R/lnk_log.R` logs `bcfp_date_completed` (0.82.0, #446) beside
-`bcfp_model_version` and `bcfp_pin_source`, which the table's bcfishpass row does not name; the fwapg fork read 0
-commits ahead of and 1 behind its upstream (the file says 5 behind), the bcfishobs fork identical to its upstream; the outside waits re-read: crate's snapshot contract (move 15), fwapg's decision on the default
+`bcfp_model_version` and `bcfp_pin_source`, which the table's bcfishpass row does not name; each fork's default branch read level with its upstream (fwapg `main` 0 commits ahead and 1 behind, where the file says 5 behind; bcfishobs `master` identical), while fwapg's `newgraph`, the base branch of its pull requests, read 313 ahead and bcfishobs's `nge-setup` 4 ahead, which the file's "zero local commits" does not allow for; the outside waits re-read: crate's snapshot contract (move 15), fwapg's decision on the default
 downstream walk (#366) and fresh's move giving `id_segment` its identity at assignment (#203), all still open;
 open work in crate, fwapg, bcfishobs and fresh on provenance and loading (`repo:NewGraphEnvironment/crate is:open
 receipt`, `... snapshot`, `repo:NewGraphEnvironment/fwapg is:open load`, `repo:NewGraphEnvironment/bcfishobs
@@ -1152,9 +1151,7 @@ and row count only" while `R/lnk_artifact.R` records a `content_md5` for them (#
 `artifact_content_md5`; (d) the FWA row, since #270's wrapper `data-raw/fwapg_load_capture.sh` shipped in
 0.82.0 and has not yet run against a real load; (e) the Related list, since #273's change detection shipped in
 `R/lnk_preflight_vintage.R`; (f) the line saying `R/lnk_pipeline_break.R` still carries `fwa_obstacles_sp`,
-which it no longer does; (g) the fork table, re-probed with each fork's own default branch (fwapg read 0 ahead
-and 1 behind its upstream, and `gh api repos/smnorris/bcfishobs/compare/main...NewGraphEnvironment:bcfishobs:master`
-read identical). No gate: the file says what the code does, and nothing in it decides a rule. Done when (a)
+which it no longer does; (g) the fork table and the two claims under it ("zero local commits", and `fwapg_sha` resolving upstream because the fork is 0-ahead): list each fork's branches and the base branch of its pull requests, and compare the branch link's builds check out as well as the default branch. At the read each default branch was level with its upstream (fwapg `main` 0 ahead and 1 behind, where the file says 5 behind; `gh api repos/smnorris/bcfishobs/compare/main...NewGraphEnvironment:bcfishobs:master` read identical), while fwapg's `newgraph`, the base branch of all 22 of its closed pull requests, read 313 ahead and 1 behind upstream `main`, and bcfishobs's `nge-setup` 4 ahead: so the two claims are re-tested against the checked-out branch, not re-dated. No gate: the file says what the code does, and nothing in it decides a rule. Done when (a)
 to (g) are each corrected and the research check reads the file `OK`. No open move touches either file (moves
 17 and 40 edit other files under `research/`).
 
