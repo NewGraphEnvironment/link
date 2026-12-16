@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run_2.sh — the rest of run.sh after its first attempt (run_1.log): main's BABL took
 # fresh's kokanee spawning step (frs_qual_spawn_ko) past the 30 min statement bound,
-# alone on the database, so BABL is built under a 180 min bound in both arms; MORR keeps
+# so BABL is built under a 180 min bound in both arms; MORR keeps
 # 30 (main's MORR from run.sh stands). Its own working_babl, left by the failure, was
 # dropped first (its comment named run link608-main).
 # Usage: run_2.sh <main_tree> <branch_tree>

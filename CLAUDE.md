@@ -25,7 +25,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **A child writing `habitat_range_mode: ~` goes back to `contain`,** not to its parent's rule: the shallow merge of pipeline keys drops the key, where `break_order: ~` is refused.
-- **BABL under `default` takes about two hours at 0.111.0** (123.9 and 121.8 min here; 5.7 to 6.9 in #584's builds, before kokanee returned with #553): fresh's kokanee connected-waterbody spawning step (`pg_temp.frs_qual_spawn_ko`, `.frs_connected_waterbody()`) ran 30 min at the provincial bound and was cancelled (the only active backend in the samples kept, its last 10 min). The step was not timed on its own; MORR, with no kokanee, takes 4.7 min.
+- **BABL under `default` takes about two hours at 0.111.0** (123.9 and 121.8 min in `stamps.csv`, main and branch; 5.7 to 6.9 in #584's builds, before kokanee returned with #553): fresh's kokanee connected-waterbody spawning step (`pg_temp.frs_qual_spawn_ko`, `.frs_connected_waterbody()`) ran 30 min at the provincial bound and was cancelled (the only active session in the fwapg database in the samples kept, its last 10 min). The step was not timed on its own; MORR, with no kokanee, takes 4.7 min.
 
 ## Status (2026-12-14) — `default_minimal_mad`: the minimal network on wet's filled discharge (#601)
 

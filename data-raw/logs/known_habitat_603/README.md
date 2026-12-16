@@ -36,24 +36,25 @@ decides; these builds measure the rule on fresh 0.60.1.
   built at 0.107.1 before `acc-v10` and kokanee.
 - **BABL's listed sockeye spawning** (`babl_sk_main.csv`, `babl_sk_branch.csv`): of the
   97.76 km of it on BABL's segments, `contain` credits 96.641 and `contain_round` 97.730. The
-  1.089 km added are two segments whose ends lie under a metre outside a listed reach. Still
+  1.089 km added are two segments whose ends lie 0.09 and 0.34 m outside a listed reach. Still
   uncredited: 0.03 km on one segment straddling a reach's end (which only `overlap` would
   credit, with the rest of that 0.89 km segment). The union of BABL's listed ranges is
   100.467 km on BABL's lines, about 2.7 km of it in BABR.
-- **The tokens do not move** (`vocabulary.txt`): every bundle resolves the same tokens at main
-  and the branch; only `config_hash` moves for the `default` family.
+- **The tokens do not move** (`vocabulary.txt`): every bundle with a vocabulary row resolves the same tokens
+  at main and the branch (`default_extrabreaks` and `default_rearbreaks` have none at either); only `config_hash` moves for the `default` family.
 
 ## BABL under `default` now takes about two hours
 
-BABL took 123.9 min at main and 121.8 at the branch, against
+BABL took 123.9 min at main and 121.8 at the branch (the `log` minutes in `stamps.csv`; the
+run logs print them to 0.1 min of these), against
 5.7 to 6.9 min in #584's builds, which ran before kokanee returned to `default` (#553). In the
 first attempt (`run_1.log`), under the 30 min statement bound the provincial runs use, fresh's
 kokanee connected-waterbody spawning step (`INSERT INTO pg_temp.frs_qual_spawn_ko`,
 `.frs_connected_waterbody()` in fresh v0.60.1 `R/frs_habitat.R`) ran 30 min and was cancelled,
 so BABL failed; in the stall samples `run_1.log` keeps (its last 10 min; `build.sh` keeps a
-failed group's last 15 lines) it is the only active backend. `run_2.sh` built BABL in both arms
+failed group's last 15 lines) it is the only active session in the fwapg database. `run_2.sh` built BABL in both arms
 under a 180 min bound; `build.sh` keeps no stall sample from a group that finishes, so these
-logs do not say how long the step took there. MORR (no kokanee) took 4.6 and 4.7 min.
+logs do not say how long the step took there. MORR (no kokanee) took 4.7 min at main and 4.6 at the branch.
 
 ## Files
 

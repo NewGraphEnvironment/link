@@ -67,8 +67,8 @@ Drafted for the owner; filed only on their word.
 
 Measured on m4, 2026-12-16 (link#608, `data-raw/logs/known_habitat_603/`), link `98975d2b` (0.111.0) and `c468d152`, fresh v0.60.1, the local fwapg:
 
-- BABL under `default` took 123.9 and 121.8 min (two builds; MORR 4.7 and 4.6). link#584's BABL builds under `default` took 5.7 to 6.9 min, at 0.107.1, before kokanee returned to `default` (link#553).
-- Under the 30 min statement bound (`PGOPTIONS='-c statement_timeout=30min'`, as `study_area_run.sh` sets), the first attempt was cancelled in `INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS (...)`: fresh's `.frs_connected_waterbody()` (v0.60.1 `R/frs_habitat.R`), the `spawn_upstream` CTE testing each KO spawning segment against every KO rearing segment with `fwa_upstream()`. The stall samples show it the only active backend for its last 10 min (`run_1.log`).
+- BABL under `default` took 123.9 and 121.8 min (two builds, main and the branch, the `log` minutes in `stamps.csv`; MORR 4.7 and 4.6). link#584's BABL builds under `default` took 5.7 to 6.9 min, at 0.107.1, before kokanee returned to `default` (link#553).
+- Under the 30 min statement bound (`PGOPTIONS='-c statement_timeout=30min'`, as `study_area_run.sh` sets), the first attempt was cancelled in `INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS (...)`: fresh's `.frs_connected_waterbody()` (v0.60.1 `R/frs_habitat.R`), the `spawn_upstream` CTE testing each KO spawning segment against every KO rearing segment with `fwa_upstream()`. The stall samples kept, its last 10 min, show it the only active session in the fwapg database (`run_1.log`).
 - Not measured: the step's own time, how many KO spawning and rearing segments BABL carries against SK's (SK runs the same step and BABL finished in minutes before kokanee), and which other KO groups are slow (link#553 noted KOTL at about 25 min against 5).
 
 **To decide:** where the fix lives (the statement's shape in fresh, or what link hands it for KO), and whether to time the step across the 129 KO groups before move 17.
