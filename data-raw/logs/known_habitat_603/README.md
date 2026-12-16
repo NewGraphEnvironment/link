@@ -49,10 +49,11 @@ BABL took 123.9 min at main and 121.8 at the branch, against
 5.7 to 6.9 min in #584's builds, which ran before kokanee returned to `default` (#553). In the
 first attempt (`run_1.log`), under the 30 min statement bound the provincial runs use, fresh's
 kokanee connected-waterbody spawning step (`INSERT INTO pg_temp.frs_qual_spawn_ko`,
-`.frs_connected_waterbody()` in fresh v0.60.1 `R/frs_habitat.R`) ran 30 min, the only active
-backend in every stall sample, and was cancelled, so BABL failed. `run_2.sh` built BABL in both arms under a 180 min bound; no single
-statement then ran past the sampler's 90 min start. The step was not timed separately. MORR
-(no kokanee) took 4.6 and 4.7 min.
+`.frs_connected_waterbody()` in fresh v0.60.1 `R/frs_habitat.R`) ran 30 min and was cancelled,
+so BABL failed; in the stall samples `run_1.log` keeps (its last 10 min; `build.sh` keeps a
+failed group's last 15 lines) it is the only active backend. `run_2.sh` built BABL in both arms
+under a 180 min bound; `build.sh` keeps no stall sample from a group that finishes, so these
+logs do not say how long the step took there. MORR (no kokanee) took 4.6 and 4.7 min.
 
 ## Files
 

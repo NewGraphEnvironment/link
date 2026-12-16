@@ -10,7 +10,7 @@ MAIN=$1 BRANCH=$2
 L60=~/Projects/repo/.rlib-584-v0601 F60=6e01676727c30fe822358457bd579c5cc3010aa4
 G=MORR,BABL
 export PGPASSWORD=postgres LNK_LOAD=loadall
-echo "[run] start $(date -u +%FT%TZ); disk: $(df -h / | tail -1)"
+echo "[run] start $(date -u +%FT%TZ)"
 for arm in main branch; do
   tree=$MAIN; [ $arm = branch ] && tree=$BRANCH
   (cd "$tree" && R_LIBS=$L60 Rscript "$here/seed.R" default zz608_$arm fresh_default $G) || { echo "[run] seed $arm FAILED"; exit 1; }

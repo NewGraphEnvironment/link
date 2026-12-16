@@ -2,7 +2,7 @@
 # seed.R (copied from ../known_habitat_573/, link#584) — give a scratch persist schema the barrier and override rows of the
 # groups its targets' access walks read (the line rule, R/lnk_wsg_deps.R),
 # copied by SQL from one of this host's persisted builds, leaving out the schema's
-# own targets, which its builds write (schema_groups.csv records which is which;
+# own targets, which its builds write (seeds.csv records the groups copied and their builds;
 # data-raw/barriers_seed.R refuses here: the persisted builds predate their bundles'
 # current config_hash).
 #

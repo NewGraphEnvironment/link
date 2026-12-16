@@ -4,7 +4,7 @@
   - **`pipeline: habitat_range_mode: contain_round`** in `default`'s `config.yaml`, inherited by `default_tuned`, `default_parent`, `default_minimal`, `default_mad` and `default_minimal_mad` (owner, plan gate). A segment of `user_habitat_classification`'s line is credited when its measures, rounded to the metre, lie inside a listed range; exact containment, the earlier rule, missed segments whose ends lie under a metre outside one. `default_extrabreaks` and `default_rearbreaks` keep `contain`. A child writing `habitat_range_mode: ~` goes back to `contain`.
   - **Measured on BABL and MORR** (`data-raw/logs/known_habitat_603/`): only spawning moves, on the segments the rule adds: BABL PK +1.08 and SK +1.09 km, MORR CO +2.47 and SK +0.47 km; accessible and rearing km do not move. Of BABL's 97.76 km of listed sockeye spawning on its segments, 97.73 are credited, against 96.64.
   - **No token moves;** `config_hash` moves for the `default` family, so earlier builds read as another bundle until re-modelled.
-  - **BABL under `default` now takes about two hours** (5.7 to 6.9 min before kokanee returned to `default`): fresh's kokanee connected-waterbody spawning step passed the 30 min statement bound alone in a first attempt, so BABL fails a run at that bound.
+  - **BABL under `default` now takes about two hours** (5.7 to 6.9 min before kokanee returned to `default`): fresh's kokanee connected-waterbody spawning step passed the 30 min statement bound in a first attempt, so BABL fails a run at that bound.
   - Mechanics: RUNBOOK §3 (the gate) and §7 (known spawning).
 
 # link 0.111.0

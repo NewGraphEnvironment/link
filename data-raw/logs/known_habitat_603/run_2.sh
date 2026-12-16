@@ -11,7 +11,7 @@ MAIN=$1 BRANCH=$2
 L60=~/Projects/repo/.rlib-584-v0601 F60=6e01676727c30fe822358457bd579c5cc3010aa4
 G=MORR,BABL
 export PGPASSWORD=postgres LNK_LOAD=loadall
-echo "[run2] start $(date -u +%FT%TZ); disk: $(df -h / | tail -1)"
+echo "[run2] start $(date -u +%FT%TZ)"
 LNK608_STMT_MIN=180 bash "$here/build.sh" "$MAIN" $L60 $F60 default zz608_main BABL main || { echo "[run2] main BABL FAILED"; exit 1; }
 (cd "$BRANCH" && R_LIBS=$L60 Rscript "$here/measure.R" zz608_main default main $G) || echo "[run2] measure main FAILED"
 (cd "$BRANCH" && R_LIBS=$L60 Rscript "$here/seed.R" default zz608_branch fresh_default $G) || { echo "[run2] seed branch FAILED"; exit 1; }
