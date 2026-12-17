@@ -1,6 +1,7 @@
 # compare.R: main against the branch (link#611). Rscript compare.R, from this
 # directory, after side.R has run for both sides. Stops on any difference but
-# the two the change makes: the misc file gone, and config_hash moved.
+# those the change makes: the misc file and its entries gone, the four
+# config.yaml files that declared it changed, and config_hash moved.
 rd <- function(n) utils::read.csv(n, colClasses = "character")
 cmp <- function(name, key) {
   m <- merge(rd(sprintf("%s_main.csv", name)), rd(sprintf("%s_branch.csv", name)),
@@ -14,8 +15,14 @@ b$result <- ifelse(is.na(b$value_branch), "gone",
                           ifelse(b$value_main == b$value_branch, "equal", "moved")))
 cat("bundles:", length(unique(b$bundle)), "\n")
 print(table(b$kind, b$result))
-want <- ifelse(b$item == "user_crossings_misc", "gone",
-               ifelse(b$kind == "config_hash", "moved", "equal"))
+declared <- c("bcfishpass", "default", "default_extrabreaks", "default_rearbreaks")
+# a child names its parent's file extends:<parent>/config.yaml
+yaml_of <- ifelse(b$kind == "file" & basename(b$item) == "config.yaml",
+                  ifelse(dirname(b$item) == ".", b$bundle,
+                         sub("^extends:", "", dirname(b$item))), "")
+want <- ifelse(grepl("user_crossings_misc", b$item, fixed = TRUE), "gone",
+               ifelse(b$kind == "config_hash" | yaml_of %in% declared, "moved", "equal"))
+stopifnot(all(declared %in% yaml_of))
 if (any(b$result != want)) {
   print(b[b$result != want, ])
   stop("a difference the change does not explain", call. = FALSE)

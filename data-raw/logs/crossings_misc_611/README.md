@@ -10,8 +10,8 @@ Four bundles declared `overrides/user_crossings_misc.csv` and five more inherite
 
 Main (`51c8cac4`) against the branch (`d28097b8`), both at link 0.112.1 on fresh 0.60.1 (`stamp_*.csv`, `compare_bundles.csv`, `compare_tables.csv`):
 
-- **All nine bundles:** the four output specs and the tokens are equal, every other loaded file is equal (198), `user_crossings_misc` is gone from each (9), and `config_hash` moves in each (9). `default_extrabreaks` and `default_rearbreaks` have no vocabulary row and are refused on both sides.
-- **The crossings built for USKE** (14 of the 42 rows are filed there) are equal under `default` and `bcfishpass`, 129 rows in each, as is every other table the load, prepare and crossings steps leave (49 and 45 tables, `crossings` among them). Later steps were not run: they read these tables, the loaded files above and the same database.
+- **All nine bundles:** the four output specs and the tokens are equal. Every other loaded file (198), every other file `config_hash` covers but the `config.yaml` of the four bundles that declared the misc file (249, the rules and dimensions among them), and every other entry of the parsed manifest (517, the `pipeline:` settings among them) are equal. `user_crossings_misc` is gone from each bundle, and `config_hash` moves in each. `default_extrabreaks` and `default_rearbreaks` have no vocabulary row and are refused on both sides.
+- **The crossings built for USKE** (14 of the 42 rows are filed there) are equal under `default` and `bcfishpass`, 129 rows in each, as is every other table the load, prepare and crossings steps leave (49 and 45 tables, `crossings` among them). Later steps were not run: they read these tables, the loaded files, rules and settings above, and the same database.
 
 ## What link leaves out
 
@@ -38,4 +38,4 @@ Rscript compare.R
 Rscript misc_reach.R > misc_reach.txt
 ```
 
-`side.R` builds into `zz611_<side>_<bundle>` on the local fwapg and drops each schema. `compare.R` stops on any other difference; with one digest of `tables_branch.csv` altered it stopped on `crossings`.
+`side.R` builds into `zz611_<side>_<bundle>` on the local fwapg and drops each schema. `compare.R` stops on any other difference: it was seen to, with one digest altered at a time, for a `crossings` table, `default`'s `pipeline` entry and `bcfishpass`'s `rules.yaml`.

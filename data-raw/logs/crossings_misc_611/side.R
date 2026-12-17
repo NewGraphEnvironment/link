@@ -27,6 +27,14 @@ b <- do.call(rbind, lapply(bundles, function(x) {
   cfg <- lnk_config(x)
   loaded <- lnk_load_overrides(cfg)
   specs <- link:::.lnk_vocabulary_specs(cfg, loaded)
+  # every file config_hash covers, and the whole parsed manifest (pipeline
+  # settings, species, each files: and provenance: entry), paths without the tree
+  f <- link:::.lnk_config_files(cfg)
+  bare <- function(v) rapply(list(v), function(s) gsub(tree, "", s, fixed = TRUE),
+                             classes = "character", how = "replace")
+  flat <- c(cfg[setdiff(names(cfg), c("files", "provenance"))],
+            stats::setNames(cfg$files, paste0("files: ", names(cfg$files))),
+            stats::setNames(cfg$provenance, paste0("provenance: ", names(cfg$provenance))))
   token <- tryCatch(paste(lnk_vocabulary_resolve(cfg, loaded), collapse = " "),
                     error = function(e) "refused: no vocabulary row")
   rbind(
@@ -34,6 +42,9 @@ b <- do.call(rbind, lapply(bundles, function(x) {
     data.frame(bundle = x, kind = "token", item = "all", value = token),
     data.frame(bundle = x, kind = "config_hash", item = "all",
                value = link:::.lnk_config_hash(cfg)),
+    data.frame(bundle = x, kind = "file", item = f$rel, value = f$digest),
+    data.frame(bundle = x, kind = "manifest", item = names(flat),
+               value = vapply(flat, function(v) sha(bare(v)), "")),
     data.frame(bundle = x, kind = "loaded", item = names(loaded),
                value = vapply(loaded, sha, "")))
 }))

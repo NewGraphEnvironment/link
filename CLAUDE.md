@@ -19,7 +19,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-12-17) — bcfishpass's misc crossings leave the bundles (#617)
 
-**Backlog move 40 (#617) lands batch 54: #611, by its option 2 (owner, plan gate 2026-12-17, decision 1 b).** `overrides/user_crossings_misc.csv` (42 rows, 14 groups) is out of the four bundles that declared it, and so out of the five that extend `default`; nothing read it. Main against the branch: tokens, specs and every other loaded file equal in all nine bundles, USKE's 129 crossings equal under `default` and `bcfishpass`; only `config_hash` moves, in all nine. link stays short of those crossings against bcfishpass. Mechanics: RUNBOOK §2a. Evidence: `data-raw/logs/crossings_misc_611/`.
+**Backlog move 40 (#617) lands batch 54: #611, by its option 2 (owner, plan gate 2026-12-17, decision 1 b).** `overrides/user_crossings_misc.csv` (42 rows in 14 groups; 26 in 11 in `default_extrabreaks` and `default_rearbreaks`' older copy) is out of the four bundles that declared it, and so out of the five that extend `default`; nothing read it. Main against the branch: tokens, specs and every other loaded file equal in all nine bundles, USKE's 129 crossings equal under `default` and `bcfishpass`; only `config_hash` moves, in all nine. link stays short of those crossings against bcfishpass. Mechanics: RUNBOOK §2a. Evidence: `data-raw/logs/crossings_misc_611/`.
 
 **Owed:** the pre-run gate before the next provincial run (`inst/extdata/` changed), which re-models every group at the new `config_hash`; moves 17 and 25 no longer wait on this one.
 

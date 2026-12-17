@@ -2,7 +2,7 @@
 
 ## What was measured (2026-12-16, read-only, on a local fwapg)
 
-Producer: `misc_reach.R` in this directory (the placement and group checks came from a query it grew from). Access and barrier marks are read from the persisted provincial `default` build (0.78.2, `acc-v5`), so km are sizes for a decision, not what a new build will give.
+Producer: `data-raw/logs/crossings_misc_611/misc_reach.R`, then in this directory (the placement and group checks came from a query it grew from). Access and barrier marks are read from the persisted provincial `default` build (0.78.2, `acc-v5`), so km are sizes for a decision, not what a new build will give.
 
 - **All 42 rows place on one FWA segment each, all on main stems.** Two sit in another group than the CSV says: id 45 (USKE, sits in MSKE), id 52 (MSKE, sits in USKE). bcfishpass takes the segment's group (`load_crossings.sql` at `smnorris/bcfishpass@3bd2824`), and its reference view holds all 42.
 - **Union of stream above the rows:**
