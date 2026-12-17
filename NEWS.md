@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.112.0
 
 - **`default` matches a segment to a known habitat range by `contain_round`, bcfishpass's join** ([#603](https://github.com/NewGraphEnvironment/link/issues/603); backlog move 38, [#608](https://github.com/NewGraphEnvironment/link/issues/608)).
   - **`pipeline: habitat_range_mode: contain_round`** in `default`'s `config.yaml`, inherited by `default_tuned`, `default_parent`, `default_minimal`, `default_mad` and `default_minimal_mad` (owner, plan gate). A segment of `user_habitat_classification`'s line is credited when its measures, rounded to the metre, lie inside a listed range; exact containment, the earlier rule, missed segments whose ends lie a few decimetres outside one (0.09 to 0.41 m in BABL and MORR). `default_extrabreaks` and `default_rearbreaks` keep `contain`. A child writing `habitat_range_mode: ~` goes back to `contain`.
