@@ -24,7 +24,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 **Owed:** the pre-run gate before the next provincial run (`inst/extdata/` changed), which re-models every group at the new `config_hash`; moves 17 and 25 no longer wait on this one.
 
 **Facts not worth re-deriving:**
-- **A file deleted from a bundle keeps its row in `data-raw/pretest_inputs.csv`, as `none`:** the gate diffs a range of commits, the deletion is a changed file in it, and an unmapped one refuses the gate.
+- **A file deleted from a bundle keeps its row in `data-raw/pretest_inputs.csv`:** the gate diffs a range of commits, the deletion is a changed file in it, and an unmapped one refuses the gate. The row reads `none` here because no run read the file; a file a run did read keeps its inputs.
 - **A plan that adds these crossings is already written:** `git show 2c34747e:planning/active/task_plan.md` (ids, placement, rules, tokens, proof groups), with the sizes of each option.
 
 ## Status (2026-12-16) — `default` matches known habitat by `contain_round` (#608)

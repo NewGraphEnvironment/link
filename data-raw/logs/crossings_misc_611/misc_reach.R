@@ -1,8 +1,8 @@
 # misc_reach.R: what lies above and below each of bcfishpass's misc crossings,
 # which link leaves out (link#611). Read-only.
 # Usage, from this directory: Rscript misc_reach.R > misc_reach.txt
-# Reads the file from the last commit whose bundles held it, and a local fwapg
-# holding the provincial `default` build in fresh_default.
+# Reads the file from main before the branch removed it (51c8cac4), and a local
+# fwapg holding the provincial `default` build in fresh_default.
 options(width = 220)
 conn <- DBI::dbConnect(RPostgres::Postgres(), dbname = "fwapg", host = "localhost", port = 5432,
                        user = "postgres", password = "postgres", connect_timeout = 10, bigint = "numeric")

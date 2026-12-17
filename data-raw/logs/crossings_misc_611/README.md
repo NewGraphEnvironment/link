@@ -26,7 +26,7 @@ Stream above them in link's provincial `default` build (0.78.2, `acc-v5`; `misc_
 | Burrell Creek weir (KETL) | 1,125.0 | 0 | 326.9 |
 
 - **On those stretches link's mapping codes and crossing marks can differ from bcfishpass's,** which counts a crossing there. Access does not depend on it: a crossing never blocks access in link.
-- **At two beaver dams link holds no crossing at all:** modelled crossings 12600461 (Tezzeron Creek, LTRE) and 20000182 (TAKL) are fixed to `NONE` in both bundles because reviewers moved them into the misc file.
+- **At two of the beaver dams link drops a crossing of its own:** modelled crossings 12600461 (Tezzeron Creek, LTRE) and 20000182 (TAKL) are fixed to `NONE` in both bundles because reviewers moved them into the misc file.
 
 ## How
 

@@ -86,3 +86,5 @@ mandate; the merge stays with me.
 - Phase 2: main (`51c8cac4`) against `d28097b8`: nine bundles, specs, tokens and 198 loaded files equal, the misc file gone from each, `config_hash` moved in each; USKE's built tables equal under `default` (49) and `bcfishpass` (45), 129 crossings in each; `compare.R` stops on an altered digest
 - Phase 3: documents; two sentences cut back (early link versions did stage the rows, so "never held" was false)
 - Code-check round 1: four findings, all taken. The proof did not cover `rules.yaml` or the `pipeline:` settings; `side.R` and `compare.R` widened and both sides rerun, still equal. Three statements corrected (NEWS, CLAUDE.md, findings)
+- Code-check round 2: clean. Round 3: three sentences wider than what was checked (README, CLAUDE.md, `misc_reach.R`'s header), all reworded; none inside an earlier fix
+- Full suite: 8,189 passed, 11 skipped, 2 failed in `test-dictionaries.R`, the same 2 on main: #622 moved lines in `R/lnk_presence.R` that `dictionary_presence_groups.csv` names. CI skips that test. The two line numbers are corrected here in a commit of their own
