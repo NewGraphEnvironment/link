@@ -127,6 +127,14 @@ above them (LARL, KETL, SKGT: 19,065 segments, all `NONE` to `DAM`;
 `data-raw/logs/provincial_prep_367/`) and, by the same rule, in the groups
 upstream whose next anthropogenic barrier they are.
 
+**bcfishpass's misc crossings are left out (link#611).** Its
+`user_crossings_misc.csv` adds 42 crossings (31 culverts, 10 natural
+obstructions such as beaver dams, 1 weir, in 14 groups) to `crossings`. link's
+bundles do not carry the file, on the owner's decision (2026-12-17), so a
+mapping code or crossing mark above one can differ from bcfishpass's (USKE and
+MSKE hold 22 of them). Which rows, and how much stream lies above them:
+`data-raw/logs/crossings_misc_611/`.
+
 **Which crossings are human-made barriers is a rules table (link#341).** A bundle's
 `parameters_barrier_rules.csv` is evaluated once, in `lnk_pipeline_crossings()` after the
 per-row corrections and before `lnk_barriers_emit()`, into `crossings.barrier_rule_id`:
@@ -2076,7 +2084,7 @@ NATR,ko,t,"kept present in the #516 review (2026-12-12; the knowledge repository
 `crossing_assessments_link.csv` (#557), each provenanced `source: link (hand-authored; ...)`,
 which the sync never selects). `test-lnk_csv_sync.R` checks that every CSV there has
 a provenance entry, that every `files:` entry with `source: bcfp` is a sync target, and
-that the fourteen known copies and the presence table are targets in both bundles.
+that the fourteen known copies, the presence table among them, are targets in both bundles.
 `default`'s presence table became the copy at link#431: its 122 departures (the #402
 review's decisions, LARL GR) and the `ko` column are overlay rows, made by
 `data-raw/logs/presence_overlay_431/build_overlay.R`, and the loaded table's species cells

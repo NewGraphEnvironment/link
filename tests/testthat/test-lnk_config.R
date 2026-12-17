@@ -909,3 +909,19 @@ test_that("the bcfishpass bundle takes bcfishpass's join and trigger lists", {
                      "contain_round", info = b)
   }
 })
+
+test_that("no bundle carries bcfishpass's misc crossings (#611)", {
+  # link's crossings are PSCIS, CABD dams and modelled crossings; this file's
+  # rows reached no output, so it left the bundles.
+  root <- system.file("extdata", "configs", package = "link")
+  bundles <- basename(dirname(list.files(root, "^config\\.yaml$", recursive = TRUE)))
+  expect_true(all(c("bcfishpass", "default", "default_extrabreaks",
+                    "default_rearbreaks", "default_tuned") %in% bundles))
+  expect_length(list.files(root, "user_crossings_misc", recursive = TRUE), 0L)
+  for (b in bundles) {
+    cfg <- lnk_config(b)
+    expect_false("user_crossings_misc" %in% names(cfg$files), info = b)
+    expect_false(any(grepl("user_crossings_misc", names(cfg$provenance))), info = b)
+    expect_false("user_crossings_misc" %in% names(lnk_load_overrides(cfg)), info = b)
+  }
+})

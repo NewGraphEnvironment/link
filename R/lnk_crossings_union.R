@@ -46,6 +46,7 @@
 #' Skipped relative to bcfp's `load_crossings.sql`:
 #' - Road tenure attributes (DRA, FTEN, OGC, rail).
 #' - UTM coordinates.
+#' - The misc crossings (`user_crossings_misc.csv`), by decision (link#611).
 #' - PSCIS road/stream/comment/score metadata.
 #' - The CASE-cascade that fully populates `crossing_feature_type`. We use
 #'   only the DAM-vs-other distinction (sufficient for `barriers_dams` filter).

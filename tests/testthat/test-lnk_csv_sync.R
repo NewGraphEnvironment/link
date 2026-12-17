@@ -37,9 +37,9 @@ test_that("the copies the sync must cover are all targets in both bundles", {
              "cabd_passability_status_updates", "dfo_known_sockeye_lakes",
              "observation_exclusions", "pscis_modelledcrossings_streams_xref",
              "user_barriers_definite", "user_barriers_definite_control",
-             "user_crossings_misc", "user_habitat_classification",
-             "user_modelled_crossing_fixes", "user_pscis_barrier_status",
-             "wcrp_watersheds", "wsg_species_presence")
+             "user_habitat_classification", "user_modelled_crossing_fixes",
+             "user_pscis_barrier_status", "wcrp_watersheds",
+             "wsg_species_presence")
   copies <- paste0("overrides/", stems, ".csv")
   for (b in c("bcfishpass", "default")) {
     prov <- yaml::read_yaml(file.path(bundle_dir(b), "config.yaml"))$provenance

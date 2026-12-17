@@ -34,7 +34,7 @@ link and bcfishpass read the same files; link redistributes them under its bundl
 | `wsg_species_presence.csv` | which species exist per group | read at model selection | `lnk_presence()` (salmon and char groups expand) |
 | `cabd_exclusions`, `cabd_blkey_xref`, `cabd_passability_status_updates`, `cabd_additions` | CABD dam edits | `load_dams.sql` | `lnk_pipeline_prepare()` mirrors it |
 
-`user_crossings_misc.csv` is declared and loaded, but no table reads it: `.lnk_crossings_union()` has no branch for it, so it never reaches `<schema>.crossings` (link#604 removed the load's staging of it).
+**Left out (2026-12-17, link#611): `user_crossings_misc.csv`.** bcfishpass adds its 42 rows (31 culverts, 10 natural obstructions, 1 weir, in 14 groups) to `crossings`; link's bundles do not carry the file, on the owner's decision. Above them bcfishpass reads a crossing below where link may read none: 275.9 km above the culverts and 289.5 km above the natural obstructions read no human-made barrier in link's 0.78.2 `default` build. Evidence: `data-raw/logs/crossings_misc_611/`.
 
 ## bcfishpass's crossings build
 
@@ -83,7 +83,7 @@ constraints and no `ON CONFLICT`, so every dedup is written into the SQL or done
 |---|---|---|
 | unique `(blue_line_key, downstream_route_measure)` across all sources | a position dedup among PSCIS rows only; none between sources | a PSCIS and a modelled crossing, or a dam, at one position would both stay. Read in the code; on `working_adms` (3,615 positions) and a BULK smoke schema no position held two sources, so no case was seen |
 | `p.stream_crossing_id IS NULL` joined on `modelled_crossing_id` | `NOT IN (SELECT modelled_crossing_id FROM <schema>.pscis)` | same rule |
-| user misc crossings inserted | not built | link has no misc crossings in `<schema>.crossings` |
+| user misc crossings inserted | left out (link#611) | link has no misc crossings in `<schema>.crossings`, 14 of them in USKE |
 
 ## Column value coding
 
