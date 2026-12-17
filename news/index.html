@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.112.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.112.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,17 @@
       <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.112.2" id="link-01122">link 0.112.2<a class="anchor" aria-label="anchor" href="#link-01122"></a></h2>
+<ul><li>
+<strong>The bundles no longer carry bcfishpass’s <code>user_crossings_misc.csv</code></strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/611" class="external-link">#611</a>; backlog move 40, <a href="https://github.com/NewGraphEnvironment/link/issues/617" class="external-link">#617</a>).
+<ul><li>The file was declared in <code>bcfishpass</code>, <code>default</code>, <code>default_extrabreaks</code> and <code>default_rearbreaks</code>, inherited by the five bundles that extend <code>default</code>, and loaded by every run, and its rows reached no output. <code><a href="../reference/lnk_load_overrides.html">lnk_load_overrides()</a></code> no longer returns <code>user_crossings_misc</code>.</li>
+<li>
+<strong>No output and no token moves</strong> (<code>data-raw/logs/crossings_misc_611/</code>); <code>config_hash</code> moves for all nine bundles, so earlier builds read as another bundle until re-modelled.</li>
+<li>
+<strong>link stays short of 42 crossings bcfishpass counts</strong> (31 culverts, 10 natural obstructions, 1 weir, in 14 watershed groups), so a mapping code above one can differ from bcfishpass’s. <code>data-raw/logs/crossings_misc_611/</code> lists them.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.112.1" id="link-01121">link 0.112.1<a class="anchor" aria-label="anchor" href="#link-01121"></a></h2>
 <ul><li>

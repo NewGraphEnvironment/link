@@ -98,13 +98,12 @@ verify
 #> 15 overrides/pscis_modelledcrossings_streams_xref.csv
 #> 16               overrides/user_barriers_definite.csv
 #> 17       overrides/user_barriers_definite_control.csv
-#> 18                  overrides/user_crossings_misc.csv
-#> 19                       overrides/cabd_additions.csv
-#> 20                      overrides/cabd_blkey_xref.csv
-#> 21                      overrides/cabd_exclusions.csv
-#> 22      overrides/cabd_passability_status_updates.csv
-#> 23              overrides/dfo_known_sockeye_lakes.csv
-#> 24                      overrides/wcrp_watersheds.csv
+#> 18                       overrides/cabd_additions.csv
+#> 19                      overrides/cabd_blkey_xref.csv
+#> 20                      overrides/cabd_exclusions.csv
+#> 21      overrides/cabd_passability_status_updates.csv
+#> 22              overrides/dfo_known_sockeye_lakes.csv
+#> 23                      overrides/wcrp_watersheds.csv
 #>                                                              byte_expected
 #> 1  sha256:9c1c303eb76416335a8cbbbc8bd8a33f7cafc1eb7cb9743e0aa70d335bc40e9c
 #> 2  sha256:68b69ca4a3d8ee4790072b5d6db4227c6483795072b320fa0e989e06750e3a27
@@ -123,13 +122,12 @@ verify
 #> 15 sha256:cd9202d46904fac2865acff36be1b4d104c299f3b803bde6993d537e8bc03ead
 #> 16 sha256:56c66cddf279a1c2b0c0be1fc9ba9c758dc93d4ad820e0bf2c5caf4ecce05fb6
 #> 17 sha256:8f34e2c006733e0f06248a90dc0b8abe4719880590f497581f80fe5f62fde203
-#> 18 sha256:e569fdfcf8c98eb0c7928b52a3de894a3c46e2599cafb04e746d4f858dffc711
-#> 19 sha256:798681d5582c250a1cb974d5a54f8bd02c0c1f64f97c802b89a6434df9851e8a
-#> 20 sha256:3f55fcf2726fdc9aa2bb2b5bb3d22f989bc29d5aab971e82de8d4d432744a2dc
-#> 21 sha256:fa22681c9dd0a881b4a4ba7f03c46cee20393faf0d77ce3bc30f759772e8efa6
-#> 22 sha256:671793805fe2f4ec30a2844bd12db648b3e04e059d40470a1e01177349c6a00b
-#> 23 sha256:4a8d7d1a3a3697d1536c5463364805916077aa171bd1e4d19fc8a9e2250979f7
-#> 24 sha256:52c7544b5bc9a033e2c50fe39f41b722598700cb2faa8655ca07010f342f21f8
+#> 18 sha256:798681d5582c250a1cb974d5a54f8bd02c0c1f64f97c802b89a6434df9851e8a
+#> 19 sha256:3f55fcf2726fdc9aa2bb2b5bb3d22f989bc29d5aab971e82de8d4d432744a2dc
+#> 20 sha256:fa22681c9dd0a881b4a4ba7f03c46cee20393faf0d77ce3bc30f759772e8efa6
+#> 21 sha256:671793805fe2f4ec30a2844bd12db648b3e04e059d40470a1e01177349c6a00b
+#> 22 sha256:4a8d7d1a3a3697d1536c5463364805916077aa171bd1e4d19fc8a9e2250979f7
+#> 23 sha256:52c7544b5bc9a033e2c50fe39f41b722598700cb2faa8655ca07010f342f21f8
 #>                                                              byte_observed
 #> 1  sha256:9c1c303eb76416335a8cbbbc8bd8a33f7cafc1eb7cb9743e0aa70d335bc40e9c
 #> 2  sha256:68b69ca4a3d8ee4790072b5d6db4227c6483795072b320fa0e989e06750e3a27
@@ -148,13 +146,12 @@ verify
 #> 15 sha256:cd9202d46904fac2865acff36be1b4d104c299f3b803bde6993d537e8bc03ead
 #> 16 sha256:56c66cddf279a1c2b0c0be1fc9ba9c758dc93d4ad820e0bf2c5caf4ecce05fb6
 #> 17 sha256:8f34e2c006733e0f06248a90dc0b8abe4719880590f497581f80fe5f62fde203
-#> 18 sha256:e569fdfcf8c98eb0c7928b52a3de894a3c46e2599cafb04e746d4f858dffc711
-#> 19 sha256:798681d5582c250a1cb974d5a54f8bd02c0c1f64f97c802b89a6434df9851e8a
-#> 20 sha256:3f55fcf2726fdc9aa2bb2b5bb3d22f989bc29d5aab971e82de8d4d432744a2dc
-#> 21 sha256:fa22681c9dd0a881b4a4ba7f03c46cee20393faf0d77ce3bc30f759772e8efa6
-#> 22 sha256:671793805fe2f4ec30a2844bd12db648b3e04e059d40470a1e01177349c6a00b
-#> 23 sha256:4a8d7d1a3a3697d1536c5463364805916077aa171bd1e4d19fc8a9e2250979f7
-#> 24 sha256:52c7544b5bc9a033e2c50fe39f41b722598700cb2faa8655ca07010f342f21f8
+#> 18 sha256:798681d5582c250a1cb974d5a54f8bd02c0c1f64f97c802b89a6434df9851e8a
+#> 19 sha256:3f55fcf2726fdc9aa2bb2b5bb3d22f989bc29d5aab971e82de8d4d432744a2dc
+#> 20 sha256:fa22681c9dd0a881b4a4ba7f03c46cee20393faf0d77ce3bc30f759772e8efa6
+#> 21 sha256:671793805fe2f4ec30a2844bd12db648b3e04e059d40470a1e01177349c6a00b
+#> 22 sha256:4a8d7d1a3a3697d1536c5463364805916077aa171bd1e4d19fc8a9e2250979f7
+#> 23 sha256:52c7544b5bc9a033e2c50fe39f41b722598700cb2faa8655ca07010f342f21f8
 #>    byte_drift
 #> 1       FALSE
 #> 2       FALSE
@@ -179,7 +176,6 @@ verify
 #> 21      FALSE
 #> 22      FALSE
 #> 23      FALSE
-#> 24      FALSE
 #>                                                             shape_expected
 #> 1  sha256:98932e5b68bb9281373a4ea0654f17c561777e2712c45cee1e3b9be1d323e64f
 #> 2  sha256:51707ff384dd6bacd89913ad3170f547275a23fb2bb00cf031f999a52ac57a37
@@ -198,13 +194,12 @@ verify
 #> 15 sha256:c2cebcc7398ddd12d0803eefafbe219f3551e6948051f18d89d7984130c1589d
 #> 16 sha256:d39b1ef2a8b3fd26974a3138a3f4e9516a65bddd34e9b50ab65c50a0cbfdc9c1
 #> 17 sha256:2a6dd20fd0fe0d9ebc4d54bedafa95054ba3167ac255f98cd2a76dd082800591
-#> 18 sha256:463bc63156786be38c39d5479bfe07ce7b593e1174ecba6f7d9e5ac52c2c6bfd
-#> 19 sha256:cca1f4ecdd08ae9acfaa968767f2d911ce23115500ea2aa595b393c0e76b2cb9
-#> 20 sha256:62169e677bf9a7e50893f2407408a573a8137011e7797685a14d979d27e0d171
-#> 21 sha256:6f13d737481c9e94be585861490fe8c35a81cc026875b5e873345e47ec59ad0e
-#> 22 sha256:0975cea50456c610de6a229949f2e6d7233613ec57e1aa7dfdb51d05c1216ef8
-#> 23 sha256:33ac6f1f2766d6b4d138782b549d4f7156d7fe05485d8f66b4a9a55a431f88cb
-#> 24 sha256:2b0eaf185855f06731bfb8f98294a0c7938aef26a5c7265beec167ce0bb46f41
+#> 18 sha256:cca1f4ecdd08ae9acfaa968767f2d911ce23115500ea2aa595b393c0e76b2cb9
+#> 19 sha256:62169e677bf9a7e50893f2407408a573a8137011e7797685a14d979d27e0d171
+#> 20 sha256:6f13d737481c9e94be585861490fe8c35a81cc026875b5e873345e47ec59ad0e
+#> 21 sha256:0975cea50456c610de6a229949f2e6d7233613ec57e1aa7dfdb51d05c1216ef8
+#> 22 sha256:33ac6f1f2766d6b4d138782b549d4f7156d7fe05485d8f66b4a9a55a431f88cb
+#> 23 sha256:2b0eaf185855f06731bfb8f98294a0c7938aef26a5c7265beec167ce0bb46f41
 #>                                                             shape_observed
 #> 1  sha256:98932e5b68bb9281373a4ea0654f17c561777e2712c45cee1e3b9be1d323e64f
 #> 2  sha256:51707ff384dd6bacd89913ad3170f547275a23fb2bb00cf031f999a52ac57a37
@@ -223,13 +218,12 @@ verify
 #> 15 sha256:c2cebcc7398ddd12d0803eefafbe219f3551e6948051f18d89d7984130c1589d
 #> 16 sha256:d39b1ef2a8b3fd26974a3138a3f4e9516a65bddd34e9b50ab65c50a0cbfdc9c1
 #> 17 sha256:2a6dd20fd0fe0d9ebc4d54bedafa95054ba3167ac255f98cd2a76dd082800591
-#> 18 sha256:463bc63156786be38c39d5479bfe07ce7b593e1174ecba6f7d9e5ac52c2c6bfd
-#> 19 sha256:cca1f4ecdd08ae9acfaa968767f2d911ce23115500ea2aa595b393c0e76b2cb9
-#> 20 sha256:62169e677bf9a7e50893f2407408a573a8137011e7797685a14d979d27e0d171
-#> 21 sha256:6f13d737481c9e94be585861490fe8c35a81cc026875b5e873345e47ec59ad0e
-#> 22 sha256:0975cea50456c610de6a229949f2e6d7233613ec57e1aa7dfdb51d05c1216ef8
-#> 23 sha256:33ac6f1f2766d6b4d138782b549d4f7156d7fe05485d8f66b4a9a55a431f88cb
-#> 24 sha256:2b0eaf185855f06731bfb8f98294a0c7938aef26a5c7265beec167ce0bb46f41
+#> 18 sha256:cca1f4ecdd08ae9acfaa968767f2d911ce23115500ea2aa595b393c0e76b2cb9
+#> 19 sha256:62169e677bf9a7e50893f2407408a573a8137011e7797685a14d979d27e0d171
+#> 20 sha256:6f13d737481c9e94be585861490fe8c35a81cc026875b5e873345e47ec59ad0e
+#> 21 sha256:0975cea50456c610de6a229949f2e6d7233613ec57e1aa7dfdb51d05c1216ef8
+#> 22 sha256:33ac6f1f2766d6b4d138782b549d4f7156d7fe05485d8f66b4a9a55a431f88cb
+#> 23 sha256:2b0eaf185855f06731bfb8f98294a0c7938aef26a5c7265beec167ce0bb46f41
 #>    shape_drift missing
 #> 1        FALSE   FALSE
 #> 2        FALSE   FALSE
@@ -254,7 +248,6 @@ verify
 #> 21       FALSE   FALSE
 #> 22       FALSE   FALSE
 #> 23       FALSE   FALSE
-#> 24       FALSE   FALSE
 
 if (FALSE) { # \dontrun{
 # In a verification log: error on either drift kind

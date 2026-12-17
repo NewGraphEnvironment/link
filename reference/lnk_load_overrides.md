@@ -52,11 +52,10 @@ names(loaded)
 #> [12] "pscis_modelledcrossings_streams_xref"
 #> [13] "user_barriers_definite"              
 #> [14] "user_barriers_definite_control"      
-#> [15] "user_crossings_misc"                 
-#> [16] "cabd_exclusions"                     
-#> [17] "cabd_blkey_xref"                     
-#> [18] "cabd_passability_status_updates"     
-#> [19] "cabd_additions"                      
+#> [15] "cabd_exclusions"                     
+#> [16] "cabd_blkey_xref"                     
+#> [17] "cabd_passability_status_updates"     
+#> [18] "cabd_additions"                      
 head(loaded$user_habitat_classification)
 #> # A tibble: 6 × 11
 #>   blue_line_key downstream_route_measure upstream_route_measure
