@@ -76,3 +76,9 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-17
+
+- Resumed in this worktree; merged origin/main (`51c8cac4`); of the plan's files only `NEWS.md` had moved
+- The owner answered decision 1 with b, so the plan's "1b" path replaces Phases 1 to 3; phases rewritten
+- Corrected: the gate's map keeps a `none` row for the deleted file, because the gate reads the deletion as a changed file
