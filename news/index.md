@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.112.0
 
 - **`default` matches a segment to a known habitat range by
   `contain_round`, bcfishpass’s join**
