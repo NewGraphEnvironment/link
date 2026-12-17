@@ -10,7 +10,9 @@
 # docker fwapg. bcfishpass's side is `bcfishpass.crossings` on the reference
 # database, whose connection comes only from the LNK_REF_PG* variables. Joined
 # on `aggregated_crossings_id`, which both build the same way (a PSCIS id, a
-# CABD dam id, or a modelled crossing id plus 1e9).
+# CABD dam id, or a modelled crossing id plus 1e9). bcfishpass's misc crossings
+# (source USER_CROSSINGS_MISC, id plus 1.2e9) are expected on its side only:
+# link leaves them out (link#611).
 #
 # Writes to <dir>:
 #   crossings_parity_summary.csv  per group and crossing_source: rows on each

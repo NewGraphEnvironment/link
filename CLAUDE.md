@@ -17,6 +17,16 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-17) — bcfishpass's misc crossings leave the bundles (#617)
+
+**Backlog move 40 (#617) lands batch 54: #611, by its option 2 (owner, plan gate 2026-12-17, decision 1 b).** `overrides/user_crossings_misc.csv` (42 rows, 14 groups) is out of the four bundles that declared it, and so out of the five that extend `default`; nothing read it. Main against the branch: tokens, specs and every other loaded file equal in all nine bundles, USKE's 129 crossings equal under `default` and `bcfishpass`; only `config_hash` moves, in all nine. link stays short of those crossings against bcfishpass. Mechanics: RUNBOOK §2a. Evidence: `data-raw/logs/crossings_misc_611/`.
+
+**Owed:** the pre-run gate before the next provincial run (`inst/extdata/` changed), which re-models every group at the new `config_hash`; moves 17 and 25 no longer wait on this one.
+
+**Facts not worth re-deriving:**
+- **A file deleted from a bundle keeps its row in `data-raw/pretest_inputs.csv`, as `none`:** the gate diffs a range of commits, the deletion is a changed file in it, and an unmapped one refuses the gate.
+- **A plan that adds these crossings is already written:** `git show 2c34747e:planning/active/task_plan.md` (ids, placement, rules, tokens, proof groups), with the sizes of each option.
+
 ## Status (2026-12-16) — `default` matches known habitat by `contain_round` (#608)
 
 **Backlog move 38 (#608) lands batch 51: #603.** `default` sets `pipeline: habitat_range_mode: contain_round` (bcfishpass's join; owner, plan gate 2026-12-16, decision 1 a), inherited by the five bundles that extend it; `default_extrabreaks` and `default_rearbreaks` keep `contain` (decision 2 a). Measured on BABL and MORR at main and this branch: only spawning (and the mapping codes that follow it) moves, on the segments matching a known range on metre-rounded measures and not exactly (BABL PK +1.08, SK +1.09 km; MORR CO +2.47, SK +0.47 km), equal to #584's arm; BABL sockeye credited 97.73 of 97.76 km. No token moves; `config_hash` moves for the `default` family. Mechanics: RUNBOOK §3, §7. Evidence: `data-raw/logs/known_habitat_603/`.
@@ -64,13 +74,12 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-12-12) — the load stages crossing overrides only; a temp-table test scoped to its session (#609)
 
-**Backlog move 39 (#609) lands batches 52 and 53: #604 and #605.** `lnk_pipeline_load()` writes `crossing_fixes`, `pscis_fixes` and the field assessments, and no `<schema>.crossings`: it had read fresh's `crossings.csv` into a table the crossings step dropped. `user_crossings_misc` reaches no table; the union's missing misc branch is #611. No output moves (165 table comparisons equal: 163 digests, and `pscis_fixes` absent on both sides for USKE under each bundle; `data-raw/logs/crossings_csv_604/`), and no token does: no vocabulary row or spec input changed.
+**Backlog move 39 (#609) lands batches 52 and 53: #604 and #605.** `lnk_pipeline_load()` writes `crossing_fixes`, `pscis_fixes` and the field assessments, and no `<schema>.crossings`: it had read fresh's `crossings.csv` into a table the crossings step dropped. `user_crossings_misc` reached no table and has since left the bundles (#611). No output moves (165 table comparisons equal: 163 digests, and `pscis_fixes` absent on both sides for USKE under each bundle; `data-raw/logs/crossings_csv_604/`), and no token does: no vocabulary row or spec input changed.
 
 **Owed:** the pre-run gate before the next provincial run (`R/` and `data-raw/pretest_inputs.csv` changed; move 17 waits on it).
 
 **Facts not worth re-deriving:**
 - **A script that runs load, prepare and break needs `lnk_pipeline_crossings()` before the break,** and that step needs `<schema>.dams`, which prepare writes only with `conn_tunnel` set (`conn_tunnel = conn` reads the local `cabd.dams`).
-- **`user_crossings_misc` is loaded and nothing validates its rows;** a missing file fails `lnk_load_overrides()`.
 - **Scratch builds beside another session share `working_<wsg>`.** Read whose it is from the schema's comment (`lnk_pipeline_run()` stamps the run uid) before digesting or dropping one.
 
 ## Status (2026-12-07) — known habitat reaches fresh's range rule and connectivity step; fresh v0.60.1 (#584)
@@ -988,7 +997,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - **Mapping codes carry the barrier's kind, never its id.**
 - **Lake and wetland area for CO has no minimum.**
 - **The bcfishpass CSV sync is weekly (Wednesdays), not daily,** and covers only the `bcfishpass` and `default` bundles. `default_extrabreaks` and `default_rearbreaks` are `extends: ~` and hold older copies of their own.
-- **`user_crossings_misc` never reaches output.** `.lnk_crossings_union()` rebuilds `crossings` without it.
+- **bcfishpass's misc crossings are not in link** (#611): no bundle carries the file.
 - **Code-check took four rounds to get 18 published claims right.** Archive: `planning/archive/2026-10-issue-338-readme-habitat-connectivity/`.
 
 ## Status (2026-10-14) — habitat exported per config as Parquet + manifest; nothing published yet (#308)

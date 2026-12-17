@@ -1,13 +1,21 @@
-# misc_reach.R: what lies above and below each misc crossing (link#611), read-only.
-# Usage, from the repo root: Rscript planning/active/misc_reach.R
-# Reads a local fwapg holding the provincial `default` build in fresh_default.
+# misc_reach.R: what lies above and below each of bcfishpass's misc crossings,
+# which link leaves out (link#611). Read-only.
+# Usage, from this directory: Rscript misc_reach.R > misc_reach.txt
+# Reads the file from the last commit whose bundles held it, and a local fwapg
+# holding the provincial `default` build in fresh_default.
 options(width = 220)
 conn <- DBI::dbConnect(RPostgres::Postgres(), dbname = "fwapg", host = "localhost", port = 5432,
                        user = "postgres", password = "postgres", connect_timeout = 10, bigint = "numeric")
 invisible(DBI::dbExecute(conn, "set default_transaction_read_only = on"))
 invisible(DBI::dbExecute(conn, "set statement_timeout = '9min'"))
 g <- function(q) DBI::dbGetQuery(conn, q)
-m <- read.csv("inst/extdata/configs/default/overrides/user_crossings_misc.csv")
+f <- tempfile(fileext = ".csv")
+stopifnot(system2("git", c("show", "51c8cac4:inst/extdata/configs/default/overrides/user_crossings_misc.csv"),
+                  stdout = f) == 0L)
+m <- read.csv(f)
+stopifnot(nrow(m) == 42L)
+print(table(m$crossing_subtype, m$barrier_status))
+print(g("select distinct link_version, token_cut, token_acc from fresh_default.log where date_end is not null"))
 m$kind <- ifelse(m$crossing_subtype %in% c("BEAVER_DAM", "LOG_JAM", "SEDIMENT_PLUG"), "natural",
                  tolower(m$crossing_subtype))
 v <- paste(sprintf("(%d,%d,%s::float8,'%s')", m$user_crossing_misc_id, m$blue_line_key,

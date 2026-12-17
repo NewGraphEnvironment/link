@@ -30,17 +30,17 @@ Mechanisms, decided in the plan:
 
 ## Phase 2: Prove nothing moved
 
-- [ ] `data-raw/logs/crossings_misc_611/`: for all nine bundles, main against this branch, the tokens are equal, the loaded tables are identical but for `user_crossings_misc`, and `config_hash` moves in every one
-- [ ] The union's output on a group that holds misc rows (USKE, 14) is equal under `default` and `bcfishpass`, in schemas of this issue's own
-- [ ] The measurement of what is left out (`misc_reach.R`) moves there, reading the file at the commit that last held it
-- [ ] README with the numbers, stamps and commands
+- [x] `data-raw/logs/crossings_misc_611/`: for all nine bundles, main against this branch, the tokens are equal, the loaded tables are identical but for `user_crossings_misc`, and `config_hash` moves in every one
+- [x] The union's output on a group that holds misc rows (USKE, 14) is equal under `default` and `bcfishpass`, in schemas of this issue's own
+- [x] The measurement of what is left out (`misc_reach.R`) moves there, reading the file at the commit that last held it
+- [x] README with the numbers, stamps and commands
 
 ## Phase 3: Documents
 
-- [ ] `research/bcfp_table_map.md` (the misc row, link's crossings build), with what link leaves out and its size
-- [ ] `RUNBOOK.md` §2a (the line on the `1200000000` offset, and that the misc crossings are left out)
-- [ ] `data-raw/crossings_parity.R` says the reference's misc rows are expected to be missing from link
-- [ ] `NEWS.md`; `CLAUDE.md` status block, and its lines saying the misc file is loaded
+- [x] `research/bcfp_table_map.md` (the misc row, link's crossings build), with what link leaves out and its size
+- [x] `RUNBOOK.md` §2a (the line on the `1200000000` offset, and that the misc crossings are left out)
+- [x] `data-raw/crossings_parity.R` says the reference's misc rows are expected to be missing from link
+- [x] `NEWS.md`; `CLAUDE.md` status block, and its lines saying the misc file is loaded
 - [ ] Full test suite, lint against main, `R CMD check`, `/code-check branch`
 
 ## Owed at the end (reported, done after merge)

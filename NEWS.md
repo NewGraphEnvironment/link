@@ -1,3 +1,10 @@
+# link (development version)
+
+- **The bundles no longer carry bcfishpass's `user_crossings_misc.csv`** ([#611](https://github.com/NewGraphEnvironment/link/issues/611); backlog move 40, [#617](https://github.com/NewGraphEnvironment/link/issues/617)).
+  - The file was declared in `bcfishpass`, `default`, `default_extrabreaks` and `default_rearbreaks`, inherited by the five bundles that extend `default`, and loaded by every run, and no table read it. `lnk_load_overrides()` no longer returns `user_crossings_misc`.
+  - **No output and no token moves** (`data-raw/logs/crossings_misc_611/`); `config_hash` moves for all nine bundles, so earlier builds read as another bundle until re-modelled.
+  - **link stays short of 42 crossings bcfishpass counts** (31 culverts, 10 natural obstructions, 1 weir, in 14 watershed groups), so a mapping code above one can differ from bcfishpass's. `research/bcfp_table_map.md` says where.
+
 # link 0.112.1
 
 - **`lnk_presence()$is_present()` ignores case**, so `is_present("BT")` answers as `is_present("bt")` does; it returned `FALSE` with no warning before ([#615](https://github.com/NewGraphEnvironment/link/issues/615); backlog move 41, [#622](https://github.com/NewGraphEnvironment/link/issues/622)).

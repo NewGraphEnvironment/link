@@ -1,0 +1,89 @@
+               
+                BARRIER POTENTIAL
+  BEAVER_DAM          7         0
+  CULVERT             6        25
+  LOG_JAM             2         0
+  SEDIMENT_PLUG       1         0
+  WEIR                0         1
+  link_version    token_cut token_acc
+1       0.78.2 cut-full-top    acc-v5
+2       0.68.0         <NA>      <NA>
+
+== union of stream above, by kind; marks and access of fresh_default
+                   [,1]      [,2]      [,3]    
+kind               "culvert" "natural" "weir"  
+km                 "1075.9"  " 949.6"  "1125.0"
+no_barrier_below   "259.4"   "282.8"   NA      
+next_is_dam        "  0.5"   " 17.6"   "326.9" 
+next_is_remediated NA        NA        NA      
+bt                 "562.8"   "678.3"   NA      
+bt_obs             NA        "5.8"     NA      
+ch                 "168.0"   "306.6"   NA      
+ch_obs             NA        NA        NA      
+cm                 "6.3"     NA        NA      
+cm_obs             NA        NA        NA      
+co                 "168.0"   "  1.9"   NA      
+co_obs             "2.4"     "0.1"     NA      
+pk                 "110.7"   "  1.9"   NA      
+pk_obs             NA        NA        NA      
+sk                 "131.0"   "430.9"   NA      
+sk_obs             " 0.7"    "14.2"    NA      
+st                 "262.7"   " 37.9"   NA      
+st_obs             "7.5"     NA        NA      
+wct                "  2.7"   NA        "322.4" 
+wct_obs            NA        NA        "111.6" 
+gr                 "36.2"    NA        NA      
+gr_obs             NA        NA        NA      
+ko                 NA        NA        NA      
+ko_obs             NA        NA        NA      
+rb                 NA        NA        NA      
+rb_obs             NA        NA        NA      
+
+== groups with stream above each row, other than its own
+  id    kind  wsg grps
+1 24 culvert USKE SPAT
+
+== human-made barriers already below each row: the next one's source, and how many
+ id    kind  wsg n_below         next_below
+  3 culvert QUES       0               <NA>
+  4 culvert QUES       2 MODELLED_CROSSINGS
+  5 culvert BOWR       1 MODELLED_CROSSINGS
+ 11 natural QUES       0               <NA>
+ 12 natural UTRE       0               <NA>
+ 13 natural UTRE       0               <NA>
+ 14 natural MIDR       0               <NA>
+ 15 natural TAKL       0               <NA>
+ 16 natural MIDR       0               <NA>
+ 17 natural UTRE       0               <NA>
+ 18 natural MIDR       0               <NA>
+ 19 culvert SHUL       0               <NA>
+ 20 culvert BONP       0               <NA>
+ 21 culvert BONP       0               <NA>
+ 23 culvert USKE       1 MODELLED_CROSSINGS
+ 24 culvert USKE       0               <NA>
+ 25 culvert USKE       0               <NA>
+ 26 culvert USKE       0               <NA>
+ 27 culvert USKE       0               <NA>
+ 28 culvert USKE       0               <NA>
+ 29 culvert USKE       0               <NA>
+ 30 culvert USKE       0               <NA>
+ 34 natural LTRE       0               <NA>
+ 35 natural TAKL       4              PSCIS
+ 36 culvert ELKR      12              PSCIS
+ 37 culvert HORS       0               <NA>
+ 38 culvert MSKE       0               <NA>
+ 39 culvert SUST       0               <NA>
+ 40 culvert USKE       0               <NA>
+ 41 culvert USKE       0               <NA>
+ 42 culvert USKE       0               <NA>
+ 43 culvert USKE       0               <NA>
+ 44 culvert USKE       0               <NA>
+ 45 culvert MSKE       0               <NA>
+ 46 culvert MSKE       0               <NA>
+ 47 culvert MSKE       0               <NA>
+ 48 culvert MSKE       0               <NA>
+ 49 culvert MSKE       0               <NA>
+ 50 culvert MSKE       1 MODELLED_CROSSINGS
+ 51 culvert MSKE       0               <NA>
+ 52 culvert USKE       0               <NA>
+ 53    weir KETL       1               CABD
