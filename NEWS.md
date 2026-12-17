@@ -1,3 +1,11 @@
+# link 0.112.1
+
+- **`lnk_presence()$is_present()` ignores case**, so `is_present("BT")` answers as `is_present("bt")` does; it returned `FALSE` with no warning before ([#615](https://github.com/NewGraphEnvironment/link/issues/615); backlog move 41, [#622](https://github.com/NewGraphEnvironment/link/issues/622)).
+  - A presence table with an upper-case column is covered too; `present` and `absent` keep the table's own spelling.
+  - `lnk_pipeline_access()` given upper-case species names with an `lnk_presence` object now computes the present species, where it read every one as absent.
+  - `lnk_pipeline_mapping_code()` and `lnk_mapping_code()` still take lower-case species arguments, and their documentation now says so. An upper-case set passed to either with an `lnk_presence` object gave empty codes; it now gives the same codes as with `presence = NULL`, which are wrong for an upper-case set (`ACCESS` on a blocked segment among them). The package's own calls pass lower case and are unchanged.
+  - The same gap in `lnk_presence(groups =)` is [#626](https://github.com/NewGraphEnvironment/link/issues/626), not changed here.
+
 # link 0.112.0
 
 - **`default` matches a segment to a known habitat range by `contain_round`, bcfishpass's join** ([#603](https://github.com/NewGraphEnvironment/link/issues/603); backlog move 38, [#608](https://github.com/NewGraphEnvironment/link/issues/608)).
