@@ -314,15 +314,15 @@ test_that("every file under inst/extdata, DESCRIPTION and the run's data-raw scr
   expect_identical(unmapped, character())
 })
 
-test_that("the crossing override files map to crossings, misc to none (#604)", {
+test_that("the crossing override files map to crossings, the deleted misc file to none (#604, #611)", {
   e <- pt_env()
   map <- e$pretest_map_read(pt_map_path())
   root <- testthat::test_path("..", "..")
   skip_if_not(dir.exists(file.path(root, "inst", "extdata")), "inst/extdata absent")
   bundles <- c("bcfishpass", "default", "default_extrabreaks", "default_rearbreaks")
-  inputs <- function(bundle, file) {
+  inputs <- function(bundle, file, deleted = FALSE) {
     path <- file.path("inst/extdata/configs", bundle, "overrides", file)
-    expect_true(file.exists(file.path(root, path)), info = path)
+    expect_identical(file.exists(file.path(root, path)), !deleted, info = path)
     m <- e$pretest_match(data.frame(repo = "link", path = path, stringsAsFactors = FALSE),
                          map, chain = bundle)
     sort(unique(m$hits$input))
@@ -332,8 +332,9 @@ test_that("the crossing override files map to crossings, misc to none (#604)", {
                 "pscis_modelledcrossings_streams_xref.csv")) {
       expect_identical(inputs(b, f), "crossings", info = paste(b, f))
     }
-    # staged by nothing and read by nothing: the crossings union has no misc branch
-    expect_identical(inputs(b, "user_crossings_misc.csv"), "none", info = b)
+    # gone from the bundles; a gate range that spans the deletion lists the path
+    # as changed, and an unmapped path refuses the gate
+    expect_identical(inputs(b, "user_crossings_misc.csv", deleted = TRUE), "none", info = b)
   }
   for (b in c("default_extrabreaks", "default_rearbreaks")) {
     expect_identical(inputs(b, "user_modelled_crossing_fixes_20240825.csv"), "crossings",

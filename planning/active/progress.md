@@ -82,3 +82,4 @@ mandate; the merge stays with me.
 - Resumed in this worktree; merged origin/main (`51c8cac4`); of the plan's files only `NEWS.md` had moved
 - The owner answered decision 1 with b, so the plan's "1b" path replaces Phases 1 to 3; phases rewritten
 - Corrected: the gate's map keeps a `none` row for the deleted file, because the gate reads the deletion as a changed file
+- Phase 1: the file and its entries out of the four bundles; the new test failed 28 expectations on main's bundles; without the gate's map row four expectations fail

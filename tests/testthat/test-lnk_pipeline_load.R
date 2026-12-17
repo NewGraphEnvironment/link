@@ -63,10 +63,6 @@ test_that("lnk_pipeline_load writes no crossings table and updates none (#604)",
     user_pscis_barrier_status = data.frame(
       watershed_group_code = "BULK", stream_crossing_id = 456L,
       user_barrier_status = "BARRIER", stringsAsFactors = FALSE
-    ),
-    user_crossings_misc = data.frame(
-      watershed_group_code = "BULK", user_crossing_misc_id = 1L,
-      stringsAsFactors = FALSE
     )
   )
 

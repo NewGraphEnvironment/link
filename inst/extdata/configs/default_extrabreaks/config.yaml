@@ -53,9 +53,6 @@ files:
   user_barriers_definite_control:
     source: bcfp
     path: overrides/user_barriers_definite_control.csv
-  user_crossings_misc:
-    source: bcfp
-    path: overrides/user_crossings_misc.csv
   cabd_exclusions:
     source: bcfp
     path: overrides/cabd_exclusions.csv
@@ -210,10 +207,3 @@ provenance:
     synced: '2026-04-13'
     checksum: sha256:8f34e2c006733e0f06248a90dc0b8abe4719880590f497581f80fe5f62fde203
     shape_checksum: sha256:2a6dd20fd0fe0d9ebc4d54bedafa95054ba3167ac255f98cd2a76dd082800591
-  overrides/user_crossings_misc.csv:
-    source: https://github.com/smnorris/bcfishpass
-    path: data/user_crossings_misc.csv
-    upstream_sha: cb4dd1a
-    synced: '2026-04-27'
-    checksum: sha256:19fa9f1322f78e0b2025aed509b7ac1402b7f99876e7b9e6404b22cce5491d5e
-    shape_checksum: sha256:463bc63156786be38c39d5479bfe07ce7b593e1174ecba6f7d9e5ac52c2c6bfd

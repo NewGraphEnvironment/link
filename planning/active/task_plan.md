@@ -24,9 +24,9 @@ Mechanisms, decided in the plan:
 
 - [x] `members_check.sh origin 617 … --batch 54` before building: `FREE #611` (2026-12-17)
 - [x] The owner's answers read and recorded above
-- [ ] Tests first: no shipped bundle declares the file, lists it in its provenance, ships a copy or loads it (`test-lnk_config.R` or beside it); seen to fail on main's bundles
-- [ ] `files:` and `provenance:` entries out of `bcfishpass`, `default`, `default_extrabreaks` and `default_rearbreaks`, by hand (not `regen_provenance.R`, which re-dates `rules.yaml`); the four copies deleted
-- [ ] `NOTICE.md`; `test-lnk_csv_sync.R`'s list; `test-lnk_pipeline_load.R`'s stub; the gate's map row reworded for a deleted file and `test-pretest.R` following it
+- [x] Tests first: no shipped bundle declares the file, lists it in its provenance, ships a copy or loads it (`test-lnk_config.R` or beside it); seen to fail on main's bundles
+- [x] `files:` and `provenance:` entries out of `bcfishpass`, `default`, `default_extrabreaks` and `default_rearbreaks`, by hand (not `regen_provenance.R`, which re-dates `rules.yaml`); the four copies deleted
+- [x] `NOTICE.md`; `test-lnk_csv_sync.R`'s list; `test-lnk_pipeline_load.R`'s stub; the gate's map row reworded for a deleted file and `test-pretest.R` following it
 
 ## Phase 2: Prove nothing moved
 

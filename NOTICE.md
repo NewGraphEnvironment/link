@@ -24,7 +24,6 @@ of `LICENSE-bcfishpass` (a verbatim copy at this repository's root):
 - `inst/extdata/configs/bcfishpass/overrides/pscis_modelledcrossings_streams_xref.csv`
 - `inst/extdata/configs/bcfishpass/overrides/user_barriers_definite.csv`
 - `inst/extdata/configs/bcfishpass/overrides/user_barriers_definite_control.csv`
-- `inst/extdata/configs/bcfishpass/overrides/user_crossings_misc.csv`
 
 The same files are mirrored under `inst/extdata/configs/default/overrides/`.
 Provenance metadata (upstream commit SHA, sync date, byte + shape checksums)
