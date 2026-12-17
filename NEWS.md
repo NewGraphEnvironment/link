@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.112.2
 
 - **The bundles no longer carry bcfishpass's `user_crossings_misc.csv`** ([#611](https://github.com/NewGraphEnvironment/link/issues/611); backlog move 40, [#617](https://github.com/NewGraphEnvironment/link/issues/617)).
   - The file was declared in `bcfishpass`, `default`, `default_extrabreaks` and `default_rearbreaks`, inherited by the five bundles that extend `default`, and loaded by every run, and its rows reached no output. `lnk_load_overrides()` no longer returns `user_crossings_misc`.
