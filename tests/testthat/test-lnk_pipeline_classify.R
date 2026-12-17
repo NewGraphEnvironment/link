@@ -331,9 +331,13 @@ overlay_args <- function(cfg) {
 }
 
 test_that("the overlay reads the bundle's range rule, contain when absent", {
-  got <- overlay_args(lnk_config("default"))
-  expect_identical(got$range_mode, "contain")
+  # default takes bcfishpass's join (#608).
+  expect_identical(overlay_args(lnk_config("default"))$range_mode,
+                   "contain_round")
   cfg <- lnk_config("default")
+  cfg$pipeline$habitat_range_mode <- NULL
+  got <- overlay_args(cfg)
+  expect_identical(got$range_mode, "contain")
   cfg$pipeline$habitat_range_mode <- "overlap"
   expect_identical(overlay_args(cfg)$range_mode, "overlap")
   skip_if_not_installed("fresh")

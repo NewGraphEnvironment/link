@@ -799,10 +799,21 @@ local_child <- function(lines, env = parent.frame()) {
   d
 }
 
+# A child of `default` with no habitat_range_mode: `~` drops `default`'s
+# key in the shallow merge of pipeline keys (#608), so it reads as absent.
+local_no_range_mode <- function(env = parent.frame()) {
+  local_child(c("pipeline:", "  habitat_range_mode: ~"), env = env)
+}
+
 test_that("habitat_range_mode takes fresh's three modes and refuses others", {
+  # Each mode set over a parent with no key, so none equals what it inherits.
+  base <- local_no_range_mode()
   for (m in c("contain", "contain_round", "overlap")) {
-    cfg <- lnk_config(local_child(c("pipeline:",
-                                    paste0("  habitat_range_mode: ", m))))
+    d <- withr::local_tempdir()
+    writeLines(c("name: child", paste0("extends: ", base), "pipeline:",
+                 paste0("  habitat_range_mode: ", m)),
+               file.path(d, "config.yaml"))
+    cfg <- lnk_config(d)
     expect_identical(cfg$pipeline$habitat_range_mode, m)
     expect_identical(.lnk_range_mode(cfg), m)
   }
@@ -813,7 +824,16 @@ test_that("habitat_range_mode takes fresh's three modes and refuses others", {
                                         "  habitat_range_mode: [a, b]"))),
                "habitat_range_mode must be one of")
   # Absent is contain, the rule before #573.
-  expect_identical(.lnk_range_mode(lnk_config("default")), "contain")
+  expect_identical(.lnk_range_mode(lnk_config(base)), "contain")
+})
+
+test_that("a child writing habitat_range_mode: ~ goes back to contain", {
+  # Unlike `break_order: ~`, which is refused: `~` drops the key, and the
+  # absent key is contain, not the parent's rule (#608).
+  expect_identical(.lnk_range_mode(lnk_config("default")), "contain_round")
+  cfg <- lnk_config(local_no_range_mode())
+  expect_null(cfg$pipeline$habitat_range_mode)
+  expect_identical(.lnk_range_mode(cfg), "contain")
 })
 
 test_that("a child inherits its parent's habitat_range_mode and trigger", {
@@ -877,8 +897,15 @@ test_that("the bcfishpass bundle takes bcfishpass's join and trigger lists", {
   expect_identical(cfg$pipeline$known_spawning_connect,
                    list(species = c("BT", "CH", "CO", "ST", "WCT"),
                         upstream = "BT"))
-  # default keeps exact containment and no trigger (owner, #584).
+  # default takes bcfishpass's join (owner, #603, #608) and no trigger: it
+  # applies the overlay, which writes known spawning before connect (#584).
   def <- lnk_config("default")
-  expect_null(def$pipeline$habitat_range_mode)
+  expect_identical(def$pipeline$habitat_range_mode, "contain_round")
   expect_null(def$pipeline$known_spawning_connect)
+  # default's children inherit the rule (default_minimal and
+  # default_minimal_mad are held to their parents' pipeline elsewhere).
+  for (b in c("default_tuned", "default_parent", "default_mad")) {
+    expect_identical(lnk_config(b)$pipeline$habitat_range_mode,
+                     "contain_round", info = b)
+  }
 })
