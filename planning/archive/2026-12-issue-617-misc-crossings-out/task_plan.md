@@ -52,6 +52,6 @@ Mechanisms, decided in the plan:
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Verification: for each bundle the only difference between main and this branch is the missing file, shown on tokens, loaded tables and a built crossings table; the new test fails on main's bundles.
