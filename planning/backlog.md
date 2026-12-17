@@ -216,7 +216,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/621 | E | 29, 34 | opus |
 | - [x] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/632 | E | 29, 37 | opus |
 | - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
-| - [ ] 41 | #622 | 55: upper-case species codes in `lnk_presence()` (1 issue) | open | M | — | sonnet |
+| - [x] 41 | #622 | 55: upper-case species codes in `lnk_presence()` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/629 | M | — | sonnet |
 | - [ ] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | open | L | 29, 37, 38, 39 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -1095,7 +1095,7 @@ pinning the misc file to `none`), which it clashed with at the read, have merged
 
 ### 55. Upper-case species codes in `lnk_presence()`
 
-- [ ] Carried by move 41, #622
+- [x] Carried by move 41, #622 (merged in https://github.com/NewGraphEnvironment/link/pull/629)
 
 **Touches:** `R/lnk_presence.R`, `tests/testthat/test-lnk_presence.R`, `man/lnk_presence.Rd`, `R/lnk_pipeline_mapping_code.R`, `tests/testthat/test-lnk_pipeline_mapping_code.R`
 
