@@ -4,7 +4,7 @@
 
 ## What was asked
 
-Four bundles declared `overrides/user_crossings_misc.csv` and five more inherited it from `default`, every run loaded it, and no table read it. The owner's answer at the plan gate (2026-12-17) was to take it out of the bundles, not to build its rows. Does taking it out move anything, and what does link leave out?
+Four bundles declared `overrides/user_crossings_misc.csv` and five more inherited it from `default`, every run loaded it, and its rows reached no output. The owner's answer at the plan gate (2026-12-17) was to take it out of the bundles, not to build its rows. Does taking it out move anything, and what does link leave out?
 
 ## Nothing moved but the file and `config_hash`
 

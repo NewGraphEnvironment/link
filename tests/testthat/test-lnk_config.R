@@ -911,8 +911,8 @@ test_that("the bcfishpass bundle takes bcfishpass's join and trigger lists", {
 })
 
 test_that("no bundle carries bcfishpass's misc crossings (#611)", {
-  # link's crossings are PSCIS, CABD dams and modelled crossings; nothing read
-  # this file, so it left the bundles rather than read as part of the model.
+  # link's crossings are PSCIS, CABD dams and modelled crossings; this file's
+  # rows reached no output, so it left the bundles.
   root <- system.file("extdata", "configs", package = "link")
   bundles <- basename(dirname(list.files(root, "^config\\.yaml$", recursive = TRUE)))
   expect_true(all(c("bcfishpass", "default", "default_extrabreaks",

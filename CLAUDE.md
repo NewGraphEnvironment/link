@@ -19,12 +19,12 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-12-17) — bcfishpass's misc crossings leave the bundles (#617)
 
-**Backlog move 40 (#617) lands batch 54: #611, by its option 2 (owner, plan gate 2026-12-17, decision 1 b).** `overrides/user_crossings_misc.csv` (42 rows in 14 groups; 26 in 11 in `default_extrabreaks` and `default_rearbreaks`' older copy) is out of the four bundles that declared it, and so out of the five that extend `default`; nothing read it. Main against the branch: tokens, specs and every other loaded file equal in all nine bundles, USKE's 129 crossings equal under `default` and `bcfishpass`; only `config_hash` moves, in all nine. link stays short of those crossings against bcfishpass. Mechanics: RUNBOOK §2a. Evidence: `data-raw/logs/crossings_misc_611/`.
+**Backlog move 40 (#617) lands batch 54: #611, by its option 2 (owner, plan gate 2026-12-17, decision 1 b).** `overrides/user_crossings_misc.csv` (42 rows in 14 groups; 26 in 11 in `default_extrabreaks` and `default_rearbreaks`' older copy) is out of the four bundles that declared it, and so out of the five that extend `default`; its rows reached no output. Main against the branch: tokens, specs and every other loaded file equal in all nine bundles, USKE's 129 crossings equal under `default` and `bcfishpass`; only `config_hash` moves, in all nine. link stays short of those crossings against bcfishpass. Mechanics: RUNBOOK §2a. Evidence: `data-raw/logs/crossings_misc_611/`.
 
 **Owed:** the pre-run gate before the next provincial run (`inst/extdata/` changed), which re-models every group at the new `config_hash`; moves 17 and 25 no longer wait on this one.
 
 **Facts not worth re-deriving:**
-- **A file deleted from a bundle keeps its row in `data-raw/pretest_inputs.csv`:** the gate diffs a range of commits, the deletion is a changed file in it, and an unmapped one refuses the gate. The row reads `none` here because no run read the file; a file a run did read keeps its inputs.
+- **A file deleted from a bundle keeps its row in `data-raw/pretest_inputs.csv`:** the gate diffs a range of commits, the deletion is a changed file in it, and an unmapped one refuses the gate.
 - **A plan that adds these crossings is already written:** `git show 2c34747e:planning/active/task_plan.md` (ids, placement, rules, tokens, proof groups), with the sizes of each option.
 
 ## Status (2026-12-16) — `default` matches known habitat by `contain_round` (#608)
@@ -74,7 +74,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-12-12) — the load stages crossing overrides only; a temp-table test scoped to its session (#609)
 
-**Backlog move 39 (#609) lands batches 52 and 53: #604 and #605.** `lnk_pipeline_load()` writes `crossing_fixes`, `pscis_fixes` and the field assessments, and no `<schema>.crossings`: it had read fresh's `crossings.csv` into a table the crossings step dropped. `user_crossings_misc` reached no table and has since left the bundles (#611). No output moves (165 table comparisons equal: 163 digests, and `pscis_fixes` absent on both sides for USKE under each bundle; `data-raw/logs/crossings_csv_604/`), and no token does: no vocabulary row or spec input changed.
+**Backlog move 39 (#609) lands batches 52 and 53: #604 and #605.** `lnk_pipeline_load()` writes `crossing_fixes`, `pscis_fixes` and the field assessments, and no `<schema>.crossings`: it had read fresh's `crossings.csv` into a table the crossings step dropped. From then `user_crossings_misc` reached no table; it has since left the bundles (#611). No output moves (165 table comparisons equal: 163 digests, and `pscis_fixes` absent on both sides for USKE under each bundle; `data-raw/logs/crossings_csv_604/`), and no token does: no vocabulary row or spec input changed.
 
 **Owed:** the pre-run gate before the next provincial run (`R/` and `data-raw/pretest_inputs.csv` changed; move 17 waits on it).
 

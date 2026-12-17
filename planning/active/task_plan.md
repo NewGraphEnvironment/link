@@ -17,7 +17,7 @@ Mechanisms, decided in the plan:
 
 - **No output token moves.** No token spec reads the file; `config_hash` moves for the four bundles that declared it and the five that extend `default` (the issue says four: `default_minimal_mad` arrived with move 37).
 - **The gate's map keeps a row for the deleted file** (corrected at the resume). The gate diffs a range of commits, so the deletion itself is a changed file, and an unmapped one refuses the gate. The map already keeps such `none` rows for files deleted in 0.93.0.
-- **`default_extrabreaks` and `default_rearbreaks` lose their older 26-row copies too:** they declare the file and nothing reads it.
+- **`default_extrabreaks` and `default_rearbreaks` lose their older 26-row copies too:** they declare the file and its rows reach no output.
 - **`NEWS.md` is the only plan file that moved on main since the park** (0.112.1's entry on top); nothing else in the plan changes.
 
 ## Phase 1: Take the file out of the bundles
