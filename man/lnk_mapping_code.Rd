@@ -51,7 +51,7 @@ to override (e.g. force-include a species for QGIS symbology even
 when no segments are accessible).}
 
 \item{species_resident, species_anadromous, species_spawn_only}{Character
-or \code{NULL}: the residence sets, resolved as in
+or \code{NULL}: the residence sets, as lower-case species codes, resolved as in
 \code{\link[=lnk_pipeline_mapping_code]{lnk_pipeline_mapping_code()}} (from \code{cfg}, else bcfishpass's sets).}
 
 \item{cfg}{An \code{\link[=lnk_config]{lnk_config()}} object, or \code{NULL}. Supplies the residence sets

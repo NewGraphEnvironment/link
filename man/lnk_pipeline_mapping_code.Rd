@@ -55,20 +55,21 @@ marks absent, or does not name, emits \code{""} in its token column; with
 \code{NULL} every species is coded.}
 
 \item{species_resident}{Character or \code{NULL}. Species using the resident
-flavor of \code{mapping_code_barrier}. \code{NULL} (the default) takes the
-bundle's resident species from \code{cfg} (its \code{dimensions.csv} \code{residence}
-column, link#512), or \code{c("bt", "wct")} with no \code{cfg}. With \code{cfg}, the sets
-cover every species the bundle models (\code{cfg$species}); a persisted build
-codes only the group's active ones.}
+flavor of \code{mapping_code_barrier}, as lower-case species codes. \code{NULL}
+(the default) takes the bundle's resident species from \code{cfg} (its
+\code{dimensions.csv} \code{residence} column, link#512), or \code{c("bt", "wct")} with
+no \code{cfg}. With \code{cfg}, the sets cover every species the bundle models
+(\code{cfg$species}); a persisted build codes only the group's active ones.}
 
 \item{species_anadromous}{Character or \code{NULL}. Species using the
-anadromous flavor: from \code{cfg} as above, or
+anadromous flavor, as lower-case species codes: from \code{cfg} as above, or
 \code{c("ch", "cm", "co", "pk", "sk", "st")} with no \code{cfg}. A species in both
 sets is refused.}
 
 \item{species_spawn_only}{Character or \code{NULL}. Species without rearing
-semantics (token 1 only emits SPAWN, never REAR): from \code{cfg}
-(\code{rear_no_fw = yes}), or \code{c("cm", "pk")} with no \code{cfg}. Mirrors bcfp.}
+semantics (token 1 only emits SPAWN, never REAR), as lower-case species
+codes: from \code{cfg} (\code{rear_no_fw = yes}), or \code{c("cm", "pk")} with no \code{cfg}.
+Mirrors bcfp.}
 
 \item{segment_id_col}{Character. Default \code{"id_segment"}.}
 

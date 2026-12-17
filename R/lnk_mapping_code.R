@@ -48,7 +48,7 @@
 #'   to override (e.g. force-include a species for QGIS symbology even
 #'   when no segments are accessible).
 #' @param species_resident,species_anadromous,species_spawn_only Character
-#'   or `NULL`: the residence sets, resolved as in
+#'   or `NULL`: the residence sets, as lower-case species codes, resolved as in
 #'   [lnk_pipeline_mapping_code()] (from `cfg`, else bcfishpass's sets).
 #' @param cfg An [lnk_config()] object, or `NULL`. Supplies the residence sets
 #'   not passed (link#512) and the mapping-code rules (link#197).
