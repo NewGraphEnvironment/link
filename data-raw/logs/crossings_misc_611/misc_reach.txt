@@ -12,27 +12,27 @@
 == union of stream above, by kind; marks and access of fresh_default
                    [,1]      [,2]      [,3]    
 kind               "culvert" "natural" "weir"  
-km                 "1075.9"  " 949.6"  "1125.0"
-no_barrier_below   "259.4"   "282.8"   NA      
-next_is_dam        "  0.5"   " 17.6"   "326.9" 
+km                 "1093.0"  " 958.6"  "1125.3"
+no_barrier_below   "275.9"   "289.5"   NA      
+next_is_dam        "  0.5"   " 17.6"   "327.1" 
 next_is_remediated NA        NA        NA      
-bt                 "562.8"   "678.3"   NA      
-bt_obs             NA        "5.8"     NA      
-ch                 "168.0"   "306.6"   NA      
-ch_obs             NA        NA        NA      
-cm                 "6.3"     NA        NA      
+bt                 "579.9"   "687.3"   NA      
+bt_obs             NA        "8.4"     NA      
+ch                 "184.6"   "312.3"   NA      
+ch_obs             NA        "0.1"     NA      
+cm                 "7.7"     NA        NA      
 cm_obs             NA        NA        NA      
-co                 "168.0"   "  1.9"   NA      
-co_obs             "2.4"     "0.1"     NA      
-pk                 "110.7"   "  1.9"   NA      
+co                 "184.6"   "  2.0"   NA      
+co_obs             "3.9"     "0.2"     NA      
+pk                 "120.2"   "  2.0"   NA      
 pk_obs             NA        NA        NA      
-sk                 "131.0"   "430.9"   NA      
-sk_obs             " 0.7"    "14.2"    NA      
-st                 "262.7"   " 37.9"   NA      
-st_obs             "7.5"     NA        NA      
-wct                "  2.7"   NA        "322.4" 
-wct_obs            NA        NA        "111.6" 
-gr                 "36.2"    NA        NA      
+sk                 "147.4"   "439.9"   NA      
+sk_obs             " 0.8"    "20.1"    NA      
+st                 "279.3"   " 38.0"   NA      
+st_obs             "7.6"     NA        NA      
+wct                "  2.8"   NA        "322.6" 
+wct_obs            NA        NA        "111.9" 
+gr                 "42"      NA        NA      
 gr_obs             NA        NA        NA      
 ko                 NA        NA        NA      
 ko_obs             NA        NA        NA      

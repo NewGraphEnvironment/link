@@ -34,7 +34,7 @@ link and bcfishpass read the same files; link redistributes them under its bundl
 | `wsg_species_presence.csv` | which species exist per group | read at model selection | `lnk_presence()` (salmon and char groups expand) |
 | `cabd_exclusions`, `cabd_blkey_xref`, `cabd_passability_status_updates`, `cabd_additions` | CABD dam edits | `load_dams.sql` | `lnk_pipeline_prepare()` mirrors it |
 
-**Left out (2026-12-17, link#611): `user_crossings_misc.csv`.** bcfishpass adds its 42 rows (31 culverts, 10 natural obstructions, 1 weir, in 14 groups) to `crossings`; link's bundles do not carry the file, on the owner's decision. Above them bcfishpass reads a crossing below where link may read none: 259 km above the culverts and 283 km above the natural obstructions read no human-made barrier in link's 0.78.2 `default` build. Evidence: `data-raw/logs/crossings_misc_611/`.
+**Left out (2026-12-17, link#611): `user_crossings_misc.csv`.** bcfishpass adds its 42 rows (31 culverts, 10 natural obstructions, 1 weir, in 14 groups) to `crossings`; link's bundles do not carry the file, on the owner's decision. Above them bcfishpass reads a crossing below where link may read none: 275.9 km above the culverts and 289.5 km above the natural obstructions read no human-made barrier in link's 0.78.2 `default` build. Evidence: `data-raw/logs/crossings_misc_611/`.
 
 ## bcfishpass's crossings build
 

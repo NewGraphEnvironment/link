@@ -2,19 +2,19 @@
 
 ## What was measured (2026-12-16, read-only, on a local fwapg)
 
-Producer: `data-raw/logs/crossings_misc_611/misc_reach.R`, then in this directory (the placement and group checks came from a query it grew from). Access and barrier marks are read from the persisted provincial `default` build (0.78.2, `acc-v5`), so km are sizes for a decision, not what a new build will give.
+Producer: `data-raw/logs/crossings_misc_611/misc_reach.R`, then in this directory (the placement and group checks came from a query it grew from). Access and barrier marks are read from the persisted provincial `default` build (0.78.2, `acc-v5`), so km are sizes for a decision, not what a new build will give. Corrected 2026-12-17: the figures put to the owner left out the stretch between each crossing and the next cut (1,075.9 and 259.4 km for the culverts, 949.6 and 282.8 for the natural obstructions, 1,125.0 and 326.9 for the weir).
 
 - **All 42 rows place on one FWA segment each, all on main stems.** Two sit in another group than the CSV says: id 45 (USKE, sits in MSKE), id 52 (MSKE, sits in USKE). bcfishpass takes the segment's group (`load_crossings.sql` at `smnorris/bcfishpass@3bd2824`), and its reference view holds all 42.
 - **Union of stream above the rows:**
 
 | rows | km upstream | km with no human-made barrier below today | km whose next barrier below is a dam |
 |---|---|---|---|
-| 31 culverts | 1,075.9 | 259.4 | 0.5 |
-| 10 natural obstructions | 949.6 | 282.8 | 17.6 |
-| Burrell Creek weir (id 53, KETL) | 1,125.0 | 0 | 326.9 |
+| 31 culverts | 1,093.0 | 275.9 | 0.5 |
+| 10 natural obstructions | 958.6 | 289.5 | 17.6 |
+| Burrell Creek weir (id 53, KETL) | 1,125.3 | 0 | 327.1 |
 
   No stream above any row reads a remediated crossing next below. The weir's only human-made barrier below is a dam, the Grand Coulee placeholder.
-- **Accessible km above the ten natural obstructions:** BT 678.3, SK 430.9, CH 306.6, ST 37.9, CO 1.9, PK 1.9. Of those, 14.2 km (SK), 5.8 km (BT) and 0.1 km (CO) read code 2, the species recorded upstream, though several of the rows' notes call the obstructions impassable. KO and RB were paused in that build, so theirs are not measured.
+- **Accessible km above the ten natural obstructions:** BT 687.3, SK 439.9, CH 312.3, ST 38.0, CO 2.0, PK 2.0. Of those, 20.1 km (SK), 8.4 km (BT), 0.2 km (CO) and 0.1 km (CH) read code 2, the species recorded upstream, though several of the rows' notes call the obstructions impassable. KO and RB were paused in that build, so theirs are not measured.
 - **One row has stream above it in another group:** id 24 (Garner Creek, USKE), whose upstream reaches into SPAT.
 - **On Dragon Creek (QUES), two modelled crossings sit below misc crossing 4;** misc crossing 3, further down, has none below it, so they lie between the two.
 - **Reviewers moved two beaver dams into this file on purpose.** Modelled crossings 12600461 (Tezzeron Creek, LTRE) and 20000182 (TAKL) are fixed to `NONE` in both bundles, with the note "Adding as Beaver dam in Anthropogenic barriers fix table". link applies the `NONE` and not the misc row, so today it holds no crossing at either place.

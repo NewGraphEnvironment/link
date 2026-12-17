@@ -25,7 +25,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **A file deleted from a bundle keeps its row in `data-raw/pretest_inputs.csv`:** the gate diffs a range of commits, the deletion is a changed file in it, and an unmapped one refuses the gate.
-- **A plan that adds these crossings is already written:** `git show 2c34747e:planning/active/task_plan.md` (ids, placement, rules, tokens, proof groups), with the sizes of each option.
+- **A plan that adds these crossings is already written:** `git show 2c34747e:planning/active/task_plan.md` (ids, placement, rules, tokens, proof groups), with the sizes of each option, which run up to 17 km short (corrected figures: `data-raw/logs/crossings_misc_611/misc_reach.txt`).
 
 ## Status (2026-12-16) — `default` matches known habitat by `contain_round` (#608)
 

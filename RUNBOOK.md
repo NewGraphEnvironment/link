@@ -2084,7 +2084,7 @@ NATR,ko,t,"kept present in the #516 review (2026-12-12; the knowledge repository
 `crossing_assessments_link.csv` (#557), each provenanced `source: link (hand-authored; ...)`,
 which the sync never selects). `test-lnk_csv_sync.R` checks that every CSV there has
 a provenance entry, that every `files:` entry with `source: bcfp` is a sync target, and
-that the fourteen known copies and the presence table are targets in both bundles.
+that the fourteen known copies, the presence table among them, are targets in both bundles.
 `default`'s presence table became the copy at link#431: its 122 departures (the #402
 review's decisions, LARL GR) and the `ko` column are overlay rows, made by
 `data-raw/logs/presence_overlay_431/build_overlay.R`, and the loaded table's species cells

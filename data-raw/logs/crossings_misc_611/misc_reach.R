@@ -26,15 +26,22 @@ p as (select m.*, f.wscode_ltree w, f.localcode_ltree l, f.watershed_group_code:
     where t.blue_line_key=m.blk and m.drm>=t.downstream_route_measure and m.drm<t.upstream_route_measure
     order by downstream_route_measure desc, linear_feature_id limit 1) f on true)", v)
 up <- "whse_basemapping.fwa_upstream(p.blk,p.drm,p.w,p.l,s.blue_line_key,s.downstream_route_measure,s.wscode_ltree,s.localcode_ltree)"
+# fwa_upstream() takes the segments that start above a crossing; `holds` is the
+# segment the crossing sits on, counted from the crossing up, with that
+# segment's own marks and access
+holds <- "(s.blue_line_key = p.blk and s.downstream_route_measure <= p.drm and s.upstream_route_measure > p.drm)"
 km <- function(cond, nm) sprintf("round((sum(length_metre) filter (where %s)/1000)::numeric,1) %s", cond, nm)
 
 cat("\n== union of stream above, by kind; marks and access of fresh_default\n")
 sp <- c("bt", "ch", "cm", "co", "pk", "sk", "st", "wct", "gr", "ko", "rb")
 print(t(g(sprintf("with %s, u as (
-  select distinct on (p.kind, s.id_segment, s.watershed_group_code) p.kind, s.length_metre, a.*
-  from p join fresh_default.streams s on %s
-  join fresh_default.streams_access a using (id_segment, watershed_group_code))
- select kind, %s, %s from u group by 1 order by 1", p, up,
+  select distinct on (p.kind, s.id_segment, s.watershed_group_code) p.kind, w.length_metre, a.*
+  from p join fresh_default.streams s on %s or %s
+  cross join lateral (select case when %s then s.upstream_route_measure - p.drm
+                                  else s.length_metre end length_metre) w
+  join fresh_default.streams_access a using (id_segment, watershed_group_code)
+  order by p.kind, s.id_segment, s.watershed_group_code, w.length_metre desc)
+ select kind, %s, %s from u group by 1 order by 1", p, up, holds, holds,
   paste(km("true", "km"), km("has_barriers_anthropogenic_dnstr is not true", "no_barrier_below"),
         km("dam_dnstr_ind", "next_is_dam"), km("remediated_dnstr_ind", "next_is_remediated"), sep = ", "),
   paste(km(sprintf("access_%s in (1,2)", sp), sp), km(sprintf("access_%s = 2", sp), paste0(sp, "_obs")),

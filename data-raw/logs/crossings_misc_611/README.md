@@ -17,13 +17,13 @@ Main (`51c8cac4`) against the branch (`d28097b8`), both at link 0.112.1 on fresh
 
 42 rows in 14 watershed groups: 31 culverts, 7 beaver dams, 2 log jams, 1 sediment plug and 1 weir; 26 `POTENTIAL`, 16 `BARRIER`. bcfishpass adds them to its crossings (source `USER_CROSSINGS_MISC`, id plus 1,200,000,000).
 
-Stream above them in link's provincial `default` build (0.78.2, `acc-v5`; `misc_reach.txt`), each kind's union counted on its own, so the rows may overlap and are not to be summed:
+Stream above them in link's provincial `default` build (0.78.2, `acc-v5`; `misc_reach.txt`), each kind's union counted on its own, so the rows may overlap and are not to be summed. The segment a crossing sits on counts from the crossing up, with that segment's marks:
 
 | rows | km upstream | km with no human-made barrier below in link | km whose next barrier below is a dam |
 |---|---|---|---|
-| 31 culverts | 1,075.9 | 259.4 | 0.5 |
-| 10 natural obstructions | 949.6 | 282.8 | 17.6 |
-| Burrell Creek weir (KETL) | 1,125.0 | 0 | 326.9 |
+| 31 culverts | 1,093.0 | 275.9 | 0.5 |
+| 10 natural obstructions | 958.6 | 289.5 | 17.6 |
+| Burrell Creek weir (KETL) | 1,125.3 | 0 | 327.1 |
 
 - **On those stretches link's mapping codes and crossing marks can differ from bcfishpass's,** which counts a crossing there. Access does not depend on it: a crossing never blocks access in link.
 - **At two of the beaver dams link drops a crossing of its own:** modelled crossings 12600461 (Tezzeron Creek, LTRE) and 20000182 (TAKL) are fixed to `NONE` in both bundles because reviewers moved them into the misc file.
@@ -37,5 +37,7 @@ Rscript side.R branch <tree of d28097b8> .
 Rscript compare.R
 Rscript misc_reach.R > misc_reach.txt
 ```
+
+After `d28097b8` the branch changed only a comment under `R/`, and under `inst/` two line numbers in a dictionary and the README rendered from it.
 
 `side.R` builds into `zz611_<side>_<bundle>` on the local fwapg and drops each schema. `compare.R` stops on any other difference: it was seen to, with one digest altered at a time, for a `crossings` table, `default`'s `pipeline` entry and `bcfishpass`'s `rules.yaml`.
