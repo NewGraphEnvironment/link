@@ -42,10 +42,13 @@
 #'   - `aoi`: echo of input.
 #'   - `row`: the raw 1-row tibble for `aoi`.
 #'   - `present`: character vector of species codes present after
-#'     group expansion.
-#'   - `absent`: character vector of species codes not present.
+#'     group expansion, spelled as the presence table's columns are (lower
+#'     case in every bundled table).
+#'   - `absent`: character vector of species codes not present, spelled the
+#'     same way.
 #'   - `is_present(sp)`: vectorised function returning `TRUE` for
-#'     species in `present`.
+#'     species in `present`, whatever the case of `sp` or of the table's
+#'     columns, so `is_present("BT")` answers as `is_present("bt")` does.
 #'
 #' @family pipeline
 #'
@@ -60,6 +63,7 @@
 #' pres$present                           # bt, ch, co, sk + cm, pk (group-expanded)
 #' pres$absent                            # st, wct, gr, ko
 #' pres$is_present(c("bt", "st", "cm"))   # TRUE FALSE TRUE
+#' pres$is_present("BT")                  # TRUE: the case of a code is ignored
 #'
 #' # ELKR — salmon all NULL, no group expansion fires.
 #' pres <- lnk_presence(loaded$wsg_species_presence, "ELKR")
@@ -123,7 +127,7 @@ lnk_presence <- function(
     row = row,
     present = present,
     absent = absent,
-    is_present = function(sp) sp %in% present
+    is_present = function(sp) tolower(sp) %in% tolower(present)
   )
 }
 

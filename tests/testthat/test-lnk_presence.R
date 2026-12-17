@@ -73,6 +73,32 @@ test_that("is_present is vectorised", {
   expect_equal(pres$is_present(character(0)), logical(0))
 })
 
+test_that("is_present folds the case of a species code (#615)", {
+  pres <- lnk_presence(mock_presence(), "ADMS")
+  expect_identical(pres$is_present("BT"), TRUE)
+  expect_identical(pres$is_present("ST"), FALSE)
+  expect_identical(pres$is_present(c("BT", "st", "Cm")),
+                   c(TRUE, FALSE, TRUE))
+  expect_identical(pres$is_present(factor(c("BT", "ST"))), c(TRUE, FALSE))
+})
+
+test_that("is_present folds a table's own upper-case column too (#615)", {
+  tbl <- data.frame(watershed_group_code = "UP", BT = "t", ch = "")
+  pres <- lnk_presence(tbl, "UP", groups = list())
+  expect_identical(pres$is_present(c("bt", "BT", "ch", "CH")),
+                   c(TRUE, TRUE, FALSE, FALSE))
+  # present / absent keep the table's spelling
+  expect_identical(pres$present, "BT")
+  expect_identical(pres$absent, "ch")
+})
+
+test_that("is_present keeps its answers for empty and missing codes", {
+  pres <- lnk_presence(mock_presence(), "ADMS")
+  expect_identical(pres$is_present(character(0)), logical(0))
+  expect_identical(pres$is_present(NULL), logical(0))
+  expect_identical(pres$is_present(NA_character_), FALSE)
+})
+
 test_that("groups = list() opt-out — no expansion", {
   pres <- lnk_presence(mock_presence(), "ADMS", groups = list())
   # Without group expansion, cm + pk stay absent (their literal columns are blank)
