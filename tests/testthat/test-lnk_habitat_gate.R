@@ -187,8 +187,15 @@ gate_update <- function(...) {
 }
 
 test_that("the bundle's range rule reaches the gate through the overlay helper", {
-  cfg <- lnk_config("default")
   loaded <- list(user_habitat_classification = ov_one)
+  # default takes bcfishpass's join (#608).
+  expect_identical(attr(.lnk_habitat_gate_overlay(lnk_config("default"),
+                                                  loaded), "range_mode"),
+                   "contain_round")
+  # A bundle with no key is contain: the key is removed before the helper
+  # copies it into the attribute.
+  cfg <- lnk_config("default")
+  cfg$pipeline$habitat_range_mode <- NULL
   expect_identical(attr(.lnk_habitat_gate_overlay(cfg, loaded), "range_mode"),
                    "contain")
   cfg$pipeline$habitat_range_mode <- "contain_round"

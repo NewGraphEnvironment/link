@@ -214,7 +214,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 18 | #507 | 26: fresh's internals pinned by argument, at fresh 0.56.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/514 | A | 7, 13, 14 | opus |
 | - [x] 36 | #600 | 47, 48: two `data-raw/` scripts made safe to re-run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/607 | K | — | sonnet |
 | - [x] 37 | #601 | 50: a minimal-network bundle on wet's discharge with the fill (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/621 | E | 29, 34 | opus |
-| - [ ] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | open | E | 29, 37 | opus |
+| - [x] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/632 | E | 29, 37 | opus |
 | - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
 | - [ ] 41 | #622 | 55: upper-case species codes in `lnk_presence()` (1 issue) | open | M | — | sonnet |
 | - [ ] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | open | L | 29, 37, 38, 39 | opus |
@@ -1015,7 +1015,7 @@ It waits on moves 34 and 29, which edit its test and vocabulary files.
 
 ### 51. `default`'s known-habitat range rule
 
-- [ ] Carried by move 38, #608
+- [x] Carried by move 38, #608 (merged in https://github.com/NewGraphEnvironment/link/pull/632)
 
 **Touches:** `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `inst/extdata/configs/default_extrabreaks/config.yaml`, `inst/extdata/configs/default_rearbreaks/config.yaml`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_habitat_gate.R`, `tests/testthat/test-lnk_pipeline_classify.R`, `tests/testthat/test-lnk_pipeline_connect.R`, `RUNBOOK.md`, a new `data-raw/logs/known_habitat_603/`
 

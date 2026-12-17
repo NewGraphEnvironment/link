@@ -1,0 +1,37 @@
+[run] start 2026-12-16T14:00:47Z
+seed zz608_main from fresh_default: 9 groups: BABR,BULK,KISP,KLUM,LKEL,LSKE,MSKE,TAKL,USKE
+  barriers: 418179 rows; columns not in source: none
+  barrier_overrides: 1536 rows; columns not in source: none
+[build] main tree=~/Projects/repo/link-608-main head=98975d2b fresh=Version: 0.60.1 start=2026-12-16T14:02:43Z
+[wsg_run_one] MORR statement_timeout=30min
+[wsg_run_one] MORR downstream check pass in 1.4 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.1, holders 0.0, fwa_absent 0.0, probe 0.2)
+[wsg_run_one] MORR done in 4.7 min (persist=zz608_main)
+[wsg_run_one] MORR dropped working_morr in 0.6 s
+[build] main MORR 4 min
+[build] main done 2026-12-16T14:07:29Z
+[build] main tree=~/Projects/repo/link-608-main head=98975d2b fresh=Version: 0.60.1 start=2026-12-16T14:07:29Z
+[wsg_run_one] BABL statement_timeout=30min
+[wsg_run_one] BABL downstream check pass in 1.3 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.0, holders 0.0, fwa_absent 0.0, probe 0.1)
+[wsg_run_one] BABL TIMEOUT after 30min: INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_m...
+[wsg_run_one] BABL stall samples: the [wsg_stall] BABL lines above
+Error: Failed to fetch row : ERROR:  canceling statement due to statement timeout
+[build] main BABL FAILED
+[wsg_stall] BABL	2026-12-16T14:31:32Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	2.52	2.78	3.21	1
+[wsg_stall] BABL	2026-12-16T14:32:32Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	4.14	3.31	3.38	1
+[wsg_stall] BABL	2026-12-16T14:33:32Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	4.64	3.53	3.45	1
+[wsg_stall] BABL	2026-12-16T14:34:32Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	3.32	3.34	3.38	1
+[wsg_stall] BABL	2026-12-16T14:35:33Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	2.9	3.22	3.33	1
+[wsg_stall] BABL	2026-12-16T14:36:33Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	3.52	3.35	3.37	1
+[wsg_stall] BABL	2026-12-16T14:37:33Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	3.86	3.48	3.42	1
+[wsg_stall] BABL	2026-12-16T14:38:33Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	3.38	3.43	3.4	1
+[wsg_stall] BABL	2026-12-16T14:39:33Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	3.35	3.43	3.41	1
+[wsg_stall] BABL	2026-12-16T14:40:31Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	4.97	3.88	3.57	1
+[wsg_stall] BABL	2026-12-16T14:41:32Z	BABL	leader	67019			active			2026-12-16T14:11:51Z	INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_measure FROM working_babl.streams s2 INNER J	4.4	3.92	3.61	1
+[wsg_run_one] BABL TIMEOUT after 30min: INSERT INTO pg_temp.frs_qual_spawn_ko (id_segment) WITH rearing_segs AS ( SELECT s2.wscode_ltree, s2.localcode_ltree, s2.blue_line_key, s2.downstream_route_m...
+[wsg_run_one] BABL stall samples: the [wsg_stall] BABL lines above
+Error: Failed to fetch row : ERROR:  canceling statement due to statement timeout
+Execution halted
+[run] retry main BABL (alone)
+[build] main tree=~/Projects/repo/link-608-main head=98975d2b fresh=Version: 0.60.1 start=2026-12-16T14:41:51Z
+[build] main BABL: working_babl exists (link 0.111.0; created 2026-12-16T14:07:33Z; run link608-main); not touching it
+[run] main BABL FAILED twice
