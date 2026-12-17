@@ -91,3 +91,5 @@ mandate; the merge stays with me.
 - Code-check round 4: one finding, inside round 3's fix (CLAUDE.md on why the gate row reads `none`). The sentence had fallen short twice, so it is cut, and every copy of "nothing read it" now says the rows reached no output, since every run did load the file
 - Full suite on `8bb647ad`: 8,209 expectations, 0 failed, 11 skipped
 - Code-check round 5, an enumeration of 111 claims: six false, from three defects. The km above the misc crossings left out the stretch between each crossing and the next cut (culverts 259.4 to 275.9 km with no human-made barrier below; natural obstructions 282.8 to 289.5): `misc_reach.R` corrected and rerun, and it now gives the reviewer's independent figures. RUNBOOK's count of sync copies and the union's list of what it skips corrected
+- Code-check round 6, the enumeration rechecked: 115 rows, none false, two that nothing in the repo can settle (what the owner was shown; the suite's own count). The loop ends on it
+- Lint: two indentation lints in `side.R`, none in the package; `R CMD check` without tests at `599e3707`: one NOTE (`setNames` undeclared), from code this branch does not touch

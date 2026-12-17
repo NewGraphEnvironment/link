@@ -41,7 +41,7 @@ Mechanisms, decided in the plan:
 - [x] `RUNBOOK.md` §2a (the line on the `1200000000` offset, and that the misc crossings are left out)
 - [x] `data-raw/crossings_parity.R` says the reference's misc rows are expected to be missing from link
 - [x] `NEWS.md`; `CLAUDE.md` status block, and its lines saying the misc file is loaded
-- [ ] Full test suite, lint against main, `R CMD check`, `/code-check branch`
+- [x] Full test suite, lint against main, `R CMD check`, `/code-check branch`
 
 ## Owed at the end (reported, done after merge)
 
@@ -49,9 +49,9 @@ Mechanisms, decided in the plan:
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: for each bundle the only difference between main and this branch is the missing file, shown on tokens, loaded tables and a built crossings table; the new test fails on main's bundles.
