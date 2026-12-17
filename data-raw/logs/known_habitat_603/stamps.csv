@@ -1,0 +1,6 @@
+schema,watershed_group_code,link_version,link_sha,link_dirty,fresh_version,fresh_sha,fwapg_sha,bcfp_model_version,token_cut,token_acc,token_grad,token_flow,config_hash,minutes,run_label
+zz608_branch,BABL,0.111.0,c468d152,f,0.60.1,6e016767,9d1ed83b,v0.7.15-52-gc9c26cd,cut-full-top-5,acc-v10,grad-seg,q-fwapg,sha256:cadf4,121.8,link608-branch
+zz608_branch,MORR,0.111.0,c468d152,f,0.60.1,6e016767,9d1ed83b,v0.7.15-52-gc9c26cd,cut-full-top-5,acc-v10,grad-seg,q-fwapg,sha256:cadf4,4.6,link608-branch
+zz608_main,BABL,0.111.0,98975d2b,f,0.60.1,6e016767,9d1ed83b,v0.7.15-52-gc9c26cd,cut-full-top-5,acc-v10,grad-seg,q-fwapg,sha256:6dc31,123.9,link608-main
+zz608_main,BABL,0.111.0,98975d2b,f,0.60.1,6e016767,9d1ed83b,v0.7.15-52-gc9c26cd,cut-full-top-5,acc-v10,grad-seg,q-fwapg,sha256:6dc31,,link608-main
+zz608_main,MORR,0.111.0,98975d2b,f,0.60.1,6e016767,9d1ed83b,v0.7.15-52-gc9c26cd,cut-full-top-5,acc-v10,grad-seg,q-fwapg,sha256:6dc31,4.7,link608-main

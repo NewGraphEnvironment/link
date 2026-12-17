@@ -1,0 +1,37 @@
+[run2] start 2026-12-16T14:42:24Z
+[build] main tree=~/Projects/repo/link-608-main head=98975d2b fresh=Version: 0.60.1 start=2026-12-16T14:42:24Z
+[wsg_run_one] BABL statement_timeout=3h
+[wsg_run_one] BABL downstream check pass in 1.2 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.0, holders 0.1, fwa_absent 0.0, probe 0.1)
+[wsg_run_one] BABL done in 123.9 min (persist=zz608_main)
+[wsg_run_one] BABL dropped working_babl in 0.5 s
+[build] main BABL 123 min
+[build] main done 2026-12-16T16:46:22Z
+measured main 
+seed zz608_branch from fresh_default: 9 groups: BABR,BULK,KISP,KLUM,LKEL,LSKE,MSKE,TAKL,USKE
+  barriers: 418179 rows; columns not in source: none
+  barrier_overrides: 1536 rows; columns not in source: none
+[build] branch tree=~/Projects/repo/link-608-branch head=c468d152 fresh=Version: 0.60.1 start=2026-12-16T16:48:15Z
+[wsg_run_one] MORR statement_timeout=30min
+[wsg_run_one] MORR downstream check pass in 1.2 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.0, holders 0.0, fwa_absent 0.0, probe 0.2)
+[wsg_run_one] MORR done in 4.7 min (persist=zz608_branch)
+[wsg_run_one] MORR dropped working_morr in 0.4 s
+[build] branch MORR 4 min
+[build] branch done 2026-12-16T16:52:58Z
+[build] branch tree=~/Projects/repo/link-608-branch head=c468d152 fresh=Version: 0.60.1 start=2026-12-16T16:52:58Z
+[wsg_run_one] BABL statement_timeout=3h
+[wsg_run_one] BABL downstream check pass in 1.2 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 1.0, holders 0.0, fwa_absent 0.0, probe 0.1)
+[wsg_run_one] BABL done in 121.9 min (persist=zz608_branch)
+[wsg_run_one] BABL dropped working_babl in 0.5 s
+[build] branch BABL 121 min
+[build] branch done 2026-12-16T18:54:53Z
+measured branch 
+zz608_main vs zz608_branch: 28 table-groups, 6 differ
+   group                table   n_a   n_b only_a only_b differ
+6   MORR   streams_habitat_co 28868 28868      0      0     10
+11  MORR   streams_habitat_sk 28868 28868      0      0      2
+14  MORR streams_mapping_code 28868 28868      0      0     12
+23  BABL   streams_habitat_pk 32411 32411      0      0      1
+25  BABL   streams_habitat_sk 32411 32411      0      0      2
+28  BABL streams_mapping_code 32411 32411      0      0      2
+zz608_main vs zz608_branch: 15 segment-species-stages differ
+[run2] done 2026-12-16T18:55:11Z

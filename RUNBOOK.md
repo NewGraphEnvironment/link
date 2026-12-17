@@ -499,7 +499,9 @@ KO's, for four reasons (`data-raw/access_disagree_349.R`, `research/access_colum
 A segment is matched to a known row as the overlay matched it: same blue line, and the bundle's
 `pipeline: habitat_range_mode` (#573; `contain` when absent: the segment's measures inside the
 row's; `contain_round`: the same on measures rounded to the metre, bcfishpass's join; `overlap`:
-any overlap past 1 cm). The gate holds its own copy of fresh's predicate (`.lnk_range_pred()`,
+any overlap past 1 cm). `default` and its family set `contain_round` (owner, #603, #608); a child
+writing `habitat_range_mode: ~` drops the key and goes back to `contain`, where `break_order: ~` is
+refused. The gate holds its own copy of fresh's predicate (`.lnk_range_pred()`,
 held equal to fresh's `.frs_range_pred()` by a test) and reads the mode from the overlay table
 `.lnk_habitat_gate_overlay()` hands every caller (`attr(, "range_mode")`), so no caller passes it.
 It runs in `lnk_pipeline_run()` after the second persist (so mapping codes are built from
@@ -2438,9 +2440,9 @@ next dispatch.**
   check only for those under `upstream:` (all of them when it is absent); it never sets
   `spawning`. Segments match the table's ranges by `habitat_range_mode`. The `bcfishpass`
   bundle sets it as bcfishpass's rearing models read `streams_habitat_known` (species BT, CH,
-  CO, ST, WCT; upstream BT; `contain_round`). `default` sets neither key: it applies the
-  overlay, which has already written known spawning into `spawning` before connect, and keeps
-  exact containment (owner, #584).
+  CO, ST, WCT; upstream BT; `contain_round`). `default` sets no trigger: it applies the
+  overlay, which has already written known spawning into `spawning` before connect (#584). It
+  matches ranges by `contain_round` (owner, #603, #608; `data-raw/logs/known_habitat_603/`).
 
 ---
 

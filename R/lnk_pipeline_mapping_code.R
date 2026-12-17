@@ -68,18 +68,19 @@
 #' @param conn A [DBI::DBIConnection-class]. Required only when `to` is
 #'   supplied; ignored otherwise.
 #' @param species_resident Character or `NULL`. Species using the resident
-#'   flavor of `mapping_code_barrier`. `NULL` (the default) takes the
-#'   bundle's resident species from `cfg` (its `dimensions.csv` `residence`
-#'   column, link#512), or `c("bt", "wct")` with no `cfg`. With `cfg`, the sets
-#'   cover every species the bundle models (`cfg$species`); a persisted build
-#'   codes only the group's active ones.
+#'   flavor of `mapping_code_barrier`, as lower-case species codes. `NULL`
+#'   (the default) takes the bundle's resident species from `cfg` (its
+#'   `dimensions.csv` `residence` column, link#512), or `c("bt", "wct")` with
+#'   no `cfg`. With `cfg`, the sets cover every species the bundle models
+#'   (`cfg$species`); a persisted build codes only the group's active ones.
 #' @param species_anadromous Character or `NULL`. Species using the
-#'   anadromous flavor: from `cfg` as above, or
+#'   anadromous flavor, as lower-case species codes: from `cfg` as above, or
 #'   `c("ch", "cm", "co", "pk", "sk", "st")` with no `cfg`. A species in both
 #'   sets is refused.
 #' @param species_spawn_only Character or `NULL`. Species without rearing
-#'   semantics (token 1 only emits SPAWN, never REAR): from `cfg`
-#'   (`rear_no_fw = yes`), or `c("cm", "pk")` with no `cfg`. Mirrors bcfp.
+#'   semantics (token 1 only emits SPAWN, never REAR), as lower-case species
+#'   codes: from `cfg` (`rear_no_fw = yes`), or `c("cm", "pk")` with no `cfg`.
+#'   Mirrors bcfp.
 #' @param presence `NULL` (the default), an `lnk_presence` object, or a named
 #'   logical vector keyed by lower-case species code (link#351). A species it
 #'   marks absent, or does not name, emits `""` in its token column; with
@@ -263,7 +264,8 @@ lnk_pipeline_mapping_code <- function(
 #'
 #' `NULL` stays `NULL` (every species coded); an `lnk_presence` object gives its
 #' `is_present`; a named logical vector gives a test of its `TRUE` names
-#' (link#351: [lnk_mapping_code()] derives one when it is given none).
+#' (link#351: [lnk_mapping_code()] derives one when it is given none). Both fold
+#' the case of the code asked (link#615); a hand-made `is_present` is its own.
 #'
 #' @noRd
 .lnk_presence_fn <- function(presence) {
