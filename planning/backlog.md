@@ -234,7 +234,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
 | - [x] 41 | #622 | 55: upper-case species codes in `lnk_presence()` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/629 | M | — | sonnet |
 | - [ ] 42 | #627 | 56: `research/upstream_input_provenance.md` re-read against the code (1 issue) | open | N | — | sonnet |
-| - [ ] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | open | L | 29, 37, 38, 39 | opus |
+| - [x] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/634 | L | 29, 37, 38, 39 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -1087,7 +1087,7 @@ session runs `.lnk_wsg_deps_line()`, as it did during move 34's build). The fix 
 
 ### 54. The misc crossings in the union, or out of the bundles
 
-- [ ] Carried by move 40, #617
+- [x] Carried by move 40, #617 (merged in https://github.com/NewGraphEnvironment/link/pull/634)
 
 **Touches:** `R/lnk_crossings_union.R`, `R/lnk_pipeline_crossings.R`, `R/lnk_pipeline_load.R`, `R/lnk_barrier_rules.R`, `R/lnk_barriers_views.R`, `R/lnk_barriers_unify.R`, `R/lnk_vocabulary.R`, `tests/testthat/test-lnk_pipeline_load.R`, `man/lnk_pipeline_crossings.Rd`, `man/lnk_pipeline_load.Rd`, `man/lnk_barriers_views.Rd`, `man/lnk_barriers_unify.Rd`, `tests/testthat/test-lnk_crossings_union.R`, `tests/testthat/test-lnk_pipeline_crossings.R`, `tests/testthat/test-lnk_csv_sync.R`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_log.R`, `tests/testthat/test-pretest.R`, `data-raw/pretest_inputs.csv`, `inst/extdata/vocabulary.csv`, `inst/extdata/configs/dictionary_parameters_barrier_rules.csv`, `inst/extdata/configs/README.md`, `inst/extdata/configs/default/parameters_barrier_rules.csv`, `inst/extdata/configs/bcfishpass/config.yaml`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default_extrabreaks/config.yaml`, `inst/extdata/configs/default_rearbreaks/config.yaml`, `inst/extdata/configs/bcfishpass/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default_extrabreaks/overrides/user_crossings_misc.csv`, `inst/extdata/configs/default_rearbreaks/overrides/user_crossings_misc.csv`, `research/bcfp_table_map.md`, `RUNBOOK.md`, `NOTICE.md`, `CLAUDE.md`, a new `data-raw/logs/crossings_misc_611/`
 
