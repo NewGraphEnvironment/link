@@ -103,10 +103,13 @@ default.</p></dd>
     <p>A list with:</p><ul><li><p><code>aoi</code>: echo of input.</p></li>
 <li><p><code>row</code>: the raw 1-row tibble for <code>aoi</code>.</p></li>
 <li><p><code>present</code>: character vector of species codes present after
-group expansion.</p></li>
-<li><p><code>absent</code>: character vector of species codes not present.</p></li>
+group expansion, spelled as the presence table's columns are (lower
+case in every bundled table).</p></li>
+<li><p><code>absent</code>: character vector of species codes not present, spelled the
+same way.</p></li>
 <li><p><code>is_present(sp)</code>: vectorised function returning <code>TRUE</code> for
-species in <code>present</code>.</p></li>
+species in <code>present</code>, whatever the case of <code>sp</code> or of the table's
+columns, so <code>is_present("BT")</code> answers as <code>is_present("bt")</code> does.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -146,6 +149,7 @@ and an absent one reads <code>""</code>.</p>
 <span class="r-in"><span><span class="va">pres</span><span class="op">$</span><span class="va">present</span>                           <span class="co"># bt, ch, co, sk + cm, pk (group-expanded)</span></span></span>
 <span class="r-in"><span><span class="va">pres</span><span class="op">$</span><span class="va">absent</span>                            <span class="co"># st, wct, gr, ko</span></span></span>
 <span class="r-in"><span><span class="va">pres</span><span class="op">$</span><span class="fu">is_present</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bt"</span>, <span class="st">"st"</span>, <span class="st">"cm"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># TRUE FALSE TRUE</span></span></span>
+<span class="r-in"><span><span class="va">pres</span><span class="op">$</span><span class="fu">is_present</span><span class="op">(</span><span class="st">"BT"</span><span class="op">)</span>                  <span class="co"># TRUE: the case of a code is ignored</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># ELKR — salmon all NULL, no group expansion fires.</span></span></span>
 <span class="r-in"><span><span class="va">pres</span> <span class="op">&lt;-</span> <span class="fu">lnk_presence</span><span class="op">(</span><span class="va">loaded</span><span class="op">$</span><span class="va">wsg_species_presence</span>, <span class="st">"ELKR"</span><span class="op">)</span></span></span>

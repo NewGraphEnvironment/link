@@ -76,23 +76,25 @@ lnk_pipeline_mapping_code(
 - species_resident:
 
   Character or `NULL`. Species using the resident flavor of
-  `mapping_code_barrier`. `NULL` (the default) takes the bundle's
-  resident species from `cfg` (its `dimensions.csv` `residence` column,
-  link#512), or `c("bt", "wct")` with no `cfg`. With `cfg`, the sets
-  cover every species the bundle models (`cfg$species`); a persisted
-  build codes only the group's active ones.
+  `mapping_code_barrier`, as lower-case species codes. `NULL` (the
+  default) takes the bundle's resident species from `cfg` (its
+  `dimensions.csv` `residence` column, link#512), or `c("bt", "wct")`
+  with no `cfg`. With `cfg`, the sets cover every species the bundle
+  models (`cfg$species`); a persisted build codes only the group's
+  active ones.
 
 - species_anadromous:
 
-  Character or `NULL`. Species using the anadromous flavor: from `cfg`
-  as above, or `c("ch", "cm", "co", "pk", "sk", "st")` with no `cfg`. A
-  species in both sets is refused.
+  Character or `NULL`. Species using the anadromous flavor, as
+  lower-case species codes: from `cfg` as above, or
+  `c("ch", "cm", "co", "pk", "sk", "st")` with no `cfg`. A species in
+  both sets is refused.
 
 - species_spawn_only:
 
   Character or `NULL`. Species without rearing semantics (token 1 only
-  emits SPAWN, never REAR): from `cfg` (`rear_no_fw = yes`), or
-  `c("cm", "pk")` with no `cfg`. Mirrors bcfp.
+  emits SPAWN, never REAR), as lower-case species codes: from `cfg`
+  (`rear_no_fw = yes`), or `c("cm", "pk")` with no `cfg`. Mirrors bcfp.
 
 - segment_id_col:
 

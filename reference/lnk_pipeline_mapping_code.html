@@ -119,24 +119,25 @@ marks absent, or does not name, emits <code>""</code> in its token column; with
 
 <dt id="arg-species-resident">species_resident<a class="anchor" aria-label="anchor" href="#arg-species-resident"></a></dt>
 <dd><p>Character or <code>NULL</code>. Species using the resident
-flavor of <code>mapping_code_barrier</code>. <code>NULL</code> (the default) takes the
-bundle's resident species from <code>cfg</code> (its <code>dimensions.csv</code> <code>residence</code>
-column, link#512), or <code>c("bt", "wct")</code> with no <code>cfg</code>. With <code>cfg</code>, the sets
-cover every species the bundle models (<code>cfg$species</code>); a persisted build
-codes only the group's active ones.</p></dd>
+flavor of <code>mapping_code_barrier</code>, as lower-case species codes. <code>NULL</code>
+(the default) takes the bundle's resident species from <code>cfg</code> (its
+<code>dimensions.csv</code> <code>residence</code> column, link#512), or <code>c("bt", "wct")</code> with
+no <code>cfg</code>. With <code>cfg</code>, the sets cover every species the bundle models
+(<code>cfg$species</code>); a persisted build codes only the group's active ones.</p></dd>
 
 
 <dt id="arg-species-anadromous">species_anadromous<a class="anchor" aria-label="anchor" href="#arg-species-anadromous"></a></dt>
 <dd><p>Character or <code>NULL</code>. Species using the
-anadromous flavor: from <code>cfg</code> as above, or
+anadromous flavor, as lower-case species codes: from <code>cfg</code> as above, or
 <code>c("ch", "cm", "co", "pk", "sk", "st")</code> with no <code>cfg</code>. A species in both
 sets is refused.</p></dd>
 
 
 <dt id="arg-species-spawn-only">species_spawn_only<a class="anchor" aria-label="anchor" href="#arg-species-spawn-only"></a></dt>
 <dd><p>Character or <code>NULL</code>. Species without rearing
-semantics (token 1 only emits SPAWN, never REAR): from <code>cfg</code>
-(<code>rear_no_fw = yes</code>), or <code>c("cm", "pk")</code> with no <code>cfg</code>. Mirrors bcfp.</p></dd>
+semantics (token 1 only emits SPAWN, never REAR), as lower-case species
+codes: from <code>cfg</code> (<code>rear_no_fw = yes</code>), or <code>c("cm", "pk")</code> with no <code>cfg</code>.
+Mirrors bcfp.</p></dd>
 
 
 <dt id="arg-segment-id-col">segment_id_col<a class="anchor" aria-label="anchor" href="#arg-segment-id-col"></a></dt>

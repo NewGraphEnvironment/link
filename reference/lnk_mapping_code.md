@@ -77,7 +77,8 @@ lnk_mapping_code(
 
 - species_resident, species_anadromous, species_spawn_only:
 
-  Character or `NULL`: the residence sets, resolved as in
+  Character or `NULL`: the residence sets, as lower-case species codes,
+  resolved as in
   [`lnk_pipeline_mapping_code()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_mapping_code.md)
   (from `cfg`, else bcfishpass's sets).
 
