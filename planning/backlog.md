@@ -1233,7 +1233,7 @@ took BULK's PSCIS crossings from barrier to not on 779 of 1,564; #630's rule is 
 
 - [ ] Carried by move 44, #638
 
-**Touches:** a new `R/lnk_tiles_rollup.R`, a new `tests/testthat/test-lnk_tiles_rollup.R`, a new `man/lnk_tiles_rollup.Rd`, `NAMESPACE`, `R/lnk_publish.R`, `R/lnk_scenario_export.R`, `R/lnk_catalog.R`, `man/lnk_catalog.Rd`, `tests/testthat/test-lnk_publish.R`, `data-raw/habitat_publish.R`, `data-raw/pretest_inputs.csv`, `RUNBOOK.md`, a new `data-raw/logs/tiles_rollup_631/`
+**Touches:** a new `R/lnk_tiles_rollup.R`, a new `tests/testthat/test-lnk_tiles_rollup.R`, a new `man/lnk_tiles_rollup.Rd`, `NAMESPACE`, `R/lnk_publish.R`, `R/lnk_scenario_export.R`, `R/lnk_catalog.R`, `man/lnk_catalog.Rd`, `man/lnk_db_load.Rd`, `man/lnk_downstream_files.Rd`, `man/lnk_downstream_load.Rd`, `man/lnk_scenario_export.Rd`, `man/lnk_tiles_build.Rd`, `man/lnk_tiles_diff_build.Rd`, `tests/testthat/test-lnk_publish.R`, `data-raw/habitat_publish.R`, `data-raw/pretest_inputs.csv`, `RUNBOOK.md`, a new `data-raw/logs/tiles_rollup_631/`
 
 #631: an exported function (name at the plan gate; the path here is a placeholder) that writes one roll-up
 table from the published parts, one row per group, config, barrier scenario, species, habitat (spawning or
