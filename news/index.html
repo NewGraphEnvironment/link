@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.112.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.112.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,11 @@
       <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.112.3" id="link-01123">link 0.112.3<a class="anchor" aria-label="anchor" href="#link-01123"></a></h2>
+<ul><li>
+<strong><code>lnk_presence(groups =)</code> ignores the case of species codes</strong>, so <code>list(salmon = c("CH", "CM"))</code> promotes as <code>c("ch", "cm")</code> does; it promoted nothing and raised nothing before (<a href="https://github.com/NewGraphEnvironment/link/issues/626" class="external-link">#626</a>; backlog move 43, <a href="https://github.com/NewGraphEnvironment/link/issues/637" class="external-link">#637</a>). A presence table with an upper-case column is promoted too, and <code>present</code> and <code>absent</code> keep the table’s spelling.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.112.2" id="link-01122">link 0.112.2<a class="anchor" aria-label="anchor" href="#link-01122"></a></h2>
 <ul><li>

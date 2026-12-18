@@ -1,5 +1,16 @@
 # Changelog
 
+## link 0.112.3
+
+- **`lnk_presence(groups =)` ignores the case of species codes**, so
+  `list(salmon = c("CH", "CM"))` promotes as `c("ch", "cm")` does; it
+  promoted nothing and raised nothing before
+  ([\#626](https://github.com/NewGraphEnvironment/link/issues/626);
+  backlog move 43,
+  [\#637](https://github.com/NewGraphEnvironment/link/issues/637)). A
+  presence table with an upper-case column is promoted too, and
+  `present` and `absent` keep the table’s spelling.
+
 ## link 0.112.2
 
 - **The bundles no longer carry bcfishpass’s `user_crossings_misc.csv`**
