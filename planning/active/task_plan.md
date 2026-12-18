@@ -188,7 +188,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
   rows, the Order rows and batches 57 to 59's carry lines, run the tick check, the lanes and the model check;
   no closure to comment
 - [x] Step 8 on this branch, never the default branch
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #633` outside any code span
 
 ## Validation
@@ -197,6 +197,6 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Tick check: every open move ticks cleanly on a copy
 - [x] Lanes: moves 43 and 44 `FREE` with every open move; no new `CLASH`
 - [x] Public scan clean on `planning/backlog.md` and both umbrella drafts
-- [ ] `/code-check` clean
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

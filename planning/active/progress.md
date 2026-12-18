@@ -79,3 +79,12 @@ mandate; the merge stays with me.
   (move 44), numbers written in; tick check clean on a copy; lanes: 43 and 44 `FREE` with 15, 17, 25, 42 and
   each other; models in the rubric; no closures
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+
+## /code-check branch, 2026-12-18 UTC
+
+- Four rounds, ended by enumeration (`review-verdict.md`, reviewed 78484188). Round 1: batches 58 and 59 omitted
+  the pre-run gate's map (`data-raw/pretest_inputs.csv`) and batch 58 the tiles Rd; the parts' access column was
+  misdescribed (024f1d98). Round 2, inside round 1's fix: the Touches edit also hit batch 22 (restored); batch 58
+  omitted `test-lnk_publish.R` (e2d9aed5). Round 3 named the mechanism and enumerated each batch; batch 59 omitted
+  the export family's regenerated Rd files (78484188). Round 4: clean, enumeration closed. #638's body edited to
+  match after each fix.
