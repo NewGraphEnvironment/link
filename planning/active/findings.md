@@ -42,7 +42,7 @@ Start it with `/planning-init <this issue> park review`.
 
 ## Edits to `planning/backlog.md`
 
-Each piece below goes in as written; `#9043` and `#9044` are stand-ins for the umbrellas step 7 files.
+Each piece below goes in as written; `#637` and `#638` are the umbrellas step 7 filed (stand-ins `#9043` and `#9044` in the parked draft).
 
 ### A `**Verified:**` block, above "How to use this file"
 
@@ -53,7 +53,7 @@ did not place (#631, #630, #626) and their comments (none carried any); each pre
 folded case since move 41 (PR #629), so #626 is open and the same fold closes it; `outlet_drop` is already a
 column the barrier rules read from `pscis_assessment` (`R/lnk_barrier_rules.R`; run in
 `data-raw/logs/barrier_rules_341/rules_in_place.csv`), so #630's outlet-drop rule is
-rule rows in a new bundle and no rule code; the habitat export's parts and the tiles carry `<sp>_access` and no
+rule rows in a new bundle and no rule code; the habitat export's parts carry one long `access` column and the tiles `<sp>_access`, and neither a
 mapping code (`R/lnk_scenario_export.R`, `inst/extdata/tiles_habitat_v1.yaml`), so drawing a crossing rule needs
 a new column in the export, whose contract is crate's (`nge/habitat/fwa/v1/segment`, as `access` was added with
 #423), and #631's access classes read that column; `default_tuned` declares no barrier rules of its own and
@@ -66,24 +66,24 @@ repository's habitat-map umbrella and the webmap's umbrella, which draws link's 
 downstream walk (#366) and fresh's move giving `id_segment` its identity at assignment (#203), all still open;
 the research check (2 files flagged: `upstream_input_provenance.md` on age, placed in batch 56, and the
 2026-05-11 parity record on sections, a historical file move 24 left as it is) · the pass's own issue, #633 ·
-two umbrellas filed, for moves 43 and 44; #635, filed after the report, is left for the next pass
+two umbrellas filed, for moves 43 and 44; #635 and #636, filed after the report, are left for the next pass
 
 ### Two Moves rows, below move 40's row
 
-| - [ ] 43 | #9043 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | open | O | — | sonnet |
-| - [ ] 44 | #9044 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | — | opus |
+| - [ ] 43 | #637 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | open | O | — | sonnet |
+| - [ ] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | — | opus |
 
 ### Three Order rows, below batch 56's row
 
-| 57 | #9043 | upper-case codes in `lnk_presence(groups =)`: #626 | 1 | — | likely | one function, its test, its roxygen and the dictionary's line references to it; the package's own runs pass lower case (the bundle path folds first), so no output moves; folding matches `is_present()`, which move 41 folded, and a refusal would go to the owner, the build then not headless |
-| 58 | #9044 | a crossing-rule scenario drawn on the tiles: #630 | 1 | the bundle's name; whether exactly 0.5 m is a barrier; whether our own field assessments still decide over the outlet-drop rule; the mapping code's second token as an optional column of the export's v1 contract (a crate release first, as `access` was) or a new contract; tiles contract v2 (the v1 contract forbids a column change and `R/lnk_tiles_build.R` pins its fingerprint) unless the owner reverses that rule; the trial-prefix publish on the owner's word | — | one new export column, two two-group builds and one trial publish, which batch 59's table reads |
-| 59 | #9044 | a roll-up table beside the tiles: #631 | 1 | CSV or Parquet; whether lake and wetland km are split out as `lnk_rollup_wsg()` does; the function's name | — | the same publish driver, manifest and read-back as batch 58, and its access classes are batch 58's column |
+| 57 | #637 | upper-case codes in `lnk_presence(groups =)`: #626 | 1 | — | likely | one function, its test, its roxygen and the dictionary's line references to it; the package's own runs pass lower case (the bundle path folds first), so no output moves; folding matches `is_present()`, which move 41 folded, and a refusal would go to the owner, the build then not headless |
+| 58 | #638 | a crossing-rule scenario drawn on the tiles: #630 | 1 | the bundle's name; whether exactly 0.5 m is a barrier; whether our own field assessments still decide over the outlet-drop rule; the mapping code's second token as an optional column of the export's v1 contract (a crate release first, as `access` was) or a new contract; tiles contract v2 (the v1 contract forbids a column change and `R/lnk_tiles_build.R` pins its fingerprint) unless the owner reverses that rule; the trial-prefix publish on the owner's word | — | one new export column, two two-group builds and one trial publish, which batch 59's table reads |
+| 59 | #638 | a roll-up table beside the tiles: #631 | 1 | CSV or Parquet; whether lake and wetland km are split out as `lnk_rollup_wsg()` does; the function's name | — | the same publish driver, manifest and read-back as batch 58, and its access classes are batch 58's column |
 
 ### Three batch sections, above `## Singles`
 
 ### 57. Upper-case codes in `lnk_presence(groups =)`
 
-- [ ] Carried by move 43, #9043
+- [ ] Carried by move 43, #637
 
 **Touches:** `R/lnk_presence.R`, `tests/testthat/test-lnk_presence.R`, `man/lnk_presence.Rd`, `inst/extdata/configs/dictionary_presence_groups.csv`, `inst/extdata/configs/README.md`
 
@@ -103,9 +103,9 @@ the batch updates both. No open move touches these files.
 
 ### 58. A crossing-rule scenario drawn on the tiles
 
-- [ ] Carried by move 44, #9044
+- [ ] Carried by move 44, #638
 
-**Touches:** a new `inst/extdata/configs/default_tuned_outlet_drop/`, `R/lnk_scenario_export.R`, `R/lnk_tiles_build.R`, a new `inst/extdata/tiles_habitat_v2.yaml`, `R/lnk_publish.R`, `data-raw/habitat_publish.R`, `tests/testthat/test-lnk_scenario_export.R`, `tests/testthat/test-lnk_tiles_build.R`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_barrier_rules.R`, `tests/testthat/helper-export.R`, `RUNBOOK.md`, `research/barrier_rules.md`, a new `data-raw/logs/crossing_rule_630/`
+**Touches:** a new `inst/extdata/configs/default_tuned_outlet_drop/`, `R/lnk_scenario_export.R`, `R/lnk_tiles_build.R`, `man/lnk_tiles_build.Rd`, a new `inst/extdata/tiles_habitat_v2.yaml`, `R/lnk_publish.R`, `data-raw/habitat_publish.R`, `data-raw/pretest_inputs.csv`, `tests/testthat/test-lnk_scenario_export.R`, `tests/testthat/test-lnk_tiles_build.R`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_barrier_rules.R`, `tests/testthat/helper-export.R`, `RUNBOOK.md`, `research/barrier_rules.md`, a new `data-raw/logs/crossing_rule_630/`
 
 #630: a config that is `default_tuned` plus barrier-rule rows under which, for an assessed PSCIS crossing,
 an outlet drop of 0.5 m or more makes it a barrier and less makes it passable, whatever the province's result
@@ -116,7 +116,7 @@ rule code; `default_tuned` declares no barrier rules of its own, so the new bund
 (`default`'s `dam_status` row kept, and its `status_unassessed` and `field_assessment` rows, scoped to PSCIS and modelled crossings together, split so modelled crossings keep them). A crossing rule never changes `access_<sp>`: it moves
 barrier-below marks, the mapping code's second token (`ASSESSED`, `MODELLED`, `DAM`, `REMEDIATED`, `NONE`) and
 per-crossing totals, so the rule reaches no output token (as with #557) and should resolve to `default_tuned`'s
-tokens, which the plan checks. The export's parts and the tiles carry `<sp>_access` and no mapping code, so the
+tokens, which the plan checks. The export's parts carry one long `access` column and the tiles `<sp>_access`, and neither a mapping code, so the
 tiles need the second token per species: a column added to the export (its contract is crate's, as `access` was
 added with #423) and to the tiles contract. Then BULK and MORR built under the new config beside
 `default_tuned` at one commit, each in its own persist schema, tiles for both published to the trial prefix
@@ -130,15 +130,15 @@ took BULK's PSCIS crossings from barrier to not on 779 of 1,564; #630's rule is 
 
 ### 59. A roll-up table beside the tiles
 
-- [ ] Carried by move 44, #9044
+- [ ] Carried by move 44, #638
 
-**Touches:** a new `R/lnk_tiles_rollup.R`, a new `tests/testthat/test-lnk_tiles_rollup.R`, a new `man/lnk_tiles_rollup.Rd`, `NAMESPACE`, `R/lnk_publish.R`, `R/lnk_scenario_export.R`, `R/lnk_catalog.R`, `man/lnk_catalog.Rd`, `tests/testthat/test-lnk_publish.R`, `data-raw/habitat_publish.R`, `RUNBOOK.md`, a new `data-raw/logs/tiles_rollup_631/`
+**Touches:** a new `R/lnk_tiles_rollup.R`, a new `tests/testthat/test-lnk_tiles_rollup.R`, a new `man/lnk_tiles_rollup.Rd`, `NAMESPACE`, `R/lnk_publish.R`, `R/lnk_scenario_export.R`, `R/lnk_catalog.R`, `man/lnk_catalog.Rd`, `tests/testthat/test-lnk_publish.R`, `data-raw/habitat_publish.R`, `data-raw/pretest_inputs.csv`, `RUNBOOK.md`, a new `data-raw/logs/tiles_rollup_631/`
 
 #631: an exported function (name at the plan gate; the path here is a placeholder) that writes one roll-up
 table from the published parts, one row per group, config, barrier scenario, species, habitat (spawning or
 rearing) and access class, with its km, written beside the tiles with a manifest entry and read back against
 `lnk_rollup_wsg()` on the same schema; the `default` against `default_tuned` rows first, batch 58's once that
-scenario is built. Access class is `<sp>_access` and the mapping code's second token, which batch 58 adds to the
+scenario is built. Access class is the parts' `access` and the mapping code's second token, which batch 58 adds to the
 parts, so this batch follows it. The issue's gate questions: CSV or Parquet, and whether lake and wetland km are
 split out as `lnk_rollup_wsg()` does. It shares batch 58's publish driver, manifest and read-back, so the move
 pays for one trial publish.
