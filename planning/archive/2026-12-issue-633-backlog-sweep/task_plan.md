@@ -199,4 +199,4 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Public scan clean on `planning/backlog.md` and both umbrella drafts
 - [x] `/code-check` clean
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
