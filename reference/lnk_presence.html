@@ -92,6 +92,9 @@ group-presence semantics. Default mirrors bcfp:</p><ul><li><p><code>salmon = c("
 <li><p><code>ct_dv_rb = c("ct", "dv", "rb")</code></p></li>
 </ul><p>A species in a group is reported present iff <strong>any</strong> group member
 is present in the AOI row. Pass <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code> to disable expansion.</p>
+<p>A group's codes and the presence table's columns are matched whatever
+their case, so <code>list(salmon = c("CH", "CM"))</code> promotes as
+<code>c("ch", "cm")</code> does and raises nothing.</p>
 <p>The pipeline passes the bundle's groups, the rows of its
 <code>presence_groups.csv</code> (<code>group_code</code>, <code>species_code</code>), so they are
 bundle data under <code>config_hash</code>; a bundle that declares none gets this

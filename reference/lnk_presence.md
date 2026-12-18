@@ -49,6 +49,10 @@ lnk_presence(
   present in the AOI row. Pass
   [`list()`](https://rdrr.io/r/base/list.html) to disable expansion.
 
+  A group's codes and the presence table's columns are matched whatever
+  their case, so `list(salmon = c("CH", "CM"))` promotes as
+  `c("ch", "cm")` does and raises nothing.
+
   The pipeline passes the bundle's groups, the rows of its
   `presence_groups.csv` (`group_code`, `species_code`), so they are
   bundle data under `config_hash`; a bundle that declares none gets this
