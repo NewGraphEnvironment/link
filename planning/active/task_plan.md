@@ -176,27 +176,27 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Write the pass (after the owner's go)
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is
   missing or empty
-- [ ] `/backlog-sweep` step 5 (re-list against the frozen set; apply each `GO-CLOSED`, leave each `GO-NEW`),
+- [x] `/backlog-sweep` step 5 (re-list against the frozen set; apply each `GO-CLOSED`, leave each `GO-NEW`),
   then apply `findings.md`'s "Edits to `planning/backlog.md`" with `#9043` and `#9044` replaced by the
   umbrellas' numbers once step 7 files them, and the coverage check with `SWEEP_ISSUE=633`
-- [ ] `/backlog-sweep` step 6: draft `umbrella_43.md` and `umbrella_44.md` from the bodies above,
+- [x] `/backlog-sweep` step 6: draft `umbrella_43.md` and `umbrella_44.md` from the bodies above,
   `UMBRELLAS=2`, and the scan of `planning/backlog.md` and both drafts
-- [ ] Step 7: file the umbrellas (titles and bodies above, `--body-file`), write their numbers into the Moves
+- [x] Step 7: file the umbrellas (titles and bodies above, `--body-file`), write their numbers into the Moves
   rows, the Order rows and batches 57 to 59's carry lines, run the tick check, the lanes and the model check;
   no closure to comment
-- [ ] Step 8 on this branch, never the default branch
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #633` outside any code span
 
 ## Validation
 
-- [ ] Coverage: every frozen issue placed but #633
-- [ ] Tick check: every open move ticks cleanly on a copy
-- [ ] Lanes: moves 43 and 44 `FREE` with every open move; no new `CLASH`
-- [ ] Public scan clean on `planning/backlog.md` and both umbrella drafts
+- [x] Coverage: every frozen issue placed but #633
+- [x] Tick check: every open move ticks cleanly on a copy
+- [x] Lanes: moves 43 and 44 `FREE` with every open move; no new `CLASH`
+- [x] Public scan clean on `planning/backlog.md` and both umbrella drafts
 - [ ] `/code-check` clean
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

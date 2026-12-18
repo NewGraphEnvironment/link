@@ -66,3 +66,16 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-17 (resume)
+
+- Resumed on the resume instruction (the go); nothing in the plan's files moved on main since a32f1aa4 (only
+  `CITATION.cff`, merged in); the issue carried no gate answers and the plan no open decisions
+- Step 0: link is public. Step 5: re-listed 30 open against 28 frozen; no `GO-CLOSED`, no `GO-MERGED`;
+  `GO-NEW` #635 and #636 (filed after the report) left for the next pass, and named on the `**Verified:**` line
+- Wrote the plan's edits to `planning/backlog.md` (the parked draft, plus #636 on that line); coverage: all 28
+  frozen issues placed, #633 exempt
+- Step 6: two umbrella drafts, public scan clean on the file and both. Step 7: filed #637 (move 43) and #638
+  (move 44), numbers written in; tick check clean on a copy; lanes: 43 and 44 `FREE` with 15, 17, 25, 42 and
+  each other; models in the rubric; no closures
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
