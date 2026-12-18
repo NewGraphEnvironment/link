@@ -77,3 +77,15 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-18
+
+- Completed: members_check `FREE #626`; tests ran on fresh 0.60.1 from a library of its own. Baseline
+  on unchanged main: 8191 passed, 1 error (`test-pretest.R`, "pretest_check.R clears a run only on a
+  passing record…"), 10 skipped; 5 `indentation_linter` lints. Added two tests (a group's codes in any
+  case; an upper-case table column under the default groups), failing on the unchanged function (6 and
+  2 expectations). Fix in `R/lnk_presence.R` (`tolower(species_cols) %in% tolower(groups[[grp]])`),
+  roxygen `groups` paragraph, `man/lnk_presence.Rd`, dictionary line refs 161/162 -> 164/165 and the
+  rendered README. After: 8201 passed, 0 failed, 0 errors, 11 skipped (the baseline's one error did not
+  recur and a skip was added; not traced), the same 5 lints at shifted lines.
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`.

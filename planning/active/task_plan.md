@@ -45,35 +45,35 @@ No plan gate in this pane: these are drafted, for the coordinator's plan gate.
 
 ## Phase 1: Batch 57, upper-case codes in `lnk_presence(groups =)` (#626)
 
-- [ ] Before building: `source ~/Projects/repo/soul/skills/_shared/soul_shared.sh && T=$(soul_published_tree ~/Projects/repo/soul) && bash "$T/skills/_shared/members_check.sh" origin 637 637-backlog-move-43-upper-case-codes-in-lnk --batch 57`.
+- [x] Before building: `source ~/Projects/repo/soul/skills/_shared/soul_shared.sh && T=$(soul_published_tree ~/Projects/repo/soul) && bash "$T/skills/_shared/members_check.sh" origin 637 637-backlog-move-43-upper-case-codes-in-lnk --batch 57`.
       On a non-zero exit, or any line but `FREE`, build nothing: write the line under
       `## Open decisions` and stop.
-- [ ] R library: `load_all()` refuses a `fresh` below the `DESCRIPTION` floor. Where the installed one
+- [x] R library: `load_all()` refuses a `fresh` below the `DESCRIPTION` floor. Where the installed one
       is below it, install the `Remotes:` pin (v0.60.1) alone into a library of its own and run with
       `R_LIBS`; the shared library is left as it is. Record the `fresh` version the tests ran on, not
       a path.
-- [ ] Baselines, while the tracked files still equal `origin/main`, kept outside the repo (never
+- [x] Baselines, while the tracked files still equal `origin/main`, kept outside the repo (never
       stash or check out to get them later): `devtools::test()` run as
       `R_ENVIRON_USER=/dev/null PGHOST=localhost PGPORT=1 PGDATABASE=none PGUSER=none PGPASSWORD=none`,
       and `lintr::lint()` on `R/lnk_presence.R` and `tests/testthat/test-lnk_presence.R` run in the
       repo (it tracks no `.lintr`, so the default linters apply; compare, do not clear). Live tests use a local fwapg on `localhost:5432` where one is up,
       whatever those variables say (`tests/testthat/setup.R` tries it first) and create schemas
       there; the variables only stop the fallback reaching a database the environment names.
-- [ ] Add failing tests to `tests/testthat/test-lnk_presence.R`, on the `ADMS` or `TEST_CH` mock rows,
+- [x] Add failing tests to `tests/testthat/test-lnk_presence.R`, on the `ADMS` or `TEST_CH` mock rows,
       where promotion changes the answer (not `ELKR`): upper-case and mixed-case members give the same
       `present` and `absent` as lower-case ones; an upper-case table column is promoted by the default
       groups, spelled as the table spells it. Run them on the unchanged function and see both fail.
-- [ ] `R/lnk_presence.R`: match members to columns by
+- [x] `R/lnk_presence.R`: match members to columns by
       `tolower(species_cols) %in% tolower(groups[[grp_name]])` as a logical index, in place of
       `intersect()` and its `next`.
-- [ ] Roxygen `groups` bullet: a group's codes and the table's columns are matched whatever their
+- [x] Roxygen `groups` bullet: a group's codes and the table's columns are matched whatever their
       case, so an upper-case group promotes and raises nothing. `devtools::document()`; stage only
       `man/lnk_presence.Rd`, and report any other file it rewrites.
-- [ ] `inst/extdata/configs/dictionary_presence_groups.csv`: move its two `consumed_by` line numbers
+- [x] `inst/extdata/configs/dictionary_presence_groups.csv`: move its two `consumed_by` line numbers
       (`R/lnk_presence.R:161`, `:162`) to the lines that name `group_code` and `species_code` after
       the edit, if those lines moved. Rebuild `inst/extdata/configs/README.md` with
       `Rscript data-raw/dictionary_readme_build.R`.
-- [ ] `devtools::test()` and the two `lintr::lint()` calls again, the same way; read any new failure
+- [x] `devtools::test()` and the two `lintr::lint()` calls again, the same way; read any new failure
       or lint against the baselines.
 - [ ] `/code-check`, then commit.
 
