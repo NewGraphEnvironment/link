@@ -89,3 +89,7 @@ mandate; the merge stays with me.
   rendered README. After: 8201 passed, 0 failed, 0 errors, 11 skipped (the baseline's one error did not
   recur and a skip was added; not traced), the same 5 lints at shifted lines.
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`.
+- `/code-check branch`: 3 rounds, all Clean, no defect inside a fix (round 1 read the diff only; rounds 2
+  and 3 probed: 984 present/absent comparisons per shipped bundle equal to main's, both new tests fail on
+  main's function; one non-regression noted: a table holding both `ch` and `CH` now promotes both).
+  Verdict file written at 85bc4b40.

@@ -75,7 +75,7 @@ No plan gate in this pane: these are drafted, for the coordinator's plan gate.
       `Rscript data-raw/dictionary_readme_build.R`.
 - [x] `devtools::test()` and the two `lintr::lint()` calls again, the same way; read any new failure
       or lint against the baselines.
-- [ ] `/code-check`, then commit.
+- [x] `/code-check`, then commit.
 
 ## Owed at the end (reported, done after merge)
 
@@ -84,9 +84,9 @@ No plan gate in this pane: these are drafted, for the coordinator's plan gate.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Proof: the two new tests fail on the unchanged function and pass after it; `test-dictionaries.R`
