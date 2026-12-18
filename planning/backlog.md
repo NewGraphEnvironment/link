@@ -257,7 +257,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 41 | #622 | 55: upper-case species codes in `lnk_presence()` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/629 | M | — | sonnet |
 | - [ ] 42 | #627 | 56: `research/upstream_input_provenance.md` re-read against the code (1 issue) | open | N | — | sonnet |
 | - [x] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/634 | L | 29, 37, 38, 39 | opus |
-| - [ ] 43 | #637 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | open | O | — | sonnet |
+| - [x] 43 | #637 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/642 | O | — | sonnet |
 | - [ ] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | — | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -1184,7 +1184,7 @@ to (g) are each corrected and the research check reads the file `OK`. No open mo
 
 ### 57. Upper-case codes in `lnk_presence(groups =)`
 
-- [ ] Carried by move 43, #637
+- [x] Carried by move 43, #637 (merged in https://github.com/NewGraphEnvironment/link/pull/642)
 
 **Touches:** `R/lnk_presence.R`, `tests/testthat/test-lnk_presence.R`, `man/lnk_presence.Rd`, `inst/extdata/configs/dictionary_presence_groups.csv`, `inst/extdata/configs/README.md`
 
