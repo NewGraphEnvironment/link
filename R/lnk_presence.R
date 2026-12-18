@@ -33,6 +33,10 @@
 #'   A species in a group is reported present iff **any** group member
 #'   is present in the AOI row. Pass `list()` to disable expansion.
 #'
+#'   A group's codes and the presence table's columns are matched whatever
+#'   their case, so `list(salmon = c("CH", "CM"))` promotes as
+#'   `c("ch", "cm")` does and raises nothing.
+#'
 #'   The pipeline passes the bundle's groups, the rows of its
 #'   `presence_groups.csv` (`group_code`, `species_code`), so they are
 #'   bundle data under `config_hash`; a bundle that declares none gets this
@@ -112,10 +116,9 @@ lnk_presence <- function(
   names(raw_present) <- species_cols
 
   for (grp_name in names(groups)) {
-    grp_in_cols <- intersect(groups[[grp_name]], species_cols)
-    if (length(grp_in_cols) == 0L) next
-    if (any(raw_present[grp_in_cols])) {
-      raw_present[grp_in_cols] <- TRUE
+    in_grp <- tolower(species_cols) %in% tolower(groups[[grp_name]])
+    if (any(raw_present[in_grp])) {
+      raw_present[in_grp] <- TRUE
     }
   }
 
