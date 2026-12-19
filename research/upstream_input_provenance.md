@@ -31,8 +31,9 @@ upstream does not hold. Of 11 commits found recorded as `fwapg_sha` under
 checkout that made it. The study-area launch checks that the checkout is clean,
 not that its commit was pushed.
 
-Recording what a load fetched needs no commit on either fork: link#270 does it
-from link's side.
+Recording what a load fetched needs no commit on either fork. link does it from
+its own side: `data-raw/snapshot_bcfp.sh` for the observations (link#265), and
+`data-raw/fwapg_load_capture.sh` for fwapg (link#270).
 
 ## The FWA object store is versioned, and asymmetrically readable
 
@@ -219,9 +220,11 @@ pin is not by construction the views' build.
 stream network, and `lnk_barrier_overrides()` counts those upstream of each
 barrier to decide which barriers are skipped. Different matching → different
 barriers → different access. No link run runs that code: it reads the matched
-result, `bcfishobs/observations.parquet`, so what names a run's observations is
-the object's version id. `study_area_verify.sql` fails a run in which a finished
-group's `log_input` has none.
+result, `bcfishobs/observations.parquet`, so what names a run's upstream
+observations is the object's version id. `study_area_verify.sql` fails a run in
+which a finished group's `log_input` has none. The records a bundle adds beside
+them (`overrides/observations_link.csv`, link#552) are not in that object; they
+are a bundle file, which `config_hash` covers.
 
 ## Related
 
