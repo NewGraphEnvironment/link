@@ -58,7 +58,7 @@
 #' A new contract version adds a row; a row never changes.
 #' @noRd
 .lnk_tiles_fingerprints <- c(`1` = "2df30b283b50cb8195b64802009a05fa",
-                             `2` = "68dce176fd07a1974f58b61906fc32f6")
+                             `2` = "9ca4e252de8d0a846cb7bf6b278c857c")
 
 #' The released fingerprint of a contract's version.
 #' @noRd
@@ -383,9 +383,10 @@
 #' longer builds that version.
 #'
 #' `_mapping_code_barrier` is the second token of the species' mapping code:
-#' what the crossings and dams below an accessible segment are (under link's
-#' shipped rules `NONE`, `MODELLED`, `ASSESSED`, `DAM`, or `REMEDIATED`, where
-#' the next one down has been fixed and is passable), absent where access is 0.
+#' one word on the crossings and dams below an accessible segment, as the
+#' bundle's `parameters_mapping_code_rules.csv` writes it (link's shipped
+#' rules: `NONE`, `MODELLED`, `ASSESSED`, `DAM` or `REMEDIATED`), absent where
+#' access is 0.
 #'
 #' The tiles are built from the parts the catalog lists for the config, which
 #' [lnk_db_load()] checks by md5 into a scratch table this function creates

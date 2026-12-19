@@ -1776,13 +1776,14 @@ moves current objects of 128 KB and up to Standard-IA after 30 days, every
 segment part among them, and a Standard-IA object bills a retrieval fee per
 read.
 
-**What the crossings and dams below are: `mapping_code_barrier` (#630).**
+**The crossings and dams below: `mapping_code_barrier` (#630).**
 Crossings and dams do not change `access`, so a crossing rule (§2a) changes
 nothing in it.
 The export carries the second token of `mapping_code_<sp>` beside it
 (`nullif(split_part(code, ';', 2), '')` from `streams_mapping_code`): `NONE`,
 `MODELLED`, `ASSESSED`, `DAM` or `REMEDIATED` under the shipped token rules
-(§4; `REMEDIATED` is a crossing that has been fixed, not a barrier). It is
+(§4: which applies differs by residence, any but `NONE` can leave another
+barrier unnamed, and `REMEDIATED` is a fixed, passable crossing). It is
 NULL, never `""`, where the species is blocked (the code carries no barrier
 token, though known habitat there still reads `SPAWN` or `REAR`), where the build wrote no mapping codes, and in a part exported before
 the column; `access = 0` tells the first from the others. It was added to v1
