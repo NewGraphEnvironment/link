@@ -17,6 +17,18 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-19) — a crossing-rule scenario, `default_tuned_xing`, and the barrier token in the export and tiles (#638)
+
+**Backlog move 44 (#638) lands batch 58: #630.** `default_tuned_xing` (`extends: default_tuned`, schema `fresh_default_tuned_xing`) makes an assessed PSCIS crossing a barrier at an outlet drop of 0.5 m or more and passable below it; our own assessments, a reviewer's correction (new rule source `status_correction`) and a remediated crossing stand over the drop (owner, plan gate). It resolves to `default_tuned`'s four tokens; no other bundle's token or `config_hash` moves. The export carries `mapping_code_barrier`, the mapping code's second token (crate 0.26.0, now the floor for the export), and `lnk_tiles_build()` writes contract version 2 with `<sp>_mapping_code_barrier`. On BULK and MORR 870 of 1,145 PSCIS barriers leave, none joins, and nothing but the marks and that token moves. Published with `default` and `default_tuned` at `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`. Mechanics: RUNBOOK §2a, §6d, §7. Write-up: `research/barrier_rules.md`. Evidence: `data-raw/logs/crossing_rule_630/`.
+
+**Owed:** batch 59's roll-up table (#631, its own PR, planned in its body); crate 0.26.0 on each host that exports; the pre-run gate before the next provincial run (`R/`, `inst/extdata/` changed); tell the Wedzin Kwa webmap the new keys and column; drop the `zz638_*` schemas, the build worktree and the trial root, on the owner's word.
+
+**Facts not worth re-deriving:**
+- **"A crossing never blocks access" is false; "which crossings count as barriers never changes access" is true:** some user-definite barriers sit at a PSCIS crossing's exact measure.
+- **`REMEDIATED` names a fixed, passable crossing, not a barrier,** and any token but `NONE` names only the next one that counts, so a dam or another crossing can stand further down.
+- **A PSCIS crossing on a side channel is in `crossings` and never in the persisted `barriers`** (`blue_line_key = watershed_key` in `lnk_barriers_unify()`), so a count from a working schema can exceed the persisted one (BULK 1,053 against 1,051).
+- **Publishing over a root that holds version 1 tiles needs `LNK_PUBLISH_REPLACE=1` and deletes them.**
+
 ## Status (2026-12-17) — bcfishpass's misc crossings leave the bundles (#617)
 
 **Backlog move 40 (#617) lands batch 54: #611, by its option 2 (owner, plan gate 2026-12-17, decision 1 b).** `overrides/user_crossings_misc.csv` (42 rows in 14 groups; 26 in 11 in `default_extrabreaks` and `default_rearbreaks`' older copy) is out of the four bundles that declared it, and so out of the five that extend `default`; its rows reached no output. Main against the branch: tokens, specs and every other loaded file equal in all nine bundles, USKE's 129 crossings equal under `default` and `bcfishpass`; only `config_hash` moves, in all nine. link stays short of those crossings against bcfishpass. Mechanics: RUNBOOK §2a. Evidence: `data-raw/logs/crossings_misc_611/`.

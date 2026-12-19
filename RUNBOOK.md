@@ -1885,6 +1885,10 @@ the tiles test fails until an edit moves to a new version.
   prefix is outside the noncurrent-expiry rule for `habitat/`, so deleting it
   means deleting every object version. BULK and MORR: 2.8 min to build,
   20.1 MB, 0.2 min to publish (`data-raw/logs/tiles_trial_566/`).
+  Each trial takes its own prefix: the crossing-rule scenario beside
+  `default` and `default_tuned`, with version 2 tiles, is at
+  `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`
+  (`data-raw/logs/crossing_rule_630/`).
 - **Change tiles: one config against another (#593).**
   `lnk_tiles_diff_build(from, to)` writes one PMTiles file per pair at
   `tiles/diff/v1/<to>~<from>.pmtiles`, layer `habitat_change`, so a map shows

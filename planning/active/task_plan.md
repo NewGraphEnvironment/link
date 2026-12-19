@@ -92,19 +92,19 @@ operator: the province's table holds those two and `REMEDIATED` today.
 
 - [x] Run the same member check for batch 58
 - [x] Check no other session is modelling these 13 groups: builds share `working_<wsg>`, read from each schema's comment and the active sessions
-- [ ] From one clean commit in a build worktree, with logs written outside it, one config at a time (`default`, then `default_tuned`, then the scenario). For each: create its `zz638_*` schema (the note below needs it); run `bash data-raw/study_area_run.sh --focal=BULK,MORR --config=<c> --schema=<s> --statement-timeout=90 --pretest-note="<why>" --preflight-only` and read the groups it adds; then the same without `--preflight-only`. 90 minutes because KISP, KLUM and LSKE hit the 30 minute bound in #593
-- [ ] `default_tuned` only, before its run: `barriers_seed.R --from=default:<s> --to=default_tuned:<s> --groups=<the groups in the first run's <TS>_line_added.tsv> --targets=LSKE,KLUM,KISP,BULK,MORR --root=<new dir>`, after which its pre-flight adds no group. The scenario is not seeded and models all 13
-- [ ] Prove the scenario equals `default_tuned` in segments, access and habitat, and differs only in barrier marks and the second token
-- [ ] Count crossings that changed from the persisted `barriers` rows with `barrier_source = 'PSCIS'`, by `id_barrier`, both directions (`crossings` is not persisted). Expected with corrections kept: 870 leave, 0 join; without: 880 and 2. Explain any other number
-- [ ] Check no measured PSCIS crossing in the 13 groups has a status outside `ASSESSED`, `DESIGN` and `REMEDIATED`, which the rule would silently read as passable
-- [ ] Km per species by token under both configs; write everything to `data-raw/logs/crossing_rule_630/` and `research/barrier_rules.md`
+- [x] From one clean commit in a build worktree, with logs written outside it, one config at a time (`default`, then `default_tuned`, then the scenario). For each: create its `zz638_*` schema (the note below needs it); run `bash data-raw/study_area_run.sh --focal=BULK,MORR --config=<c> --schema=<s> --statement-timeout=90 --pretest-note="<why>" --preflight-only` and read the groups it adds; then the same without `--preflight-only`. 90 minutes because KISP, KLUM and LSKE hit the 30 minute bound in #593
+- [x] `default_tuned` only, before its run: `barriers_seed.R --from=default:<s> --to=default_tuned:<s> --groups=<the groups in the first run's <TS>_line_added.tsv> --targets=LSKE,KLUM,KISP,BULK,MORR --root=<new dir>`, after which its pre-flight adds no group. The scenario is not seeded and models all 13
+- [x] Prove the scenario equals `default_tuned` in segments, access and habitat, and differs only in barrier marks and the second token
+- [x] Count crossings that changed from the persisted `barriers` rows with `barrier_source = 'PSCIS'`, by `id_barrier`, both directions (`crossings` is not persisted). Expected with corrections kept: 870 leave, 0 join; without: 880 and 2. Explain any other number
+- [x] Check no measured PSCIS crossing in the 13 groups has a status outside `ASSESSED`, `DESIGN` and `REMEDIATED`, which the rule would silently read as passable
+- [x] Km per species by token under both configs; write everything to `data-raw/logs/crossing_rule_630/` and `research/barrier_rules.md`
 
 ## Phase 4: trial publish and read-back (batch 58)
 
-- [ ] Run the same member check for batch 58
-- [ ] Export one new root with all three configs and build their v2 tiles
-- [ ] Read each tiles file at z14 against its rows: #593's `check.R` extended to compare text and to read an absent property as NULL; 0 differences; every segment with access 1 or 2 carries a token
-- [ ] Publish only on the owner's yes (decision 7), then compare downloaded md5s with the manifest
+- [x] Run the same member check for batch 58
+- [x] Export one new root with all three configs and build their v2 tiles
+- [x] Read each tiles file at z14 against its rows: #593's `check.R` extended to compare text and to read an absent property as NULL; 0 differences; every segment with access 1 or 2 carries a token
+- [x] Publish only on the owner's yes (decision 7), then compare downloaded md5s with the manifest
 
 ## Phase 5: the roll-up table (batch 59, #631): its own PR (decision 11)
 

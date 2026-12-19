@@ -1,0 +1,7 @@
+"config","wsg","run_id","run_uid","config_hash","thresholds_logged","discharge_fill","discharge_source","model","link_dirty","recomputes"
+"default","BULK","m4-20261219T200545.310-7cd38d","20261219_194124-448f1a86","sha256:b10fcf19c36f98b3d0e1628fa4174d206344ac1173009f4db97a014904cb29ec",TRUE,FALSE,"fwapg","cw",FALSE,1
+"default","MORR","m4-20261219T201404.497-fdfc45","20261219_194124-448f1a86","sha256:b10fcf19c36f98b3d0e1628fa4174d206344ac1173009f4db97a014904cb29ec",TRUE,FALSE,"fwapg","cw",FALSE,1
+"default_tuned","BULK","m4-20261219T230507.857-5fbf7f","20261219_223647-096d7f12","sha256:b8a70079b2fd59c80bb02d410dd06c4457ef2fec7c4d910eb2c9ed8a336a00ca",TRUE,TRUE,"wet","mad",FALSE,1
+"default_tuned","MORR","m4-20261219T231332.712-939fa6","20261219_223647-096d7f12","sha256:b8a70079b2fd59c80bb02d410dd06c4457ef2fec7c4d910eb2c9ed8a336a00ca",TRUE,TRUE,"wet","mad",FALSE,1
+"default_tuned_xing","BULK","m4-20261219T212412.679-9b6afc","20261219_205454-1d693165","sha256:55b69d4b8a997746f57fad78e82c5ae86128b4cbac3f4e533913042064d5153f",TRUE,TRUE,"wet","mad",FALSE,1
+"default_tuned_xing","MORR","m4-20261219T213207.032-cce57c","20261219_205454-1d693165","sha256:55b69d4b8a997746f57fad78e82c5ae86128b4cbac3f4e533913042064d5153f",TRUE,TRUE,"wet","mad",FALSE,1

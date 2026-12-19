@@ -117,3 +117,12 @@ mandate; the merge stays with me.
 - The builds run at `62271aba`. Nothing under `R/` that a build reads, and nothing in the scenario bundle, has changed since; if either does, the scenario is rebuilt.
 - Next, in order: seed `default_tuned`'s eight line-rule groups from `default`'s build and build it; run `measure.R`; commit the run logs' evidence; write the measured change into `research/barrier_rules.md`; then Phase 4's export, `check_tiles.R` and publish.
 - `default` built: 13 of 13 groups, 73.2 min (run `20261219_194124-448f1a86`); the scenario follows, then `default_tuned`. Findings from the review are in `findings.md`.
+- All three builds finished clean at `62271aba`: `default` 73.2 min, the scenario 98.9, `default_tuned` 43.8 with eight groups seeded. `measure.R` passes: 870 PSCIS barriers leave on BULK and MORR and none joins, as planned; segments, access and habitat equal.
+
+## Phase 4, 2026-12-19
+
+- Member check for batch 58: `FREE #630`. Exported the three configs at `6921a152`, built their version 2 tiles, and read them back at z14: 0 cells differ.
+- Published to `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1` (decision 7); 169 of 169 downloaded files equal the manifest's md5.
+- Evidence in `data-raw/logs/crossing_rule_630/` (its README), the finding in `research/barrier_rules.md`, the status block in `CLAUDE.md`.
+- Phase 5 builds nothing here (decision 11): #631 stays open with its plan.
+- Next: full test suite, `/code-check branch` round 3, the enumeration and verdict, archive, PR.
