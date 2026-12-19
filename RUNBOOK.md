@@ -1505,7 +1505,7 @@ s3://fresh-bc/habitat/fwa/v1/            (private until opened; read with creden
   barriers/config=<config>/part-<WSG>.parquet           one group's persisted barriers (#465)
   barrier_overrides/config=<config>/part-<WSG>.parquet  one group's persisted overrides
   dependencies/rule=line.parquet                        which groups each group's walk reads
-  tiles/v1/config=<config>.pmtiles                      one config's map tiles (#335)
+  tiles/v2/config=<config>.pmtiles                      one config's map tiles (#335, #630)
 ```
 
 **The key is FWA position, `(blue_line_key, downstream_route_measure,
@@ -1691,8 +1691,9 @@ check (§8c) matches dams to streams. The round trip is proved on one host
 is not yet tested.
 
 **The column contract lives in crate (#333)** as `nge/habitat/fwa/v1/segment`
-(`inst/extdata/schemas/nge/habitat/fwa/v1/segment.yaml`, crate 0.19.0 on).
-link reads it from the installed crate (asking for 0.19.0 when the export or
+(`inst/extdata/schemas/nge/habitat/fwa/v1/segment.yaml`, with
+`mapping_code_barrier` from crate 0.26.0 on).
+link reads it from the installed crate (asking for 0.26.0 when the export or
 a reader runs, not through its `Imports:` floor, so modelling on a host with
 an older crate is not stopped) and keeps its own type check
 (`.lnk_export_conform()`); the manifest's `datasets[].schema` cites crate's
@@ -1775,20 +1776,40 @@ moves current objects of 128 KB and up to Standard-IA after 30 days, every
 segment part among them, and a Standard-IA object bills a retrieval fee per
 read.
 
+**What the crossings and dams below are: `mapping_code_barrier` (#630).**
+Crossings and dams do not change `access`, so a crossing rule (§2a) changes
+nothing in it.
+The export carries the second token of `mapping_code_<sp>` beside it
+(`nullif(split_part(code, ';', 2), '')` from `streams_mapping_code`): `NONE`,
+`MODELLED`, `ASSESSED`, `DAM` or `REMEDIATED` under the shipped token rules
+(§4; `REMEDIATED` is a crossing that has been fixed, not a barrier). It is
+NULL, never `""`, where the species is blocked (the code carries no barrier
+token, though known habitat there still reads `SPAWN` or `REAR`), where the build wrote no mapping codes, and in a part exported before
+the column; `access = 0` tells the first from the others. It was added to v1
+as `access` was (#423), so an older part loads with it NULL, and a root holds
+one set of columns: every config in it is exported again before the next
+province PUBLISH.
+
 **The tiles (#335).** `lnk_tiles_build()` writes one PMTiles file per config
-at `tiles/v1/config=<config>.pmtiles`, for a map to read by HTTP range
+at `tiles/v2/config=<config>.pmtiles`, for a map to read by HTTP range
 requests (the whole-Wedzin Kwa webmap in the infrastructure repository draws
 them; link ships no viewer). One layer, `habitat`, one feature per segment:
-its line, and per species the config models `<sp>_access`, `_spawning`,
-`_rearing`, `_lake_rearing`, `_wetland_rearing` (0 or 1; access 0, 1 or 2)
+its line, and per species the config models `<sp>_access`,
+`_mapping_code_barrier`, `_spawning`, `_rearing`, `_lake_rearing`,
+`_wetland_rearing` (flags 0 or 1; access 0, 1 or 2; the barrier token text)
 beside `blue_line_key`, both measures, `watershed_group_code`,
 `stream_order` and `edge_type`, so a click finds the segment's rows in the
 parquet. A species not modelled in a group has no value there (absent, read
-as null), never 0; `access` has none in a tree exported before #423, which
-the root published 2026-11-14 is. The contract is link's,
-`inst/extdata/tiles_habitat_v1.yaml` (columns, the zoom each stream order
-first appears at, 5 to 14); a change to it is a new version and a new key,
-`tiles/v2/`, never new contents at `v1`'s. What a key holds is defined by
+as null), never 0; the token has none where access is 0. The contract is
+link's, `inst/extdata/tiles_habitat_v2.yaml` (columns, the zoom each stream
+order first appears at, 5 to 14); a change to it is a new version and a new
+key, `tiles/v3/`, never new contents at `v2`'s. link builds one version at a
+time: v1 (`tiles_habitat_v1.yaml`, v2 without the token; owner, 2026-12-19)
+stays readable where it was published and is no longer built, so a map on v1
+moves to the v2 key to get newer data. The builder refuses parts with no
+access code, or with no token on an accessible segment
+(`.lnk_tiles_barrier_check()`), because the loader fills a column an older
+tree lacks with NULL and the tiles would silently lack it. What a key holds is defined by
 the YAML and the code together, so its identity is a fingerprint
 (`.lnk_tiles_fingerprint()`): the md5 of the YAML, the feature SQL the
 builder generates and tippecanoe's arguments. Each released version's value
@@ -1835,7 +1856,8 @@ the tiles test fails until an edit moves to a new version.
   are still the config's parts, and tiles at this version's key were built
   under this link's contract fingerprint. PUBLISH refuses a root that would
   drop a live tiles key (`.lnk_manifest_tiles_lost()`, by key, so a
-  `tiles/v2/` file does not stand in for the `v1` a map reads) or fill a
+  `tiles/v2/` file does not stand in for the `tiles/v1/` a map reads: the
+  first PUBLISH of v2 over a root with v1 tiles needs `LNK_PUBLISH_REPLACE=1`) or fill a
   published key under another fingerprint (`.lnk_manifest_tiles_redefined()`),
   both past `LNK_PUBLISH_REPLACE=1`, which also lifts the other regression
   checks and lets the stale delete remove the old key; and, past

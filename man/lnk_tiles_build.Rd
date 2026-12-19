@@ -53,9 +53,9 @@ longer builds that version.
 }
 \details{
 \verb{_mapping_code_barrier} is the second token of the species' mapping code:
-the human-made barrier below an accessible segment (\code{NONE}, \code{MODELLED},
-\code{ASSESSED}, \code{DAM} or \code{REMEDIATED} under link's shipped rules), absent where
-a natural barrier blocks the segment.
+what the crossings and dams below an accessible segment are (under link's
+shipped rules \code{NONE}, \code{MODELLED}, \code{ASSESSED}, \code{DAM}, or \code{REMEDIATED}, where
+the next one down has been fixed and is passable), absent where access is 0.
 
 The tiles are built from the parts the catalog lists for the config, which
 \code{\link[=lnk_db_load]{lnk_db_load()}} checks by md5 into a scratch table this function creates

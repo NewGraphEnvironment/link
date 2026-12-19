@@ -146,8 +146,8 @@
 #' thresholds the run logged at its `config_hash`, so they agree with the
 #' flags; where the run logged none (builds before #282), they are NA.
 #' `mapping_code_barrier` is the second token of the persisted
-#' `mapping_code_<sp>`, NULL (never `""`) where the code is empty or the build
-#' wrote none (link#630).
+#' `mapping_code_<sp>`, NULL (never `""`) where the code carries none (access
+#' is 0) or the build wrote no codes (link#630).
 #'
 #' @param conn DBI connection.
 #' @param schema Persist schema.

@@ -8,9 +8,10 @@
 # (bt_access, ch_rearing, ...). A species not modelled in a segment's group
 # has no value there (absent, read as null), never 0. Flags are 0 or 1;
 # access is 0, 1 or 2.
-# mapping_code_barrier is text: the human-made barrier below an accessible
-# segment, the mapping code's second token (NONE, MODELLED, ASSESSED, DAM or
-# REMEDIATED under link's shipped rules). It is absent where access is 0, so
+# mapping_code_barrier is text, the mapping code's second token: what the
+# crossings and dams below an accessible segment are (under link's shipped
+# rules NONE, MODELLED, ASSESSED, DAM, or REMEDIATED, where the next one down
+# has been fixed and is passable). It is absent where access is 0, so
 # read access to tell a blocked segment from a species not modelled there. The
 # builder refuses parts that hold no token on an accessible segment, so a file
 # at a v2 key never lacks it.

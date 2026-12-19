@@ -27,7 +27,7 @@ The rules hold no order: each `is_null` row says which sources must be silent fo
 
 ## What changes against `default_tuned`
 
-A human-made barrier never blocks access in link, so segments, access, spawning and rearing are `default_tuned`'s, and the bundle resolves to the same four output tokens (`cut-full-top-5 acc-v10 grad-seg q-wet-fill`); `<schema>.log.config_name` and `config_hash` tell the builds apart. What moves is the barrier marked below a segment (`has_barriers_*`, the mapping code's second token) and the per-crossing totals. The measured change on BULK and MORR is in [`research/barrier_rules.md`](../../../../research/barrier_rules.md).
+A crossing or dam in link's crossings never blocks access, so segments, access, spawning and rearing are `default_tuned`'s, and the bundle resolves to the same four output tokens (`cut-full-top-5 acc-v10 grad-seg q-wet-fill`); `<schema>.log.config_name` and `config_hash` tell the builds apart. What moves is the barrier marked below a segment (`has_barriers_*`, the mapping code's second token) and the per-crossing totals. The measured change on BULK and MORR is in [`research/barrier_rules.md`](../../../../research/barrier_rules.md).
 
 ## Running it
 

@@ -99,3 +99,11 @@ mandate; the merge stays with me.
 - Proof: tokens and `config_hash` of the nine existing bundles equal main's; `barrier_rule_id` under `default` and `default_tuned` equal under main's code and this branch's on real BULK and MORR crossings (14,366 rows; #480's working tables). Each of the 14 rule rows dropped, and 3 values changed, turns a test red.
 - On that copy the scenario takes 871 PSCIS crossings out of the barrier set (792 BULK, 79 MORR) and adds none; the plan expected 870, counted from persisted `barriers`. Phase 3 explains the one.
 - Next: Phase 2, crate's release first.
+
+## Phase 2, 2026-12-19
+
+- Code `a4c93132`; docs and wording follow it. Written against a development copy of crate, so the gate box stays open: crate PR NewGraphEnvironment/crate#97 adds the column, and the export box is ticked once link runs on its release.
+- crate review round 1 found three wrong sentences, fixed in both repos: the mapping code is not empty where access is 0 (known habitat still reads `SPAWN` or `REAR`); `REMEDIATED` is a fixed, passable crossing, not a barrier; and user-definite barriers, some of them human-made, do block access, so only crossings and dams are said not to.
+- The v2 contract's comment changed with them, so its fingerprint was pinned again before any tiles were built on it.
+- Phase 3 builds run from a detached worktree at this branch's commit, one config at a time, after a reload of the primitives the pre-flight refused as stale.
+- Next: crate's rounds 2 and 3, merge and release; then the seed, the `default_tuned` build and the measures.

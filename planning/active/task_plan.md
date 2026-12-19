@@ -80,13 +80,13 @@ operator: the province's table holds those two and `REMEDIATED` today.
 
 ## Phase 2: the barrier token in the export and tiles (batch 58)
 
-- [ ] Run the same member check for batch 58
+- [x] Run the same member check for batch 58
 - [ ] **Gate on everything after this line:** in the crate package, add the optional column to the segment contract in its own PR; merge and release it on the owner's word (decision 5); install the release into the scratch library, not the shared one
 - [ ] `R/lnk_scenario_export.R`: write the column; raise the crate version check, its message and RUNBOOK §6d to the new release; older parts still load, with NULL
-- [ ] Add `tiles_habitat_v2.yaml`, point the contract path at it, and pin its fingerprint; test v1's fingerprint by its file path, beside v2's. v1's file and literal, and the change tiles' fingerprint, do not move
-- [ ] The v2 builder's refusal of parts with no token, with a test
-- [ ] `data-raw/pretest_inputs.csv`: a row for `tiles_habitat_v2.yaml` (a test requires one for every file under `inst/extdata/`)
-- [ ] Update `lnk_tiles_build()` docs, RUNBOOK §2a and §6d, and the export, tiles, tiles diff and publish tests
+- [x] Add `tiles_habitat_v2.yaml`, point the contract path at it, and pin its fingerprint; test v1's fingerprint by its file path, beside v2's. v1's file and literal, and the change tiles' fingerprint, do not move
+- [x] The v2 builder's refusal of parts with no token, with a test
+- [x] `data-raw/pretest_inputs.csv`: a row for `tiles_habitat_v2.yaml` (a test requires one for every file under `inst/extdata/`)
+- [x] Update `lnk_tiles_build()` docs, RUNBOOK §2a and §6d, and the export, tiles, tiles diff and publish tests
 
 ## Phase 3: build and measure BULK and MORR (batch 58)
 
