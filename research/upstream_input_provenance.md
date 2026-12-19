@@ -80,14 +80,15 @@ into `log_input.artifact_*`.
   versions across range requests. When the HEAD fails or returns no version
   id, the load is unpinned and the row's notes say so.
 - **The store's vintages, 2026-12-19.**
-  - The FWA parquets and all 246 per-group stream-network objects are dated
-    2026-04-16.
+  - The lakes, wetlands, rivers and obstructions parquets and all 246
+    per-group stream-network objects are dated 2026-04-16.
   - `channel_width` / `discharge` `.csv.gz`: 2026-01-16.
   - `bcfishobs/observations.parquet`: 2026-12-15 (2026-09-22 when read on
     2026-10-13).
   - `modelled_stream_crossings.gpkg.zip`: 2026-12-15 (2026-10-06 then).
 
-  All 252 FWA objects answered a HEAD with a version id.
+  The 252 FWA objects link records (the first two bullets) all
+  answered a HEAD with a version id.
 - **A probe is weaker than it looks.** A HEAD after the fact says what is
   current *now*. `lnk_artifact_probe()` keeps an earlier probe that named
   another version while the row count is unchanged, so a store that moved on
@@ -113,9 +114,10 @@ into `log_input.artifact_*`.
 PSCIS loads from the BC Data Catalogue (`bcdata bc2pg`, or the WFS read
 directly when its attempts are spent) and CABD from the CABD API. Neither
 service returned an `ETag`, `Last-Modified` or version header. The catalogue
-does carry dates, but on each read all four PSCIS records and their resources
-carried one shared stamp (2026-10-13T03:23:22, then 2026-12-18T03:22:12), so a
-catalogue date cannot tell two loads apart. `bcdata.log` holds
+does carry dates, but on each read all four PSCIS records showed one shared
+`record_last_modified` date and their resources one shared `last_modified`
+stamp (2026-10-13T03:23:22, then 2026-12-18T03:22:12), so a catalogue date
+cannot tell two loads apart. `bcdata.log` holds
 `latest_download` for a table `bcdata bc2pg` loaded, which says when, not what.
 CABD has none there, and a WFS fallback writes none, so an older date can
 remain.
@@ -181,7 +183,7 @@ restatements, which is why agreeing copies are not corroboration.
   exists anywhere in fwapg (repo-wide grep, zero hits), the real table is
   **`fwa_obstructions_sp`**, it *is* downloaded (`load.sh:20`), and it holds
   **32,541 rows** in our database. So the 39 NULL `log_input` rows were honest
-  about a question asked wrongly. Fixed in link#271 / v0.50.0.
+  about a question asked wrongly. Fixed in link#271, first released in v0.51.0.
 
 ## What pins each input today
 
