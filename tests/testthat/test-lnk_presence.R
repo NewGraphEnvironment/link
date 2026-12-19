@@ -92,6 +92,30 @@ test_that("is_present folds a table's own upper-case column too (#615)", {
   expect_identical(pres$absent, "ch")
 })
 
+test_that("a group's codes promote whatever their case (#626)", {
+  lower <- lnk_presence(mock_presence(), "TEST_CH",
+                        groups = list(salmon = c("ch", "cm")))
+  expect_true(lower$is_present("cm"))
+  for (g in list(c("CH", "CM"), c("Ch", "cM"), c("CH", "cm"))) {
+    pres <- lnk_presence(mock_presence(), "TEST_CH",
+                         groups = list(salmon = g))
+    expect_identical(pres$present, lower$present, info = paste(g, collapse = " "))
+    expect_identical(pres$absent, lower$absent, info = paste(g, collapse = " "))
+  }
+  # promotion needs a present member: an upper-case group on a blank row adds none
+  blank <- lnk_presence(mock_presence(), "ELKR",
+                        groups = list(salmon = c("CH", "CM")))
+  expect_false(blank$is_present("cm"))
+})
+
+test_that("an upper-case table column is promoted by the default groups (#626)", {
+  tbl <- data.frame(watershed_group_code = "UP", CH = "t", cm = "", ct = "")
+  pres <- lnk_presence(tbl, "UP")
+  # present / absent keep the table's spelling
+  expect_setequal(pres$present, c("CH", "cm"))
+  expect_identical(pres$absent, "ct")
+})
+
 test_that("is_present keeps its answers for empty and missing codes", {
   pres <- lnk_presence(mock_presence(), "ADMS")
   expect_identical(pres$is_present(character(0)), logical(0))

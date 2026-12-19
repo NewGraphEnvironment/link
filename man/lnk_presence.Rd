@@ -32,6 +32,10 @@ group-presence semantics. Default mirrors bcfp:
 A species in a group is reported present iff \strong{any} group member
 is present in the AOI row. Pass \code{list()} to disable expansion.
 
+A group's codes and the presence table's columns are matched whatever
+their case, so \code{list(salmon = c("CH", "CM"))} promotes as
+\code{c("ch", "cm")} does and raises nothing.
+
 The pipeline passes the bundle's groups, the rows of its
 \code{presence_groups.csv} (\code{group_code}, \code{species_code}), so they are
 bundle data under \code{config_hash}; a bundle that declares none gets this
