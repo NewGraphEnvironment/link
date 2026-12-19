@@ -49,7 +49,9 @@ schema after a failure (\code{data-raw/wsg_run_one.R} does).}
 assembly} (phase 13) — when \code{TRUE}, \code{\link[=lnk_mapping_code]{lnk_mapping_code()}} runs and
 \verb{<persist_schema>.streams_mapping_code} is produced for the WSG,
 consumed downstream by \code{data-raw/build_species_views.R --bcfp} (QGIS
-bcfp-shape symbology). Default \code{FALSE}. \strong{\code{streams_access} is built
+bcfp-shape symbology). Default \code{FALSE}, which leaves the group with no
+codes: an earlier build's are deleted with its segments (link#630), until a
+recompute or a build with \code{TRUE} writes them. \strong{\code{streams_access} is built
 and persisted regardless of this flag} (phase 10a, link#218) —
 access is foundational, not mapping_code-specific. Methodology shift
 from pre-#187 compare_wsg: access uses link's own per-species
@@ -152,7 +154,9 @@ of \code{mapping_code}. See link#187, #196.
 habitat + barriers + streams_access into \verb{<persist_schema>}
 (idempotent DELETE-WHERE-WSG + INSERT). The group's rows in the habitat
 tables of species not classified here (paused, or no longer present)
-are then deleted, so no earlier build's habitat outlives its segments.
+are then deleted, so no earlier build's habitat outlives its segments,
+and so are its \code{streams_mapping_code} rows, which phase 13 writes anew
+(link#630).
 \item \code{\link[=lnk_habitat_gate]{lnk_habitat_gate()}} — settle the persisted habitat flags on
 \code{streams_access}: where \verb{access_<sp>} is 0, \code{accessible}, \code{spawning},
 \code{rearing}, \code{lake_rearing} and \code{wetland_rearing} go FALSE (link#349).

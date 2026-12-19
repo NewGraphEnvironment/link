@@ -62,7 +62,9 @@
 #'     habitat + barriers + streams_access into `<persist_schema>`
 #'     (idempotent DELETE-WHERE-WSG + INSERT). The group's rows in the habitat
 #'     tables of species not classified here (paused, or no longer present)
-#'     are then deleted, so no earlier build's habitat outlives its segments.
+#'     are then deleted, so no earlier build's habitat outlives its segments,
+#'     and so are its `streams_mapping_code` rows, which phase 13 writes anew
+#'     (link#630).
 #' 12. [lnk_habitat_gate()] — settle the persisted habitat flags on
 #'     `streams_access`: where `access_<sp>` is 0, `accessible`, `spawning`,
 #'     `rearing`, `lake_rearing` and `wetland_rearing` go FALSE (link#349).
@@ -91,7 +93,9 @@
 #'   assembly** (phase 13) — when `TRUE`, [lnk_mapping_code()] runs and
 #'   `<persist_schema>.streams_mapping_code` is produced for the WSG,
 #'   consumed downstream by `data-raw/build_species_views.R --bcfp` (QGIS
-#'   bcfp-shape symbology). Default `FALSE`. **`streams_access` is built
+#'   bcfp-shape symbology). Default `FALSE`, which leaves the group with no
+#'   codes: an earlier build's are deleted with its segments (link#630), until a
+#'   recompute or a build with `TRUE` writes them. **`streams_access` is built
 #'   and persisted regardless of this flag** (phase 10a, link#218) —
 #'   access is foundational, not mapping_code-specific. Methodology shift
 #'   from pre-#187 compare_wsg: access uses link's own per-species

@@ -1,4 +1,4 @@
-# tokens, config_hash and (given a DB) barrier_rule_id digest per bundle, from a source tree
+# tokens and config_hash per bundle, from a source tree
 a <- commandArgs(TRUE); tree <- a[1]; out <- a[2]
 suppressMessages(pkgload::load_all(tree, quiet = TRUE))
 root <- system.file("extdata", "configs", package = "link")

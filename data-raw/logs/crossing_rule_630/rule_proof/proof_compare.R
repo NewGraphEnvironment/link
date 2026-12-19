@@ -8,6 +8,7 @@ m <- utils::read.csv(a[1], na.strings = "NA")
 b <- utils::read.csv(a[2], na.strings = "NA")
 key <- c("wsg", "bundle", "source", "id")
 x <- merge(m, b, by = key, all = TRUE, suffixes = c("_main", "_branch"))
+stopifnot(all(c("default", "default_tuned") %in% m$bundle))
 both <- x$bundle %in% unique(m$bundle)
 for (s in c("main", "branch")) {
   v <- x[[paste0("rule_", s)]]

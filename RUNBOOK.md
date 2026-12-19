@@ -2064,7 +2064,10 @@ What a paused species does, and does not do:
   `streams_habitat_<sp>` table and every near-river pair it did not write this
   time (a paused species, or one no longer marked present), because their
   `id_segment` keys belong to the old segmentation. `study_area_verify.sql`
-  fails a run that leaves such rows for one of its groups.
+  fails a run that leaves such rows for one of its groups. The group's
+  `streams_mapping_code` rows go too (#630): a build with
+  `mapping_code = FALSE` leaves none, until a recompute or a build with codes
+  writes them.
 - **A group where only paused species are present is still modelled**, for its
   segments, barriers, access annotations (dams, PSCIS) and one mapping-code row
   per segment, with no habitat: other groups' recompute reads its barrier rows
