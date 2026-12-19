@@ -79,6 +79,8 @@ for (cf in names(schemas)) {
     }
     acc <- t[[paste0(x, "_access")]]
     tk <- t[[paste0(x, "_mapping_code_barrier")]]
+    # a column no tile carries is a token on no segment, not zero of them
+    if (is.null(tk)) tk <- rep(NA_character_, nrow(t))
     no_token <- no_token + sum(acc %in% c(1L, 2L) & is.na(tk))
     token_blocked <- token_blocked + sum(acc %in% 0L & !is.na(tk))
   }

@@ -47,9 +47,10 @@ per species, \verb{<species>_access}, \verb{_mapping_code_barrier}, \verb{_spawn
 and the zoom a segment first appears at (by stream order) are link's tiles
 contract, \code{inst/extdata/tiles_habitat_v2.yaml}. The file lands at
 \verb{<root>/tiles/v2/config=<config>.pmtiles}, the key a map reads; a change
-to the contract moves to a new version's key. Files built under version 1,
-which held no barrier token, stay where they were published, but link no
-longer builds that version.
+to the contract moves to a new version's key. link no longer builds version
+1, which held no barrier token; publishing a root whose live manifest lists
+a version 1 file needs \code{LNK_PUBLISH_REPLACE=1} and deletes that file, so
+move its readers to the new key first.
 }
 \details{
 \verb{_mapping_code_barrier} is the second token of the species' mapping code:

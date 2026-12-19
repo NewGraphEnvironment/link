@@ -12,9 +12,7 @@
 # the crossings and dams below an accessible segment, as the bundle's
 # parameters_mapping_code_rules.csv writes it (link's shipped rules: NONE,
 # MODELLED, ASSESSED, DAM or REMEDIATED). It is absent where access is 0, so
-# read access to tell a blocked segment from a species not modelled there. The
-# builder refuses parts that hold no token on an accessible segment, so a file
-# at a v2 key never lacks it.
+# read access to tell a blocked segment from a species not modelled there.
 # Ratios, widths, discharge and has_barriers_dnstr stay in the parquet: a
 # feature's blue_line_key and downstream_route_measure find its rows there.
 #

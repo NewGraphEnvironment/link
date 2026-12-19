@@ -32,7 +32,7 @@ test_that("each contract version's fingerprint is pinned: what its key holds doe
   expect_equal(as.integer(.lnk_tiles_contract()$version), 2L)
   expect_identical(.lnk_tiles_fingerprints,
                    c(`1` = "2df30b283b50cb8195b64802009a05fa",
-                     `2` = "9ca4e252de8d0a846cb7bf6b278c857c"))
+                     `2` = "f450abd948fa81d24977e0f7e11e83c0"))
   expect_identical(.lnk_tiles_fingerprint(), .lnk_tiles_fingerprint_pinned())
   # v1 is no longer built, but its file and the SQL shared with it still
   # describe what the published v1 keys hold
@@ -49,7 +49,7 @@ test_that("each contract version's fingerprint is pinned: what its key holds doe
   local_mocked_bindings(.lnk_tippecanoe_args = function(config, input, output,
                                                         contract) "-x")
   expect_false(identical(.lnk_tiles_fingerprint(),
-                         "9ca4e252de8d0a846cb7bf6b278c857c"))
+                         "f450abd948fa81d24977e0f7e11e83c0"))
 })
 
 test_that("v2 is v1 with the barrier token beside access (#630)", {

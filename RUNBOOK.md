@@ -1805,9 +1805,11 @@ as null), never 0; the token has none where access is 0. The contract is
 link's, `inst/extdata/tiles_habitat_v2.yaml` (columns, the zoom each stream
 order first appears at, 5 to 14); a change to it is a new version and a new
 key, `tiles/v3/`, never new contents at `v2`'s. link builds one version at a
-time: v1 (`tiles_habitat_v1.yaml`, v2 without the token; owner, 2026-12-19)
-stays readable where it was published and is no longer built, so a map on v1
-moves to the v2 key to get newer data. The builder refuses parts with no
+time, so v1 (`tiles_habitat_v1.yaml`, v2 without the token) is no longer built
+(owner, 2026-12-19). A v1 file lasts only in a root nobody publishes again:
+the next PUBLISH there lists v2 keys, refuses to drop the v1 one without
+`LNK_PUBLISH_REPLACE=1`, and deletes it with that set, so a map moves to the
+v2 key before it. The builder refuses parts with no
 access code, or with no token on an accessible segment
 (`.lnk_tiles_barrier_check()`), because the loader fills a column an older
 tree lacks with NULL and the tiles would silently lack it. What a key holds is defined by
