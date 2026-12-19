@@ -1,0 +1,38 @@
+# Findings — Backlog move 45: The kokanee spawning step that stops a provincial default run (#644)
+
+## Issue context
+
+**If we do it:** the `default` bundle builds BABL, KOTL and the other kokanee groups in minutes again, and a provincial run of `default` finishes under its statement bound. **If we never do:** BABL takes about two hours, and a provincial run loses the groups that hit the bound (13 on 2026-12-16) and publishes nothing.
+
+This is move 45 of `planning/backlog.md` (#640's pass). Run `/planning-init <this issue>`: its batches are the scope, one phase per batch, one PR.
+
+When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 45, and places it nowhere in `planning/backlog.md`: the next `/backlog-sweep` reads it as unplaced, and folds it into a move other than this one.
+
+## Batch 60: The kokanee spawning step that stops a provincial `default` run
+
+**Why here:** #636 (BABL under `default` takes about two hours since kokanee returned with #553, against 5.7 to 6.9 min before, and a provincial run on 2026-12-16 with a 60 min statement bound lost 13 groups, each in `INSERT INTO pg_temp.frs_qual_spawn_ko`, in fresh's `.frs_connected_waterbody()`) and #616 (KOTL's build took about five times as long with kokanee, the cause not measured; KOTL is one of the 13). Time the step first, on a quiet database, on BABL, KOTL and one kokanee group that finished: each part of that statement on its own (the test of each spawning segment against every rearing segment, the clustering, and the distance from each cluster to every lake polygon), at kokanee's inputs and at sockeye's. Kokanee takes the last two parts and sockeye does not, because `default`'s `dimensions.csv` leaves `spawn_connected_lake_adjacent` blank for kokanee and fresh reads blank as yes. Sockeye takes them under `bcfishpass`, where BABL took 70 to 73 min and SHUL 44 to 46, against 5.7 to 6.9 for BABL under `default` before kokanee returned (`data-raw/logs/known_habitat_573/`, `data-raw/logs/snap_tie_478/`), so those parts are the likely cause and sockeye there is a second case to time. The bundles differ in other ways too, so it is not proof. The fix is fresh's, the statement rewritten to return the same segments, as a pull request there from a branch, with the timings, under fresh's own merge gate; then link pins the release that carries it, which moves the `R/frs_habitat.R` line references in `dictionary_parameters_fresh.csv` (no test reads them). fresh has an open move on the same step (`repo:NewGraphEnvironment/fresh is:open connected`), so read it before writing the pull request. Should fresh's release not be out when the rest is ready, the build stops with its work pushed and the move `**waiting** on` that release: merging without the pin would tick this move and free move 17 with the step still slow. Setting kokanee's cell to `no` would also skip the two parts, and would credit spawning above a lake that does not touch it, as `default` already does for sockeye, so it changes output and goes to the owner only if the plan would take it. Done when: each part's minutes are recorded for the three groups, with the statement's share of KOTL's extra minutes (#616's question); the rewritten statement gives the same spawning flags as the old one in each, and for sockeye in BABL and SHUL under `bcfishpass`; BABL and KOTL each build under `default`, alone on a quiet database, within twice their minutes before kokanee (BABL 5.7 to 6.9, KOTL 4.8); and the other 11 groups the 2026-12-16 run lost are built or named with their time. KOTL's whole build took 24.7 min in #553 and this one statement passed 60 in that run, so building inside the bound here would prove nothing. Move 17's provincial `default` runs wait on it.
+
+**Touches:** `DESCRIPTION`, `R/lnk_preflight_fresh.R`, `inst/extdata/configs/dictionary_parameters_fresh.csv`, `inst/extdata/configs/README.md`, `data-raw/pretest_inputs.csv`, `RUNBOOK.md`, `CLAUDE.md`, a new `data-raw/logs/kokanee_connect_636/`
+
+**Decided at the gate:** nothing, unless the plan would change kokanee's rule rather than fresh's statement. That changes output, so the plan asks the owner whether kokanee keeps the test that spawning above a rearing lake touches the lake, which `default` already dropped for sockeye.
+
+| issue | title |
+|---|---|
+| #636 | BABL under `default` takes about two hours: the kokanee connected-waterbody spawning step |
+| #616 | KOTL's default build took about five times longer with kokanee modelled; cause not measured |
+
+
+## Read while planning (2026-12-19)
+
+- `.frs_connected_waterbody()` (fresh `R/frs_habitat.R`, line 2035 at fresh `origin/main` 56b8f9b7, v0.61.2) is byte-identical at v0.58.0 and v0.60.1 (`command cmp` of the function extracted from each tag). The 2026-12-16 stall is therefore not a change in the statement between the two runs' fresh versions.
+- The stalled `INSERT INTO pg_temp.frs_qual_spawn_ko` is Phase 2 of that function: `rearing_segs` and `spawn_upstream` (an `EXISTS` per spawning segment over every rearing segment, `fwa_upstream(...) OR (same blue line AND measure >=)`), then with `lake_adjacent` TRUE `ST_ClusterDBSCAN(geom, 1, 1) OVER ()`, `ST_Collect` per cluster, and `EXISTS (ST_DWithin(cg.geom, lp.geom, 2))` per qualifying lake table. With `lake_adjacent` FALSE only `spawn_upstream` runs.
+- `default`'s `rules.yaml`: SK's `spawn_connected` carries `lake_adjacent: false`; KO's carries none, which fresh reads as TRUE (`frs_habitat_connect()`, "Default TRUE for back-compat"). `dimensions.csv` column 27 `spawn_connected_lake_adjacent`: `no` for SK, blank for KO.
+- fresh's v0.60.1 → v0.61.2 changes to `R/frs_habitat.R` are one roxygen comment.
+- fresh's open work on the step: its move 10, connectivity-step batch (the first `requires_connected` rule governs all of a species' spawning, and the waterbody arm ignores the target). Not in flight on 2026-12-19 (no label, no comments), waits on fresh moves 5 and 9.
+- link's pre-run gate maps fresh `^R/frs_habitat\.R$` to `segments` only (`data-raw/pretest_inputs.csv` row 150), which ranks by segment count and need not pick a kokanee lake group.
+- Local fwapg on m4 holds `fresh`, `fresh_default`, `working_shul`, `zz608_main`, `zz608_branch`; one active client session at the read.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
