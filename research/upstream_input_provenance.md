@@ -128,8 +128,9 @@ layout matters: `cabd_load()` rebuilds `cabd.dams` as `ogc_fid, geom`, then
 CABD's fields, on every host (0.88.0, link#494). A PSCIS table loaded by the
 WFS fallback keeps another md5 than a `bc2pg` one holding equal values, and
 only `source_artifact.notes`, which `log_input` does not copy, says which path
-loaded it. A load recorded before link#465 has no md5, and the cross-host check
-then compares row counts.
+loaded it. A load recorded before link#465 has no md5: the pre-run check across
+hosts (`.lnk_inputs_agree()`) then compares row counts, and
+`study_area_verify.sql` after the run only notes it.
 
 ## The FWA artifacts have no single URL convention
 
@@ -194,10 +195,12 @@ restatements, which is why agreeing copies are not corroboration.
 | discharge from wet (`discharge_source: wet`) | `log_input.table_comment` and the manifest URL | the comment on wet's table names the build loaded |
 | observations, modelled crossings | `log_input.artifact_*`, `loader` rows | yes, by version id; none when the load was unpinned (above) |
 | PSCIS, CABD | `log_input.artifact_*`, `loader` rows | by content only (`artifact_content_md5`); there is no version to re-fetch |
-| bcfishobs (the code) | nothing: `bcfishobs_sha` is retired (link#451), and rows logged before 0.82.0 hold a checkout's SHA | no. The object's version names the data, not the commit that built it |
+| bcfishobs (the code) | nothing: `bcfishobs_sha` is retired (link#451), and rows logged from 0.50.0 until 0.82.0 can hold a checkout's SHA | no. The object's version names the data, not the commit that built it |
 
 **What the wrapper's rows would not show.** Its HEADs run after the load and
-pin no version; a note marks an object that changed while it loaded. The fwapg
+pin no version. A note marks an object that changed during the load when the
+wrapper runs the load or is given `--start=`; from `--trace=` alone both times
+are the trace file's, and such a change goes unmarked. The fwapg
 commit goes in `source_artifact.notes`, which `log_input` does not copy, and
 `order_parent` gets no `loader` row. The cross-host checks compare the four
 snapshot primitives only, not FWA.
