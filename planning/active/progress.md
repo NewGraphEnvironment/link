@@ -106,4 +106,6 @@ mandate; the merge stays with me.
 - crate review round 1 found three wrong sentences, fixed in both repos: the mapping code is not empty where access is 0 (known habitat still reads `SPAWN` or `REAR`); `REMEDIATED` is a fixed, passable crossing, not a barrier; and user-definite barriers, some of them human-made, do block access, so only crossings and dams are said not to.
 - The v2 contract's comment changed with them, so its fingerprint was pinned again before any tiles were built on it.
 - Phase 3 builds run from a detached worktree at this branch's commit, one config at a time, after a reload of the primitives the pre-flight refused as stale.
-- Next: crate's rounds 2 and 3, merge and release; then the seed, the `default_tuned` build and the measures.
+- crate 0.26.0 released (tag at `04e8296a`), after three review rounds, each of the last two finding a defect in the wording the round before had changed; the note was cut back to the token names and a pointer to the rules file, and the loop ended on a claim-by-claim check. The scratch library holds the release; the export, load, publish and tiles tests pass on it.
+- Builds launched from `62271aba` (`default`, then the scenario); `default_tuned` follows `default`'s seed.
+- #631's body holds Phase 5's plan and decisions 8 and 9.

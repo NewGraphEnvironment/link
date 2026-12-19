@@ -81,8 +81,8 @@ operator: the province's table holds those two and `REMEDIATED` today.
 ## Phase 2: the barrier token in the export and tiles (batch 58)
 
 - [x] Run the same member check for batch 58
-- [ ] **Gate on everything after this line:** in the crate package, add the optional column to the segment contract in its own PR; merge and release it on the owner's word (decision 5); install the release into the scratch library, not the shared one
-- [ ] `R/lnk_scenario_export.R`: write the column; raise the crate version check, its message and RUNBOOK §6d to the new release; older parts still load, with NULL
+- [x] **Gate on everything after this line:** in the crate package, add the optional column to the segment contract in its own PR; merge and release it on the owner's word (decision 5); install the release into the scratch library, not the shared one
+- [x] `R/lnk_scenario_export.R`: write the column; raise the crate version check, its message and RUNBOOK §6d to the new release; older parts still load, with NULL
 - [x] Add `tiles_habitat_v2.yaml`, point the contract path at it, and pin its fingerprint; test v1's fingerprint by its file path, beside v2's. v1's file and literal, and the change tiles' fingerprint, do not move
 - [x] The v2 builder's refusal of parts with no token, with a test
 - [x] `data-raw/pretest_inputs.csv`: a row for `tiles_habitat_v2.yaml` (a test requires one for every file under `inst/extdata/`)
@@ -90,8 +90,8 @@ operator: the province's table holds those two and `REMEDIATED` today.
 
 ## Phase 3: build and measure BULK and MORR (batch 58)
 
-- [ ] Run the same member check for batch 58
-- [ ] Check no other session is modelling these 13 groups: builds share `working_<wsg>`, read from each schema's comment and the active sessions
+- [x] Run the same member check for batch 58
+- [x] Check no other session is modelling these 13 groups: builds share `working_<wsg>`, read from each schema's comment and the active sessions
 - [ ] From one clean commit in a build worktree, with logs written outside it, one config at a time (`default`, then `default_tuned`, then the scenario). For each: create its `zz638_*` schema (the note below needs it); run `bash data-raw/study_area_run.sh --focal=BULK,MORR --config=<c> --schema=<s> --statement-timeout=90 --pretest-note="<why>" --preflight-only` and read the groups it adds; then the same without `--preflight-only`. 90 minutes because KISP, KLUM and LSKE hit the 30 minute bound in #593
 - [ ] `default_tuned` only, before its run: `barriers_seed.R --from=default:<s> --to=default_tuned:<s> --groups=<the groups in the first run's <TS>_line_added.tsv> --targets=LSKE,KLUM,KISP,BULK,MORR --root=<new dir>`, after which its pre-flight adds no group. The scenario is not seeded and models all 13
 - [ ] Prove the scenario equals `default_tuned` in segments, access and habitat, and differs only in barrier marks and the second token
