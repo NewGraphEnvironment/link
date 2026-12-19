@@ -28,10 +28,12 @@
   # need it, and a floor would stop modelling on a host with an older crate
   # (load_all() refuses a dependency below it; review round 2).
   p <- system.file(.lnk_export_spec_path(), package = "crate")
-  if (utils::packageVersion("crate") < "0.19.0" || !nzchar(p)) {
+  # 0.26.0 added mapping_code_barrier (link#630).
+  if (utils::packageVersion("crate") < "0.26.0" || !nzchar(p)) {
     stop("crate ", as.character(utils::packageVersion("crate")),
-         " has no ", .lnk_export_spec_path(), "; install crate 0.19.0 or ",
-         "later, which registers the habitat export's columns", call. = FALSE)
+         " does not register the habitat export's columns as this link writes ",
+         "them (", .lnk_export_spec_path(), "); install crate 0.26.0 or later",
+         call. = FALSE)
   }
   .lnk_yaml_read(p)
 }
@@ -143,6 +145,9 @@
 #' subquery the run classified on, with the run's logged fill. Ratios use the
 #' thresholds the run logged at its `config_hash`, so they agree with the
 #' flags; where the run logged none (builds before #282), they are NA.
+#' `mapping_code_barrier` is the second token of the persisted
+#' `mapping_code_<sp>`, NULL (never `""`) where the code is empty or the build
+#' wrote none (link#630).
 #'
 #' @param conn DBI connection.
 #' @param schema Persist schema.
@@ -175,6 +180,10 @@
   }
   has_acc <- acc_col %in% acc_cols
   has_code <- code_col %in% acc_cols
+  map_tbl <- paste0(schema, ".streams_mapping_code")
+  map_col <- sprintf("mapping_code_%s", tolower(sp))
+  has_map <- .lnk_table_exists(conn, map_tbl) &&
+    map_col %in% .lnk_table_columns(conn, map_tbl)
   has_thr <- .lnk_table_exists(
     conn, paste0(schema, ".log_parameters_habitat_thresholds"))
   has_fresh <- .lnk_table_exists(conn, paste0(schema, ".log_parameters_fresh"))
@@ -229,12 +238,14 @@
             %s, %s, %s, %s, %s,
             %s AS has_barriers_dnstr,
             %s AS access,
+            %s AS mapping_code_barrier,
             %s,
             %s, %s, %s,
             %s, %s, %s
        FROM %s.streams s
        LEFT JOIN %s h ON h.id_segment = s.id_segment
         AND h.watershed_group_code = s.watershed_group_code
+       %s
        %s
        LEFT JOIN %s d ON d.linear_feature_id = s.linear_feature_id
        LEFT JOIN thr ON true
@@ -246,6 +257,11 @@
     flag("lake_rearing"), flag("wetland_rearing"),
     if (has_acc) paste0("a.", acc_col) else "NULL::boolean",
     if (has_code) sprintf("a.%s::integer", code_col) else "NULL::integer",
+    if (has_map) {
+      sprintf("nullif(split_part(m.%s, ';', 2), '')", map_col)
+    } else {
+      "NULL::text"
+    },
     ratio("s.gradient", "acc.access_gradient_max", "accessible_ratio_gradient"),
     ratio("s.channel_width", "thr.spawn_channel_width_min", "spawning_ratio_cw"),
     ratio("d.mad_m3s", "thr.spawn_mad_min", "spawning_ratio_mad"),
@@ -257,6 +273,12 @@
     if (has_acc || has_code) {
       sprintf("LEFT JOIN %s a ON a.id_segment = s.id_segment
                 AND a.watershed_group_code = s.watershed_group_code", acc_tbl)
+    } else {
+      ""
+    },
+    if (has_map) {
+      sprintf("LEFT JOIN %s m ON m.id_segment = s.id_segment
+                AND m.watershed_group_code = s.watershed_group_code", map_tbl)
     } else {
       ""
     },
@@ -1464,7 +1486,7 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
   m <- jsonlite::fromJSON(path, simplifyVector = FALSE)
   keep_parts <- Filter(function(p) !p$config %in% configs, m$parts)
   # One tree, one column contract: parts written under an earlier one (before
-  # access, #423) cannot sit beside new parts under a manifest naming the new.
+  # access, #423, or mapping_code_barrier, #630) cannot sit beside new parts under a manifest naming the new.
   if (length(keep_parts) > 0L) {
     seg <- Filter(function(d) identical(d$dataset, .lnk_export_dataset()),
                   m$datasets)

@@ -42,14 +42,21 @@ arguments, the contract's version and fingerprint, \code{features_md5}).
 \description{
 Writes one PMTiles file for one config of a habitat export: each segment's
 line, cut from its Freshwater Atlas feature, with its segment columns and,
-per species, \verb{<species>_access}, \verb{_spawning}, \verb{_rearing}, \verb{_lake_rearing}
-and \verb{_wetland_rearing}. The columns, the layer and the zoom a segment
-first appears at (by stream order) are link's tiles contract,
-\code{inst/extdata/tiles_habitat_v1.yaml}. The file lands at
-\verb{<root>/tiles/v1/config=<config>.pmtiles}, the key a map reads; a change
-to the contract moves to a new version's key.
+per species, \verb{<species>_access}, \verb{_mapping_code_barrier}, \verb{_spawning},
+\verb{_rearing}, \verb{_lake_rearing} and \verb{_wetland_rearing}. The columns, the layer
+and the zoom a segment first appears at (by stream order) are link's tiles
+contract, \code{inst/extdata/tiles_habitat_v2.yaml}. The file lands at
+\verb{<root>/tiles/v2/config=<config>.pmtiles}, the key a map reads; a change
+to the contract moves to a new version's key. Files built under version 1,
+which held no barrier token, stay where they were published, but link no
+longer builds that version.
 }
 \details{
+\verb{_mapping_code_barrier} is the second token of the species' mapping code:
+the human-made barrier below an accessible segment (\code{NONE}, \code{MODELLED},
+\code{ASSESSED}, \code{DAM} or \code{REMEDIATED} under link's shipped rules), absent where
+a natural barrier blocks the segment.
+
 The tiles are built from the parts the catalog lists for the config, which
 \code{\link[=lnk_db_load]{lnk_db_load()}} checks by md5 into a scratch table this function creates
 and drops; the tiles entry names those parts' md5s, so a reader can tell
@@ -63,7 +70,10 @@ tippecanoe (2.17 or later, on the PATH).
 
 It refuses a segment whose FWA feature this database lacks, or whose cut
 is not one line, and a segment whose segment columns differ between
-species, rather than write tiles that leave segments out.
+species, rather than write tiles that leave segments out. It refuses parts
+with no barrier token on an accessible segment (a tree exported before the
+column, or a build that wrote no mapping codes), rather than write tiles that
+silently lack it.
 }
 \examples{
 \dontrun{
@@ -72,7 +82,7 @@ conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
 cat <- lnk_catalog("s3://fresh-bc/habitat/fwa/v1/manifest.json")
 entry <- lnk_tiles_build(conn, cat, "default", root = "habitat_v1")
 entry$key
-#> "tiles/v1/config=default.pmtiles"
+#> "tiles/v2/config=default.pmtiles"
 }
 }
 \seealso{

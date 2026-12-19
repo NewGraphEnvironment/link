@@ -169,6 +169,23 @@ test_that("a tree exported before access was added loads with it NULL", {
   expect_identical(got$a, 3L)
 })
 
+test_that("a tree exported before mapping_code_barrier loads with it NULL (#630)", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  old <- local_export_tree(drop = "mapping_code_barrier", config = "cfgold")
+  tbl <- local_load_table(conn)
+  lnk_db_load(conn, lnk_catalog(file.path(old, "manifest.json")), table = tbl)
+  new <- local_export_tree(config = "cfgnew")
+  lnk_db_load(conn, lnk_catalog(file.path(new, "manifest.json")), table = tbl)
+  got <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT config, count(*)::integer AS n, count(access)::integer AS a,
+            count(mapping_code_barrier)::integer AS m
+       FROM %s GROUP BY 1 ORDER BY 1", tbl))
+  expect_identical(got$config, c("cfgnew", "cfgold"))
+  expect_identical(got$a, c(3L, 3L))
+  expect_identical(got$m, c(3L, 0L))
+})
+
 test_that("a tree whose columns this link's contract does not hold is refused", {
   skip_if_not_installed("duckdb")
   conn <- skip_if_no_db()

@@ -4,7 +4,8 @@
 # drain to the Fraser (code 100), BULK to the Skeena (400). ADMS and BULK share
 # id_segment 1 and 2, so a join on id_segment alone fans out. ADMS and LFRA
 # modelled BT; BULK modelled CO and found none, so its CO rows read FALSE.
-# streams_access covers ADMS only, as a build without mapping_code leaves it.
+# streams_access covers ADMS only, as a build without mapping_code leaves it,
+# and so does streams_mapping_code: an accessible segment and a blocked one.
 # Discharge comes from a fixture table, swapped in by mocking
 # .lnk_discharge_tbl() and .lnk_discharge_rel().
 local_export_fixture <- function(conn, env = parent.frame()) {
@@ -73,6 +74,15 @@ local_export_fixture <- function(conn, env = parent.frame()) {
   DBI::dbExecute(conn, sprintf(
     "INSERT INTO %s.streams_access VALUES
        (1, 'ADMS', false, 2), (2, 'ADMS', true, 0)", schema))
+
+  DBI::dbExecute(conn, sprintf(
+    "CREATE TABLE %s.streams_mapping_code (
+       id_segment integer, watershed_group_code varchar(4),
+       mapping_code_bt text,
+       PRIMARY KEY (id_segment, watershed_group_code))", schema))
+  DBI::dbExecute(conn, sprintf(
+    "INSERT INTO %s.streams_mapping_code VALUES
+       (1, 'ADMS', 'SPAWN;ASSESSED;INTERMITTENT'), (2, 'ADMS', '')", schema))
 
   # The rows other groups' downstream walks read (#465): ADMS holds a gradient
   # barrier (no linear feature) and a dam, with an override at the gradient

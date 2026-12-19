@@ -1,12 +1,12 @@
 test_that("the tiles contract names only export columns, bands down to order 1", {
   ct <- .lnk_tiles_contract()
-  expect_equal(as.integer(ct$version), 1L)
+  expect_equal(as.integer(ct$version), 2L)
   expect_true(all(unlist(ct$segment_cols) %in% names(.lnk_export_cols())))
   expect_true(all(unlist(ct$species_cols) %in% names(.lnk_export_cols())))
   expect_true(all(c("blue_line_key", "downstream_route_measure") %in%
                     unlist(ct$segment_cols)))
   expect_equal(.lnk_tiles_key("default", ct),
-               "tiles/v1/config=default.pmtiles")
+               "tiles/v2/config=default.pmtiles")
   expect_error(.lnk_tiles_key("de fault", ct), "disallowed")
 
   bad <- withr::local_tempfile(fileext = ".yaml")
@@ -24,15 +24,20 @@ test_that("the tiles contract names only export columns, bands down to order 1",
   expect_error(.lnk_tiles_contract(bad), "minzoom")
 })
 
-test_that("contract v1's fingerprint is pinned: what a v1 key holds does not move", {
+test_that("each contract version's fingerprint is pinned: what its key holds does not move", {
   # The md5 of the contract YAML, the generated feature SQL and tippecanoe's
-  # arguments. If this fails, the tiles a v1 key holds would change meaning:
-  # do not update the literal; move to a new contract version (tiles/v2/,
-  # inst/extdata/tiles_habitat_v2.yaml) and pin that one.
-  expect_equal(as.integer(.lnk_tiles_contract()$version), 1L)
-  expect_identical(.lnk_tiles_fingerprints[["1"]],
-                   "2df30b283b50cb8195b64802009a05fa")
+  # arguments. If this fails, the tiles a released key holds would change
+  # meaning: do not update a literal; move to a new contract version
+  # (tiles/v3/, inst/extdata/tiles_habitat_v3.yaml) and pin that one.
+  expect_equal(as.integer(.lnk_tiles_contract()$version), 2L)
+  expect_identical(.lnk_tiles_fingerprints,
+                   c(`1` = "2df30b283b50cb8195b64802009a05fa",
+                     `2` = "b4e016f76f2a2e6993ac2649c14e41c4"))
   expect_identical(.lnk_tiles_fingerprint(), .lnk_tiles_fingerprint_pinned())
+  # v1 is no longer built, but its file and the SQL shared with it still
+  # describe what the published v1 keys hold
+  v1 <- system.file("extdata", "tiles_habitat_v1.yaml", package = "link")
+  expect_identical(.lnk_tiles_fingerprint(v1), .lnk_tiles_fingerprints[["1"]])
 
   # each input moves it
   ct <- .lnk_tiles_contract()
@@ -44,13 +49,29 @@ test_that("contract v1's fingerprint is pinned: what a v1 key holds does not mov
   local_mocked_bindings(.lnk_tippecanoe_args = function(config, input, output,
                                                         contract) "-x")
   expect_false(identical(.lnk_tiles_fingerprint(),
-                         "2df30b283b50cb8195b64802009a05fa"))
+                         "b4e016f76f2a2e6993ac2649c14e41c4"))
+})
+
+test_that("v2 is v1 with the barrier token beside access (#630)", {
+  f <- function(v) {
+    .lnk_yaml_read(system.file("extdata", sprintf("tiles_habitat_v%d.yaml", v),
+                               package = "link"))
+  }
+  v1 <- f(1L)
+  v2 <- f(2L)
+  expect_identical(setdiff(names(v2), c("version", "species_cols")),
+                   setdiff(names(v1), c("version", "species_cols")))
+  same <- setdiff(names(v1), c("version", "species_cols"))
+  expect_identical(v2[same], v1[same])
+  expect_identical(append(unlist(v1$species_cols), "mapping_code_barrier",
+                          after = 1L), unlist(v2$species_cols))
 })
 
 test_that("species columns are <species>_<column>, lower case", {
   ct <- .lnk_tiles_contract()
   cols <- .lnk_tiles_species_cols(c("BT", "CH"), ct)
-  expect_equal(cols[1:2], c("bt_access", "bt_spawning"))
+  expect_equal(cols[1:3], c("bt_access", "bt_mapping_code_barrier",
+                            "bt_spawning"))
   expect_length(cols, 2L * length(ct$species_cols))
   expect_true(all(grepl("^(bt|ch)_", cols)))
 })
@@ -65,6 +86,10 @@ test_that("the pivot groups one config by segment key, species by filter", {
   expect_match(sql, "max(t.access) FILTER (WHERE t.species = 'BT') AS bt_access",
                fixed = TRUE)
   expect_match(sql, "max((t.rearing)::int) FILTER (WHERE t.species = 'CH') AS ch_rearing",
+               fixed = TRUE)
+  # text as it is, not cast
+  expect_match(sql, paste("max(t.mapping_code_barrier) FILTER",
+                          "(WHERE t.species = 'BT') AS bt_mapping_code_barrier"),
                fixed = TRUE)
   expect_match(sql, "count(DISTINCT (t.upstream_route_measure,", fixed = TRUE)
   expect_match(sql, "min(t.linear_feature_id) AS linear_feature_id", fixed = TRUE)
@@ -171,7 +196,7 @@ test_that("the builder refuses a contract that is not the released one", {
   local_mocked_bindings(.lnk_tiles_fingerprint = function(path) "changed")
   fake <- structure(list(), class = "DBIConnection")
   expect_error(lnk_tiles_build(fake, data.frame(), "cfg", tempdir()),
-               "not the one released as v1")
+               "not the one released as v2")
   y <- .lnk_tiles_contract()
   y$version <- 7L
   expect_error(.lnk_tiles_fingerprint_pinned(y), "no released fingerprint")
@@ -183,8 +208,10 @@ test_that("the builder refuses without tippecanoe", {
 })
 
 # A two-species export of real BULK features: BT on every segment, CH on the
-# first half (so CH is absent, never 0, on the rest).
-local_tiles_tree <- function(conn, env = parent.frame(), n = 40L) {
+# first half (so CH is absent, never 0, on the rest). `tweak(rows, species)`
+# changes a part's rows before it is written.
+local_tiles_tree <- function(conn, env = parent.frame(), n = 40L,
+                             tweak = NULL) {
   root <- withr::local_tempdir(.local_envir = env)
   fwa <- DBI::dbGetQuery(conn, sprintf("
     SELECT blue_line_key, downstream_route_measure, upstream_route_measure,
@@ -205,6 +232,8 @@ local_tiles_tree <- function(conn, env = parent.frame(), n = 40L) {
     out$stream_order <- as.integer(out$stream_order)
     out$edge_type <- as.integer(out$edge_type)
     out$access <- if (sp == "BT") 2L else 1L
+    out$mapping_code_barrier <- if (sp == "BT") "ASSESSED" else "NONE"
+    if (!is.null(tweak)) out <- tweak(out, sp)
     out$spawning <- sp == "CH"
     out$rearing <- seq_len(nrow(rows)) %% 2L == 0L
     out
@@ -228,7 +257,14 @@ test_that("a config's tiles hold every segment with its rows' values (live)", {
   skip_if_not_installed("duckdb")
   skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
   conn <- local_fwapg()
-  tr <- local_tiles_tree(conn)
+  # the second segment is blocked to BT: no token there, absent in the tiles
+  tr <- local_tiles_tree(conn, tweak = function(x, sp) {
+    if (sp == "BT") {
+      x$access[2] <- 0L
+      x$mapping_code_barrier[2] <- NA_character_
+    }
+    x
+  })
   cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
   out_root <- withr::local_tempdir()
   tbl <- sprintf("zz_lnk_tiles_test.seg_%d", Sys.getpid())
@@ -236,7 +272,7 @@ test_that("a config's tiles hold every segment with its rows' values (live)", {
                               "DROP SCHEMA IF EXISTS zz_lnk_tiles_test CASCADE"))
   e <- lnk_tiles_build(conn, cat, "cfgt", out_root, table = tbl,
                        cache_dir = withr::local_tempdir())
-  expect_equal(e$key, "tiles/v1/config=cfgt.pmtiles")
+  expect_equal(e$key, "tiles/v2/config=cfgt.pmtiles")
   path <- file.path(out_root, e$key)
   expect_true(file.exists(path))
   expect_equal(e$md5, unname(tools::md5sum(path)))
@@ -268,7 +304,12 @@ test_that("a config's tiles hold every segment with its rows' values (live)", {
   # three named segments: a CH one, a BT-only one, an even (rearing) one
   for (i in c(1L, 2L, nrow(tr$fwa))) {
     p <- props[[match(want[i], key)]]
-    expect_equal(p$bt_access, 2L)
+    expect_equal(p$bt_access, if (i == 2L) 0L else 2L)
+    if (i == 2L) {
+      expect_null(p$bt_mapping_code_barrier)
+    } else {
+      expect_identical(p$bt_mapping_code_barrier, "ASSESSED")
+    }
     expect_equal(p$bt_spawning, 0L)
     expect_equal(p$bt_rearing, as.integer(i %% 2L == 0L))
     expect_equal(p$stream_order, tr$fwa$stream_order[i])
@@ -276,7 +317,9 @@ test_that("a config's tiles hold every segment with its rows' values (live)", {
     if (i <= nrow(tr$fwa) / 2) {
       expect_equal(p$ch_access, 1L)
       expect_equal(p$ch_spawning, 1L)
+      expect_identical(p$ch_mapping_code_barrier, "NONE")
     } else {
+      expect_null(p$ch_mapping_code_barrier)
       expect_null(p$ch_access)
       expect_null(p$ch_spawning)
     }
@@ -286,6 +329,47 @@ test_that("a config's tiles hold every segment with its rows' values (live)", {
   DBI::dbExecute(conn, sprintf("CREATE TABLE %s (x int)", tbl))
   expect_error(lnk_tiles_build(conn, cat, "cfgt", out_root, table = tbl),
                "exists")
+})
+
+test_that("parts with no barrier token on an accessible segment are refused (live, #630)", {
+  skip_if_not_installed("duckdb")
+  skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
+  conn <- local_fwapg()
+  build <- function(tweak) {
+    tr <- local_tiles_tree(conn, n = 8L, tweak = tweak)
+    root <- withr::local_tempdir()
+    e <- tryCatch(
+      lnk_tiles_build(conn, lnk_catalog(file.path(tr$root, "manifest.json")),
+                      "cfgt", root, cache_dir = withr::local_tempdir()),
+      error = conditionMessage)
+    list(e = e, files = list.files(root, recursive = TRUE))
+  }
+  # a build that wrote no mapping codes, or a tree from before the column
+  r <- build(function(x, sp) {
+    x$mapping_code_barrier <- NA_character_
+    x
+  })
+  expect_match(r$e, "BT 0 and 8, CH 0 and 4")
+  expect_length(r$files, 0L)
+  # one accessible segment of one species is enough
+  r <- build(function(x, sp) {
+    if (sp == "CH") x$mapping_code_barrier[1] <- NA_character_
+    x
+  })
+  expect_match(r$e, "carry: CH 0 and 1")
+  # no access code: a blocked segment cannot be told from a missing token
+  r <- build(function(x, sp) {
+    if (sp == "BT") x$access[1] <- NA_integer_
+    x
+  })
+  expect_match(r$e, "carry: BT 1 and 0")
+  # blocked segments carry none, and that is not a refusal
+  r <- build(function(x, sp) {
+    x$access[1] <- 0L
+    x$mapping_code_barrier[1] <- NA_character_
+    x
+  })
+  expect_identical(r$files, "tiles/v2/config=cfgt.pmtiles")
 })
 
 test_that("the feature writer refuses rows it cannot tile, leaving no file (live)", {

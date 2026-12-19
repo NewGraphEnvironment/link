@@ -2,7 +2,7 @@
 #' The tiles contract: link's, like the parts' column contract.
 #' @noRd
 .lnk_tiles_contract_path <- function() {
-  system.file("extdata", "tiles_habitat_v1.yaml", package = "link",
+  system.file("extdata", "tiles_habitat_v2.yaml", package = "link",
               mustWork = TRUE)
 }
 
@@ -57,7 +57,8 @@
 #' arguments moved computes another fingerprint, and the builder refuses it.
 #' A new contract version adds a row; a row never changes.
 #' @noRd
-.lnk_tiles_fingerprints <- c(`1` = "2df30b283b50cb8195b64802009a05fa")
+.lnk_tiles_fingerprints <- c(`1` = "2df30b283b50cb8195b64802009a05fa",
+                             `2` = "b4e016f76f2a2e6993ac2649c14e41c4")
 
 #' The released fingerprint of a contract's version.
 #' @noRd
@@ -300,6 +301,33 @@
   parts
 }
 
+#' Refuse a config whose parts lack a barrier token on an accessible segment.
+#'
+#' [lnk_db_load()] fills a column the parts lack with NULL, so a tree exported
+#' before `mapping_code_barrier` (link#630), or a build that wrote no mapping
+#' codes, would tile without it and say nothing. Every accessible segment of a
+#' build carries a token. Accessible is `access` 1 or 2; a part with no access
+#' code at all cannot be judged, and is refused too.
+#' @noRd
+.lnk_tiles_barrier_check <- function(conn, table, config) {
+  x <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT species,
+            (count(*) FILTER (WHERE access IS NULL))::integer AS n_access,
+            (count(*) FILTER (WHERE access IN (1, 2)
+                              AND mapping_code_barrier IS NULL))::integer AS n_token
+       FROM %s WHERE config = %s GROUP BY species",
+    .lnk_quote_table(conn, table), DBI::dbQuoteLiteral(conn, config)))
+  bad <- x[x$n_access > 0L | x$n_token > 0L, , drop = FALSE]
+  if (nrow(bad) == 0L) return(invisible(NULL))
+  bad <- bad[order(bad$species, method = "radix"), , drop = FALSE]
+  stop("config '", config, "': rows with no access code, and accessible rows ",
+       "with no mapping_code_barrier, which the tiles carry: ",
+       paste(sprintf("%s %d and %d", bad$species, bad$n_access, bad$n_token),
+             collapse = ", "),
+       ". Export the config again from a build that wrote mapping codes",
+       call. = FALSE)
+}
+
 #' tippecanoe's version, refusing where it is not installed.
 #' @noRd
 .lnk_tippecanoe_version <- function(bin = "tippecanoe") {
@@ -345,12 +373,19 @@
 #'
 #' Writes one PMTiles file for one config of a habitat export: each segment's
 #' line, cut from its Freshwater Atlas feature, with its segment columns and,
-#' per species, `<species>_access`, `_spawning`, `_rearing`, `_lake_rearing`
-#' and `_wetland_rearing`. The columns, the layer and the zoom a segment
-#' first appears at (by stream order) are link's tiles contract,
-#' `inst/extdata/tiles_habitat_v1.yaml`. The file lands at
-#' `<root>/tiles/v1/config=<config>.pmtiles`, the key a map reads; a change
-#' to the contract moves to a new version's key.
+#' per species, `<species>_access`, `_mapping_code_barrier`, `_spawning`,
+#' `_rearing`, `_lake_rearing` and `_wetland_rearing`. The columns, the layer
+#' and the zoom a segment first appears at (by stream order) are link's tiles
+#' contract, `inst/extdata/tiles_habitat_v2.yaml`. The file lands at
+#' `<root>/tiles/v2/config=<config>.pmtiles`, the key a map reads; a change
+#' to the contract moves to a new version's key. Files built under version 1,
+#' which held no barrier token, stay where they were published, but link no
+#' longer builds that version.
+#'
+#' `_mapping_code_barrier` is the second token of the species' mapping code:
+#' the human-made barrier below an accessible segment (`NONE`, `MODELLED`,
+#' `ASSESSED`, `DAM` or `REMEDIATED` under link's shipped rules), absent where
+#' a natural barrier blocks the segment.
 #'
 #' The tiles are built from the parts the catalog lists for the config, which
 #' [lnk_db_load()] checks by md5 into a scratch table this function creates
@@ -365,7 +400,10 @@
 #'
 #' It refuses a segment whose FWA feature this database lacks, or whose cut
 #' is not one line, and a segment whose segment columns differ between
-#' species, rather than write tiles that leave segments out.
+#' species, rather than write tiles that leave segments out. It refuses parts
+#' with no barrier token on an accessible segment (a tree exported before the
+#' column, or a build that wrote no mapping codes), rather than write tiles that
+#' silently lack it.
 #'
 #' @param conn A DBI connection to PostgreSQL with the FWA stream network.
 #' @param catalog A catalog from [lnk_catalog()].
@@ -391,7 +429,7 @@
 #' cat <- lnk_catalog("s3://fresh-bc/habitat/fwa/v1/manifest.json")
 #' entry <- lnk_tiles_build(conn, cat, "default", root = "habitat_v1")
 #' entry$key
-#' #> "tiles/v1/config=default.pmtiles"
+#' #> "tiles/v2/config=default.pmtiles"
 #' }
 lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
                             cache_dir = tools::R_user_dir("link", "cache"),
@@ -435,6 +473,7 @@ lnk_tiles_build <- function(conn, catalog, config, root, table = NULL,
           add = TRUE)
   src <- .lnk_tiles_source_load(conn, catalog, config, table, cache_dir)
   species <- sort(unique(src$species), method = "radix")
+  .lnk_tiles_barrier_check(conn, table, config)
 
   work <- tempfile("lnk_tiles_")
   dir.create(work)

@@ -48,6 +48,9 @@ test_that("rows join on the full key, read FALSE for an absent species, and rati
   expect_identical(adms$has_barriers_dnstr, c(FALSE, TRUE))
   # the access code as persisted: 2 (species recorded upstream) survives (#423)
   expect_identical(adms$access, c(2L, 0L))
+  # the mapping code's second token; a blocked segment's empty code is NA,
+  # never "" (#630)
+  expect_identical(adms$mapping_code_barrier, c("ASSESSED", NA))
 
   bulk <- link:::.lnk_export_rows(conn, schema, "BULK", "CO",
                                   export_run(conn, schema, "BULK"))
@@ -60,6 +63,8 @@ test_that("rows join on the full key, read FALSE for an absent species, and rati
   # no streams_access column for CO: NA, not FALSE
   expect_true(all(is.na(bulk$has_barriers_dnstr)))
   expect_true(is.integer(bulk$access) && all(is.na(bulk$access)))
+  # nor a mapping_code_co column: NA text
+  expect_identical(bulk$mapping_code_barrier, c(NA_character_, NA_character_))
 
   # a build that logged no thresholds gives NA ratios, not a fallback
   lfra <- link:::.lnk_export_rows(conn, schema, "LFRA", "BT",
@@ -67,6 +72,22 @@ test_that("rows join on the full key, read FALSE for an absent species, and rati
   expect_true(is.na(lfra$spawning_ratio_cw))
   expect_equal(lfra$accessible_ratio_gradient, 0.01 / 0.25)
   expect_identical(lfra$wetland_rearing, TRUE)
+  # the column exists and the group has no row in it
+  expect_identical(lfra$mapping_code_barrier, NA_character_)
+
+  # a build with no mapping codes at all
+  DBI::dbExecute(conn, sprintf("DROP TABLE %s.streams_mapping_code", schema))
+  adms <- link:::.lnk_export_rows(conn, schema, "ADMS", "BT",
+                                  export_run(conn, schema, "ADMS"))
+  expect_identical(adms$mapping_code_barrier, c(NA_character_, NA_character_))
+  expect_identical(adms$access, c(2L, 0L))
+})
+
+test_that("an older crate, without the barrier column, is refused by version (#630)", {
+  local_mocked_bindings(packageVersion = function(pkg, ...) {
+    package_version("0.25.0")
+  }, .package = "utils")
+  expect_error(link:::.lnk_export_spec(), "install crate 0.26.0 or later")
 })
 
 test_that("a species with no habitat rows for the group is refused, not read as FALSE", {
@@ -412,10 +433,10 @@ test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
   parts <- list(list(config = "a", key = "pa1", md5 = "m1"),
                 list(config = "a", key = "pa2", md5 = "m2"),
                 list(config = "b", key = "pb", md5 = "m3"))
-  ta <- list(config = "a", key = "tiles/v1/config=a.pmtiles",
+  ta <- list(config = "a", key = "tiles/v2/config=a.pmtiles",
              sources = list(list(key = "pa2", md5 = "m2"),
                             list(key = "pa1", md5 = "m1")))
-  tb <- list(config = "b", key = "tiles/v1/config=b.pmtiles",
+  tb <- list(config = "b", key = "tiles/v2/config=b.pmtiles",
              sources = list(list(key = "pb", md5 = "m3"),
                             list(key = "pb2", md5 = "m4")))
   expect_length(link:::.lnk_manifest_tiles_stale(
@@ -437,15 +458,15 @@ test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
   got <- link:::.lnk_manifest_tiles_lost(old, list(tiles = list(tb)),
                                          c("a", "b"))
   expect_equal(as.vector(got), paste("config 'a' drops its tiles",
-                          "tiles/v1/config=a.pmtiles (build them: BUILD",
+                          "tiles/v2/config=a.pmtiles (build them: BUILD",
                           "--configs naming 'a', with --tiles)"))
   # an earlier version's key does not come back from a build, and the new
   # key does not stand in for it: the remedy says so
   t0 <- ta
-  t0$key <- "tiles/v0/config=a.pmtiles"
+  t0$key <- "tiles/v1/config=a.pmtiles"
   got <- link:::.lnk_manifest_tiles_lost(list(tiles = list(t0, tb)),
                                          list(tiles = list(ta, tb)), "a")
-  expect_match(got, "tiles/v0/config=a.pmtiles \\(an earlier contract version's key")
+  expect_match(got, "tiles/v1/config=a.pmtiles \\(an earlier contract version's key")
   expect_match(got, "only LNK_PUBLISH_REPLACE=1 drops it")
   expect_false(attr(got, "later"))
   # in a root's carry-forward the same key comes back from the bucket
@@ -498,7 +519,7 @@ test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
     list(tiles = list(ok)), list(tiles = list(ok))), 0L)
   expect_match(link:::.lnk_manifest_tiles_redefined(
     list(tiles = list(ok)), list(tiles = list(old_ct))),
-    "tiles/v1/config=a.pmtiles would be filled under another tiles contract")
+    "tiles/v2/config=a.pmtiles would be filled under another tiles contract")
   expect_length(link:::.lnk_manifest_tiles_redefined(
     list(tiles = list(ok)), list(tiles = list(tb))), 0L)
   # a manifest from before tiles has none to lose
