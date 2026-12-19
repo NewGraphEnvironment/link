@@ -1,3 +1,13 @@
+# link (development version)
+
+- **`default_tuned_xing`: a crossing with a measured outlet drop is a barrier at 0.5 m or more** ([#630](https://github.com/NewGraphEnvironment/link/issues/630); backlog move 44, [#638](https://github.com/NewGraphEnvironment/link/issues/638)).
+  - **A new bundle,** `extends: default_tuned`, with its own `parameters_barrier_rules.csv` and schema (`fresh_default_tuned_xing`). An assessed crossing with no measured drop keeps its status, as do remediated crossings, modelled crossings and dams; our own field assessment, then a reviewer's correction of the status, decide over the drop (owner, plan gate). Crossings and dams never change access, so segments, access, spawning and rearing are `default_tuned`'s, and it resolves to the same four tokens: no vocabulary row.
+  - **`status_correction` is a barrier-rule source:** the rows of `user_pscis_barrier_status.csv` for PSCIS crossings. A bundle that names it and declares no such file is refused, as are two rows for one crossing.
+- **The export and the tiles carry `mapping_code_barrier`,** the mapping code's second token: what the crossings and dams below an accessible segment are (`NONE`, `MODELLED`, `ASSESSED`, `DAM`, or `REMEDIATED`, a fixed and passable crossing), NULL where access is 0 or the build wrote no codes.
+  - **The export needs crate 0.26.0,** whose `nge/habitat/fwa/v1/segment` holds the column as optional; parts exported before it load with NULL. A root holds one set of columns, so every config in it is exported again.
+  - **Tiles version 2:** `lnk_tiles_build()` writes `tiles/v2/config=<config>.pmtiles` with `<sp>_mapping_code_barrier` (`inst/extdata/tiles_habitat_v2.yaml`), and refuses parts with no token on an accessible segment. Version 1 files stay readable where they were published and are no longer built, so a map on version 1 moves to the new key. The change tiles' contract does not move.
+  - Mechanics: RUNBOOK §2a and §6d.
+
 # link 0.112.3
 
 - **`lnk_presence(groups =)` ignores the case of species codes**, so `list(salmon = c("CH", "CM"))` promotes as `c("ch", "cm")` does; it promoted nothing and raised nothing before ([#626](https://github.com/NewGraphEnvironment/link/issues/626); backlog move 43, [#637](https://github.com/NewGraphEnvironment/link/issues/637)). A presence table with an upper-case column is promoted too, and `present` and `absent` keep the table's spelling.

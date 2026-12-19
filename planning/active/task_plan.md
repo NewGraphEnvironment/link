@@ -108,7 +108,7 @@ operator: the province's table holds those two and `REMEDIATED` today.
 
 ## Phase 5: the roll-up table (batch 59, #631): its own PR (decision 11)
 
-- [ ] Run the member check with `--batch 59`. Under decision 11 (a), build nothing here: write this phase and decisions 8 and 9 into #631's body, leave #631 open, and say so in the PR
+- [x] Run the member check with `--batch 59`. Under decision 11 (a), build nothing here: write this phase and decisions 8 and 9 into #631's body, leave #631 open, and say so in the PR
 - [ ] Tests first, then `lnk_scenario_rollup()` in `R/lnk_scenario_rollup.R` (with its test file, man page, `NAMESPACE` and a `pretest_inputs.csv` row): km by group, config, barrier scenario, species, habitat, access, barrier token and, under decision 9 (a), waterbody with lake connection lines as their own value
 - [ ] A written column contract for the table, in `inst/extdata/` with its own `pretest_inputs.csv` row
 - [ ] Keep known habitat above a barrier (access 0) as its own rows, so totals match
