@@ -1,0 +1,25 @@
+# Findings — Backlog move 46: Tests that need the source checkout run in CI (#645)
+
+## Issue context
+
+#645 carries batch 61 (member #635): see `task_plan.md`.
+
+#635: #622's merge (0.112.1) moved four lines in `R/lnk_presence.R`; `dictionary_presence_groups.csv` names two of them, so `test-dictionaries.R` failed twice on `main` while both workflows passed. `R CMD check` tests the installed package, which holds no `R/` source and no `data-raw/` (`.Rbuildignore`), so a test guarded by `skip_if_not(dir.exists(src))` skips. About 39 test files reach for the source tree (a grep). Not measured when the issue was filed: the job's duration without a database, and which of those tests skip today for another reason.
+
+## Read at planning (2026-12-19)
+
+- `.github/workflows/R-CMD-check.yaml` is one `uses:` of the shared `r-cmd-check.yaml@v1`; the shared workflow's header allows a package to keep its own workflow for more than its inputs.
+- The shared workflow already prints every skip block (`Report skipped tests`), reading `check/*/tests/*.Rout`; a `devtools::test()` job has no such file, so it prints skips itself.
+- `helper-fwapg.R` `local_fwapg()` calls `skip_on_ci()` first, so live database tests skip on any runner with `CI` set; two other tests call `skip_on_ci()` (`test-lnk_presence_measures.R:102`, `test-lnk_preflight_vintage.R:322`).
+- `test-lnk_vocabulary.R:161` reads `origin/main:inst/extdata/vocabulary.csv` and returns NULL (the test skips) when git cannot show it: a shallow or ref-less checkout silently skips it.
+- `data-raw/` scripts load `library(link)` unless `LNK_LOAD=loadall`; the tests that start `Rscript` on one (e.g. `test-driver_config.R`) therefore need either the installed link or that variable.
+- Plan not yet run against the runner: every claim about what fails or skips there is Phase 1's to measure.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
+
+## Plan review (2026-12-19)
+
+See `review-plan.md`. Probed and confirmed: `R/lnk_presence.R:164` and `:165` are the `group_code` / `species_code` reads the dictionary names, `:163` is a closing brace; `NEWS.md` has no development heading (top entry `# link 0.112.3`, equal to `DESCRIPTION`); `test-lnk_vocabulary.R:263` skips quietly when `origin/main` cannot be read. Taken from the reviewer, not probed here: `devtools::test()` defaults to `stop_on_failure = FALSE`; `skip_if_no_db()` in `setup.R` has no `skip_on_ci()`; the "Protect main" ruleset requires no status check.
