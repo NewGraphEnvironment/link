@@ -1,21 +1,12 @@
-# Enumeration of the branch's sentences (#638)
+# The author's enumeration of the branch's sentences (#638)
 
-**It did not end the review.** Round 4 ran beside it and found two sentences wrong that the table below marks as holding: `NEWS.md` on how long stale mapping codes stay (a recompute clears them too), and `research/barrier_rules.md` on user-definite barriers at a crossing that counts (57 under `default_tuned`, 9 under the scenario). Both are corrected. Reading a sentence against what it names, by its own author, was not enough; round 5 goes over the set again with fresh eyes.
+**It did not end the review; round 5's did** (`review-round5.md`, "Enumeration": 172 sentences, taken from the diff by script, each checked against its source by a reader who had not written them: 161 hold, 7 make no claim, 4 were wrong and are corrected). This one passed sentences that rounds 4 and 5 found wrong: how long stale mapping codes stay, the user-definite barriers at a crossing that counts, what a barrier token names, and where the km leaving `ASSESSED` goes. Reading each sentence against what it names was not enough when its author did it.
 
-**The mechanism** (rounds 1 to 3): a narrower set stands for the wider one a sentence names, and the check is written over the same narrow set, so the two agree.
+The four corrected sentences, each against its source again:
 
-**The set:** every sentence the branch wrote or changed outside `planning/`, evidence tables and generated man pages, taken from the diff against the merge base by script, not by a word filter: 169 sentences in 26 files, at `4ddbac3f`. Each was read against what it names.
-
-| where | sentences | read against | result |
-|---|---:|---|---|
-| `CLAUDE.md` | 11 | the measured tables, `lnk_barriers_unify()`, the publish driver, the bundle tables | 1 reworded: a token other than `NONE` was said to name "the next one that counts", which `REMEDIATED` does not |
-| `NEWS.md` | 16 | the code of each bullet, crate's release, the unmoved change-tiles contract | hold |
-| `R/` comments and help | 18 | the functions they document | hold |
-| `RUNBOOK.md` | 17 | the rules file, the export SQL, the publish driver; `barriers_seed.R` run against the scenario (it refuses, naming `parameters_barrier_rules`) | hold |
-| `data-raw/habitat_publish.R` | 1 | the key it writes | holds |
-| evidence README | 33 | `measure/*.csv`, `builds/`, `tiles_check.txt`, `readback.txt`, by script | hold |
-| evidence scripts' headers | 19 | each script's checks, and its outputs | hold |
-| bundle README, `config.yaml`, configs README | 19 | the 14 rule rows, one by one | hold |
-| `tiles_habitat_v2.yaml` | 12 | the builder and the three files read back | hold |
-| `research/` | 13 | the measured tables; the user-definite count from the database | hold |
-| test comments | 10 | the assertions beside them | hold |
+| sentence | source | why it holds now |
+|---|---|---|
+| `CLAUDE.md`, what a token names | `parameters_mapping_code_rules.csv` | `ASSESSED` is `any_pscis`; `DAM` is `any_dam_resident` (the next barrier) or `any_dam_anadr` (any dam) |
+| evidence README, leaving `ASSESSED` for `MODELLED` | the same rules; `measure/same.csv` | `MODELLED` needs a barrier below with no assessed one counting, and every barrier that is not a PSCIS crossing is equal in both builds, so it was there before |
+| `research/barrier_rules.md`, the 55 % | `measure/tokens_moved.csv` | 796.5 of 1,446.0 BT km; the place is no longer stated |
+| `measure.R`, when it exits 1 | the script | the dam mark, the one no crossing rule can move, now fails the run |

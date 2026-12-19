@@ -13,7 +13,7 @@ The bundle `default_tuned_xing` is `default_tuned` with one change: an assessed 
 - **What the script works out for itself:** the PSCIS barriers each bundle should hold, from the assessment, its status and the correction (1,523 and 366, none different), and the mark for a PSCIS barrier downstream on all 71,402 BULK and MORR segments (14,794 and 7,624 marked, none different).
 - **Segments with a human-made barrier below:** BULK 22,066 → 18,880 of 42,534, MORR 5,482 → 4,926 of 28,868.
 
-Accessible km by the barrier named below, `default_tuned` → scenario, both groups:
+Accessible km by barrier token, `default_tuned` → scenario, both groups:
 
 | species | `ASSESSED` | `MODELLED` | `DAM` | `REMEDIATED` | `NONE` |
 |---|---:|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ Every segment that moves read `ASSESSED` before:
 | SK | 2,623 | 915 | 10.8 % |
 | ST | 3,755 | 1,250 | 11.8 % |
 
-Spawning and rearing km whose named barrier is an assessed crossing. Rearing leaves lake connection lines out, as link's `rearing_km` does (#319). The totals do not move:
+Spawning and rearing km whose token is `ASSESSED`. Rearing leaves lake connection lines out, as link's `rearing_km` does (#319). The totals do not move:
 
 | species | habitat | `ASSESSED` km | all km | lake connection lines, left out |
 |---|---|---:|---:|---:|
@@ -62,7 +62,7 @@ Spawning and rearing km whose named barrier is an assessed crossing. Rearing lea
 | ST | spawning | 55.7 → 37.3 | 1,531.3 |  |
 | ST | rearing | 101.0 → 46.6 | 2,180.6 | 377.7 |
 
-The token names the next barrier that counts, not every one below: a segment leaving `ASSESSED` for `MODELLED` was already above that modelled crossing.
+`ASSESSED` says an assessed crossing counts somewhere below, whether or not it is the next barrier down. So a segment leaving `ASSESSED` for `MODELLED` was already above that modelled crossing, and it may have been the nearer of the two.
 
 ## The trial
 

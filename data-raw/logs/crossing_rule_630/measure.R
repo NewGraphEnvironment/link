@@ -146,9 +146,11 @@ marks <- c("has_barriers_anthropogenic_dnstr", "has_barriers_pscis_dnstr",
            "dam_dnstr_ind", "remediated_dnstr_ind")
 stopifnot(marks %in% ac)
 must("access, every species", "streams_access", quoted(setdiff(ac, marks)))
+# a dam is no PSCIS crossing, so its own mark must not move either
 for (m in marks) {
-  compare(paste("mark:", m), "streams_access",
-          quoted(c("id_segment", "watershed_group_code", m)))
+  f <- if (m == "has_barriers_dams_dnstr") must else compare
+  f(paste("mark:", m), "streams_access",
+    quoted(c("id_segment", "watershed_group_code", m)))
 }
 mc <- setdiff(cols(base, "streams_mapping_code"),
               c("id_segment", "watershed_group_code"))

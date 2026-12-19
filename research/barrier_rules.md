@@ -67,8 +67,8 @@ What the two thresholds retired in 0.93.0 do province-wide, in place of the resu
 **Outlet drop alone, at 0.5 m** (#630, the scenario bundle `default_tuned_xing`; `crossing_rule_630/`). An assessed PSCIS crossing is a barrier where its outlet drop is 0.5 m or more and passable where it is less; our own assessments, a reviewer's correction and a remediated crossing stand over the drop, and a crossing with no drop keeps the province's result. The owner set value and order. Against `default_tuned` on BULK and MORR, built at one commit:
 
 - 870 of 1,145 PSCIS barriers leave and none joins (BULK 1,051 → 260, MORR 94 → 15). 375 of the 870 have a measured drop of 0, so the province's result rests on the other four scores.
-- Segments, access, spawning and rearing are identical. The barrier named below a segment changes on 11 to 14 % of each species' accessible km. For BT, `ASSESSED` goes from 2,766 to 1,320 km, `MODELLED` from 2,425 to 3,221 and `NONE` from 7,213 to 7,848.
-- 55 % of the BT km leaving `ASSESSED` lands on a modelled crossing further down, with no PSCIS assessment.
+- Segments, access, spawning and rearing are identical. The barrier token changes on 11 to 14 % of each species' accessible km. For BT, `ASSESSED` goes from 2,766 to 1,320 km, `MODELLED` from 2,425 to 3,221 and `NONE` from 7,213 to 7,848.
+- 55 % of the BT km leaving `ASSESSED` reads `MODELLED`: a crossing with no PSCIS assessment was below it already, which `ASSESSED` had hidden.
 
 Which crossings count never changes access. A user-definite barrier at a crossing does: of the 87 in the 13 groups built here, all in BULK, 84 sit at a PSCIS crossing's exact measure.
 

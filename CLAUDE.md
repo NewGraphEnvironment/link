@@ -25,7 +25,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **"A crossing never blocks access" is false; "which crossings count as barriers never changes access" is true:** some user-definite barriers sit at a PSCIS crossing's exact measure.
-- **`REMEDIATED` names a fixed, passable crossing, not a barrier,** and the other tokens name only the next barrier, so a dam or another crossing can stand further down.
+- **`REMEDIATED` names a fixed, passable crossing, not a barrier,** and no token is simply the next barrier down: `ASSESSED` says an assessed crossing counts somewhere below, `DAM` is the next barrier for resident species and any dam below for anadromous ones, so every token but `NONE` can leave another barrier unsaid.
 - **A PSCIS crossing on a side channel is in `crossings` and never in the persisted `barriers`** (`blue_line_key = watershed_key` in `lnk_barriers_unify()`), so a count from a working schema can exceed the persisted one (BULK 1,053 against 1,051).
 - **Publishing over a root that holds version 1 tiles needs `LNK_PUBLISH_REPLACE=1` and deletes them.**
 

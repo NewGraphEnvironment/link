@@ -65,3 +65,11 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 
 
 
+
+## Segment count against #593's build (2026-12-19)
+
+BULK holds 42,534 segments under `default_tuned` in this move's build and 42,531 in #593's; MORR holds 28,868 in both. The cause was not checked: the code, `acc-v10` and the primitives' load all changed between the two builds. The comparison this move makes is within one commit and one load, where the three configs' segments are equal.
+
+## Two builds the output tokens do not tell apart
+
+`default_tuned` and `default_tuned_xing` resolve to the same four tokens, and the export now carries a column in which they differ (`mapping_code_barrier`). A reader that files builds by the tokens alone would merge them; `log.config_name` and `config_hash` tell them apart.
