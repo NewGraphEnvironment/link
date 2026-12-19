@@ -1316,7 +1316,7 @@ Members: #636, #616.
 
 #635 (a test that reads `R/`, `data-raw/` or the git history skips under `R CMD check`, which tests the built
 package, so #622's merge left `test-dictionaries.R` failing on `main` while CI read green). On `main`'s run of
-2026-12-18, 380 of the 618 skips were for a missing source file. The change adds a job that runs the suite from
+2026-12-18, 380 of the 618 skips were for a source file or the git checkout, which the built package does not hold. The change adds a job that runs the suite from
 the checkout (`devtools::test()`), with the live database tests still skipping, beside the shared check job in
 link's own workflow; an input of the shared workflow is the alternative, which every package calling it would
 carry, and a mechanism the plan decides and names. The checkout needs the whole git history, because the
