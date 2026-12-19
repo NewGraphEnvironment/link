@@ -201,7 +201,8 @@ two umbrellas filed, for moves 43 and 44; #635 and #636, filed after the report,
 did not place (#635, #636) and of #616, which #636 names, and their comments (none carried any); each premise
 against `origin/main` (3c1f97f5, link 0.112.2): CI runs `R CMD check` alone (`.github/workflows/R-CMD-check.yaml`
 calls the shared check workflow), and the latest run on `main` (2026-12-18) skipped 618 tests, 380 of them
-because `data-raw/`, `scripts/`, `R/` or the git checkout is not in the built package, the rest for a database
+because a source file the test reads (in `data-raw/`, `scripts/`, `R/` or `research/`, or `inst/` by its source
+path) or the git checkout is not where the built package's tests look, the rest for a database
 (223), CI itself (7), tippecanoe (7) or a locale (1), so #635 is open; `.frs_connected_waterbody()` in fresh is
 the same at v0.58.0, at v0.60.1 (link's pin) and at v0.61.2 (its latest release), so no newer pin changes #636's
 statement, and BABL built under `default` in 5.7 to 5.9 min on v0.60.1 before kokanee returned, so the fresh change
