@@ -2451,6 +2451,12 @@ next dispatch.**
     the minimal network; its segments and access equal `default_minimal`'s. A child of
     `default_minimal` setting only the two keys would fill nothing: the fill reaches a
     group only where classification reads discharge, and `default`'s table is all `cw`.
+  - **`default_tuned_xing`** (#630) is `default_tuned` with its own
+    `parameters_barrier_rules.csv` and nothing else (`fresh_default_tuned_xing`), so set
+    beside `default_tuned` it measures the outlet-drop rule alone (§2a): the same
+    segments, access and habitat, other barrier-below marks and second tokens. It needs
+    wet's table as `default_tuned` does, and `barriers_seed.R` refuses to seed it from
+    another bundle, because its barrier rules differ.
   - **Every host that runs a wet config needs wet's table**, `cw` groups included,
     because prepare joins discharge for every group; prepare stops with the load
     command when it is missing. `lnk_preflight_discharge(conn, cfg)` checks a database.
