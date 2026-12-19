@@ -116,3 +116,4 @@ mandate; the merge stays with me.
 - `measure.R` works out the expected PSCIS barriers and the PSCIS marks itself. On #593's `default_tuned` build both equal what the build holds: 1,322 crossings in the five closure groups and the mark on 71,399 BULK and MORR segments, none different.
 - The builds run at `62271aba`. Nothing under `R/` that a build reads, and nothing in the scenario bundle, has changed since; if either does, the scenario is rebuilt.
 - Next, in order: seed `default_tuned`'s eight line-rule groups from `default`'s build and build it; run `measure.R`; commit the run logs' evidence; write the measured change into `research/barrier_rules.md`; then Phase 4's export, `check_tiles.R` and publish.
+- `default` built: 13 of 13 groups, 73.2 min (run `20261219_194124-448f1a86`); the scenario follows, then `default_tuned`. Findings from the review are in `findings.md`.

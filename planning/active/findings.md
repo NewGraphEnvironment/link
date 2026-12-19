@@ -17,6 +17,20 @@ PSCIS crossings by location, before link's correction file is applied.
 - Province-wide, measured drops of 0.5 m or more by the province's result: 2,368 assessed `BARRIER`, 2 `POTENTIAL`, 14 `PASSABLE`, 7 `UNKNOWN`; 5 design `BARRIER`; 21 remediated. Statuses held: `ASSESSED`, `DESIGN`, `REMEDIATED`.
 - Re-checked 2026-12-19 at `60fd67d5` (link 0.112.3): the commits since the draft (`3c1f97f5`) touch `lnk_presence()` and none of this plan's files.
 
+## Measured while reviewing, kept for `research/barrier_rules.md` and `RUNBOOK.md` (2026-12-19)
+
+Sources: #480's working tables and #593's persisted builds (BULK, MORR and their closures), and the 241-group `fresh_default` build of 2026-11-03, read in SQL during the review. To be confirmed on this move's builds where they touch BULK and MORR.
+
+- **The one crossing between 870 and 871:** the scenario takes 871 PSCIS crossings out on #480's working crossings (792 BULK, 79 MORR) and 870 (791, 79) on #593's persisted `barriers`. BULK's working `crossings` hold 1,053 PSCIS barriers, its persisted `barriers` 1,051. Likely cause, not checked: persisted barriers are kept only on main lines (`blue_line_key = watershed_key`).
+- **Which rule keeps a barrier** (#480's copy): BULK 140 by `outlet_drop` and 121 by `status_corrected`; MORR 15 by `outlet_drop`; none in either by `status_unmeasured`.
+- **One crossing joins, outside BULK and MORR:** PSCIS 3231 in LSKE, drop 0.6 m, result `UNKNOWN`.
+- **"A crossing never blocks access" is false; "which crossings count as barriers never changes access" is true.** 134 of the province build's 226 user-definite barriers sit at the exact measure of a PSCIS crossing (131 of them noted as based on assessment comments), and at 46 of them BT access goes from 1 to 0 at the crossing.
+- **What the second token leaves unsaid** (province build): 36 % of accessible BT segments reading `MODELLED` and 40 % reading `ASSESSED` have a dam counted as a barrier further down; 63 % of CH segments reading `DAM` have something other than a dam as the next barrier; 8,337 of 8,929 BT segments reading `REMEDIATED` have no human-made barrier below. `REMEDIATED` passes over crossings that do not count as barriers (ADMS PSCIS 197464, above 359).
+- **Side channels:** link counts no crossing off a main line, so a few segments above a modelled barrier on their own side channel read `NONE` (blue line 360236670, SQAM, 2.9 km). Noted, not reported as a defect.
+- `overrides/user_pscis_barrier_status.csv` holds 332 `BARRIER`, 27 `POTENTIAL` and 1,028 `PASSABLE` rows, no blank status and no duplicate id.
+- **Running `study_area_run.sh` on a scratch R library:** fresh must be installed from GitHub at its tag, because the pre-flight reads the recorded `RemoteSha`; an `R CMD INSTALL`ed copy is refused. `--preflight-only` writes no `_line_added.tsv`: the groups it would add are only in its log.
+- **For the PR body:** with crate 0.26.0 installed, main's link cannot export until this PR merges; modelling is unaffected.
+
 ## Issue context
 
 **If we do it:** a map shows what an outlet-drop rule for assessed crossings changes against the province's PSCIS result on BULK and MORR, in the mapping-code classes bcfishpass writes, and a published table beside the tiles gives every reader the same kilometres of spawning and rearing per species, access class, config and barrier scenario. **If we never do:** the crossing comparison stays as counts in `research/barrier_rules.md`, nothing can draw it, and every map page recomputes or copies its numbers.
