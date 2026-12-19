@@ -159,7 +159,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
   rows, the Order rows and batches 60 and 61's carry lines, add move 45 to the waits in #502's body, run the tick check, the lanes and the model check;
   no closure to comment
 - [x] Step 8 on this branch, never the default branch
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md` (branch mode, 4 rounds, ended by enumeration)
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #640` outside any code span
 
 ## Validation
@@ -168,6 +168,6 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Tick check: every open move ticks cleanly on a copy
 - [x] Lanes: only the three `CLASH` pairs above are new, and no `UNKNOWN`
 - [x] Public scan clean on `planning/backlog.md` and both umbrella drafts
-- [ ] `/code-check` clean
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (rounds 3 and 4 each fixed one skip-cause sentence; `review-verdict.md`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

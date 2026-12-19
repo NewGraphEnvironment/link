@@ -87,3 +87,9 @@ mandate; the merge stays with me.
 - Step 6: two umbrella bodies drafted from the plan, public scan clean
 - Step 7: filed #644 (move 45) and #645 (move 46), numbers written in; tick clean on a copy; lanes: CLASH 17 45 (ordered) and CLASH 44 45 (UNORDERED), no UNKNOWN (the planned 43/45 pair fell away with move 43's merge); models in the rubric; #502's body names move 45
 - Next: /code-check branch, archive, PR
+
+## Code-check, 2026-12-19
+
+- Branch mode, 4 rounds: 1 and 2 Clean; 3 found the `**Verified:**` block's list of the 380 source-tree skip causes short (`research/`, a source `inst/` path); 4 found batch 61's restatement of the same 380 left at "a missing source file" (two are git-checkout skips), inside round 3's fix. Both fixed, #645's body too.
+- Merged origin/main after round 3 (PR #643, move 42, ticked on main).
+- Ended by enumeration: 33 enumerating claims and 5 copies of the 380 fact (`review-enumeration.md`); verdict in `review-verdict.md`.
