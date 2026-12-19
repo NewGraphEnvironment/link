@@ -7,7 +7,7 @@ description: |
   reviewer's correction of its status, decide over the drop; a crossing with
   no measured drop keeps its status, as do a remediated crossing, every
   modelled crossing and every dam. A scenario, to show what the rule changes:
-  a crossing or dam in link's crossings never blocks access, so segments, access,
+  which crossings count as barriers never changes access, so segments, access,
   spawning and rearing are `default_tuned`'s, and what moves is which barrier
   lies below a segment, the mapping code's second token, and the per-crossing
   totals. Evidence: research/barrier_rules.md.

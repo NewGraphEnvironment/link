@@ -1777,8 +1777,8 @@ segment part among them, and a Standard-IA object bills a retrieval fee per
 read.
 
 **The crossings and dams below: `mapping_code_barrier` (#630).**
-Crossings and dams do not change `access`, so a crossing rule (§2a) changes
-nothing in it.
+Which crossings count as barriers does not change `access`, so a crossing
+rule (§2a) changes nothing in it.
 The export carries the second token of `mapping_code_<sp>` beside it
 (`nullif(split_part(code, ';', 2), '')` from `streams_mapping_code`): `NONE`,
 `MODELLED`, `ASSESSED`, `DAM` or `REMEDIATED` under the shipped token rules
