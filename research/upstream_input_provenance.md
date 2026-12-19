@@ -193,7 +193,7 @@ restatements, which is why agreeing copies are not corroboration.
 | bcfishpass (the reference build) | `log.bcfp_model_version`, `bcfp_date_completed`, `bcfp_pin_source` | yes: the version ends in its commit (link#262), and the completion time tells apart rebuilds of one commit (link#446) |
 | fwapg (the code) | `log.fwapg_sha` | in the fork, if pushed (above). It is a checkout's HEAD **at run time** (on a study-area run the dispatcher's, handed to every host), not the commit that ran `load.sh`: 70 commits apart over identical FWA tables (link#265) |
 | FWA (the data) | `log_input.artifact_*`, `probe` rows | evidence, not proof (above). `data-raw/fwapg_load_capture.sh` (link#270, shipped in 0.82.0) writes `loader` rows from `load.sh`'s trace and has not yet run against a real load |
-| discharge from wet (`discharge_source: wet`) | `log_input.table_comment` and the manifest URL | the comment on wet's table names the build loaded |
+| discharge from wet (`discharge_source: wet`) | `log_input.table_comment` | the comment on wet's table names the build loaded (the manifest URL logged beside it is one fixed address). A study-area run holds its hosts to the dispatcher's load |
 | observations, modelled crossings | `log_input.artifact_*`, `loader` rows | yes, by version id; none when the load was unpinned (above) |
 | PSCIS, CABD | `log_input.artifact_*`, `loader` rows | by content only (`artifact_content_md5`); there is no version to re-fetch |
 | bcfishobs (the code) | nothing: `bcfishobs_sha` is retired (link#451), and rows logged from 0.50.0 until 0.82.0 can hold a checkout's SHA | no. The object's version names the data, not the commit that built it |
@@ -203,8 +203,8 @@ pin no version. A note marks an object that changed during the load when the
 wrapper runs the load or is given `--start=`; from `--trace=` alone both times
 are the trace file's, and such a change goes unmarked. The fwapg
 commit goes in `source_artifact.notes`, which `log_input` does not copy, and
-`order_parent` gets no `loader` row. The cross-host checks compare the four
-snapshot primitives only, not FWA.
+`order_parent` gets no `loader` row. Neither the driver's cross-host checks nor
+`study_area_verify.sql` compares the FWA tables.
 
 **One rule picks the bcfishpass build** (link#266, link#446). Each run takes the
 first of: `LNK_BCFP_MODEL_VERSION` and `LNK_BCFP_DATE_COMPLETED`, which a
