@@ -78,3 +78,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-19
+
+- Resumed on the parked branch, merged origin/main (move 43's merge and the 0.112.3 release; nothing the plan edits changed beyond its anchors)
+- Step 5 at the go: #626 and #637 closed by PR #642 (recorded under Closed and transferred); #641, filed after the report, left for the next pass; no move waiting on a merged PR
+- Applied the seven edits; coverage 32/32 with #640 exempt
+- Step 6: two umbrella bodies drafted from the plan, public scan clean
+- Step 7: filed #644 (move 45) and #645 (move 46), numbers written in; tick clean on a copy; lanes: CLASH 17 45 (ordered) and CLASH 44 45 (UNORDERED), no UNKNOWN (the planned 43/45 pair fell away with move 43's merge); models in the rubric; #502's body names move 45
+- Next: /code-check branch, archive, PR
