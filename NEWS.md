@@ -7,6 +7,7 @@
   - **The export needs crate 0.26.0,** whose `nge/habitat/fwa/v1/segment` holds the column as optional; parts exported before it load with NULL. A root holds one set of columns, so every config in it is exported again.
   - **Tiles version 2:** `lnk_tiles_build()` writes `tiles/v2/config=<config>.pmtiles` with `<sp>_mapping_code_barrier` (`inst/extdata/tiles_habitat_v2.yaml`), and refuses parts with no token on an accessible segment. Version 1 is no longer built. Publishing over a root that holds a version 1 file needs `LNK_PUBLISH_REPLACE=1` and deletes it, so move a map to the new key first. The change tiles' contract does not move.
   - Mechanics: RUNBOOK §2a and §6d.
+- **A re-model without mapping codes clears the group's old ones.** `lnk_pipeline_run(mapping_code = FALSE)` left an earlier build's rows in `streams_mapping_code`, keyed to segments that no longer exist, and the export would have read them as this build's. A group re-modelled that way by an earlier link keeps them until it is modelled again.
 
 # link 0.112.3
 

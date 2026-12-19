@@ -17,7 +17,10 @@
 #   crossings_kept.csv  the PSCIS barriers the scenario holds, by reason
 #   status.csv     measured PSCIS crossings of the 13 modelled groups by
 #                  assessment status
-#   tokens_km.csv  km per species, habitat and barrier token under each config
+#   tokens_km.csv  km per species, habitat and barrier token under each config;
+#                  `rearing` leaves lake connection lines out, as link's
+#                  rearing_km does (#319), and `rearing_lake_connection` holds
+#                  them
 #   tokens_moved.csv  segments and accessible km by token under default_tuned
 #                  and under the scenario
 #
@@ -29,7 +32,9 @@
 # compared. default_tuned holds its line-rule groups as rows seeded from
 # `default`, so those are compared in barriers and their overrides only.
 #
-#   Rscript measure.R <default_tuned schema> <scenario schema> <out dir>
+# From the repository root:
+#   Rscript data-raw/logs/crossing_rule_630/measure.R \
+#     <default_tuned schema> <scenario schema> <out dir>
 
 a <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(a) == 3L, dir.exists(a[3]), grepl("^[a-z0-9_]+$", a[1:2]))
@@ -40,6 +45,7 @@ conn <- DBI::dbConnect(RPostgres::Postgres(), dbname = "fwapg",
                        host = "localhost", port = 5432L, user = "postgres",
                        password = "postgres", bigint = "numeric")
 on.exit(DBI::dbDisconnect(conn))
+pkgload::load_all(".", quiet = TRUE)   # link's own lake-connection predicate
 q <- function(...) DBI::dbGetQuery(conn, sprintf(...))
 wr <- function(x, f) utils::write.csv(x, file.path(out, f), row.names = FALSE,
                                       na = "")
@@ -266,13 +272,17 @@ if (!all(st$current_pscis_status %in% c("ASSESSED", "DESIGN", "REMEDIATED"))) {
 sp <- sub("streams_habitat_", "", hab, fixed = TRUE)
 one <- function(schema, x) q(
   "SELECT s.id_segment, s.watershed_group_code AS wsg, s.length_metre AS m,
-          a.access_%1$s AS access, h.spawning, h.rearing,
+          a.access_%1$s AS access, h.spawning,
+          h.rearing AND NOT %4$s AS rearing,
+          h.rearing AND %4$s AS rearing_lake_connection,
           nullif(split_part(c.mapping_code_%1$s, ';', 2), '') AS token
      FROM %2$s.streams s
      JOIN %2$s.streams_access a USING (id_segment, watershed_group_code)
      JOIN %2$s.streams_habitat_%1$s h USING (id_segment, watershed_group_code)
      JOIN %2$s.streams_mapping_code c USING (id_segment, watershed_group_code)
-    WHERE s.%3$s", x, schema, w2)
+     %5$s
+    WHERE s.%3$s", x, schema, w2, link:::.lnk_sql_lake_connection(),
+  link:::.lnk_sql_waterbody_join())
 km <- mv <- list()
 for (x in sp) {
   d <- merge(one(base, x), one(scen, x), by = c("id_segment", "wsg"),
@@ -282,7 +292,7 @@ for (x in sp) {
         any(!is.na(d$token.s[!open]))) {
     fail <- c(fail, paste(x, "token on a blocked segment, or none on an open one"))
   }
-  for (h in c("accessible", "spawning", "rearing")) {
+  for (h in c("accessible", "spawning", "rearing", "rearing_lake_connection")) {
     i <- if (h == "accessible") open else open & d[[h]] %in% TRUE
     for (cf in c("default_tuned", "default_tuned_xing")) {
       if (!any(i)) next

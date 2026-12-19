@@ -134,6 +134,28 @@ test_that(".lnk_persist_clear_unmodelled deletes only species not classified (#4
                         captured)))
 })
 
+test_that(".lnk_persist_clear_unmodelled clears the group's mapping codes (#630)", {
+  # A build without codes must not leave an earlier build's: the export joins
+  # them on id_segment, which a re-model renumbers.
+  captured <- character(0)
+  local_mocked_bindings(
+    .lnk_db_execute = function(conn, sql) {
+      captured <<- c(captured, sql)
+      invisible(NULL)
+    },
+    .lnk_table_exists = function(conn, table) table == "fresh.streams_mapping_code"
+  )
+  with_mocked_bindings(
+    dbGetQuery = function(conn, sql, ...) data.frame(table_name = "streams_habitat_bt"),
+    dbQuoteString = function(conn, x, ...) paste0("'", x, "'"),
+    .package = "DBI",
+    .lnk_persist_clear_unmodelled("c", lnk_config("default"),
+                                  aoi = "KOTL", species = "BT")
+  )
+  expect_identical(captured,
+    "DELETE FROM fresh.streams_mapping_code WHERE watershed_group_code = 'KOTL'")
+})
+
 test_that(".lnk_persist_clear_unmodelled keeps only the near-river pairs the build owns (#432)", {
   captured <- character(0)
   local_mocked_bindings(

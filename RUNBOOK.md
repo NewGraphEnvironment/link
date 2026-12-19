@@ -1785,7 +1785,8 @@ The export carries the second token of `mapping_code_<sp>` beside it
 (§4: which applies differs by residence, any but `NONE` can leave another
 barrier unnamed, and `REMEDIATED` is a fixed, passable crossing). It is
 NULL, never `""`, where the species is blocked (the code carries no barrier
-token, though known habitat there still reads `SPAWN` or `REAR`), where the build wrote no mapping codes, and in a part exported before
+token, though known habitat there still reads `SPAWN` or `REAR`), where the build wrote no mapping codes (a re-model
+clears the group's old ones), and in a part exported before
 the column; `access = 0` tells the first from the others. It was added to v1
 as `access` was (#423), so an older part loads with it NULL, and a root holds
 one set of columns: every config in it is exported again before the next

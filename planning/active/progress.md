@@ -126,3 +126,4 @@ mandate; the merge stays with me.
 - Evidence in `data-raw/logs/crossing_rule_630/` (its README), the finding in `research/barrier_rules.md`, the status block in `CLAUDE.md`.
 - Phase 5 builds nothing here (decision 11): #631 stays open with its plan.
 - Next: full test suite, `/code-check branch` round 3, the enumeration and verdict, archive, PR.
+- `/code-check branch` round 3 (`review-round3.md`): four findings, none inside an earlier fix. Fixed: rearing km now leave lake connection lines out; the user-definite count says which crossings it counts; a re-model without mapping codes clears the group's old ones (`.lnk_persist_clear_unmodelled()`), which the export would have read; the rule proof's output and the script behind the bundle tables are committed. The builds ran with codes into new schemas, so the third changes nothing in them.

@@ -1,6 +1,6 @@
 # An outlet-drop rule for assessed crossings, on BULK and MORR (link#630)
 
-**Verified:** 2026-12-19 · **Issues:** #630 (batch 58 of #638) · **Produced by:** `measure.R`, `check_tiles.R` and `rule_proof/rule_proof.R` (this directory), `data-raw/habitat_publish.R` BUILD and PUBLISH; `readback.txt` by hand
+**Verified:** 2026-12-19 · **Issues:** #630 (batch 58 of #638) · **Produced by:** `measure.R`, `check_tiles.R` and the scripts in `rule_proof/` (this directory), `data-raw/habitat_publish.R` BUILD and PUBLISH; `readback.txt` by hand
 
 The bundle `default_tuned_xing` is `default_tuned` with one change: an assessed PSCIS crossing is a human-made barrier where its outlet drop is 0.5 m or more and passable where it is less, whatever the province's result says. Our own assessments, a reviewer's correction and a remediated crossing's passable state stand over the drop, and a crossing with no measured drop keeps the province's result. The finding is in [`research/barrier_rules.md`](../../../research/barrier_rules.md).
 
@@ -41,26 +41,26 @@ Every segment that moves read `ASSESSED` before:
 | SK | 2,623 | 915 | 10.8 % |
 | ST | 3,755 | 1,250 | 11.8 % |
 
-Spawning and rearing km whose named barrier is an assessed crossing. The totals do not move:
+Spawning and rearing km whose named barrier is an assessed crossing. Rearing leaves lake connection lines out, as link's `rearing_km` does (#319). The totals do not move:
 
-| species | habitat | `ASSESSED` km | all km |
-|---|---|---:|---:|
-| BT | spawning | 321.4 → 173.7 | 2,999.4 |
-| BT | rearing | 143.3 → 89.1 | 2,729.7 |
-| CH | spawning | 41.9 → 30.5 | 1,484.0 |
-| CH | rearing | 104.0 → 41.5 | 2,517.0 |
-| CM | spawning | 368.3 → 198.5 | 2,018.7 |
-| CO | spawning | 112.4 → 74.4 | 1,963.9 |
-| CO | rearing | 235.1 → 122.0 | 3,305.7 |
-| KO | spawning | 1.3 → 1.3 | 27.1 |
-| KO | rearing | 7.0 → 7.0 | 64.6 |
-| PK | spawning | 58.2 → 42.7 | 1,609.9 |
-| RB | spawning | 338.7 → 166.8 | 2,732.7 |
-| RB | rearing | 819.2 → 361.5 | 5,300.2 |
-| SK | spawning | 5.4 → 5.2 | 246.5 |
-| SK | rearing | 18.5 → 0.0 | 471.4 |
-| ST | spawning | 55.7 → 37.3 | 1,531.3 |
-| ST | rearing | 114.6 → 46.6 | 2,558.3 |
+| species | habitat | `ASSESSED` km | all km | lake connection lines, left out |
+|---|---|---:|---:|---:|
+| BT | spawning | 321.4 → 173.7 | 2,999.4 |  |
+| BT | rearing | 126.2 → 81.1 | 2,306.1 | 423.5 |
+| CH | spawning | 41.9 → 30.5 | 1,484.0 |  |
+| CH | rearing | 93.6 → 38.9 | 2,156.4 | 360.6 |
+| CM | spawning | 368.3 → 198.5 | 2,018.7 |  |
+| CO | spawning | 112.4 → 74.4 | 1,963.9 |  |
+| CO | rearing | 223.6 → 118.9 | 2,901.4 | 404.3 |
+| KO | spawning | 1.3 → 1.3 | 27.1 |  |
+| KO | rearing | 4.4 → 4.4 | 26.7 | 37.8 |
+| PK | spawning | 58.2 → 42.7 | 1,609.9 |  |
+| RB | spawning | 338.7 → 166.8 | 2,732.7 |  |
+| RB | rearing | 790.0 → 352.2 | 4,860.8 | 439.3 |
+| SK | spawning | 5.4 → 5.2 | 246.5 |  |
+| SK | rearing | 12.7 → 0.0 | 137.1 | 334.4 |
+| ST | spawning | 55.7 → 37.3 | 1,531.3 |  |
+| ST | rearing | 101.0 → 46.6 | 2,180.6 | 377.7 |
 
 The token names the next barrier that counts, not every one below: a segment leaving `ASSESSED` for `MODELLED` was already above that modelled crossing.
 
@@ -92,7 +92,7 @@ The 13 are the closure of BULK and MORR (with KISP, KLUM, LSKE) and the 8 groups
 
 ## Files
 
-- `rule_proof/`: before the builds, the rules on real BULK and MORR crossings, and the other bundles' rules and tokens at main and on this branch.
+- `rule_proof/`: before the builds, the rules on real BULK and MORR crossings (#480's working tables). `rule_proof.R` applies each bundle's rules with one tree's code; `proof_compare.R` sets main's output beside this branch's in `proof_counts.csv` (14,366 crossing rows of `default` and `default_tuned`, none with another rule). `bundles_state.R` writes each bundle's tokens and `config_hash` from a tree: `bundles_main.csv`, `bundles_branch.csv`.
 - `measure/`: `measure.R`'s outputs; its header says what each file holds.
 - `builds/`: each run's phases, groups, line-rule groups and comparison with bcfishpass.
 - `build.log`, `report/`, `publish.log`: the driver's BUILD and PUBLISH.
