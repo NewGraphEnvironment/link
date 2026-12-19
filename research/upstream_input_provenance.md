@@ -63,7 +63,7 @@ recorded *at load time* is gone. Same argument as link#262 one layer down:
 provenance that cannot be retrofitted. It is also a concrete instance of
 `CLAUDE.md`'s "Public bucket ≠ listable: GetObject vs ListBucket".
 
-### Recording it (link#265)
+### Recording it
 
 **Verified:** 2026-12-19 (`R/lnk_artifact.R`, `R/lnk_preflight_vintage.R`,
 `data-raw/snapshot_bcfp.sh`; GDAL 3.13.3).
