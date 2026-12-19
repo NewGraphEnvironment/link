@@ -90,3 +90,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-19
+
+- Resumed; no plan file had moved on main; merged origin/main (`f5be0603`). Batch 58 member check: `FREE #630`.
+- Scratch library holding fresh v0.60.1 (`6e016767`); `load_all()` succeeds.
+- `status_correction` rule source, `default_tuned_xing` bundle, dictionary, RUNBOOK §2a, tests.
+- Proof: tokens and `config_hash` of the nine existing bundles equal main's; `barrier_rule_id` under `default` and `default_tuned` equal under main's code and this branch's on real BULK and MORR crossings (14,366 rows; #480's working tables). Each of the 14 rule rows dropped, and 3 values changed, turns a test red.
+- On that copy the scenario takes 871 PSCIS crossings out of the barrier set (792 BULK, 79 MORR) and adds none; the plan expected 870, counted from persisted `barriers`. Phase 3 explains the one.
+- Next: Phase 2, crate's release first.

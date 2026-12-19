@@ -142,8 +142,9 @@ every rule a crossing matches, sorted in `C` order and joined with `;`, NULL whe
 (`.lnk_barrier_rules_apply()`, `R/lnk_barrier_rules.R`). Rows sharing a `rule_id` are ANDed,
 different `rule_id`s ORed; `applies_to` scopes a row to crossing sources; a row reads its
 `column_name` from the crossing itself, from its PSCIS assessment
-(`whse_fish.pscis_assessment_svw`, joined on `stream_crossing_id`, `applies_to` PSCIS only), or
-from our own field assessment (`field_assessment`, below), each assessment with a derived
+(`whse_fish.pscis_assessment_svw`, joined on `stream_crossing_id`, `applies_to` PSCIS only),
+from a reviewer's correction of its status (`status_correction`, below), or from our own field
+assessment (`field_assessment`, below), each assessment with a derived
 `slope_length` = `culvert_slope * length_or_width`; a NULL value matches only `is_null`. Each
 source's table is a function in `.lnk_barrier_rule_sources` of the working schema and the
 caller's arguments, so no site special-cases one source.
@@ -176,6 +177,19 @@ naming a crossing the database does not hold (they rule nothing), and rows on mo
 no PSCIS crossing is matched to. A crossing id of ten digits or more is refused before a run
 opens: it is no crossing's own id (link's id for a modelled crossing adds 1,000,000,000). Evidence:
 `data-raw/logs/field_assessments_557/`.
+**A reviewer's correction is a rule source, and an outlet drop can decide (link#630).**
+`crossings.barrier_status` already holds the corrected value where
+`overrides/user_pscis_barrier_status.csv` has a row, so a rule on the status follows the
+correction by itself; a rule on a measurement does not, and reads `status_correction` (the rows
+`lnk_pipeline_load()` stages as `<schema>.pscis_fixes`) to yield to it. `applies_to` is PSCIS only,
+the bundle must declare the file, two rows correcting one crossing are refused, and a group with no
+corrections gets an empty table. The scenario bundle `default_tuned_xing` (`extends:
+default_tuned`) uses it: for an assessed PSCIS crossing an outlet drop of 0.5 m or more is a
+barrier and a smaller one (0 included) is not, whatever the province's result says; our field
+assessment decides first, then a reviewer's correction, then the drop; a crossing with no measured
+drop keeps its status, and a remediated one stays passable whatever drop was measured before the
+fix. It resolves to `default_tuned`'s four tokens. Row order means nothing, so each precedence is
+an `is_null` row on every rule it stands over.
 The four barrier sets (`barriers_anthropogenic`, `_pscis`, `_dams` and unify's
 anthropogenic source) read one predicate, `.lnk_sql_barrier_selected()`; a caller's own
 `crossings` without the column falls back to `barrier_status IN ('BARRIER','POTENTIAL')`,

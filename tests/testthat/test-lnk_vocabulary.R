@@ -273,6 +273,11 @@ test_that("each shipped config resolves to its tokens", {
     lnk_vocabulary_resolve(lnk_config("default_tuned")),
     c(cut = "cut-full-top-5", acc = "acc-v10", grad = "grad-seg",
       flow = "q-wet-fill"))
+  # A barrier rule reaches no token, so the scenario shares default_tuned's (#630).
+  expect_identical(
+    lnk_vocabulary_resolve(lnk_config("default_tuned_xing")),
+    c(cut = "cut-full-top-5", acc = "acc-v10", grad = "grad-seg",
+      flow = "q-wet-fill"))
   # default_mad shares default_tuned's four tokens (its README says so).
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default_mad")),

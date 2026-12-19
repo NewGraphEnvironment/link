@@ -8,11 +8,24 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 
 ## Decided at the gate
 
-Mechanism, decided in the plan on 2026-12-19 and corrected by the Plan review the same day. Nobody
-approved it in a plan gate here. The owner's forks are under "Open decisions".
+The owner's answers, read at the resume from #638's body ("Answered at the plan gate, 2026-12-19"):
 
-- **The rules are rows; one small source is added to the rule code.** The rows below are the recommended answers to decisions 2, 3, 4 and 10. Rows sharing a `rule_id` are ANDed, different ids are ORed, so a field result or a correction overrides the drop only through an `is_null` row on every other PSCIS rule.
-- **`status_correction` is a new rule source** (only under decision 10 (a)): PSCIS crossings joined to `<schema>.pscis_fixes`, the rows `lnk_pipeline_load()` stages from `user_pscis_barrier_status.csv`. That table is absent in a group with no rows, so the source's `prepare` makes an empty one; it may be scoped to PSCIS only; two rows for one crossing are refused, as the other sources refuse them. Under decision 10 (b) there is no rule code change.
+1. The scenario is called `default_tuned_xing` (the owner's own name, in place of the options offered).
+2. A drop of exactly 0.5 m is a barrier (a).
+3. Our own field assessments override the outlet-drop rule (a).
+4. A remediated crossing stays passable whatever its old drop (a).
+5. Release a new crate version with the barrier column, optional in the existing format (a).
+6. The new map files go out as tiles version 2 (a).
+7. Publish the trial to a new prefix, `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1` (a).
+8. The roll-up table is CSV (a); carried to #631.
+9. The roll-up splits km by stream, lake and wetland, lake connection lines in their own rows (a); carried to #631.
+10. A reviewer's correction of a crossing's status stands over the drop (a).
+11. The roll-up table is its own pull request after this one (a): Phase 5 builds nothing here.
+
+Mechanism, decided in the plan on 2026-12-19 and corrected by the Plan review the same day:
+
+- **The rules are rows; one small source is added to the rule code.** The rows below are decisions 2, 3, 4 and 10. Rows sharing a `rule_id` are ANDed, different ids are ORed, so a field result or a correction overrides the drop only through an `is_null` row on every other PSCIS rule.
+- **`status_correction` is a new rule source** (decision 10): PSCIS crossings joined to `<schema>.pscis_fixes`, the rows `lnk_pipeline_load()` stages from `user_pscis_barrier_status.csv`. That table is absent in a group with no rows, so the source's `prepare` makes an empty one; it may be scoped to PSCIS only; two rows for one crossing are refused, as the other sources refuse them.
 - **New export column `mapping_code_barrier`**, directly after `access`, `type: string`, `required: false`: `nullif(split_part(mapping_code_<sp>, ';', 2), '')`. NULL, never `""`, where access is blocked, where the build has no mapping codes, and where the table or column is missing. A reader tells "blocked" from `access = 0`. In the tiles it is `<sp>_mapping_code_barrier`.
 - **link builds one tiles version at a time.** After this change it writes v2 only; building both is out of scope. The pivot and feature SQL are not edited (the change tiles share them, and their v1 fingerprint would move).
 - **A v2 tiles build refuses a config whose parts hold no `mapping_code_barrier` on an accessible segment**, as the change tiles refuse missing access, so an older tree cannot give tiles that silently lack it.
@@ -39,9 +52,7 @@ approved it in a plan gate here. The owner's forks are under "Open decisions".
 | `status_unmeasured` | PSCIS | status_correction.barrier_status | is_null | |
 | `status_unmeasured` | PSCIS | field_assessment.barrier_result_code | is_null | |
 
-Other answers change it so: 2 (b), `>` for `>=`; 3 (b), drop the `field_assessment` `is_null` row from
-the PSCIS rules and scope the `field_assessment` rule to MODELLED_CROSSINGS; 4 (b), drop the
-`pscis_status` row; 10 (b), drop `status_corrected` and every `status_correction` row. A drop
+A drop
 recorded as 0 counts as measured. `ASSESSED;DESIGN` is a list because there is no "not equal"
 operator: the province's table holds those two and `REMEDIATED` today.
 
@@ -59,13 +70,13 @@ operator: the province's table holds those two and `REMEDIATED` today.
 
 ## Phase 1: a library that loads, and the scenario bundle (batch 58, #630)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" NewGraphEnvironment/link 638 638-backlog-move-44-a-crossing-rule-scenario --batch 58` (T from `soul_published_tree`); on anything but `FREE`, build nothing of the batch, write the line under "Open decisions" and stop
-- [ ] Make a scratch R library outside the repo holding the fresh tag `DESCRIPTION` pins (v0.60.1 at planning) with `R CMD INSTALL -l <lib>` from a worktree of the tag; set `R_LIBS` to it for every test, seed, build and publish command in every phase; `pkgload::load_all()` succeeds
-- [ ] Tests first: the bundle differs from `default_tuned` only in its rule file and schema, and resolves to the same four tokens (expected `cut-full-top-5 acc-v10 grad-seg q-wet-fill`)
-- [ ] Tests for each rule: a drop of 0.49, 0.5, 0 and none; POTENTIAL with and without a drop; a modelled crossing; a dam; a field row saying passable over a large drop, and barrier over a small one; a remediated crossing; a correction each way
-- [ ] Decision 10 (a): the `status_correction` source in `R/lnk_barrier_rules.R`, its load-time checks, `dictionary_parameters_barrier_rules.csv` and the rendered `configs/README.md`, with tests for a group holding no corrections and for two rows on one crossing
-- [ ] Add the bundle, `extends: default_tuned`: `config.yaml`, `parameters_barrier_rules.csv` (the table above), README, checksum written by hand (`regen_provenance.R` would move other bundles)
-- [ ] Prove no other bundle moves: tokens, `config_hash` and `barrier_rule_id` under `default` equal before and after
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" NewGraphEnvironment/link 638 638-backlog-move-44-a-crossing-rule-scenario --batch 58` (T from `soul_published_tree`); on anything but `FREE`, build nothing of the batch, write the line under "Open decisions" and stop
+- [x] Make a scratch R library outside the repo holding the fresh tag `DESCRIPTION` pins (v0.60.1 at planning) with `R CMD INSTALL -l <lib>` from a worktree of the tag; set `R_LIBS` to it for every test, seed, build and publish command in every phase; `pkgload::load_all()` succeeds
+- [x] Tests first: the bundle differs from `default_tuned` only in its rule file and schema, and resolves to the same four tokens (expected `cut-full-top-5 acc-v10 grad-seg q-wet-fill`)
+- [x] Tests for each rule: a drop of 0.49, 0.5, 0 and none; POTENTIAL with and without a drop; a modelled crossing; a dam; a field row saying passable over a large drop, and barrier over a small one; a remediated crossing; a correction each way
+- [x] Decision 10 (a): the `status_correction` source in `R/lnk_barrier_rules.R`, its load-time checks, `dictionary_parameters_barrier_rules.csv` and the rendered `configs/README.md`, with tests for a group holding no corrections and for two rows on one crossing
+- [x] Add the bundle, `extends: default_tuned`: `config.yaml`, `parameters_barrier_rules.csv` (the table above), README, checksum written by hand (`regen_provenance.R` would move other bundles)
+- [x] Prove no other bundle moves: tokens, `config_hash` and `barrier_rule_id` under `default` equal before and after
 
 ## Phase 2: the barrier token in the export and tiles (batch 58)
 
@@ -95,7 +106,7 @@ operator: the province's table holds those two and `REMEDIATED` today.
 - [ ] Read each tiles file at z14 against its rows: #593's `check.R` extended to compare text and to read an absent property as NULL; 0 differences; every segment with access 1 or 2 carries a token
 - [ ] Publish only on the owner's yes (decision 7), then compare downloaded md5s with the manifest
 
-## Phase 5: the roll-up table (batch 59, #631; decision 11 may move it to its own PR)
+## Phase 5: the roll-up table (batch 59, #631): its own PR (decision 11)
 
 - [ ] Run the member check with `--batch 59`. Under decision 11 (a), build nothing here: write this phase and decisions 8 and 9 into #631's body, leave #631 open, and say so in the PR
 - [ ] Tests first, then `lnk_scenario_rollup()` in `R/lnk_scenario_rollup.R` (with its test file, man page, `NAMESPACE` and a `pretest_inputs.csv` row): km by group, config, barrier scenario, species, habitat, access, barrier token and, under decision 9 (a), waterbody with lake connection lines as their own value
@@ -105,55 +116,6 @@ operator: the province's table holds those two and `REMEDIATED` today.
 - [ ] Manifest: an entry with the source parts' md5s; `.lnk_manifest_write()` and `.lnk_manifest_previous()` carry it forward, or drop it and its file when any config it covers is exported again
 - [ ] `habitat_publish.R --rollup`: `verify_tree()`, the upload list with its content type, `version_id`, the check for what a publish would lose, the stale-delete prefixes (`rollup` is not among them today), and `.lnk_publish_refusals()` for a stale or dirty table; `lnk_catalog()` lists it
 - [ ] Build it on Phase 4's root, publish it under decision 7's answer, and read it back
-
-## Open decisions
-
-1. **What should the scenario be called?** The name is stored in every log row, file path and map layer.
-   - (a) Recommended: `default_tuned_outlet_drop`. It says what it starts from and what it changes.
-   - (b) `default_tuned_drop50`. Shorter, and it names the 0.5 m, so another threshold would need another name.
-   If not answered: (a).
-2. **Is a drop of exactly 0.5 m a barrier?** It decides 14 crossings on these two groups' network.
-   - (a) Recommended: yes. It matches "0.5 m or more" in #630 and how the province reads its own limits.
-   - (b) no. Those 14 become passable.
-   If not answered: (a).
-3. **Do our own field assessments still override the outlet-drop rule?** We have none recorded yet.
-   - (a) Recommended: yes. A crew's result wins, as it does in `default`. Nothing changes on the map today.
-   - (b) no. The drop decides even where our crew disagreed.
-   If not answered: (a).
-4. **Should a remediated crossing stay passable when its old drop was 0.5 m or more?** None are in these two groups.
-   - (a) Recommended: yes. The measurement predates the fix. This is an exception to "whatever the province's result says".
-   - (b) no. If the scenario is run elsewhere, 21 fixed crossings province-wide show as barriers again.
-   If not answered: (a).
-5. **May I release a new version of the crate package, adding the barrier column to the export format?** Nothing past the new config can be exported or drawn without it.
-   - (a) Recommended: yes, as an optional column of the existing format, as `access` was. Existing files still load; the next province export must redo every config in its root. A release cannot be taken back, only followed by another.
-   - (b) yes, but as a second format beside the first. Nothing old is touched, but every reader then has two formats to support. This release cannot be taken back either.
-   - (c) no. The build stops after the new config, with no map.
-   If not answered: the crate change is prepared as a pull request and the build stops there, with nothing released.
-6. **Put the new map files out as version 2, or change version 1?** link makes one version at a time.
-   - (a) Recommended: version 2. The version 1 files already published stay where they are, but link can no longer make new ones, so a map on version 1 must move to version 2 to get newer data.
-   - (b) change version 1. One address for maps, but it reverses our rule that a released version never changes.
-   If not answered: version 2, as (a).
-7. **May I publish the trial, and where?** The files are private, and no live province data changes.
-   - (a) Recommended: yes, to a new prefix, `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`. The current trial stays. It can be undone, by deleting every stored version of the new files, since nothing there expires by itself.
-   - (b) yes, over the current trial prefix. Its version 1 tiles and its change map are removed, so a map reading them breaks; old versions stay recoverable in the bucket.
-   - (c) no. Build and check locally only.
-   If not answered: nothing is published, as (c).
-8. **CSV or Parquet for the roll-up table?**
-   - (a) Recommended: CSV. A web page, a report or a spreadsheet opens it directly, and it is small.
-   - (b) Parquet. It keeps column types, but a web page needs extra code to read it.
-   If not answered: (a).
-9. **Split the km by stream, lake and wetland?**
-   - (a) Recommended: yes, as a column, with lake connector lines in their own rows. Readers can add them up or leave them out.
-   - (b) no. A smaller table, but lake km cannot be separated from stream km.
-   If not answered: (a).
-10. **Where someone has already corrected a crossing's status by hand, does that correction stand over the drop?** The shared corrections list came with bcfishpass and is based on imagery and comments.
-    - (a) Recommended: yes. Two crossings with a 0.5 m drop stay passable (one is noted as a bridge) and ten with a small drop stay barriers. It needs a small code change.
-    - (b) no. The drop decides, so those two become barriers and those ten become passable.
-    If not answered: corrections stand, as (a).
-11. **Deliver the roll-up table in this pull request, or in its own after it?**
-    - (a) Recommended: its own. The scenario and its map arrive sooner and each review is smaller; the table follows from #631, with a second small trial publish.
-    - (b) the same one. Everything arrives together, later, in one large review.
-    If not answered: its own, as (a).
 
 ## Owed at the end (reported, done after merge)
 
