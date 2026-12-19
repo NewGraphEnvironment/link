@@ -109,3 +109,10 @@ mandate; the merge stays with me.
 - crate 0.26.0 released (tag at `04e8296a`), after three review rounds, each of the last two finding a defect in the wording the round before had changed; the note was cut back to the token names and a pointer to the rules file, and the loop ended on a claim-by-claim check. The scratch library holds the release; the export, load, publish and tiles tests pass on it.
 - Builds launched from `62271aba` (`default`, then the scenario); `default_tuned` follows `default`'s seed.
 - #631's body holds Phase 5's plan and decisions 8 and 9.
+
+## Phase 3, 2026-12-19 (under way)
+
+- `/code-check branch` rounds 1 and 2 run while the builds model (`review-round1.md`, `review-round2.md`); round 2 found defects inside round 1's fixes to `measure.R`, so the loop ends by enumeration, with round 3 covering the evidence, `research/barrier_rules.md` and the `CLAUDE.md` block.
+- `measure.R` works out the expected PSCIS barriers and the PSCIS marks itself. On #593's `default_tuned` build both equal what the build holds: 1,322 crossings in the five closure groups and the mark on 71,399 BULK and MORR segments, none different.
+- The builds run at `62271aba`. Nothing under `R/` that a build reads, and nothing in the scenario bundle, has changed since; if either does, the scenario is rebuilt.
+- Next, in order: seed `default_tuned`'s eight line-rule groups from `default`'s build and build it; run `measure.R`; commit the run logs' evidence; write the measured change into `research/barrier_rules.md`; then Phase 4's export, `check_tiles.R` and publish.

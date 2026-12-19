@@ -8,9 +8,13 @@
 #                  PSCIS crossings, the marks they set and the second token
 #   expected.csv   PSCIS barriers in each build against the set worked out here
 #                  from the assessment, its status and the correction
+#   marks.csv      has_barriers_pscis_dnstr in each build against the PSCIS
+#                  barriers it persisted, worked out here per BULK and MORR
+#                  segment with fwa_downstream()
 #   crossings.csv  PSCIS crossings that leave or join the barrier set, one row
-#                  each, with the drop, status and correction behind it
-#   crossings_kept.csv  the PSCIS barriers the scenario keeps, by reason
+#                  each, with the drop, status and correction behind it, over
+#                  every group both hold
+#   crossings_kept.csv  the PSCIS barriers the scenario holds, by reason
 #   status.csv     measured PSCIS crossings of the 13 modelled groups by
 #                  assessment status
 #   tokens_km.csv  km per species, habitat and barrier token under each config
@@ -19,8 +23,9 @@
 #
 # Exits 1 when a compared table differs in anything but PSCIS barriers, the
 # marks they set and the mapping code's second token; when a build's PSCIS
-# barriers are not the expected set; or when the groups both modelled were not
-# built clean at one commit with the same tokens. The log tables are not
+# barriers are not the expected set; when a PSCIS mark does not follow from
+# them, or a group's recompute did not finish after its model; or when the
+# groups were not built clean at one commit with the same tokens. The log tables are not
 # compared. default_tuned holds its line-rule groups as rows seeded from
 # `default`, so those are compared in barriers and their overrides only.
 #
@@ -69,6 +74,22 @@ held <- q("SELECT DISTINCT watershed_group_code AS w FROM %s.barriers
           base, scen)$w
 if (!setequal(held, lg$watershed_group_code[lg$s == scen])) {
   fail <- c(fail, "default_tuned does not hold every group the scenario modelled")
+}
+rc <- q("SELECT l.s, l.watershed_group_code FROM (
+   SELECT '%1$s' AS s, watershed_group_code, max(date_end) AS model_end
+     FROM %1$s.log GROUP BY 2
+   UNION ALL SELECT '%2$s', watershed_group_code, max(date_end)
+     FROM %2$s.log GROUP BY 2) l
+  WHERE NOT EXISTS (
+    SELECT 1 FROM (SELECT '%1$s' AS s, watershed_group_code, date_start, date_end
+                     FROM %1$s.log_recompute
+                   UNION ALL SELECT '%2$s', watershed_group_code, date_start, date_end
+                     FROM %2$s.log_recompute) r
+     WHERE r.s = l.s AND r.watershed_group_code = l.watershed_group_code
+       AND r.date_end IS NOT NULL AND r.date_start >= l.model_end)", base, scen)
+if (nrow(rc) > 0L) {
+  fail <- c(fail, paste("not recomputed after its model:",
+                        paste(rc$s, rc$watershed_group_code, collapse = ", ")))
 }
 in_set <- function(x) sprintf("watershed_group_code IN (%s)",
                               paste(sprintf("'%s'", x), collapse = ","))
@@ -166,7 +187,7 @@ x <- q("SELECT DISTINCT p.stream_crossing_id::text AS id_barrier,
          WHERE p.%s
            AND EXISTS (SELECT 1 FROM %s.streams s
                         WHERE s.blue_line_key = p.blue_line_key
-                          AND s.watershed_key = s.blue_line_key)", scen, wm, scen)
+                          AND s.watershed_key = s.blue_line_key)", scen, wh, scen)
 x <- merge(x, fixes, all.x = TRUE)
 bars <- c("BARRIER", "POTENTIAL")
 x$status_says <- ifelse(is.na(x$correction), x$result, x$correction) %in% bars
@@ -177,7 +198,7 @@ x$reason <- ifelse(!is.na(x$correction), "status_corrected",
 x$drop_says <- ifelse(x$reason == "outlet_drop", x$outlet_drop >= 0.5,
                ifelse(x$reason == "remediated", FALSE, x$status_says))
 pb <- function(s) q("SELECT DISTINCT id_barrier FROM %s.barriers
-   WHERE %s AND barrier_source = 'PSCIS'", s, wm)$id_barrier
+   WHERE %s AND barrier_source = 'PSCIS'", s, wh)$id_barrier
 x$in_default_tuned <- x$id_barrier %in% pb(base)
 x$in_scenario <- x$id_barrier %in% pb(scen)
 stray <- setdiff(c(pb(base), pb(scen)), x$id_barrier)
@@ -193,16 +214,36 @@ wr(x[x$status_says != x$in_default_tuned | x$drop_says != x$in_scenario, ],
    "expected_differ.csv")
 if (length(stray) > 0L) fail <- c(fail, paste(length(stray), "barriers on no placed crossing"))
 if (any(expected$differ > 0L)) fail <- c(fail, "PSCIS barriers are not the expected set")
-two <- x$watershed_group_code %in% c("BULK", "MORR")
-ch <- x[two & x$in_default_tuned != x$in_scenario, ]
+ch <- x[x$in_default_tuned != x$in_scenario, ]
 ch$change <- ifelse(ch$in_scenario, "joins", "leaves")
 ch <- ch[order(ch$watershed_group_code, as.numeric(ch$id_barrier)), ]
 wr(ch[, c("id_barrier", "watershed_group_code", "change", "outlet_drop",
           "result", "status", "correction", "reason")], "crossings.csv")
 k <- stats::aggregate(id_barrier ~ watershed_group_code + reason,
-                      x[two & x$in_scenario, ], length)
+                      x[x$in_scenario, ], length)
 names(k)[3] <- "crossings"
 wr(k, "crossings_kept.csv")
+
+# ---- the marks follow from the persisted barriers ----------------------------
+mark <- function(schema) q("WITH b AS MATERIALIZED (
+    SELECT DISTINCT blue_line_key, downstream_route_measure, wscode_ltree,
+                    localcode_ltree
+      FROM %1$s.barriers WHERE %2$s AND barrier_source = 'PSCIS')
+  SELECT count(*) AS segments, count(*) FILTER (WHERE m.mark) AS marked,
+         count(*) FILTER (WHERE m.mark IS DISTINCT FROM m.below) AS differ
+    FROM (SELECT a.has_barriers_pscis_dnstr AS mark, EXISTS (
+            SELECT 1 FROM b WHERE b.wscode_ltree @> s.wscode_ltree
+              AND whse_basemapping.fwa_downstream(
+                s.blue_line_key, s.downstream_route_measure, s.wscode_ltree,
+                s.localcode_ltree, b.blue_line_key, b.downstream_route_measure,
+                b.wscode_ltree, b.localcode_ltree, true, 1)) AS below
+            FROM %1$s.streams s
+            JOIN %1$s.streams_access a USING (id_segment, watershed_group_code)
+           WHERE s.%3$s) m", schema, wh, w2)
+marks_chk <- rbind(cbind(config = "default_tuned", mark(base)),
+                   cbind(config = "default_tuned_xing", mark(scen)))
+wr(marks_chk, "marks.csv")
+if (any(marks_chk$differ > 0)) fail <- c(fail, "PSCIS marks do not follow the barriers")
 
 # ---- a status the rule would read as passable -------------------------------
 grp <- unique(lg$watershed_group_code[lg$s == scen])
@@ -237,7 +278,8 @@ for (x in sp) {
   d <- merge(one(base, x), one(scen, x), by = c("id_segment", "wsg"),
              suffixes = c("", ".s"))
   open <- d$access %in% c(1L, 2L)
-  if (anyNA(d$token[open]) || anyNA(d$token.s[open]) || any(!is.na(d$token[!open]))) {
+  if (anyNA(d$token[open]) || anyNA(d$token.s[open]) || any(!is.na(d$token[!open])) ||
+        any(!is.na(d$token.s[!open]))) {
     fail <- c(fail, paste(x, "token on a blocked segment, or none on an open one"))
   }
   for (h in c("accessible", "spawning", "rearing")) {
@@ -264,6 +306,7 @@ wr(do.call(rbind, mv), "tokens_moved.csv")
 cat("\n== what differs\n"); print(same, row.names = FALSE)
 cat("\n== PSCIS crossings\n")
 print(expected, row.names = FALSE)
+print(marks_chk, row.names = FALSE)
 print(table(ch$watershed_group_code, ch$change)); print(k, row.names = FALSE)
 cat("\n== km by token, both groups\n")
 print(stats::reshape(stats::aggregate(km ~ species + habitat + config + token, km, sum),
