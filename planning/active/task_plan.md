@@ -21,10 +21,10 @@
 
 ## Phase 2: checks and the PR
 
-- [ ] No new host or infrastructure identity in the added text (public repo)
-- [ ] `research_check.sh` reads the file `OK`
-- [ ] `research/README.md`'s row changes only if the file's scope moves
-- [ ] PR body carries `Bump: patch` (`research/` is in `.Rbuildignore`)
+- [x] No new host or infrastructure identity in the added text (public repo)
+- [x] `research_check.sh` reads the file `OK`
+- [x] `research/README.md`'s row changes only if the file's scope moves (it did not)
+- [x] Bump decided for the PR body: `Bump: patch` (`research/` is in `.Rbuildignore`)
 
 ## Not in scope
 
@@ -33,8 +33,8 @@
 
 ## Validation
 
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` over the branch: 4 rounds, ended by enumerating the document's claims
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Proof: each changed statement is checked against the code, a live read-only probe, or a committed log, listed claim by claim in `findings.md`.

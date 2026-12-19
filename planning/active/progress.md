@@ -14,3 +14,10 @@
 - Research check: `OK`, 1356 words
 - Commits: this one
 - Next: Plan review findings, `/code-check branch`, archive, PR
+
+## Phase 2, 2026-12-19
+
+- Completed: Plan review folded; `/code-check branch`, 4 rounds (3, 2, 2 and 3 findings, all fixed)
+- Round 4 numbered 157 claims: 147 hold, 7 not checkable, 3 false and then fixed, each fix probed
+- Commits: dd8fbf1b, 6b71b823, 5f4879ec, 9cd3a79e, 1fd49e26
+- Next: archive, PR
