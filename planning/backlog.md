@@ -283,7 +283,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/632 | E | 29, 37 | opus |
 | - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
 | - [x] 41 | #622 | 55: upper-case species codes in `lnk_presence()` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/629 | M | — | sonnet |
-| - [ ] 42 | #627 | 56: `research/upstream_input_provenance.md` re-read against the code (1 issue) | open | N | — | sonnet |
+| - [x] 42 | #627 | 56: `research/upstream_input_provenance.md` re-read against the code (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/643 | N | — | sonnet |
 | - [x] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/634 | L | 29, 37, 38, 39 | opus |
 | - [x] 43 | #637 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/642 | O | — | sonnet |
 | - [ ] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | — | opus |
@@ -1193,7 +1193,7 @@ and the build is no longer one to run headless. No open move touches these files
 
 ### 56. `research/upstream_input_provenance.md` re-read against the code
 
-- [ ] Carried by move 42, #627
+- [x] Carried by move 42, #627 (merged in https://github.com/NewGraphEnvironment/link/pull/643)
 
 **Touches:** `research/upstream_input_provenance.md`, `research/README.md`
 
