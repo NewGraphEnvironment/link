@@ -197,6 +197,34 @@ the research check (2 files flagged: `upstream_input_provenance.md` on age, plac
 2026-05-11 parity record on sections, a historical file move 24 left as it is) · the pass's own issue, #633 ·
 two umbrellas filed, for moves 43 and 44; #635 and #636, filed after the report, are left for the next pass
 
+**Verified:** 2026-12-18 against 32 open issues · **Produced by:** a read of the two open issues the file
+did not place (#635, #636) and of #616, which #636 names, and their comments (none carried any); each premise
+against `origin/main` (3c1f97f5, link 0.112.2): CI runs `R CMD check` alone (`.github/workflows/R-CMD-check.yaml`
+calls the shared check workflow), and the latest run on `main` (2026-12-18) skipped 618 tests, 380 of them
+because a source file the test reads (in `data-raw/`, `scripts/`, `R/` or `research/`, or `inst/` by its source
+path) or the git checkout is not where the built package's tests look, the rest for a database
+(223), CI itself (7), tippecanoe (7) or a locale (1), so #635 is open; `.frs_connected_waterbody()` in fresh is
+the same at v0.58.0, at v0.60.1 (link's pin) and at v0.61.2 (its latest release), so no newer pin changes #636's
+statement, and BABL built under `default` in 5.7 to 5.9 min on v0.60.1 before kokanee returned, so the fresh change
+is not BABL's cause; in #608's build of BABL (schema `zz608_main`) kokanee holds 1,176 rearing segments against
+sockeye's 1,276, so the rearing count does not explain it (the spawning segments each step read in are not known),
+while kokanee's blank
+`spawn_connected_lake_adjacent` in `default`'s `dimensions.csv` sends it through the clustering and
+lake-distance arm that sockeye's `no` skips, which neither issue names; its parts are not timed, but sockeye takes
+the same arm under `bcfishpass`, where BABL took 70 to 73 min (`data-raw/logs/known_habitat_573/`) and SHUL's
+`INSERT INTO pg_temp.frs_qual_spawn_sk` ran at least 41 of its 43.7 min
+(`data-raw/logs/snap_tie_478/before_bcfishpass_SHUL.log`); open work in the
+other repositories on these subjects (`repo:NewGraphEnvironment/fresh is:open kokanee`, `... connected`;
+`repo:NewGraphEnvironment/knowledge is:open kokanee`; `repo:NewGraphEnvironment/flows is:open tests`): in fresh
+an open move on the connectivity step, which edits the same file and may edit the same function, and in flows
+two issues on the check's setup time and on skipping tests for article-only pushes; the outside waits re-read:
+crate's snapshot contract (move 15), fwapg's decision on the default downstream walk (#366) and fresh's move
+giving `id_segment` its identity at assignment (#203), all still open; the research check (2 files flagged:
+`upstream_input_provenance.md` on age, placed in batch 56, and the 2026-05-11 parity record on sections, a
+historical file move 24 left as it is) · the pass's own issue, #640 · two umbrellas filed, for moves 45 and 46;
+#616 leaves the speed track's queue for batch 60; move 17 waits on move 45; at the go (2026-12-19) #626 and
+#637 had closed with move 43's merge (PR #642), and #641, filed after the report, is left for the next pass
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -234,7 +262,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/594 | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39, 40 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39, 40, 45 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
@@ -255,15 +283,17 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 38 | #608 | 51: `default`'s known-habitat range rule (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/632 | E | 29, 37 | opus |
 | - [x] 39 | #609 | 52, 53: the crossings CSV read dropped, a temp-table test scoped to its session (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/614 | L | — | sonnet |
 | - [x] 41 | #622 | 55: upper-case species codes in `lnk_presence()` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/629 | M | — | sonnet |
-| - [ ] 42 | #627 | 56: `research/upstream_input_provenance.md` re-read against the code (1 issue) | open | N | — | sonnet |
+| - [x] 42 | #627 | 56: `research/upstream_input_provenance.md` re-read against the code (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/643 | N | — | sonnet |
 | - [x] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/634 | L | 29, 37, 38, 39 | opus |
 | - [x] 43 | #637 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/642 | O | — | sonnet |
 | - [ ] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | — | opus |
+| - [ ] 45 | #644 | 60: the kokanee spawning step that stops a provincial `default` run (2 issues) | open | Q | — | opus |
+| - [ ] 46 | #645 | 61: tests that need the source checkout run in CI (1 issue) | open | R | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (KOTL's `default` build took about five times as long once kokanee was modelled, cause not measured; a step-timed rebuild of KOTL says which step, and the next provincial run's per-group minutes whether other kokanee groups slowed), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient once move 12 lands, #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -334,6 +364,8 @@ built and knowledge#120 reads it.
 | 57 | #637 | upper-case codes in `lnk_presence(groups =)`: #626 | 1 | — | likely | one function, its test, its roxygen and the dictionary's line references to it; the package's own runs pass lower case (the bundle path folds first), so no output moves; folding matches `is_present()`, which move 41 folded, and a refusal would go to the owner, the build then not headless |
 | 58 | #638 | a crossing-rule scenario drawn on the tiles: #630 | 1 | the bundle's name; whether exactly 0.5 m is a barrier; whether our own field assessments still decide over the outlet-drop rule; the mapping code's second token as an optional column of the export's v1 contract (a crate release first, as `access` was) or a new contract; tiles contract v2 (the v1 contract forbids a column change and `R/lnk_tiles_build.R` pins its fingerprint) unless the owner reverses that rule; the trial-prefix publish on the owner's word | — | one new export column, two two-group builds and one trial publish, which batch 59's table reads |
 | 59 | #638 | a roll-up table beside the tiles: #631 | 1 | CSV or Parquet; whether lake and wetland km are split out as `lnk_rollup_wsg()` does; the function's name | — | the same publish driver, manifest and read-back as batch 58, and its access classes are batch 58's column |
+| 60 | #644 | the kokanee spawning step: #636, #616 | 2 | only if the plan would change kokanee's rule rather than fresh's statement, which moves output: whether kokanee keeps the test that spawning above a rearing lake touches the lake, which `default` already dropped for sockeye | — | one timed rebuild of BABL and KOTL answers both issues, and one fresh release and pin fixes both; move 17's `default` runs cannot finish without it |
+| 61 | #645 | source-checkout tests in CI: #635 | 1 | — | likely | one workflow job, proved by one wrong line number failing it |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -691,7 +723,7 @@ one fresh, `streams_parent` rebuilt, then a province-wide `default_parent` build
 (`study_area_run.sh --config=default_mad`), #389's last box (its other boxes landed in PR #586). Every re-model owed since 0.82.0 rides the `default` run; the pre-run gate runs on
 each bundle first, and every host's primitives are re-snapshotted. Gate: the operator's word, and the run
 decisions stated per run; whether move 11's `acc` row goes in first. It waits on moves 31 and 34 (the fresh pin the
-builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 37 and 38, so the runs wait on them through it.
+builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 37 and 38, so the runs wait on them through it. Move 45 (the kokanee spawning step, which stopped 13 groups of the 2026-12-16 run) lands before it too.
 knowledge waits on it: knowledge#220
 lists this build as member 2 of its publish umbrella.
 
@@ -1161,7 +1193,7 @@ and the build is no longer one to run headless. No open move touches these files
 
 ### 56. `research/upstream_input_provenance.md` re-read against the code
 
-- [ ] Carried by move 42, #627
+- [x] Carried by move 42, #627 (merged in https://github.com/NewGraphEnvironment/link/pull/643)
 
 **Touches:** `research/upstream_input_provenance.md`, `research/README.md`
 
@@ -1244,6 +1276,60 @@ parts, so this batch follows it. The issue's gate questions: CSV or Parquet, and
 split out as `lnk_rollup_wsg()` does. It shares batch 58's publish driver, manifest and read-back, so the move
 pays for one trial publish.
 
+### 60. The kokanee spawning step that stops a provincial `default` run
+
+- [ ] Carried by move 45, #644
+
+**Touches:** `DESCRIPTION`, `R/lnk_preflight_fresh.R`, `inst/extdata/configs/dictionary_parameters_fresh.csv`, `inst/extdata/configs/README.md`, `data-raw/pretest_inputs.csv`, `RUNBOOK.md`, `CLAUDE.md`, a new `data-raw/logs/kokanee_connect_636/`
+
+#636 (BABL under `default` takes about two hours since kokanee returned with #553, against 5.7 to 6.9 min
+before, and a provincial run on 2026-12-16 with a 60 min statement bound lost 13 groups, each in
+`INSERT INTO pg_temp.frs_qual_spawn_ko`, in fresh's `.frs_connected_waterbody()`) and #616 (KOTL's build took
+about five times as long with kokanee, the cause not measured; KOTL is one of the 13). Time the step first, on a
+quiet database, on BABL, KOTL and one kokanee group that finished: each part of that statement on its own (the
+test of each spawning segment against every rearing segment, the clustering, and the distance from each cluster
+to every lake polygon), at kokanee's inputs and at sockeye's. Kokanee takes the last two parts and sockeye does
+not, because `default`'s `dimensions.csv` leaves `spawn_connected_lake_adjacent` blank for kokanee and fresh reads
+blank as yes. Sockeye takes them under `bcfishpass`, where BABL took 70 to 73 min and SHUL 44 to 46, against 5.7 to
+6.9 for BABL under `default` before kokanee returned (`data-raw/logs/known_habitat_573/`,
+`data-raw/logs/snap_tie_478/`), so those parts are the likely cause and sockeye there is a second case to time. The
+bundles differ in other ways too, so it is not proof. The fix is fresh's, the statement rewritten to return the same segments, as a pull request there
+from a branch, with the timings, under fresh's own merge gate; then link pins the release that carries it, which
+moves the `R/frs_habitat.R` line references in `dictionary_parameters_fresh.csv` (no test reads them). fresh has an open move on the same
+step (`repo:NewGraphEnvironment/fresh is:open connected`), so read it before writing the pull request. Should
+fresh's release not be out when the rest is ready, the build stops with its work pushed and the move `**waiting** on`
+that release: merging without the pin would tick this move and free move 17 with the step still slow. Setting kokanee's cell to `no` would also skip the two parts, and would credit spawning above a lake that
+does not touch it, as `default` already does for sockeye, so it changes output and goes to the owner only if the plan would take it. Done when: each
+part's minutes are recorded for the three groups, with the statement's share of KOTL's extra minutes (#616's
+question); the rewritten statement gives the same spawning flags as the old one in each, and for sockeye in BABL
+and SHUL under `bcfishpass`; BABL and KOTL each build under `default`, alone on a quiet database, within twice their
+minutes before kokanee (BABL 5.7 to 6.9, KOTL 4.8); and the other 11 groups the 2026-12-16 run lost are built or
+named with their time. KOTL's whole build took 24.7 min in #553 and this one statement passed 60 in that run, so building inside
+the bound here would prove nothing. Move 17's provincial `default` runs wait on it.
+Members: #636, #616.
+
+### 61. Tests that need the source checkout run in CI
+
+- [ ] Carried by move 46, #645
+
+**Touches:** `.github/workflows/R-CMD-check.yaml`
+
+#635 (a test that reads `R/`, `data-raw/` or the git history skips under `R CMD check`, which tests the built
+package, so #622's merge left `test-dictionaries.R` failing on `main` while CI read green). On `main`'s run of
+2026-12-18, 380 of the 618 skips were for a source file or the git checkout, which the built package does not hold. The change adds a job that runs the suite from
+the checkout (`devtools::test()`), with the live database tests still skipping, beside the shared check job in
+link's own workflow; an input of the shared workflow is the alternative, which every package calling it would
+carry, and a mechanism the plan decides and names. The checkout needs the whole git history, because the
+vocabulary's append-only test reads `origin/main`. The plan measures how long the job takes, and whether any of
+the 380 fails or still skips on the runner (they have run on our own machines only). A test that fails there is fixed or given a skip that says why, and the
+plan adds its file to the Touches line. Some start `Rscript` on a `data-raw/` script, which can load the installed
+link, so the plan checks whether the job must install it. Naming dictionary lines by function rather than number, the issue's other option,
+removes one failure and not the class, so it is not this batch. Done when: a wrong `R/` line number in
+`dictionary_presence_groups.csv`, put in and taken out again, fails CI on the pull request; the job's log shows no
+skip for a file this repository holds, and every other skip not for a database is listed with its reason; and the
+job's minutes are in the workflow's header comment.
+Members: #635.
+
 ## Singles
 
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key; fresh's half is its open move giving `id_segment` its identity at assignment (its two earlier issues closed).
@@ -1254,6 +1340,8 @@ pays for one trial publish.
 
 ## Closed and transferred
 
+- #637: closed 2026-12-18 by PR #642 (0.112.3), move 43's merge, after this pass's report and before its go.
+- #626: closed 2026-12-18 by PR #642 (0.112.3), batch 57: `lnk_presence(groups =)` ignores the case of species codes.
 - #593: closed 2026-12-14 by PR #618 (0.110.0), on the publish track: the change tiles of `default` against `default_tuned` on BULK and MORR, after this pass's report and before its go.
 - #553: closed 2026-12-14 by PR #613 (0.109.0), move 29's merge, after this pass's go and before its build.
 - #516: closed 2026-12-14 by PR #613 (0.109.0), batch 38: kokanee back in `default`.
