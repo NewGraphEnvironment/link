@@ -2,31 +2,38 @@
 
 Measured 2026-09-01 while scoping link#262's follow-ups (link#264, link#265).
 Neither fact is visible from the code, and both cost real probing.
-**Verified:** 2026-10-13 (the object-store sections and "What pins each input
-today") · **Issues:** link#262, #264, #265, #270, #273 · **Produced by:**
-`curl -I` probes; `data-raw/snapshot_bcfp.sh` and `lnk_artifact_probe()` live
-on m1, 2026-10-13 (`planning/archive/2026-10-issue-265-source-artifact-identity/`).
+**Verified:** 2026-12-19 (every section, against link 0.112.3 and live
+read-only probes) · **Issues:** link#262, #264, #265, #266, #270, #273, #276,
+#446, #451, #465, #494, #623 · **Produced by:** `gh api` compares and
+`curl -I` probes, 2026-12-19; `data-raw/snapshot_bcfp.sh` and
+`lnk_artifact_probe()` live on m1, 2026-10-13
+(`planning/archive/2026-10-issue-265-source-artifact-identity/`).
 
 ## fwapg and bcfishobs are **forks** of `smnorris/*`
 
-| repo | fork of | divergence |
-|---|---|---|
-| `NewGraphEnvironment/fwapg` | `smnorris/fwapg` | 0 ahead, **5 behind** |
-| `NewGraphEnvironment/bcfishobs` | `smnorris/bcfishobs` | **identical** |
+**Verified:** 2026-12-19 (`gh api repos/smnorris/<repo>/compare/...`).
 
-Both carry **zero local commits**. That is *why* `fwapg_sha` resolves against
-upstream at all — an accident of being 0-ahead, not a property of the field.
+| repo and branch | against upstream's `main` |
+|---|---|
+| fwapg `main` (the fork's default) | 0 ahead, 1 behind |
+| fwapg `newgraph` | 313 ahead, 1 behind |
+| bcfishobs `master` (the fork's default) | identical |
+| bcfishobs `nge-setup` | 4 ahead, 0 behind |
 
-**The consequence for any "just patch the loader" proposal:** a stamping commit
-makes the fork 1-ahead, at which point the SHA stops resolving upstream and every
-future sync becomes a merge rather than a fast-forward. So loader-side stamping
-has a real cost, and it is not the cost people expect.
+The default branches carry no local commits; other branches do. That matters for
+`fwapg_sha`, which is a checkout's HEAD: a checkout on `newgraph` stamps a commit
+upstream does not hold. Of 11 commits found recorded as `fwapg_sha` under
+`data-raw/logs/`, ten are in the fork and not in upstream `main`; only `e6e1eb0`
+(2026-04-17) is in upstream. So resolve a `fwapg_sha` against
+`NewGraphEnvironment/fwapg`. A commit never pushed there resolves only in the
+checkout that made it.
 
-`CLAUDE.md`'s *never write into `smnorris/*` without explicit approval* rule
-governs the **upstream**, not our forks — but the divergence cost applies either
-way.
+Recording what a load fetched needs no commit on either fork: link#270 does it
+from link's side.
 
 ## The FWA object store is versioned, and asymmetrically readable
+
+**Verified:** 2026-12-19 (anonymous `curl -I` and `GET`).
 
 `fwapg/load.sh` pulls from
 `https://nrs.objectstore.gov.bc.ca/bchamp/fwapg/…` — BC gov ECS
@@ -52,10 +59,13 @@ recorded *at load time* is gone. Same argument as link#262 one layer down:
 provenance that cannot be retrofitted. It is also a concrete instance of
 `CLAUDE.md`'s "Public bucket ≠ listable: GetObject vs ListBucket".
 
-### Recording it (link#265, 2026-10-13)
+### Recording it (link#265)
 
-`provenance.source_artifact` now records it, and each run copies what it read
-into `log_input.artifact_*`. Three facts measured while building that:
+**Verified:** 2026-12-19 (`R/lnk_artifact.R`, `R/lnk_preflight_vintage.R`,
+`data-raw/snapshot_bcfp.sh`; GDAL 3.13.3).
+
+`provenance.source_artifact` records it, and each run copies what it read
+into `log_input.artifact_*`.
 
 - **A loader can pin its read to the version it recorded.** GDAL keeps a
   query string on a `/vsicurl/` URL and sends `?versionId=` on the HEAD and
@@ -63,52 +73,72 @@ into `log_input.artifact_*`. Three facts measured while building that:
   to the current object, and the layer name still comes from the basename. So
   `snapshot_bcfp.sh`'s HEAD-then-read-that-version makes "recorded" equal
   "loaded" by construction. It also stops a mid-read replacement mixing two
-  versions across range requests.
-- **The store's vintages, 2026-10-13.**
+  versions across range requests. When the HEAD fails or returns no version
+  id, the load is unpinned and the row's notes say so.
+- **The store's vintages, 2026-12-19.**
   - The FWA parquets and all 246 per-group stream-network objects are dated
     2026-04-16.
   - `channel_width` / `discharge` `.csv.gz`: 2026-01-16.
-  - `bcfishobs/observations.parquet`: 2026-09-22.
-  - `modelled_stream_crossings.gpkg.zip`: 2026-10-06.
+  - `bcfishobs/observations.parquet`: 2026-12-15 (2026-09-22 when read on
+    2026-10-13).
+  - `modelled_stream_crossings.gpkg.zip`: 2026-12-15 (2026-10-06 then).
 
-  Every one of the 252 FWA artifacts answered a HEAD with a version id (17 s
-  for all).
+  All 252 FWA objects answered a HEAD with a version id.
 - **A probe is weaker than it looks.** A HEAD after the fact says what is
-  current *now*. `lnk_artifact_probe()` keeps the earliest probe while the
-  row count is unchanged, so a store that moved on does not relabel what is
-  loaded. A reload that keeps the row count is still invisible to it. An equal
-  FWA version id on two runs is evidence, not proof, until fwapg's loader
-  writes `loader` rows (link#270). A probe is never a baseline for change
-  detection (link#273).
+  current *now*. `lnk_artifact_probe()` keeps an earlier probe that named
+  another version while the row count is unchanged, so a store that moved on
+  does not relabel what is loaded. A reload that keeps the row count is still
+  invisible to it. An equal FWA version id on two `probe` rows is evidence,
+  not proof.
+- **Change detection (link#273) reads `loader` rows only.**
+  `lnk_preflight_vintage()` HEADs each snapshot object whose load recorded an
+  ETag (observations, modelled crossings): a different ETag is stale at any
+  age, the same one current at any age, and a failed HEAD leaves the table on
+  the age of its load stamp. PSCIS and CABD hold no ETag and stay on age. The
+  FWA tables are not in that gate at all.
 
 ## PSCIS and CABD have no version handle, and the catalogue's dates are not one
 
-PSCIS loads from the BC Data Catalogue (`bcdata bc2pg`, WFS) and CABD from the
-CABD API. Neither returns anything like a version id. The catalogue does carry
-dates, but they move whether or not the content did: on 2026-10-13 all four
-PSCIS records showed `record_last_modified` 2026-10-13 and every resource's
-`last_modified` 2026-10-13T03:23:22 (`package_search` on the CKAN API). So a
-catalogue date cannot tell two loads apart. `provenance.source_artifact`
-records these as `kind = api`: URL, load time and row count only.
-`bcdata.log` (written by the upstream loader) holds `latest_download` per
-table, which is the same fact again.
+**Verified:** 2026-12-19 (`package_search` on the CKAN API; response headers;
+`R/lnk_artifact.R`, `data-raw/snapshot_bcfp_lib.sh`).
+
+PSCIS loads from the BC Data Catalogue (`bcdata bc2pg`, or the WFS read
+directly when its attempts are spent) and CABD from the CABD API. Neither
+service returned an `ETag`, `Last-Modified` or version header. The catalogue
+does carry dates, but on each read all four PSCIS records and their resources
+carried one shared stamp (2026-10-13T03:23:22, then 2026-12-18T03:22:12), so a
+catalogue date cannot tell two loads apart. `bcdata.log` (written by the
+upstream loader) holds `latest_download` per table, which says when, not what.
+
+`provenance.source_artifact` records these as `kind = api`: URL, load time, row
+count and, on a `loader` row, a `content_md5` of the table as loaded
+(link#465), which each run copies into `log_input.artifact_content_md5`. It
+says whether two loads hold the same rows. It is not a version: nothing can be
+re-fetched from it. The md5 is over each row's text in column order, so the
+layout matters: `cabd_load()` rebuilds `cabd.dams` as `ogc_fid, geom`, then
+CABD's fields, on every host (0.88.0, link#494). A PSCIS table loaded by the
+WFS fallback keeps another md5 than a `bc2pg` one holding equal values.
 
 ## The FWA artifacts have no single URL convention
 
-This is what makes a link-side probe insufficient. `load.sh` has **five** loading
-blocks with five URL shapes:
+**Verified:** 2026-12-19 (a `HEAD` of each filled cell; `load.sh` on fwapg
+`main`, which the line numbers below are from).
+
+This is why a guess at the URLs is no record of a load. `load.sh` has **five**
+fetching blocks with five URL templates:
 
 | primitive | whole `.parquet` | per-WSG | `.csv.gz` | reality |
 |---|---|---|---|---|
-| `fwa_stream_networks_sp` | 404 | **200** | — | per-WSG only, ~250 objects |
+| `fwa_stream_networks_sp` | 404 | **200** | — | per-WSG only, 246 objects |
 | `fwa_stream_networks_channel_width` | 404 | 404 | **200** | different format |
+| `fwa_stream_networks_discharge` | 404 | 404 | **200** | like `channel_width` |
 | `fwa_stream_networks_order_parent` | 404 | 404 | 404 | **derived in-DB** — `load/fwa_stream_networks_order_parent.sql` |
 | `fwa_lakes_poly` | **200** | 404 | — | |
 | `fwa_wetlands_poly` | **200** | 404 | — | |
 | `fwa_rivers_poly` | **200** | 404 | — | |
 | `fwa_obstructions_sp` | **200** | 404 | — | *(listed here as `fwa_obstacles_sp` until 2026-09-02 — see below)* |
 
-Two consequences worth not re-deriving:
+One consequence worth not re-deriving:
 
 - **`order_parent` is derived, not downloaded.** A NULL artifact there is correct
   and permanent; any schema must distinguish *derived* from *unrecorded* or it
@@ -123,10 +153,11 @@ restatements, which is why agreeing copies are not corroboration.
 - **"Only the loader knows the URL it built"** — used to argue that probing was
   impossible and the fork-divergence question was therefore on the critical path.
   **False.** `fwapg/load.sh:2` is `set -euxo pipefail`, so the loader already
-  traces every fully-expanded URL to stderr, including all ~250 per-WSG
+  traces every fully-expanded URL to stderr, including all 246 per-WSG
   `fwa_stream_networks_sp/$WSG.parquet` fetches. `./load.sh 2> run.log` is a
   complete, ordered record with **no change to fwapg at all** — no fork commit, no
-  upstream PR. That is link#270. The genuine obstacle is narrower and unchanged:
+  upstream PR. That is link#270, and `data-raw/fwapg_load_capture.sh` does
+  it. The genuine obstacle is narrower and unchanged:
   the watershed-group list comes from an OGR query against the remote parquet
   (`load.sh:40-43`), so a link-side reimplementation would drift from it.
 - **"`obstacles_sp` is a stale entry … absent from the bucket"** — the symptom was
@@ -134,31 +165,49 @@ restatements, which is why agreeing copies are not corroboration.
   exists anywhere in fwapg (repo-wide grep, zero hits), the real table is
   **`fwa_obstructions_sp`**, it *is* downloaded (`load.sh:20`), and it holds
   **32,541 rows** in our database. So the 39 NULL `log_input` rows were honest
-  about a question asked wrongly. Fixed in link#271 / v0.50.0; the doc line at
-  `R/lnk_pipeline_break.R:25` still carries the wrong name and is deliberately
-  left for reading rather than substitution.
+  about a question asked wrongly. Fixed in link#271 / v0.50.0.
 
 ## What pins each input today
 
+**Verified:** 2026-12-19 (`R/lnk_log.R`, `R/lnk_stamp.R`, `R/lnk_artifact.R`,
+`data-raw/study_area_run.sh`, `data-raw/study_area_verify.sql`).
+
 | input | pinned by | resolvable? |
 |---|---|---|
-| bcfishpass | `bcfp_model_version` + `bcfp_pin_source` | yes — link#262 |
-| fwapg (the code) | `fwapg_sha` | yes, but only *because* the fork is 0-ahead. It is the checkout's HEAD **at run time** (the dispatcher's, on cyphers), not the commit that ran `load.sh`: 70 commits apart over identical FWA tables (link#265) |
-| FWA (the data) | `log_input.artifact_*`, `probe` rows | evidence, not proof (above); `loader` rows are link#270 |
-| snapshot primitives (observations, crossings, PSCIS, CABD) | `log_input.artifact_*`, `loader` rows | yes for the two object fetches (version id). PSCIS and CABD are `api`, with no version handle: load time and row count only |
-| **bcfishobs** (the code) | `bcfishobs_sha` | yes since link#264 |
+| bcfishpass (the reference build) | `log.bcfp_model_version`, `bcfp_date_completed`, `bcfp_pin_source` | yes: the version ends in its commit (link#262), and the completion time tells apart rebuilds of one commit (link#446) |
+| fwapg (the code) | `log.fwapg_sha` | in the fork (above). It is a checkout's HEAD **at run time** (on a study-area run the dispatcher's, handed to every host), not the commit that ran `load.sh`: 70 commits apart over identical FWA tables (link#265) |
+| FWA (the data) | `log_input.artifact_*`, `probe` rows | evidence, not proof (above). `data-raw/fwapg_load_capture.sh` (link#270, shipped in 0.82.0) writes `loader` rows from `load.sh`'s trace and has not yet run against a real load |
+| observations, modelled crossings | `log_input.artifact_*`, `loader` rows | yes, by version id; none when the load was unpinned (above) |
+| PSCIS, CABD | `log_input.artifact_*`, `loader` rows | by content only (`artifact_content_md5`); there is no version to re-fetch |
+| bcfishobs (the code) | nothing: `bcfishobs_sha` is retired (link#451) | no. The object's version names the data, not the commit that built it |
+
+**One rule picks the bcfishpass build** (link#266, link#446). Each run takes the
+first of: `LNK_BCFP_MODEL_VERSION` and `LNK_BCFP_DATE_COMPLETED`, which a
+study-area run resolves once and hands to every host; the newest `LINEAR` build
+by `date_completed` in `bcfishpass.log`; this host's newest baseline-ledger row
+that loaded the reference views. `bcfp_pin_source` records which answered
+(`env`, `db`, `ledger`).
 
 `bcfishobs` is a *pipeline*, not a dataset: it matches observations onto the
 stream network, and `lnk_barrier_overrides()` counts those upstream of each
-barrier to decide which barriers are skipped. Different `bcfishobs` code →
-different matching → different barriers → different access. Tracked in link#264.
+barrier to decide which barriers are skipped. Different matching → different
+barriers → different access. No link run runs that code: it reads the matched
+result, `bcfishobs/observations.parquet`, so what names a run's observations is
+the object's version id. `study_area_verify.sql` fails a run in which a finished
+group's `log_input` has none.
 
 ## Related
 
-- link#264 — `fresh_sha` is unread from DESCRIPTION rather than absent;
-  `fresh_dirty` never set; `bcfishobs` unpinned
+- link#264 — `fresh_sha` unread from DESCRIPTION rather than absent,
+  `fresh_dirty` never set, `bcfishobs` unpinned (the last superseded by #451)
 - link#265 — record source-artifact identity (this document is its evidence base)
-- link#266 — link and `flooded` select the bcfp reference build by different rules
-- link#247 — `snapshot_stamp`, absorbed by #265 (the vintage gate reads load stamps)
-- link#270 — `loader` rows for the FWA tables, from a wrapper around `load.sh`
-- link#273 — change detection: compare a recorded loader ETag with a HEAD now
+- link#266, link#446 — one rule for the bcfp reference build
+- link#247 — `snapshot_stamp`, absorbed by #265 (the vintage gate reads load
+  stamps)
+- link#270 — `loader` rows for the FWA tables, from a wrapper around `load.sh`;
+  open until it has run against a real load
+- link#273 — change detection: a recorded loader ETag against a HEAD now
+- link#276 — a run refuses hosts that hold different snapshot primitives
+- link#451 — `bcfishobs_sha` retired
+- link#465 — content md5 for the `api` primitives
+- link#494 — one `cabd.dams` column layout on every host

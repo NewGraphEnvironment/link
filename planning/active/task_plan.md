@@ -9,15 +9,15 @@
 ## Phase 1: the re-read, one section at a time
 
 - [x] Before building: the move's member re-check for batch 56
-- [ ] Re-read each section against `origin/main` (60fd67d5) and the code it describes; date each section
-- [ ] (a) bcfishobs row: `bcfishobs_sha` is retired (#451); name what identifies the observations now
-- [ ] (b) bcfishpass row: add `bcfp_date_completed` and the one selection rule (#446, #266)
-- [ ] (c) `api` inputs carry a content md5 (#465); PSCIS/CABD section to match, with the one `cabd.dams` layout (#494)
-- [ ] (d) FWA row: the `load.sh` wrapper (#270) shipped and has not run against a real load
-- [ ] (e) Related list and the "never a baseline" / "evidence, not proof" lines: change detection shipped (#273)
-- [ ] (f) delete the stale `fwa_obstacles_sp` sentence
-- [ ] (g) fork section: re-probe and rewrite to what the numbers say, including the `fwapg_sha` row, whose "resolvable because 0-ahead" no longer holds
-- [ ] URL table: re-probe, and add the discharge object the table lacks
+- [x] Re-read each section against `origin/main` (60fd67d5) and the code it describes; date each section
+- [x] (a) bcfishobs row: `bcfishobs_sha` is retired (#451); name what identifies the observations now
+- [x] (b) bcfishpass row: add `bcfp_date_completed` and the one selection rule (#446, #266)
+- [x] (c) `api` inputs carry a content md5 (#465); PSCIS/CABD section to match, with the one `cabd.dams` layout (#494)
+- [x] (d) FWA row: the `load.sh` wrapper (#270) shipped and has not run against a real load
+- [x] (e) Related list and the "never a baseline" / "evidence, not proof" lines: change detection shipped (#273)
+- [x] (f) delete the stale `fwa_obstacles_sp` sentence
+- [x] (g) fork section: re-probe and rewrite to what the numbers say, including the `fwapg_sha` row, whose "resolvable because 0-ahead" no longer holds
+- [x] URL table: re-probe, and add the discharge object the table lacks
 
 ## Phase 2: checks and the PR
 
