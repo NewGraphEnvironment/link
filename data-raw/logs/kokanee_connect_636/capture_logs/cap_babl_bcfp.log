@@ -1,0 +1,49 @@
+[1] 0
+[1] 0
+[1] 161555
+[1] 0
+[capture] BABL bcfishpass indexes on streams and streams_habitat:
+CREATE INDEX streams_blk_drm_idx ON zz644w_babl_bcfishpass.streams USING btree (blue_line_key, downstream_route_measure)
+CREATE INDEX streams_blk_idx ON zz644w_babl_bcfishpass.streams USING btree (blue_line_key)
+CREATE INDEX streams_habitat_id_segment_idx ON zz644w_babl_bcfishpass.streams_habitat USING btree (id_segment)
+CREATE INDEX streams_habitat_lfid_idx ON zz644w_babl_bcfishpass.streams_habitat USING btree (linear_feature_id)
+CREATE INDEX streams_habitat_species_code_idx ON zz644w_babl_bcfishpass.streams_habitat USING btree (species_code)
+CREATE INDEX streams_habitat_wsg_idx ON zz644w_babl_bcfishpass.streams_habitat USING btree (watershed_group_code)
+CREATE INDEX streams_lfid_idx ON zz644w_babl_bcfishpass.streams USING btree (linear_feature_id)
+CREATE INDEX streams_localcode_btree_idx ON zz644w_babl_bcfishpass.streams USING btree (localcode_ltree)
+CREATE INDEX streams_localcode_gist_idx ON zz644w_babl_bcfishpass.streams USING gist (localcode_ltree)
+CREATE INDEX streams_wscode_btree_idx ON zz644w_babl_bcfishpass.streams USING btree (wscode_ltree)
+CREATE INDEX streams_wscode_gist_idx ON zz644w_babl_bcfishpass.streams USING gist (wscode_ltree)
+CREATE INDEX streams_wsg_idx ON zz644w_babl_bcfishpass.streams USING btree (watershed_group_code)
+CREATE UNIQUE INDEX streams_habitat_uk_1d04f31ebcfd ON zz644w_babl_bcfishpass.streams_habitat USING btree (linear_feature_id, id_segment, species_code)
+CREATE UNIQUE INDEX streams_id_segment_idx ON zz644w_babl_bcfishpass.streams USING btree (id_segment)
+Tracing function ".frs_connected_waterbody" in package
+"namespace:fresh"
+[1] ".frs_connected_waterbody"
+Tracing function ".frs_db_execute" in package "namespace:fresh"
+[1] ".frs_db_execute"
+NOTICE:  schema "pg_temp" does not exist, skipping
+
+NOTICE:  table "frs_clusters_bt" does not exist, skipping
+
+NOTICE:  table "frs_clusters_ch" does not exist, skipping
+
+NOTICE:  table "frs_clusters_co" does not exist, skipping
+
+NOTICE:  table "frs_clusters_sk" does not exist, skipping
+
+NOTICE:  table "streams_habitat_pre_cwb_sk" does not exist, skipping
+
+NOTICE:  table "frs_qual_spawn_sk" does not exist, skipping
+
+NOTICE:  table "frs_trace_lfid_sk" does not exist, skipping
+
+[capture] BABL bcfishpass SK step 90.65 min
+NOTICE:  table "frs_clusters_st" does not exist, skipping
+
+[capture] BABL bcfishpass connect done in 91.45 min
+NOTICE:  table "streams_habitat_connected_v0601" does not exist, skipping
+
+[1] 0
+[1] 161555
+BABL bcfp exit 0

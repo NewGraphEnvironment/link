@@ -115,8 +115,16 @@ trace(".frs_db_execute", where = asNamespace("fresh"), print = FALSE,
 t0 <- Sys.time()
 lnk_pipeline_connect(conn, aoi = wsg, cfg = cfg, loaded = loaded,
                      schema = schema)
+connect_min <- as.numeric(difftime(Sys.time(), t0, units = "mins"))
 cat(sprintf("[capture] %s %s connect done in %.2f min\n", wsg, bundle,
-            as.numeric(difftime(Sys.time(), t0, units = "mins"))))
+            connect_min))
+# The whole connect step at v0.60.1, beside final_check.csv's under the fix.
+# The five rows written on 2026-12-20 were copied from this line's output,
+# before the script wrote them itself.
+kc_append(data.frame(wsg = wsg, bundle = bundle,
+                     connect_minutes_v0601 = round(connect_min, 2),
+                     source = "capture_entry.R"),
+          file.path(here, "capture_connect.csv"))
 DBI::dbExecute(conn, sprintf(
   "DROP TABLE IF EXISTS %s.streams_habitat_connected_v0601", schema))
 DBI::dbExecute(conn, sprintf(
