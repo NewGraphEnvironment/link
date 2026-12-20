@@ -2439,6 +2439,17 @@ next dispatch.**
 - **Connectivity reads no size model.** `fresh::frs_habitat_connect()` takes no
   `params_method`; its one width test (`.frs_connected_waterbody`,
   `spawn_connected_cw_min`) is 0 for SK/KO in every bundle, so it is inert.
+- **The lake-adjacent spawning step (#644).** Where a species' rules leave
+  `lake_adjacent` TRUE (KO under `default`, which sets no key for it; SK under
+  `bcfishpass`; `default`'s SK sets `lake_adjacent: false`), `.frs_connected_waterbody()`
+  keeps spawning upstream of rearing only in clusters (segments chained through gaps of
+  1 m or less) lying within 2 m of a lake or reservoir of 200 ha or more. It is one
+  statement, and at fresh v0.60.1 PostgreSQL estimated its upstream set at one row and
+  re-ran the inlined cluster and lake test once per row: 26 to 146 min in KOTL, SHUL and
+  BABL, where its parts take seconds, and 13 groups lost at the 60 min bound on
+  2026-12-16. NewGraphEnvironment/fresh#382 computes that CTE once (`AS MATERIALIZED`),
+  with the same segments. The pre-run gate picks groups for a change to the step by
+  `lake_vertices` (§8d). Evidence: `data-raw/logs/kokanee_connect_636/`.
 - **Known spawning as a rearing trigger (#132).** `lnk_pipeline_connect()` calls the exported
   `fresh::frs_habitat_connect()` (fresh 0.59.0; it called the internal `.frs_run_connectivity`
   before, which is now a wrapper of it). A bundle that sets `pipeline: known_spawning_connect:`

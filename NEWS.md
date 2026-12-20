@@ -1,3 +1,9 @@
+# link (development version)
+
+- **The pre-run gate reads a new input, `lake_vertices`** (vertices of the lakes and reservoirs of 200 ha or more in each group, `data-raw/pretest/lake_vertices.sql`), mapped to fresh's `R/frs_habitat.R`, link's connect phase and the habitat rules ([#636](https://github.com/NewGraphEnvironment/link/issues/636), [#616](https://github.com/NewGraphEnvironment/link/issues/616); backlog move 45, [#644](https://github.com/NewGraphEnvironment/link/issues/644)).
+  - fresh's lake-adjacent spawning step, which kokanee take under `default`, ran 26 to 146 min in KOTL, SHUL and BABL at fresh v0.60.1, where its parts take seconds: PostgreSQL ran its cluster and lake test again for every spawning segment upstream of rearing (BABL's plan). The 2026-12-16 provincial run lost 13 groups to it. The fix is in fresh ([fresh#382](https://github.com/NewGraphEnvironment/fresh/issues/382)); with it link's connect phase takes 0.2 to 2.8 min in the five cases measured, against 27 to 148 min, and link's habitat is identical (`data-raw/logs/kokanee_connect_636/`).
+  - Adding the input voids every bundle's gate record, so the gate runs again before the next provincial run. On `default`'s history it picks UNRS and CLRH, two of the groups that run lost.
+
 # link 0.112.3
 
 - **`lnk_presence(groups =)` ignores the case of species codes**, so `list(salmon = c("CH", "CM"))` promotes as `c("ch", "cm")` does; it promoted nothing and raised nothing before ([#626](https://github.com/NewGraphEnvironment/link/issues/626); backlog move 43, [#637](https://github.com/NewGraphEnvironment/link/issues/637)). A presence table with an upper-case column is promoted too, and `present` and `absent` keep the table's spelling.

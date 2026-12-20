@@ -17,6 +17,16 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-20) — kokanee's lake-adjacent spawning step: the cost was the plan, the fix is in fresh (#644)
+
+**Backlog move 45 (#644), batch 60: #636 and #616.** fresh's lake-adjacent spawning statement (`.frs_connected_waterbody()`, which KO takes under `default`) ran 26 to 146 min in KOTL, SHUL and BABL at fresh v0.60.1, where its parts take seconds. PostgreSQL estimated its upstream set at one row and ran the inlined `valid_clusters` again for every row of `clustered`. NewGraphEnvironment/fresh#382 (PR fresh#383) writes `valid_clusters AS MATERIALIZED`: link's connect phase drops from 27 to 148 min to 0.2 to 2.8 min in the five cases measured, with identical habitat. The pre-run gate gains `lake_vertices`. Mechanics: RUNBOOK §7 ("The lake-adjacent spawning step"), §8d. Evidence: `data-raw/logs/kokanee_connect_636/`.
+
+**Owed:** fresh's release carrying the fix, then link's pin (Phase 5); until it is out the move is waiting; the pre-run gate before the next provincial run (the new input voids every record); drop `zz644*`, `.rlib-644-*` and the `fresh-644*` worktrees on m4, on the owner's word.
+
+**Facts not worth re-deriving:**
+- **Time a slow statement's parts into temp tables before rewriting it:** here every part took seconds, and the hours were the plan (`plans/`).
+- **A trace on fresh's internals captures a step's statement and its input at entry** (`capture_entry.R`, `trace_profile.R`), so a statement can be re-run on its own snapshot without a 2 h build.
+
 ## Status (2026-12-17) — bcfishpass's misc crossings leave the bundles (#617)
 
 **Backlog move 40 (#617) lands batch 54: #611, by its option 2 (owner, plan gate 2026-12-17, decision 1 b).** `overrides/user_crossings_misc.csv` (42 rows in 14 groups; 26 in 11 in `default_extrabreaks` and `default_rearbreaks`' older copy) is out of the four bundles that declared it, and so out of the five that extend `default`; its rows reached no output. Main against the branch: tokens, specs and every other loaded file equal in all nine bundles, USKE's 129 crossings equal under `default` and `bcfishpass`; only `config_hash` moves, in all nine. link stays short of those crossings against bcfishpass. Mechanics: RUNBOOK §2a. Evidence: `data-raw/logs/crossings_misc_611/`.
