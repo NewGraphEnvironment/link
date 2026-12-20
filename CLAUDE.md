@@ -1907,7 +1907,7 @@ so they travel to every machine.
 
 ### A test that reads the source tree runs in `source-tests`, not in `R CMD check`
 
-`R CMD check` tests the built package, which holds no `R/`, no `data-raw/` and no git history (`.Rbuildignore`), so a test guarded by `skip_if_not(dir.exists(<source>))` skips there. The `source-tests` job in `.github/workflows/R-CMD-check.yaml` runs `devtools::test()` from a full-history checkout, with no `PG*` variable (live database tests still skip), lists every skip with its reason, and fails on a test failure or on a skip whose reason says a file or `origin/main` is absent. A new test that reads the source tree needs no workflow change; a skip reason that names a missing file must say so in those words (`absent`, `no git checkout`, `origin/main`, `data-raw`) or the job will not catch it.
+`R CMD check` tests the built package, which holds no `R/`, no `data-raw/` and no git history (`.Rbuildignore`), so a test guarded by `skip_if_not(dir.exists(<source>))` skips there. The `source-tests` job in `.github/workflows/R-CMD-check.yaml` runs `devtools::test()` from a full-history checkout, with no `PG*` variable (live database tests still skip), lists every skip with its reason, and fails on a test failure, or on a skip whose reason is not on the job's list (no database, a tool or sibling checkout the runner lacks, a locale), so a source file or ref that stops resolving cannot read green. A new test that reads the source tree needs no workflow change; a new kind of accepted skip is added to that list.
 
 **Why:** #622's merge left `test-dictionaries.R` failing on `main` while CI read green (link#635).
 

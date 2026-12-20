@@ -58,7 +58,7 @@ jobs:
         run: git rev-parse --verify origin/main:inst/extdata/vocabulary.csv
 
       # devtools::test() does not stop on a failure, so run it once, list every skip with its
-      # reason, and stop here on a failure, an error, or a skip for a file the checkout holds.
+      # reason, and stop here on a failure, an error, or a skip for a reason not on the list.
       - name: Test from the checkout
         shell: Rscript {0}
         run: |
@@ -80,14 +80,21 @@ jobs:
             names(tab) <- c("file", "reason", "n")
             cat("\n== skips by file and reason\n")
             for (i in seq_len(nrow(tab))) cat(sprintf("%3d  %s: %s\n", tab$n[i], tab$file[i], tab$reason[i]))
-            absent <- grepl("absent|no git checkout|origin/main|data-raw|source tree|not found|missing",
-                            tab$reason, ignore.case = TRUE)
-            if (any(absent)) {
-              cat("\n== skips that name a file or ref the checkout should hold\n")
-              for (i in which(absent)) cat(sprintf("%3d  %s: %s\n", tab$n[i], tab$file[i], tab$reason[i]))
+            # A skip is fine only for a reason on this list: no database, a tool or sibling
+            # checkout the runner lacks, a locale. Any other reason, one that names a missing
+            # source file or ref included, stops the job, so a path that stops resolving
+            # cannot read green. A new accepted reason is added here.
+            known <- paste("No database connection", "On CI$", "tippecanoe not installed",
+                           "no local fwapg", "LNK_FWAPG_CURRENT is not set",
+                           "no fresh checkout beside link", "collation not installed",
+                           sep = "|")
+            unknown <- !grepl(known, tab$reason)
+            if (any(unknown)) {
+              cat("\n== skips for a reason not on the list\n")
+              for (i in which(unknown)) cat(sprintf("%3d  %s: %s\n", tab$n[i], tab$file[i], tab$reason[i]))
             }
           } else {
-            absent <- FALSE
+            unknown <- FALSE
             cat("no skips\n")
           }
 
@@ -101,7 +108,7 @@ jobs:
           if (nrow(bad)) {
             stop("failed or errored: ", paste(unique(bad$file), collapse = ", "), call. = FALSE)
           }
-          if (any(absent)) {
-            stop("a test skipped for a file or ref the checkout should hold: ",
-                 paste(unique(tab$file[absent]), collapse = ", "), call. = FALSE)
+          if (any(unknown)) {
+            stop("a test skipped for a reason not on the list: ",
+                 paste(unique(tab$file[unknown]), collapse = ", "), call. = FALSE)
           }
