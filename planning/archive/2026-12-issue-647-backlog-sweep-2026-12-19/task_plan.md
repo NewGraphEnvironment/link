@@ -79,7 +79,7 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 
 - [x] Tests pass (no code changes; the tick check and coverage check stand in)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Proof: step 5's coverage check reads every frozen issue placed; step 7's tick check ticks every open move on a copy; `lanes` prints move 47 `FREE` against every open move; step 6's scan reads clean.
