@@ -38,15 +38,15 @@ The real measure (failures, skips, minutes) needs a runner; a local run is a pre
 - [x] Before building: bash "$T/skills/_shared/members_check.sh" origin 645 645-backlog-move-46-tests-that-need-the-sour --batch 61 (T from `soul_published_tree`); on any line but `FREE #635`, build nothing and write the line under `## Open decisions`
 - [x] Pre-screen locally (not done: this Mac's fresh 0.57.1 is below the 0.60.1 floor, so `load_all()` refuses; the runner is the measure): `CI=true Rscript -e 'devtools::test(stop_on_failure = FALSE)'` after `R CMD INSTALL --no-docs .` into a scratch library; list failures and skips by file in `findings.md`, with the skips split into source-file skips and `skip_on_cran()` skips (`devtools::test()` sets `NOT_CRAN`, so the delta against the shared job is not only source files)
 - [x] Add job `source-tests` to `.github/workflows/R-CMD-check.yaml` with the steps above (checkout `fetch-depth: 0`; `setup-pandoc`; `setup-r` with `use-public-rspm: true`; `setup-r-dependencies`; `R CMD INSTALL --no-docs .`; the `origin/main` preflight; the single test-and-report step), `timeout-minutes: 45`
-- [ ] Push; read the first runner run: every failure, every skip with its reason, the minutes, the bash version and which tools are absent; record them in `findings.md` and the skip reasons (patterns for the closing step's source-absent test) in the plan
-- [ ] Of the Rscript-launching tests (47 call sites in 17 files), record which need the installed link and whether any needs `LNK_LOAD=loadall`
+- [x] Push; read the first runner run: every failure, every skip with its reason, the minutes, the bash version and which tools are absent; record them in `findings.md` and the skip reasons (patterns for the closing step's source-absent test) in the plan
+- [x] Of the Rscript-launching tests (47 call sites in 17 files), record which need the installed link and whether any needs `LNK_LOAD=loadall`
 
 ## Phase 2: Make the job green
 
-- [ ] Fix, skip with a reason, or install a tool for each test Phase 1 found failing on the runner; add each file to the PR body's Touches line; the limit above applies
-- [ ] Set `timeout-minutes` from the measure
+- [x] Fix, skip with a reason, or install a tool for each test Phase 1 found failing on the runner; add each file to the PR body's Touches line; the limit above applies
+- [x] Set `timeout-minutes` from the measure
 - [ ] The job is green on the PR, and its log shows the vocabulary append-only test (`the vocabulary only grows against the default branch`) as run, not skipped
-- [ ] Fix the sentences the job makes stale: `CLAUDE.md` ("CI's shallow clone and `R CMD check` skip it", "`data-raw/` skips in CI") and the header of `tests/testthat/test-driver_config.R` (lines 3 to 5)
+- [x] Fix the sentences the job makes stale: `CLAUDE.md` ("CI's shallow clone and `R CMD check` skip it", "`data-raw/` skips in CI") and the header of `tests/testthat/test-driver_config.R` (lines 3 to 5)
 
 ## Phase 3: Prove it fails when it should
 

@@ -1,3 +1,7 @@
+# link (development version)
+
+- **A `source-tests` job in the R-CMD-check workflow runs the test suite from the checkout, with the whole git history** ([#635](https://github.com/NewGraphEnvironment/link/issues/635); backlog move 46, [#645](https://github.com/NewGraphEnvironment/link/issues/645)). `R CMD check` tests the built package, which holds no `R/` source, no `data-raw/` and no history, so a test that reads one of them skipped there and a merge that broke it read green, as #622's did. The job runs `devtools::test()` once, lists every skip with its reason, and fails on a failed test or on a skip for a file or `origin/main` the checkout should hold. It is advisory, not a required check. Live database tests still skip: the job sets no `PG*` variable.
+
 # link 0.112.3
 
 - **`lnk_presence(groups =)` ignores the case of species codes**, so `list(salmon = c("CH", "CM"))` promotes as `c("ch", "cm")` does; it promoted nothing and raised nothing before ([#626](https://github.com/NewGraphEnvironment/link/issues/626); backlog move 43, [#637](https://github.com/NewGraphEnvironment/link/issues/637)). A presence table with an upper-case column is promoted too, and `present` and `absent` keep the table's spelling.
