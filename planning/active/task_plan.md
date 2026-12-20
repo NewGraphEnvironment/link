@@ -52,12 +52,14 @@ No plan gate in this pane: drafted under the coordinator's plan gate, which read
 
 ## Phase 4: Prove the builds at the fix
 
-- [ ] Member re-check, as in Phase 1.
-- [ ] A second scratch library holding fresh at the fix branch's head alone, `FRESH_GIT_SHA` set to that commit. "Before" is Phase 1's v0.60.1 library (or the fix's parent commit if fresh `main` has moved past v0.60.1 in `R/` by then).
-- [ ] BABL and KOTL under `default`, each alone on a quiet database, through `data-raw/wsg_run_one.R` at this branch's link commit into `zz644_before` and `zz644_after` (same guard note, habitat gate at model time, no recompute), timed by the `log` minutes: the after builds within BABL 13.8 and KOTL 9.6 min. A build that merely finishes under a 60 min bound proves nothing (KOTL took 24.7 in #553). BABL's before build is about 2 h and also stamps the step in place.
-- [ ] Every persisted table of BABL and KOTL equal between `zz644_before` and `zz644_after` by digest (the method of `data-raw/logs/fresh_pin_564/digest.R` and `compare.R`), only `log` rows differing.
-- [ ] The other 11 groups the 2026-12-16 run lost (BULL, CLRH, FINA, FRAN, OKAN, PARA, PCEA, REVL, STUL, TAKL, UNRS): build each into `zz644_after` under the provincial run's 60 min bound (`PGOPTIONS='-c statement_timeout=60min'`, `LNK_STATEMENT_TIMEOUT_MIN=60`) with the trace loaded, or name it with the time it took or why it was not built; record build minutes and step minutes.
-- [ ] Push everything here. If fresh's release carrying the fix is not out, mark move 45 **waiting** on that release in `planning/backlog.md` and stop: merging without the pin would tick the move and free move 17 with the step still slow.
+- [x] Member re-check, as in Phase 1 (FREE #636, FREE #616, 2026-12-20).
+- [x] A second scratch library holding fresh at the fix branch's head alone, `FRESH_GIT_SHA` set to that commit. "Before" is Phase 1's v0.60.1 library (or the fix's parent commit if fresh `main` has moved past v0.60.1 in `R/` by then).
+- [x] BABL and KOTL under `default`, each alone on a quiet database, through `data-raw/wsg_run_one.R` at this branch's link commit into `zz644_before` and `zz644_after` (same guard note, habitat gate at model time, no recompute), timed by the `log` minutes: the after builds within BABL 13.8 and KOTL 9.6 min. A build that merely finishes under a 60 min bound proves nothing (KOTL took 24.7 in #553). BABL's before build is about 2 h and also stamps the step in place.
+- [x] Every persisted table of BABL and KOTL equal between `zz644_before` and `zz644_after` by digest (the method of `data-raw/logs/fresh_pin_564/digest.R` and `compare.R`), only `log` rows differing.
+- [x] The other 11 groups the 2026-12-16 run lost (BULL, CLRH, FINA, FRAN, OKAN, PARA, PCEA, REVL, STUL, TAKL, UNRS): build each into `zz644_after` under the provincial run's 60 min bound (`PGOPTIONS='-c statement_timeout=60min'`, `LNK_STATEMENT_TIMEOUT_MIN=60`) with the trace loaded, or name it with the time it took or why it was not built; record build minutes and step minutes.
+- [x] Push everything here. If fresh's release carrying the fix is not out, mark move 45 **waiting** on that release in `planning/backlog.md` and stop: merging without the pin would tick the move and free move 17 with the step still slow.
+
+Phase 4 as run (`data-raw/logs/kokanee_connect_636/README.md`, "Phase 4"): no other client session at any build's start, host 1-minute load 6.4 to 9.7; after builds BABL 6.99 and KOTL 6.05 min against 135.94 and 27.07 at v0.60.1; 27 table-group digests equal; the 11 others 2.76 to 8.77 min, all exit 0 under the 60 min bound. fresh's release is not out: move 45 is marked **waiting**.
 
 ## Phase 5: Pin the fresh release (after the tag)
 

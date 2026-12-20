@@ -104,3 +104,10 @@ mandate; the merge stays with me.
 **link uncommitted:** RUNBOOK gate-input line, data-raw/pretest/lake_vertices.sql, pretest_inputs.csv rows (3), the log dir, findings and task_plan edits.
 
 **Next:** BABL default capture done -> time_parts BABL default KO, final_check BABL default, BABL bcfp compare; KOTL in-place build through wsg_run_one.R alone (R_PROFILE_USER=data-raw/logs/kokanee_connect_636/trace_profile.R, KC_TRACE_OUT, LNK_LOAD=loadall, LNK_SCHEMA=zz644_before); README; Phase 1 commit; fresh round 6 and PR; Phase 3 docs; Phase 4 (build_whole.R for TAKL: working_takl and working_shul on m4 are not ours).
+
+## Phase 4, 2026-12-20
+- Completed: 14 whole builds by `phase4_run.sh` (fresh at the fix `9c47113c` into `zz644_after`; BABL at v0.60.1 into `zz644_before`, KOTL's from Phase 3). BABL 135.94 → 6.99 min, KOTL 27.07 → 6.05; the kokanee statement 126.69 and 21.05 min → 6.5 and 1.6 s. The 11 other lost groups 2.76 to 8.77 min, statement 1.6 to 10.2 s. Digests of BABL and KOTL equal (27 pairs). `log_minutes.csv` now holds T = 27.07 (round 3's owed source). "21 to 146" holds: BABL's in-build statement here is 126.7. Gate tests: 37, 0 failed, 2 skipped.
+- Move 45 marked waiting on fresh's release (`planning/backlog.md`).
+- Commits: 2d5e7bbf (evidence), this one (plan).
+- Next: a /code-check round over Phase 4's additions, the verdict, /planning-archive decision, /gh-pr-push.
+
