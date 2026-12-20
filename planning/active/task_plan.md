@@ -79,9 +79,9 @@ Phase 4 as run (`data-raw/logs/kokanee_connect_636/README.md`, "Phase 4"): no ot
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] Tests pass (`test-pretest.R` 37, 0 failed, 2 skipped; link's suite against the fix 1,784 tests, 0 failed)
+- [x] `/code-check` clean (once over the branch: five rounds, ended by enumeration, `review-verdict.md`; Phase 5's pin needs its own round)
 - [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [ ] `/planning-archive` on completion (held: Phase 5 waits on fresh's release; the PR is blocked by it)
 
 How each change is proved: Phase 1's parts table names the cause with minutes, against the whole statement's time; Phase 2's equivalence is identical segment sets and identical final habitat, old against new, on every group-bundle-species case above, plus a fresh test shown red against a planted defect; Phase 4's after builds meet the twice-before bound alone on a quiet database, with every persisted table equal to the before build at the same link commit.
