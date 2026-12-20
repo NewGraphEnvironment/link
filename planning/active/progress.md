@@ -77,3 +77,7 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 3, 2026-12-20: proof
+- Red commit 1 (`8ae7fb43`): only `dictionary_presence_groups.csv` changed to `:163`. Run 50586350690: `source-tests` red (`test-dictionaries.R:295` and `:341`), and the shared `R-CMD-check` red too, for `:341` alone: `configs/README.md` is rendered from the dictionaries and embeds the line number, and that test runs against the installed package. So the plan's premise (shared job stays green) held only for the `:295` reference test.
+- Red commit 2: the README rendered to match, so only `:295` can fail.
