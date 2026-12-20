@@ -1,0 +1,31 @@
+# Code-check round 1, #647's backlog pass
+
+## Checklist read
+
+- code-check-python.md: in full (nothing in it applies: the diff holds no Python).
+- code-check.md: the prose of every H3 under `## Mechanisms` (the `|` table rows skipped), with "A proxy is not the property", "A guard's scope, escape hatches, and remedies" (its compression and claim-enumeration paragraphs) and "Restore the bug and prove the guard fires" read closest; none of the `## Rules that stand alone`, Security or Spreadsheets sections (the diff names none of their tools or shapes).
+- code-check-r.md: no heading read (0 of its headings name a tool, shape or pattern this markdown-only diff uses).
+- code-check-shell.md: no heading read (the diff adds shell commands only inside the resume block, which is copied verbatim from the skill's template, not new code).
+- code-check-spatial.md: no heading read (none applies).
+- Index, diff and changed files read from file.
+
+What was checked against the code and the world (read-only; parser verbs run on a scratch copy of `planning/backlog.md`, `tick` only on that copy):
+
+- `default_tuned/config.yaml` lines 20 and 54, `README.md` line 31 and `research/habitat_thresholds.md` line 35 at `origin/main` (2ad13844) say what the pass says they say.
+- knowledge `R/link_flow.R` at `v0.7.0` reads `discharge.fwa_v1_segment_monthly` (lines 4, 58, 100, 129); knowledge's open retune issue found by `repo:NewGraphEnvironment/knowledge is:open wet` says its evidence build reads wet's table; `is:open default_tuned` finds the wet retune and the full-network retune, both open.
+- `.lnk_config_hash()` (`R/lnk_log.R:52`) hashes every `config.yaml` on the extends chain by file digest (`.lnk_config_files()`); the bundle's `README.md` is in neither `files:` nor `provenance:`, so it is not hashed.
+- No bundle under `inst/` on `origin/main` declares `extends: default_tuned`; no test pins a literal `sha256:` config hash.
+- `research_check.sh` on `research/habitat_thresholds.md` at `origin/main`: `words=2999 ... OK`; on `research/provincial_parity_2026_05_11.md`: `FLAG sections`.
+- #641, #650, #638, #647 are open, with titles matching how the pass uses them.
+- Parser: `list` reads moves 44 to 47 with move 44's `waits on` = 47 and move 47 = `—`; `next` prints #644; `lanes` prints `FREE 44 47`, `FREE 45 47`, `FREE 46 47`, `FREE 25 47` and the one existing unordered clash; `tick` on a copy ticks move 44 (batches 58, 59) and move 47 (batch 62); `unplaced`, fed every open issue, names only #647 (the pass's own issue, named on the `**Verified:**` line as intended). Open issues now are the 31 frozen plus #650.
+- Privacy: the diff names no host, port, tunnel, env file, private repository or client.
+
+## Findings
+
+- **[severity: bug]** `planning/backlog.md:238`, `:245`, `:308` (move 44's `waits on` cell set to 47), `:389` (batch 62's order row, "before move 44 builds a child of the bundle") and `:1377-1380` (batch 62: "Move 44 waits on this move: its batch 58 adds a bundle extending `default_tuned` and builds BULK and MORR under both ... so this lands first"); the same reasoning in `planning/active/task_plan.md` (the decision line and the ranking at line 35) and `planning/active/review-plan.md` item 4. — The pass describes move 44 as a *parked plan* that has yet to build. It is not: `origin/638-backlog-move-44-a-crossing-rule-scenario` has built BULK and MORR under `default_tuned` and its child (`default_tuned_xing`, `extends: default_tuned`, checked `[x]` at line 78 and lines 95 to 97 of its archived `task_plan.md`), measured and published its trial (commit 97cf037c, 2026-12-19 16:26 -07:00), archived its plan (55dd7a17, 17:02) and opened PR #648 (open, unmerged), all before this pass's commit 9b958fc2 (22:43). The plan review probed move 44 at 12:17, before its builds started at 12:42, and the resume's check covered only files on `origin/main`, so the stale premise was carried into the write. With move 44's builds already made at today's `default_tuned` hash, the written order is inverted: landing move 47 first moves `default_tuned`'s `config_hash`, and the child's (its hash covers `default_tuned/config.yaml` on the extends chain), under builds and a published trial that #648 records, which is the very refusal ("its export writes a bundle copy only while the hash matches the build's") the wait was meant to avoid. A later session acts on it: move 47's plan reads "this lands first (minutes of work)", and the session merging #648 finds move 44 waiting on an unbuilt move. The dependency should run the other way (move 47 after move 44's PR, or none), and the `**Verified:**`, order-row and batch-62 wording should say move 44 is built with PR #648 open.
+  - **Rule:** code-check.md "A guard's scope, escape hatches, and remedies"
+
+- **[severity: fragile]** `planning/backlog.md:1368-1371` (batch 62), echoed in `planning/active/task_plan.md` line 33 ("(the moot "Where both ... agree" framing first)") and `review-plan.md` item 3 ("naming the first cut"). — The batch says `research/habitat_thresholds.md` is at 2,999 of 3,000 words, "so the rewording cuts as many words as it adds (the "Where both ... agree" framing, now moot, is the first to go)". That framing is not in `research/habitat_thresholds.md`: at `origin/main` the file has no "both ... agree" sentence (its only "agree" lines are about observation percentiles and the literature, lines 63, 74, 99, 112, 139). The framing lives in `default_tuned/config.yaml:54-55` ("where both value a location they agree") and `README.md:31` ("Where both discharge products value a location they agree closely"), neither of which the research check counts. So the one cut the plan names saves no research words; move 47's session, following it, re-dates the `**Verified:**` line and rewrites line 35 with nothing yet cut from the file that is one word under its limit, and the stated Done-when ("the research check reads `habitat_thresholds.md` `OK`") then fails or is met by an unplanned cut. (Accepted: the wording plan is provisional; this finding is only that the named first cut sits in the wrong file.)
+  - **Rule:** code-check.md "A guard's scope, escape hatches, and remedies"
+
+planning/active/review-round1.md
