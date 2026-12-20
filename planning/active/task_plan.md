@@ -45,7 +45,7 @@ The real measure (failures, skips, minutes) needs a runner; a local run is a pre
 
 - [x] Fix, skip with a reason, or install a tool for each test Phase 1 found failing on the runner; add each file to the PR body's Touches line; the limit above applies
 - [x] Set `timeout-minutes` from the measure
-- [ ] The job is green on the PR, and its log shows the vocabulary append-only test (`the vocabulary only grows against the default branch`) as run, not skipped
+- [x] The job is green on the PR, and its log shows the vocabulary append-only test (`the vocabulary only grows against the default branch`) as run, not skipped
 - [x] Fix the sentences the job makes stale: `CLAUDE.md` ("CI's shallow clone and `R CMD check` skip it", "`data-raw/` skips in CI") and the header of `tests/testthat/test-driver_config.R` (lines 3 to 5)
 
 ## Phase 3: Prove it fails when it should
