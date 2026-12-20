@@ -32,7 +32,17 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - link's pre-run gate maps fresh `^R/frs_habitat\.R$` to `segments` only (`data-raw/pretest_inputs.csv` row 150), which ranks by segment count and need not pick a kokanee lake group.
 - Local fwapg on m4 holds `fresh`, `fresh_default`, `working_shul`, `zz608_main`, `zz608_branch`; one active client session at the read.
 
+## Phase 1: the cost is the plan, not a part (2026-12-20, m4)
+
+- On BABL's kokanee input (snapshot at the step's entry, fresh v0.60.1), the parts run into temp tables take seconds: (a) `spawn_upstream` and (b) the clustering about 4 s together (1,323 spawning segments, every one upstream of rearing; 640 clusters, the largest 39 segments over 46 km² of bbox), (c) the lake test 8.6 s (640 clusters, 32 kept).
+- The single statement is planned with `spawn_upstream` estimated at 1 row (it holds 1,323): the join of `streams_habitat` to `streams` on its three keys (`id_segment`, `watershed_group_code`, `linear_feature_id`) is estimated at 1 row. So the planner puts `valid_clusters` (inlined, referenced once) on the inner side of a nested loop over `clustered`, with `c.cluster_id = cg.cluster_id` as a join filter: the whole cluster aggregate and lake test run again for every row of `clustered`, about 1,300 times at about 9 s each.
+- The same statement with `valid_clusters AS MATERIALIZED` runs in 11.5 s on the same snapshot and keeps 177 segments. `MATERIALIZED` changes no result (the CTE's rows are the same; only how often it is computed), and PostgreSQL 17.5 here (12 or later takes the keyword).
+- So the plan's part-by-part rewrite (per-segment lake test, semi-join union) is not needed: no part is over budget. Phase 2 makes the one change that removes the rescans and keeps the statement's text otherwise.
+- fresh's open work on the step is its backlog move 11 now (fresh#355, last updated 2026-12-13, not in flight), not move 10.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| `cannot insert multiple commands into a prepared statement` (RPostgres `dbExecute()` with two statements) | One statement per call; BABL `default`'s classified copy made by hand with psql |
+| `export` inside a backgrounded `&&` list did not reach the next background jobs | Set the variables before backgrounding |

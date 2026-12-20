@@ -2869,7 +2869,10 @@ bash data-raw/pretest_run.sh --config=default --schema=fresh_default
   (segments at 15 % or more), `observations`, `obs_upstream` (raw bcfishobs records
   upstream of the group's outlet, every group's: a ranking proxy for what the access walk reads
   since #401, which keeps each by its group's presence), `crossings`
-  (PSCIS), `dams` (CABD). Three special values: `any` (every pick runs it; alone, the fastest
+  (PSCIS), `dams` (CABD), `lake_vertices` (vertices of the lake and reservoir polygons
+  of 200 ha or more, which fresh's connected-waterbody spawning step tests clusters
+  against; its top groups are those a provincial `default` run lost to that step on
+  2026-12-16, #644). Three special values: `any` (every pick runs it; alone, the fastest
   group is picked), `none` (off the modelling path), `unexercised` (on the
   run's path but not the gate's: the recompute, the consolidate, the habitat
   gate). **A changed file the map does not name refuses the gate (exit 2):**

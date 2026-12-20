@@ -83,3 +83,24 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-20 (m4): Phase 1 measured, fresh fix written; state at the compaction
+
+**Cause (Phase 1):** not a part. The planner estimates `spawn_upstream` at 1 row (three-key join) and re-runs the inlined `valid_clusters` once per row of `clustered`. Parts take seconds; the statement 22 to 91 min (and BABL kokanee still running past 2 h at 07:55 UTC). Fix: `valid_clusters AS MATERIALIZED` (findings.md; Phase 2 revised in task_plan.md).
+
+**Measured (data-raw/logs/kokanee_connect_636/, uncommitted):**
+- Pre-connect builds `zz644w_{babl,kotl,shul}_default`, `zz644w_{babl,shul}_bcfishpass` (build_pre_connect.csv; BABL default's classified copy made by psql after a multi-statement error).
+- capture_entry.csv: spawn_insert KOTL KO 28.5, SHUL KO 25.9, BABL bcfp SK 90.6, SHUL bcfp SK 33.0 min; BABL default KO running (capture started 05:30 UTC, log scratchpad cap_babl_default.log). SQL kept in sql/.
+- time_parts.csv: every part seconds (BABL KO parts measured by hand: 4 s + 8.6 s; the time_parts run waits on its captured SQL).
+- equivalence.csv: KOTL KO 379/379, SHUL KO 284/284, SHUL bcfp SK 276/276 identical; BABL bcfp SK old arm running (eq_babl_bcfp_old.log); BABL default KO old arm not run (hours).
+- final_check.csv: KOTL, SHUL default, BABL bcfp, SHUL bcfp habitat identical after a whole connect under the fix (connect 2.8/1.3/0.55/0.17 min against 31.2/27.4/91.5/33.1). BABL default to run after its capture. KOTL and SHUL default rows stamp fresh 14b34d6d, an unpushed commit amended into fc5c1fde (same tree 6ff427e0).
+- link_suite_fresh_{main,fix}.csv: 1,784 tests, identical, 0 failed, 11 skipped.
+- gate_pick.R / gate_pick.csv: `data-raw/pretest/lake_vertices.sql` picks UNRS, CLRH (1.1 s).
+
+**fresh:** worktree ~/Projects/repo/fresh-644, branch `382-lake-adjacent-materialize` (local only, not pushed), issue fresh#382 filed. Commits fc5c1fde (fix + tests), b4b6cb8d (NEWS), then review fixes to 914d3af1. Scratch libraries: ~/Projects/repo/.rlib-644-v0601 (v0.60.1, sha 6e016767), .rlib-644-fix (fix; FRESH_GIT_SHA fc5c1fde, tree unchanged since), .rlib-644-main (fresh main 56b8f9b7). Worktrees ~/Projects/repo/fresh-644-v0601, fresh-644-main.
+
+**fresh /code-check branch:** 5 rounds (fresh_review/), round 1 clean, 2 to 5 prose only; round 4 found a copy the round-2 fix missed, so it ends by enumeration (fresh_review/fresh-review-enumeration.md). Round 5's open items: NEWS "22 to 91 min" must be re-checked when BABL kokanee's time lands; fresh#382's title and body need the measured wording (title says "once per spawning segment"; body "tens of minutes to hours", "on linear_feature_id and id_segment", "real polygons" (they are rectangles), connect figures not yet in a CSV). Then a round 6 over the enumeration rewritten.
+
+**link uncommitted:** RUNBOOK gate-input line, data-raw/pretest/lake_vertices.sql, pretest_inputs.csv rows (3), the log dir, findings and task_plan edits.
+
+**Next:** BABL default capture done -> time_parts BABL default KO, final_check BABL default, BABL bcfp compare; KOTL in-place build through wsg_run_one.R alone (R_PROFILE_USER=data-raw/logs/kokanee_connect_636/trace_profile.R, KC_TRACE_OUT, LNK_LOAD=loadall, LNK_SCHEMA=zz644_before); README; Phase 1 commit; fresh round 6 and PR; Phase 3 docs; Phase 4 (build_whole.R for TAKL: working_takl and working_shul on m4 are not ours).

@@ -1,0 +1,5 @@
+"wsg","bundle","connect_minutes_fix","v0601_rows","fix_rows","v0601_only","fix_only","identical","spawning_after","at_utc","load1","active_other","link_sha","fresh_version","fresh_git_sha"
+"KOTL","default",2.817,157616,157616,0,0,TRUE,"BT=3227 KO=400 RB=3548 WCT=3488","2026-12-20T06:07:50Z",76.09,4,"e3c160b7","0.61.2","14b34d6d429ef287a746f99da7af02b30978065b"
+"SHUL","default",1.321,166320,166320,0,0,TRUE,"BT=1485 CH=954 CO=1184 KO=290 PK=1174 RB=1921 SK=1091 ST=978 WCT=1181","2026-12-20T06:34:45Z",30.42,4,"e3c160b7","0.61.2","14b34d6d429ef287a746f99da7af02b30978065b"
+"BABL","bcfishpass",0.552,161555,161555,0,0,TRUE,"BT=2168 CH=913 CO=1977 SK=188 ST=914","2026-12-20T07:08:03Z",9.45,2,"e3c160b7","0.61.2","fc5c1fde3fba26d8b90870b094b78691e52f91b6"
+"SHUL","bcfishpass",0.168,109050,109050,0,0,TRUE,"BT=1469 CH=932 CO=1155 PK=1200 SK=292 WCT=1218","2026-12-20T07:08:51Z",9.56,1,"e3c160b7","0.61.2","fc5c1fde3fba26d8b90870b094b78691e52f91b6"
