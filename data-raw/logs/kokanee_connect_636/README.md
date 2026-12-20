@@ -29,7 +29,8 @@ One whole KOTL build under `default` at fresh v0.60.1, alone on the database, th
 3. `time_parts.R` runs each part of the captured SQL into a temp table on its snapshot (`time_parts.csv`, `time_parts_counts.csv`, `plans/`).
 4. `equivalence.R` runs the captured statement (old) and the same with `MATERIALIZED` (new) on the snapshot and compares the segment sets both ways (`equivalence_runs.csv`, `equivalence.csv`). The old statement was re-run in four cases (22.0, 28.4, 30.7 and 71.6 min); BABL's kokanee one was not.
 5. `final_check.R` re-runs the whole connect phase with fresh at the fix and compares `streams_habitat` row for row with the v0.60.1 result (`final_check.csv`). Its KOTL and SHUL `default` rows stamp `14b34d6d`, a fresh commit later amended into `fc5c1fde` with the same tree.
-6. `link_suite.R` ran link's tests against fresh `main` and against the fix (`link_suite_fresh_*.csv`: 1,784 tests, 0 failed, none differing).
+6. `trace_profile.R` (loaded with `R_PROFILE_USER`) times the step and each statement inside it during a whole `wsg_run_one.R` build (`kotl_inplace.csv`, `phase4_trace.csv`). Its exit tracer also fires when a call raises, so a row says nothing about success on its own; read it with its build's exit status (`phase4_builds.csv`).
+7. `link_suite.R` ran link's tests against fresh `main` and against the fix (`link_suite_fresh_*.csv`: 1,784 tests, 0 failed, none differing).
 
 `time_parts.R` and `equivalence.R` run SQL only; their `fresh_version` column names whichever fresh the session loaded (0.61.2), not the statement's source, which is v0.60.1's as captured.
 

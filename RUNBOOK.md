@@ -2445,7 +2445,7 @@ next dispatch.**
   keeps spawning upstream of rearing only in clusters (segments chained through gaps of
   1 m or less) lying within 2 m of a lake or reservoir of 200 ha or more. It is one
   statement, and at fresh v0.60.1 PostgreSQL estimated its upstream set at one row and
-  re-ran the inlined cluster and lake test once per row: 26 to 146 min in KOTL, SHUL and
+  re-ran the inlined cluster aggregate and lake test once per row: 21 to 146 min in KOTL, SHUL and
   BABL, where its parts take seconds, and 13 groups lost at the 60 min bound on
   2026-12-16. NewGraphEnvironment/fresh#382 computes that CTE once (`AS MATERIALIZED`),
   with the same segments. The pre-run gate picks groups for a change to the step by
