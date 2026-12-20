@@ -2447,7 +2447,7 @@ next dispatch.**
   statement, and at fresh v0.60.1 PostgreSQL estimated its upstream set at one row and
   re-ran the inlined cluster aggregate and lake test once per row: 21 to 146 min in KOTL, SHUL and
   BABL, where its parts take seconds, and 13 groups lost at the 60 min bound on
-  2026-12-16. NewGraphEnvironment/fresh#382 computes that CTE once (`AS MATERIALIZED`),
+  2026-12-16. NewGraphEnvironment/fresh#382 (PR fresh#383, not yet in a release link pins) computes that CTE once (`AS MATERIALIZED`),
   with the same segments. The pre-run gate picks groups for a change to the step by
   `lake_vertices` (§8d). Evidence: `data-raw/logs/kokanee_connect_636/`.
 - **Known spawning as a rearing trigger (#132).** `lnk_pipeline_connect()` calls the exported

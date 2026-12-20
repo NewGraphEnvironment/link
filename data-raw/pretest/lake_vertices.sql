@@ -7,9 +7,8 @@
 -- test's work; it was not shown that the step's time follows it (the test
 -- also reads lakes coded to other groups). On default's history it picks
 -- UNRS and CLRH, two of the 13 groups a provincial default run lost to the
--- step on 2026-12-16; twelve of the 13 rank in its top 25, and the
--- thirteenth, BULL, has no such lake. FWA tables only, the same for every
--- bundle.
+-- step on 2026-12-16; twelve of the 13 rank in its top 25. FWA tables only,
+-- the same for every bundle.
 SELECT watershed_group_code, sum(ST_NPoints(geom))::double precision AS value
   FROM (SELECT watershed_group_code, geom
           FROM whse_basemapping.fwa_lakes_poly WHERE area_ha >= 200

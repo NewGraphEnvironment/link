@@ -20,12 +20,12 @@ No part is over any budget. The twice-before bounds are BABL 13.8 and KOTL 9.6 m
 
 ## KOTL in place (#616's question)
 
-One whole KOTL build under `default` at fresh v0.60.1, alone on the database, through `data-raw/wsg_run_one.R` into `zz644_before` with the trace loaded (`trace_profile.R`, `kotl_inplace.csv`; link `fdfaf941`): the build took T = 27.07 min (`zz644_before.log`) and the kokanee statement S = 21.05 min. The rest, T − S = 6.0 min, is near #553's 4.8 min for KOTL before kokanee returned (link 0.111.0 then, so the commits differ). S / (24.7 − 4.8) = 1.06: the step accounts for all of the 19.9 extra minutes #616 asked about. This build is also Phase 4's KOTL before.
+One whole KOTL build under `default` at fresh v0.60.1, through `data-raw/wsg_run_one.R` into `zz644_before` with the trace loaded (`trace_profile.R`, `kotl_inplace.csv`; link `fdfaf941`): the build took T = 27.07 min (`zz644_before.log`) and the kokanee statement S = 21.05 min. The rest, T − S = 6.0 min, is near #553's 4.8 min for KOTL before kokanee returned (link 0.108.1 then, so the commits differ). S / (24.7 − 4.8) = 1.06: the step accounts for all of the 19.9 extra minutes #616 asked about. This build is also Phase 4's KOTL before.
 
 ## How it was measured
 
 1. `build_pre_connect.R` builds a group through classify into `zz644w_<wsg>_<bundle>` and keeps `streams_habitat` as `streams_habitat_classified`, so the connect step can be re-run from the same input (`build_pre_connect.csv`).
-2. `capture_entry.R` restores that table, traces fresh's `.frs_connected_waterbody()` and `.frs_db_execute()`, and runs link's connect phase: each species' rows are kept at the step's entry (`streams_habitat_pre_cwb_<sp>`), each statement is timed (`capture_entry.csv`, `capture_connect.csv`), and the spawning statement's SQL is written to `sql/`. The five captures ran three at a time beside four R worker processes this session did not start, each holding a CPU, at a 1-minute load of 35 to 64 and with up to four other client sessions (the stamp columns): the in-build times are under load. `capture_logs/` holds their output.
+2. `capture_entry.R` restores that table, traces fresh's `.frs_connected_waterbody()` and `.frs_db_execute()`, and runs link's connect phase: each species' rows are kept at the step's entry (`streams_habitat_pre_cwb_<sp>`), each statement is timed (`capture_entry.csv`, `capture_connect.csv`), and the spawning statement's SQL is written to `sql/`. The five captures ran three at a time with a 1-minute load up to 64 and up to four other client sessions in their stamps: the in-build times are under load. `capture_logs/` holds their output.
 3. `time_parts.R` runs each part of the captured SQL into a temp table on its snapshot (`time_parts.csv`, `time_parts_counts.csv`, `plans/`).
 4. `equivalence.R` runs the captured statement (old) and the same with `MATERIALIZED` (new) on the snapshot and compares the segment sets both ways (`equivalence_runs.csv`, `equivalence.csv`). The old statement was re-run in four cases (22.0, 28.4, 30.7 and 71.6 min); BABL's kokanee one was not.
 5. `final_check.R` re-runs the whole connect phase with fresh at the fix and compares `streams_habitat` row for row with the v0.60.1 result (`final_check.csv`). Its KOTL and SHUL `default` rows stamp `14b34d6d`, a fresh commit later amended into `fc5c1fde` with the same tree.
@@ -36,7 +36,7 @@ One whole KOTL build under `default` at fresh v0.60.1, alone on the database, th
 
 ## The pre-run gate's input
 
-`gate_pick.R` runs `data-raw/pretest/lake_vertices.sql` (vertices of lakes and reservoirs of 200 ha or more, per group) and `pretest_pick(per_input = 2)` over `fresh_default`'s history: UNRS and CLRH (`gate_pick.csv`). The plan expected BABL or KOTL; BABL ranks third and KOTL fifteenth. Twelve of the 13 groups the 2026-12-16 run lost are in its top 25; the thirteenth, BULL, has no value (no lake or reservoir of 200 ha or more is coded to it), so Phase 4's BULL build is the one that says whether the step was its cost.
+`gate_pick.R` runs `data-raw/pretest/lake_vertices.sql` (vertices of lakes and reservoirs of 200 ha or more, per group) and `pretest_pick(per_input = 2)` over `fresh_default`'s history: UNRS and CLRH (`gate_pick.csv`). The plan expected BABL or KOTL; BABL ranks third and KOTL fifteenth. Twelve of the 13 groups the 2026-12-16 run lost are in its top 25; the thirteenth, BULL, ranks below 25th (`gate_pick.csv` keeps the top 25).
 
 ## fresh's review
 

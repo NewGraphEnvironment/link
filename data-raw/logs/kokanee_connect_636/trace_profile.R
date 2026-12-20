@@ -3,7 +3,9 @@
 # loads, trace .frs_connected_waterbody (the step's minutes per species) and
 # .frs_db_execute (each statement's minutes while inside it), appending to
 # KC_TRACE_OUT with KC_WSG and KC_BUNDLE as row labels. Without
-# KC_TRACE_OUT set it does nothing (the stall sampler is an Rscript too).
+# KC_TRACE_OUT set it does nothing. The stall sampler wsg_run_one.R starts
+# inherits the variables and loads the traces too, and writes no row because
+# it never calls .frs_connected_waterbody().
 local({
   out <- Sys.getenv("KC_TRACE_OUT")
   if (!nzchar(out)) return(invisible())
