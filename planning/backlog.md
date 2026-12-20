@@ -307,7 +307,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 43 | #637 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/642 | O | — | sonnet |
 | - [ ] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | — | opus |
 | - [ ] 45 | #644 | 60: the kokanee spawning step that stops a provincial `default` run (2 issues) | open | Q | — | opus |
-| - [ ] 46 | #645 | 61: tests that need the source checkout run in CI (1 issue) | open | R | — | sonnet |
+| - [x] 46 | #645 | 61: tests that need the source checkout run in CI (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/649 | R | — | sonnet |
 | - [ ] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | open | S | 44 | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -1331,7 +1331,7 @@ Members: #636, #616.
 
 ### 61. Tests that need the source checkout run in CI
 
-- [ ] Carried by move 46, #645
+- [x] Carried by move 46, #645 (merged in https://github.com/NewGraphEnvironment/link/pull/649)
 
 **Touches:** `.github/workflows/R-CMD-check.yaml`
 
