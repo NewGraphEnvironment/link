@@ -1,7 +1,17 @@
-# R CMD check on every pull request and every push to main.
+# R CMD check on every pull request and every push to main, plus the suite run from the checkout.
 #
-# The job is New Graph Environment's shared workflow, so a runner, a timeout or a step
+# R-CMD-check is New Graph Environment's shared workflow, so a runner, a timeout or a step
 # changes in one place: https://github.com/NewGraphEnvironment/flows
+#
+# source-tests is link's own job, because it needs more than the shared workflow's inputs.
+# R CMD check tests the built package, which holds no R/ source, no data-raw/ and no git
+# history (.Rbuildignore), so a test that reads one of them skips there and a merge that
+# breaks it reads green. source-tests runs devtools::test() from the checkout, with the whole
+# history, so those tests run. Live database tests still skip: the job sets no PG* variable.
+# It is advisory, not a required status check. It is its own job, not an input of the shared
+# workflow, so no other package that calls the shared one carries a source-tree job.
+# It takes about 15 minutes on a runner (13.0 to 15.9 over four runs on the pull request that
+# added it, the last 15.9), against about 8 for the shared check, and runs beside it.
 on:
   push:
     branches: [main]
@@ -15,3 +25,93 @@ permissions: read-all
 jobs:
   R-CMD-check:
     uses: NewGraphEnvironment/flows/.github/workflows/r-cmd-check.yaml@v1
+
+  source-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: source-tests-${{ github.repository }}-${{ github.event_name != 'pull_request' || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    env:
+      GITHUB_PAT: ${{ github.token }}
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      # The whole history: the vocabulary's append-only test reads origin/main.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::devtools, any::pkgload
+
+      # The data-raw/ scripts the tests start run library(link), so they need it installed.
+      - name: Install link
+        run: R CMD INSTALL --no-docs .
+
+      # A test that skips for want of origin/main reads green, which is the failure this job
+      # exists to remove.
+      - name: The default branch is readable
+        run: git rev-parse --verify origin/main:inst/extdata/vocabulary.csv
+
+      # devtools::test() does not stop on a failure, so run it once, list every skip with its
+      # reason, and stop here on a failure, an error, or a skip for a reason not on the list.
+      - name: Test from the checkout
+        shell: Rscript {0}
+        run: |
+          res <- devtools::test(stop_on_failure = FALSE)
+          df <- as.data.frame(res)
+          cat("\n== tests:", nrow(df), " failed:", sum(df$failed), " errors:", sum(df$error),
+              " skipped:", sum(df$skipped), "\n")
+
+          skips <- do.call(rbind, lapply(res, function(t) {
+            do.call(rbind, lapply(t$results, function(r) {
+              if (inherits(r, "expectation_skip")) {
+                data.frame(file = t$file, reason = trimws(conditionMessage(r)))
+              }
+            }))
+          }))
+          if (!is.null(skips) && nrow(skips)) {
+            tab <- as.data.frame(table(skips$file, skips$reason), stringsAsFactors = FALSE)
+            tab <- tab[tab$Freq > 0, ]
+            names(tab) <- c("file", "reason", "n")
+            cat("\n== skips by file and reason\n")
+            for (i in seq_len(nrow(tab))) cat(sprintf("%3d  %s: %s\n", tab$n[i], tab$file[i], tab$reason[i]))
+            # A skip is fine only for a reason on this list: no database, a tool or sibling
+            # checkout the runner lacks, a locale. Any other reason, one that names a missing
+            # source file or ref included, stops the job, so a path that stops resolving
+            # cannot read green. A new accepted reason is added here.
+            known <- paste("No database connection", "On CI$", "tippecanoe not installed",
+                           "no local fwapg", "LNK_FWAPG_CURRENT is not set",
+                           "no fresh checkout beside link", "collation not installed",
+                           sep = "|")
+            unknown <- !grepl(known, tab$reason)
+            if (any(unknown)) {
+              cat("\n== skips for a reason not on the list\n")
+              for (i in which(unknown)) cat(sprintf("%3d  %s: %s\n", tab$n[i], tab$file[i], tab$reason[i]))
+            }
+          } else {
+            unknown <- FALSE
+            cat("no skips\n")
+          }
+
+          # The test the missing-checkout skips used to hide: it must have run, not skipped.
+          app <- df[df$test == "the vocabulary only grows against the default branch", ]
+          if (nrow(app) != 1 || app$skipped || app$nb < 1) {
+            stop("the vocabulary append-only test did not run", call. = FALSE)
+          }
+
+          bad <- df[df$failed > 0 | df$error, ]
+          if (nrow(bad)) {
+            stop("failed or errored: ", paste(unique(bad$file), collapse = ", "), call. = FALSE)
+          }
+          if (any(unknown)) {
+            stop("a test skipped for a reason not on the list: ",
+                 paste(unique(tab$file[unknown]), collapse = ", "), call. = FALSE)
+          }
