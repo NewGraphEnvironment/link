@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.112.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.112.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.112.4" id="link-01124">link 0.112.4<a class="anchor" aria-label="anchor" href="#link-01124"></a></h2>
 <ul><li>
 <strong>A <code>source-tests</code> job in the R-CMD-check workflow runs the test suite from the checkout, with the whole git history</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/635" class="external-link">#635</a>; backlog move 46, <a href="https://github.com/NewGraphEnvironment/link/issues/645" class="external-link">#645</a>). <code>R CMD check</code> tests the built package, which holds no <code>R/</code> source, no <code>data-raw/</code> and no history, so a test that reads one of them skipped there and a merge that broke it read green, as <a href="https://github.com/NewGraphEnvironment/link/issues/622" class="external-link">#622</a>’s did. The job runs <code>devtools::test()</code> once, lists every skip with its reason, and fails on a failed test or on a skip whose reason is not a known one (no database, a missing tool, a locale), so a file or <code>origin/main</code> that stops resolving cannot read green. It is advisory, not a required check. Live database tests still skip: the job sets no <code>PG*</code> variable.</li>
 </ul></div>

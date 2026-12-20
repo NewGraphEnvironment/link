@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.112.4
 
 - **A `source-tests` job in the R-CMD-check workflow runs the test suite
   from the checkout, with the whole git history**
