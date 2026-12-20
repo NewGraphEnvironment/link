@@ -235,14 +235,14 @@ values were tuned on" sentence, decisions 3 and 6 of move 12); the knowledge rep
 retune issue (`repo:NewGraphEnvironment/knowledge is:open wet`) says its evidence build reads wet's table, so the
 link text is wrong and #641 is open; `.lnk_config_hash()` (`R/lnk_log.R`) hashes every `config.yaml` on the
 extends chain byte for byte, so any edit to that file moves `default_tuned`'s `config_hash` and no output token;
-no bundle extends `default_tuned` on `origin/main`, though move 44's parked plan adds one, and no test pins its hash; `research/habitat_thresholds.md`
+no bundle extends `default_tuned` on `origin/main`, though move 44 adds one (`default_tuned_xing`, built on BULK and MORR and published as a trial, its PR #648 open), and no test pins its hash; `research/habitat_thresholds.md`
 holds 2,999 words against the research check's 3,000; open work in the other repositories on this subject
 (`repo:NewGraphEnvironment/knowledge is:open default_tuned`): the retune on wet's discharge with the main-stem fill
 and the retune on the full network, both open, which would move the values, not what this text says they were
 tuned on today; the outside waits re-read: crate's snapshot contract (move 15), fwapg's decision on the default
 downstream walk (#366) and fresh's move giving `id_segment` its identity at assignment (#203), all still open;
 the research check (1 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as
-it is) · the pass's own issue, #647 · one umbrella filed, for move 47; move 44 now waits on it
+it is) · the pass's own issue, #647 · one umbrella filed, for move 47, which waits on move 44
 
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
@@ -305,10 +305,10 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 42 | #627 | 56: `research/upstream_input_provenance.md` re-read against the code (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/643 | N | — | sonnet |
 | - [x] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/634 | L | 29, 37, 38, 39 | opus |
 | - [x] 43 | #637 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/642 | O | — | sonnet |
-| - [ ] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | 47 | opus |
+| - [ ] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | — | opus |
 | - [ ] 45 | #644 | 60: the kokanee spawning step that stops a provincial `default` run (2 issues) | open | Q | — | opus |
 | - [ ] 46 | #645 | 61: tests that need the source checkout run in CI (1 issue) | open | R | — | sonnet |
-| - [ ] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | open | S | — | sonnet |
+| - [ ] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | open | S | 44 | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -386,7 +386,7 @@ built and knowledge#120 reads it.
 | 59 | #638 | a roll-up table beside the tiles: #631 | 1 | CSV or Parquet; whether lake and wetland km are split out as `lnk_rollup_wsg()` does; the function's name | — | the same publish driver, manifest and read-back as batch 58, and its access classes are batch 58's column |
 | 60 | #644 | the kokanee spawning step: #636, #616 | 2 | only if the plan would change kokanee's rule rather than fresh's statement, which moves output: whether kokanee keeps the test that spawning above a rearing lake touches the lake, which `default` already dropped for sockeye | — | one timed rebuild of BABL and KOTL answers both issues, and one fresh release and pin fixes both; move 17's `default` runs cannot finish without it |
 | 61 | #645 | source-checkout tests in CI: #635 | 1 | — | likely | one workflow job, proved by one wrong line number failing it |
-| 62 | #650 | `default_tuned`'s tuned-on flow: #641 | 1 | — | likely | one bundle's config and README and one research sentence say the same wrong thing, so one edit and one `config_hash` move fix all three, before move 44 builds a child of the bundle |
+| 62 | #650 | `default_tuned`'s tuned-on flow: #641 | 1 | — | likely | one bundle's config and README and one research sentence say the same wrong thing, so one edit and one `config_hash` move fix all three, after move 44's builds of a child of the bundle merge |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -1368,15 +1368,15 @@ needed: the evidence took its own parent fallback and not link's edge 1250 fill,
 the bundle reads none, read wet's load as it stood then, and scored a link build whose groups were all on `cw`.
 `research/habitat_thresholds.md` holds 2,999 words against the research check's 3,000 and its `**Verified:**`
 line is re-dated, so the rewording cuts as many words as it adds (the "Where both ... agree" framing, now moot,
-is the first to go). Three other passages describe the link build whose segments were scored, which did read
+goes from the `config.yaml` comment, which the research check does not count). Three other passages describe the link build whose segments were scored, which did read
 fwapg's discharge (`inst/extdata/configs/default_minimal_mad/README.md`, `research/minimal_network.md`,
 `RUNBOOK.md`); they are true as written and stay, which also keeps this move clear of moves 44 and 45 on
 `RUNBOOK.md`. Any edit to the `config.yaml` moves `default_tuned`'s `config_hash` (`.lnk_config_hash()` hashes it
 byte for byte; the README is not hashed), so earlier `default_tuned` builds read as another bundle in
 `recompute_readers_check.R` and the export until re-modelled; no output token moves, and the pre-run gate owes its
-run (`inst/extdata/` changed). Move 44 waits on this move: its batch 58 adds a bundle extending `default_tuned`
-and builds BULK and MORR under both, and its export writes a bundle copy only while the hash matches the build's,
-so this lands first (minutes of work). A correction, so no gate. Done when: none of the three files says the
+run (`inst/extdata/` changed). This move waits on move 44: its batch 58 adds `default_tuned_xing`, extending `default_tuned`,
+and has built BULK and MORR under both and published them as a trial (PR #648, open), and its export writes a bundle copy only while the hash matches the build's,
+so move 44 merges first and this move's hash change follows it (minutes of work). A correction, so no gate. Done when: none of the three files says the
 values were tuned on fwapg's discharge, the research check reads `habitat_thresholds.md` `OK`, and the suite
 passes.
 Members: #641.

@@ -11,7 +11,7 @@ Sweep: 1 moves, 1 batches, 0 closures, 31/31 placed
 - No plan gate in this pane: drafted for the coordinator's plan gate, which passes a sweep plan whose `Sweep:` line counts 0 closures as it passes any clean plan.
 - #641 gets a move of its own (move 47, batch 62): no open move's batches touch `inst/extdata/configs/default_tuned/config.yaml` or `research/habitat_thresholds.md` (moves 44 to 46 edit other files; batch 58 adds a new bundle directory beside `default_tuned`, never its `config.yaml`). A mechanism, decided here: a single would leave an actionable correction in no move.
 - The flagged research file (`research/provincial_parity_2026_05_11.md`, on sections) gets no issue: a dated historical record that move 24 decided to leave as it is, as the last two passes recorded.
-- Move 44 waits on move 47 (a change to an existing row's `waits on`): move 44's parked plan adds a bundle that `extends: default_tuned` and builds BULK and MORR under both, and its export writes a bundle copy only while the hash matches the build's, so the hash move lands first. Ordering, decided here; move 47 is minutes of work.
+- **Corrected at code-check round 1 (2026-12-19): move 47 waits on move 44, and move 44 waits on nothing.** Move 44 had already built `default_tuned_xing` on BULK and MORR, published the trial and opened PR #648 before this pass committed, so its builds hold `default_tuned`'s current hash; the wait as first written ran the wrong way. As planned: Move 44 waits on move 47 (a change to an existing row's `waits on`): move 44's parked plan adds a bundle that `extends: default_tuned` and builds BULK and MORR under both, and its export writes a bundle copy only while the hash matches the build's, so the hash move lands first. Ordering, decided here; move 47 is minutes of work.
 - Batch 62 rewords only text saying knowledge's tune read fwapg's discharge: `default_tuned`'s `config.yaml` and `README.md`, and `research/habitat_thresholds.md`. Three passages describe the link build whose segments were scored, which did read fwapg (`default_minimal_mad`'s README, `research/minimal_network.md`, `RUNBOOK.md`); true as written, they stay, which also keeps move 47 clear of moves 44 and 45 on `RUNBOOK.md`.
 - Model for move 47: `sonnet` (rubric: a doc and convention edit, a small fix with tests in place).
 
@@ -68,10 +68,10 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 
 ## Phase 1: write the pass, file the umbrella, open the PR
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5 (re-list against the frozen set; the append as the report shows it: the `**Verified:**` block, move 47's row, move 44's `waits on` set to 47, batch 62's `## Order` row and section; then the coverage check with `SWEEP_ISSUE=647`), then step 6 (`UMBRELLAS=1`, the scan)
-- [ ] Step 7: file the umbrella (title and body above), write its number into the Moves row, the `## Order` row and batch 62's carry line, run the tick check and `lanes`; no closures to comment
-- [ ] Step 8 on this branch, never the default branch
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] `/backlog-sweep` step 5 (re-list against the frozen set; the append as the report shows it: the `**Verified:**` block, move 47's row, move 44's `waits on` set to 47, batch 62's `## Order` row and section; then the coverage check with `SWEEP_ISSUE=647`), then step 6 (`UMBRELLAS=1`, the scan)
+- [x] Step 7: file the umbrella (title and body above), write its number into the Moves row, the `## Order` row and batch 62's carry line, run the tick check and `lanes`; no closures to comment
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #647` outside any code span
 

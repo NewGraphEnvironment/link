@@ -51,3 +51,5 @@ The draft `planning/backlog.md` the report describes was written to the git dir 
 
 | Error | Resolution |
 |-------|------------|
+| The plan probed move 44 as a parked plan; it had built, published and opened PR #648 by the build (round 1) | Read the sibling move's branch and PR at the build, not only `origin/main`; wait reversed, #650's body edited |
+| The named word cut sat in `config.yaml`, not the research file (round 1) | Batch 62 says the cut comes from the config comment |
