@@ -16,11 +16,40 @@ The step's cost was the query plan, not any part of the statement. fresh's `.frs
 
 SK under `default` sets `lake_adjacent: false` and takes none of this: its statement took 0.6 s in BABL and 0.4 s in SHUL (`capture_entry.csv`).
 
-No part is over any budget. The twice-before bounds are BABL 13.8 and KOTL 9.6 min for a whole build. BABL's build up to connect took 4.8 min and KOTL's 3.4 (`build_pre_connect.csv`), and the statement now takes 8 and 5 s. Phase 4's whole builds measure the rest.
+No part is over any budget. The twice-before bounds are BABL 13.8 and KOTL 9.6 min for a whole build. BABL's build up to connect took 4.8 min and KOTL's 3.4 (`build_pre_connect.csv`), and the statement now takes 8 and 5 s. Phase 4's whole builds, below, take 6.99 min (BABL) and 6.05 min (KOTL).
 
 ## KOTL in place (#616's question)
 
 One whole KOTL build under `default` at fresh v0.60.1, through `data-raw/wsg_run_one.R` into `zz644_before` with the trace loaded (`trace_profile.R`, `kotl_inplace.csv`; link `fdfaf941`): the build took T = 27.07 min (`zz644_before.log`) and the kokanee statement S = 21.05 min. The rest, T − S = 6.0 min, is near #553's 4.8 min for KOTL before kokanee returned (link 0.108.1 then, so the commits differ). S / (24.7 − 4.8) = 1.06: the step accounts for all of the 19.9 extra minutes #616 asked about. This build is also Phase 4's KOTL before.
+
+## Phase 4: whole builds at the fix
+
+Fourteen builds under `default` through `data-raw/wsg_run_one.R`, one at a time, by `phase4_run.sh`, with the trace loaded. No other client session was active at any build's start; the host's 1-minute load was 6.4 to 9.7 (`phase4_builds.csv`, which also holds each build's exit status: 0 for all). Build minutes are each build's `log` row (`log_minutes.sql`, `log_minutes.csv`), the statement's from the trace (`phase4_trace.csv`, `kotl_inplace.csv`); `phase4_table.R` prints both tables. "The fix" is fresh's branch at `9c47113c` (its DESCRIPTION reads 0.61.2), from a library holding fresh alone. Link was `0cb3621c`, except KOTL's v0.60.1 build (`fdfaf941`, above); `R/` and `inst/` are the same at both.
+
+| group | build, v0.60.1 | its kokanee statement | build at the fix | its kokanee statement |
+|---|---|---|---|---|
+| KOTL | 27.07 min | 21.05 min | 6.05 min | 1.6 s |
+| BABL | 135.94 min | 126.69 min | 6.99 min | 6.5 s |
+
+Both builds at the fix are within the twice-before bounds (KOTL 9.6, BABL 13.8 min). Every persisted table of BABL and KOTL is equal between `zz644_before` and `zz644_after`: 27 table-group digests, the `log` tables left out (`digest.R`; `digest_before.csv`, `digest_after.csv`, `digest_compare.csv`).
+
+The other 11 groups the 2026-12-16 run lost, each built into `zz644_after` under the provincial run's 60 min statement bound:
+
+| group | build at the fix | its kokanee statement |
+|---|---|---|
+| UNRS | 4.64 min | 1.7 s |
+| CLRH | 5.21 min | 4.5 s |
+| STUL | 2.76 min | 3.7 s |
+| FRAN | 7.14 min | 1.6 s |
+| FINA | 4.63 min | 10.2 s |
+| OKAN | 4.83 min | 2.0 s |
+| PCEA | 5.05 min | 3.8 s |
+| REVL | 8.77 min | 3.5 s |
+| PARA | 3.18 min | 5.2 s |
+| TAKL | 3.68 min | 4.1 s |
+| BULL | 4.47 min | 2.8 s |
+
+BABL's v0.60.1 build here, with no other client at its start, spent 126.7 min on the statement, against 145.7 min in its capture beside other sessions.
 
 ## How it was measured
 
