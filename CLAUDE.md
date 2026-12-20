@@ -25,7 +25,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **Time a slow statement's parts into temp tables before rewriting it:** here every part took seconds, and the hours were the plan (`plans/`).
-- **A trace on fresh's internals captures a step's statement and its input at entry** (`capture_entry.R`, `trace_profile.R`), so a statement can be re-run on its own snapshot without a 2 h build.
+- **A trace on fresh's internals captures a step's statement and its input at entry** (`capture_entry.R`), so a statement can be re-run on its own snapshot without a 2 h build; `trace_profile.R` times each statement inside a whole `wsg_run_one.R` build.
 
 ## Status (2026-12-17) — bcfishpass's misc crossings leave the bundles (#617)
 
