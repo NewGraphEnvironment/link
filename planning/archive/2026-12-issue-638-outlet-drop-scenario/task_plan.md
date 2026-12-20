@@ -125,7 +125,7 @@ operator: the province's table holds those two and `REMEDIATED` today.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work (Phase 5's open boxes are #631's own pull request)
+- [x] `/planning-archive` on completion
