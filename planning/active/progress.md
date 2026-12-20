@@ -82,3 +82,6 @@ mandate; the merge stays with me.
 - Step 0 and step 5: the frozen set from findings.md (31); the re-list matched it (no GO-CLOSED, GO-NEW or GO-MERGED); coverage: all 31 placed, #647 exempt
 - Step 6: one umbrella body, public scan clean; step 7: filed #650 (move 47), number written into the Moves row, the Order row and batch 62's carry line; tick check clean; `lanes` prints 47 FREE against moves 15, 17, 25, 44, 45, 46; models in the rubric
 - Step 8: committed on the branch and pushed; `next` printed move 45 (#644) while move 44 waited on 47; after code-check round 1 reversed the wait it prints move 44 (#638)
+
+## Code-check, 2026-12-19
+- Three rounds over the branch. Round 1: move 44 had built `default_tuned_xing`, published its trial and opened PR #648, so the wait was reversed (move 47 waits on 44) and #650's body edited; the word cut named the wrong file. Round 2, inside round 1's fix: the export does not refuse a moved hash, and the hash change reaches the child bundle; restated everywhere, the planning files included. Round 3: clean, with an enumeration of 29 sentences, all true. Verdict: enumeration, 3 rounds.

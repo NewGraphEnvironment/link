@@ -72,13 +72,13 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - [x] `/backlog-sweep` step 5 (re-list against the frozen set; the append as the report shows it: the `**Verified:**` block, move 47's row, move 47's `waits on` set to 44 (first written the other way, corrected at code-check round 1), batch 62's `## Order` row and section; then the coverage check with `SWEEP_ISSUE=647`), then step 6 (`UMBRELLAS=1`, the scan)
 - [x] Step 7: file the umbrella (title and body above), write its number into the Moves row, the `## Order` row and batch 62's carry line, run the tick check and `lanes`; no closures to comment
 - [x] Step 8 on this branch, never the default branch
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #647` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the tick check and coverage check stand in)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes; the tick check and coverage check stand in)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
