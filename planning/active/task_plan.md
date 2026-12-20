@@ -25,7 +25,7 @@ Nobody was at the pane (a parked plan, dispatched by a coordinator); each is a m
 - **A child `Rscript` loads link by `R CMD INSTALL --no-docs .` before the tests** *(review)*: the `data-raw/` scripts run `library(link)` in production, so testing the installed code is the honest test and works for every script; `LNK_LOAD=loadall` is not set unless Phase 1 finds a test that needs it. Phase 1 records which scripts need which.
 - **The job's `concurrency` group is spelled out and differs from the shared job's** *(review)*: `source-tests-${{ github.repository }}-${{ github.event_name != 'pull_request' || github.run_id }}`, with `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`, so a push to `main` is never cancelled into a grey gap and the two jobs never cancel each other.
 - **The job's env sets no `PG*` variable and no secret,** so `skip_if_no_db()` (which has no `skip_on_ci()`) and `local_fwapg()` both skip for want of a database.
-- **The job is advisory, not a required status check, in this PR** (branch protection is a repository setting, and it is the owner's: see `## Open decisions`).
+- **The job is advisory, not a required status check, in this PR** (owner, plan gate 2026-12-20, decision 1 a: no repository setting changes in this PR).
 - **Failing tests on the runner:** fix in code, skip with a reason that names the missing tool, or install the tool in the job (`apt-get`), in that order of preference. If more than 5 test files fail for reasons other than a missing tool, this move fixes the 5 largest-risk and files each other as an issue naming move 46, placing it nowhere in `planning/backlog.md` (as #645 says).
 - **The job's `timeout-minutes` is set from the first runner measurement** (twice the measured minutes, to the next 5), not from a local run; until then 45.
 - **The proof commits follow a fixed order:** the PR is green on `source-tests` first, then the red commit is pushed (wrong number: `R/lnk_presence.R:163` for `group_code`, the closing `}` of a block, so no token can match), both runs are read and recorded, and only then the fix is pushed. Nothing watching the PR (`/steward`, `/ship`) is started before the proof is recorded.
@@ -35,9 +35,9 @@ Nobody was at the pane (a parked plan, dispatched by a coordinator); each is a m
 
 The real measure (failures, skips, minutes) needs a runner; a local run is a pre-screen only (the Mac has fresh, gq, wet, bash 5, psql and a live database that `CI=true` hides).
 
-- [ ] Before building: bash "$T/skills/_shared/members_check.sh" origin 645 645-backlog-move-46-tests-that-need-the-sour --batch 61 (T from `soul_published_tree`); on any line but `FREE #635`, build nothing and write the line under `## Open decisions`
-- [ ] Pre-screen locally: `CI=true Rscript -e 'devtools::test(stop_on_failure = FALSE)'` after `R CMD INSTALL --no-docs .` into a scratch library; list failures and skips by file in `findings.md`, with the skips split into source-file skips and `skip_on_cran()` skips (`devtools::test()` sets `NOT_CRAN`, so the delta against the shared job is not only source files)
-- [ ] Add job `source-tests` to `.github/workflows/R-CMD-check.yaml` with the steps above (checkout `fetch-depth: 0`; `setup-pandoc`; `setup-r` with `use-public-rspm: true`; `setup-r-dependencies`; `R CMD INSTALL --no-docs .`; the `origin/main` preflight; the single test-and-report step), `timeout-minutes: 45`
+- [x] Before building: bash "$T/skills/_shared/members_check.sh" origin 645 645-backlog-move-46-tests-that-need-the-sour --batch 61 (T from `soul_published_tree`); on any line but `FREE #635`, build nothing and write the line under `## Open decisions`
+- [x] Pre-screen locally (not done: this Mac's fresh 0.57.1 is below the 0.60.1 floor, so `load_all()` refuses; the runner is the measure): `CI=true Rscript -e 'devtools::test(stop_on_failure = FALSE)'` after `R CMD INSTALL --no-docs .` into a scratch library; list failures and skips by file in `findings.md`, with the skips split into source-file skips and `skip_on_cran()` skips (`devtools::test()` sets `NOT_CRAN`, so the delta against the shared job is not only source files)
+- [x] Add job `source-tests` to `.github/workflows/R-CMD-check.yaml` with the steps above (checkout `fetch-depth: 0`; `setup-pandoc`; `setup-r` with `use-public-rspm: true`; `setup-r-dependencies`; `R CMD INSTALL --no-docs .`; the `origin/main` preflight; the single test-and-report step), `timeout-minutes: 45`
 - [ ] Push; read the first runner run: every failure, every skip with its reason, the minutes, the bash version and which tools are absent; record them in `findings.md` and the skip reasons (patterns for the closing step's source-absent test) in the plan
 - [ ] Of the Rscript-launching tests (47 call sites in 17 files), record which need the installed link and whether any needs `LNK_LOAD=loadall`
 
@@ -72,10 +72,3 @@ The real measure (failures, skips, minutes) needs a runner; a local run is a pre
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 - [ ] Done when (the issue's): a wrong `R/` line number in `dictionary_presence_groups.csv` fails CI on the pull request and passes when taken out; the `source-tests` log shows no skip for a file this repository holds (the vocabulary append-only test among them, run) and lists every other non-database skip with its reason; the job's minutes are in the workflow's header comment
-
-## Open decisions
-
-1. **Make `source-tests` a required status check on `main`, or leave it advisory?** The "Protect main" ruleset requires no check today, so a red `source-tests` would show on the pull request and not block the merge.
-   - (a) Recommended: leave it advisory in this PR. Nothing changes in the repository's settings; a red job is visible on the PR and on `main`, as the shared check is today.
-   - (b) add it to the ruleset's required checks once it has run green on a few pull requests. A merge that breaks a source-tree test is then blocked; a pull request opened before the job existed needs a rebase to get the check, and a flaky runner failure blocks a merge until re-run. The ruleset change is a setting on the repository and can be undone by editing the ruleset.
-   If not answered: it stays advisory, as (a).

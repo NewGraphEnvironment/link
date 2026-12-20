@@ -1,7 +1,14 @@
-# R CMD check on every pull request and every push to main.
+# R CMD check on every pull request and every push to main, plus the suite run from the checkout.
 #
-# The job is New Graph Environment's shared workflow, so a runner, a timeout or a step
+# R-CMD-check is New Graph Environment's shared workflow, so a runner, a timeout or a step
 # changes in one place: https://github.com/NewGraphEnvironment/flows
+#
+# source-tests is link's own job, because it needs more than the shared workflow's inputs.
+# R CMD check tests the built package, which holds no R/ source, no data-raw/ and no git
+# history (.Rbuildignore), so a test that reads one of them skips there and a merge that
+# breaks it reads green. source-tests runs devtools::test() from the checkout, with the whole
+# history, so those tests run. Live database tests still skip: the job sets no PG* variable.
+# It is advisory, not a required status check.
 on:
   push:
     branches: [main]
@@ -15,3 +22,80 @@ permissions: read-all
 jobs:
   R-CMD-check:
     uses: NewGraphEnvironment/flows/.github/workflows/r-cmd-check.yaml@v1
+
+  source-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: source-tests-${{ github.repository }}-${{ github.event_name != 'pull_request' || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    env:
+      GITHUB_PAT: ${{ github.token }}
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      # The whole history: the vocabulary's append-only test reads origin/main.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::devtools, any::pkgload
+
+      # The data-raw/ scripts the tests start run library(link), so they need it installed.
+      - name: Install link
+        run: R CMD INSTALL --no-docs .
+
+      # A test that skips for want of origin/main reads green, which is the failure this job
+      # exists to remove.
+      - name: The default branch is readable
+        run: git rev-parse --verify origin/main:inst/extdata/vocabulary.csv
+
+      # devtools::test() does not stop on a failure, so run it once, list every skip with its
+      # reason, and stop here on a failure, an error, or a skip for a file the checkout holds.
+      - name: Test from the checkout
+        shell: Rscript {0}
+        run: |
+          res <- devtools::test(stop_on_failure = FALSE)
+          df <- as.data.frame(res)
+          cat("\n== tests:", nrow(df), " failed:", sum(df$failed), " errors:", sum(df$error),
+              " skipped:", sum(df$skipped), "\n")
+
+          skips <- do.call(rbind, lapply(res, function(t) {
+            do.call(rbind, lapply(t$results, function(r) {
+              if (inherits(r, "expectation_skip")) {
+                data.frame(file = t$file, reason = trimws(conditionMessage(r)))
+              }
+            }))
+          }))
+          if (!is.null(skips) && nrow(skips)) {
+            tab <- as.data.frame(table(skips$file, skips$reason), stringsAsFactors = FALSE)
+            tab <- tab[tab$Freq > 0, ]
+            names(tab) <- c("file", "reason", "n")
+            cat("\n== skips by file and reason\n")
+            for (i in seq_len(nrow(tab))) cat(sprintf("%3d  %s: %s\n", tab$n[i], tab$file[i], tab$reason[i]))
+            absent <- grepl("absent|no git checkout|origin/main|data-raw|source tree|not found|missing",
+                            tab$reason, ignore.case = TRUE)
+            if (any(absent)) {
+              cat("\n== skips that name a file or ref the checkout should hold\n")
+              for (i in which(absent)) cat(sprintf("%3d  %s: %s\n", tab$n[i], tab$file[i], tab$reason[i]))
+            }
+          } else {
+            absent <- FALSE
+            cat("no skips\n")
+          }
+
+          bad <- df[df$failed > 0 | df$error, ]
+          if (nrow(bad)) {
+            stop("failed or errored: ", paste(unique(bad$file), collapse = ", "), call. = FALSE)
+          }
+          if (any(absent)) {
+            stop("a test skipped for a file or ref the checkout should hold: ",
+                 paste(unique(tab$file[absent]), collapse = ", "), call. = FALSE)
+          }
