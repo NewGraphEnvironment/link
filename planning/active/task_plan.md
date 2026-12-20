@@ -51,13 +51,13 @@ The real measure (failures, skips, minutes) needs a runner; a local run is a pre
 ## Phase 3: Prove it fails when it should
 
 - [x] Push a commit that changes `R/lnk_presence.R:164` to `:163` in `inst/extdata/configs/dictionary_presence_groups.csv` (the `group_code` row): `source-tests` goes red naming `test-dictionaries.R` ("species_pooling / species_groups consumed_by refs land on their column"), and the shared `R-CMD-check` job stays green; record both run ids in `progress.md`
-- [ ] Push the revert: `source-tests` goes green; record the run id
-- [ ] Both commits stay in the branch history (merge commit, no squash), so the proof is readable
+- [x] Push the revert: `source-tests` goes green; record the run id
+- [x] Both commits stay in the branch history (merge commit, no squash), so the proof is readable
 
 ## Phase 4: Header comment, docs, bookkeeping
 
-- [ ] The workflow's header comment says why the job is its own and carries its minutes, from the final green run (a comment-only commit, which re-triggers the workflow)
-- [ ] `CLAUDE.md` working conventions gain two lines: tests that read the source tree run in the `source-tests` job, and a new one needs no workflow change; `NEWS.md` bullet under a new development heading; `RUNBOOK.md` untouched (editing it is a release)
+- [x] The workflow's header comment says why the job is its own and carries its minutes, from the final green run (a comment-only commit, which re-triggers the workflow)
+- [x] `CLAUDE.md` working conventions gain two lines: tests that read the source tree run in the `source-tests` job, and a new one needs no workflow change; `NEWS.md` bullet under a new development heading; `RUNBOOK.md` untouched (editing it is a release)
 - [ ] The PR body lists the job's non-database skips with their reasons, the proof run ids, and `CLAUDE.md` and the test files among what changed
 
 ## Owed at the end (reported, done after merge)

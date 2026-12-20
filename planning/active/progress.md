@@ -83,3 +83,9 @@ mandate; the merge stays with me.
 - Red commit 2: the README rendered to match, so only `:295` can fail.
 - Red commit 2 run 50587799141: `source-tests` red on one failure, `test-dictionaries.R:295` ("species_pooling / species_groups consumed_by refs land on their column"); the shared `R-CMD-check` green. The wrong line number fails CI on the pull request.
 - Revert commit: the CSV and README restored to `4ad78f36`; its run is recorded below.
+- Revert run 50588921808: `source-tests` green (14.8 min), the shared `R-CMD-check` green. The proof is complete: a wrong `R/` line number fails `source-tests` alone (run 50587799141) and passes when taken out.
+
+## Phase 2/4 and /code-check, 2026-12-20
+- Rounds 1 (Clean), 2 (four fragile findings: the skip-reason regex missed four real source-tree skip reasons, so the guard was rebuilt as an allowlist; CLAUDE.md overstated it; concurrency noted and kept as decided), 3 (Clean: all 483 skip calls in `tests/testthat/` enumerated against the allowlist).
+- Allowlist run 50589395367: `source-tests` green in 15.9 min, 1784 tests, 278 skips all on the list; the shared check green.
+- Header comment carries the minutes (13.0 to 15.9 over four runs).

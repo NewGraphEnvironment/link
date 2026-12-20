@@ -8,7 +8,10 @@
 # history (.Rbuildignore), so a test that reads one of them skips there and a merge that
 # breaks it reads green. source-tests runs devtools::test() from the checkout, with the whole
 # history, so those tests run. Live database tests still skip: the job sets no PG* variable.
-# It is advisory, not a required status check.
+# It is advisory, not a required status check. It is its own job, not an input of the shared
+# workflow, so no other package that calls the shared one carries a source-tree job.
+# It takes about 15 minutes on a runner (13.0 to 15.9 over four runs on the pull request that
+# added it, the last 15.9), against about 8 for the shared check, and runs beside it.
 on:
   push:
     branches: [main]
