@@ -234,7 +234,7 @@ values were tuned on" sentence, decisions 3 and 6 of move 12); the knowledge rep
 `discharge.fwa_v1_segment_monthly` already at the tag `default_tuned` reads (`v0.7.0`), and that repository's own
 retune issue (`repo:NewGraphEnvironment/knowledge is:open wet`) says its evidence build reads wet's table, so the
 link text is wrong and #641 is open; `.lnk_config_hash()` (`R/lnk_log.R`) hashes every `config.yaml` on the
-extends chain byte for byte, so any edit to that file moves `default_tuned`'s `config_hash` and no output token;
+extends chain byte for byte, so any edit to that file moves the `config_hash` of `default_tuned` and of every bundle extending it, and no output token;
 no bundle extends `default_tuned` on `origin/main`, though move 44 adds one (`default_tuned_xing`, built on BULK and MORR and published as a trial, its PR #648 open), and no test pins its hash; `research/habitat_thresholds.md`
 holds 2,999 words against the research check's 3,000; open work in the other repositories on this subject
 (`repo:NewGraphEnvironment/knowledge is:open default_tuned`): the retune on wet's discharge with the main-stem fill
@@ -1371,12 +1371,8 @@ line is re-dated, so the rewording cuts as many words as it adds (the "Where bot
 goes from the `config.yaml` comment, which the research check does not count). Three other passages describe the link build whose segments were scored, which did read
 fwapg's discharge (`inst/extdata/configs/default_minimal_mad/README.md`, `research/minimal_network.md`,
 `RUNBOOK.md`); they are true as written and stay, which also keeps this move clear of moves 44 and 45 on
-`RUNBOOK.md`. Any edit to the `config.yaml` moves `default_tuned`'s `config_hash` (`.lnk_config_hash()` hashes it
-byte for byte; the README is not hashed), so earlier `default_tuned` builds read as another bundle in
-`recompute_readers_check.R` and the export until re-modelled; no output token moves, and the pre-run gate owes its
-run (`inst/extdata/` changed). This move waits on move 44: its batch 58 adds `default_tuned_xing`, extending `default_tuned`,
-and has built BULK and MORR under both and published them as a trial (PR #648, open), and its export writes a bundle copy only while the hash matches the build's,
-so move 44 merges first and this move's hash change follows it (minutes of work). A correction, so no gate. Done when: none of the three files says the
+`RUNBOOK.md`. An edit to that `config.yaml` moves the `config_hash` of `default_tuned` and of every bundle extending it, `default_tuned_xing` once move 44 merges (`.lnk_config_hash()` hashes every `config.yaml` on the extends chain byte for byte; the README is not hashed), so earlier builds of both, move 44's BULK and MORR trial included, read as another bundle until re-modelled: the export still ships their habitat, without the bundle's `config/` files and with the model read as NA; no output token moves, and the pre-run gate owes its
+run (`inst/extdata/` changed). This move waits on move 44 (PR #648, open), which adds `default_tuned_xing`, extending `default_tuned`, and has built BULK and MORR under both and published them as a trial, so that PR merges as built, its builds recorded at the hash its own tree carries; this move's hash change follows it (minutes of work). A correction, so no gate. Done when: none of the three files says the
 values were tuned on fwapg's discharge, the research check reads `habitat_thresholds.md` `OK`, and the suite
 passes.
 Members: #641.

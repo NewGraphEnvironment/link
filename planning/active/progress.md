@@ -81,4 +81,4 @@ mandate; the merge stays with me.
 - Resumed: origin/main had not moved since the park (2ad13844); no open decisions in #647's body
 - Step 0 and step 5: the frozen set from findings.md (31); the re-list matched it (no GO-CLOSED, GO-NEW or GO-MERGED); coverage: all 31 placed, #647 exempt
 - Step 6: one umbrella body, public scan clean; step 7: filed #650 (move 47), number written into the Moves row, the Order row and batch 62's carry line; tick check clean; `lanes` prints 47 FREE against moves 15, 17, 25, 44, 45, 46; models in the rubric
-- Step 8: committed on the branch and pushed; `next` prints move 45 (#644), since move 44 now waits on 47
+- Step 8: committed on the branch and pushed; `next` printed move 45 (#644) while move 44 waited on 47; after code-check round 1 reversed the wait it prints move 44 (#638)
