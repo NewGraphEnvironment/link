@@ -58,7 +58,7 @@ The real measure (failures, skips, minutes) needs a runner; a local run is a pre
 
 - [x] The workflow's header comment says why the job is its own and carries its minutes, from the final green run (a comment-only commit, which re-triggers the workflow)
 - [x] `CLAUDE.md` working conventions gain two lines: tests that read the source tree run in the `source-tests` job, and a new one needs no workflow change; `NEWS.md` bullet under a new development heading; `RUNBOOK.md` untouched (editing it is a release)
-- [ ] The PR body lists the job's non-database skips with their reasons, the proof run ids, and `CLAUDE.md` and the test files among what changed
+- [x] The PR body lists the job's non-database skips with their reasons, the proof run ids, and `CLAUDE.md` and the test files among what changed
 
 ## Owed at the end (reported, done after merge)
 
@@ -67,8 +67,8 @@ The real measure (failures, skips, minutes) needs a runner; a local run is a pre
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
-- [ ] Done when (the issue's): a wrong `R/` line number in `dictionary_presence_groups.csv` fails CI on the pull request and passes when taken out; the `source-tests` log shows no skip for a file this repository holds (the vocabulary append-only test among them, run) and lists every other non-database skip with its reason; the job's minutes are in the workflow's header comment
+- [x] Done when (the issue's): a wrong `R/` line number in `dictionary_presence_groups.csv` fails CI on the pull request and passes when taken out; the `source-tests` log shows no skip for a file this repository holds (the vocabulary append-only test among them, run) and lists every other non-database skip with its reason; the job's minutes are in the workflow's header comment
