@@ -81,3 +81,5 @@ mandate; the merge stays with me.
 ## Phase 3, 2026-12-20: proof
 - Red commit 1 (`8ae7fb43`): only `dictionary_presence_groups.csv` changed to `:163`. Run 50586350690: `source-tests` red (`test-dictionaries.R:295` and `:341`), and the shared `R-CMD-check` red too, for `:341` alone: `configs/README.md` is rendered from the dictionaries and embeds the line number, and that test runs against the installed package. So the plan's premise (shared job stays green) held only for the `:295` reference test.
 - Red commit 2: the README rendered to match, so only `:295` can fail.
+- Red commit 2 run 50587799141: `source-tests` red on one failure, `test-dictionaries.R:295` ("species_pooling / species_groups consumed_by refs land on their column"); the shared `R-CMD-check` green. The wrong line number fails CI on the pull request.
+- Revert commit: the CSV and README restored to `4ad78f36`; its run is recorded below.

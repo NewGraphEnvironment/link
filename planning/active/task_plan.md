@@ -50,7 +50,7 @@ The real measure (failures, skips, minutes) needs a runner; a local run is a pre
 
 ## Phase 3: Prove it fails when it should
 
-- [ ] Push a commit that changes `R/lnk_presence.R:164` to `:163` in `inst/extdata/configs/dictionary_presence_groups.csv` (the `group_code` row): `source-tests` goes red naming `test-dictionaries.R` ("species_pooling / species_groups consumed_by refs land on their column"), and the shared `R-CMD-check` job stays green; record both run ids in `progress.md`
+- [x] Push a commit that changes `R/lnk_presence.R:164` to `:163` in `inst/extdata/configs/dictionary_presence_groups.csv` (the `group_code` row): `source-tests` goes red naming `test-dictionaries.R` ("species_pooling / species_groups consumed_by refs land on their column"), and the shared `R-CMD-check` job stays green; record both run ids in `progress.md`
 - [ ] Push the revert: `source-tests` goes green; record the run id
 - [ ] Both commits stay in the branch history (merge commit, no squash), so the proof is readable
 
