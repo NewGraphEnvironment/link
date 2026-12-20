@@ -31,8 +31,8 @@ Job `source-tests`: 13.0 min in all (setup-r-dependencies 1.0 min, install 7 s, 
 The shared `R-CMD-check` job passed in the same run.
 
 Skips, by reason (none is for a file this repository holds; the vocabulary append-only test ran):
-- `No database connection available`: 255 tests in 51 files (`skip_if_no_db()`; the job sets no `PG*`).
-- `On CI` (`skip_on_ci()`): 6 tests, in `test-lnk_fwapg_gate.R` (2), `test-lnk_observation_records.R`, `test-lnk_preflight_vintage.R`, `test-lnk_presence_measures.R`, `test-lnk_segment_lines.R`, `test-lnk_tiles_build.R` (one each besides the first); each reads a live database.
+- `No database connection available`: 258 tests in 47 files (`skip_if_no_db()`; the job sets no `PG*`).
+- `On CI` (`skip_on_ci()`): 7 tests, in `test-lnk_fwapg_gate.R` (2), `test-lnk_observation_records.R`, `test-lnk_preflight_vintage.R`, `test-lnk_presence_measures.R`, `test-lnk_segment_lines.R`, `test-lnk_tiles_build.R` (one each besides the first); each reads a live database.
 - `tippecanoe not installed`: 7 tests (`test-lnk_tiles_build.R` 5, `test-lnk_tiles_diff.R` 2). Not installed here: the tool is not a file this repository holds, and the tiles builder is exercised against a database anyway.
 - `no local fwapg on localhost:5432`: 3 (`test-snapshot_bcfp_lib.R`).
 - `LNK_FWAPG_CURRENT is not set`: 1 (`test-lnk_fwapg_gate.R`).
