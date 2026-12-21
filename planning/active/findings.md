@@ -40,6 +40,16 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - So the plan's part-by-part rewrite (per-segment lake test, semi-join union) is not needed: no part is over budget. Phase 2 makes the one change that removes the rescans and keeps the statement's text otherwise.
 - fresh's open work on the step is its backlog move 11 now (fresh#355, last updated 2026-12-13, not in flight), not move 10.
 
+## Phase 5: fresh v0.61.3 against v0.60.1 and the tested commit (2026-12-21, m4)
+
+- fresh v0.61.3 is `50b4ba7c`; the tested fix commit `9c47113c` is its ancestor, and `git diff 9c47113c v0.61.3 -- R/ inst/extdata/` is empty. `.frs_connected_waterbody()` extracted from each (203 lines) and the whole `R/frs_habitat.R` are byte-identical (`command cmp`). So Phase 4's after builds stand for the tag; not re-run.
+- `git diff v0.60.1 v0.61.3 -- R/` beyond the fix: one roxygen comment in `R/frs_habitat.R` (the rules example, KO lake-only). `inst/extdata/`: `parameters_habitat_rules.yaml` synced from link (`b221f9d4`) and the two vignette bundles `fwa_network_query.rds`, `subbasin_data.rds` rebuilt; link reads none of them (its only `system.file(package = "fresh")` read is `falls.csv`, unchanged).
+- The three pinned internals (`.frs_habitat_models`, `.frs_near_river_specs`, `.frs_sql_num`) have the same ordered formals at v0.60.1 and v0.61.3, and every export's formals digest equally (`d05bf311...`), 51 exports at both.
+- Every `fresh/R/frs_habitat.R:<n>` reference in `dictionary_parameters_fresh.csv` moved to n + 1 (the roxygen line at about 226), each checked by the line's text at both tags; the connect frame is `R/lnk_pipeline_connect.R:133`.
+- Not changed, outside the box: the same row's `fresh/R/frs_habitat_classify.R:165` and `R/lnk_barrier_overrides.R:140` point at a roxygen line and a column definition, not a `species_code` read (stale before this move).
+- Installed at the tag into `~/Projects/repo/.rlib-644-v0613` (fresh alone, `R CMD INSTALL` from the detached worktree `~/Projects/repo/fresh-644-v0613`), run with `FRESH_GIT_SHA=50b4ba7c20845cefee921ad5152f13ea474b016e`; m4's shared library holds 0.61.2.
+- origin/main moved to v0.112.4 (#645, #647) during the build; merged in, with move 45's backlog row back to `open` (the release it waited on is out).
+
 ## Errors Encountered
 
 | Error | Resolution |
