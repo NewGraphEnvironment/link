@@ -305,7 +305,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 42 | #627 | 56: `research/upstream_input_provenance.md` re-read against the code (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/643 | N | — | sonnet |
 | - [x] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/634 | L | 29, 37, 38, 39 | opus |
 | - [x] 43 | #637 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/642 | O | — | sonnet |
-| - [ ] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | — | opus |
+| - [x] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/648 | P | — | opus |
 | - [x] 45 | #644 | 60: the kokanee spawning step that stops a provincial `default` run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/652 | Q | — | opus |
 | - [x] 46 | #645 | 61: tests that need the source checkout run in CI (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/649 | R | — | sonnet |
 | - [ ] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | open | S | 44 | sonnet |
@@ -1257,7 +1257,7 @@ the batch updates both. No open move touches these files.
 
 ### 58. A crossing-rule scenario drawn on the tiles
 
-- [ ] Carried by move 44, #638
+- [x] Carried by move 44, #638 (merged in https://github.com/NewGraphEnvironment/link/pull/648)
 
 **Touches:** a new `inst/extdata/configs/default_tuned_outlet_drop/`, `R/lnk_scenario_export.R`, `R/lnk_tiles_build.R`, `man/lnk_tiles_build.Rd`, a new `inst/extdata/tiles_habitat_v2.yaml`, `R/lnk_publish.R`, `data-raw/habitat_publish.R`, `data-raw/pretest_inputs.csv`, `tests/testthat/test-lnk_scenario_export.R`, `tests/testthat/test-lnk_tiles_build.R`, `tests/testthat/test-lnk_publish.R`, `tests/testthat/test-lnk_config.R`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_barrier_rules.R`, `tests/testthat/helper-export.R`, `RUNBOOK.md`, `research/barrier_rules.md`, a new `data-raw/logs/crossing_rule_630/`
 
@@ -1284,7 +1284,7 @@ took BULK's PSCIS crossings from barrier to not on 779 of 1,564; #630's rule is 
 
 ### 59. A roll-up table beside the tiles
 
-- [ ] Carried by move 44, #638
+- [x] Carried by move 44, #638 (merged in https://github.com/NewGraphEnvironment/link/pull/648)
 
 **Touches:** a new `R/lnk_tiles_rollup.R`, a new `tests/testthat/test-lnk_tiles_rollup.R`, a new `man/lnk_tiles_rollup.Rd`, `NAMESPACE`, `R/lnk_publish.R`, `R/lnk_scenario_export.R`, `R/lnk_catalog.R`, `man/lnk_catalog.Rd`, `man/lnk_db_load.Rd`, `man/lnk_downstream_files.Rd`, `man/lnk_downstream_load.Rd`, `man/lnk_scenario_export.Rd`, `man/lnk_tiles_build.Rd`, `man/lnk_tiles_diff_build.Rd`, `tests/testthat/test-lnk_publish.R`, `data-raw/habitat_publish.R`, `data-raw/pretest_inputs.csv`, `RUNBOOK.md`, a new `data-raw/logs/tiles_rollup_631/`
 
