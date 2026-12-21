@@ -17,9 +17,9 @@ description: |
   and GR spawning keeps default's (width 3 m, not read under `mad`; MAD 0.2).
   Its dimensions are default's with chinook's near-river pair on every rear
   rule, as the published rule scopes it, so it builds its own rules.yaml.
-  The values were tuned on the minimal network and fwapg's discharge; this
-  bundle runs them on the full network and wet's discharge. Evidence:
-  research/habitat_thresholds.md.
+  The values were tuned on the minimal network's segments with wet's mean
+  annual discharge; this bundle runs them on the full network, on wet's
+  annual pick with main stems filled. Evidence: research/habitat_thresholds.md.
 
 extends: default
 
@@ -51,9 +51,12 @@ pipeline:
   # wet's annual pick of discharge.fwa_v1_segment_monthly (historical,
   # month 0, pick; 0 m3/s read as no value), not fwapg's
   # fwa_stream_networks_discharge, which `default` and `bcfishpass` keep.
-  # knowledge's floors were tuned on fwapg's discharge; where both value a
-  # location they agree, and wet covers groups fwapg does not (link#331,
-  # link#480). Every host that runs this bundle needs wet's table:
+  # knowledge's floors were tuned on wet's annual pick too, on the minimal
+  # network's segments. Two reads differ: knowledge's flow read (knw_link_flow())
+  # gives a segment with no flow of its own its parent line's, where this
+  # bundle fills edge 1250 lines along the network, and keeps a 0 m3/s as a
+  # value, where this bundle reads it as none. wet covers groups fwapg does
+  # not (link#331, link#480). Every host that runs this bundle needs wet's table:
   # data-raw/discharge_wet_load.R. Logged per WSG in
   # <schema>.log.discharge_source.
   discharge_source: wet
