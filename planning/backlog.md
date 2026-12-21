@@ -306,7 +306,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 40 | #617 | 54: the misc crossings in the union, or out of the bundles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/634 | L | 29, 37, 38, 39 | opus |
 | - [x] 43 | #637 | 57: upper-case codes in `lnk_presence(groups =)` (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/642 | O | — | sonnet |
 | - [ ] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | open | P | — | opus |
-| - [ ] 45 | #644 | 60: the kokanee spawning step that stops a provincial `default` run (2 issues) | open | Q | — | opus |
+| - [x] 45 | #644 | 60: the kokanee spawning step that stops a provincial `default` run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/652 | Q | — | opus |
 | - [x] 46 | #645 | 61: tests that need the source checkout run in CI (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/649 | R | — | sonnet |
 | - [ ] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | open | S | 44 | sonnet |
 
@@ -1299,7 +1299,7 @@ pays for one trial publish.
 
 ### 60. The kokanee spawning step that stops a provincial `default` run
 
-- [ ] Carried by move 45, #644
+- [x] Carried by move 45, #644 (merged in https://github.com/NewGraphEnvironment/link/pull/652)
 
 **Touches:** `DESCRIPTION`, `R/lnk_preflight_fresh.R`, `inst/extdata/configs/dictionary_parameters_fresh.csv`, `inst/extdata/configs/README.md`, `data-raw/pretest_inputs.csv`, `RUNBOOK.md`, `CLAUDE.md`, a new `data-raw/logs/kokanee_connect_636/`
 
