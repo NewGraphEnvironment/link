@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.114.0
 
 - **`default_tuned_xing`: a crossing with a measured outlet drop is a
   barrier at 0.5 m or more**
