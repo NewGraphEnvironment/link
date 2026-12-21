@@ -34,7 +34,7 @@ were tuned on the minimal network's segments with wet's mean annual discharge, a
 ## Owed at the end (reported, done after merge)
 
 - [ ] `default_tuned` and `default_tuned_xing` builds made before this merge read as another bundle until re-modelled, move 44's BULK and MORR trial included; re-model on the operator's word
-- [ ] The pre-run gate before the next provincial run if `inst/extdata/` is mapped `any` in `data-raw/pretest_inputs.csv` (the gate diff names it)
+- [ ] The pre-run gate before the next provincial run: `data-raw/pretest_inputs.csv` maps every bundle `config.yaml` to the gate inputs, so this description-only edit voids the gate record for `default_tuned` and `default_tuned_xing` (review round 3)
 
 ## Validation
 

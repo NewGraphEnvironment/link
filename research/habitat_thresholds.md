@@ -32,7 +32,7 @@
 
 `holds_196` is knowledge's test of whether the pick holds on the 196-group evaluation; FALSE does not refuse a row here. Every spawning stage but BT's is `no_response`, WCT rearing `underpowered`, RB and KO `not_modelled`: those keep `default`'s values, and their tuning is a knowledge issue drafted with #480 (taking over #343 and #322). GR rearing and BT spawning were fitted on width; under `mad` they run on `default`'s MAD floors (0.021 and 0.041 m³/s), and BT spawning's width (2 m) is not read.
 
-What the values were tuned on, stated rather than corrected (decisions 3 and 6): `default`'s minimal network (`cut-min`, run `20261102_203300-60ab009d`) with wet's annual discharge as `knw_link_flow()` reads it (a segment with none takes its parent's; a 0 stays); `default_tuned` runs on the full network with main stems filled. knowledge#348 retunes on the filled flow, #349 on the full network.
+What the values were tuned on, stated rather than corrected (decisions 3 and 6): `default`'s minimal network (`cut-min`, run `20261102_203300-60ab009d`) with wet's annual discharge as `knw_link_flow()` reads it (a segment with none takes its parent's; a 0 stays); `default_tuned` runs on the full network with main stems filled. knowledge#348 retunes on wet's discharge, #349 on the full network.
 
 Retired with #480: link's own calibrations in `default_tuned` (BT `rear_gradient_max` 0.1349, scored in #284; the BT, GR, RB and KO MAD minima of #302 and #331) and the per-threshold ladders that set them ([`habitat_scoring.md`](habitat_scoring.md), [`habitat_discharge_scoring.md`](habitat_discharge_scoring.md) keep the method and the record).
 
