@@ -1,5 +1,19 @@
 # Changelog
 
+## link 0.114.1
+
+- **`default_tuned` says its values were tuned on wet’s mean annual
+  discharge,** not fwapg’s
+  ([\#641](https://github.com/NewGraphEnvironment/link/issues/641);
+  backlog move 47,
+  [\#650](https://github.com/NewGraphEnvironment/link/issues/650)). Its
+  `config.yaml` (`description:` and the `discharge_source` comment), its
+  README and `research/habitat_thresholds.md` now name the flow the
+  knowledge repository’s evidence build read, and state the differences
+  that remain. No code or output token changes; the `config_hash` of
+  `default_tuned` and `default_tuned_xing` moves, so builds of either
+  made before this release read as another bundle until re-modelled.
+
 ## link 0.114.0
 
 - **`default_tuned_xing`: a crossing with a measured outlet drop is a
