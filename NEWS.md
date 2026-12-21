@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.114.0
 
 - **`default_tuned_xing`: a crossing with a measured outlet drop is a barrier at 0.5 m or more** ([#630](https://github.com/NewGraphEnvironment/link/issues/630); backlog move 44, [#638](https://github.com/NewGraphEnvironment/link/issues/638)).
   - **A new bundle,** `extends: default_tuned`, with its own `parameters_barrier_rules.csv` and schema (`fresh_default_tuned_xing`). An assessed crossing with no measured drop keeps its status, as do remediated crossings, modelled crossings and dams; our own field assessment, then a reviewer's correction of the status, decide over the drop (owner, plan gate). Which crossings count as barriers never changes access, so segments, access, spawning and rearing are `default_tuned`'s, and it resolves to the same four tokens: no vocabulary row.
