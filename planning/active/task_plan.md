@@ -39,7 +39,7 @@ were tuned on the minimal network's segments with wet's mean annual discharge, a
 ## Validation
 
 - [x] Tests pass (8,302 passed, 0 failed, 10 skipped, with fresh 0.61.3 from a scratch library)
-- [ ] `/code-check` clean (once over the branch, `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (branch mode: 4 rounds, verdict written)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
-- [ ] Done when: none of the three files says the values were tuned on fwapg's discharge, the research check reads `habitat_thresholds.md` `OK`, and the suite passes
+- [x] Done when: none of the three files says the values were tuned on fwapg's discharge, the research check reads `habitat_thresholds.md` `OK`, and the suite passes
