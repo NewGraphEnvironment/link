@@ -17,6 +17,16 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-20) — kokanee's lake-adjacent spawning step: the cost was the plan, the fix is in fresh (#644)
+
+**Backlog move 45 (#644), batch 60: #636 and #616.** fresh's lake-adjacent spawning statement (`.frs_connected_waterbody()`, which KO takes under `default`) ran 21 to 146 min in KOTL, SHUL and BABL at fresh v0.60.1, where its parts take seconds. PostgreSQL estimated its upstream set at one row and ran the inlined `valid_clusters` again for every row of `clustered`. NewGraphEnvironment/fresh#382 (PR fresh#383, released as fresh v0.61.3, which link pins) writes `valid_clusters AS MATERIALIZED`: link's connect phase drops from 27 to 148 min to 0.2 to 2.8 min in the five cases measured, with identical habitat. Whole `default` builds at the fix: BABL 6.99 min against 135.94 at v0.60.1, KOTL 6.05 against 27.07, every persisted table equal; the 11 other groups the 2026-12-16 run lost build in 2.76 to 8.77 min. The pre-run gate gains `lake_vertices`. Mechanics: RUNBOOK §7 ("The lake-adjacent spawning step"), §8d. Evidence: `data-raw/logs/kokanee_connect_636/`.
+
+**Owed:** fresh 0.61.3 into each host's shared library and a re-prep (`load_all()` refuses 0.61.2); the pre-run gate before the next provincial run (the new input voids every record); drop `zz644*`, `.rlib-644-*` and the `fresh-644*` worktrees on m4, on the owner's word.
+
+**Facts not worth re-deriving:**
+- **Time a slow statement's parts into temp tables before rewriting it:** here every part took seconds, and the hours were the plan (`plans/`).
+- **A trace on fresh's internals captures a step's statement and its input at entry** (`capture_entry.R`), so a statement can be re-run on its own snapshot without a 2 h build; `trace_profile.R` times the connected-waterbody step and each statement inside it during a whole `wsg_run_one.R` build.
+
 ## Status (2026-12-19) — a crossing-rule scenario, `default_tuned_xing`, and the barrier token in the export and tiles (#638)
 
 **Backlog move 44 (#638) lands batch 58: #630.** `default_tuned_xing` (`extends: default_tuned`, schema `fresh_default_tuned_xing`) makes an assessed PSCIS crossing a barrier at an outlet drop of 0.5 m or more and passable below it; our own assessments, a reviewer's correction (new rule source `status_correction`) and a remediated crossing stand over the drop (owner, plan gate). It resolves to `default_tuned`'s four tokens; no other bundle's token or `config_hash` moves. The export carries `mapping_code_barrier`, the mapping code's second token (crate 0.26.0, now the floor for the export), and `lnk_tiles_build()` writes contract version 2 with `<sp>_mapping_code_barrier`. On BULK and MORR 870 of 1,145 PSCIS barriers leave, none joins, and nothing but the marks and that token moves. Published with `default` and `default_tuned` at `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`. Mechanics: RUNBOOK §2a, §6d, §7. Write-up: `research/barrier_rules.md`. Evidence: `data-raw/logs/crossing_rule_630/`.
@@ -47,7 +57,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **A child writing `habitat_range_mode: ~` goes back to `contain`,** not to its parent's rule: the shallow merge of pipeline keys drops the key, where `break_order: ~` is refused.
-- **BABL under `default` takes about two hours at 0.111.0** (123.9 and 121.8 min in `stamps.csv`, main and branch; 5.7 to 6.9 in #584's builds, before kokanee returned with #553): fresh's kokanee connected-waterbody spawning step (`pg_temp.frs_qual_spawn_ko`, `.frs_connected_waterbody()`) ran 30 min at the provincial bound and was cancelled (the only active session in the fwapg database in the samples kept, its last 10 min). The step was not timed on its own; MORR, with no kokanee, takes 4.7 min.
+- *Superseded 2026-12-20 (#644): the cause was fresh's query plan for the step; BABL builds in 6.99 min at the fix (fresh#382). What this said then:* **BABL under `default` takes about two hours at 0.111.0** (123.9 and 121.8 min in `stamps.csv`, main and branch; 5.7 to 6.9 in #584's builds, before kokanee returned with #553): fresh's kokanee connected-waterbody spawning step (`pg_temp.frs_qual_spawn_ko`, `.frs_connected_waterbody()`) ran 30 min at the provincial bound and was cancelled (the only active session in the fwapg database in the samples kept, its last 10 min). The step was not timed on its own; MORR, with no kokanee, takes 4.7 min.
 
 ## Status (2026-12-14) — `default_minimal_mad`: the minimal network on wet's filled discharge (#601)
 
@@ -351,7 +361,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-11-23) — drivers need an explicit config; a standalone run is labelled; the legacy `wsgs_*` path is retired (#475, 0.89.0)
 
-**Backlog move 7 (#475) lands as one release: #278, #281, #181, #166; #179 and #110 close as retired.** Every `data-raw/` driver refuses to run without a config, the three that write persist tables also refuse a non-`bcfishpass` bundle with no `LNK_SCHEMA`, `study_area_run.sh` prints a decisions block before its first write, a standalone `wsg_run_one.R` / `wsg_recompute_one.R` needs `LNK_RUN_LABEL` (its `run_uid` stays NULL, so PUBLISH still refuses it), and `state_clean.sh --tables=` drops named tables locally (or on `--hosts=`). The nine legacy scripts are deleted. Mechanics: RUNBOOK §8d and the single-group path in §8c. Tests: `test-driver_config.R`, `test-state_clean.R` (local only; `data-raw/` skips in CI).
+**Backlog move 7 (#475) lands as one release: #278, #281, #181, #166; #179 and #110 close as retired.** Every `data-raw/` driver refuses to run without a config, the three that write persist tables also refuse a non-`bcfishpass` bundle with no `LNK_SCHEMA`, `study_area_run.sh` prints a decisions block before its first write, a standalone `wsg_run_one.R` / `wsg_recompute_one.R` needs `LNK_RUN_LABEL` (its `run_uid` stays NULL, so PUBLISH still refuses it), and `state_clean.sh --tables=` drops named tables locally (or on `--hosts=`). The nine legacy scripts are deleted. Mechanics: RUNBOOK §8d and the single-group path in §8c. Tests: `test-driver_config.R`, `test-state_clean.R` (under `R CMD check` the `data-raw/` scripts are absent and these skip; the `source-tests` job runs them).
 
 **Owed:** the pre-run gate runs before the next provincial run (this voids any record). Hosts and jobs calling a retired script or omitting a config move to `study_area_run.sh --config=`.
 
@@ -717,7 +727,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - **Access is its own axis because #326 cuts only where a modelled species' access changes.** Access gradients, `observation_*` lifts, `cfg$species`, presence, the code-held access-class map and `lnk_presence()`'s groups all move segments. A network is `cut` + `acc`.
 - **The spec folds nothing a reader distinguishes.** Code-check rounds 1 and 2 each found folds (locale sort, `t`/`TRUE`, NA/"", upper-cased species, dropped class names, 15-digit doubles, duplicate keys hidden by row sorting); round 3 verified a 17-step enumeration (`planning/archive/2026-10-issue-414-output-vocabulary/review-enumeration.md`). A spurious new token is the accepted direction.
 - **Data vintage gets no token:** observation records, the bcfishpass CSVs' rows, `observation_exclusions.csv` (operator: a correction list), FWA. Species pooling is validator-only. Whether the definite-barrier, control and habitat-classification files are present is in the cut spec; their rows are vintage.
-- **The append-only test against `origin/main` runs only in a checkout** (CI's shallow clone and `R CMD check` skip it). The recompute is not checked against the build's tokens.
+- **The append-only test against `origin/main` runs only in a checkout** (`R CMD check` skips it; the `source-tests` job runs it, on a checkout with the whole history). The recompute is not checked against the build's tokens.
 - **A code change in link or fresh that moves cuts needs a new token by hand**, and so does any change to `.lnk_vocabulary_canonical()` (it re-specs every `acc` row).
 
 ## Status (2026-10-29, night) — the recompute walks each barrier set once and builds arrays only where it reads them (#394)
@@ -1917,6 +1927,14 @@ Relates to NewGraphEnvironment/sred#24 — crossing connectivity interpretation 
 Operating rules learned on this repo. Migrated from machine-local Claude memory
 so they travel to every machine.
 
+### A test that reads the source tree runs in `source-tests`, not in `R CMD check`
+
+`R CMD check` tests the built package, which holds no `R/`, no `data-raw/` and no git history (`.Rbuildignore`), so a test guarded by `skip_if_not(dir.exists(<source>))` skips there. The `source-tests` job in `.github/workflows/R-CMD-check.yaml` runs `devtools::test()` from a full-history checkout, with no `PG*` variable (live database tests still skip), lists every skip with its reason, and fails on a test failure, or on a skip whose reason is not on the job's list (no database, a tool or sibling checkout the runner lacks, a locale), so a source file or ref that stops resolving cannot read green. A new test that reads the source tree needs no workflow change; a new kind of accepted skip is added to that list.
+
+**Why:** #622's merge left `test-dictionaries.R` failing on `main` while CI read green (link#635).
+
+**How to apply:** read the job's skip list on a pull request that adds a source-tree test; the job is advisory, not a required check (owner, link#645).
+
 ### Surface design decisions before writing code
 
 For load-bearing choices — function naming, family vs singleton, prefix, scope — present two or three concrete options with tradeoffs and let the user pick.
@@ -2777,12 +2795,12 @@ Install: `pak::pak("NewGraphEnvironment/gq")`
 - **Ask Wayback, not the map, for newer Esri imagery** — call `dft_wayback_captures(zoom = z)` once per zoom, 10 to 22, and compare: one call keeps one zoom per feature
 - **Give a web map hex colours, never R colour names** — MapLibre (mapgl) cannot parse `grey80` and drops the whole layer. Convert with `m <- grDevices::col2rgb(x, alpha = TRUE); grDevices::rgb(t(m[1:3, ]), alpha = m[4, ], maxColorValue = 255)`, refusing `NA` first: it converts to transparent
 - **Choose the window by measuring** — grid the area and draw the part where the story separates; the first window tried rarely shows it
-- **Every map places its reader** — town labels on every map, from `gns_geographical_names_sp` (the source gq's `town` style names), and the river named on the map and in the caption. An article's static map also gets Esri World Topographic Map blended with World Shaded Relief (`gq_basemap_tiles()`, `gq_basemap_blend()`), Freshwater Atlas stream names, and data colours that stand off its blue water
+- **Every map places its reader** — town labels on every map (from `gns_geographical_names_sp`, gq's `town`, or, on a web map, a basemap naming them), and the river named on the map and in the caption. An article's static map also gets Esri World Topographic Map blended with World Shaded Relief (`gq_basemap_tiles()`, `gq_basemap_blend()`), Freshwater Atlas stream names, and data colours that stand off its blue water
 - **Labels follow the registry, with a halo, never a box**
 - **Compare two rules side by side** — a pair across the page, each map showing what that rule alone holds
 - **Draw in BC Albers with tiles warped to it** (`crs = 3005`), and rasterize a large polygon onto the window rather than `st_crop()` it: both failures cut the layer silently
 
-*26 lines of evidence for this rule are in `conventions/cartography.md`.*
+*29 lines of evidence for this rule are in `conventions/cartography.md`.*
 
 ## Self-Review (after every render)
 
@@ -5447,7 +5465,7 @@ exclusions: list(
    - Don't list every function; the pkgdown reference page is the single
      source of truth for what's in the package.
 2. **Leave the version to the merge:** add the bullet under the development heading, change no
-   version, and put `Bump: major|minor|patch` on its own line in the PR body; `/gh-pr-merge`
+   version, and put `Bump: major|minor|patch|none` on its own line in the PR body; `/gh-pr-merge`
    releases (the first: `first-release=0.1.0`).
 3. With no merge: commit "Release vX.Y.Z", then `git tag vX.Y.Z && git push && git push --tags`.
 
@@ -5455,7 +5473,7 @@ exclusions: list(
 
 ### Scaffold checklist
 
-- Right after `gh repo create`, the repo's `ecosystem.yml` row, with a tagline, in its own soul PR with soul's README re-rendered (`uv run --script scripts/ecosystem/ecosystem_registry.py render --readme README.md`), merged before the next daily registry check at 13:17 UTC, which fails a repo with no row
+- Right after `gh repo create`, the repo's `ecosystem.yml` row, with a tagline, in its own soul PR with soul's README re-rendered (`uv run --script scripts/ecosystem/ecosystem_registry.py render --readme README.md`), merged within 7 days, when the daily registry check starts failing a repo with no row
 - `usethis::create_package(".")`
 - `usethis::use_mit_license("New Graph Environment Ltd.")`; `Authors@R` as in `/citation-cff`
 - `usethis::use_testthat(edition = 3)`, with one real test: git keeps no empty `tests/testthat/`, and testthat aborts on one with `No test files found.`

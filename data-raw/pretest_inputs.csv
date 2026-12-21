@@ -37,6 +37,7 @@ link,^R/lnk_habitat_gate\.R$,segments,cost scales with the group's segments
 link,^R/lnk_barriers_views\.R$,segments,cost scales with the group's segments
 link,^R/lnk_discharge\.R$,segments,cost scales with the group's segments
 link,^R/lnk_pipeline_connect\.R$,segments,cost scales with the group's segments
+link,^R/lnk_pipeline_connect\.R$,lake_vertices,"calls fresh's connectivity step, whose lake-adjacent spawning test reads lakes and reservoirs of 200 ha or more (#644)"
 link,^R/lnk_pipeline_classify\.R$,segments,"classify runs fresh's habitat rules, whose near-river walk is sized by the longest connector run"
 link,^R/lnk_pipeline_classify\.R$,near_river_conn,"classify runs fresh's habitat rules, whose near-river walk is sized by the longest connector run"
 link,^R/lnk_pipeline_prepare\.R$,segments,"builds the base segments, the gradient barriers and their per-species reduction, the observation lifts and the dams"
@@ -105,6 +106,7 @@ link,^R/lnk_streams_parent\.R$,none,"the post-hoc parent join, run by data-raw/s
 link,^R/lnk_wsg_deps\.R$,none,"the line rule of the recompute scheduler and the habitat export (#374, #465): not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
 link,^inst/extdata/configs/{config}/(rules\.yaml|dimensions\.csv|parameters_habitat_thresholds\.csv|parameters_habitat_method\.csv)$,segments,"habitat rules and thresholds, including the near-river pair"
 link,^inst/extdata/configs/{config}/(rules\.yaml|dimensions\.csv|parameters_habitat_thresholds\.csv|parameters_habitat_method\.csv)$,near_river_conn,"habitat rules and thresholds, including the near-river pair"
+link,^inst/extdata/configs/{config}/(rules\.yaml|dimensions\.csv|parameters_habitat_thresholds\.csv|parameters_habitat_method\.csv)$,lake_vertices,"habitat rules, including which species take the lake-adjacent spawning test (#644)"
 link,^inst/extdata/configs/{config}/parameters_fresh\.csv$,segments,access thresholds and observation-lift parameters
 link,^inst/extdata/configs/{config}/parameters_fresh\.csv$,gradient,access thresholds and observation-lift parameters
 link,^inst/extdata/configs/{config}/parameters_fresh\.csv$,observations,access thresholds and observation-lift parameters
@@ -148,6 +150,7 @@ fresh,^R/frs_habitat_classify\.R$,near_river_conn,habitat classification; calls 
 fresh,^R/frs_habitat_predicates\.R$,segments,habitat classification; calls the near-river walk when a rule asks
 fresh,^R/frs_habitat_predicates\.R$,near_river_conn,habitat classification; calls the near-river walk when a rule asks
 fresh,^R/frs_habitat\.R$,segments,cost scales with the group's segments
+fresh,^R/frs_habitat\.R$,lake_vertices,"the connected-waterbody spawning step tests clusters against lakes and reservoirs of 200 ha or more (#644)"
 fresh,^R/frs_habitat_overlay\.R$,segments,cost scales with the group's segments
 fresh,^R/frs_cluster\.R$,segments,cost scales with the group's segments
 fresh,^R/frs_order_child\.R$,segments,cost scales with the group's segments

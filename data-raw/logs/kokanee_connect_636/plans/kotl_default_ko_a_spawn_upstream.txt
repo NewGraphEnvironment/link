@@ -1,0 +1,57 @@
+Nested Loop Semi Join  (cost=10.95..3678.42 rows=1 width=1041) (actual time=1.202..1739.099 rows=1327 loops=1)
+  Buffers: shared hit=2030047
+  ->  Nested Loop  (cost=0.38..2880.37 rows=1 width=1123) (actual time=0.031..9.938 rows=1408 loops=1)
+        Buffers: shared hit=4514
+        ->  Seq Scan on streams_habitat_pre_cwb_ko hs  (cost=0.00..782.55 rows=1387 width=17) (actual time=0.019..2.376 rows=1408 loops=1)
+              Filter: ((spawning IS TRUE) AND (species_code = 'KO'::text))
+              Rows Removed by Filter: 37996
+              Buffers: shared hit=290
+        ->  Bitmap Heap Scan on streams s3  (cost=0.38..1.50 rows=1 width=1136) (actual time=0.003..0.003 rows=1 loops=1408)
+              Recheck Cond: (hs.id_segment = id_segment)
+              Filter: (((watershed_group_code)::text = (hs.watershed_group_code)::text) AND (hs.linear_feature_id = linear_feature_id))
+              Heap Blocks: exact=1408
+              Buffers: shared hit=4224
+              ->  Bitmap Index Scan on streams_id_segment_idx  (cost=0.00..0.38 rows=1 width=0) (actual time=0.002..0.002 rows=1 loops=1408)
+                    Index Cond: (id_segment = hs.id_segment)
+                    Buffers: shared hit=2816
+  ->  Hash Join  (cost=10.57..798.04 rows=1 width=82) (actual time=1.227..1.227 rows=1 loops=1408)
+        Hash Cond: ((hr.id_segment = s2.id_segment) AND ((hr.watershed_group_code)::text = (s2.watershed_group_code)::text) AND (hr.linear_feature_id = s2.linear_feature_id))
+        Buffers: shared hit=2025533
+        ->  Seq Scan on streams_habitat_pre_cwb_ko hr  (cost=0.00..782.55 rows=625 width=17) (actual time=0.003..0.189 rows=51 loops=1408)
+              Filter: ((rearing IS TRUE) AND (species_code = 'KO'::text))
+              Rows Removed by Filter: 3591
+              Buffers: shared hit=40219
+        ->  Hash  (cost=10.53..10.53 rows=2 width=99) (actual time=1.031..1.031 rows=394 loops=1408)
+              Buckets: 1024  Batches: 1  Memory Usage: 90kB
+              Buffers: shared hit=1985314
+              ->  Bitmap Heap Scan on streams s2  (cost=7.95..10.53 rows=2 width=99) (actual time=0.255..0.975 rows=394 loops=1408)
+                    Recheck Cond: (((s3.wscode_ltree <@ wscode_ltree) AND (s3.localcode_ltree <@ localcode_ltree)) OR (((s3.localcode_ltree <@ wscode_ltree) AND (s3.wscode_ltree <@ wscode_ltree)) OR ((s3.wscode_ltree = wscode_ltree) AND (s3.wscode_ltree <@ wscode_ltree))) OR ((blue_line_key = s3.blue_line_key) AND (s3.downstream_route_measure >= downstream_route_measure)))
+                    Filter: (((wscode_ltree = localcode_ltree) AND (s3.wscode_ltree <@ wscode_ltree) AND (s3.localcode_ltree <@ localcode_ltree)) OR ((wscode_ltree <> localcode_ltree) AND (s3.wscode_ltree <@ wscode_ltree) AND (((s3.wscode_ltree > localcode_ltree) AND (NOT (s3.wscode_ltree <@ localcode_ltree)) AND (s3.localcode_ltree <@ wscode_ltree) AND (s3.localcode_ltree > localcode_ltree)) OR ((s3.wscode_ltree = wscode_ltree) AND (s3.localcode_ltree >= localcode_ltree)))) OR ((blue_line_key = s3.blue_line_key) AND (s3.downstream_route_measure >= downstream_route_measure)))
+                    Rows Removed by Filter: 216
+                    Heap Blocks: exact=252015
+                    Buffers: shared hit=1985314
+                    ->  BitmapOr  (cost=7.95..7.95 rows=9 width=0) (actual time=0.245..0.245 rows=0 loops=1408)
+                          Buffers: shared hit=59572
+                          ->  BitmapAnd  (cost=6.76..6.76 rows=4 width=0) (actual time=0.113..0.113 rows=0 loops=1408)
+                                Buffers: shared hit=30780
+                                ->  Bitmap Index Scan on streams_wscode_gist_idx  (cost=0.00..3.25 rows=395 width=0) (actual time=0.068..0.068 rows=610 loops=1408)
+                                      Index Cond: (wscode_ltree @> s3.wscode_ltree)
+                                      Buffers: shared hit=16449
+                                ->  Bitmap Index Scan on streams_localcode_gist_idx  (cost=0.00..3.26 rows=395 width=0) (actual time=0.042..0.042 rows=14 loops=1408)
+                                      Index Cond: (localcode_ltree @> s3.localcode_ltree)
+                                      Buffers: shared hit=13479
+                          ->  BitmapOr  (cost=0.64..0.64 rows=4 width=0) (actual time=0.126..0.126 rows=0 loops=1408)
+                                Buffers: shared hit=25748
+                                ->  Bitmap Index Scan on streams_wscode_gist_idx  (cost=0.00..0.33 rows=4 width=0) (actual time=0.100..0.100 rows=610 loops=1408)
+                                      Index Cond: ((wscode_ltree @> s3.localcode_ltree) AND (wscode_ltree @> s3.wscode_ltree))
+                                      Buffers: shared hit=16445
+                                ->  Bitmap Index Scan on streams_wscode_gist_idx  (cost=0.00..0.30 rows=1 width=0) (actual time=0.025..0.025 rows=139 loops=1408)
+                                      Index Cond: ((wscode_ltree = s3.wscode_ltree) AND (wscode_ltree @> s3.wscode_ltree))
+                                      Buffers: shared hit=7635
+                          ->  Bitmap Index Scan on streams_blk_drm_idx  (cost=0.00..0.30 rows=1 width=0) (actual time=0.003..0.003 rows=40 loops=1408)
+                                Index Cond: ((blue_line_key = s3.blue_line_key) AND (downstream_route_measure <= s3.downstream_route_measure))
+                                Buffers: shared hit=3044
+Planning:
+  Buffers: shared hit=24
+Planning Time: 1.355 ms
+Execution Time: 1739.334 ms

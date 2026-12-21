@@ -1,0 +1,1785 @@
+"file","test","nb","failed","skipped","error"
+"test-dictionaries.R","dictionary_dimensions has the expected shape",4,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_dimensions covers every bundle's dimensions.csv",9,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_dimensions has no rows for columns that do not exist",1,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_fresh has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_fresh covers every bundle's parameters_fresh.csv",9,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_fresh has no rows for columns that do not exist",1,0,FALSE,FALSE
+"test-dictionaries.R","every parameters_fresh column declares a valid owner",2,0,FALSE,FALSE
+"test-dictionaries.R","link owns exactly the observation_* interpretation columns",1,0,FALSE,FALSE
+"test-dictionaries.R","fresh-owned columns match fresh's canonical parameters_fresh.csv",1,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_habitat_thresholds has the expected shape",6,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_habitat_thresholds covers every bundle's CSV",9,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_habitat_thresholds has no rows for absent columns",1,0,FALSE,FALSE
+"test-dictionaries.R","every bundle declares its own parameters_habitat_thresholds",9,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_habitat_method has the expected shape",6,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_habitat_method matches every bundle's CSV",9,0,FALSE,FALSE
+"test-dictionaries.R","every bundle declares its own parameters_habitat_method",9,0,FALSE,FALSE
+"test-dictionaries.R","every bundle's method table is one valid row per group",27,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_habitat_method matches fresh's method table",1,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_species_pooling has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_species_pooling matches every declaring bundle's CSV",7,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_species_groups has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_species_groups matches every declaring bundle's CSV",7,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_species_modelled has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_species_modelled matches every declaring bundle's CSV",7,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_presence_groups has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_presence_groups matches every declaring bundle's CSV",8,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_barrier_rules has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_barrier_rules matches every declaring bundle's CSV",8,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_mapping_code_rules has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_mapping_code_rules matches every declaring bundle's CSV",8,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_barrier_lifts has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_barrier_lifts matches every declaring bundle's CSV",7,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_observations_link has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_observations_link matches every declaring bundle's CSV",7,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_crossing_assessments_link has the expected shape",5,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_crossing_assessments_link matches every declaring bundle's CSV",7,0,FALSE,FALSE
+"test-dictionaries.R","species_pooling / species_groups consumed_by refs land on their column",24,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_wsg_species_presence_review matches the tracker",7,0,FALSE,FALSE
+"test-dictionaries.R","the tracker's rows are unique and their decisions known",3,0,FALSE,FALSE
+"test-dictionaries.R","configs/README.md is the render of every dictionary",4,0,FALSE,FALSE
+"test-dictionaries.R","the README renderer escapes pipes and newlines in a cell",3,0,FALSE,FALSE
+"test-dictionaries.R","every README cell displays as its dictionary cell (cmark-gfm)",196,0,FALSE,FALSE
+"test-dictionaries.R","dictionary_parameters_barrier_lifts matches the reader's columns",6,0,FALSE,FALSE
+"test-driver_config.R","each R driver with no config exits non-zero and says the config is required",18,0,FALSE,FALSE
+"test-driver_config.R","the variants drivers need --base",4,0,FALSE,FALSE
+"test-driver_config.R","parity_crosssection.R needs LNK_CONFIG, and LNK_SCHEMA for a non-bcfishpass one",4,0,FALSE,FALSE
+"test-driver_config.R","the persist-writing drivers refuse a non-bcfishpass config with no LNK_SCHEMA",6,0,FALSE,FALSE
+"test-driver_config.R","each shell driver with no config exits non-zero and says it is required",12,0,FALSE,FALSE
+"test-driver_config.R","the study-area driver's refusal comes before its focal-count check",2,0,FALSE,FALSE
+"test-driver_config.R","a standalone run needs a label, and a dispatched run does not",5,0,FALSE,FALSE
+"test-driver_config.R","wsg_run_one.R and wsg_recompute_one.R refuse a standalone run with no label",4,0,FALSE,FALSE
+"test-driver_config.R","the recompute's failure line carries its stage and the message's first line",5,0,FALSE,FALSE
+"test-driver_config.R","wsg_recompute_one.R writes the reason on its prefixed failure line",4,0,FALSE,FALSE
+"test-driver_config.R","the variants drivers take no default variants file and refuse a ladder row (link#480)",8,0,FALSE,FALSE
+"test-driver_config.R","the variants builder starts its pool on a port nothing else holds (link#591)",2,0,FALSE,FALSE
+"test-driver_config.R","the width-to-MAD script refuses to run without --out (link#596)",7,0,FALSE,FALSE
+"test-driver_config.R","barriers_seed.R refuses before any database (link#480)",4,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a run's legs update the state and append the history",9,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","--dry-run writes nothing",4,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","the later of two model rows is the leg's end",2,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a host that did not finish its bucket, or that the operator names, is left out",6,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","SKIPped groups and groups with no rows leave the projection",3,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","the calibrator refuses what it cannot compare",6,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a closure run that added groups by the line rule is not calibrated (link#546)",3,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","an unnamed worker's leg is recorded but never learned",3,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a history with other columns is refused, not appended to",2,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","--skip by host key leaves out one cloud host's leg",3,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a plan packed on another state is re-normalized at the calibrating one",2,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a plan without raw minutes is refused",2,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a plan host is matched to the run host given the same groups, whatever its key",2,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a leg holding a group measured by a class the state lacks is left out",3,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a run that swapped the dispatcher's and a cloud host's lists is refused",2,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","--skip names the run's host key, not the plan's",3,0,FALSE,FALSE
+"test-host_speeds_calibrate.R","a run in which every leg is left out still prints why",3,0,FALSE,FALSE
+"test-lnk_access.R","build_views = TRUE (default) builds the views",1,0,FALSE,FALSE
+"test-lnk_access.R","build_views = FALSE skips the build when the views are present",2,0,FALSE,FALSE
+"test-lnk_access.R","build_views = FALSE errors, naming the absent views and the fix",4,0,FALSE,FALSE
+"test-lnk_access.R","build_views rejects non-logical values",3,0,FALSE,FALSE
+"test-lnk_access.R",".lnk_table_exists is TRUE for a VIEW, not only a table",2,0,FALSE,FALSE
+"test-lnk_access.R","the merge keeps an absent species' -9 (#351)",1,0,FALSE,FALSE
+"test-lnk_access.R","merge = TRUE writes the -9 rule into every access column's UPDATE (#351)",3,0,FALSE,FALSE
+"test-lnk_aggregate.R","lnk_aggregate validates its arguments before touching the database",4,0,FALSE,FALSE
+"test-lnk_aggregate.R","the metrics are exact numeric sums, rearing split by polygon",4,0,FALSE,FALSE
+"test-lnk_aggregate.R","lnk_aggregate counts tributaries, not the main stem below, and stops at barriers",13,0,FALSE,FALSE
+"test-lnk_aggregate.R","lnk_aggregate refuses a crossing id that is not unique",4,0,FALSE,FALSE
+"test-lnk_aggregate.R","a crossing where two FWA segments overlap is counted once (#478)",2,0,FALSE,FALSE
+"test-lnk_artifact.R","every primitive declares a kind and an artifact URL",7,0,FALSE,FALSE
+"test-lnk_artifact.R","the stream network expands to one artifact per watershed group",4,0,FALSE,FALSE
+"test-lnk_artifact.R","the DDL keys on host, table and url, and constrains the labels",6,0,FALSE,FALSE
+"test-lnk_artifact.R",".lnk_artifact_head reads the three identity handles",5,0,FALSE,FALSE
+"test-lnk_artifact.R",".lnk_artifact_head records an honest NULL on 404, never errors",4,0,FALSE,FALSE
+"test-lnk_artifact.R",".lnk_artifact_head records an honest NULL when unreachable",4,0,FALSE,FALSE
+"test-lnk_artifact.R","a probe never overwrites a loader row",7,0,FALSE,FALSE
+"test-lnk_artifact.R","the probe-vs-loader rule holds in a real database",5,0,FALSE,FALSE
+"test-lnk_artifact.R","an FWA loader row gives way to a probe once the table's rows changed since it",3,0,FALSE,FALSE
+"test-lnk_artifact.R","lnk_artifact_read has one shape, recorded or not",4,0,FALSE,FALSE
+"test-lnk_artifact.R","a record whose table was dropped reads table_absent",3,0,FALSE,FALSE
+"test-lnk_artifact.R","a URL the dictionary does not know stops the record",4,0,FALSE,FALSE
+"test-lnk_artifact.R","an absent primitive is recorded with NULL rows and a note",2,0,FALSE,FALSE
+"test-lnk_artifact.R","lnk_artifact_probe HEADs objects only and survives a dead URL",9,0,FALSE,FALSE
+"test-lnk_artifact.R","log_input names the artifact each primitive is read from",9,0,FALSE,FALSE
+"test-lnk_artifact.R","log_input leaves identity NULL when no artifact table exists",2,0,FALSE,FALSE
+"test-lnk_artifact.R","log_input joins this host's artifact rows when they exist",4,0,FALSE,FALSE
+"test-lnk_artifact.R","log_input does not stamp a table that no longer exists",5,0,FALSE,FALSE
+"test-lnk_artifact.R","log_input carries identity from a real artifact table",10,0,FALSE,FALSE
+"test-lnk_artifact.R","a round row count and a quoted ETag record as one canonical form",4,0,FALSE,FALSE
+"test-lnk_artifact.R","the probe stops asking after consecutive failures",4,0,FALSE,FALSE
+"test-lnk_artifact.R","HTTP dates parse element by element, NA beside a value",3,0,FALSE,FALSE
+"test-lnk_artifact.R","hosts holding the same loads agree",2,0,FALSE,FALSE
+"test-lnk_artifact.R","a host on another observations version is refused, naming each host's",3,0,FALSE,FALSE
+"test-lnk_artifact.R","an unrecorded object version is refused even when every host lacks one",1,0,FALSE,FALSE
+"test-lnk_artifact.R","API tables compare by content md5, and same-size different content is refused",2,0,FALSE,FALSE
+"test-lnk_artifact.R","with no md5 on a host, API tables fall back to row counts",2,0,FALSE,FALSE
+"test-lnk_artifact.R","a host with no loader row for a table is refused",1,0,FALSE,FALSE
+"test-lnk_artifact.R","a host of the run that printed no rows is refused, and so is a run with none",4,0,FALSE,FALSE
+"test-lnk_artifact.R","the trace's URLs are read from its + lines only, in order, each once",1,0,FALSE,FALSE
+"test-lnk_artifact.R","traced URLs map to FWA primitives; the rest are kept apart",2,0,FALSE,FALSE
+"test-lnk_artifact.R","a load's objects become loader rows, flagged when changed during the load",6,0,FALSE,FALSE
+"test-lnk_artifact.R","a trace naming no FWA primitive is refused",1,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","lnk_barrier_overrides honours barrier_ind = true via NOT EXISTS",4,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","lnk_barrier_overrides omits ctrl_filter when control is NULL",3,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","observation counts are distinct, so a repeated barrier position counts each record once",2,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","habitat override path is NOT gated by control (bcfishpass parity)",4,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","ctrl_filter omitted when observation_control_apply = FALSE",2,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","ctrl_filter omitted when observation_control_apply = NA",2,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","ctrl_filter gated per-species across mixed params",4,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","each lift's evidence lists the records that met the rule, once each (DB, #434)",10,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","a species with no date floor lifts only on dated records (#501)",2,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","two rules for one species lift the union, never their records together (DB, #236)",5,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","habitat lifts run once per species, on rule own (#236)",3,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","params$rule must be a plain name (#236)",1,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","a blank observation_species reads as the row's own species (round 1)",2,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","a blank date is no floor, a yes control applies, a bad date refuses (round 3)",3,0,FALSE,FALSE
+"test-lnk_barrier_overrides.R","a lower-case species list counts the upper-case records (enumeration)",1,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a bundle with no rules table runs the built-in status rule",2,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","bcfishpass ships the one reproducing row",9,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a bad rule is refused at load",9,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","the reproducing row selects exactly the status set (DB)",2,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","AND within a rule_id, OR across, scoped by source, NULL only by is_null (DB)",7,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a rule cannot reach a column its source lacks, nor inject SQL (DB)",3,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a non-reproducing rule file moves the four barrier sets alike (DB)",4,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a caller's crossings with no barrier_rule_id falls back to status (DB)",2,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a pscis_assessment row must be scoped to PSCIS (round 1)",3,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","default ships the three field-assessment rules; its family inherits them (#557)",12,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a field_assessment row is scoped to PSCIS and modelled crossings, and needs the table (#557)",6,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a bad field assessment row is refused before a run opens (#557)",20,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","default's rules on an empty table select exactly the status set (#557, DB)",3,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a field assessment rules its crossing, in all four barrier sets (#557, DB)",17,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","two field rows joining one crossing are refused (#557, DB)",1,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","one field row joining two crossings is refused (#557, DB)",1,0,FALSE,FALSE
+"test-lnk_barrier_rules.R","a rule reading field_assessment needs the staged table (#557, DB)",1,0,FALSE,FALSE
+"test-lnk_barriers_emit.R","lnk_barriers_emit issues DROP + CREATE for all five tables",12,0,FALSE,FALSE
+"test-lnk_barriers_emit.R","lnk_barriers_emit anthropogenic filter matches bcfp semantics",2,0,FALSE,FALSE
+"test-lnk_barriers_emit.R","lnk_barriers_emit pscis branch filters by crossing_source = 'PSCIS'",2,0,FALSE,FALSE
+"test-lnk_barriers_emit.R","lnk_barriers_emit remediations branch is anthropogenic UNION REMEDIATED+PASSABLE",4,0,FALSE,FALSE
+"test-lnk_barriers_emit.R","lnk_barriers_emit validates argument shapes",3,0,FALSE,FALSE
+"test-lnk_barriers_unify.R","lnk_barriers_unify emits a UNION of anthropogenic + gradient + falls",14,0,FALSE,FALSE
+"test-lnk_barriers_unify.R","lnk_barriers_unify includes subsurface_flow when staging table present",3,0,FALSE,FALSE
+"test-lnk_barriers_unify.R","lnk_barriers_unify emits a USER_DEFINITE branch from barriers_definite",7,0,FALSE,FALSE
+"test-lnk_barriers_unify.R","lnk_barriers_unify derives gradient blocks_species per class from parameters_fresh",2,0,FALSE,FALSE
+"test-lnk_barriers_unify.R","lnk_barriers_unify validates argument shapes",4,0,FALSE,FALSE
+"test-lnk_barriers_unify.R","every barrier id is numbered in a stated order (link#367)",4,0,FALSE,FALSE
+"test-lnk_barriers_unify.R","no branch calls FWA_LocateAlong() in its SELECT list (#326)",2,0,FALSE,FALSE
+"test-lnk_barriers_unify.R","a measure in FWA's segment gap still gets a point (#326)",4,0,FALSE,FALSE
+"test-lnk_barriers_unify.R",".lnk_sql_locate() refuses a bare column name (#326)",3,0,FALSE,FALSE
+"test-lnk_barriers_unify.R","a group holds only the gradient positions it owns (#386, DB)",5,0,FALSE,FALSE
+"test-lnk_barriers_unify.R",".lnk_sql_gradient_held() refuses a group the bundle does not model (#386)",2,0,FALSE,FALSE
+"test-lnk_barriers_views.R","lnk_barriers_views emits one CREATE per species view + 3 source views",21,0,FALSE,FALSE
+"test-lnk_barriers_views.R","lnk_barriers_views honours a custom species set",6,0,FALSE,FALSE
+"test-lnk_barriers_views.R","lnk_barriers_views validates argument shapes",6,0,FALSE,FALSE
+"test-lnk_barriers_views.R","recreate = TRUE restores the DROP+CREATE pair",5,0,FALSE,FALSE
+"test-lnk_barriers_views.R","every column-shape refusal errors with recreate = TRUE guidance",8,0,FALSE,FALSE
+"test-lnk_barriers_views.R","an unrelated SQL error is re-raised unchanged, not relabelled",2,0,FALSE,FALSE
+"test-lnk_baseline_current.R","lnk_baseline_current returns TRUE when latest row matches model_version",1,0,FALSE,FALSE
+"test-lnk_baseline_current.R","lnk_baseline_current returns FALSE when latest row's version differs",1,0,FALSE,FALSE
+"test-lnk_baseline_current.R","lnk_baseline_current returns FALSE when no rows for host",1,0,FALSE,FALSE
+"test-lnk_baseline_current.R","lnk_baseline_current returns FALSE when ledger file is missing",1,0,FALSE,FALSE
+"test-lnk_baseline_current.R","lnk_baseline_current picks LATEST row for host (per-host scoping)",2,0,FALSE,FALSE
+"test-lnk_baseline_current.R","lnk_baseline_current validates argument shapes",6,0,FALSE,FALSE
+"test-lnk_baseline_current.R","the same version built later is not current (link#276)",2,0,FALSE,FALSE
+"test-lnk_baseline_current.R","a csv-sync row does not make a host current (link#446)",1,0,FALSE,FALSE
+"test-lnk_baseline_current.R","with views = TRUE only a row that loaded the views counts",3,0,FALSE,FALSE
+"test-lnk_baseline_current.R","the default host is the name rows are written under (LNK_HOST_ALIAS)",1,0,FALSE,FALSE
+"test-lnk_baseline_current.R","a row whose build date is not an instant is not current",1,0,FALSE,FALSE
+"test-lnk_baseline.R","lnk_baseline_append creates the file with canonical header on first call",3,0,FALSE,FALSE
+"test-lnk_baseline.R","lnk_baseline_append appends without rewriting the header",3,0,FALSE,FALSE
+"test-lnk_baseline.R","lnk_baseline_append populates bcfp_model_run_id when log has it",1,0,FALSE,FALSE
+"test-lnk_baseline.R","lnk_baseline_append leaves bcfp_model_run_id empty when log lacks it (Path 2)",1,0,FALSE,FALSE
+"test-lnk_baseline.R","lnk_baseline_append fails loud on column-shape drift in existing file",1,0,FALSE,FALSE
+"test-lnk_baseline.R","lnk_baseline_append CSV-quotes notes containing commas",1,0,FALSE,FALSE
+"test-lnk_baseline.R","lnk_baseline_read errors when file is missing",1,0,FALSE,FALSE
+"test-lnk_baseline.R","lnk_baseline_read errors on shape drift",1,0,FALSE,FALSE
+"test-lnk_bucket.R","lnk_bucket_get builds the URL from prefix + name and returns raw bytes",3,0,FALSE,FALSE
+"test-lnk_bucket.R","lnk_bucket_get strips trailing slash on prefix and leading slash on name",1,0,FALSE,FALSE
+"test-lnk_bucket.R","lnk_bucket_get fails loud on non-2xx response",1,0,FALSE,FALSE
+"test-lnk_bucket.R","lnk_bucket_get with `to` writes to disk and returns the path",2,0,FALSE,FALSE
+"test-lnk_bucket.R","lnk_bucket_log fetches log.json, parses, validates required keys",3,0,FALSE,FALSE
+"test-lnk_bucket.R","lnk_bucket_log fails loud when log.json is missing required keys",1,0,FALSE,FALSE
+"test-lnk_catalog.R","a local manifest reads one row per part, hive fields from the key",7,0,FALSE,FALSE
+"test-lnk_catalog.R","a manifest with a bad md5, key or version is refused",5,0,FALSE,FALSE
+"test-lnk_catalog.R","an s3:// manifest is read through aws, and parts resolve under it",2,0,FALSE,FALSE
+"test-lnk_catalog.R","a failed aws copy stops with its exit status",1,0,FALSE,FALSE
+"test-lnk_catalog.R","a bare manifest filename resolves parts beside it",1,0,FALSE,FALSE
+"test-lnk_catalog.R","a pinned https part names its version, then falls back to the current object",4,0,FALSE,FALSE
+"test-lnk_catalog.R","a fallback whose bytes differ from the manifest's is refused",3,0,FALSE,FALSE
+"test-lnk_compare_mapping_code.R","lnk_compare_mapping_code validates arguments",6,0,FALSE,FALSE
+"test-lnk_compare_mapping_code.R",".lnk_mc_diff computes per-species match stats + top mismatch pattern",9,0,FALSE,FALSE
+"test-lnk_compare_mapping_code.R",".lnk_mc_diff NA-fills when reference has no rows for the WSG",3,0,FALSE,FALSE
+"test-lnk_compare_mapping_code.R",".lnk_mc_diff errors on non-empty reference with no key overlap",1,0,FALSE,FALSE
+"test-lnk_compare_mapping_code.R","lnk_compare_mapping_code reproduces PARS BT parity tunnel-free",4,0,FALSE,FALSE
+"test-lnk_compare_mapping_code.R","no shared species is classed only when link models some and none is narrowed",12,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","lnk_compare_rollup rejects invalid aoi",3,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","lnk_compare_rollup rejects non-lnk_config cfg",1,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","lnk_compare_rollup rejects non-DBI conn",1,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","lnk_compare_rollup rejects unsupported reference",1,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","lnk_compare_rollup requires conn_ref for reference='bcfishpass'",2,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","lnk_compare_rollup errors when no persisted species exist for AOI",1,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","lnk_compare_rollup intersects caller-passed species with PG-discovered set",1,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","lnk_compare_rollup composes resolve → link-rollup → ref-rollup → assemble",12,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","link rollup splits rearing km by waterbody class, not edge type (#310)",7,0,FALSE,FALSE
+"test-lnk_compare_rollup.R","link rollup reports lake connection lines apart from rearing km (#317)",7,0,FALSE,FALSE
+"test-lnk_compare_run.R","lnk_compare_run rejects invalid aoi",3,0,FALSE,FALSE
+"test-lnk_compare_run.R","lnk_compare_run rejects non-lnk_config cfg",1,0,FALSE,FALSE
+"test-lnk_compare_run.R","lnk_compare_run rejects non-DBI conn",1,0,FALSE,FALSE
+"test-lnk_compare_run.R","lnk_compare_run rejects unsupported reference",1,0,FALSE,FALSE
+"test-lnk_compare_run.R","lnk_compare_run requires conn_ref for reference='bcfishpass'",2,0,FALSE,FALSE
+"test-lnk_compare_run.R","lnk_compare_run rejects schema with characters outside the SQL identifier whitelist",3,0,FALSE,FALSE
+"test-lnk_compare_run.R","lnk_compare_run propagates lnk_pipeline_run's empty-species error",2,0,FALSE,FALSE
+"test-lnk_compare_run.R","lnk_compare_run composes lnk_pipeline_run then lnk_compare_rollup (rollup-only path)",9,0,FALSE,FALSE
+"test-lnk_compare_run.R",".lnk_compare_rollup_assemble produces 9 rows per species + correct diff_pct",17,0,FALSE,FALSE
+"test-lnk_compare_run.R","link-side rollup SQL leaves lake connection lines out of rearing km",6,0,FALSE,FALSE
+"test-lnk_compare_run.R","bcfishpass-side rollup SQL applies the same lake-connection rule",5,0,FALSE,FALSE
+"test-lnk_compare_run.R",".lnk_compare_rollup_assemble handles NA ref values (not modelled)",2,0,FALSE,FALSE
+"test-lnk_compare_run.R","lnk_compare_run composes mapping_code branch when mapping_code=TRUE",7,0,FALSE,FALSE
+"test-lnk_compare_run.R",".lnk_mc_diff computes per-species stats with top_pattern (merge logic)",12,0,FALSE,FALSE
+"test-lnk_compare_run.R",".lnk_compare_rollup_assemble handles zero ref values (avoid div-by-zero)",1,0,FALSE,FALSE
+"test-lnk_compare_run.R",".lnk_compare_rollup_accessible_ref queries salmon group, short-circuits others",5,0,FALSE,FALSE
+"test-lnk_compare_run.R",".lnk_compare_rollup_accessible_ref returns all-NA when no salmon species",1,0,FALSE,FALSE
+"test-lnk_config_verify.R","lnk_config_verify returns clean tibble when no drift",8,0,FALSE,FALSE
+"test-lnk_config_verify.R","byte drift detected when file content changes (header preserved)",3,0,FALSE,FALSE
+"test-lnk_config_verify.R","shape drift detected when header line changes",3,0,FALSE,FALSE
+"test-lnk_config_verify.R","strict = TRUE errors on either drift kind",2,0,FALSE,FALSE
+"test-lnk_config_verify.R","missing file flips both drift columns and sets missing = TRUE",6,0,FALSE,FALSE
+"test-lnk_config_verify.R","provenance without shape_checksum: shape_drift stays FALSE",3,0,FALSE,FALSE
+"test-lnk_config_verify.R","returns empty tibble when no provenance block",3,0,FALSE,FALSE
+"test-lnk_config_verify.R","rejects non-lnk_config input",2,0,FALSE,FALSE
+"test-lnk_config_verify.R","rejects non-logical strict",2,0,FALSE,FALSE
+"test-lnk_config_verify.R","bundled bcfishpass config has no drift in shipped state",3,0,FALSE,FALSE
+"test-lnk_config_verify.R","bundled default config has no drift in shipped state",3,0,FALSE,FALSE
+"test-lnk_config_verify.R",".lnk_shape_fingerprint returns NA for empty file",1,0,FALSE,FALSE
+"test-lnk_config_verify.R",".lnk_shape_fingerprint normalizes trailing whitespace",1,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config rejects invalid input",3,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config errors when bundle not found",1,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config loads the bundled bcfishpass manifest",52,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config does not shadow bundled names with local directories",2,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config errors on path that does not exist",1,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config accepts a custom path",2,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config prints a readable summary",4,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config errors on missing manifest",1,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config errors on manifest missing required keys",1,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config errors on manifest referencing missing rules file",1,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config errors when a files entry is missing path",1,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config errors when a files entry path is missing",1,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config resolves extends: by merging child onto parent",7,0,FALSE,FALSE
+"test-lnk_config.R","lnk_config detects circular extends chains",1,0,FALSE,FALSE
+"test-lnk_config.R","bundled bcfishpass config exposes a provenance block",48,0,FALSE,FALSE
+"test-lnk_config.R","bundled default config exposes a provenance block",2,0,FALSE,FALSE
+"test-lnk_config.R","cfg$provenance is NULL when manifest omits the block",1,0,FALSE,FALSE
+"test-lnk_config.R",".lnk_habitat_thresholds_csv returns the bundle's own CSV when declared",2,0,FALSE,FALSE
+"test-lnk_config.R",".lnk_habitat_thresholds_csv falls back to fresh's copy, loudly",2,0,FALSE,FALSE
+"test-lnk_config.R",".lnk_wsg_model resolves each group, unlisted groups on cw",1,0,FALSE,FALSE
+"test-lnk_config.R",".lnk_wsg_model rejects a model other than cw or mad",1,0,FALSE,FALSE
+"test-lnk_config.R",".lnk_habitat_method_read keeps a group coded NA as a code",2,0,FALSE,FALSE
+"test-lnk_config.R","default_tuned extends default with its own thresholds, method, dimensions and rules",10,0,FALSE,FALSE
+"test-lnk_config.R","default_tuned's dimensions are default's but for chinook's near-river scope",3,0,FALSE,FALSE
+"test-lnk_config.R","default_tuned puts every group of the presence table on mad",3,0,FALSE,FALSE
+"test-lnk_config.R","default_mad is default on mad everywhere, on wet's filled discharge",12,0,FALSE,FALSE
+"test-lnk_config.R","default_minimal_mad is default_minimal on mad, on wet's filled discharge",20,0,FALSE,FALSE
+"test-lnk_config.R","default_minimal extends default and overrides only schema and cuts",11,0,FALSE,FALSE
+"test-lnk_config.R","a child's break_order: ~ is refused, not read as the default sources",2,0,FALSE,FALSE
+"test-lnk_config.R","default_tuned differs from default only in knowledge's fitted cells",3,0,FALSE,FALSE
+"test-lnk_config.R","default's MAD ranges for BT, GR, KO and RB: width minima converted (#307), GR spawning's kept from 4 m (#583)",3,0,FALSE,FALSE
+"test-lnk_config.R","default's GR and CH rows are knowledge's baselines register (#580, #588)",1,0,FALSE,FALSE
+"test-lnk_config.R","inherited provenance verifies against the parent's files",3,0,FALSE,FALSE
+"test-lnk_config.R","every shipped bundle's provenance verifies clean",19,0,FALSE,FALSE
+"test-lnk_config.R","the method table is frozen, not enrolled in csv-sync (#286)",8,0,FALSE,FALSE
+"test-lnk_config.R","a tuned threshold reaches frs_params; bcfishpass stays put",5,0,FALSE,FALSE
+"test-lnk_config.R","a bundle can extend a bundle that itself extends (depth 3)",6,0,FALSE,FALSE
+"test-lnk_config.R","a relative extends: resolves against the child bundle, not the cwd",1,0,FALSE,FALSE
+"test-lnk_config.R","species_modelled drops paused species from cfg$species, in rules order",2,0,FALSE,FALSE
+"test-lnk_config.R","a bundle with no species_modelled models every rules species",2,0,FALSE,FALSE
+"test-lnk_config.R","species_modelled refuses a malformed tracker",13,0,FALSE,FALSE
+"test-lnk_config.R","no shipped bundle pauses a species since kokanee's return (#516)",17,0,FALSE,FALSE
+"test-lnk_config.R","print shows paused species, and no paused line when none is",2,0,FALSE,FALSE
+"test-lnk_config.R","habitat_range_mode takes fresh's three modes and refuses others",9,0,FALSE,FALSE
+"test-lnk_config.R","a child writing habitat_range_mode: ~ goes back to contain",3,0,FALSE,FALSE
+"test-lnk_config.R","a child inherits its parent's habitat_range_mode and trigger",3,0,FALSE,FALSE
+"test-lnk_config.R","known_spawning_connect is checked when the manifest loads",10,0,FALSE,FALSE
+"test-lnk_config.R","known_spawning_connect is refused without a known-habitat file",1,0,FALSE,FALSE
+"test-lnk_config.R","the bcfishpass bundle takes bcfishpass's join and trigger lists",7,0,FALSE,FALSE
+"test-lnk_config.R","no bundle carries bcfishpass's misc crossings (#611)",29,0,FALSE,FALSE
+"test-lnk_crossings_apply_overrides.R",".lnk_crossings_apply_overrides applies both fixes when both tables exist",8,0,FALSE,FALSE
+"test-lnk_crossings_apply_overrides.R",".lnk_crossings_apply_overrides skips PSCIS update when pscis_fixes absent",2,0,FALSE,FALSE
+"test-lnk_crossings_apply_overrides.R",".lnk_crossings_apply_overrides is a no-op when both fix tables absent",2,0,FALSE,FALSE
+"test-lnk_crossings_apply_overrides.R",".lnk_crossings_apply_overrides validates argument shapes",3,0,FALSE,FALSE
+"test-lnk_crossings_union.R",".lnk_crossings_union builds the union SQL with PSCIS + CABD + modelled branches",13,0,FALSE,FALSE
+"test-lnk_crossings_union.R",".lnk_crossings_union includes crossing_fixes filter when staging table present",2,0,FALSE,FALSE
+"test-lnk_crossings_union.R",".lnk_crossings_union skips crossing_fixes filter when staging table missing",2,0,FALSE,FALSE
+"test-lnk_crossings_union.R",".lnk_crossings_union validates argument shapes",4,0,FALSE,FALSE
+"test-lnk_csv_sync.R","every CSV a synced bundle keeps under overrides/ is provenanced",2,0,FALSE,FALSE
+"test-lnk_csv_sync.R","every files: entry declared as a bcfishpass copy is synced",20,0,FALSE,FALSE
+"test-lnk_csv_sync.R","the copies the sync must cover are all targets in both bundles",7,0,FALSE,FALSE
+"test-lnk_csv_sync.R","default's presence overlay keeps every species cell (#431)",2,0,FALSE,FALSE
+"test-lnk_csv_sync.R","every row of default's presence overlay names its issue (#431)",4,0,FALSE,FALSE
+"test-lnk_csv_sync.R","drift kind ranks shape over review over byte over none",5,0,FALSE,FALSE
+"test-lnk_csv_sync.R","a trial write reports a moved token spec and leaves the bundle alone",4,0,FALSE,FALSE
+"test-lnk_csv_sync.R","a trial write that changes no token spec moves nothing",2,0,FALSE,FALSE
+"test-lnk_csv_sync.R","a trial write that breaks loading is reported, not raised",1,0,FALSE,FALSE
+"test-lnk_csv_sync.R","an overlay row upstream now agrees with is reported redundant",2,0,FALSE,FALSE
+"test-lnk_csv_sync.R","a link exclusion upstream now lists is reported redundant (#436)",2,0,FALSE,FALSE
+"test-lnk_csv_sync.R","a trial write that loads only with a warning is reported",2,0,FALSE,FALSE
+"test-lnk_db_conn.R","lnk_db_conn returns a DBI connection when DB available",1,0,FALSE,FALSE
+"test-lnk_db_conn.R","lnk_db_conn errors on bad host",1,0,FALSE,FALSE
+"test-lnk_db_conn.R","explicit arguments win over both groups of variables",1,0,FALSE,FALSE
+"test-lnk_db_conn.R","with any PG* variable set, no PG_*_SHARE value reaches the call",5,0,FALSE,FALSE
+"test-lnk_db_conn.R","PG_*_SHARE fills the fields not given only when no PG* is set",2,0,FALSE,FALSE
+"test-lnk_db_conn.R","with no variables set, libpq's defaults apply",1,0,FALSE,FALSE
+"test-lnk_db_conn.R","a fully explicit call says nothing of PG_*_SHARE, and leaves the notice",3,0,FALSE,FALSE
+"test-lnk_db_conn.R","fresh's connection bounds reach the call",4,0,FALSE,FALSE
+"test-lnk_db_load.R","export, catalog and load round-trip, keyed by position, with no fan-out",8,0,FALSE,FALSE
+"test-lnk_db_load.R","a part whose md5 does not match is refused and the table is unchanged",3,0,FALSE,FALSE
+"test-lnk_db_load.R","a failure mid-load rolls the whole load back",3,0,FALSE,FALSE
+"test-lnk_db_load.R","a remote part is fetched once, checked, and reused from the cache",4,0,FALSE,FALSE
+"test-lnk_db_load.R","a table with another column contract is refused",1,0,FALSE,FALSE
+"test-lnk_db_load.R","a tree exported before access was added loads with it NULL",7,0,FALSE,FALSE
+"test-lnk_db_load.R","a tree whose columns this link's contract does not hold is refused",1,0,FALSE,FALSE
+"test-lnk_db_load.R","a part with a recorded version is fetched at that version",4,0,FALSE,FALSE
+"test-lnk_db_load.R","a refused versioned read falls back to the current object, held to its md5",3,0,FALSE,FALSE
+"test-lnk_discharge.R","default_tuned fills discharge; default and bcfishpass do not (#305)",4,0,FALSE,FALSE
+"test-lnk_discharge.R","the fill needs a scope; the raw table does not",6,0,FALSE,FALSE
+"test-lnk_discharge.R","an absent edge 1250 line takes the nearest valued line upstream",4,0,FALSE,FALSE
+"test-lnk_discharge.R","only edge 1250 is filled, and a valued line keeps its value",4,0,FALSE,FALSE
+"test-lnk_discharge.R","a river with no value anywhere takes its largest upstream tributary",2,0,FALSE,FALSE
+"test-lnk_discharge.R","the join writes double precision, and moves between fill states",7,0,FALSE,FALSE
+"test-lnk_discharge.R","the fill applies only where something reads discharge",10,0,FALSE,FALSE
+"test-lnk_discharge.R","default_tuned reads discharge, and fills, in every group (link#480)",4,0,FALSE,FALSE
+"test-lnk_discharge.R","a group the discharge table does not cover is never filled",2,0,FALSE,FALSE
+"test-lnk_discharge.R","a bundle reads fwapg unless it names wet, and nothing else",12,0,FALSE,FALSE
+"test-lnk_discharge.R","wet is read through its annual pick, in fwapg's shape",7,0,FALSE,FALSE
+"test-lnk_discharge.R","an export log row from before the source was logged reads fwapg",4,0,FALSE,FALSE
+"test-lnk_discharge.R","the join writes wet's annual pick for every line it carries",3,0,FALSE,FALSE
+"test-lnk_discharge.R","a near_river pair reads discharge on a cw group only when measured by discharge (#364)",14,0,FALSE,FALSE
+"test-lnk_discharge.R","the logged pair text sorts in byte order, whatever the locale",2,0,FALSE,FALSE
+"test-lnk_downstream.R","the lister classes each dependency and lists the exported parts",11,0,FALSE,FALSE
+"test-lnk_downstream.R","an export of named groups classes a left-out group not_exported",2,0,FALSE,FALSE
+"test-lnk_downstream.R","a manifest without a dependency map is refused by name",1,0,FALSE,FALSE
+"test-lnk_downstream.R","the loader puts the dependencies' rows into the schema and records them",16,0,FALSE,FALSE
+"test-lnk_downstream.R","the loader moves a geometry and an override exactly",5,0,FALSE,FALSE
+"test-lnk_downstream.R","the loader refuses rows it did not load, and a changed part",4,0,FALSE,FALSE
+"test-lnk_downstream.R","the loader refuses a part holding another group's rows",2,0,FALSE,FALSE
+"test-lnk_downstream.R","the loader reports inputs that differ from the dependency builds'",8,0,FALSE,FALSE
+"test-lnk_downstream.R","a build whose input changed since it is still compared, one not read is not",3,0,FALSE,FALSE
+"test-lnk_downstream.R","a target the map does not cover is refused, not read as no dependencies",1,0,FALSE,FALSE
+"test-lnk_downstream.R","a dependency holding barrier rows with no exported build is a gap, not not_held",4,0,FALSE,FALSE
+"test-lnk_downstream.R","the lister carries each part's recorded S3 version (#334)",2,0,FALSE,FALSE
+"test-lnk_export_groups.R","the export writes a barriers and an overrides part per exported group",22,0,FALSE,FALSE
+"test-lnk_export_groups.R","a barriers part holds the persisted rows in a form that casts back",12,0,FALSE,FALSE
+"test-lnk_export_groups.R","a persist schema without its barrier tables is refused",1,0,FALSE,FALSE
+"test-lnk_export_groups.R","re-exporting one config keeps the other's per-group parts",3,0,FALSE,FALSE
+"test-lnk_export_groups.R","the regressions judgement names a dropped per-group part",3,0,FALSE,FALSE
+"test-lnk_export_groups.R","the export ships the dependency map, replaced on every export",9,0,FALSE,FALSE
+"test-lnk_export_groups.R","an export whose dependency map fails leaves the root as it was",3,0,FALSE,FALSE
+"test-lnk_export_groups.R","an export from a database whose FWA lacks a held group is refused",2,0,FALSE,FALSE
+"test-lnk_export_groups.R","the map must cover every BC group, and records the groups it covers",4,0,FALSE,FALSE
+"test-lnk_export_inputs.R","a table's content md5 ignores physical row order and sees content",4,0,FALSE,FALSE
+"test-lnk_export_inputs.R","a build whose logged content is held now gets a snapshot; others say why",14,0,FALSE,FALSE
+"test-lnk_export_inputs.R","log_input copies the ledger's content md5",2,0,FALSE,FALSE
+"test-lnk_export_inputs.R","a ledger written before content_md5 existed still records log_input",3,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","all jobs reported and all succeeded is ok",6,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","an empty expected set fails - a fan-out over nothing exits 0",3,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","allow_empty flips the verdict without turning the branch off",2,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","allow_empty does not excuse a job that reported and FAILED",4,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","allow_empty does not excuse a non-empty run that failed",2,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","nothing reporting is none_ran, not all_failed",4,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","one failure among successes is partial and names the job",4,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","every reported job failing is all_failed",3,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","failed and never-reported are counted separately",5,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","all_failed still reports how many are missing",3,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","an unreadable exit status is a failure, never a neutral",12,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","a job reporting twice is a harness bug and fails",2,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","a job that was never asked for fails and is listed separately",3,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","a duplicate in `expected` fails instead of reading as success",5,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","expected has no default and rc must carry both columns",3,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","quiet controls the message and the label reaches it",2,0,FALSE,FALSE
+"test-lnk_fanout_judge.R","the shell wrapper exits 0 only on a clean fan-out",5,0,FALSE,FALSE
+"test-lnk_fwapg_gate.R","a stored measure at a stream's head is located by FWA_LocateAlong itself",1,0,TRUE,FALSE
+"test-lnk_fwapg_gate.R","the threshold script's upper locate finds a point at the blue line's top",1,0,TRUE,FALSE
+"test-lnk_fwapg_gate.R","LNK_FWAPG_CURRENT=true means the database really is current",1,0,TRUE,FALSE
+"test-lnk_fwapg_gate.R","LNK_FWAPG_CURRENT refuses a value that is neither true nor false",3,0,FALSE,FALSE
+"test-lnk_git_dirty.R","a clean checkout reads clean (the premise the rest depends on)",1,0,FALSE,FALSE
+"test-lnk_git_dirty.R","the run's own logs do NOT mark the tree dirty",2,0,FALSE,FALSE
+"test-lnk_git_dirty.R","a modified TRACKED source file marks the tree dirty",1,0,FALSE,FALSE
+"test-lnk_git_dirty.R","a NEW UNTRACKED source file marks the tree dirty",1,0,FALSE,FALSE
+"test-lnk_git_dirty.R","a dirty source file still reads dirty alongside dirty logs",1,0,FALSE,FALSE
+"test-lnk_git_dirty.R","a non-repo directory yields NA, never FALSE",1,0,FALSE,FALSE
+"test-lnk_git_dirty.R","the pathspec survives system2's argument handling",2,0,FALSE,FALSE
+"test-lnk_git_dirty.R","the pathspec excludes at the repo root regardless of cwd",2,0,FALSE,FALSE
+"test-lnk_git_dirty.R","the env override still wins over any git state",2,0,FALSE,FALSE
+"test-lnk_gradient_parent.R","a gradient setting is checked when the manifest loads",12,0,FALSE,FALSE
+"test-lnk_gradient_parent.R","only default_parent resolves grad-parent, and only its grad differs from default",6,0,FALSE,FALSE
+"test-lnk_gradient_parent.R","a parent setting whose minimal config is not a cut-min sibling refuses",6,0,FALSE,FALSE
+"test-lnk_gradient_parent.R","a parent build reads rows joined from the newest builds, and names them",4,0,FALSE,FALSE
+"test-lnk_gradient_parent.R","each way a parent read can be stale or mismatched refuses",29,0,FALSE,FALSE
+"test-lnk_gradient_parent.R","a parent read refuses when the table is absent",1,0,FALSE,FALSE
+"test-lnk_gradient_parent.R","the parent gradient replaces a generated working gradient, segment for segment",3,0,FALSE,FALSE
+"test-lnk_gradient_parent.R","a build whose segments are not the full build's is refused before the swap",18,0,FALSE,FALSE
+"test-lnk_gradient_parent.R","the parent table's state is counted per group, as --verify and a build read it",11,0,FALSE,FALSE
+"test-lnk_habitat_gate.R","one UPDATE per species, keyed on the full key, access = 0 only",21,0,FALSE,FALSE
+"test-lnk_habitat_gate.R","without an overlay, spawning and rearing are not exempted",1,0,FALSE,FALSE
+"test-lnk_habitat_gate.R","an overlay exempts spawning and rearing, never accessible",6,0,FALSE,FALSE
+"test-lnk_habitat_gate.R","argument checks",5,0,FALSE,FALSE
+"test-lnk_habitat_gate.R","the gate blanks blocked rows, keeps the overlay, counts lifts",17,0,FALSE,FALSE
+"test-lnk_habitat_gate.R","the gate's range predicate is fresh's, text for text",4,0,FALSE,FALSE
+"test-lnk_habitat_gate.R","the bundle's range rule reaches the gate through the overlay helper",7,0,FALSE,FALSE
+"test-lnk_habitat_gate.R","a bundle with the overlay off gives the gate no overlay",3,0,FALSE,FALSE
+"test-lnk_habitat_gate.R","the gate keeps exactly the flags the overlay sets, mode by mode",6,0,FALSE,FALSE
+"test-lnk_habitat_validate_band.R",".lnk_hvb_density returns NA, never 0 or Inf, on an empty side",3,0,FALSE,FALSE
+"test-lnk_habitat_validate_band.R","lnk_habitat_validate_band counts the band and core on the full key",20,0,FALSE,FALSE
+"test-lnk_habitat_validate_band.R","lnk_habitat_validate_band's default core is the pair's shared habitat",2,0,FALSE,FALSE
+"test-lnk_habitat_validate_band.R","lnk_habitat_validate_band counts only the requested stage",8,0,FALSE,FALSE
+"test-lnk_habitat_validate_band.R","lnk_habitat_validate_band stops when segmentation differs",2,0,FALSE,FALSE
+"test-lnk_habitat_validate_band.R","lnk_habitat_validate_band stops on a schema that modelled no habitat for a WSG",1,0,FALSE,FALSE
+"test-lnk_habitat_validate_band.R","lnk_habitat_validate_band rejects an observations frame without segments",1,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_obs_stage reads spawning from activity and rearing from activity or juvenile stage",2,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_obs_stage does not read NA activity as a stage",2,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_habitat_miss_reason attributes each miss once, in order",1,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_habitat_miss_reason separates a gradient below the window from one above it",1,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_habitat_miss_reason names a missing MAD range before rule_excludes (#299)",1,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_relax fixes gradient and width without touching lookalike columns",4,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_relax rewrites the size column it is given",3,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_stage_min takes the spawn gradient floor from parameters_fresh",4,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_stage_min takes MAD minimums on mad, 0 where a species has none (#299)",2,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","cw predicate expressions are the ones the validator built before #299",2,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","mad predicate expressions test and relax discharge, not width (#299)",7,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_mad_missing follows fresh's branches, case by case (#299)",14,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","mad predicate expressions wrap exactly what classify embeds (#299)",6,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","no bundled rule sets a mad window or a gradient floor above the stage's",264,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","a species with no MAD range gets a missing-threshold test on mad only (#299)",11,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_spec admits observation species only where the model species is present",1,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_spec applies a per-WSG species_obs data frame (#290)",1,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_species_obs rejects a malformed species_obs",4,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_spec returns a typed empty frame when nothing is present",2,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_dedup merges records at one location and ORs their stages",6,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","lnk_habitat_validate validates its arguments before touching the DB",7,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","an observation inside a segment attaches to the segment holding it (#396)",6,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","lnk_habitat_validate scores a fixture run on the full key",45,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","species_obs values are case-insensitive",1,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","a species_obs data frame scores the same as the equivalent list",3,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","obs_year_max admits only pooled records dated within it (#290)",7,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","observations can be a data frame from any source",6,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","a filter whose column the source lacks is an error, not a pass",5,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","source_exclude matches a literal prefix, not a LIKE pattern",1,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","codes are normalised on the observation side, and 0/1 flags read as stage",2,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","buffer_m captures habitat upstream along the same stream",5,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","absences are counted against the segment containing them",4,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","absences are buffered like observations",2,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","lnk_habitat_validate fails loud on a WSG the schema cannot score",2,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","lnk_habitat_validate refuses a schema logged as another config's",3,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","a mad group is scored on discharge (#299)",17,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","default's own BT MAD range scores the same fixture on discharge (#307)",4,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","the same fixture on cw keeps the cw reasons and reports no discharge (#299)",7,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","a mad group is scored on the discharge fill it was built with (#305)",10,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","a mad group is scored on the discharge source it was built with (#331)",3,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","a mixed aoi fills only the groups the fill applies to (#305)",3,0,FALSE,FALSE
+"test-lnk_habitat_validate.R",".lnk_hv_relax leaves a compiled near_river EXISTS alone",2,0,FALSE,FALSE
+"test-lnk_habitat_validate.R","a near_river bundle is scored against the persisted distances",11,0,FALSE,FALSE
+"test-lnk_inputs_verify.R","lnk_inputs_verify returns invisible NULL when all tables exist",2,0,FALSE,FALSE
+"test-lnk_inputs_verify.R","lnk_inputs_verify fails loud listing missing tables",1,0,FALSE,FALSE
+"test-lnk_inputs_verify.R","lnk_inputs_verify rejects malformed schema.table strings",3,0,FALSE,FALSE
+"test-lnk_inputs_verify.R","lnk_inputs_verify validates argument shapes",3,0,FALSE,FALSE
+"test-lnk_load_overrides.R","lnk_load_overrides returns one tibble per files entry",4,0,FALSE,FALSE
+"test-lnk_load_overrides.R","lnk_load_overrides routes user_habitat_classification via crate",2,0,FALSE,FALSE
+"test-lnk_load_overrides.R","lnk_load_overrides accepts a name string for ergonomic call",2,0,FALSE,FALSE
+"test-lnk_load_overrides.R","lnk_load_overrides rejects non-config arguments",2,0,FALSE,FALSE
+"test-lnk_load_overrides.R","local fallback reads CSV via extension dispatch",2,0,FALSE,FALSE
+"test-lnk_load_overrides.R","local fallback errors on unsupported extension",1,0,FALSE,FALSE
+"test-lnk_load_overrides.R","invalid canonical_schema format errors loud",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load errors on non-character csv",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load errors on empty csv vector",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load errors on missing file",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load errors on multiple missing files",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load validates destination table name",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load rejects CSV missing required columns",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load rejects CSV missing cols_required",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load writes to database and returns table name",2,0,FALSE,FALSE
+"test-lnk_load.R","override_load appends multiple CSVs",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load with overwrite=TRUE replaces existing data",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load errors when all CSVs are empty",1,0,FALSE,FALSE
+"test-lnk_load.R","override_load notes missing provenance columns",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_host honours LNK_HOST_ALIAS",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_host falls back to nodename when the alias is unset",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_run_id has the documented shape",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_run_id is unique across many draws",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_run_id strips punctuation from the host",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash is stable across calls and prefixed sha256:",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash differs between bundles",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash rejects non-config input",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash changes when one byte of parameters_fresh.csv changes",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash changes when config.yaml pipeline$schema changes",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash moves with the region lookup only for a tracker bundle",4,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash tolerates a missing declared file",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_fwapg_sha prefers the env var",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_fwapg_sha returns NA when nothing resolves",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_pkg_git_dirty honours the env override",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_pkg_git_dirty returns NA for an unknown package",1,0,FALSE,FALSE
+"test-lnk_log.R","lnk_stamp gains host/config_hash/config_drift without losing old slots",9,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_create_tables emits a CREATE TABLE for every spec",8,0,FALSE,FALSE
+"test-lnk_log.R","log uses a TEXT run_id primary key, not a serial",3,0,FALSE,FALSE
+"test-lnk_log.R","log carries array columns and a watershed_group_code",3,0,FALSE,FALSE
+"test-lnk_log.R","config snapshot tables key on config_hash",2,0,FALSE,FALSE
+"test-lnk_log.R","ADD COLUMN IF NOT EXISTS is emitted for every expected column",46,0,FALSE,FALSE
+"test-lnk_log.R","indexes are created IF NOT EXISTS",3,0,FALSE,FALSE
+"test-lnk_log.R","log_parameters_fresh covers the union of every bundle's header",1,0,FALSE,FALSE
+"test-lnk_log.R","log_parameters_habitat_thresholds covers the union of every bundle's header",1,0,FALSE,FALSE
+"test-lnk_log.R","log_parameters_habitat_thresholds keys on (config_hash, species_code)",1,0,FALSE,FALSE
+"test-lnk_log.R","log_dimensions covers the union of every bundle's header",1,0,FALSE,FALSE
+"test-lnk_log.R","snapshot value columns are text, only keys are constrained",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_input_primitives lists the pipeline's inputs with a source",4,0,FALSE,FALSE
+"test-lnk_log.R","the primitives list names fwa_obstructionS_sp, not fwa_obstacles_sp",2,0,FALSE,FALSE
+"test-lnk_log.R","every primitive names a table that actually exists",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_start opens a row with date_start and NULL date_end",4,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_start records wsg_upstream as a text array",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_start creates the tables before inserting",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_start returns run_id and config_hash",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_finish sets date_end and species",4,0,FALSE,FALSE
+"test-lnk_log.R","run_finish logs the habitat gate in a second statement (#349)",9,0,FALSE,FALSE
+"test-lnk_log.R","a failed gate statement warns and leaves the closed row closed",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_fail sets notes and never touches date_end",2,0,FALSE,FALSE
+"test-lnk_log.R","run_finish soft-fails to a warning rather than erroring",2,0,FALSE,FALSE
+"test-lnk_log.R","log_input soft-fails to a warning rather than erroring",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_inputs never issues a count(*)",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_inputs covers every declared primitive",12,0,FALSE,FALSE
+"test-lnk_log.R","config snapshot skips entirely when the hash is already present",1,0,FALSE,FALSE
+"test-lnk_log.R","config snapshot inserts full rows with ON CONFLICT DO NOTHING",4,0,FALSE,FALSE
+"test-lnk_log.R","config snapshot records the bundle's habitat thresholds values",3,0,FALSE,FALSE
+"test-lnk_log.R","config snapshot logs fresh's thresholds when the bundle has none",2,0,FALSE,FALSE
+"test-lnk_log.R","config snapshot gates per table, so a new table is back-filled",2,0,FALSE,FALSE
+"test-lnk_log.R","config snapshot warns and inserts the intersection on shape drift",2,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read validates its arguments",4,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read builds DISTINCT ON for latest, plain select otherwise",4,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read returns a tibble",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_blank_to_na treats a set-but-empty value as absent",5,0,FALSE,FALSE
+"test-lnk_log.R","log_recompute is created alongside the other log tables",6,0,FALSE,FALSE
+"test-lnk_log.R","log_recompute keys on a TEXT recompute_id, not a serial",2,0,FALSE,FALSE
+"test-lnk_log.R","log_recompute carries watershed_group_code for consolidate pickup",1,0,FALSE,FALSE
+"test-lnk_log.R","log gains run_uid and an index on it",3,0,FALSE,FALSE
+"test-lnk_log.R","ADD COLUMN IF NOT EXISTS covers every log_recompute column",27,0,FALSE,FALSE
+"test-lnk_log.R","log_recompute does not claim primitive inputs it never read",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_start writes run_uid into the INSERT",4,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_start writes the output's vocabulary tokens",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_start writes the flow coverage counts (#387)",3,0,FALSE,FALSE
+"test-lnk_log.R","a failed coverage count logs NULL and still opens the row",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_start records a blank run_uid as NULL, not ''",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_run_start still opens with run_uid absent",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_recompute_start refuses when the table is absent",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_recompute_start runs NO DDL when the table is present",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_recompute_start opens a row with date_start, no date_end",6,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_recompute_start returns a recompute_id and the schema",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_recompute_finish sets date_end and species",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_recompute_finish writes a note in the same UPDATE as date_end (link#546)",6,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_recompute_fail appends notes and never sets date_end",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_ledger reads this host's latest model_version",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_ledger leaves model_run_id NA rather than inventing one",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_ledger carries a model_run_id when the ledger has one",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_ledger is scoped to THIS host",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_ledger returns NULL when the ledger is absent",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_current prefers the DB when bcfishpass.log is reachable",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_current's db tier reads LINEAR builds by completion (link#266)",5,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_ledger skips rows that loaded no views (link#446)",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_ledger skips a snapshot that loaded no views (link#446)",2,0,FALSE,FALSE
+"test-lnk_log.R","the bcfp build date reaches log as a timestamptz (link#266)",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_instant_utc reads zoned ISO instants and refuses unzoned ones",9,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_current falls back to the ledger with no bcfishpass schema",1,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read reads <schema>.log by default",2,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read(phase = 'recompute') reads log_recompute",1,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read(run_uid=) filters on it",1,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read(run_uid=) overrides latest and returns every row",1,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read combines aoi and run_uid with AND",1,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read rejects a blank run_uid",2,0,FALSE,FALSE
+"test-lnk_log.R","lnk_log_read rejects an unknown phase",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_recompute_start defaults run_uid/run_label from the env",2,0,FALSE,FALSE
+"test-lnk_log.R","model and recompute rows agree on run_uid from one env setting",2,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_bcfp_log_current tier 0 reads LNK_BCFP_MODEL_VERSION",2,0,FALSE,FALSE
+"test-lnk_log.R","bcfp_pin_source records which tier answered",2,0,FALSE,FALSE
+"test-lnk_log.R","both log tables carry the new code-identity columns (link#264)",10,0,FALSE,FALSE
+"test-lnk_log.R","both INSERT paths write fresh_sha_source, and bcfishobs_sha as NULL",7,0,FALSE,FALSE
+"test-lnk_log.R","log_input stores NULL, not -1, for a never-analyzed table",4,0,FALSE,FALSE
+"test-lnk_log.R","log_recompute is created before its indexes are",3,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash of an extends bundle does not depend on install path",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash of an extends bundle sees the parent's config.yaml",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash covers fresh's thresholds when the bundle has none",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash ignores the fallback when the bundle declares its own",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash covers fresh's method table when the bundle has none",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash ignores the method fallback when the bundle declares one",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash moves when a bundle's own method table moves",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_config_hash does not depend on the host's collation locale",1,0,FALSE,FALSE
+"test-lnk_log.R",".lnk_log_specs names every table .lnk_log_create_tables builds",2,0,FALSE,FALSE
+"test-lnk_log.R","no log table's primary key includes watershed_group_code",16,0,FALSE,FALSE
+"test-lnk_log.R","an existing log_dimensions gains residence by ADD COLUMN (#189)",2,0,FALSE,FALSE
+"test-lnk_log.R","no column a log snapshot table is built from is a reserved word (#341, DB)",1,0,FALSE,FALSE
+"test-lnk_mapping_code_rules.R","the package rules reproduce the old chains on every alias combination",4,0,FALSE,FALSE
+"test-lnk_mapping_code_rules.R","the package rules reproduce the old chains over the raw columns, NA cells and fallbacks",6,0,FALSE,FALSE
+"test-lnk_mapping_code_rules.R","every bundle declaring the rules ships the package copy",5,0,FALSE,FALSE
+"test-lnk_mapping_code_rules.R","the validator refuses rules that would leave a token unset or corrupt one",26,0,FALSE,FALSE
+"test-lnk_mapping_code_rules.R","a bundle adds a token with no code change",2,0,FALSE,FALSE
+"test-lnk_mapping_code_rules.R","the evaluator reaches no function outside the grammar",2,0,FALSE,FALSE
+"test-lnk_mapping_code_rules.R","a species in both residence sets is refused",2,0,FALSE,FALSE
+"test-lnk_mapping_code.R","residence from dimensions.csv reproduces the sets coded before #189",5,0,FALSE,FALSE
+"test-lnk_mapping_code.R","a bundle without the column falls back, and the sets follow species order",2,0,FALSE,FALSE
+"test-lnk_mapping_code.R","CT set anadromous reads the anadromous barrier sets",2,0,FALSE,FALSE
+"test-lnk_mapping_code.R","a modelled species with no residence, or none of the two values, stops",3,0,FALSE,FALSE
+"test-lnk_mapping_code.R","presence = NULL derives presence and runs (#351)",3,0,FALSE,FALSE
+"test-lnk_mapping_code.R","a persist access table is read by group, a working one by segment (#203)",2,0,FALSE,FALSE
+"test-lnk_mapping_code.R","an empty access or habitat read stops, naming the table",2,0,FALSE,FALSE
+"test-lnk_mapping_code.R","a bundle's residence reaches the exported build with no set passed (#512)",4,0,FALSE,FALSE
+"test-lnk_match.R","lnk_match breaks distance ties on the other side's id (link#367)",2,0,FALSE,FALSE
+"test-lnk_observation_records.R","without a tracker each species counts its own code only",3,0,FALSE,FALSE
+"test-lnk_observation_records.R","the tracker adds aliases everywhere and pooling only where it applies",5,0,FALSE,FALSE
+"test-lnk_observation_records.R","lift_floor holds each target species to its own lift floor",5,0,FALSE,FALSE
+"test-lnk_observation_records.R","the observation tables refuse a call with no bundle",1,0,FALSE,FALSE
+"test-lnk_observation_records.R","an alias reads as one species in the zones only if every group lists it",3,0,FALSE,FALSE
+"test-lnk_observation_records.R","observation_record_date is checked",4,0,FALSE,FALSE
+"test-lnk_observation_records.R","default's two-way char codes count as BT exactly where DV does",6,0,FALSE,FALSE
+"test-lnk_observation_records.R","the observation table holds model species and the walk reads aliases (DB)",5,0,FALSE,FALSE
+"test-lnk_observation_records.R","default's resident floors leave undated records counting",9,0,FALSE,FALSE
+"test-lnk_observation_records.R","lift_floor refuses a lift list that mixes date floors",2,0,FALSE,FALSE
+"test-lnk_observation_records.R","every alias code default's tracker names is a code bcfishobs uses (DB)",2,0,FALSE,FALSE
+"test-lnk_observation_records.R","a steelhead record counts as rainbow trout only where RB is present",4,0,FALSE,FALSE
+"test-lnk_observation_records.R","a steelhead record counted as RB takes RB's date floor, not ST's",4,0,FALSE,FALSE
+"test-lnk_observation_records.R","an alias can count as two species, in the records and the zones",3,0,FALSE,FALSE
+"test-lnk_observation_records.R","the RB rows move the record-rule digest",1,0,FALSE,FALSE
+"test-lnk_observation_records.R","default counts ST, SST and WST as RB wherever RB is present, and RB never as ST",6,0,FALSE,FALSE
+"test-lnk_observation_records.R","the lift rules are each species' own row, then its further rules",5,0,FALSE,FALSE
+"test-lnk_observation_records.R","default declares BT's salmon rule, and the default family inherits it (#535)",25,0,FALSE,FALSE
+"test-lnk_observation_records.R","a bad lift rule is refused at load (#236)",6,0,FALSE,FALSE
+"test-lnk_observation_records.R","under lift_floor a further rule's floor must equal its species' floors (#236)",4,0,FALSE,FALSE
+"test-lnk_observation_records.R","a rule name lnk_barrier_overrides() would refuse is refused at load (round 1)",1,0,FALSE,FALSE
+"test-lnk_observation_records.R","a further rule's blank date is no floor, a bad one refused, and yes/no reads (round 3)",4,0,FALSE,FALSE
+"test-lnk_observation_records.R","a further rule's buffer must be a number (enumeration)",1,0,FALSE,FALSE
+"test-lnk_observation_records.R","a bad link record is refused by name (#542)",21,0,FALSE,FALSE
+"test-lnk_observation_records.R","no file, or a header only, reads as no rows and the plain table (#542)",4,0,FALSE,FALSE
+"test-lnk_observation_records.R","every shipped bundle's own records pass their reader (#542)",7,0,FALSE,FALSE
+"test-lnk_observation_records.R","a bad link record stops the vocabulary, so a run never opens (#542)",1,0,FALSE,FALSE
+"test-lnk_observation_records.R","a link record moves no output token (#542)",1,0,FALSE,FALSE
+"test-lnk_observation_records.R","a link record counts as a provincial one does (#542, DB)",21,0,FALSE,FALSE
+"test-lnk_observation_records.R","default holds the Duncan westslope cutthroat sighting, and it moves no token (#572)",9,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay sets a cell and adds a column",5,0,FALSE,FALSE
+"test-lnk_overlay.R","a table with an overlay reads as read.csv reads it without one",1,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay types a changed column as read.csv would",1,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay refuses a key the base does not hold",1,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay refuses a repeated key and column",1,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay refuses a row with no reason",1,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay refuses columns other than key, column, value, reason, issue",1,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay refuses a key column the base lacks, or the key itself as a target",2,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay refuses a base whose key repeats",1,0,FALSE,FALSE
+"test-lnk_overlay.R","the local read does not warn on a short file with no final newline",2,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay declared on a crate-ingested entry is refused",1,0,FALSE,FALSE
+"test-lnk_overlay.R","the bcfishpass bundle's presence copy is verbatim and ko is an overlay",4,0,FALSE,FALSE
+"test-lnk_overlay.R","a bundle extending one with an overlay applies the parent's overlay",2,0,FALSE,FALSE
+"test-lnk_overlay.R","an overlay enters the config hash even with no provenance entry",3,0,FALSE,FALSE
+"test-lnk_parity_annotate.R",".lnk_field_matches handles wildcards + arrays",6,0,FALSE,FALSE
+"test-lnk_parity_annotate.R",".lnk_pattern_matches dispatches all 4 patterns correctly",9,0,FALSE,FALSE
+"test-lnk_parity_annotate.R",".lnk_pattern_matches rejects NA diff_pct for gt/lt patterns",2,0,FALSE,FALSE
+"test-lnk_parity_annotate.R",".lnk_pattern_matches errors on unknown pattern",1,0,FALSE,FALSE
+"test-lnk_parity_annotate.R",".lnk_entry_matches respects diff_range filter",5,0,FALSE,FALSE
+"test-lnk_parity_annotate.R",".lnk_entry_matches errors on malformed diff_range",1,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate respects first-match-wins ordering",2,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate handles taxonomy entries missing optional fields",5,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate falls through to second entry when first doesn't match",1,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate tags WITHIN_TOLERANCE for small unmatched residuals",2,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate tags UNEXPLAINED for large unmatched residuals",2,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate tags NOT_APPLICABLE for NA diff_pct",2,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate respects custom tolerance",2,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate accepts bcfishpass_value column name",2,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate accepts ref_value column name",1,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate errors when required columns are missing",1,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate reads taxonomy from YAML path",3,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate writes CSV when `to` is set",2,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate annotates a multi-row rollup correctly",4,0,FALSE,FALSE
+"test-lnk_parity_annotate.R","lnk_parity_annotate works against the bundled taxonomy YAML",2,0,FALSE,FALSE
+"test-lnk_persist_init.R",".lnk_table_names returns expected list shape",6,0,FALSE,FALSE
+"test-lnk_persist_init.R",".lnk_table_names errors when cfg is not lnk_config",1,0,FALSE,FALSE
+"test-lnk_persist_init.R",".lnk_table_names errors when pipeline.schema missing/empty",3,0,FALSE,FALSE
+"test-lnk_persist_init.R","habitat_for() rejects invalid species",3,0,FALSE,FALSE
+"test-lnk_persist_init.R",".lnk_working_schema constructs working_<wsg>",4,0,FALSE,FALSE
+"test-lnk_persist_init.R","lnk_persist_init creates schema + streams + per-species habitat tables",22,0,FALSE,FALSE
+"test-lnk_persist_init.R","lnk_persist_init errors on invalid inputs",4,0,FALSE,FALSE
+"test-lnk_persist_init.R","lnk_persist_init errors loud when target table has unexpected GENERATED columns",1,0,FALSE,FALSE
+"test-lnk_persist_init.R","lnk_persist_init with force_recreate=TRUE DROPs stale-DDL table",3,0,FALSE,FALSE
+"test-lnk_persist_init.R","lnk_persist_init is silent when existing table has no GENERATED columns",1,0,FALSE,FALSE
+"test-lnk_persist_init.R","an index or column that already exists is not re-issued",4,0,FALSE,FALSE
+"test-lnk_persist_init.R","an unreadable catalog names nothing, so every statement is issued",2,0,FALSE,FALSE
+"test-lnk_persist_init.R","an up-to-date persist schema waits on no other session's write (#369)",2,0,FALSE,FALSE
+"test-lnk_persist_init.R","an up-to-date long-form habitat view is not replaced under its readers (#374)",4,0,FALSE,FALSE
+"test-lnk_persist_init.R","a changed species set replaces the long-form view",3,0,FALSE,FALSE
+"test-lnk_persist_init.R","a replace by another writer that leaves the comment is noticed",2,0,FALSE,FALSE
+"test-lnk_persist_init.R","a near-river table without linear_feature_id is migrated, once",11,0,FALSE,FALSE
+"test-lnk_persist_init.R","lnk_persist_init fills linear_feature_id on an old near-river table from streams",2,0,FALSE,FALSE
+"test-lnk_persist_init.R","an evidence table with the old key is migrated to lift_rule (#236, DB)",4,0,FALSE,FALSE
+"test-lnk_persist_init.R","the wide access and mapping-code tables carry one column set per species (#191)",11,0,FALSE,FALSE
+"test-lnk_persist_init.R","a wide table built for fewer species gains their columns, under a lock timeout",5,0,FALSE,FALSE
+"test-lnk_persist_init.R","an up-to-date table, or one the catalog does not list, is not touched",3,0,FALSE,FALSE
+"test-lnk_persist_init.R","species columns the set lacks are kept and named once per session",4,0,FALSE,FALSE
+"test-lnk_persist_init.R","a lock that does not come names the quiet-time remedy",1,0,FALSE,FALSE
+"test-lnk_persist_init.R","a wide table missing a species column gains it and keeps its rows (#204, DB)",5,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write emits DELETE+INSERT for streams + each species",8,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write counts: 2 streams ops + 2 ops per species",2,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write input validation",3,0,FALSE,FALSE
+"test-lnk_persist_write.R","persist with no species writes no habitat table (#432)",2,0,FALSE,FALSE
+"test-lnk_persist_write.R",".lnk_persist_clear_unmodelled deletes only species not classified (#432)",3,0,FALSE,FALSE
+"test-lnk_persist_write.R",".lnk_persist_clear_unmodelled keeps only the near-river pairs the build owns (#432)",3,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write accepts non-default schema",2,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write persists barriers when staging table present",2,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write persists barrier_overrides when staging table present",2,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write skips barrier_overrides branch when staging table absent",1,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write skips barriers branch when staging table absent",2,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write never deletes from a log table (link#354)",6,0,FALSE,FALSE
+"test-lnk_persist_write.R","a pair that found no river still clears the group's earlier rows (#364 review)",4,0,FALSE,FALSE
+"test-lnk_persist_write.R","the delete writes a pair's numbers as fresh stores them (round 3)",2,0,FALSE,FALSE
+"test-lnk_persist_write.R","an override or evidence row persists only beside a natural barrier the group holds (#386, DB)",3,0,FALSE,FALSE
+"test-lnk_persist_write.R","the wide access and mapping-code writes fire only beside their working tables (#191)",7,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write replaces the group's PSCIS placement (link#529)",5,0,FALSE,FALSE
+"test-lnk_persist_write.R","a working pscis built before link#529 persists match_source NULL",2,0,FALSE,FALSE
+"test-lnk_persist_write.R","a working pscis missing any other placement column fails before any write",2,0,FALSE,FALSE
+"test-lnk_persist_write.R","lnk_persist_write leaves the PSCIS placement alone with no working pscis",1,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","dam_dnstr_ind not emitted when only `anthropogenic` is in barrier_sources",2,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","dam_dnstr_ind: next anth IS a dam (overlap on shared ID)",3,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","dam_dnstr_ind: PSCIS-first-then-dam returns FALSE (the #124 bug case)",1,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","dam_dnstr_ind: empty anth array returns FALSE",1,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","remediated_dnstr_ind not emitted when crossings_table is NULL",1,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","remediated_dnstr_ind TRUE when next remediation is PASSABLE/REMEDIATED",3,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","remediated_dnstr_ind FALSE for segments with no remediations downstream",1,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","access_<sp> is integer 1 / 2 when a present species has no barrier in the AOI",6,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","walks read only for membership take the existence walk (#394)",7,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","anthropogenic without dams, and remediations without crossings, are exists walks",4,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","remediations with a crossings table walk as arrays; observations as one distinct walk (#401)",5,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","a table given in an array role and a membership role is walked once, as arrays",4,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","species views with equal keys share one existence walk",4,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","species views with different keys are walked separately",3,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","a keyed species view also given as a membership source is walked once",2,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","absent species and array-walked tables are not keyed",7,0,FALSE,FALSE
+"test-lnk_pipeline_access.R",".lnk_walk_keys sees the rows a walk can read, NULLs included",7,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","every downstream walk is scoped to the AOI, and the observation walk runs upstream",3,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","a record at a segment's start is not upstream of that segment (#399)",2,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","a record in another group upstream makes this group's line read 2 (#401)",2,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","the observation walk excludes a record at a segment's start; barrier walks include it (#399)",4,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","observations_gate: a segment reads 2 only where a gate record is also upstream (#401)",10,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","observation_upstream: province for default, group_gated for bcfishpass and when absent",11,0,FALSE,FALSE
+"test-lnk_pipeline_access.R","group_gated reads 2 from another group's record only below an own-group record (live, #401)",2,0,FALSE,FALSE
+"test-lnk_pipeline_break.R","lnk_pipeline_break rejects invalid inputs",5,0,FALSE,FALSE
+"test-lnk_pipeline_break.R",".lnk_pipeline_break_obs reads from <schema>.observations (link#92)",8,0,FALSE,FALSE
+"test-lnk_pipeline_break.R",".lnk_pipeline_break_obs keeps each species' top per line under top_per_species (#396)",8,0,FALSE,FALSE
+"test-lnk_pipeline_break.R","lnk_pipeline_break builds observation breaks from the bundle's knob (#396)",4,0,FALSE,FALSE
+"test-lnk_pipeline_break.R","a bad observation_breaks value fails when the manifest loads (#396)",8,0,FALSE,FALSE
+"test-lnk_pipeline_break.R","top_per_species keeps exactly each species' top on a line (live, #396)",3,0,FALSE,FALSE
+"test-lnk_pipeline_break.R",".lnk_pipeline_break_habitat_endpoints creates empty table when habitat missing",2,0,FALSE,FALSE
+"test-lnk_pipeline_break.R",".lnk_pipeline_break_habitat_endpoints unions DRM + URM when habitat exists",3,0,FALSE,FALSE
+"test-lnk_pipeline_break.R","lnk_pipeline_break honors the config break_order",1,0,FALSE,FALSE
+"test-lnk_pipeline_break.R","lnk_pipeline_break wires falls into source_tables (link#96)",1,0,FALSE,FALSE
+"test-lnk_pipeline_break.R","lnk_pipeline_break default break_order includes falls (link#96)",3,0,FALSE,FALSE
+"test-lnk_pipeline_break.R","lnk_pipeline_break errors on unknown break source name",1,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","lnk_pipeline_classify rejects invalid inputs",5,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R",".lnk_pipeline_classify_build_breaks unions all four sources",10,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","lnk_pipeline_classify hands frs_params the bundle's own thresholds CSV",1,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","lnk_pipeline_classify falls back to fresh's thresholds when undeclared",2,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","lnk_pipeline_classify: an explicit thresholds_csv wins over the bundle's",1,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","lnk_pipeline_classify passes the bundle's method table to fresh",3,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","lnk_pipeline_classify passes a shipped bundle's own method table",3,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","lnk_pipeline_classify falls back to fresh's method table when undeclared",3,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","lnk_pipeline_classify: an explicit method_csv wins over the bundle's",2,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","lnk_pipeline_classify stops on a missing method_csv",1,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","a watershed group coded NA is a code, not a missing value",2,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","the stream-order rearing bypass runs for a cw group",1,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","the stream-order rearing bypass is skipped for a mad group",1,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","without width_known_below_min the bounds are not passed",3,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","width_known_below_min passes the thresholds' rearing bounds",2,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","a rule's own width and gradient ranges win over the thresholds",2,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","width_known_below_min with no width or gradient minimum errors",2,0,FALSE,FALSE
+"test-lnk_pipeline_classify.R","the overlay reads the bundle's range rule, contain when absent",4,0,FALSE,FALSE
+"test-lnk_pipeline_connect.R","lnk_pipeline_connect rejects invalid inputs",5,0,FALSE,FALSE
+"test-lnk_pipeline_connect.R","lnk_pipeline_connect errors when species cannot be resolved",1,0,FALSE,FALSE
+"test-lnk_pipeline_connect.R","lnk_pipeline_connect hands frs_params the bundle's own thresholds CSV",1,0,FALSE,FALSE
+"test-lnk_pipeline_connect.R","lnk_pipeline_connect falls back to fresh's thresholds when undeclared",2,0,FALSE,FALSE
+"test-lnk_pipeline_connect.R","lnk_pipeline_connect: an explicit thresholds_csv wins over the bundle's",1,0,FALSE,FALSE
+"test-lnk_pipeline_connect.R","without the trigger, connect passes no known table",8,0,FALSE,FALSE
+"test-lnk_pipeline_connect.R","a bundle with the trigger hands connect its known spawning and lists",6,0,FALSE,FALSE
+"test-lnk_pipeline_connect.R","a trigger species with no rearing cluster is refused",1,0,FALSE,FALSE
+"test-lnk_pipeline_crossings.R","lnk_pipeline_crossings composes the five steps in order",15,0,FALSE,FALSE
+"test-lnk_pipeline_crossings.R","lnk_pipeline_crossings clamps snap_tolerance to >= 150",2,0,FALSE,FALSE
+"test-lnk_pipeline_crossings.R","lnk_pipeline_crossings validates argument shapes",5,0,FALSE,FALSE
+"test-lnk_pipeline_load.R","lnk_pipeline_load rejects invalid aoi",3,0,FALSE,FALSE
+"test-lnk_pipeline_load.R","lnk_pipeline_load rejects non-lnk_config cfg",1,0,FALSE,FALSE
+"test-lnk_pipeline_load.R","lnk_pipeline_load rejects non-list loaded",1,0,FALSE,FALSE
+"test-lnk_pipeline_load.R","lnk_pipeline_load rejects invalid schema",1,0,FALSE,FALSE
+"test-lnk_pipeline_load.R","lnk_pipeline_load writes no crossings table and updates none (#604)",2,0,FALSE,FALSE
+"test-lnk_pipeline_load.R","lnk_pipeline_load reads no crossings file from fresh (#604)",2,0,FALSE,FALSE
+"test-lnk_pipeline_load.R",".lnk_pipeline_stage_fixes stages the group's fixes and runs no SQL",4,0,FALSE,FALSE
+"test-lnk_pipeline_load.R",".lnk_pipeline_stage_fixes is a no-op when nothing matches or loads",2,0,FALSE,FALSE
+"test-lnk_pipeline_load.R",".lnk_pipeline_stage_pscis stages barrier_status and applies nothing",3,0,FALSE,FALSE
+"test-lnk_pipeline_load.R",".lnk_pipeline_stage_pscis is a no-op when nothing matches or loads",2,0,FALSE,FALSE
+"test-lnk_pipeline_load.R","a load of BULK stages the overrides and no crossings table (#604, DB)",1,0,FALSE,FALSE
+"test-lnk_pipeline_load.R","a run with no crossings step stops at the break (#604, DB)",1,0,FALSE,FALSE
+"test-lnk_pipeline_load.R","the bundle's field assessments are staged typed, rows or none (#557, DB)",6,0,FALSE,FALSE
+"test-lnk_pipeline_mapping_code.R","token 1 is ACCESS, SPAWN or REAR, and a blocked segment reads empty",1,0,FALSE,FALSE
+"test-lnk_pipeline_mapping_code.R","the resident and anadromous chains differ on a dam",3,0,FALSE,FALSE
+"test-lnk_pipeline_mapping_code.R","a spawn-only species never reads REAR",2,0,FALSE,FALSE
+"test-lnk_pipeline_mapping_code.R","an absent species reads empty on every segment",2,0,FALSE,FALSE
+"test-lnk_pipeline_mapping_code.R","a named logical presence works as an lnk_presence does (#351)",8,0,FALSE,FALSE
+"test-lnk_pipeline_mapping_code.R","a missing habitat column reads 0, a missing habitat row stays NA (#153)",3,0,FALSE,FALSE
+"test-lnk_pipeline_mapping_code.R","the expired argument aliases are gone",1,0,FALSE,FALSE
+"test-lnk_pipeline_mapping_code.R","`to` without a connection refuses",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","lnk_pipeline_prepare rejects invalid aoi",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","lnk_pipeline_prepare rejects non-lnk_config cfg",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","lnk_pipeline_prepare rejects non-list loaded",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","lnk_pipeline_prepare rejects invalid schema and observations",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_quote_literal doubles single-quotes",4,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_gradient quotes aoi safely in the streams_blk query",7,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_gradient threads classes through to frs_break_find",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_resolve_classes round-trips YAML config knob",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_resolve_classes prefers caller arg over cfg over bcfp default",4,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_gradient prunes when manifest declares control",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_natural unions gradient + falls when subsurfaceflow opted out",7,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_natural unions subsurfaceflow into natural_barriers when opted in",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_natural honours barriers_definite_control on subsurfaceflow",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal reduces only the species present in the group",9,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal expands a group of present species",4,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal with no species present writes the empty shape",4,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal builds each table post-lift, with definite barriers inside",17,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal includes subsurface flow when break_order has it",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal reduces each table after building it and before the union",5,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal skips species with NA / zero access_gradient_max",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal adds the orphan classes unreduced",6,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal does NOT add orphan branch when no low classes",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal honours custom classes vector",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal lifts by the group's own overrides only",4,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal refuses an access-level class unify cannot map",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_network loads fresh.streams with FWA filters",6,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_network joins mad_m3s onto the working streams (#286, #305)",24,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","mad_m3s stays out of the persisted streams shape (#286)",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_overrides passes control when manifest declares it",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_overrides passes control = NULL when manifest omits it",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_overrides passes habitat when manifest declares it",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_overrides passes habitat = NULL when manifest omits it",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_observations builds species-filtered table",10,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_observations applies QA exclusions on observation_key",5,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","with no pooling tracker, alias codes do not count (as bcfishpass)",5,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_observations builds empty table when no species present",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_observations errors when wsg_species_presence missing",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_dams short-circuits when conn_tunnel is NULL",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_dams errors clearly when a CABD edit CSV is missing",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_dams emits load_dams.sql shape when conn_tunnel set",12,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_dams output is stable (golden, pre-refactor)",8,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_dams_matched_sql keeps the snap semantics intact",5,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_dams_cabd_sql applies all three edit CSVs",6,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","the emitted prep_dams DDL still carries the snap semantics",4,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_dams_edit_values_sql quotes literals and survives empty CSVs",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","prep_observations builds observations_province from every group's presence",11,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","prep_overrides counts lifts over observations_province and keeps it",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","study_area_run.sh models with the gate off on both legs (#349)",5,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","the province table lifts a barrier the AOI table cannot (DB)",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_dams_usa_sql gives the placeholders a code only as barriers",8,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","default sets cabd_additions_barriers; bcfishpass leaves it off",4,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","a non-logical cabd_additions_barriers fails at config load",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","prep_dams makes the placeholders barriers under default only",4,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_cabd_additions_rows numbers cabd_additions only",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","lnk_pipeline_prepare passes cfg to prep_dams",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R",".lnk_pipeline_prep_minimal builds no set for a paused species (#432)",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","exclusion keys are the union of the copy and the bundle's own rows",5,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","a bundle's own exclusions need the key and both flags, read as text",5,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","read_as: text keeps a key that looks like a number (#436)",4,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","a bundle declaring only its own exclusions is not read twice",1,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","prep drops a key only the bundle's own rows list (#436)",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","default excludes the three #402 records; bcfishpass does not",3,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","every reader of the exclusions goes through the one rule",6,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","every control row is staged, whatever group it is filed under (#386)",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","a control row filed under another group prunes and locks at its position (#386, DB)",2,0,FALSE,FALSE
+"test-lnk_pipeline_prepare.R","each gradient position gets exactly one owner, in the overlap and the gap (#386, DB)",3,0,FALSE,FALSE
+"test-lnk_pipeline_pscis_build.R",".lnk_pipeline_pscis_build emits the five-step SQL chain",36,0,FALSE,FALSE
+"test-lnk_pipeline_pscis_build.R",".lnk_pipeline_pscis_build skips Step 5 when xref staging table absent",2,0,FALSE,FALSE
+"test-lnk_pipeline_pscis_build.R",".lnk_pipeline_pscis_build stages xref from `loaded` when provided",2,0,FALSE,FALSE
+"test-lnk_pipeline_pscis_build.R",".lnk_pipeline_pscis_build validates argument shapes",5,0,FALSE,FALSE
+"test-lnk_pipeline_pscis_build.R","the PSCIS pick ends on a key that breaks every output-changing tie",2,0,FALSE,FALSE
+"test-lnk_pipeline_pscis_build.R","the PSCIS pick gives one answer whatever the row order (link#277)",1,0,FALSE,FALSE
+"test-lnk_pipeline_pscis_build.R","a tie at a shared vertex goes to the segment starting there (link#478)",4,0,FALSE,FALSE
+"test-lnk_pipeline_pscis_build.R","each placed PSCIS records whether the snap or the xref placed it (link#529)",8,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","lnk_pipeline_run rejects invalid aoi",3,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","lnk_pipeline_run rejects non-lnk_config cfg",1,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","lnk_pipeline_run rejects non-DBI conn",1,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","lnk_pipeline_run rejects schema with characters outside the SQL identifier whitelist",3,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","lnk_pipeline_run errors before persist when active_species is empty",7,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","lnk_pipeline_run composes phases in expected order",5,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","a group with only paused species is built with no habitat (#432)",4,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","habitat_gate = FALSE skips the gate; it must be one TRUE or FALSE",4,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","lnk_pipeline_run passes NULL conn_tunnel when dams = FALSE",1,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","lnk_pipeline_run drops working schema when cleanup_working = TRUE",1,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","lnk_pipeline_run builds access for both mapping_code values, gates lnk_mapping_code",4,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","a config with no vocabulary token is refused before anything runs",3,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","an error after setup drops the working schema under cleanup_working (#159)",2,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","cleanup_working = FALSE keeps the schema after an error (#159)",2,0,FALSE,FALSE
+"test-lnk_pipeline_run.R","an error before setup drops no schema this call did not build (#159)",2,0,FALSE,FALSE
+"test-lnk_pipeline_setup.R","lnk_pipeline_setup rejects invalid schema names",2,0,FALSE,FALSE
+"test-lnk_pipeline_setup.R","lnk_pipeline_setup creates working and fresh schemas",3,0,FALSE,FALSE
+"test-lnk_pipeline_setup.R","lnk_pipeline_setup drops schema CASCADE when overwrite is TRUE",3,0,FALSE,FALSE
+"test-lnk_pipeline_species.R","lnk_pipeline_species rejects invalid inputs",5,0,FALSE,FALSE
+"test-lnk_pipeline_species.R","lnk_pipeline_species intersects cfg$species with AOI presence",1,0,FALSE,FALSE
+"test-lnk_pipeline_species.R","lnk_pipeline_species picks up species columns added to the CSV (link#106)",1,0,FALSE,FALSE
+"test-lnk_pipeline_species.R","lnk_pipeline_species ignores notes column",1,0,FALSE,FALSE
+"test-lnk_pipeline_species.R","lnk_pipeline_species returns empty when AOI not in WSG table",1,0,FALSE,FALSE
+"test-lnk_pipeline_species.R","lnk_pipeline_species returns cfg$species unfiltered when wsg_species_presence is NULL",1,0,FALSE,FALSE
+"test-lnk_pipeline_species.R","lnk_pipeline_species falls back to parameters_fresh when cfg$species missing",1,0,FALSE,FALSE
+"test-lnk_pipeline_species.R","lnk_pipeline_species works against the bundled bcfishpass config",2,0,FALSE,FALSE
+"test-lnk_pipeline_species.R","paused species are left out unless paused = TRUE (#432)",6,0,FALSE,FALSE
+"test-lnk_pkg_git_state.R","premise: fresh carries a RemoteSha and a base package does not",1,0,TRUE,FALSE
+"test-lnk_pkg_git_state.R",".lnk_pkg_remote_sha is NA for a package that is not installed",1,0,FALSE,FALSE
+"test-lnk_pkg_git_state.R","the env vars win over every other tier",4,0,FALSE,FALSE
+"test-lnk_pkg_git_state.R","an env dirty of 0 is FALSE, not merely non-empty",2,0,FALSE,FALSE
+"test-lnk_pkg_git_state.R","an installed package resolves its sha from RemoteSha",1,0,TRUE,FALSE
+"test-lnk_pkg_git_state.R","a RemoteSha install reads CLEAN, never NA",1,0,TRUE,FALSE
+"test-lnk_pkg_git_state.R","an env sha with no env dirty still resolves dirty - the cypher case",1,0,TRUE,FALSE
+"test-lnk_pkg_git_state.R","an env sha that is NOT the built commit does not read clean",1,0,TRUE,FALSE
+"test-lnk_pkg_git_state.R","a source checkout still resolves through .git, not RemoteSha",2,0,FALSE,FALSE
+"test-lnk_pkg_git_state.R","nothing resolves to NA sha, NA dirty and NA source together",3,0,FALSE,FALSE
+"test-lnk_pkg_git_state.R","an uninstalled package yields NA on every field",3,0,FALSE,FALSE
+"test-lnk_pkg_git_state.R","both wrappers report the same tier as the resolver",1,0,TRUE,FALSE
+"test-lnk_points_snap.R","the mocked frs_point_snap matches fresh's signature",1,0,FALSE,FALSE
+"test-lnk_points_snap.R","lnk_points_snap snaps through fresh and keeps the input columns",20,0,FALSE,FALSE
+"test-lnk_points_snap.R","lnk_points_snap passes the candidate rules through to fresh",7,0,FALSE,FALSE
+"test-lnk_points_snap.R","lnk_points_snap passes no excluded edge types for integer(0)",1,0,FALSE,FALSE
+"test-lnk_points_snap.R","lnk_points_snap rejects tables not in <schema>.<table> form",5,0,FALSE,FALSE
+"test-lnk_points_snap.R","lnk_points_snap fails loud on input/output column collision",15,0,FALSE,FALSE
+"test-lnk_points_snap.R","lnk_points_snap refuses an id column the table does not have",2,0,FALSE,FALSE
+"test-lnk_points_snap.R","lnk_points_snap refuses a table it cannot resolve",2,0,FALSE,FALSE
+"test-lnk_points_snap.R","lnk_points_snap snaps a pg_temp table (resolved, not matched by name)",2,0,FALSE,FALSE
+"test-lnk_points_snap.R","lnk_points_snap validates argument shapes",8,0,FALSE,FALSE
+"test-lnk_points_snap.R","no PSCIS candidate snaps to a placeholder (999.*) stream",2,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","a loaded, valued table passes; absent or empty fails, with the load",10,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","the report names the state",1,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","prepare's join fails with the way to load a missing source",1,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","the state is read from the database",4,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","a run fingerprints wet's table only when its config reads wet",5,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","log_input records wet's table and its load comment for a wet run",5,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","a wet load is named by its build, not by how much of it was loaded",3,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","coverage is reported and never refuses",5,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","a group that reads no flow counts 0 of 0 without a database",3,0,FALSE,FALSE
+"test-lnk_preflight_discharge.R","BULK on mad reports lines without flow on fwapg and close to none on wet",7,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","lnk_preflight_fresh passes against the real required set",5,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","lnk_preflight_fresh fails when a required export is absent",4,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","lnk_preflight_fresh fails when a required internal is absent",2,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","lnk_preflight_fresh fails when a required argument is absent (#286)",4,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","a pre-0.35.0 frs_habitat_classify signature is caught (#286)",2,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","the internals' formals list and the internals list agree",2,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","each declared internal's formals equal the installed fresh's (#504)",4,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","a changed internal signature fails and is named (#504)",8,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","lnk_preflight_fresh fails and reports a changed internal signature",4,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","required formals name functions in the required export set",1,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","lnk_preflight_fresh fails a version floor above the installed",2,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","lnk_preflight_fresh reports rather than errors when fresh is absent",5,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","the required set names only symbols fresh actually exports",4,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","every fresh:: call site in link is declared as required",2,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R",".lnk_fresh_callsites finds a symbol used only as a default argument",1,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","every getFromNamespace() call on fresh is a pinned internal (#504)",2,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R",".lnk_fresh_internal_calls_in reads every call shape",2,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R",".lnk_fresh_internal_calls_in refuses what it cannot read",2,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R",".lnk_fresh_floor parses the pin out of DESCRIPTION",4,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","link's real DESCRIPTION declares a fresh floor",1,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","the fresh floor is the version the Remotes pin installs",2,0,FALSE,FALSE
+"test-lnk_preflight_fresh.R","lnk_preflight_fresh validates its arguments",6,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity passes when all hosts agree",3,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity does NOT over-fire on link_sha, which is NA on installed hosts",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity DOES key on fresh_sha now that it resolves everywhere",3,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity fails on a fresh_version mismatch and names the host",4,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity fails on a repo_sha mismatch",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity fails on a config_hash mismatch",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity fails when a host did not report - a short table is not agreement",2,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity fails on ZERO rows",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity fails on an unresolved fwapg_sha - NA == NA is not agreement",2,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity fails on an unresolved fresh_sha on EVERY host",4,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity fails on an empty-string field, not just the literal NA",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity fails when any host is dirty",2,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity errors loudly on a malformed stamps table",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","parity requires n_expected - it has no default",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","a single-host run with n_expected = 1 passes",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","lnk_preflight_stamp returns the documented field order",3,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","a stamp is judgeable by the parity function it feeds",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","an unresolved field survives the TSV round-trip the shell performs",4,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","a real NA in a key field is a mismatch, not silent agreement",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R",".lnk_repo_git_state reports NA for a non-git directory",2,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","a non-git host stamp fails parity rather than passing vacuously",1,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","forbid_dirty = FALSE lets a dirty-but-agreeing pair pass",2,0,FALSE,FALSE
+"test-lnk_preflight_parity.R","forbid_dirty = FALSE still catches a real divergence",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R",".lnk_vintage_primitives selects the snapshot-loaded tables only",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","vintage passes when every primitive is inside the window",3,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","vintage fails when one primitive is outside the window",3,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","vintage boundary: exactly max_age_days passes, a hair more fails",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a NULL timestamp FAILS - never loaded is not fresh",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","an EMPTY result set FAILS - zero rows is not a pass",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a partial result FAILS and names the absent table",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","extra unrequested tables cannot mask a missing required one",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R",".lnk_vintage_read returns an empty frame of the right shape on NULL conn",3,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","lnk_preflight_vintage validates its arguments",5,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a table that does not exist is reported as absent, not unknown",4,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a table that exists with no timestamp is unknown, not absent",4,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a table missing from the frame entirely is absent",1,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","absent takes precedence over unknown for the same table",3,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a frame without table_exists still works (rows taken to exist)",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a host with a stamp for every primitive passes on stamp age",4,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a host with NO stamp fails, and says how to fix it",5,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","one unstamped primitive fails the gate and is named",3,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","the stamp's age overrides the statistics' age",3,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a stamp does not rescue a table that does not exist",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","without a connection the stamp is reported as not consulted",3,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R",".lnk_vintage_stamp reads loader rows only, for this host",3,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a changed source ETag is stale even when the load is 0 days old",5,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","an unchanged source ETag is current even when the load is past the window",3,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a failed HEAD is no answer: the table falls back to its age, never to unchanged",5,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","a table whose load recorded no ETag (the API primitives) stays on age",2,0,FALSE,FALSE
+"test-lnk_preflight_vintage.R","both known answers hold against the real bucket",4,0,FALSE,FALSE
+"test-lnk_presence_check.R","one cell per group and species, judged as written",5,0,FALSE,FALSE
+"test-lnk_presence_check.R","a single record flags an absent cell; none flags a present one",3,0,FALSE,FALSE
+"test-lnk_presence_check.R","n_min sets the line",2,0,FALSE,FALSE
+"test-lnk_presence_check.R","the date floor: 1949 does not count, 1950 does",3,0,FALSE,FALSE
+"test-lnk_presence_check.R","undated and impossible years count as undated",2,0,FALSE,FALSE
+"test-lnk_presence_check.R","alias codes count as the species the tracker names, as its own records",4,0,FALSE,FALSE
+"test-lnk_presence_check.R","an alias does not chain through a pooled row (#470 review)",2,0,FALSE,FALSE
+"test-lnk_presence_check.R","each of the four release tags keeps a record out",4,0,FALSE,FALSE
+"test-lnk_presence_check.R","excluded records do not count, and are not also releases",3,0,FALSE,FALSE
+"test-lnk_presence_check.R","pooling counts only where the tracker pools, absent cells included",6,0,FALSE,FALSE
+"test-lnk_presence_check.R","a pooling row's year limit applies to the pooled records",1,0,FALSE,FALSE
+"test-lnk_presence_check.R","promotion is reported beside the cell, not judged",6,0,FALSE,FALSE
+"test-lnk_presence_check.R","records outside the table's groups and species are ignored",1,0,FALSE,FALSE
+"test-lnk_presence_check.R","stories name the evidence and the group note",5,0,FALSE,FALSE
+"test-lnk_presence_check.R","promotion of a species the bundle does not model changes nothing",5,0,FALSE,FALSE
+"test-lnk_presence_check.R","the pre-floor clause names the newest record before the floor",2,0,FALSE,FALSE
+"test-lnk_presence_check.R","a story above n_min = 1 says how many records count",6,0,FALSE,FALSE
+"test-lnk_presence_check.R","a pooled-only flag says its records are another species'",4,0,FALSE,FALSE
+"test-lnk_presence_check.R","the story names the species whose lifts read the cell",3,0,FALSE,FALSE
+"test-lnk_presence_check.R","records under codes the table has no column for are counted apart",4,0,FALSE,FALSE
+"test-lnk_presence_check.R","records must carry their columns and a Date",2,0,FALSE,FALSE
+"test-lnk_presence_check.R","merge adds new flags as pending and refreshes pending rows",6,0,FALSE,FALSE
+"test-lnk_presence_check.R","merge never changes a decided row, and reports stale ones",5,0,FALSE,FALSE
+"test-lnk_presence_check.R","merge refuses an unknown decision and a duplicate row",2,0,FALSE,FALSE
+"test-lnk_presence_check.R","the rule sentence states the count and the floor",2,0,FALSE,FALSE
+"test-lnk_presence_check.R","prep's observation SQL excludes the keys the check excludes",3,0,FALSE,FALSE
+"test-lnk_presence_check.R","a record only the bundle's own exclusions list does not count (#436)",2,0,FALSE,FALSE
+"test-lnk_presence_check.R","a link record supports its cell and is named among its sources (#542)",2,0,FALSE,FALSE
+"test-lnk_presence_measures.R","distinct sites, waterbodies and years are counted, not records",4,0,FALSE,FALSE
+"test-lnk_presence_measures.R","only counting records enter a cell",3,0,FALSE,FALSE
+"test-lnk_presence_measures.R","barrier measures: kinds, and fewest and most of the class above",7,0,FALSE,FALSE
+"test-lnk_presence_measures.R","kokanee above a barrier with no lake are counted; with a lake not",2,0,FALSE,FALSE
+"test-lnk_presence_measures.R","logical measures count TRUE only, NA as not",5,0,FALSE,FALSE
+"test-lnk_presence_measures.R","elevation range ignores NA; all NA reads NA",2,0,FALSE,FALSE
+"test-lnk_presence_measures.R","cells split by group and species, sorted",3,0,FALSE,FALSE
+"test-lnk_presence_measures.R","a missing column stops",1,0,FALSE,FALSE
+"test-lnk_presence_measures.R","the measures' SQL is built for the years given and refuses NA",2,0,FALSE,FALSE
+"test-lnk_presence_measures.R","live: the barrier test reads a falls below, not one above",2,0,FALSE,FALSE
+"test-lnk_presence_measures.R","the measure story says what holds and skips what does not",6,0,FALSE,FALSE
+"test-lnk_presence_measures.R","the measure story names kokanee with no lake and lake records",3,0,FALSE,FALSE
+"test-lnk_presence_measures.R","the measure story says when a group holds no barrier rows, and is empty for no records",2,0,FALSE,FALSE
+"test-lnk_presence_measures.R","a record species can be measured against another species' barriers",8,0,FALSE,FALSE
+"test-lnk_presence_measures.R","the barrier walk reads the mapped species, and the pool follows it",4,0,FALSE,FALSE
+"test-lnk_presence_measures.R","the per-record measures keep one row per record, the preferred species first",6,0,FALSE,FALSE
+"test-lnk_presence_measures.R","the measures read the relation they are given (#542)",3,0,FALSE,FALSE
+"test-lnk_presence.R","ADMS basic — group expansion fires for salmon + ct_dv_rb",4,0,FALSE,FALSE
+"test-lnk_presence.R","ELKR — salmon all NULL, no group expansion fires",8,0,FALSE,FALSE
+"test-lnk_presence.R","HORS — st absent (ST column blank)",4,0,FALSE,FALSE
+"test-lnk_presence.R","TEST_CH — single ch=t spreads to whole salmon group",8,0,FALSE,FALSE
+"test-lnk_presence.R","is_present is vectorised",2,0,FALSE,FALSE
+"test-lnk_presence.R","is_present folds the case of a species code (#615)",4,0,FALSE,FALSE
+"test-lnk_presence.R","is_present folds a table's own upper-case column too (#615)",3,0,FALSE,FALSE
+"test-lnk_presence.R","a group's codes promote whatever their case (#626)",8,0,FALSE,FALSE
+"test-lnk_presence.R","an upper-case table column is promoted by the default groups (#626)",2,0,FALSE,FALSE
+"test-lnk_presence.R","is_present keeps its answers for empty and missing codes",3,0,FALSE,FALSE
+"test-lnk_presence.R","groups = list() opt-out — no expansion",4,0,FALSE,FALSE
+"test-lnk_presence.R","missing AOI errors with informative message",2,0,FALSE,FALSE
+"test-lnk_presence.R","logical-typed columns work (PostgreSQL load shape)",5,0,FALSE,FALSE
+"test-lnk_presence.R","each declaring bundle's presence groups equal lnk_presence()'s default",6,0,FALSE,FALSE
+"test-lnk_presence.R","a bundle with no presence_groups falls back to the default",1,0,FALSE,FALSE
+"test-lnk_presence.R","presence groups keep file order and lower-case species",1,0,FALSE,FALSE
+"test-lnk_presence.R","a malformed presence_groups table is refused",5,0,FALSE,FALSE
+"test-lnk_presence.R","the bundle's groups decide promotion and the acc spec (#292)",2,0,FALSE,FALSE
+"test-lnk_presence.R","no pipeline path calls lnk_presence() without the bundle's groups",95,0,FALSE,FALSE
+"test-lnk_publish.R","a tree of named, clean, thresholded builds has no refusal",2,0,FALSE,FALSE
+"test-lnk_publish.R","each kind of build a consumer cannot name or rebuild is refused",9,0,FALSE,FALSE
+"test-lnk_publish.R","a recompute without a run_uid or from a dirty tree is refused",2,0,FALSE,FALSE
+"test-lnk_publish.R","refusals stop the publish unless a reason is given, which is kept",4,0,FALSE,FALSE
+"test-lnk_publish.R","LNK_PUBLISH_JOBS is a whole number from 1 to 64, 8 when unset",8,0,FALSE,FALSE
+"test-lnk_publish.R","the pool runs calls at most `jobs` at once and checks every result",4,0,FALSE,FALSE
+"test-lnk_publish.R","one failed call stops the pool, naming it, after every call has returned",2,0,FALSE,FALSE
+"test-lnk_publish.R","a put reply with no VersionId is refused",5,0,FALSE,FALSE
+"test-lnk_publish.R","a listing reads every row, and an empty one is empty",3,0,FALSE,FALSE
+"test-lnk_publish.R","the pool's port is one no other listener holds (link#575)",3,0,FALSE,FALSE
+"test-lnk_publish.R","the pool starts where parallel's own port is taken by a loopback listener (link#575)",3,0,FALSE,FALSE
+"test-lnk_publish.R","PUBLISH puts every part on the pool and the manifest only after them all",18,0,FALSE,FALSE
+"test-lnk_publish.R","a second PUBLISH skips unchanged per-group parts and names their versions from a listing",8,0,FALSE,FALSE
+"test-lnk_publish.R","a failed part put stops PUBLISH before the manifest",4,0,FALSE,FALSE
+"test-lnk_publish.R","a put answered with no VersionId stops PUBLISH before the manifest",3,0,FALSE,FALSE
+"test-lnk_publish.R","tiles from a dirty tree, or from other parts, are refused",6,0,FALSE,FALSE
+"test-lnk_publish.R","PUBLISH puts tiles before the manifest and keeps them from the stale delete",12,0,FALSE,FALSE
+"test-lnk_publish.R","PUBLISH refuses a root that would drop a config's live tiles",6,0,FALSE,FALSE
+"test-lnk_publish.R","PUBLISH refuses to fill a published tiles key under another contract",4,0,FALSE,FALSE
+"test-lnk_publish.R","PUBLISH will not drop a later contract version's tiles, even past REPLACE",5,0,FALSE,FALSE
+"test-lnk_publish.R","PUBLISH puts change tiles, names their version, and refuses to drop them",18,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","lnk_rollup_wsg rejects invalid aoi",3,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","lnk_rollup_wsg rejects non-DBI conn",1,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","lnk_rollup_wsg rejects empty or non-alpha species",4,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","lnk_rollup_wsg rejects schema outside the SQL identifier whitelist",3,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","lnk_rollup_wsg rejects unnamed metrics",1,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R",".lnk_rollup_wsg_sql builds one UNION ALL branch per species",15,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R",".lnk_rollup_wsg_sql appends an optional where predicate",2,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R",".lnk_rollup_wsg_sql exposes each line's waterbody class",3,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","waterbody class: lakes and reservoirs are lake, river polygons stream",5,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","a lake connection line is a lake-polygon line on edge 1450",4,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R",".lnk_rollup_wsg_sql exposes each line's lake-connection flag",2,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","default rearing_km leaves connection lines out, reported apart",6,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","lake hectares read lake and reservoir polygons",2,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","stream + lake + wetland rearing km equal rearing km (live)",4,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","default accessible km split by whether the species is recorded upstream",4,0,FALSE,FALSE
+"test-lnk_rollup_wsg.R","observed + unobserved accessible km equal accessible km (live)",6,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_lake=yes emits waterbody_type: L rule with per-config ha_min",3,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_lake=yes without rear_lake_ha_min column falls back to fresh thresholds",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_lake=no emits no waterbody_type: L rule",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland=yes emits waterbody_type: W rule + the 1050/1150 rule",4,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland=yes without ha_min column emits W rule without threshold",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland=yes with NA / empty string ha_min emits W rule without threshold",4,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland=no emits no waterbody_type: W rule",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland_ha_min floors the carve-out (explicit)",7,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland_ha_min floors the carve-out (categories)",7,0,FALSE,FALSE
+"test-lnk_rules_build.R","no rear_wetland_ha_min leaves the carve-out unfloored and in place",12,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland_polygon=no keeps the carve-out unfloored: no W rule at all",4,0,FALSE,FALSE
+"test-lnk_rules_build.R","non-numeric rear_wetland_ha_min falls through: W rule without threshold",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland_polygon=no suppresses W rule emission",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland_polygon=yes preserves W rule emission",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland_polygon column absent: W rule emits (backward compat)",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","bundled default config emits W rule with mainlines edge filter for rear_wetland=yes species",12,0,FALSE,FALSE
+"test-lnk_rules_build.R","spawn_stream=yes emits stream + canal edge_types rule",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","spawn_stream=yes with edge_types=explicit emits integer codes",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","spawn_lake=yes emits waterbody_type: L spawn rule",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","spawn_stream_in_waterbody=no emits in_waterbody:false on stream rule",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_stream_in_waterbody=yes omits the field (rule matches in + out of polygons)",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","absent in_waterbody columns omit the field (backward-compat)",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","in_waterbody is NOT applied to the river polygon rule or wetland carve-out",4,0,FALSE,FALSE
+"test-lnk_rules_build.R","bcfishpass bundle: spawn stream-edge rule carries in_waterbody:false",8,0,FALSE,FALSE
+"test-lnk_rules_build.R","default bundle: rear stream rule omits in_waterbody (matches in+out of polygons)",18,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_lake_area_only=yes emits area_only:true on L rule",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland_area_only=yes emits area_only:true on W rule",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","absent area_only column omits the field (backward-compat)",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","W polygon rule keeps mainlines; L rule takes lake centrelines",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_lake_only branch L rule does NOT carry edge filter or area_only",3,0,FALSE,FALSE
+"test-lnk_rules_build.R","default bundle: rear_lake non-lake-only species carry edge_types filter",13,0,FALSE,FALSE
+"test-lnk_rules_build.R","spawn_requires_connected + connected_distance_max attach to every spawn rule",4,0,FALSE,FALSE
+"test-lnk_rules_build.R","spawn_connected block emits when direction set in dimensions",5,0,FALSE,FALSE
+"test-lnk_rules_build.R","spawn_connected block absent when direction missing",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_no_fw=yes drops all rear rules",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_lake_only=yes produces exactly one L rule, no stream/river/wetland",4,0,FALSE,FALSE
+"test-lnk_rules_build.R","non-numeric rear_lake_ha_min falls through to fresh thresholds fallback",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_all_edges=yes skips per-edge-type rules",4,0,FALSE,FALSE
+"test-lnk_rules_build.R","river_skip_cw_min=yes emits river rule with 0-9999 channel_width",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","river_skip_cw_min=no or missing omits the 0-9999 override",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","species not in fresh thresholds are skipped with a message",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_stream_order_bypass=yes attaches channel_width_min_bypass to stream rule",7,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_stream_order_bypass=no emits no bypass block on any rule",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","default config rules.yaml has no 1050/1150/2100 in spawn or rear-stream predicates",31,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_stream_order_parent_min column drives bypass threshold",6,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_stream_order_parent_min has no effect when bypass=no",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","default config rules.yaml retains 1050/1150 in dedicated wetland-rear rule",6,0,FALSE,FALSE
+"test-lnk_rules_build.R","additive L rear rule admits lake centrelines with no size test",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","categories mode: L rear rule uses the same explicit lake codes",3,0,FALSE,FALSE
+"test-lnk_rules_build.R","connection distances stamp the first L and first W rear rule only",7,0,FALSE,FALSE
+"test-lnk_rules_build.R","blank connection distances stamp nothing",10,0,FALSE,FALSE
+"test-lnk_rules_build.R","a non-positive or non-numeric connection distance errors",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","a distance on a species with no rule of that type errors",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","connected rearing is refused where spawning requires rearing",1,0,FALSE,FALSE
+"test-lnk_rules_build.R","an area_only spawning anchor is refused where spawning requires rearing",4,0,FALSE,FALSE
+"test-lnk_rules_build.R","legacy rear_requires_connected columns: empty is ignored, set errors",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","default bundle rules load through fresh's validators",28,0,FALSE,FALSE
+"test-lnk_rules_build.R","bcfishpass and default_tuned rules.yaml are unchanged by a rebuild",2,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland_flow = stream emits an inheriting 1050/1150 rule",5,0,FALSE,FALSE
+"test-lnk_rules_build.R","rear_wetland_flow = gradient emits the bundle's rear gradient",5,0,FALSE,FALSE
+"test-lnk_rules_build.R","absent, blank or free reproduces the pre-#364 1050/1150 rule",9,0,FALSE,FALSE
+"test-lnk_rules_build.R","each scope stamps near_river: false on exactly the rules outside it",15,0,FALSE,FALSE
+"test-lnk_rules_build.R","the river-polygon rule is stamped on spawn and rear; spawn stream is not",3,0,FALSE,FALSE
+"test-lnk_rules_build.R","no L/W or thresholds: false rule is ever stamped",6,0,FALSE,FALSE
+"test-lnk_rules_build.R","the all-edges rule counts as the stream rule for the scope",3,0,FALSE,FALSE
+"test-lnk_rules_build.R","dead combinations and unknown values stop the build",6,0,FALSE,FALSE
+"test-lnk_rules_build.R","rules match the pre-#364 builder once the R stamps are removed",6,0,FALSE,FALSE
+"test-lnk_rules_build.R","built rules load through fresh::frs_params()",9,0,FALSE,FALSE
+"test-lnk_rules_build.R","default carries CH's near-river pair on its through-wetland lines only (#364)",10,0,FALSE,FALSE
+"test-lnk_rules_build.R","a door or scope that cannot apply, or would leak the pair, stops (review)",5,0,FALSE,FALSE
+"test-lnk_rules_build.R","a column the dictionary does not list warns, and stops under strict",6,0,FALSE,FALSE
+"test-lnk_rules_build.R","every shipped dimensions.csv passes strict",5,0,FALSE,FALSE
+"test-lnk_rules_build.R","the top-level sample and its dimensions are default's",2,0,FALSE,FALSE
+"test-lnk_scenario_export.R","the column contract parses and names every documented column",4,0,FALSE,FALSE
+"test-lnk_scenario_export.R","conform refuses a wrong type, a reordered column and an NA flag",2,0,FALSE,FALSE
+"test-lnk_scenario_export.R","rows join on the full key, read FALSE for an absent species, and ratio on logged thresholds",24,0,FALSE,FALSE
+"test-lnk_scenario_export.R","a species with no habitat rows for the group is refused, not read as FALSE",2,0,FALSE,FALSE
+"test-lnk_scenario_export.R","a fanned-out discharge join is refused",1,0,FALSE,FALSE
+"test-lnk_scenario_export.R","the export writes one part per drainage, md5s that match, and FALSE for an unmodelled species",38,0,FALSE,FALSE
+"test-lnk_scenario_export.R","provenance is keyed by run_uid, or by run_id outside a dispatch, and is written once",7,0,FALSE,FALSE
+"test-lnk_scenario_export.R","a group with no finished build of the config is refused",6,0,FALSE,FALSE
+"test-lnk_scenario_export.R","two schemas for one config may not hold the same group, and shared segmentation is checked",3,0,FALSE,FALSE
+"test-lnk_scenario_export.R","bundle files are published only when today's bundle hashes the same",37,0,FALSE,FALSE
+"test-lnk_scenario_export.R","re-exporting one config keeps the other config's parts, and refuses a changed one",3,0,FALSE,FALSE
+"test-lnk_scenario_export.R","a re-export keeps the tiles of a config it does not name, drops a named one's (#335)",8,0,FALSE,FALSE
+"test-lnk_scenario_export.R","tiles judgements: lost tiles, and tiles beside other parts (#335)",26,0,FALSE,FALSE
+"test-lnk_scenario_export.R","a log from before a column existed reads it as NA",3,0,FALSE,FALSE
+"test-lnk_scenario_export.R","the manifest records the discharge source each build read (#331)",2,0,FALSE,FALSE
+"test-lnk_scenario_export.R","one-element vectors stay JSON arrays in the manifest",7,0,FALSE,FALSE
+"test-lnk_scenario_export.R","named groups may come from different schemas of one config",6,0,FALSE,FALSE
+"test-lnk_scenario_export.R","a failed export leaves the previous parts and manifest in place",4,0,FALSE,FALSE
+"test-lnk_scenario_export.R","write-once compares records, not bytes",4,0,FALSE,FALSE
+"test-lnk_scenario_export.R","the source_artifact snapshot is stored by content, outside the run",3,0,FALSE,FALSE
+"test-lnk_scenario_export.R","a named group is taken from the schema holding its build of the config",2,0,FALSE,FALSE
+"test-lnk_scenario_export.R","skipped groups are a JSON object, empty or not, and the export is dated",3,0,FALSE,FALSE
+"test-lnk_scenario_export.R","an export that would drop a group or species the root holds is refused",4,0,FALSE,FALSE
+"test-lnk_scenario_export.R","skipped lists only groups no schema exported, keyed by group",3,0,FALSE,FALSE
+"test-lnk_scenario_export.R","an older build of a group does not replace a newer one",2,0,FALSE,FALSE
+"test-lnk_scenario_export.R","each config records the link that exported it, and skipped is scoped to named groups",3,0,FALSE,FALSE
+"test-lnk_scenario_export.R","the regressions judgement names lost configs, pairs and older builds",6,0,FALSE,FALSE
+"test-lnk_scenario_export.R","a stale export of the same builds is caught: a missed recompute, an older export with other parts",5,0,FALSE,FALSE
+"test-lnk_scenario_export.R","a wet build's manifest says whether its load matches the export's",6,0,FALSE,FALSE
+"test-lnk_segment_lines.R","segment lines join their FWA feature by linear_feature_id, not measure",9,0,FALSE,FALSE
+"test-lnk_segment_lines.R","segment lines refuse an unsafe relation name, accept a subquery",3,0,FALSE,FALSE
+"test-lnk_segment_lines.R","a row with no line refuses, naming each cause and its count",5,0,FALSE,FALSE
+"test-lnk_segment_lines.R","each segment's cut is one 2D line of its own length (live)",7,0,FALSE,FALSE
+"test-lnk_species_pooling.R","a region row pools in every WSG of the region and nowhere else",3,0,FALSE,FALSE
+"test-lnk_species_pooling.R","unlisted means not pooled, and a species always counts as itself",3,0,FALSE,FALSE
+"test-lnk_species_pooling.R","the more specific scope wins: wsg over subregion over region",4,0,FALSE,FALSE
+"test-lnk_species_pooling.R","a group expands on either side of a rule",5,0,FALSE,FALSE
+"test-lnk_species_pooling.R","at equal scope, a species row beats a group row",2,0,FALSE,FALSE
+"test-lnk_species_pooling.R","a scope beats taxon specificity: a wsg group row beats a region species row",1,0,FALSE,FALSE
+"test-lnk_species_pooling.R","a tie left with a different pool errors, naming both rows",2,0,FALSE,FALSE
+"test-lnk_species_pooling.R","the model species must be present in the WSG",2,0,FALSE,FALSE
+"test-lnk_species_pooling.R","no tracker means no pooling, not an error",2,0,FALSE,FALSE
+"test-lnk_species_pooling.R","bad rows fail loud",11,0,FALSE,FALSE
+"test-lnk_species_pooling.R","a repeated or differently cased WSG yields its rows once",1,0,FALSE,FALSE
+"test-lnk_species_pooling.R","an unknown model species errors rather than reading as absent",1,0,FALSE,FALSE
+"test-lnk_species_pooling.R","a malformed region lookup fails loud",3,0,FALSE,FALSE
+"test-lnk_species_pooling.R","codes and scopes are matched case- and whitespace-insensitively",1,0,FALSE,FALSE
+"test-lnk_species_pooling.R","obs_year_max is carried from the winning row, NA when empty",4,0,FALSE,FALSE
+"test-lnk_species_pooling.R","tied rows that disagree on obs_year_max error; bad years are refused",4,0,FALSE,FALSE
+"test-lnk_species_pooling.R","the shipped default bundle resolves over every region",4,0,FALSE,FALSE
+"test-lnk_species_pooling.R","a province row applies everywhere and loses to any narrower row",4,0,FALSE,FALSE
+"test-lnk_species_pooling.R","an alias code counts as its target only where its row applies",3,0,FALSE,FALSE
+"test-lnk_stall.R","a row is one line: tagged, tab-separated, no tab or newline inside a field",13,0,FALSE,FALSE
+"test-lnk_stall.R","the load average parses from Linux and macOS, and is NA when unreadable",5,0,FALSE,FALSE
+"test-lnk_stall.R","a pg_sleep stall gives a leader row waiting on PgSleep, only past the threshold",7,0,FALSE,FALSE
+"test-lnk_stall.R","a lock stall names the blocking session's pid and query",4,0,FALSE,FALSE
+"test-lnk_stall.R","the watch ends when its group's process or backend is gone, and never raises",7,0,FALSE,FALSE
+"test-lnk_stall.R","the watch checks at least twice inside the threshold and the window to the bound",2,0,FALSE,FALSE
+"test-lnk_stall.R","the watch writes the header once, then a row per backend per check",5,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp rejects non-lnk_config input",2,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp rejects bad aoi",2,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp returns lnk_stamp S3 with expected slots",7,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp's bcfishobs_sha is retired: NA whatever the env holds",1,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp software slot has link + fresh + R",3,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp provenance slot is the verify tibble",4,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp handles config without provenance block",1,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp_finish sets end_time and result",4,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp_finish rejects non-lnk_stamp input",1,0,FALSE,FALSE
+"test-lnk_stamp.R","format(stamp, 'markdown') produces structured output",6,0,FALSE,FALSE
+"test-lnk_stamp.R","format(stamp, 'markdown') includes ended + elapsed when finished",2,0,FALSE,FALSE
+"test-lnk_stamp.R","format(stamp) defaults to markdown",1,0,FALSE,FALSE
+"test-lnk_stamp.R","format(stamp, 'text') runs without error",2,0,FALSE,FALSE
+"test-lnk_stamp.R","print.lnk_stamp returns the stamp invisibly",2,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp db slot is NULL when conn is NULL",1,0,FALSE,FALSE
+"test-lnk_stamp.R","lnk_stamp db slot is NULL when db_snapshot = FALSE even with conn",1,0,FALSE,FALSE
+"test-lnk_stamp.R",".lnk_read_git_head resolves a worktree's branch in the common dir",1,0,FALSE,FALSE
+"test-lnk_stamp.R",".lnk_read_git_head reads a branch that lives only in packed-refs",1,0,FALSE,FALSE
+"test-lnk_stamp.R",".lnk_read_git_head reads this checkout's HEAD as git does",1,0,FALSE,FALSE
+"test-lnk_stamp.R",".lnk_read_git_head resolves a relative gitdir pointer from the .git file, not the working dir",1,0,FALSE,FALSE
+"test-lnk_stamp.R",".lnk_read_git_head reads a detached HEAD and a loose ref in a plain .git",3,0,FALSE,FALSE
+"test-lnk_stamp.R",".lnk_read_git_head reads a worktree's branch packed in the common dir",1,0,FALSE,FALSE
+"test-lnk_streams_md5.R","the digest is stable, versioned, and per group",5,0,FALSE,FALSE
+"test-lnk_streams_md5.R","a text COPY into another schema keeps the digest; a moved value does not",2,0,FALSE,FALSE
+"test-lnk_streams_md5.R","a table without the full column set gives no digest",1,0,FALSE,FALSE
+"test-lnk_streams_md5.R","an export stops where the persisted streams are not the build's",1,0,FALSE,FALSE
+"test-lnk_streams_md5.R","an export reports builds that logged no digest",3,0,FALSE,FALSE
+"test-lnk_streams_parent.R","each full segment gets its largest-overlap minimal parent",20,0,FALSE,FALSE
+"test-lnk_streams_parent.R","a second call replaces the group's rows and leaves other groups alone",3,0,FALSE,FALSE
+"test-lnk_streams_parent.R","a minimal cut with no full cut near it is refused",2,0,FALSE,FALSE
+"test-lnk_streams_parent.R","an open build is refused, on either side",2,0,FALSE,FALSE
+"test-lnk_streams_parent.R","a failed insert leaves the group's old rows in place",2,0,FALSE,FALSE
+"test-lnk_streams_parent.R","a schema is not paired with itself, and arguments are checked",5,0,FALSE,FALSE
+"test-lnk_streams_parent.R","the table's DDL carries the columns, key and group index",18,0,FALSE,FALSE
+"test-lnk_streams_parent.R","lnk_persist_init() does not create streams_parent",2,0,FALSE,FALSE
+"test-lnk_streams_parent.R","a build re-modelled since the caller judged it is refused",3,0,FALSE,FALSE
+"test-lnk_tiles_build.R","the tiles contract names only export columns, bands down to order 1",9,0,FALSE,FALSE
+"test-lnk_tiles_build.R","contract v1's fingerprint is pinned: what a v1 key holds does not move",5,0,FALSE,FALSE
+"test-lnk_tiles_build.R","species columns are <species>_<column>, lower case",3,0,FALSE,FALSE
+"test-lnk_tiles_build.R","the pivot groups one config by segment key, species by filter",9,0,FALSE,FALSE
+"test-lnk_tiles_build.R","features carry the layer, a minzoom by band, and WGS84 lines",6,0,FALSE,FALSE
+"test-lnk_tiles_build.R","the source loader loads one config and returns its parts' md5s",6,0,FALSE,FALSE
+"test-lnk_tiles_build.R","tippecanoe's arguments are relative and carry the contract's zooms",6,0,FALSE,FALSE
+"test-lnk_tiles_build.R","tippecanoe tiles a feature fixture that reads back with its attributes",6,0,FALSE,FALSE
+"test-lnk_tiles_build.R","the builder refuses a contract that is not the released one",2,0,FALSE,FALSE
+"test-lnk_tiles_build.R","the builder refuses without tippecanoe",1,0,FALSE,FALSE
+"test-lnk_tiles_build.R","a config's tiles hold every segment with its rows' values (live)",35,0,FALSE,FALSE
+"test-lnk_tiles_build.R","the feature writer refuses rows it cannot tile, leaving no file (live)",9,0,FALSE,FALSE
+"test-lnk_tiles_build.R","a build whose checkout moves while it runs is refused (live)",2,0,FALSE,FALSE
+"test-lnk_tiles_build.R","the entry records the caller's link state, read before its export (live)",2,0,FALSE,FALSE
+"test-lnk_tiles_diff.R","the change contract names export columns, flags to compare, bands to order 1",10,0,FALSE,FALSE
+"test-lnk_tiles_diff.R","change contract v1's fingerprint is pinned: what its key holds does not move",5,0,FALSE,FALSE
+"test-lnk_tiles_diff.R","the join reads each cell as to minus from, and counts what to refuse",11,0,FALSE,FALSE
+"test-lnk_tiles_diff.R","the refusal names every cause with its count",15,0,FALSE,FALSE
+"test-lnk_tiles_diff.R","change tiles entries are stale beside other parts, kept or dropped by config",18,0,FALSE,FALSE
+"test-lnk_tiles_diff.R","setting change tiles entries replaces by key and refuses a stale one",7,0,FALSE,FALSE
+"test-lnk_tiles_diff.R","change tiles hold every segment with each cell's change (live)",31,0,FALSE,FALSE
+"test-lnk_tiles_diff.R","change tiles refuse two networks or two accesses (live)",5,0,FALSE,FALSE
+"test-lnk_timeout_statement.R","a timeout names the statement held as `statement` or `sql`, squished",2,0,FALSE,FALSE
+"test-lnk_timeout_statement.R","a long statement is cut to the width, and says so",2,0,FALSE,FALSE
+"test-lnk_timeout_statement.R","any other error is not a timeout",2,0,FALSE,FALSE
+"test-lnk_timeout_statement.R","a re-thrown timeout is named from .lnk_db_execute()'s message",1,0,FALSE,FALSE
+"test-lnk_timeout_statement.R","a timeout with no SQL on the stack still says it was a timeout",1,0,FALSE,FALSE
+"test-lnk_timeout_statement.R","a real statement_timeout through RPostgres names the statement",3,0,FALSE,FALSE
+"test-lnk_timeout_statement.R","a real cancel inside dbWithTransaction() is named",3,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the vocabulary table holds its invariants",15,0,FALSE,FALSE
+"test-lnk_vocabulary.R","introduced and retired take a version or next, nothing else (#523)",8,0,FALSE,FALSE
+"test-lnk_vocabulary.R","a token retired at the coming release reads as retired (#523)",2,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the release fills next in introduced and retired only (#523)",3,0,FALSE,FALSE
+"test-lnk_vocabulary.R","a fill with no next leaves the file byte-identical (#523)",5,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the fill refuses a malformed version and leaves the file (#523)",7,0,FALSE,FALSE
+"test-lnk_vocabulary.R","a vocabulary file with other columns is refused",1,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the append-only check catches a rename, an edit and an unretire",6,0,FALSE,FALSE
+"test-lnk_vocabulary.R","next may become a version, never the reverse (#523)",4,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the vocabulary only grows against the default branch",1,0,FALSE,FALSE
+"test-lnk_vocabulary.R","each shipped config resolves to its tokens",6,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the record rule is in the cut and acc specs (#470)",7,0,FALSE,FALSE
+"test-lnk_vocabulary.R","default_minimal differs from default only in its cut token (#415)",2,0,FALSE,FALSE
+"test-lnk_vocabulary.R","default_minimal_mad differs from default_minimal only in its flow token (#598)",2,0,FALSE,FALSE
+"test-lnk_vocabulary.R","grad-parent-2 is live and only default_parent resolves to it (#444, #463, #386)",12,0,FALSE,FALSE
+"test-lnk_vocabulary.R","grad-fwa is live, its spec unique, and no shipped bundle resolves to it (#460)",14,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the two stale gradient-class bundles have no tokens and refuse",2,0,FALSE,FALSE
+"test-lnk_vocabulary.R","an edited break order or access gradient needs a new token",5,0,FALSE,FALSE
+"test-lnk_vocabulary.R","observation_breaks counts only when observations cut",2,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the acc digest ignores how the files were written",2,0,FALSE,FALSE
+"test-lnk_vocabulary.R","a spelling the pipeline reads differently digests differently",4,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the acc digest does not depend on the session's collation",1,0,FALSE,FALSE
+"test-lnk_vocabulary.R","what the pipeline reads exactly, the specs keep exactly",6,0,FALSE,FALSE
+"test-lnk_vocabulary.R","a blank key cell in the table is refused, not matched",1,0,FALSE,FALSE
+"test-lnk_vocabulary.R","a retired match or two live matches refuse",4,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the acc digest moves with observation_upstream (#401)",2,0,FALSE,FALSE
+"test-lnk_vocabulary.R","pausing a species moves the acc spec (#432)",1,0,FALSE,FALSE
+"test-lnk_vocabulary.R","a mixed-floor lift rule refuses before a run opens; bcfishpass still resolves (#236)",2,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the fill script sources one file and loads no package (#545)",2,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the fill script fills next with no non-base namespace loaded (#545)",4,0,FALSE,FALSE
+"test-lnk_vocabulary.R","the fill script still refuses what it refused (#545)",9,0,FALSE,FALSE
+"test-lnk_working_schemas.R","the stamp reads back: version, time and the run",4,0,FALSE,FALSE
+"test-lnk_working_schemas.R","the stamp falls back to the label, then to none, and reads none as NA",4,0,FALSE,FALSE
+"test-lnk_working_schemas.R","anything not a stamp reads NA in every field",3,0,FALSE,FALSE
+"test-lnk_working_schemas.R","the default pattern lists what link makes and never a config's persist schema",3,0,FALSE,FALSE
+"test-lnk_working_schemas.R","sizes are formatted",1,0,FALSE,FALSE
+"test-lnk_working_schemas.R","lnk_working_schemas lists a stamped schema and a scratch persist schema (live)",9,0,FALSE,FALSE
+"test-lnk_wsg_deps.R","the line rule lists every group on a line of the reader's codes",2,0,FALSE,FALSE
+"test-lnk_wsg_deps.R","the line rule refuses an FWA table that gives no pairs",1,0,FALSE,FALSE
+"test-lnk_wsg_deps.R","the line rule refuses a table name it would interpolate unsafely",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","lnk_wsg_downstream_check validates its arguments",6,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","a bare TRUE override is rejected — the justification IS the mechanism",2,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","on_fail = 'ignore' short-circuits before touching the database",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_dams_blocking_downstream applies all three blocking filters",5,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_dams_blocking_downstream errors on an unknown watershed group",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_barriers_cabd_persisted returns empty when barriers is absent",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_barriers_cabd_persisted short-circuits on an empty id set",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","missing fwa_downstream fails loud rather than auto-passing",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","guard passes for a WSG with no blocking dams downstream",2,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","guard fails loud and names the dams when they are unpersisted",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","warn mode returns a note instead of erroring",4,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","override proceeds and carries the justification into the note",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","guard passes when the downstream dams ARE persisted",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","guard probe agrees with prep_dams on what blocks (anti-drift)",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","the guard sees the cabd_additions dams only when they are barriers",4,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","lnk_wsg_downstream_check passes the bundle's knob to the probe",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","a downstream group with no FWA streams refuses, named",2,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","an unloaded downstream group warns and overrides as dams do",7,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","a closure that errors refuses rather than passing",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","the check times its steps and names them",2,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_fwa_unloaded names only the groups with no streams",2,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_dams_near_groups gives up the narrowing on a missing polygon",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","the narrowed probe finds the dams the full probe finds",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_dams_near_groups snaps every dam where the polygon table is absent",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","the dam snap gives a tie at a shared vertex to the segment starting there (link#478)",2,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","a group on the downstream lines holding no barrier rows refuses, named (DB)",5,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","a modelled group with no FWA streams here is named: its lines cannot be read (round 3)",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","the recompute's post-condition takes the written-reason override (round 3)",2,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_run_unread keeps what the run cannot supply, per refusal",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_run_unread passes when the check finds nothing outside the run",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_run_unread names an unheld group outside the run",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_run_unread keeps a run group with no FWA streams here",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_run_unread on a run holding every modelled group checks only FWA",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_run_unread does not check the groups the line rule added (link#546)",5,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_line_added returns one level of the line rule over the closure",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_line_added drops unmodelled and held groups",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_line_added keeps held groups under keep_held",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_line_added adds nothing to a closure the line rule closes",2,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_line_added gives each group to the host with the fewest groups",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_line_added reads only the line rules of `from`",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_check_added overrides when only groups outside the run are named",5,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_check_added passes a group whose check passes",1,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R",".lnk_wsg_check_added refuses each kind of refusal naming a run group",3,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","the recompute takes the narrow check for an added group (link#546)",5,0,FALSE,FALSE
+"test-lnk_wsg_downstream_check.R","the variants base checks in warn mode, adds one level over the focal groups, and binds after (link#546)",8,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve rejects non-lnk_config cfg",1,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve rejects non-list loaded",1,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve rejects malformed wsgs",4,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve rejects malformed expand",3,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve rejects missing/empty wsg_species_presence",2,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve rejects missing species columns",1,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve province mode returns species-positive WSGs sorted",1,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve strict mode preserves caller order when all WSGs are species-positive",1,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve strict mode messages on dropped species-less WSGs",2,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve strict mode upper-cases focal codes",1,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve closure mode returns the PARS+BULK closure DS-first",1,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve closure excludes upstream and sibling groups",2,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","lnk_wsg_resolve province mode returns the full bundle-species list",3,0,FALSE,FALSE
+"test-lnk_wsg_resolve.R","a group where only paused species are present stays modelable (#432)",2,0,FALSE,FALSE
+"test-pretest.R","every file in R/ matches a row of the map",1,0,FALSE,FALSE
+"test-pretest.R","a file mapped none is not reached from wsg_run_one.R's entry points",3,0,FALSE,FALSE
+"test-pretest.R","pretest_reach follows getFromNamespace calls",1,0,FALSE,FALSE
+"test-pretest.R","an unmapped file is reported, and {config} matches only the chain",5,0,FALSE,FALSE
+"test-pretest.R","the map refuses a bad repo, an empty why and a pattern that does not compile",4,0,FALSE,FALSE
+"test-pretest.R","each input takes its top groups among those with history, ties by code",4,0,FALSE,FALSE
+"test-pretest.R","any alone picks the fastest group; none alone picks nothing",4,0,FALSE,FALSE
+"test-pretest.R","the bound is k times history with a floor, and the statement bound follows it",6,0,FALSE,FALSE
+"test-pretest.R","verdicts: a failed exit, a missing row and a breach each fail the gate",4,0,FALSE,FALSE
+"test-pretest.R","the fresh pin is read from Remotes, once",2,0,FALSE,FALSE
+"test-pretest.R","changed files come from git, and a bad ref is an error, not an empty diff",6,0,FALSE,FALSE
+"test-pretest.R","the config chain follows extends",3,0,FALSE,FALSE
+"test-pretest.R","a bundle borrows history only from a config it extends, until its own builds cover it",10,0,FALSE,FALSE
+"test-pretest.R","a record is held to the schema's own builds when they stand, else what it borrowed",8,0,FALSE,FALSE
+"test-pretest.R","a history is complete only when it holds every group, and holds some",5,0,FALSE,FALSE
+"test-pretest.R","a borrowed history short of the groups the config models is refused",4,0,FALSE,FALSE
+"test-pretest.R","a history no range can cover is named before any range is read",4,0,FALSE,FALSE
+"test-pretest.R","every file under inst/extdata, DESCRIPTION and the run's data-raw scripts matches a row",1,0,FALSE,FALSE
+"test-pretest.R","the crossing override files map to crossings, the deleted misc file to none (#604, #611)",36,0,FALSE,FALSE
+"test-pretest.R","a borrowing bundle's bad own builds are named as its own, with the remedy",5,0,FALSE,FALSE
+"test-pretest.R","a gate record holds across commits that touch only none files",21,0,FALSE,FALSE
+"test-pretest.R","fresh's changed files include inst/extdata, and git warnings never become paths",9,0,FALSE,FALSE
+"test-pretest.R","the default --since is the earliest newest build, and dirty history refuses",3,0,FALSE,FALSE
+"test-pretest.R","changed link files leave out bundles outside the chain",1,0,FALSE,FALSE
+"test-pretest.R","pretest_check.R clears a run only on a passing record, and an override row is not one",3,0,TRUE,FALSE
+"test-pretest.R","history is read under the run's config only",2,0,FALSE,FALSE
+"test-pretest.R","pretest_none_reached names a none file the path reaches, and only that",2,0,FALSE,FALSE
+"test-pretest.R","the entries are read from the script, and a dropped entry is an error",2,0,FALSE,FALSE
+"test-pretest.R","no fresh file mapped none is reached at the fresh DESCRIPTION pins",2,0,FALSE,FALSE
+"test-pretest.R","namespace calls are read from the parsed body and formals, however deparse wraps them",1,0,FALSE,FALSE
+"test-pretest.R","a new gate script voids a record without anyone listing it",1,0,FALSE,FALSE
+"test-pretest.R","an ancestor's history is found through extends, nearest first, by most groups",5,0,FALSE,FALSE
+"test-pretest.R","minutes come from the newer of the log and the record, scaled to the gate host",9,0,FALSE,FALSE
+"test-pretest.R","the committed minutes record parses and refuses a malformed row",5,0,FALSE,FALSE
+"test-pretest.R","every query input is known, so a gate with no history picks on each",3,0,FALSE,FALSE
+"test-pretest.R","an every-input record holds while the bundle has no build here, and only then",4,0,FALSE,FALSE
+"test-pretest.R","the launch check asks an every-input history for an every-input record",1,0,TRUE,FALSE
+"test-recompute_readers.R","a held group outside the run that reads a rebuilt group is a reader",2,0,FALSE,FALSE
+"test-recompute_readers.R","a group the schema does not hold is never a reader",1,0,FALSE,FALSE
+"test-recompute_readers.R","the run's own groups, its SKIPs and its log-row groups are never readers",1,0,FALSE,FALSE
+"test-recompute_readers.R","only a rebuilt group makes a reader: a SKIP's readers are not readers",1,0,FALSE,FALSE
+"test-recompute_readers.R","only line-rule rows count",1,0,FALSE,FALSE
+"test-recompute_readers.R","one hop: a reader of a reader is not a reader",1,0,FALSE,FALSE
+"test-recompute_readers.R","a reader that holds no segment of the path, only a co-held row, is found",4,0,FALSE,FALSE
+"test-recompute_readers.R","a compatible reader is recomputed",2,0,FALSE,FALSE
+"test-recompute_readers.R","a reader of a run group that did not finish waits, whatever else holds",2,0,FALSE,FALSE
+"test-recompute_readers.R","each fact the rule tests refuses on its own",32,0,FALSE,FALSE
+"test-recompute_readers.R","a refusal of every reader refuses each, naming why",2,0,FALSE,FALSE
+"test-recompute_readers.R","a reader with no facts row is refused, not recomputed",2,0,FALSE,FALSE
+"test-recompute_readers.R","malformed input fails closed",4,0,FALSE,FALSE
+"test-recompute_readers.R","no readers gives an empty table with the columns",2,0,FALSE,FALSE
+"test-recompute_readers.R","the audit passes a reader the final set started after its run group landed",2,0,FALSE,FALSE
+"test-recompute_readers.R","the audit catches a reader started before its run group landed",2,0,FALSE,FALSE
+"test-schema_consolidate.R","log tables are split from persist tables, in discovery order",3,0,FALSE,FALSE
+"test-schema_consolidate.R","consolidate_history_sql replaces by primary key, never by group",2,0,FALSE,FALSE
+"test-schema_consolidate.R","consolidate_history_sql refuses an unshared key or a quoted path",2,0,FALSE,FALSE
+"test-schema_consolidate.R","the bucket DELETE reaches persist tables only",2,0,FALSE,FALSE
+"test-schema_consolidate.R","stage 2 loads a log table in one transaction, a persist table by COPY",4,0,FALSE,FALSE
+"test-schema_consolidate.R","a group whose destination log is newer refuses the source",2,0,FALSE,FALSE
+"test-schema_consolidate.R","the staged script keeps a group's earlier builds (live)",11,0,FALSE,FALSE
+"test-schema_consolidate.R","the copy check counts the bucket's rows only",1,0,FALSE,FALSE
+"test-schema_consolidate.R","the bucket count ignores another group's delete (live)",2,0,FALSE,FALSE
+"test-schema_consolidate.R","a destination missing link's persist tables refuses the source",2,0,FALSE,FALSE
+"test-schema_consolidate.R","a backup that fails stops, and one that works names its file (live)",3,0,FALSE,FALSE
+"test-schema_consolidate.R","a failed remote command fails even when ssh exits 0",4,0,FALSE,FALSE
+"test-schema_consolidate.R","a status the remote shell never printed is a failure",1,0,FALSE,FALSE
+"test-schema_consolidate.R","ssh's own failure wins over anything printed",1,0,FALSE,FALSE
+"test-schema_consolidate.R","a copy to a file keeps the data clean of the trailer",5,0,FALSE,FALSE
+"test-schema_consolidate.R","the remote command's own quotes survive the round trip",2,0,FALSE,FALSE
+"test-schema_consolidate.R","schema_consolidate reaches a source only through consolidate_remote",2,0,FALSE,FALSE
+"test-schema_consolidate.R","a load is counted from psql's COPY tag, never assumed",5,0,FALSE,FALSE
+"test-schema_consolidate.R","a persist table's load is checked against what was sent",2,0,FALSE,FALSE
+"test-schema_consolidate.R","consolidate takes link's tables only, never a schema's primitives",1,0,FALSE,FALSE
+"test-schema_consolidate.R","every table lnk_persist_init creates is one consolidate takes (live)",2,0,FALSE,FALSE
+"test-schema_consolidate.R","a source's lift_rule refuses a destination evidence table without it (#236)",6,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","bc2pg fails once, then loads: two calls, one backoff",5,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","bc2pg exits 0 with 0 rows, then loads: the row check retries it",3,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","first attempt loads: one call, no sleep",4,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","every attempt fails and the WFS fails: non-zero, naming the view and the attempts",4,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","every attempt exits 0 with 0 rows: the row check, not the exit status, fails it",2,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","bc2pg spent, the WFS loads: the fallback path is named",9,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","a table short of the WFS's count is a failed attempt",2,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","a short table stays short when the WFS re-count is unreadable",2,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","with no readable WFS count, any rows are whole",2,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","a bad attempts setting refuses rather than loading nothing",2,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","snapshot_bcfp.sh uses only the two-argument --config form",2,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","the library parses under macOS /bin/bash 3.2",2,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","cabd_load stages the API, then rebuilds the table in one transaction",15,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","cabd_load refuses a table that does not start ogc_fid, geom",2,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","cabd_load fails when ogr2ogr fails, before touching the table",2,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","cabd_load: a geom-last staging table becomes ogc_fid, geom, then the rest in order",5,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","cabd_load gives one table from no table, a geom-last one and its own",8,0,FALSE,FALSE
+"test-snapshot_bcfp_lib.R","cabd_load refuses, leaving the table, when a view depends on it",4,0,FALSE,FALSE
+"test-state_clean.R","--tables= drops each listed table on the local host only, and kills nothing",5,0,FALSE,FALSE
+"test-state_clean.R","--tables= refuses an empty value and an entry that is not schema.table",17,0,FALSE,FALSE
+"test-state_clean.R","--tables= refuses while a study_area_run.sh is live",3,0,FALSE,FALSE
+"test-state_clean.R","--tables= reaches another host only when it is named",3,0,FALSE,FALSE
+"test-state_clean.R","--tables= combines with --schemas=",3,0,FALSE,FALSE
+"test-state_clean.R","a failed drop fails the run, for --tables= and --schemas=",6,0,FALSE,FALSE
+"test-streams_parent_build.R","a pair built alike joins",1,0,FALSE,FALSE
+"test-streams_parent_build.R","each way a pair can differ refuses, naming why",17,0,FALSE,FALSE
+"test-streams_parent_build.R","the code between the two builds is judged as the gate judges it",7,0,FALSE,FALSE
+"test-streams_parent_build.R","on this clone, the provincial pair passes and a pair across a break change refuses",2,0,FALSE,FALSE
+"test-study_area_finish.R","coverage splits the run's groups by what this run built",7,0,FALSE,FALSE
+"test-study_area_finish.R","a done signal admits a group with rows and no closed log row",3,0,FALSE,FALSE
+"test-study_area_finish.R","a persist with no streams table is unknown, never 'nothing has rows'",2,0,FALSE,FALSE
+"test-study_area_finish.R","--recompute-only's expected set is every group with a log row for the run",2,0,FALSE,FALSE
+"test-study_area_finish.R","one missing group: the rest are recomputed and compared, and the run exits non-zero naming it",10,0,FALSE,FALSE
+"test-study_area_finish.R","a missing group in a kept host's bucket defers to kept_hosts.tsv, the rest are re-modelled",6,0,FALSE,FALSE
+"test-study_area_finish.R","--recompute-only lists the groups an earlier kept_hosts.tsv names apart",3,0,FALSE,FALSE
+"test-study_area_finish.R","a failed compare still reaches the report, which names the missing groups",4,0,FALSE,FALSE
+"test-study_area_finish.R","--recompute-only refuses a config the run was not built with",5,0,FALSE,FALSE
+"test-study_area_finish.R","a full run expects every bucket less SKIPs no host finished, with every host's signals",5,0,FALSE,FALSE
+"test-study_area_finish.R","no group with rows from this run: no recompute, no compare, and it says why",5,0,FALSE,FALSE
+"test-study_area_finish.R","accounting short but coverage complete says so, and names no group to re-run",4,0,FALSE,FALSE
+"test-study_area_finish.R","a complete run recomputes every group and exits 0",3,0,FALSE,FALSE
+"test-study_area_finish.R","a complete run writes its tail's phase rows and prints them before the end (link#375)",8,0,FALSE,FALSE
+"test-study_area_finish.R","no group with rows from this run: coverage failed, the rest skipped, report before the exit (link#375)",6,0,FALSE,FALSE
+"test-study_area_finish.R","the driver refuses --run-uid / --wsgs without --recompute-only, and dispatch flags with it",12,0,FALSE,FALSE
+"test-study_area_finish.R","run_wsgs_write records every host's bucket, then each host's SKIPs once accounted",10,0,FALSE,FALSE
+"test-study_area_finish.R","run_expected_from_file reads the run's groups less SKIPs, and refuses another run's file",10,0,FALSE,FALSE
+"test-study_area_finish.R","--recompute-only names a group that failed on a cloud host, from the run's run_wsgs.tsv",6,0,FALSE,FALSE
+"test-study_area_finish.R","--recompute-only falls back to the log for a run with no run_wsgs.tsv, and --wsgs= wins",11,0,FALSE,FALSE
+"test-study_area_finish.R","consolidate_outcomes names a refused source and keeps its groups out of the signals",9,0,FALSE,FALSE
+"test-study_area_finish.R","consolidate_outcomes refuses a record that does not account for every source",3,0,FALSE,FALSE
+"test-study_area_finish.R","a refused source's groups are not recomputed; the others are, and the run exits non-zero",6,0,FALSE,FALSE
+"test-study_area_finish.R","the driver records the run's groups before any spend and hands run_finish the excluded set",15,0,FALSE,FALSE
+"test-study_area_finish.R","consolidate_state_write records in_flight before, then ok or the failed stage",5,0,FALSE,FALSE
+"test-study_area_finish.R","--recompute-only keeps every group not consolidated ok out until --wsgs= names them",12,0,FALSE,FALSE
+"test-study_area_finish.R","a failed host's finished group outside its bucket is still classed not_consolidated",2,0,FALSE,FALSE
+"test-study_area_finish.R","a kept host's group finished outside its bucket is settled there, not re-modelled",3,0,FALSE,FALSE
+"test-study_area_finish.R","run_coverage classes an excluded group even when the expected set lacks it",4,0,FALSE,FALSE
+"test-study_area_finish.R","run_timeouts names the missing groups whose statement hit the bound, from every host's log",8,0,FALSE,FALSE
+"test-study_area_finish.R","the report names a missing group that timed out, and its statement",4,0,FALSE,FALSE
+"test-study_area_finish.R","the driver bounds a statement on both modelling legs and refuses a bad bound",27,0,FALSE,FALSE
+"test-study_area_finish.R","the TIMEOUT line wsg_run_one.R writes is the one run_timeouts reads",3,0,FALSE,FALSE
+"test-study_area_finish.R","the printed re-model carries the bound the run's groups reported",7,0,FALSE,FALSE
+"test-study_area_finish.R","run_stalls splits every host's log into one file per group, the header once",8,0,FALSE,FALSE
+"test-study_area_finish.R","the report names each stall file, and the INCOMPLETE block puts it beside the statement",5,0,FALSE,FALSE
+"test-study_area_finish.R","the driver passes the stall threshold on both legs and refuses a bad one",29,0,FALSE,FALSE
+"test-study_area_finish.R","wsg_run_one.R names the stall file on the line after its TIMEOUT line",5,0,FALSE,FALSE
+"test-study_area_finish.R","the summary prints the host-speed calibration command after a modelled run (#259)",8,0,FALSE,FALSE
+"test-study_area_finish.R","the summary does not offer calibration after a run that added line-rule groups (link#546)",4,0,FALSE,FALSE
+"test-study_area_finish.R","the summary prints the export commands after a modelled run (#465)",22,0,FALSE,FALSE
+"test-study_area_finish.R","run_finish_report prints the calibration hint before the INCOMPLETE branch",4,0,FALSE,FALSE
+"test-study_area_finish.R","a reader the check clears is recomputed, judged, and never compared",10,0,FALSE,FALSE
+"test-study_area_finish.R","no outside reader: recompute, judge and compare are the run's groups, and nothing is named",7,0,FALSE,FALSE
+"test-study_area_finish.R","a check that writes nothing names the map's candidates unchecked, recomputes none",6,0,FALSE,FALSE
+"test-study_area_finish.R","a malformed readers table is unchecked, never taken as no readers",2,0,FALSE,FALSE
+"test-study_area_finish.R","no dependency map: every outside group is said to be unchecked",4,0,FALSE,FALSE
+"test-study_area_finish.R","a recomputed reader that lifted gated segments is named with the re-model",3,0,FALSE,FALSE
+"test-study_area_finish.R","every recomputing mode computes the map, and only the early one waits before dispatch",7,0,FALSE,FALSE
+"test-study_area_finish.R","a failed recompute's summary prints each failed group's failure line",4,0,FALSE,FALSE
+"test-study_area_finish.R","recompute_one hands the recompute the added groups and the run's groups, with defaults",2,0,FALSE,FALSE
+"test-study_area_finish.R","an added group is recomputed but left out of the compare",4,0,FALSE,FALSE
+"test-study_area_finish.R","--recompute-only knows every group of the run, for an added group's check, in either form",3,0,FALSE,FALSE
+"test-study_area_finish.R","the summary names the groups recomputed unchecked by what each recompute recorded",4,0,FALSE,FALSE
+"test-study_area_hosts.R","a host whose every done marker is mid-line is complete",3,0,FALSE,FALSE
+"test-study_area_hosts.R","the mid-line fixture defeats the old anchored match",2,0,FALSE,FALSE
+"test-study_area_hosts.R","a mid-line SKIP is accounted for and kept out of the bucket",2,0,FALSE,FALSE
+"test-study_area_hosts.R","a group not finished in the database is reported missing",3,0,FALSE,FALSE
+"test-study_area_hosts.R","a database that does not answer is unknown, never complete",6,0,FALSE,FALSE
+"test-study_area_hosts.R","a persist with no log table yet has finished nothing, knowably",1,0,FALSE,FALSE
+"test-study_area_hosts.R","a host with streams rows left after consolidate is not burned",12,0,FALSE,FALSE
+"test-study_area_hosts.R","the release probe asks about every group the host ran or finished",3,0,FALSE,FALSE
+"test-study_area_hosts.R","a lost run_uid still consolidates and holds by the log",3,0,FALSE,FALSE
+"test-study_area_hosts.R","a dispatch session that exited non-zero keeps the host",5,0,FALSE,FALSE
+"test-study_area_hosts.R","a missing streams table after consolidate is unknown, not empty",3,0,FALSE,FALSE
+"test-study_area_hosts.R","a missing log table is a host that has closed nothing",1,0,FALSE,FALSE
+"test-study_area_hosts.R","--keep-cyphers does not hide a host held for cause",4,0,FALSE,FALSE
+"test-study_area_hosts.R","an unknown finished set is left out of consolidate and keeps the host",4,0,FALSE,FALSE
+"test-study_area_hosts.R","a database that stops answering after consolidate keeps the host",2,0,FALSE,FALSE
+"test-study_area_hosts.R","the probe goes through docker exec on the host and asks for this run",3,0,FALSE,FALSE
+"test-study_area_hosts.R","a burn that does not complete is retried and listed as kept",3,0,FALSE,FALSE
+"test-study_area_hosts.R","an abort after dispatch keeps every held host",4,0,FALSE,FALSE
+"test-study_area_hosts.R","an abort before dispatch burns every host, as before",3,0,FALSE,FALSE
+"test-study_area_hosts.R","--keep-cyphers keeps every host and records it",2,0,FALSE,FALSE
+"test-study_area_hosts.R","a burned droplet doctl still lists fails the burn check",2,0,FALSE,FALSE
+"test-study_area_hosts.R","droplet names follow the tofu workspace slug",1,0,FALSE,FALSE
+"test-study_area_hosts.R","pre-flight fails on a cypher already up in this run's workspaces",6,0,FALSE,FALSE
+"test-study_area_hosts.R","a failed group's partial rows neither hold the host nor get recovered",4,0,FALSE,FALSE
+"test-study_area_hosts.R","mapping-code rows mark a group finished when run_uid and log both fail",3,0,FALSE,FALSE
+"test-study_area_hosts.R","an aborted run's report says its groups may still be building",7,0,FALSE,FALSE
+"test-study_area_hosts.R","a settled host's report names partial groups, and the recompute that ran",5,0,FALSE,FALSE
+"test-study_area_hosts.R","a kept host's recovery sends a line-rule group to --recompute-only (link#546)",2,0,FALSE,FALSE
+"test-study_area_hosts.R","mapping-code rows from the image do not count as finished",4,0,FALSE,FALSE
+"test-study_area_hosts.R","with no baseline, mapping-code rows are not a finish signal",2,0,FALSE,FALSE
+"test-study_area_hosts.R","a missing mapping-code table is unknown, not partial",2,0,FALSE,FALSE
+"test-study_area_hosts.R","with no baseline, mapping-code rows hold the host but are not recovered",5,0,FALSE,FALSE
+"test-study_area_hosts.R","a driver killed while waiting on a host sees that host unsettled",3,0,FALSE,FALSE
+"test-study_area_hosts.R","host_wait records the session's own status",1,0,FALSE,FALSE
+"test-study_area_hosts.R","a report from the trap reads this run's finish signals itself",2,0,FALSE,FALSE
+"test-study_area_hosts.R","the baseline counts an image's mapping-code rows too",1,0,FALSE,FALSE
+"test-study_area_hosts.R","a driver killed during one host's consolidate sees that host unsettled, the other settled",3,0,FALSE,FALSE
+"test-study_area_hosts.R","an unknown group's reason names the rule that made it unknown",2,0,FALSE,FALSE
+"test-study_area_hosts.R","a host whose consolidate failed keeps it, and says so, while its groups are left there",4,0,FALSE,FALSE
+"test-study_area_hosts.R","a held worker is reported kept on a run with no cyphers",9,0,FALSE,FALSE
+"test-study_area_hosts.R","a released worker is neither burned nor listed as kept",4,0,FALSE,FALSE
+"test-study_area_hosts.R","the trap before dispatch burns the cyphers and leaves a worker alone",2,0,FALSE,FALSE
+"test-study_area_hosts.R","beside cyphers, only the cyphers are burned and a held worker is kept",3,0,FALSE,FALSE
+"test-study_area_hosts.R","a released worker's partial groups are dropped from its persist tables only",7,0,FALSE,FALSE
+"test-study_area_hosts.R","partial groups are not dropped where the worker's rows predate the run",6,0,FALSE,FALSE
+"test-study_area_hosts.R","a drop the worker did not finish says it fails closed",2,0,FALSE,FALSE
+"test-study_area_hosts.R","a cloud host's partial groups are never dropped (it is burned)",2,0,FALSE,FALSE
+"test-study_area_hosts.R","the partial drop's SQL deletes persist rows and keeps log rows (live)",8,0,FALSE,FALSE
+"test-study_area_hosts.R","the partial drop and consolidate name the same persist tables",2,0,FALSE,FALSE
+"test-study_area_hosts.R","a database's identity is read only from one framed answer",5,0,FALSE,FALSE
+"test-study_area_legs.R","a host that ends early is consolidated and burned while a longer leg still models",12,0,FALSE,FALSE
+"test-study_area_legs.R","legs that end during another host's copy are each consolidated once",3,0,FALSE,FALSE
+"test-study_area_legs.R","a cypher whose bucket overlaps the dispatcher's waits for the dispatcher leg",3,0,FALSE,FALSE
+"test-study_area_legs.R","a refused source is kept and listed with its burn command; the other host is burned",8,0,FALSE,FALSE
+"test-study_area_legs.R","a consolidate with no outcome keeps its host and its groups in_flight, and the run goes on",12,0,FALSE,FALSE
+"test-study_area_legs.R","a burn mid-run lists no host that is still modelling",4,0,FALSE,FALSE
+"test-study_area_legs.R","a driver killed during one host's copy sees that host unsettled",4,0,FALSE,FALSE
+"test-study_area_legs.R","a leg pid wait cannot report ends that leg, not the driver",3,0,FALSE,FALSE
+"test-study_area_legs.R","a host deferred behind the dispatcher is not reported kept mid-run",3,0,FALSE,FALSE
+"test-study_area_legs.R","a host whose database did not answer is not consolidated and is kept",4,0,FALSE,FALSE
+"test-study_area_legs.R","the consolidate program is what consolidate_outcomes reads",5,0,FALSE,FALSE
+"test-study_area_legs.R","a state record with link#358's four-column header is still read",1,0,FALSE,FALSE
+"test-study_area_legs.R","a dispatcher-only run waits for its one leg and consolidates nothing",3,0,FALSE,FALSE
+"test-study_area_legs.R","the dispatcher's accounting does not claim the groups copied in from a cypher",3,0,FALSE,FALSE
+"test-study_area_legs.R","a worker's leg is consolidated and released, never burned",8,0,FALSE,FALSE
+"test-study_area_lines.R","a run the check passes goes on, and the check is asked of the whole list",3,0,FALSE,FALSE
+"test-study_area_lines.R","missing groups refuse before spend, naming them and the override",4,0,FALSE,FALSE
+"test-study_area_lines.R","a written reason lets a partial run through, with the groups still named",4,0,FALSE,FALSE
+"test-study_area_lines.R","a blank reason is no reason",1,0,FALSE,FALSE
+"test-study_area_lines.R","a check that fails for another reason refuses even with a reason given",3,0,FALSE,FALSE
+"test-study_area_lines.R","lines_check hands the check the groups the line rule added",2,0,FALSE,FALSE
+"test-study_area_lines.R","line_added asks study_area_wsgs.R for each host's closure, on the run's schema",3,0,FALSE,FALSE
+"test-study_area_lines.R","line_added refuses when the lookup fails",3,0,FALSE,FALSE
+"test-study_area_lines.R","line_added_write records each added group under its host, and line_added_from_file reads it back",5,0,FALSE,FALSE
+"test-study_area_lines.R","line_added_from_file refuses another run's file, a bad header or a bad code",5,0,FALSE,FALSE
+"test-study_area_lines.R","the driver adds the line-rule groups in closure mode only, before the decisions and the check (link#546)",18,0,FALSE,FALSE
+"test-study_area_packing.R","pack() reproduces the 2026-10-23 group-atom loads on that run's weights",4,0,FALSE,FALSE
+"test-study_area_packing.R","pack() sends work to the host that finishes it earliest",2,0,FALSE,FALSE
+"test-study_area_packing.R","host_class() pools every cloud host and keeps other names",1,0,FALSE,FALSE
+"test-study_area_packing.R","host names refuse an ssh target, an address or a domain",7,0,FALSE,FALSE
+"test-study_area_packing.R","speeds: --host-speeds, then the learned state, then equal",8,0,FALSE,FALSE
+"test-study_area_packing.R","a host the state does not hold takes the median and says so",2,0,FALSE,FALSE
+"test-study_area_packing.R","the state file is read whole or refused",6,0,FALSE,FALSE
+"test-study_area_packing.R","measured minutes are normalized by the class that measured them",3,0,FALSE,FALSE
+"test-study_area_packing.R","calibration damps the observation, 0.7 old + 0.3 observed",5,0,FALSE,FALSE
+"test-study_area_packing.R","a drift common to every leg moves no factor",2,0,FALSE,FALSE
+"test-study_area_packing.R","a pooled class reads its legs summed, not averaged",1,0,FALSE,FALSE
+"test-study_area_packing.R","calibration clamps a run's move to at most 2 x old",4,0,FALSE,FALSE
+"test-study_area_packing.R","a skipped leg keeps its factor and records why",5,0,FALSE,FALSE
+"test-study_area_packing.R","calibration refuses what it cannot read",4,0,FALSE,FALSE
+"test-study_area_packing.R","whole-leg calibration converges on the true speed ratio",1,0,FALSE,FALSE
+"test-study_area_packing.R","per-group means do not converge (#163's feedback loop)",1,0,FALSE,FALSE
+"test-study_area_packing.R","an update is damped toward the stored factor, not the speed the run was packed at",6,0,FALSE,FALSE
+"test-study_area_packing.R","a driver role key is never learned, and still counts toward the run's ratio",5,0,FALSE,FALSE
+"test-study_area_packing.R","host_class() drops a domain, so a logged node name meets its alias",1,0,FALSE,FALSE
+"test-study_area_packing.R","the speed a run was packed at decides routing, never what is learned",2,0,FALSE,FALSE
+"test-study_area_packing.R","plan weights are re-normalized at a given state; unmeasured groups keep theirs",2,0,FALSE,FALSE
+"test-study_area_phases.R","a phase's row carries its start, end, minutes, groups and status",5,0,FALSE,FALSE
+"test-study_area_phases.R","the header is written once, and a new init on the file keeps its rows",4,0,FALSE,FALSE
+"test-study_area_phases.R","a skipped phase has blank times and no minutes",2,0,FALSE,FALSE
+"test-study_area_phases.R","a start given to phase_begin is the row's start",2,0,FALSE,FALSE
+"test-study_area_phases.R","subshells that end in parallel each write a whole row",6,0,FALSE,FALSE
+"test-study_area_phases.R","phases_close_open closes every open phase as failed, and only those",4,0,FALSE,FALSE
+"test-study_area_phases.R","an end with no begin keeps its end and claims no start",3,0,FALSE,FALSE
+"test-study_area_phases.R","the report gives the critical path from first start to last end",3,0,FALSE,FALSE
+"test-study_area_phases.R","the report gives the consolidate tail past the last model leg (link#369)",1,0,FALSE,FALSE
+"test-study_area_phases.R","a report with nothing timed prints no critical path",2,0,FALSE,FALSE
+"test-study_area_phases.R","with no file every function is a no-op that succeeds",3,0,FALSE,FALSE
+"test-study_area_phases.R","a row that cannot be written warns and does not stop the run",3,0,FALSE,FALSE
+"test-study_area_phases.R","closing open phases leaves alone one a subshell already wrote",3,0,FALSE,FALSE
+"test-study_area_phases.R","a date that fails costs the row its times, never the run",6,0,FALSE,FALSE
+"test-study_area_phases.R","phases_report marks itself printed, so the EXIT trap does not print it twice",1,0,FALSE,FALSE
+"test-study_area_phases.R","each model and prep leg re-raises its own exit status after writing its row",14,0,FALSE,FALSE
+"test-study_area_recompute.R","a dispatcher group lands when its newest log row is this run's and closed",2,0,FALSE,FALSE
+"test-study_area_recompute.R","a remote group lands only when its host's consolidate row is ok",2,0,FALSE,FALSE
+"test-study_area_recompute.R","no consolidate state file yet means no remote group has landed",2,0,FALSE,FALSE
+"test-study_area_recompute.R","a group on two hosts lands only when both have landed it",2,0,FALSE,FALSE
+"test-study_area_recompute.R","a SKIP lands without a log row",1,0,FALSE,FALSE
+"test-study_area_recompute.R","landing fails closed on an unknown answer",7,0,FALSE,FALSE
+"test-study_area_recompute.R","a group is ready only when every dependency in the run has landed",3,0,FALSE,FALSE
+"test-study_area_recompute.R","only the line rule's rows count",1,0,FALSE,FALSE
+"test-study_area_recompute.R","a SKIP is never launched and never holds a dependant",1,0,FALSE,FALSE
+"test-study_area_recompute.R","readiness fails closed on a bad dependency file",5,0,FALSE,FALSE
+"test-study_area_recompute.R","the scheduler starts ready groups early, then the final set, then returns 0",7,0,FALSE,FALSE
+"test-study_area_recompute.R","the scheduler starts a group once its dependency's host is consolidated",4,0,FALSE,FALSE
+"test-study_area_recompute.R","the scheduler never runs more jobs than slots",3,0,FALSE,FALSE
+"test-study_area_recompute.R","a stop file ends the scheduler without starting anything new",2,0,FALSE,FALSE
+"test-study_area_recompute.R","the scheduler ends when the driver that started it is gone",1,0,FALSE,FALSE
+"test-study_area_recompute.R","a poll that fails starts nothing",1,0,FALSE,FALSE
+"test-study_area_recompute.R","the final set starts a group whose dependency never landed",4,0,FALSE,FALSE
+"test-study_area_recompute.R","the driver prepares, starts, stops and finishes the early recompute in order",25,0,FALSE,FALSE
+"test-study_area_recompute.R","the final set is acted on at once, not at the next poll",3,0,FALSE,FALSE
+"test-study_area_recompute.R","a launch the scheduler cannot record stops it",2,0,FALSE,FALSE
+"test-study_area_recompute.R","an ordering that prints nothing still drains the final set",3,0,FALSE,FALSE
+"test-study_area_remote.R","a remote command's failure is read from what it printed",3,0,FALSE,FALSE
+"test-study_area_remote.R","a status the remote shell never printed is a failure",1,0,FALSE,FALSE
+"test-study_area_remote.R","ssh's own failure wins over anything printed",1,0,FALSE,FALSE
+"test-study_area_remote.R","output without a final newline keeps the row and still reads the status",2,0,FALSE,FALSE
+"test-study_area_remote.R","a run of the remote command goes through ssh in batch mode",2,0,FALSE,FALSE
+"test-study_area_remote.R","a leg that reached the end of its loop says so, and only then",4,0,FALSE,FALSE
+"test-study_area_remote.R","the leg command prints its end marker only after the loop, and not after a failed cd",4,0,FALSE,FALSE
+"test-study_area_remote.R","the leg command exports the run's identity and bound",13,0,FALSE,FALSE
+"test-study_area_remote.R","a worker runs from the driver's own clone, by load_all",5,0,FALSE,FALSE
+"test-study_area_remote.R","a worker's leg runs no group once its clone's HEAD has moved",4,0,FALSE,FALSE
+"test-study_area_remote.R","the stall hook crosses ssh only as one group code",6,0,FALSE,FALSE
+"test-study_area_remote.R","worker prep's environment carries the run, and refuses an origin it cannot quote",4,0,FALSE,FALSE
+"test-study_area_remote.R","a worker's target is redacted whole and literally",1,0,FALSE,FALSE
+"test-study_area_remote.R","what ssh writes for a target is redacted too: its host part and its HostName",1,0,FALSE,FALSE
+"test-study_area_remote.R","the driver refuses a worker target it cannot pass safely",18,0,FALSE,FALSE
+"test-study_area_remote.R","the driver counts one --focal per worker, and refuses workers when finishing a run",4,0,FALSE,FALSE
+"test-study_area_remote.R","the driver refuses a stall hook that is not one group code",4,0,FALSE,FALSE
+"test-study_area_remote.R","the driver refuses a branch name a remote command could not carry",2,0,FALSE,FALSE
+"test-study_area_remote.R","the stall sampler's threshold crosses ssh, empty when the driver sets none",2,0,FALSE,FALSE
+"test-study_area_remote.R","worker prep checks every variable a worker's leg exports",2,0,FALSE,FALSE
+"test-study_area_remote.R","how a worker names itself is redacted beside its target",1,0,FALSE,FALSE
+"test-study_area_remote.R","what the driver prints about a worker is redacted too",1,0,FALSE,FALSE
+"test-thresholds_knowledge_fill.R","a fitted size or gradient row lands in its column",5,0,FALSE,FALSE
+"test-thresholds_knowledge_fill.R","a near-river pair is measured by discharge and drops the width",8,0,FALSE,FALSE
+"test-thresholds_knowledge_fill.R","an exception with no value in a fitted rule clears the stage's pair",10,0,FALSE,FALSE
+"test-thresholds_knowledge_fill.R","rows that are not fitted leave default's value",4,0,FALSE,FALSE
+"test-thresholds_knowledge_fill.R","a kept cell keeps default's value, and a stale keep refuses",4,0,FALSE,FALSE
+"test-thresholds_knowledge_fill.R","an unknown link_parameter, config or status refuses",6,0,FALSE,FALSE
+"test-thresholds_knowledge_fill.R","a table whose md5 is not the pinned one refuses",2,0,FALSE,FALSE
+"test-thresholds_knowledge_fill.R","only the filled cells differ from default's file",2,0,FALSE,FALSE
+"test-update_hosts.R","fresh is resolved at its Remotes: tag, link at main",7,0,FALSE,FALSE
+"test-update_hosts.R","with no fresh pin it refuses rather than fall back to main",2,0,FALSE,FALSE
+"test-update_hosts.R","the host it runs on is installed locally, others over ssh, cypher by tarball",4,0,FALSE,FALSE
+"test-update_hosts.R","a pak install names the tag and checks RemoteSha before unpinning",4,0,FALSE,FALSE
+"test-update_hosts.R","update_hosts.sh parses under macOS /bin/bash 3.2",1,0,FALSE,FALSE
+"test-update_hosts.R","link installs without its dependencies, and fresh is re-checked after it",3,0,FALSE,FALSE
+"test-update_hosts.R","an ssh that exits 0 without the completion marker fails the run",2,0,FALSE,FALSE
+"test-utils.R","parse_table splits schema.table",2,0,FALSE,FALSE
+"test-utils.R","parse_table defaults to public schema",2,0,FALSE,FALSE
+"test-utils.R","parse_table errors on triple-dotted name",1,0,FALSE,FALSE
+"test-utils.R","parse_table errors on empty string",1,0,FALSE,FALSE
+"test-utils.R","validate_identifier accepts clean names",3,0,FALSE,FALSE
+"test-utils.R","validate_identifier rejects SQL injection attempts",6,0,FALSE,FALSE
+"test-utils.R","validate_identifier rejects non-string input",4,0,FALSE,FALSE
+"test-utils.R","build_where handles NULL and empty filters",2,0,FALSE,FALSE
+"test-utils.R","build_where builds single character filter",3,0,FALSE,FALSE
+"test-utils.R","build_where builds numeric filter",3,0,FALSE,FALSE
+"test-utils.R","build_where builds logical filter",3,0,FALSE,FALSE
+"test-utils.R","build_where combines multiple filters with AND",4,0,FALSE,FALSE
+"test-utils.R","build_where rejects NaN and Inf",2,0,FALSE,FALSE
+"test-utils.R","build_where errors on unsupported type",1,0,FALSE,FALSE
+"test-utils.R","build_where rejects injection in column names",1,0,FALSE,FALSE
+"test-utils.R",".lnk_wsg_persisted rejects non-DBI conn",1,0,FALSE,FALSE
+"test-utils.R",".lnk_wsg_persisted rejects non-lnk_config cfg",1,0,FALSE,FALSE
+"test-utils.R",".lnk_wsg_persisted rejects invalid aoi",2,0,FALSE,FALSE
+"test-utils.R",".lnk_wsg_persisted returns FALSE when streams table is absent",1,0,FALSE,FALSE
+"test-utils.R",".lnk_wsg_persisted returns TRUE when WSG has rows",1,0,FALSE,FALSE
+"test-utils.R",".lnk_wsg_persisted returns FALSE when table exists but WSG has no rows",1,0,FALSE,FALSE
+"test-worker_prep.R","a first prep clones, and every prep resets the clone to the run's branch",5,0,FALSE,FALSE
+"test-worker_prep.R","a directory that is not the driver's clone is refused, untouched",6,0,FALSE,FALSE
+"test-worker_prep.R","a host's insteadOf rules and the ssh form of the origin do not make the clone a stranger",5,0,FALSE,FALSE
+"test-worker_prep.R","the fresh install refuses a FRESH_GIT_SHA pin, and an unknown stage is refused",8,0,FALSE,FALSE
+"test-worker_prep.R","the script parses under macOS's bash 3.2, as a worker runs it",1,0,FALSE,FALSE
+"test-yaml_locale.R","every bundled config loads the same under LC_CTYPE=C",28,0,FALSE,FALSE
+"test-yaml_locale.R","tokens resolve the same from a config read under LC_CTYPE=C",16,0,FALSE,FALSE
+"test-yaml_locale.R",".lnk_yaml_read() reads non-ASCII the same under LC_CTYPE=C",3,0,FALSE,FALSE
+"test-yaml_locale.R",".lnk_yaml_read() names the file in a parse error",1,0,FALSE,FALSE
+"test-yaml_locale.R","R/ reads YAML only through .lnk_yaml_read()",2,0,FALSE,FALSE
+"test-yaml_locale.R","the R/ scan sees every way of naming a banned reader",2,0,FALSE,FALSE

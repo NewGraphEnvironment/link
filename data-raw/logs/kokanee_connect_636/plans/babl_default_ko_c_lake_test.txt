@@ -1,0 +1,40 @@
+Subquery Scan on cg  (cost=41646.77..151311.27 rows=150 width=4) (actual time=59.264..6089.113 rows=32 loops=1)
+  Filter: (EXISTS(SubPlan 1) OR EXISTS(SubPlan 2))
+  Rows Removed by Filter: 608
+  Buffers: shared hit=25821, local hit=200
+  ->  HashAggregate  (cost=41646.77..41773.77 rows=200 width=36) (actual time=12.728..14.569 rows=640 loops=1)
+        Group Key: c.cluster_id
+        Batches: 1  Memory Usage: 4153kB
+        Buffers: local hit=200
+        ->  Merge Join  (cost=2371.16..6515.55 rows=275539 width=36) (actual time=11.802..12.073 rows=1323 loops=1)
+              Merge Cond: (c.id_segment = su.id_segment)
+              Buffers: local hit=200
+              ->  Sort  (cost=158.51..164.16 rows=2260 width=8) (actual time=11.564..11.598 rows=1323 loops=1)
+                    Sort Key: c.id_segment
+                    Sort Method: quicksort  Memory: 80kB
+                    Buffers: local hit=8
+                    ->  Seq Scan on kc_cl c  (cost=0.00..32.60 rows=2260 width=8) (actual time=11.440..11.502 rows=1323 loops=1)
+                          Buffers: local hit=8
+              ->  Sort  (cost=2212.66..2273.62 rows=24384 width=36) (actual time=0.227..0.270 rows=1323 loops=1)
+                    Sort Key: su.id_segment
+                    Sort Method: quicksort  Memory: 1103kB
+                    Buffers: local hit=192
+                    ->  Seq Scan on kc_su su  (cost=0.00..435.84 rows=24384 width=36) (actual time=0.011..0.107 rows=1323 loops=1)
+                          Buffers: local hit=192
+  SubPlan 1
+    ->  Index Scan using fwa_lakes_geom_idx on fwa_lakes_poly lp  (cost=0.41..532.69 rows=1 width=0) (actual time=9.485..9.485 rows=0 loops=640)
+          Index Cond: (geom && st_expand(cg.geom, '2'::double precision))
+          Filter: ((area_ha >= '200'::double precision) AND st_dwithin(cg.geom, geom, '2'::double precision))
+          Rows Removed by Filter: 1
+          Buffers: shared hit=24690
+  SubPlan 2
+    ->  Index Scan using fwa_mmdwbdy_geom_idx on fwa_manmade_waterbodies_poly lp_1  (cost=0.27..14.99 rows=1 width=0) (actual time=0.004..0.004 rows=0 loops=608)
+          Index Cond: (geom && st_expand(cg.geom, '2'::double precision))
+          Filter: ((area_ha >= '200'::double precision) AND st_dwithin(cg.geom, geom, '2'::double precision))
+          Buffers: shared hit=1131
+Planning Time: 0.144 ms
+JIT:
+  Functions: 31
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.675 ms (Deform 0.415 ms), Inlining 0.000 ms, Optimization 0.580 ms, Emission 10.880 ms, Total 12.134 ms
+Execution Time: 6090.568 ms

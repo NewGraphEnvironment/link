@@ -2492,6 +2492,17 @@ next dispatch.**
 - **Connectivity reads no size model.** `fresh::frs_habitat_connect()` takes no
   `params_method`; its one width test (`.frs_connected_waterbody`,
   `spawn_connected_cw_min`) is 0 for SK/KO in every bundle, so it is inert.
+- **The lake-adjacent spawning step (#644).** Where a species' rules leave
+  `lake_adjacent` TRUE (KO under `default`, which sets no key for it; SK under
+  `bcfishpass`; `default`'s SK sets `lake_adjacent: false`), `.frs_connected_waterbody()`
+  keeps spawning upstream of rearing only in clusters (segments chained through gaps of
+  1 m or less) lying within 2 m of a lake or reservoir of 200 ha or more. It is one
+  statement, and at fresh v0.60.1 PostgreSQL estimated its upstream set at one row and
+  re-ran the inlined cluster aggregate and lake test once per row: 21 to 146 min in KOTL, SHUL and
+  BABL, where its parts take seconds, and 13 groups lost at the 60 min bound on
+  2026-12-16. NewGraphEnvironment/fresh#382 (PR fresh#383, fresh v0.61.3) computes that CTE once (`AS MATERIALIZED`),
+  with the same segments. The pre-run gate picks groups for a change to the step by
+  `lake_vertices` (§8d). Evidence: `data-raw/logs/kokanee_connect_636/`.
 - **Known spawning as a rearing trigger (#132).** `lnk_pipeline_connect()` calls the exported
   `fresh::frs_habitat_connect()` (fresh 0.59.0; it called the internal `.frs_run_connectivity`
   before, which is now a wrapper of it). A bundle that sets `pipeline: known_spawning_connect:`
@@ -2864,7 +2875,10 @@ guard (`.lnk_fresh_internal_callsites()`) finds every `getFromNamespace()` call 
 in link's namespace and requires the set to equal the pinned list; it refuses a call
 whose `x` or `ns` is not a literal, and does not see `get(…, envir = asNamespace("fresh"))`
 or `asNamespace("fresh")$x`. fresh's contract test of the same internals is
-NewGraphEnvironment/fresh#329. The pin is fresh v0.60.1 since the link release that closed #584:
+NewGraphEnvironment/fresh#329. The pin is fresh v0.61.3 since the link release that closed #644:
+its `.frs_connected_waterbody()` computes the lake-adjacent spawning test's valid clusters once
+(NewGraphEnvironment/fresh#382), and fresh's `R/` beyond that differs from v0.60.1 by one roxygen
+comment, with the internals' formals unchanged. It was v0.60.1 from the link release that closed #584:
 fresh 0.59.0 added the overlay's `range_mode` and the exported `frs_habitat_connect(known =)`,
 which `habitat_range_mode` and `known_spawning_connect` reach, and 0.60.0 gave the tables
 fresh writes a unique key (`linear_feature_id, id_segment, species_code` on
@@ -2873,7 +2887,7 @@ near-river table, which holds no `species_code`),
 refusing a table that already holds a duplicate and a write over ground already held.
 link writes each table once per build into a table emptied first (`overwrite` TRUE, and
 the near-river table dropped before classify), its own persist tables already carry a
-stricter key per group, and builds at main on 0.58.0 and at the pin with no bundle key set
+stricter key per group, and builds at main on 0.58.0 and at v0.60.1 with no bundle key set
 are identical row for row (`data-raw/logs/known_habitat_573/`). It was v0.58.0 from the
 link release that closed #564:
 `frs_aggregate()` places each point on one segment itself (fresh 0.57.2), so
@@ -2922,7 +2936,10 @@ bash data-raw/pretest_run.sh --config=default --schema=fresh_default
   (segments at 15 % or more), `observations`, `obs_upstream` (raw bcfishobs records
   upstream of the group's outlet, every group's: a ranking proxy for what the access walk reads
   since #401, which keeps each by its group's presence), `crossings`
-  (PSCIS), `dams` (CABD). Three special values: `any` (every pick runs it; alone, the fastest
+  (PSCIS), `dams` (CABD), `lake_vertices` (vertices of the lake and reservoir polygons
+  of 200 ha or more coded to the group, which fresh's connected-waterbody spawning step
+  tests clusters against; on `default`'s history it picks UNRS and CLRH, two of the
+  groups a provincial `default` run lost to that step on 2026-12-16, #644). Three special values: `any` (every pick runs it; alone, the fastest
   group is picked), `none` (off the modelling path), `unexercised` (on the
   run's path but not the gate's: the recompute, the consolidate, the habitat
   gate). **A changed file the map does not name refuses the gate (exit 2):**

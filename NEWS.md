@@ -9,6 +9,16 @@
   - Mechanics: RUNBOOK §2a and §6d.
 - **A re-model without mapping codes clears the group's old ones.** `lnk_pipeline_run(mapping_code = FALSE)` left an earlier build's rows in `streams_mapping_code`, keyed to segments that no longer exist, and the export would have read them as this build's. A group re-modelled that way by an earlier link keeps them until it is modelled or recomputed again.
 
+# link 0.113.0
+
+- **The pre-run gate reads a new input, `lake_vertices`** (vertices of the lakes and reservoirs of 200 ha or more in each group, `data-raw/pretest/lake_vertices.sql`), mapped to fresh's `R/frs_habitat.R`, link's connect phase and the habitat rules ([#636](https://github.com/NewGraphEnvironment/link/issues/636), [#616](https://github.com/NewGraphEnvironment/link/issues/616); backlog move 45, [#644](https://github.com/NewGraphEnvironment/link/issues/644)).
+  - fresh's lake-adjacent spawning step, which kokanee take under `default`, ran 21 to 146 min in KOTL, SHUL and BABL at fresh v0.60.1, where its parts take seconds: PostgreSQL ran its cluster aggregate and lake test again for every spawning segment upstream of rearing (BABL's plan). The 2026-12-16 provincial run lost 13 groups to it. The fix is in fresh v0.61.3 ([fresh#382](https://github.com/NewGraphEnvironment/fresh/issues/382)), which link now pins (`Imports:` floor and `Remotes:`); with it link's connect phase takes 0.2 to 2.8 min in the five cases measured, against 27 to 148 min, and link's habitat is identical (`data-raw/logs/kokanee_connect_636/`). Whole builds at the fix: BABL 6.99 min against 135.94 at v0.60.1, KOTL 6.05 against 27.07, and the 11 other groups that run lost 2.76 to 8.77 min.
+  - Adding the input voids every bundle's gate record, so the gate runs again before the next provincial run. On `default`'s history it picks UNRS and CLRH, two of the groups that run lost.
+
+# link 0.112.4
+
+- **A `source-tests` job in the R-CMD-check workflow runs the test suite from the checkout, with the whole git history** ([#635](https://github.com/NewGraphEnvironment/link/issues/635); backlog move 46, [#645](https://github.com/NewGraphEnvironment/link/issues/645)). `R CMD check` tests the built package, which holds no `R/` source, no `data-raw/` and no history, so a test that reads one of them skipped there and a merge that broke it read green, as #622's did. The job runs `devtools::test()` once, lists every skip with its reason, and fails on a failed test or on a skip whose reason is not a known one (no database, a missing tool, a locale), so a file or `origin/main` that stops resolving cannot read green. It is advisory, not a required check. Live database tests still skip: the job sets no `PG*` variable.
+
 # link 0.112.3
 
 - **`lnk_presence(groups =)` ignores the case of species codes**, so `list(salmon = c("CH", "CM"))` promotes as `c("ch", "cm")` does; it promoted nothing and raised nothing before ([#626](https://github.com/NewGraphEnvironment/link/issues/626); backlog move 43, [#637](https://github.com/NewGraphEnvironment/link/issues/637)). A presence table with an upper-case column is promoted too, and `present` and `absent` keep the table's spelling.

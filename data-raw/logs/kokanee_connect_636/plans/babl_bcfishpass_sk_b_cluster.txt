@@ -1,0 +1,10 @@
+WindowAgg  (cost=203640.59..203653.12 rows=16256 width=8) (actual time=6.675..6.771 rows=1206 loops=1)
+  Buffers: local hit=128
+  ->  Seq Scan on kc_su  (cost=0.00..290.56 rows=16256 width=36) (actual time=0.007..0.076 rows=1206 loops=1)
+        Buffers: local hit=128
+Planning Time: 0.028 ms
+JIT:
+  Functions: 6
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.113 ms (Deform 0.044 ms), Inlining 0.000 ms, Optimization 0.092 ms, Emission 1.308 ms, Total 1.513 ms
+Execution Time: 6.954 ms

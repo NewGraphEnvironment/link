@@ -218,7 +218,7 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 
 # Non-exported fresh functions link reaches via getFromNamespace(), each
 # with its formals in order (#504). Measured identical at fresh v0.55.1
-# to v0.60.1, and link passes every one of them:
+# to v0.61.3, and link passes every one of them:
 # - .frs_habitat_models in .lnk_wsg_model() (R/lnk_config.R, #299),
 #   positionally.
 # - .frs_near_river_specs in .lnk_near_river_pairs() (R/lnk_discharge.R,
