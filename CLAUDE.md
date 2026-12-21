@@ -17,6 +17,16 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-20) — kokanee's lake-adjacent spawning step: the cost was the plan, the fix is in fresh (#644)
+
+**Backlog move 45 (#644), batch 60: #636 and #616.** fresh's lake-adjacent spawning statement (`.frs_connected_waterbody()`, which KO takes under `default`) ran 21 to 146 min in KOTL, SHUL and BABL at fresh v0.60.1, where its parts take seconds. PostgreSQL estimated its upstream set at one row and ran the inlined `valid_clusters` again for every row of `clustered`. NewGraphEnvironment/fresh#382 (PR fresh#383, released as fresh v0.61.3, which link pins) writes `valid_clusters AS MATERIALIZED`: link's connect phase drops from 27 to 148 min to 0.2 to 2.8 min in the five cases measured, with identical habitat. Whole `default` builds at the fix: BABL 6.99 min against 135.94 at v0.60.1, KOTL 6.05 against 27.07, every persisted table equal; the 11 other groups the 2026-12-16 run lost build in 2.76 to 8.77 min. The pre-run gate gains `lake_vertices`. Mechanics: RUNBOOK §7 ("The lake-adjacent spawning step"), §8d. Evidence: `data-raw/logs/kokanee_connect_636/`.
+
+**Owed:** fresh 0.61.3 into each host's shared library and a re-prep (`load_all()` refuses 0.61.2); the pre-run gate before the next provincial run (the new input voids every record); drop `zz644*`, `.rlib-644-*` and the `fresh-644*` worktrees on m4, on the owner's word.
+
+**Facts not worth re-deriving:**
+- **Time a slow statement's parts into temp tables before rewriting it:** here every part took seconds, and the hours were the plan (`plans/`).
+- **A trace on fresh's internals captures a step's statement and its input at entry** (`capture_entry.R`), so a statement can be re-run on its own snapshot without a 2 h build; `trace_profile.R` times the connected-waterbody step and each statement inside it during a whole `wsg_run_one.R` build.
+
 ## Status (2026-12-17) — bcfishpass's misc crossings leave the bundles (#617)
 
 **Backlog move 40 (#617) lands batch 54: #611, by its option 2 (owner, plan gate 2026-12-17, decision 1 b).** `overrides/user_crossings_misc.csv` (42 rows in 14 groups; 26 in 11 in `default_extrabreaks` and `default_rearbreaks`' older copy) is out of the four bundles that declared it, and so out of the five that extend `default`; its rows reached no output. Main against the branch: tokens, specs and every other loaded file equal in all nine bundles, USKE's 129 crossings equal under `default` and `bcfishpass`; only `config_hash` moves, in all nine. link stays short of those crossings against bcfishpass. Mechanics: RUNBOOK §2a. Evidence: `data-raw/logs/crossings_misc_611/`.
@@ -35,7 +45,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **A child writing `habitat_range_mode: ~` goes back to `contain`,** not to its parent's rule: the shallow merge of pipeline keys drops the key, where `break_order: ~` is refused.
-- **BABL under `default` takes about two hours at 0.111.0** (123.9 and 121.8 min in `stamps.csv`, main and branch; 5.7 to 6.9 in #584's builds, before kokanee returned with #553): fresh's kokanee connected-waterbody spawning step (`pg_temp.frs_qual_spawn_ko`, `.frs_connected_waterbody()`) ran 30 min at the provincial bound and was cancelled (the only active session in the fwapg database in the samples kept, its last 10 min). The step was not timed on its own; MORR, with no kokanee, takes 4.7 min.
+- *Superseded 2026-12-20 (#644): the cause was fresh's query plan for the step; BABL builds in 6.99 min at the fix (fresh#382). What this said then:* **BABL under `default` takes about two hours at 0.111.0** (123.9 and 121.8 min in `stamps.csv`, main and branch; 5.7 to 6.9 in #584's builds, before kokanee returned with #553): fresh's kokanee connected-waterbody spawning step (`pg_temp.frs_qual_spawn_ko`, `.frs_connected_waterbody()`) ran 30 min at the provincial bound and was cancelled (the only active session in the fwapg database in the samples kept, its last 10 min). The step was not timed on its own; MORR, with no kokanee, takes 4.7 min.
 
 ## Status (2026-12-14) — `default_minimal_mad`: the minimal network on wet's filled discharge (#601)
 

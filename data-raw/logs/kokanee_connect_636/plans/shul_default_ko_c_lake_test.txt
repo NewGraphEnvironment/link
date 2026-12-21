@@ -1,0 +1,41 @@
+Subquery Scan on cg  (cost=13931.00..123595.50 rows=150 width=4) (actual time=109.994..1835.359 rows=15 loops=1)
+  Filter: (EXISTS(SubPlan 1) OR EXISTS(SubPlan 2))
+  Rows Removed by Filter: 97
+  Buffers: shared hit=3809, local hit=68
+  ->  HashAggregate  (cost=13931.00..14058.00 rows=200 width=36) (actual time=13.632..14.330 rows=112 loops=1)
+        Group Key: c.cluster_id
+        Batches: 1  Memory Usage: 1056kB
+        Buffers: local hit=68
+        ->  Merge Join  (cost=831.65..2220.64 rows=91846 width=36) (actual time=13.238..13.402 rows=713 loops=1)
+              Merge Cond: (c.id_segment = su.id_segment)
+              Buffers: local hit=68
+              ->  Sort  (cost=158.51..164.16 rows=2260 width=8) (actual time=13.023..13.043 rows=713 loops=1)
+                    Sort Key: c.id_segment
+                    Sort Method: quicksort  Memory: 41kB
+                    Buffers: local hit=4
+                    ->  Seq Scan on kc_cl c  (cost=0.00..32.60 rows=2260 width=8) (actual time=12.946..12.983 rows=713 loops=1)
+                          Buffers: local hit=4
+              ->  Sort  (cost=673.14..693.46 rows=8128 width=36) (actual time=0.207..0.228 rows=713 loops=1)
+                    Sort Key: su.id_segment
+                    Sort Method: quicksort  Memory: 374kB
+                    Buffers: local hit=64
+                    ->  Seq Scan on kc_su su  (cost=0.00..145.28 rows=8128 width=36) (actual time=0.010..0.080 rows=713 loops=1)
+                          Buffers: local hit=64
+  SubPlan 1
+    ->  Index Scan using fwa_lakes_geom_idx on fwa_lakes_poly lp  (cost=0.41..532.69 rows=1 width=0) (actual time=16.245..16.245 rows=0 loops=112)
+          Index Cond: (geom && st_expand(cg.geom, '2'::double precision))
+          Filter: ((area_ha >= '200'::double precision) AND st_dwithin(cg.geom, geom, '2'::double precision))
+          Rows Removed by Filter: 1
+          Buffers: shared hit=3614
+  SubPlan 2
+    ->  Index Scan using fwa_mmdwbdy_geom_idx on fwa_manmade_waterbodies_poly lp_1  (cost=0.27..14.99 rows=1 width=0) (actual time=0.008..0.008 rows=0 loops=97)
+          Index Cond: (geom && st_expand(cg.geom, '2'::double precision))
+          Filter: ((area_ha >= '200'::double precision) AND st_dwithin(cg.geom, geom, '2'::double precision))
+          Rows Removed by Filter: 0
+          Buffers: shared hit=195
+Planning Time: 0.145 ms
+JIT:
+  Functions: 31
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.724 ms (Deform 0.431 ms), Inlining 0.000 ms, Optimization 0.614 ms, Emission 12.387 ms, Total 13.725 ms
+Execution Time: 1836.323 ms
