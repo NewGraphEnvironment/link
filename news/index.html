@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.112.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.113.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.113.0" id="link-01130">link 0.113.0<a class="anchor" aria-label="anchor" href="#link-01130"></a></h2>
 <ul><li>
 <strong>The pre-run gate reads a new input, <code>lake_vertices</code></strong> (vertices of the lakes and reservoirs of 200 ha or more in each group, <code>data-raw/pretest/lake_vertices.sql</code>), mapped to fresh’s <code>R/frs_habitat.R</code>, link’s connect phase and the habitat rules (<a href="https://github.com/NewGraphEnvironment/link/issues/636" class="external-link">#636</a>, <a href="https://github.com/NewGraphEnvironment/link/issues/616" class="external-link">#616</a>; backlog move 45, <a href="https://github.com/NewGraphEnvironment/link/issues/644" class="external-link">#644</a>).
 <ul><li>fresh’s lake-adjacent spawning step, which kokanee take under <code>default</code>, ran 21 to 146 min in KOTL, SHUL and BABL at fresh v0.60.1, where its parts take seconds: PostgreSQL ran its cluster aggregate and lake test again for every spawning segment upstream of rearing (BABL’s plan). The 2026-12-16 provincial run lost 13 groups to it. The fix is in fresh v0.61.3 (<a href="https://github.com/NewGraphEnvironment/fresh/issues/382" class="external-link">fresh#382</a>), which link now pins (<code>Imports:</code> floor and <code>Remotes:</code>); with it link’s connect phase takes 0.2 to 2.8 min in the five cases measured, against 27 to 148 min, and link’s habitat is identical (<code>data-raw/logs/kokanee_connect_636/</code>). Whole builds at the fix: BABL 6.99 min against 135.94 at v0.60.1, KOTL 6.05 against 27.07, and the 11 other groups that run lost 2.76 to 8.77 min.</li>

@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.113.0
 
 - **The pre-run gate reads a new input, `lake_vertices`** (vertices of
   the lakes and reservoirs of 200 ha or more in each group,
