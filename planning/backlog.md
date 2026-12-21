@@ -308,7 +308,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 44 | #638 | 58, 59: a crossing-rule scenario drawn on the tiles, and a roll-up table beside them (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/648 | P | — | opus |
 | - [x] 45 | #644 | 60: the kokanee spawning step that stops a provincial `default` run (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/652 | Q | — | opus |
 | - [x] 46 | #645 | 61: tests that need the source checkout run in CI (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/649 | R | — | sonnet |
-| - [ ] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | open | S | 44 | sonnet |
+| - [x] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/653 | S | 44 | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -1353,7 +1353,7 @@ Members: #635.
 
 ### 62. `default_tuned`'s description names the flow its values were tuned on
 
-- [ ] Carried by move 47, #650
+- [x] Carried by move 47, #650 (merged in https://github.com/NewGraphEnvironment/link/pull/653)
 
 **Touches:** `inst/extdata/configs/default_tuned/config.yaml`, `inst/extdata/configs/default_tuned/README.md`, `research/habitat_thresholds.md`
 
