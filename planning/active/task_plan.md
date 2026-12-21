@@ -68,9 +68,9 @@ Phase 4 as run (`data-raw/logs/kokanee_connect_636/README.md`, "Phase 4"): no ot
 - [x] `DESCRIPTION`: `fresh (>= <release>)` and `Remotes: NewGraphEnvironment/fresh@v<release>`; install the tag on this host (shared library, or a scratch one recorded).
 - [x] `R/lnk_preflight_fresh.R`: re-check the pinned internals' formals at the release (`tests/testthat/test-lnk_preflight_fresh.R`); change nothing unless fresh moved one.
 - [x] `inst/extdata/configs/dictionary_parameters_fresh.csv`: re-read every `fresh/R/frs_habitat.R:<line>` reference against the tag (all are one line off at any tag after v0.61.0) and fix the stale `R/lnk_pipeline_connect.R:131` reference (`params_fresh =` is line 133); rebuild `inst/extdata/configs/README.md` with `Rscript data-raw/dictionary_readme_build.R` (`tests/testthat/test-dictionaries.R` checks it).
-- [ ] `devtools::test()`, `lintr::lint_package()` per file against main, `devtools::check()`.
-- [ ] Re-read the present tense about the fix once the pin lands: NEWS's "The fix is in fresh", RUNBOOK §7's "not yet in a release link pins" (drop the qualifier), the CLAUDE.md status block; take the "Blocked by" line out of PR #652's body.
-- [ ] A `/code-check` round over the pin, then 4b's re-record of `review-verdict.md` (the pin is outside `planning/active/`, so the recorded sha goes stale); then `/planning-archive`, held at this run because Phase 5 was open.
+- [x] `devtools::test()`, `lintr::lint_package()` per file against main, `devtools::check()`. (Against fresh v0.61.3 from `.rlib-644-v0613`: tests 1,784, 0 failed, 10 skipped; lint adds 83, all in `data-raw/logs/kokanee_connect_636/`, none in `R/`, `tests/` or the drivers; check 0 errors, 0 warnings, 3 notes all from main.)
+- [x] Re-read the present tense about the fix once the pin lands: NEWS's "The fix is in fresh", RUNBOOK §7's "not yet in a release link pins" (drop the qualifier), the CLAUDE.md status block; take the "Blocked by" line out of PR #652's body.
+- [x] A `/code-check` round over the pin, then 4b's re-record of `review-verdict.md` (the pin is outside `planning/active/`, so the recorded sha goes stale); then `/planning-archive`, held at this run because Phase 5 was open.
 
 ## Owed at the end (reported, done after merge)
 
@@ -82,8 +82,8 @@ Phase 4 as run (`data-raw/logs/kokanee_connect_636/README.md`, "Phase 4"): no ot
 ## Validation
 
 - [x] Tests pass (`test-pretest.R` 37, 0 failed, 2 skipped; link's suite against the fix 1,784 tests, 0 failed)
-- [x] `/code-check` clean (once over the branch: five rounds, ended by enumeration, `review-verdict.md`; Phase 5's pin needs its own round)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion (held: Phase 5 waits on fresh's release; the PR is blocked by it)
+- [x] `/code-check` clean (once over the branch: five rounds, ended by enumeration; round 6 over Phase 5's pin, one finding fixed; `review-verdict.md`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: Phase 1's parts table names the cause with minutes, against the whole statement's time; Phase 2's equivalence is identical segment sets and identical final habitat, old against new, on every group-bundle-species case above, plus a fresh test shown red against a planted defect; Phase 4's after builds meet the twice-before bound alone on a quiet database, with every persisted table equal to the before build at the same link commit.

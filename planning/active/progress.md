@@ -111,3 +111,10 @@ mandate; the merge stays with me.
 - Commits: 2d5e7bbf (evidence), this one (plan).
 - Next: a /code-check round over Phase 4's additions, the verdict, /planning-archive decision, /gh-pr-push.
 
+
+## Phase 5, 2026-12-21
+- Completed: members FREE (#636, #616); fresh v0.61.3 (`50b4ba7c`) equals the tested `9c47113c` in `R/` and `inst/extdata/`, so Phase 4 was not re-run; pin `fresh (>= 0.61.3)` and `Remotes: @v0.61.3`; internals' formals unchanged; dictionary references n + 1 and `lnk_pipeline_connect.R:133`, configs README rebuilt; origin/main (v0.112.4) merged, move 45's backlog row back to `open`; present tense in NEWS, RUNBOOK §7 and §8d, CLAUDE.md, the evidence README.
+- Sweep against `.rlib-644-v0613`: tests 1,784, 0 failed, 10 skipped; lint adds nothing outside the evidence scripts; check 0 / 0 / 3 notes (main's).
+- `/code-check` round 6 over the pin: one finding (the README's `git diff` lacked its pathspec), fixed in `be7704c8`.
+- Commits: ac1b8d7b (pin), fb13a2c8 (merge), 3df07c44 (prose), be7704c8 (round 6).
+- Next: verdict, archive, push; PR body's "Blocked by" out.
