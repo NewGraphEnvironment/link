@@ -1,5 +1,50 @@
 # Changelog
 
+## link (development version)
+
+- **`default_tuned_xing`: a crossing with a measured outlet drop is a
+  barrier at 0.5 m or more**
+  ([\#630](https://github.com/NewGraphEnvironment/link/issues/630);
+  backlog move 44,
+  [\#638](https://github.com/NewGraphEnvironment/link/issues/638)).
+  - **A new bundle,** `extends: default_tuned`, with its own
+    `parameters_barrier_rules.csv` and schema
+    (`fresh_default_tuned_xing`). An assessed crossing with no measured
+    drop keeps its status, as do remediated crossings, modelled
+    crossings and dams; our own field assessment, then a reviewer’s
+    correction of the status, decide over the drop (owner, plan gate).
+    Which crossings count as barriers never changes access, so segments,
+    access, spawning and rearing are `default_tuned`’s, and it resolves
+    to the same four tokens: no vocabulary row.
+  - **`status_correction` is a barrier-rule source:** the rows of
+    `user_pscis_barrier_status.csv` for PSCIS crossings. A bundle that
+    names it and declares no such file is refused, as are two rows for
+    one crossing.
+- **The export and the tiles carry `mapping_code_barrier`,** the mapping
+  code’s second token: one word on the crossings and dams below an
+  accessible segment (`NONE`, `MODELLED`, `ASSESSED`, `DAM` or
+  `REMEDIATED` under the shipped rules), NULL where access is 0 or the
+  build wrote no codes.
+  - **The export needs crate 0.26.0,** whose
+    `nge/habitat/fwa/v1/segment` holds the column as optional; parts
+    exported before it load with NULL. A root holds one set of columns,
+    so every config in it is exported again.
+  - **Tiles version 2:**
+    [`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md)
+    writes `tiles/v2/config=<config>.pmtiles` with
+    `<sp>_mapping_code_barrier` (`inst/extdata/tiles_habitat_v2.yaml`),
+    and refuses parts with no token on an accessible segment. Version 1
+    is no longer built. Publishing over a root that holds a version 1
+    file needs `LNK_PUBLISH_REPLACE=1` and deletes it, so move a map to
+    the new key first. The change tiles’ contract does not move.
+  - Mechanics: RUNBOOK §2a and §6d.
+- **A re-model without mapping codes clears the group’s old ones.**
+  `lnk_pipeline_run(mapping_code = FALSE)` left an earlier build’s rows
+  in `streams_mapping_code`, keyed to segments that no longer exist, and
+  the export would have read them as this build’s. A group re-modelled
+  that way by an earlier link keeps them until it is modelled or
+  recomputed again.
+
 ## link 0.113.0
 
 - **The pre-run gate reads a new input, `lake_vertices`** (vertices of

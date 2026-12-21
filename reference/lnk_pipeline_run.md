@@ -75,12 +75,14 @@ lnk_pipeline_run(
   [`lnk_mapping_code()`](https://newgraphenvironment.github.io/link/reference/lnk_mapping_code.md)
   runs and `<persist_schema>.streams_mapping_code` is produced for the
   WSG, consumed downstream by `data-raw/build_species_views.R --bcfp`
-  (QGIS bcfp-shape symbology). Default `FALSE`. **`streams_access` is
-  built and persisted regardless of this flag** (phase 10a, link#218) —
-  access is foundational, not mapping_code-specific. Methodology shift
-  from pre-#187 compare_wsg: access uses link's own per-species barriers
-  (via `blocks_species` predicate on `<schema>.barriers`), not bcfp's
-  tunnel-staged tables.
+  (QGIS bcfp-shape symbology). Default `FALSE`, which leaves the group
+  with no codes: an earlier build's are deleted with its segments
+  (link#630), until a recompute or a build with `TRUE` writes them.
+  **`streams_access` is built and persisted regardless of this flag**
+  (phase 10a, link#218) — access is foundational, not
+  mapping_code-specific. Methodology shift from pre-#187 compare_wsg:
+  access uses link's own per-species barriers (via `blocks_species`
+  predicate on `<schema>.barriers`), not bcfp's tunnel-staged tables.
 
 - habitat_gate:
 
@@ -214,7 +216,9 @@ is written, and the tokens go in the run's `<persist_schema>.log` row.
     streams_access into `<persist_schema>` (idempotent
     DELETE-WHERE-WSG + INSERT). The group's rows in the habitat tables
     of species not classified here (paused, or no longer present) are
-    then deleted, so no earlier build's habitat outlives its segments.
+    then deleted, so no earlier build's habitat outlives its segments,
+    and so are its `streams_mapping_code` rows, which phase 13 writes
+    anew (link#630).
 
 12. [`lnk_habitat_gate()`](https://newgraphenvironment.github.io/link/reference/lnk_habitat_gate.md)
     — settle the persisted habitat flags on `streams_access`: where
