@@ -1,0 +1,24 @@
+default: tiles/v2/config=default.pmtiles, 21506113 bytes, md5 equal TRUE, sources equal the root's parts TRUE; 71402 segments, species bt,ch,cm,co,ko,pk,rb,sk,st
+  access: 584882 cells read, 0 differ
+  mapping_code_barrier: 274585 cells read, 0 differ
+  spawning: 584882 cells read, 0 differ
+  rearing: 584882 cells read, 0 differ
+  lake_rearing: 584882 cells read, 0 differ
+  wetland_rearing: 584882 cells read, 0 differ
+  accessible with no token: 0; blocked with a token: 0
+default_tuned: tiles/v2/config=default_tuned.pmtiles, 21483292 bytes, md5 equal TRUE, sources equal the root's parts TRUE; 71402 segments, species bt,ch,cm,co,ko,pk,rb,sk,st
+  access: 584882 cells read, 0 differ
+  mapping_code_barrier: 274585 cells read, 0 differ
+  spawning: 584882 cells read, 0 differ
+  rearing: 584882 cells read, 0 differ
+  lake_rearing: 584882 cells read, 0 differ
+  wetland_rearing: 584882 cells read, 0 differ
+  accessible with no token: 0; blocked with a token: 0
+default_tuned_xing: tiles/v2/config=default_tuned_xing.pmtiles, 21477976 bytes, md5 equal TRUE, sources equal the root's parts TRUE; 71402 segments, species bt,ch,cm,co,ko,pk,rb,sk,st
+  access: 584882 cells read, 0 differ
+  mapping_code_barrier: 274585 cells read, 0 differ
+  spawning: 584882 cells read, 0 differ
+  rearing: 584882 cells read, 0 differ
+  lake_rearing: 584882 cells read, 0 differ
+  wetland_rearing: 584882 cells read, 0 differ
+  accessible with no token: 0; blocked with a token: 0

@@ -1,0 +1,6 @@
+2026-12-19T23:20:52Z BUILD default:zz638_default,default_tuned:zz638_default_tuned,default_tuned_xing:zz638_default_tuned_xing -> <root>
+2026-12-19T23:23:10Z tiles tiles/v2/config=default.pmtiles: 71402 segments, 21.5 MB in 0.3 min
+2026-12-19T23:23:28Z tiles tiles/v2/config=default_tuned.pmtiles: 71402 segments, 21.5 MB in 0.3 min
+2026-12-19T23:23:45Z tiles tiles/v2/config=default_tuned_xing.pmtiles: 71402 segments, 21.5 MB in 0.3 min
+2026-12-19T23:23:46Z built 27 parts, 3 tiles, and 126 provenance/bundle files in 2.9 mins; all verify
+2026-12-19T23:23:46Z report in <report>

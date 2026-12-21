@@ -1,6 +1,6 @@
 # What blocks access at a barrier: copies, lift rules and barrier rules
 
-**Verified:** 2026-11-24 against link 0.93.0 on m1's local fwapg; "Which crossings are human-made barriers" 2026-12-01 against link 0.99.0 on m4, its field-assessment paragraph 2026-12-03 against the #552 proof builds · **Issues:** #479 (backlog move 11), #386, #236, #341, #520, #535 (backlog move 23), #557 (backlog move 28); split out: #201 and #83 · **Produced by:** `data-raw/logs/barrier_copies_386/`, `data-raw/logs/lift_rules_236/`, `data-raw/logs/barrier_rules_341/`, `data-raw/logs/barrier_rules_535/`, `data-raw/logs/field_assessments_557/`
+**Verified:** 2026-11-24 against link 0.93.0 on m1's local fwapg; "Which crossings are human-made barriers" 2026-12-01 against link 0.99.0 on m4, its field-assessment paragraph 2026-12-03 against the #552 proof builds; "Outlet drop alone" 2026-12-19 at `62271aba` (after 0.112.3) · **Issues:** #479 (backlog move 11), #386, #236, #341, #520, #535 (backlog move 23), #557 (backlog move 28), #630 (backlog move 44); split out: #201 and #83 · **Produced by:** `data-raw/logs/barrier_copies_386/`, `data-raw/logs/lift_rules_236/`, `data-raw/logs/barrier_rules_341/`, `data-raw/logs/barrier_rules_535/`, `data-raw/logs/field_assessments_557/`, `data-raw/logs/crossing_rule_630/`
 
 What a barrier does to access is decided in three places. A gradient barrier, its lifts and their evidence are held by one group; a species' barrier is lifted where any of its observation-lift rules is met; and which crossings are human-made barriers is a rules table. Which barriers block which species (a dam for some species and not others) is not built: it is #201 and #83.
 
@@ -63,6 +63,14 @@ Measured against those two thresholds, most crossings PSCIS calls a barrier or p
 - 90 assessments have a current result that differs from the original (remediated or re-assessed); 87 of them score 15 or more and are now `PASSABLE`. The status reads the current result, so they are out of the barrier set; a rule on the scores would read the original assessment and put them back.
 
 What the two thresholds retired in 0.93.0 do province-wide, in place of the result for assessed crossings (keeping the result where neither measurement exists): of the 11,997 assessed crossings the province's current result puts in the barrier set, 9,429 leave (7,772 `BARRIER`, 1,657 `POTENTIAL`) and 41 join. Added to the result, 41 join. Counting an assessed crossing only at a score of 20 or more takes the 1,667 `POTENTIAL` out. These counts read the province's result as published; `default` applies its correction file (`user_pscis_barrier_status.csv`) first, which takes 34 assessed crossings out of the set and puts 243 in. They are two of the protocol's five measurements, at values with no source of their own, and stream width ratio, embedment and length are left out of them; so `default` does not run them. At #535 no crossing rule file changed, and no output moved through the crossing rules.
+
+**Outlet drop alone, at 0.5 m** (#630, the scenario bundle `default_tuned_xing`; `crossing_rule_630/`). An assessed PSCIS crossing is a barrier where its outlet drop is 0.5 m or more and passable where it is less; our own assessments, a reviewer's correction and a remediated crossing stand over the drop, and a crossing with no drop keeps the province's result. The owner set value and order. Against `default_tuned` on BULK and MORR, built at one commit:
+
+- 870 of 1,145 PSCIS barriers leave and none joins (BULK 1,051 → 260, MORR 94 → 15). 375 of the 870 have a measured drop of 0, so the province's result rests on the other four scores.
+- Segments, access, spawning and rearing are identical. The barrier token changes on 11 to 14 % of each species' accessible km. For BT, `ASSESSED` goes from 2,766 to 1,320 km, `MODELLED` from 2,425 to 3,221 and `NONE` from 7,213 to 7,848.
+- 55 % of the BT km leaving `ASSESSED` reads `MODELLED`: a crossing with no PSCIS assessment was below it already, which `ASSESSED` had hidden.
+
+Which crossings count never changes access. A user-definite barrier at a crossing does: of the 87 in the 13 groups built here, all in BULK, 84 sit at a PSCIS crossing's exact measure.
 
 **Unassessed crossings keep their modelled type** (owner, 2026-12-01). A modelled closed-bottom crossing is `POTENTIAL` and in the barrier set, an open-bottom one `PASSABLE`. Nothing else can be read on them: `fresh_default`'s barriers at 0.78.2 hold modelled crossings at 489,660 positions and PSCIS at 10,121.
 

@@ -377,7 +377,7 @@ test_that("a put answered with no VersionId stops PUBLISH before the manifest", 
 test_that("tiles from a dirty tree, or from other parts, are refused", {
   m <- clean_manifest()
   m$parts <- list(list(config = "default", key = "p1", md5 = "m1"))
-  m$tiles <- list(list(config = "default", key = "tiles/v1/config=default.pmtiles",
+  m$tiles <- list(list(config = "default", key = "tiles/v2/config=default.pmtiles",
                        sources = list(list(key = "p1", md5 = "m1")),
                        build = list(link_dirty = FALSE,
                                     contract_fingerprint = .lnk_tiles_fingerprint())))
@@ -404,8 +404,8 @@ publish_tree_tiles <- function(env = parent.frame()) {
   root <- publish_tree(env = env)
   mp <- file.path(root, "manifest.json")
   m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
-  key <- "tiles/v1/config=cfgx.pmtiles"
-  dir.create(file.path(root, "tiles", "v1"), recursive = TRUE)
+  key <- "tiles/v2/config=cfgx.pmtiles"
+  dir.create(file.path(root, "tiles", "v2"), recursive = TRUE)
   writeLines("pmtiles stand-in", file.path(root, key))
   m$tiles <- list(list(
     config = "cfgx", key = key, bytes = file.size(file.path(root, key)),
@@ -425,7 +425,7 @@ test_that("PUBLISH puts tiles before the manifest and keeps them from the stale 
   expect_equal(r$status, 0L, info = r$out)
   lg <- stub_log(d)
   puts <- lg[lg$op == "put-object", ]
-  tl <- puts[puts$key == "habitat/fwa/v1/tiles/v1/config=cfgx.pmtiles", ]
+  tl <- puts[puts$key == "habitat/fwa/v1/tiles/v2/config=cfgx.pmtiles", ]
   man <- puts[puts$key == "habitat/fwa/v1/manifest.json", ]
   expect_identical(nrow(tl), 1L)
   expect_identical(tl$type, "application/vnd.pmtiles")
@@ -435,11 +435,11 @@ test_that("PUBLISH puts tiles before the manifest and keeps them from the stale 
   pub <- jsonlite::fromJSON(file.path(d, "store", "habitat/fwa/v1/manifest.json"),
                             simplifyVector = FALSE)
   expect_identical(pub$tiles[[1]]$version_id,
-                   versions[["habitat/fwa/v1/tiles/v1/config=cfgx.pmtiles"]])
+                   versions[["habitat/fwa/v1/tiles/v2/config=cfgx.pmtiles"]])
 
   # a tiles key the manifest no longer names is stale; unchanged tiles are
   # not put again, and keep their version from a listing
-  gone <- "habitat/fwa/v1/tiles/v1/config=gone.pmtiles"
+  gone <- "habitat/fwa/v1/tiles/v2/config=gone.pmtiles"
   writeLines("old", file.path(d, "store", gone))
   v <- jsonlite::fromJSON(file.path(d, "versions.json"))
   v[[gone]] <- "v9"
@@ -452,11 +452,11 @@ test_that("PUBLISH puts tiles before the manifest and keeps them from the stale 
   expect_true(gone %in% lg$key[lg$op == "delete-object"])
   expect_false(file.exists(file.path(d, "store", gone)))
   expect_true(file.exists(file.path(d, "store",
-                                    "habitat/fwa/v1/tiles/v1/config=cfgx.pmtiles")))
+                                    "habitat/fwa/v1/tiles/v2/config=cfgx.pmtiles")))
   pub <- jsonlite::fromJSON(file.path(d, "store", "habitat/fwa/v1/manifest.json"),
                             simplifyVector = FALSE)
   expect_identical(pub$tiles[[1]]$version_id,
-                   versions[["habitat/fwa/v1/tiles/v1/config=cfgx.pmtiles"]])
+                   versions[["habitat/fwa/v1/tiles/v2/config=cfgx.pmtiles"]])
 })
 
 test_that("PUBLISH refuses a root that would drop a config's live tiles", {

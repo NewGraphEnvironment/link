@@ -387,6 +387,32 @@ test_that("default_mad is default on mad everywhere, on wet's filled discharge",
                    lnk_vocabulary_resolve(lnk_config("default_tuned")))
 })
 
+# -- default_tuned_xing: default_tuned with an outlet-drop rule (#630) --------
+
+test_that("default_tuned_xing is default_tuned but for its barrier rules and schema", {
+  cfg <- lnk_config("default_tuned_xing")
+  tuned <- lnk_config("default_tuned")
+  expect_identical(cfg$extends, "default_tuned")
+  expect_identical(cfg$chain, c(cfg$dir, tuned$chain))
+  expect_identical(cfg$pipeline$schema, "fresh_default_tuned_xing")
+  expect_setequal(names(cfg$pipeline), names(tuned$pipeline))
+  keys <- setdiff(names(tuned$pipeline), "schema")
+  expect_identical(cfg$pipeline[keys], tuned$pipeline[keys])
+  own <- "parameters_barrier_rules"
+  expect_identical(cfg$files[[own]]$path,
+                   file.path(cfg$dir, "parameters_barrier_rules.csv"))
+  expect_setequal(names(cfg$files), names(tuned$files))
+  others <- setdiff(names(tuned$files), own)
+  expect_identical(cfg$files[others], tuned$files[others])
+  expect_identical(cfg$rules, tuned$rules)
+  expect_identical(cfg$dimensions, tuned$dimensions)
+  expect_identical(cfg$species, tuned$species)
+  v <- lnk_config_verify(cfg)
+  expect_false(any(v$byte_drift | v$shape_drift | v$missing))
+  # A barrier rule reaches no output token.
+  expect_identical(lnk_vocabulary_resolve(cfg), lnk_vocabulary_resolve(tuned))
+})
+
 # -- default_minimal_mad: the minimal network on mad, wet filled (#598) --------
 
 test_that("default_minimal_mad is default_minimal on mad, on wet's filled discharge", {
@@ -771,9 +797,9 @@ test_that("species_modelled refuses a malformed tracker", {
 test_that("no shipped bundle pauses a species since kokanee's return (#516)", {
   rules_sp <- c("BT", "CH", "CM", "CO", "PK", "SK", "ST", "WCT", "KO", "RB", "GR")
   # KO is modelled again since #516 (RB since #501)
-  for (b in c("default", "default_tuned", "default_minimal", "default_parent",
-              "default_mad", "default_minimal_mad", "default_extrabreaks",
-              "default_rearbreaks")) {
+  for (b in c("default", "default_tuned", "default_tuned_xing", "default_minimal",
+              "default_parent", "default_mad", "default_minimal_mad",
+              "default_extrabreaks", "default_rearbreaks")) {
     expect_identical(lnk_config(b)$species, rules_sp, info = b)
     expect_identical(lnk_config(b)$species_paused, character(0), info = b)
   }

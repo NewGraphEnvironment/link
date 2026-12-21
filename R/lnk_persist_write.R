@@ -396,7 +396,10 @@ lnk_persist_write <- function(conn, aoi, cfg, species,
 #' rules read. After a full build, every other
 #' `<persist_schema>.streams_habitat_<sp>` table holding rows for the group,
 #' and every other near_river pair, holds them from an earlier build: a species
-#' the bundle now pauses (#432), or one no longer marked present. Their
+#' the bundle now pauses (#432), or one no longer marked present. The group's
+#' `streams_mapping_code` rows are an earlier build's whatever the species: this
+#' build writes its own later, and only under `mapping_code = TRUE`, so a build
+#' without codes would leave them for the export to read (link#630). Their
 #' `id_segment` keys belong to that build's segmentation. Called by
 #' [lnk_pipeline_run()] only, right after its first persist (which replaces the
 #' group's streams): the variants harness persists one species at a time and
@@ -419,6 +422,12 @@ lnk_persist_write <- function(conn, aoi, cfg, species,
     .lnk_db_execute(conn, sprintf(
       "DELETE FROM %s.streams_habitat_%s WHERE watershed_group_code = %s",
       tn$schema, sp, aoi_lit))
+  }
+
+  map_table <- paste0(tn$schema, ".streams_mapping_code")
+  if (.lnk_table_exists(conn, map_table)) {
+    .lnk_db_execute(conn, sprintf(
+      "DELETE FROM %s WHERE watershed_group_code = %s", map_table, aoi_lit))
   }
 
   near_table <- paste0(tn$schema, ".streams_near_river")

@@ -1,0 +1,6 @@
+s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1, every object downloaded 2026-12-19 and its md5 compared with the manifest
+parts 27, per-group parts 12, dependency map 1, tiles 3, provenance and bundle files 126: 169 of 169 equal; 170 objects with manifest.json
+unsigned GET of manifest.json: 403
+tiles/v2/config=default.pmtiles 21506113 bytes md5 b5633c1adeb1f9424d411cd78bc36bcb version d9m.bDNWiEutOa.jCUrei37_UsdEHWvU
+tiles/v2/config=default_tuned.pmtiles 21483292 bytes md5 413a5c7fb6ba75395ccc1be5838036a2 version KFE__ZMG8zd37KycYL3g2j.tJ06RWXMm
+tiles/v2/config=default_tuned_xing.pmtiles 21477976 bytes md5 f289da6e14bc77cbd76dcc6ee17812a3 version Ipx1yx8ujWWSg.0PgPWsPd0hXXb7_VKE

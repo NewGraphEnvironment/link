@@ -11,8 +11,9 @@
 #' ORed, a NULL value matches only `is_null`, and row order means nothing.
 #' `applies_to` scopes a row to crossing sources. `column_name` is read from a
 #' source in `.lnk_barrier_rule_sources`: the crossing row itself, the
-#' crossing's PSCIS assessment, or the bundle's own field assessment
-#' (`overrides/crossing_assessments_link.csv`, link#557). Which assessment
+#' crossing's PSCIS assessment, the bundle's own field assessment
+#' (`overrides/crossing_assessments_link.csv`, link#557), or the correction of
+#' its status in `overrides/user_pscis_barrier_status.csv` (link#630). Which assessment
 #' wins where both exist is written in rules: an `is_null` row on the field
 #' assessment ANDed with a rule on the province's says "the province's where
 #' we have none". `species` accepts only `*` and `outcome` only
@@ -96,6 +97,16 @@
          paste(unique(r$rule_id[r$source_table == "field_assessment"]),
                collapse = ", "), call. = FALSE)
   }
+  # status_correction joins PSCIS crossings only, as pscis_assessment does.
+  bad(r$source_table != "status_correction" | pa_scope,
+      "a status_correction row must have applies_to PSCIS", r$rule_id)
+  if (any(r$source_table == "status_correction") &&
+      is.null(loaded[["user_pscis_barrier_status"]])) {
+    stop("parameters_barrier_rules: a rule reads status_correction but the ",
+         "bundle declares no user_pscis_barrier_status file: ",
+         paste(unique(r$rule_id[r$source_table == "status_correction"]),
+               collapse = ", "), call. = FALSE)
+  }
   # The table's own checks, so a bad row stops before a run opens.
   .lnk_crossing_assessments_link(loaded)
   needs_value <- !r$operator %in% c("is_null", "not_null")
@@ -155,6 +166,20 @@
     derived = c(slope_length = "(fa.culvert_slope * fa.length_or_width)"),
     prepare = function(conn, schema, args) {
       .lnk_crossing_assessments_link_join(conn, schema)
+    }),
+  # A reviewer's correction of a PSCIS crossing's status (link#630): the rows
+  # lnk_pipeline_load() stages from user_pscis_barrier_status.csv. The
+  # crossing's own barrier_status already holds the corrected value; this
+  # source says that it was corrected, so a rule on a measurement can yield.
+  status_correction = list(
+    table = function(schema, args) paste0(schema, ".pscis_fixes"),
+    alias = "sc",
+    join = paste0(
+      "LEFT JOIN %s sc ON c.crossing_source = 'PSCIS' ",
+      "AND c.aggregated_crossings_id = sc.aggregated_crossings_id"),
+    derived = NULL,
+    prepare = function(conn, schema, args) {
+      .lnk_status_correction_prepare(conn, schema)
     })
 )
 
@@ -170,8 +195,8 @@
 #' A rule's `column_name` is checked against its source's columns, and its value
 #' typed by the column (a number for a numeric column) and quoted through DBI,
 #' so a value cannot inject SQL. A PSCIS source holding two assessments for one
-#' crossing in the table is refused, and so is a field assessment table two
-#' of whose rows join one crossing.
+#' crossing in the table is refused, and so is a field assessment or a status
+#' correction table two of whose rows join one crossing.
 #'
 #' @param conn DBI connection.
 #' @param schema Working schema holding `crossings`.
@@ -254,6 +279,34 @@
     "SELECT count(*)::int AS n FROM %s.crossings WHERE barrier_rule_id IS NOT NULL",
     schema))$n
   invisible(n)
+}
+
+
+#' Make `<schema>.pscis_fixes` readable by the barrier rules (link#630)
+#'
+#' [lnk_pipeline_load()] stages the table only for a group with corrections, so
+#' a group with none gets an empty one: no crossing there is corrected. Two
+#' rows joining one PSCIS crossing are refused, as the other sources refuse
+#' them.
+#' @noRd
+.lnk_status_correction_prepare <- function(conn, schema) {
+  .lnk_validate_identifier(schema, "schema")
+  .lnk_db_execute(conn, sprintf(
+    "CREATE TABLE IF NOT EXISTS %s.pscis_fixes
+       (aggregated_crossings_id text, barrier_status text)", schema))
+  dup <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT pf.aggregated_crossings_id AS id
+       FROM %1$s.pscis_fixes pf
+       JOIN %1$s.crossings c
+         ON c.crossing_source = 'PSCIS'
+        AND c.aggregated_crossings_id = pf.aggregated_crossings_id
+      GROUP BY 1 HAVING count(*) > 1 ORDER BY 1 LIMIT 1", schema))
+  if (nrow(dup) > 0L) {
+    stop("user_pscis_barrier_status: two rows correct PSCIS crossing ",
+         dup$id[1], "; a barrier rule cannot tell which to read",
+         call. = FALSE)
+  }
+  invisible(NULL)
 }
 
 

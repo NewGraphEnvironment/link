@@ -1,0 +1,30 @@
+name: default_tuned_xing
+description: |
+  The `default_tuned` bundle with another rule for which assessed crossings
+  are human-made barriers (link#630): an outlet drop of 0.5 m or more makes a
+  PSCIS crossing a barrier and a smaller one makes it passable, whatever the
+  province's result says. Our own field assessment of a crossing, then a
+  reviewer's correction of its status, decide over the drop; a crossing with
+  no measured drop keeps its status, as do a remediated crossing, every
+  modelled crossing and every dam. A scenario, to show what the rule changes:
+  which crossings count as barriers never changes access, so segments, access,
+  spawning and rearing are `default_tuned`'s, and what moves is which barrier
+  lies below a segment, the mapping code's second token, and the per-crossing
+  totals. Evidence: research/barrier_rules.md.
+
+extends: default_tuned
+
+files:
+  parameters_barrier_rules:
+    path: parameters_barrier_rules.csv
+    read_as: text
+
+pipeline:
+  schema: fresh_default_tuned_xing
+
+provenance:
+  parameters_barrier_rules.csv:
+    source: link (hand-authored; link#630). default's barrier rules with an outlet drop of 0.5 m or more deciding an assessed crossing; not csv-synced
+    synced: '2026-12-19'
+    checksum: sha256:418beb5c8728d99bf17e089e909e9f0306d25767c604a4e73cc539c5d0e90010
+    shape_checksum: sha256:51707ff384dd6bacd89913ad3170f547275a23fb2bb00cf031f999a52ac57a37

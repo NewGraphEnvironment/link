@@ -142,8 +142,9 @@ every rule a crossing matches, sorted in `C` order and joined with `;`, NULL whe
 (`.lnk_barrier_rules_apply()`, `R/lnk_barrier_rules.R`). Rows sharing a `rule_id` are ANDed,
 different `rule_id`s ORed; `applies_to` scopes a row to crossing sources; a row reads its
 `column_name` from the crossing itself, from its PSCIS assessment
-(`whse_fish.pscis_assessment_svw`, joined on `stream_crossing_id`, `applies_to` PSCIS only), or
-from our own field assessment (`field_assessment`, below), each assessment with a derived
+(`whse_fish.pscis_assessment_svw`, joined on `stream_crossing_id`, `applies_to` PSCIS only),
+from a reviewer's correction of its status (`status_correction`, below), or from our own field
+assessment (`field_assessment`, below), each assessment with a derived
 `slope_length` = `culvert_slope * length_or_width`; a NULL value matches only `is_null`. Each
 source's table is a function in `.lnk_barrier_rule_sources` of the working schema and the
 caller's arguments, so no site special-cases one source.
@@ -176,6 +177,19 @@ naming a crossing the database does not hold (they rule nothing), and rows on mo
 no PSCIS crossing is matched to. A crossing id of ten digits or more is refused before a run
 opens: it is no crossing's own id (link's id for a modelled crossing adds 1,000,000,000). Evidence:
 `data-raw/logs/field_assessments_557/`.
+**A reviewer's correction is a rule source, and an outlet drop can decide (link#630).**
+`crossings.barrier_status` already holds the corrected value where
+`overrides/user_pscis_barrier_status.csv` has a row, so a rule on the status follows the
+correction by itself; a rule on a measurement does not, and reads `status_correction` (the rows
+`lnk_pipeline_load()` stages as `<schema>.pscis_fixes`) to yield to it. `applies_to` is PSCIS only,
+the bundle must declare the file, two rows correcting one crossing are refused, and a group with no
+corrections gets an empty table. The scenario bundle `default_tuned_xing` (`extends:
+default_tuned`) uses it: for an assessed PSCIS crossing an outlet drop of 0.5 m or more is a
+barrier and a smaller one (0 included) is not, whatever the province's result says; our field
+assessment decides first, then a reviewer's correction, then the drop; a crossing with no measured
+drop keeps its status, and a remediated one stays passable whatever drop was measured before the
+fix. It resolves to `default_tuned`'s four tokens. Row order means nothing, so each precedence is
+an `is_null` row on every rule it stands over.
 The four barrier sets (`barriers_anthropogenic`, `_pscis`, `_dams` and unify's
 anthropogenic source) read one predicate, `.lnk_sql_barrier_selected()`; a caller's own
 `crossings` without the column falls back to `barrier_status IN ('BARRIER','POTENTIAL')`,
@@ -1491,7 +1505,7 @@ s3://fresh-bc/habitat/fwa/v1/            (private until opened; read with creden
   barriers/config=<config>/part-<WSG>.parquet           one group's persisted barriers (#465)
   barrier_overrides/config=<config>/part-<WSG>.parquet  one group's persisted overrides
   dependencies/rule=line.parquet                        which groups each group's walk reads
-  tiles/v1/config=<config>.pmtiles                      one config's map tiles (#335)
+  tiles/v2/config=<config>.pmtiles                      one config's map tiles (#335, #630)
 ```
 
 **The key is FWA position, `(blue_line_key, downstream_route_measure,
@@ -1677,8 +1691,9 @@ check (§8c) matches dams to streams. The round trip is proved on one host
 is not yet tested.
 
 **The column contract lives in crate (#333)** as `nge/habitat/fwa/v1/segment`
-(`inst/extdata/schemas/nge/habitat/fwa/v1/segment.yaml`, crate 0.19.0 on).
-link reads it from the installed crate (asking for 0.19.0 when the export or
+(`inst/extdata/schemas/nge/habitat/fwa/v1/segment.yaml`, with
+`mapping_code_barrier` from crate 0.26.0 on).
+link reads it from the installed crate (asking for 0.26.0 when the export or
 a reader runs, not through its `Imports:` floor, so modelling on a host with
 an older crate is not stopped) and keeps its own type check
 (`.lnk_export_conform()`); the manifest's `datasets[].schema` cites crate's
@@ -1761,20 +1776,44 @@ moves current objects of 128 KB and up to Standard-IA after 30 days, every
 segment part among them, and a Standard-IA object bills a retrieval fee per
 read.
 
+**The crossings and dams below: `mapping_code_barrier` (#630).**
+Which crossings count as barriers does not change `access`, so a crossing
+rule (§2a) changes nothing in it.
+The export carries the second token of `mapping_code_<sp>` beside it
+(`nullif(split_part(code, ';', 2), '')` from `streams_mapping_code`): `NONE`,
+`MODELLED`, `ASSESSED`, `DAM` or `REMEDIATED` under the shipped token rules
+(§4: which applies differs by residence, any but `NONE` can leave another
+barrier unnamed, and `REMEDIATED` is a fixed, passable crossing). It is
+NULL, never `""`, where the species is blocked (the code carries no barrier
+token, though known habitat there still reads `SPAWN` or `REAR`), where the build wrote no mapping codes (a re-model
+clears the group's old ones), and in a part exported before
+the column; `access = 0` tells the first from the others. It was added to v1
+as `access` was (#423), so an older part loads with it NULL, and a root holds
+one set of columns: every config in it is exported again before the next
+province PUBLISH.
+
 **The tiles (#335).** `lnk_tiles_build()` writes one PMTiles file per config
-at `tiles/v1/config=<config>.pmtiles`, for a map to read by HTTP range
+at `tiles/v2/config=<config>.pmtiles`, for a map to read by HTTP range
 requests (the whole-Wedzin Kwa webmap in the infrastructure repository draws
 them; link ships no viewer). One layer, `habitat`, one feature per segment:
-its line, and per species the config models `<sp>_access`, `_spawning`,
-`_rearing`, `_lake_rearing`, `_wetland_rearing` (0 or 1; access 0, 1 or 2)
+its line, and per species the config models `<sp>_access`,
+`_mapping_code_barrier`, `_spawning`, `_rearing`, `_lake_rearing`,
+`_wetland_rearing` (flags 0 or 1; access 0, 1 or 2; the barrier token text)
 beside `blue_line_key`, both measures, `watershed_group_code`,
 `stream_order` and `edge_type`, so a click finds the segment's rows in the
 parquet. A species not modelled in a group has no value there (absent, read
-as null), never 0; `access` has none in a tree exported before #423, which
-the root published 2026-11-14 is. The contract is link's,
-`inst/extdata/tiles_habitat_v1.yaml` (columns, the zoom each stream order
-first appears at, 5 to 14); a change to it is a new version and a new key,
-`tiles/v2/`, never new contents at `v1`'s. What a key holds is defined by
+as null), never 0; the token has none where access is 0. The contract is
+link's, `inst/extdata/tiles_habitat_v2.yaml` (columns, the zoom each stream
+order first appears at, 5 to 14); a change to it is a new version and a new
+key, `tiles/v3/`, never new contents at `v2`'s. link builds one version at a
+time, so v1 (`tiles_habitat_v1.yaml`, v2 without the token) is no longer built
+(owner, 2026-12-19). A v1 file lasts only in a root nobody publishes again:
+the next PUBLISH there lists v2 keys, refuses to drop the v1 one without
+`LNK_PUBLISH_REPLACE=1`, and deletes it with that set, so a map moves to the
+v2 key before it. The builder refuses parts with no
+access code, or with no token on an accessible segment
+(`.lnk_tiles_barrier_check()`), because the loader fills a column an older
+tree lacks with NULL and the tiles would silently lack it. What a key holds is defined by
 the YAML and the code together, so its identity is a fingerprint
 (`.lnk_tiles_fingerprint()`): the md5 of the YAML, the feature SQL the
 builder generates and tippecanoe's arguments. Each released version's value
@@ -1821,7 +1860,8 @@ the tiles test fails until an edit moves to a new version.
   are still the config's parts, and tiles at this version's key were built
   under this link's contract fingerprint. PUBLISH refuses a root that would
   drop a live tiles key (`.lnk_manifest_tiles_lost()`, by key, so a
-  `tiles/v2/` file does not stand in for the `v1` a map reads) or fill a
+  `tiles/v2/` file does not stand in for the `tiles/v1/` a map reads: the
+  first PUBLISH of v2 over a root with v1 tiles needs `LNK_PUBLISH_REPLACE=1`) or fill a
   published key under another fingerprint (`.lnk_manifest_tiles_redefined()`),
   both past `LNK_PUBLISH_REPLACE=1`, which also lifts the other regression
   checks and lets the stale delete remove the old key; and, past
@@ -1846,6 +1886,10 @@ the tiles test fails until an edit moves to a new version.
   prefix is outside the noncurrent-expiry rule for `habitat/`, so deleting it
   means deleting every object version. BULK and MORR: 2.8 min to build,
   20.1 MB, 0.2 min to publish (`data-raw/logs/tiles_trial_566/`).
+  Each trial takes its own prefix: the crossing-rule scenario beside
+  `default` and `default_tuned`, with version 2 tiles, is at
+  `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`
+  (`data-raw/logs/crossing_rule_630/`).
 - **Change tiles: one config against another (#593).**
   `lnk_tiles_diff_build(from, to)` writes one PMTiles file per pair at
   `tiles/diff/v1/<to>~<from>.pmtiles`, layer `habitat_change`, so a map shows
@@ -2020,7 +2064,10 @@ What a paused species does, and does not do:
   `streams_habitat_<sp>` table and every near-river pair it did not write this
   time (a paused species, or one no longer marked present), because their
   `id_segment` keys belong to the old segmentation. `study_area_verify.sql`
-  fails a run that leaves such rows for one of its groups.
+  fails a run that leaves such rows for one of its groups. The group's
+  `streams_mapping_code` rows go too (#630): a build with
+  `mapping_code = FALSE` leaves none, until a recompute or a build with codes
+  writes them.
 - **A group where only paused species are present is still modelled**, for its
   segments, barriers, access annotations (dams, PSCIS) and one mapping-code row
   per segment, with no habitat: other groups' recompute reads its barrier rows
@@ -2412,6 +2459,12 @@ next dispatch.**
     the minimal network; its segments and access equal `default_minimal`'s. A child of
     `default_minimal` setting only the two keys would fill nothing: the fill reaches a
     group only where classification reads discharge, and `default`'s table is all `cw`.
+  - **`default_tuned_xing`** (#630) is `default_tuned` with its own
+    `parameters_barrier_rules.csv` and nothing else (`fresh_default_tuned_xing`), so set
+    beside `default_tuned` it measures the outlet-drop rule alone (§2a): the same
+    segments, access and habitat, other barrier-below marks and second tokens. It needs
+    wet's table as `default_tuned` does, and `barriers_seed.R` refuses to seed it from
+    another bundle, because its barrier rules differ.
   - **Every host that runs a wet config needs wet's table**, `cw` groups included,
     because prepare joins discharge for every group; prepare stops with the load
     command when it is missing. `lnk_preflight_discharge(conn, cfg)` checks a database.

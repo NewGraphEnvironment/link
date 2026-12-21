@@ -418,3 +418,126 @@ test_that("a rule reading field_assessment needs the staged table (#557, DB)", {
   expect_error(.lnk_barrier_rules_apply(conn, s, rules_field()),
                "crossing_assessments_link does not exist")
 })
+
+
+# -- an outlet drop decides an assessed crossing (link#630) -------------------
+
+# default_tuned_xing's own rules against crossings whose drops are exact: one
+# row per case, the PSCIS view stood in for by a scratch table.
+local_crossings_xing <- function(conn, fixes = NULL, field = fa_row()[0, ],
+                                 env = parent.frame()) {
+  s <- paste0("zz_lnk_t630_", Sys.getpid(), "_", sample.int(1e6, 1))
+  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
+  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)),
+               envir = env)
+  x <- utils::read.csv(text = "id,source,status,pscis_status,drop
+1,PSCIS,BARRIER,ASSESSED,0.49
+2,PSCIS,PASSABLE,ASSESSED,0.5
+3,PSCIS,BARRIER,ASSESSED,0
+4,PSCIS,BARRIER,ASSESSED,
+5,PSCIS,POTENTIAL,ASSESSED,
+6,PSCIS,PASSABLE,ASSESSED,
+7,PSCIS,POTENTIAL,ASSESSED,0.3
+8,PSCIS,POTENTIAL,DESIGN,0.9
+9,PSCIS,PASSABLE,REMEDIATED,1.2
+10,PSCIS,PASSABLE,REMEDIATED,
+11,PSCIS,UNKNOWN,ASSESSED,0.6
+1000000001,MODELLED_CROSSINGS,POTENTIAL,,
+1000000002,MODELLED_CROSSINGS,PASSABLE,,
+d1,CABD,BARRIER,,
+d2,CABD,PASSABLE,,", colClasses = c(drop = "numeric"), na.strings = "",
+    stringsAsFactors = FALSE)
+  DBI::dbWriteTable(conn, DBI::Id(schema = s, table = "crossings"), data.frame(
+    aggregated_crossings_id = x$id, crossing_source = x$source,
+    barrier_status = x$status, pscis_status = x$pscis_status))
+  p <- x[x$source == "PSCIS", ]
+  DBI::dbWriteTable(conn, DBI::Id(schema = s, table = "pa"), data.frame(
+    stream_crossing_id = as.integer(p$id), outlet_drop = p$drop,
+    culvert_slope = NA_real_, length_or_width = NA_real_))
+  DBI::dbWriteTable(conn, DBI::Id(schema = s, table = "pscis"), data.frame(
+    stream_crossing_id = as.integer(p$id), modelled_crossing_id = NA_integer_))
+  .lnk_crossing_assessments_link_stage(
+    conn, s, list(crossing_assessments_link = field))
+  if (!is.null(fixes)) {
+    DBI::dbWriteTable(conn, DBI::Id(schema = s, table = "pscis_fixes"), fixes)
+    .lnk_crossings_apply_overrides(conn, s)
+  }
+  s
+}
+
+xing_ids <- function(conn, s) {
+  cfg <- lnk_config("default_tuned_xing")
+  .lnk_barrier_rules_apply(conn, s, .lnk_barrier_rules(cfg, lnk_load_overrides(cfg)),
+                           pscis_table = paste0(s, ".pa"))
+  r <- rule_ids(conn, s)
+  r[!is.na(r)]
+}
+
+test_that("0.5 m or more is a barrier, less is not, no drop keeps the status (#630, DB)", {
+  conn <- skip_if_no_db()
+  # a group with no corrections: pscis_fixes is absent, and reads as empty
+  s <- local_crossings_xing(conn)
+  r <- xing_ids(conn, s)
+  # left out: 1 (0.49), 3 (a drop of 0 is measured), 7 (POTENTIAL, 0.3),
+  # 6 (PASSABLE, no drop), 9 (remediated, an old drop of 1.2), 10, 1000000002, d2
+  expect_identical(r[order(names(r), method = "radix")], c(
+    "1000000001" = "status_modelled", "11" = "outlet_drop", "2" = "outlet_drop",
+    "4" = "status_unmeasured", "5" = "status_unmeasured", "8" = "outlet_drop",
+    "d1" = "dam_status"))
+})
+
+test_that("a reviewer's correction stands over the drop, each way (#630, DB)", {
+  conn <- skip_if_no_db()
+  s <- local_crossings_xing(conn, fixes = data.frame(
+    aggregated_crossings_id = c("2", "1", "4", "6"),
+    barrier_status = c("PASSABLE", "BARRIER", "PASSABLE", "POTENTIAL")))
+  r <- xing_ids(conn, s)
+  expect_false("2" %in% names(r))                    # 0.5 m, corrected to passable
+  expect_identical(r[["1"]], "status_corrected")     # 0.49 m, corrected to a barrier
+  expect_false("4" %in% names(r))                    # no drop, corrected to passable
+  expect_identical(r[["6"]], "status_corrected")     # no drop, corrected to a barrier
+  expect_identical(r[["8"]], "outlet_drop")          # no correction: the drop
+})
+
+test_that("our field assessment stands over the drop and the correction (#630, DB)", {
+  conn <- skip_if_no_db()
+  psc <- function(id, res) fa_row(stream_crossing_id = id, modelled_crossing_id = "",
+                                  barrier_result_code = res)
+  s <- local_crossings_xing(
+    conn,
+    fixes = data.frame(aggregated_crossings_id = c("3", "4"),
+                       barrier_status = c("BARRIER", "BARRIER")),
+    field = rbind(psc("8", "PASSABLE"), psc("1", "BARRIER"), psc("3", "PASSABLE"),
+                  psc("5", "PASSABLE"), fa_row(modelled_crossing_id = "1"),
+                  fa_row(modelled_crossing_id = "2", barrier_result_code = "BARRIER")))
+  r <- xing_ids(conn, s)
+  expect_false("8" %in% names(r))                    # 0.9 m, ours passable
+  expect_identical(r[["1"]], "field_assessment")     # 0.49 m, ours a barrier
+  expect_false("3" %in% names(r))                    # corrected to a barrier, ours passable
+  expect_false("5" %in% names(r))                    # no drop, ours passable
+  expect_false("1000000001" %in% names(r))
+  expect_identical(r[["1000000002"]], "field_assessment")
+  expect_identical(r[["4"]], "status_corrected")
+})
+
+test_that("two corrections of one crossing are refused (#630, DB)", {
+  conn <- skip_if_no_db()
+  s <- local_crossings_xing(conn, fixes = data.frame(
+    aggregated_crossings_id = c("2", "2"), barrier_status = c("PASSABLE", "BARRIER")))
+  expect_error(xing_ids(conn, s), "two rows correct PSCIS crossing 2")
+})
+
+test_that("a status_correction row is scoped to PSCIS and needs the file (#630)", {
+  ld <- function(scope, fixes = data.frame()) {
+    list(parameters_barrier_rules = rules_df(list(
+      source_table = "status_correction", operator = "is_null", value = NA,
+      applies_to = scope)), user_pscis_barrier_status = fixes)
+  }
+  for (scope in c("*", "CABD", "PSCIS;MODELLED_CROSSINGS")) {
+    expect_error(.lnk_barrier_rules(list(), ld(scope)),
+                 "status_correction row must have applies_to PSCIS", info = scope)
+  }
+  expect_no_error(.lnk_barrier_rules(list(), ld("PSCIS")))
+  expect_error(.lnk_barrier_rules(list(), ld("PSCIS", NULL)),
+               "declares no user_pscis_barrier_status")
+})

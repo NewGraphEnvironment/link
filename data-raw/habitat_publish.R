@@ -13,7 +13,7 @@
 #
 # --tiles: after the export, build each exported config's PMTiles
 # (lnk_tiles_build(), link#335; tippecanoe on the PATH) at
-# tiles/v1/config=<config>.pmtiles and list them in the manifest. Without it
+# tiles/v2/config=<config>.pmtiles and list them in the manifest. Without it
 # an exported config has no tiles: they were built from the parts it
 # replaced, and PUBLISH refuses to drop live tiles.
 # --tiles-diff=<to>~<from>: after that, build the change tiles of config <to>
