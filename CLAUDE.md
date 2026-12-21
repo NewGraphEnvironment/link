@@ -349,7 +349,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-11-23) — drivers need an explicit config; a standalone run is labelled; the legacy `wsgs_*` path is retired (#475, 0.89.0)
 
-**Backlog move 7 (#475) lands as one release: #278, #281, #181, #166; #179 and #110 close as retired.** Every `data-raw/` driver refuses to run without a config, the three that write persist tables also refuse a non-`bcfishpass` bundle with no `LNK_SCHEMA`, `study_area_run.sh` prints a decisions block before its first write, a standalone `wsg_run_one.R` / `wsg_recompute_one.R` needs `LNK_RUN_LABEL` (its `run_uid` stays NULL, so PUBLISH still refuses it), and `state_clean.sh --tables=` drops named tables locally (or on `--hosts=`). The nine legacy scripts are deleted. Mechanics: RUNBOOK §8d and the single-group path in §8c. Tests: `test-driver_config.R`, `test-state_clean.R` (local only; `data-raw/` skips in CI).
+**Backlog move 7 (#475) lands as one release: #278, #281, #181, #166; #179 and #110 close as retired.** Every `data-raw/` driver refuses to run without a config, the three that write persist tables also refuse a non-`bcfishpass` bundle with no `LNK_SCHEMA`, `study_area_run.sh` prints a decisions block before its first write, a standalone `wsg_run_one.R` / `wsg_recompute_one.R` needs `LNK_RUN_LABEL` (its `run_uid` stays NULL, so PUBLISH still refuses it), and `state_clean.sh --tables=` drops named tables locally (or on `--hosts=`). The nine legacy scripts are deleted. Mechanics: RUNBOOK §8d and the single-group path in §8c. Tests: `test-driver_config.R`, `test-state_clean.R` (under `R CMD check` the `data-raw/` scripts are absent and these skip; the `source-tests` job runs them).
 
 **Owed:** the pre-run gate runs before the next provincial run (this voids any record). Hosts and jobs calling a retired script or omitting a config move to `study_area_run.sh --config=`.
 
@@ -715,7 +715,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - **Access is its own axis because #326 cuts only where a modelled species' access changes.** Access gradients, `observation_*` lifts, `cfg$species`, presence, the code-held access-class map and `lnk_presence()`'s groups all move segments. A network is `cut` + `acc`.
 - **The spec folds nothing a reader distinguishes.** Code-check rounds 1 and 2 each found folds (locale sort, `t`/`TRUE`, NA/"", upper-cased species, dropped class names, 15-digit doubles, duplicate keys hidden by row sorting); round 3 verified a 17-step enumeration (`planning/archive/2026-10-issue-414-output-vocabulary/review-enumeration.md`). A spurious new token is the accepted direction.
 - **Data vintage gets no token:** observation records, the bcfishpass CSVs' rows, `observation_exclusions.csv` (operator: a correction list), FWA. Species pooling is validator-only. Whether the definite-barrier, control and habitat-classification files are present is in the cut spec; their rows are vintage.
-- **The append-only test against `origin/main` runs only in a checkout** (CI's shallow clone and `R CMD check` skip it). The recompute is not checked against the build's tokens.
+- **The append-only test against `origin/main` runs only in a checkout** (`R CMD check` skips it; the `source-tests` job runs it, on a checkout with the whole history). The recompute is not checked against the build's tokens.
 - **A code change in link or fresh that moves cuts needs a new token by hand**, and so does any change to `.lnk_vocabulary_canonical()` (it re-specs every `acc` row).
 
 ## Status (2026-10-29, night) — the recompute walks each barrier set once and builds arrays only where it reads them (#394)
@@ -1915,6 +1915,14 @@ Relates to NewGraphEnvironment/sred#24 — crossing connectivity interpretation 
 Operating rules learned on this repo. Migrated from machine-local Claude memory
 so they travel to every machine.
 
+### A test that reads the source tree runs in `source-tests`, not in `R CMD check`
+
+`R CMD check` tests the built package, which holds no `R/`, no `data-raw/` and no git history (`.Rbuildignore`), so a test guarded by `skip_if_not(dir.exists(<source>))` skips there. The `source-tests` job in `.github/workflows/R-CMD-check.yaml` runs `devtools::test()` from a full-history checkout, with no `PG*` variable (live database tests still skip), lists every skip with its reason, and fails on a test failure, or on a skip whose reason is not on the job's list (no database, a tool or sibling checkout the runner lacks, a locale), so a source file or ref that stops resolving cannot read green. A new test that reads the source tree needs no workflow change; a new kind of accepted skip is added to that list.
+
+**Why:** #622's merge left `test-dictionaries.R` failing on `main` while CI read green (link#635).
+
+**How to apply:** read the job's skip list on a pull request that adds a source-tree test; the job is advisory, not a required check (owner, link#645).
+
 ### Surface design decisions before writing code
 
 For load-bearing choices — function naming, family vs singleton, prefix, scope — present two or three concrete options with tradeoffs and let the user pick.
@@ -2775,12 +2783,12 @@ Install: `pak::pak("NewGraphEnvironment/gq")`
 - **Ask Wayback, not the map, for newer Esri imagery** — call `dft_wayback_captures(zoom = z)` once per zoom, 10 to 22, and compare: one call keeps one zoom per feature
 - **Give a web map hex colours, never R colour names** — MapLibre (mapgl) cannot parse `grey80` and drops the whole layer. Convert with `m <- grDevices::col2rgb(x, alpha = TRUE); grDevices::rgb(t(m[1:3, ]), alpha = m[4, ], maxColorValue = 255)`, refusing `NA` first: it converts to transparent
 - **Choose the window by measuring** — grid the area and draw the part where the story separates; the first window tried rarely shows it
-- **Every map places its reader** — town labels on every map, from `gns_geographical_names_sp` (the source gq's `town` style names), and the river named on the map and in the caption. An article's static map also gets Esri World Topographic Map blended with World Shaded Relief (`gq_basemap_tiles()`, `gq_basemap_blend()`), Freshwater Atlas stream names, and data colours that stand off its blue water
+- **Every map places its reader** — town labels on every map (from `gns_geographical_names_sp`, gq's `town`, or, on a web map, a basemap naming them), and the river named on the map and in the caption. An article's static map also gets Esri World Topographic Map blended with World Shaded Relief (`gq_basemap_tiles()`, `gq_basemap_blend()`), Freshwater Atlas stream names, and data colours that stand off its blue water
 - **Labels follow the registry, with a halo, never a box**
 - **Compare two rules side by side** — a pair across the page, each map showing what that rule alone holds
 - **Draw in BC Albers with tiles warped to it** (`crs = 3005`), and rasterize a large polygon onto the window rather than `st_crop()` it: both failures cut the layer silently
 
-*26 lines of evidence for this rule are in `conventions/cartography.md`.*
+*29 lines of evidence for this rule are in `conventions/cartography.md`.*
 
 ## Self-Review (after every render)
 
@@ -5445,7 +5453,7 @@ exclusions: list(
    - Don't list every function; the pkgdown reference page is the single
      source of truth for what's in the package.
 2. **Leave the version to the merge:** add the bullet under the development heading, change no
-   version, and put `Bump: major|minor|patch` on its own line in the PR body; `/gh-pr-merge`
+   version, and put `Bump: major|minor|patch|none` on its own line in the PR body; `/gh-pr-merge`
    releases (the first: `first-release=0.1.0`).
 3. With no merge: commit "Release vX.Y.Z", then `git tag vX.Y.Z && git push && git push --tags`.
 
@@ -5453,7 +5461,7 @@ exclusions: list(
 
 ### Scaffold checklist
 
-- Right after `gh repo create`, the repo's `ecosystem.yml` row, with a tagline, in its own soul PR with soul's README re-rendered (`uv run --script scripts/ecosystem/ecosystem_registry.py render --readme README.md`), merged before the next daily registry check at 13:17 UTC, which fails a repo with no row
+- Right after `gh repo create`, the repo's `ecosystem.yml` row, with a tagline, in its own soul PR with soul's README re-rendered (`uv run --script scripts/ecosystem/ecosystem_registry.py render --readme README.md`), merged within 7 days, when the daily registry check starts failing a repo with no row
 - `usethis::create_package(".")`
 - `usethis::use_mit_license("New Graph Environment Ltd.")`; `Authors@R` as in `/citation-cff`
 - `usethis::use_testthat(edition = 3)`, with one real test: git keeps no empty `tests/testthat/`, and testthat aborts on one with `No test files found.`

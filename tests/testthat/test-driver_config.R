@@ -1,7 +1,8 @@
 # The data-raw drivers refuse to run without an explicit config (link#278), and
 # the three that write persist tables refuse a bundle other than bcfishpass with
 # no LNK_SCHEMA. data-raw/ is .Rbuildignore'd, so under R CMD check the scripts
-# are absent and these skip; devtools::test() from the source tree runs them.
+# are absent and these skip; devtools::test() from the source tree runs them, and
+# the source-tests job in .github/workflows/R-CMD-check.yaml does so in CI.
 # LNK_TEST_DRIVER_DIR points the tests at a mutant copy of data-raw/ (proving
 # they fail). Mutate only the shell drivers that way: a mutant R driver that
 # accepts a config connects to the local fwapg and models for real.
