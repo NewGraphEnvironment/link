@@ -2,7 +2,7 @@
 
 mode: branch
 ended: enumeration
-rounds: 5
+rounds: 6
 inside-fix: yes
-reviewed: 848c7ca8334e4e61044fad612174a92eafeb2c0f
-set: 164 claims: the 120 round 3 enumerated, 44 Phase 4 claims in round 4 (12 of them re-checked in round 5 after its fix)
+reviewed: ed18026f750333c805473cea1e76cb5cc6d60925
+set: 170 claims: the 164 of rounds 3 to 5, and round 6's six checks over Phase 5 (the pin, the tag diff, every dictionary line reference, the internals' formals, a repo-wide sweep for the fix's old tense, the merge)
