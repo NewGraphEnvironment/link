@@ -111,10 +111,10 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 
 ## Phase 1: write the pass, file the umbrellas, open the PR
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5 (re-list against the frozen set; read the fresh release list again, and where the exports are released write move 49 `open`, drop "(waiting)" from its umbrella's title, the "**Waiting** on" sentence and "while this waits" from its body, and correct the `**Verified:**` clause that says they are in no release; the append from `findings.md`: the `**Verified:**` block, the two Moves rows, the two `## Order` rows, the two batch sections before `## Singles`, the tracks edit; then the coverage check with `SWEEP_ISSUE=655`), then step 6 (`UMBRELLAS=2`, the scan)
-- [ ] Step 7: file the two umbrellas and the research issue (titles and bodies above, each Touches line copied in from the file), write the umbrella numbers into the Moves rows, the `## Order` rows and the carry lines, run the tick check, `lanes` and the model check; no closures to comment
-- [ ] Step 8 on this branch, never the default branch
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] `/backlog-sweep` step 5 (re-list against the frozen set; read the fresh release list again, and where the exports are released write move 49 `open`, drop "(waiting)" from its umbrella's title, the "**Waiting** on" sentence and "while this waits" from its body, and correct the `**Verified:**` clause that says they are in no release; the append from `findings.md`: the `**Verified:**` block, the two Moves rows, the two `## Order` rows, the two batch sections before `## Singles`, the tracks edit; then the coverage check with `SWEEP_ISSUE=655`), then step 6 (`UMBRELLAS=2`, the scan)
+- [x] Step 7: file the two umbrellas and the research issue (titles and bodies above, each Touches line copied in from the file), write the umbrella numbers into the Moves rows, the `## Order` rows and the carry lines, run the tick check, `lanes` and the model check; no closures to comment
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #655` outside any code span, and saying that the schemas and root #630's trial was built in stay until move 48 merges, and that nothing opens move 49 by itself: the next sweep, or a hand edit, does once fresh has released
 

@@ -79,3 +79,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-22
+
+- Resumed; nothing on main moved since the park, the issue carried no answers, and the plan had no open decisions
+- Re-list at the go: 24 open against 24 frozen, no difference; fresh's latest release is still v0.61.3 and its exports are in an open pull request, so move 49 stays waiting
+- Wrote the pass into `planning/backlog.md`; filed #656 (move 48), #657 (move 49) and #658 (the research issue, left for the next pass to place)
+- Checks: coverage places all 24 (#655 is the pass's own); every open move ticks on a copy; lanes print the one `CLASH 48 49: RUNBOOK.md`; the public scan is clean, and fires on a planted reference
+- Next: `/code-check branch`, archive, pull request
