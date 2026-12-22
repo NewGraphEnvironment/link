@@ -87,3 +87,4 @@ mandate; the merge stays with me.
 - Wrote the pass into `planning/backlog.md`; filed #656 (move 48), #657 (move 49) and #658 (the research issue, left for the next pass to place)
 - Checks: coverage places all 24 (#655 is the pass's own); every open move ticks on a copy; lanes print the one `CLASH 48 49: RUNBOOK.md`; the public scan is clean, and fires on a planted reference
 - Next: `/code-check branch`, archive, pull request
+- `/code-check branch`: three rounds, all clean. Round 1 noted that fresh decides per internal rather than retiring all three; corrected in batch 64 and in #657's body (0c127725)
