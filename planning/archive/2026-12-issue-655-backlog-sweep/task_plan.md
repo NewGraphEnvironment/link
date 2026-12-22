@@ -46,7 +46,7 @@ Batch 63's gate is the publish to the trial prefix, on the owner's word; headles
 ```markdown
 **If we do it:** `research/access_columns.md` says which column answers "is this segment accessible" as the code and the persisted schemas stand, with a current `**Verified:**` date. **If we never do:** it keeps telling a reader that `fresh_default` is not settled and that a tolerance in fresh is coming, and every backlog pass flags it.
 
-The research check flags it on `age`: its `**Verified:**` line reads 2026-10-20, more than 60 days ago (`research_check.sh`, 2026-12-22; 1,445 words). Stale at the read, against `origin/main` (c5acfc0f):
+The research check flags it on `age`: its `**Verified:**` line reads 2026-10-20, more than 60 days ago (read 2026-12-22; 1,445 words). Stale at the read, against `origin/main` (c5acfc0f):
 
 - "Which schemas are settled" lists `fresh_default` as not settled; it was rebuilt province-wide on 2026-10-23 and again on 2026-11-03, each run ending in a recompute.
 - "A fresh-side tolerance" for the near-equal case points at an issue fresh closed on 2026-12-03 as not planned.
@@ -116,13 +116,13 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - [x] Step 7: file the two umbrellas and the research issue (titles and bodies above, each Touches line copied in from the file), write the umbrella numbers into the Moves rows, the `## Order` rows and the carry lines, run the tick check, `lanes` and the model check; no closures to comment
 - [x] Step 8 on this branch, never the default branch
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #655` outside any code span, and saying that the schemas and root #630's trial was built in stay until move 48 merges, and that nothing opens move 49 by itself: the next sweep, or a hand edit, does once fresh has released
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #655` outside any code span, and saying that the schemas and root #630's trial was built in stay until move 48 merges, and that nothing opens move 49 by itself: the next sweep, or a hand edit, does once fresh has released
 
 ## Validation
 
 - [x] Tests pass (no code changes; the tick check and coverage check stand in)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Proof: step 5's coverage check reads every frozen issue placed; step 7's tick check ticks every open move on a copy; `lanes` prints only the `RUNBOOK.md` clash of moves 48 and 49; step 6's scan reads clean. All four were run on the draft in this session with stand-in umbrella numbers, and read so.
