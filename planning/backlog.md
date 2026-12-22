@@ -1436,8 +1436,8 @@ returns `character(0)` or the internals check goes. The `fresh (>=)` floor and t
 the release that carries the exports. A line added or removed in `R/lnk_config.R` moves the ones
 `dictionary_species_modelled.csv` cites and the bundles' `README.md` renders, which a test checks. No output moves from the exports: each returns the
 internal's own value; the plan reads that release's other changes under fresh's `R/` before saying so of the pin.
-The pin voids the pre-run gate's record, so this merges before move 17's gate or after its runs; it is not a wait. The three other internals the issue lists, off the run path, stay as they are. fresh retires its
-internals and their contract test once this has merged. Done when: no `getFromNamespace()` call on fresh is left
+The pin voids the pre-run gate's record, so this merges before move 17's gate or after its runs; it is not a wait. The three other internals the issue lists, off the run path, stay as they are. Once this is merged
+and released, fresh drops its contract test and decides for each internal whether it folds into its export. Done when: no `getFromNamespace()` call on fresh is left
 in `R/`, the preflight passes with no internals listed and still fails on a fresh without the exports, and the
 suite passes at the new pin.
 Members: #654.
