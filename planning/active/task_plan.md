@@ -15,6 +15,14 @@ Sweep: 2 moves, 3 batches, 0 closures, 29/29 placed
 - How #661 is fixed (number the rows by `cabd_id`, rather than leave `ogc_fid` out of the digest) is a mechanism: both change the recorded digest once, as any digest free of the arrival order must, and the issue tested the first. The owner's 2026-11-22 answer on #494 set the column layout, which stays; its reason, that recorded digests stay valid, no longer holds (review).
 - Models: `sonnet` for both (well specified, tests in place; a documents re-read).
 
+## Open decisions
+
+1. **What move 50 carries, now that PR #663 fixes #661.** Found at the resume, 2026-12-23: PR #663 (`Closes #661`, opened 15:17Z, checks green) does all of batch 65, the first half of the approved move 50. The pass's search for open work covered the other repositories and not this one.
+   - (a) Recommended: file one umbrella, move 50, carrying #660 and #658; #661 is listed as closing through PR #663. The reason #658 had a move of its own was that the fix's release should not wait on it, and the fix now has its own pull request.
+   - (b) File two umbrellas, move 50 for #660 alone and move 51 for #658; #661 as in (a).
+   - (c) File both umbrellas as approved, batch 65 included, and close PR #663 or fold it into move 50.
+   - If not answered: nothing is filed, and the branch stops here.
+
 ## The report
 
 **Read:** 29 open issues (the frozen set, `findings.md`). Three were placed nowhere: #658, #660 and #661, each read in full with its comments (none). #662 is this pass's own issue, named on the `**Verified:**` line. The other 25 are placed: moves 15, 17, 25, 48 and 49 with their umbrellas and members (#500, #491, #502, #490, #510, #537, #201, #83, #656, #631, #657, #654), the singles (#203, #224, #270, #332, #366), and the tracks line (#377, #410, #411, #418, #466, #487, #540, #577).
