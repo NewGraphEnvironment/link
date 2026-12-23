@@ -233,17 +233,18 @@ test_that("cabd_load stages the API, then rebuilds the table in one transaction"
   expect_match(ogr, "https://x/dams OGRGeoJSON", fixed = TRUE)
   expect_false(grepl("OGR_TRUNCATE", ogr, fixed = TRUE))
   # One script: drop without CASCADE, rebuild with the attribute list read from
-  # the catalog (no field named in it), key and index, staging dropped, commit.
+  # the catalog, key and index, staging dropped, commit.
   s <- sub("(?s).*psql<<\n(.*)\n<<psql.*", "\\1", calls, perl = TRUE)
   expect_match(s, "^BEGIN;", perl = TRUE)
   expect_match(s, "COMMIT;$", perl = TRUE)
   expect_match(s, "DROP TABLE IF EXISTS cabd.dams;", fixed = TRUE)
   expect_false(grepl("CASCADE", s, fixed = TRUE))
   expect_match(s, "attname NOT IN ('ogc_fid', 'geom')", fixed = TRUE)
-  expect_match(s, "SELECT ogc_fid, geom, %s FROM cabd.dams_load", fixed = TRUE)
+  expect_match(s, "AS ogc_fid, geom, %s\\s+FROM cabd.dams_load", perl = TRUE)
   expect_match(s, "ADD PRIMARY KEY (ogc_fid)", fixed = TRUE)
   expect_match(s, "DROP TABLE cabd.dams_load;", fixed = TRUE)
-  expect_false(grepl("cabd_id", s, fixed = TRUE))
+  # cabd_id is the one field named: ogc_fid is numbered by it (link#661).
+  expect_match(s, 'row_number() OVER (ORDER BY cabd_id COLLATE "C")', fixed = TRUE)
 })
 
 test_that("cabd_load refuses a table that does not start ogc_fid, geom", {
@@ -358,6 +359,29 @@ test_that("cabd_load gives one table from no table, a geom-last one and its own"
     expect_equal(r$status, 0L, info = r$out)
     expect_identical(cabd_shape(lv, tbl), first)
   }
+})
+
+test_that("cabd_load gives one table whatever order the API sends the dams in (link#661)", {
+  lv <- cabd_live()
+  src <- testthat::test_path("fixtures", "cabd_494", "dams.geojson")
+  tbl <- paste0(lv$schema, ".dams")
+  x <- jsonlite::fromJSON(src, simplifyVector = FALSE)
+  ids <- vapply(x$features, function(f) f$properties$cabd_id, character(1))
+  # Every order of the fixture's three dams, the arrival order among them.
+  orders <- list(1:3, c(1, 3, 2), c(2, 1, 3), c(2, 3, 1), c(3, 1, 2), 3:1)
+  shapes <- lapply(orders, function(o) {
+    f <- withr::local_tempfile(fileext = ".geojson")
+    # GDAL names the layer after the file unless the collection carries a name.
+    y <- list(type = x$type, name = "dams", features = x$features[o])
+    jsonlite::write_json(y, f, auto_unbox = TRUE, null = "null", digits = NA)
+    r <- cabd_live_run(lv, sprintf("cabd_load %s dams %s %s.dams_load", shQuote(f), tbl, lv$schema))
+    expect_equal(r$status, 0L, info = r$out)
+    cabd_shape(lv, tbl)
+  })
+  for (s in shapes[-1]) expect_identical(s, shapes[[1]])
+  got <- DBI::dbGetQuery(lv$conn, sprintf("SELECT ogc_fid, cabd_id FROM %s ORDER BY ogc_fid", tbl))
+  expect_identical(got$ogc_fid, 1:3)
+  expect_identical(got$cabd_id, sort(ids, method = "radix"))
 })
 
 test_that("cabd_load refuses, leaving the table, when a view depends on it", {
