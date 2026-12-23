@@ -3142,11 +3142,13 @@ in one transaction.
 It also numbers `ogc_fid` itself, by `cabd_id` (link#661). GDAL numbers rows as
 they arrive, and the API does not always send the dams in one order: on
 2026-12-22 three requests at one moment returned the same 2,593 dams in two
-orders, and two hosts holding the same dams were refused by `compare_inputs`.
-An md5 recorded before this rule is over GDAL's numbers, so it does not match
-one recorded after it even where no dam changed: load every host of a run with
-the same version, and expect a build from before it to read as `changed since
-build` once its database reloads.
+orders, and a two-host run whose loads held 2,593 rows each was refused by
+`compare_inputs`. An md5 recorded before this rule is over GDAL's numbers, so
+it does not match one recorded after it even where no dam changed. Load every
+host of a run with the same version. Once a database reloads, a build from
+before the rule whose snapshot the export root does not hold reads as `changed
+since build`, and the downstream input comparison (`R/lnk_downstream.R`)
+reports `cabd.dams` as differing from such a build.
 
 The table is dropped without `CASCADE`: ogr2ogr's own drop under `-overwrite`
 takes a view over the table with it silently, and a plain `DROP` fails the snapshot instead (nothing
