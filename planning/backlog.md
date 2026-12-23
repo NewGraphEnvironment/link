@@ -1494,8 +1494,8 @@ wrote to it before calling it settled); (b) the tolerance in fresh for the near-
 closed as not planned, and `RUNBOOK.md` §3 points at the same one as a fix that could come; (c) the lift thresholds of
 5 records for grayling and kokanee are 2 in `default` now, so the conclusion that grayling's 1 to 3 records leave ELKR,
 BULL and TURN blocked is read again at 2; (d) kokanee's presence, given as CARP, NATR and PARS, is 129 groups since
-#553. `CLAUDE.md`'s 2026-10-20 status (#349) carries (a) and (b) too, and is corrected with them. `research/README.md`'s row changes only if the file's scope moves. Gate: none; the file says what the code does.
-Done when: (a) to (d) are each corrected, (a) and (b) in `CLAUDE.md` too, and the research check reads the file `OK`.
+#553. `CLAUDE.md` states all four in its 2026-10-20 status (#349), and (c)'s threshold again in its 2026-10-31 status on #402. `research/README.md`'s row changes only if the file's scope moves. Gate: none; the file says what the code does.
+Done when: (a) to (d) are each corrected in every one of the three files that states it, and the research check reads the file `OK`.
 Members: #658.
 
 ## Singles
