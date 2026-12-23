@@ -86,3 +86,6 @@ mandate; the merge stays with me.
 - PR #663 found open for #661; asked the owner, who chose one umbrella. Filed #664 and edited #502, #510 and #657.
 - Checks on the written file: 29 of 29 placed (#662 exempt), every open move ticks on a copy, three `UNORDERED` clashes on `RUNBOOK.md` (48, 49 and 50), scan clean.
 - Next: `/code-check branch`, archive, PR
+- `/code-check branch` round 1 (one finding, fixed): `CLAUDE.md` repeats two of batch 66's stale statements, so it joined batch 66's Touches and Done when, and #664's body. Reworded: batch 66's Touches, its sentence on `CLAUDE.md`, its Done when.
+- Noted and not changed, for the PR body: batch 25 says knowledge#220 waits on move 17, and that issue was closed as not planned on 2026-11-29.
+- Next: rounds 2 and 3 at least (findings to `planning/active/review-round<N>.md`, reviewers unnamed), the verdict by `/code-check` step 4b's block, `/planning-archive`, `/gh-pr-push` with `Closes #662`, then the PR's checks. The merge is the owner's.
