@@ -121,13 +121,14 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - [x] Also in step 7, edit two issue bodies (review). #502: "Waiting on the operator's word for the runs, and on nothing else: every move named below had merged by 2026-12-22." becomes "Waiting on the operator's word for the runs, and on move 50; every other move named below had merged by 2026-12-22.", and its batch 25 paragraph gains at its end "The 2026-12-23 pass (#662) adds move 50 (#661, the dams numbered by `cabd_id`: without it a run on more than one host can stop at the host pre-flight)." #510: its third box ends "so its `cabd.dams` is in the one column layout and numbered by `cabd_id`; only after the release that carries #661"
 - [x] Step 8 on this branch, never the default branch
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #662` outside any code span
+- [x] `/planning-archive`
+- `/gh-pr-push` follows this archive, the PR body carrying `Closes #662` outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes; the tick check and coverage check stand in)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Proof: step 5's coverage check reads every frozen issue placed; step 7's tick check ticks every open move on a copy; `lanes` prints `RUNBOOK.md` clashes and the ordered `CLAUDE.md` clash of moves 17 and 50, nothing else; step 6's scan reads clean. Coverage, ticks and lanes were run on the draft in this session with stand-in umbrella numbers, and read so.
