@@ -79,3 +79,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-23 (resume)
+
+- main had not moved; the open issues still equalled the frozen 29. fresh had released v0.62.0 and v0.63.0, so move 49 is open.
+- PR #663 found open for #661; asked the owner, who chose one umbrella. Filed #664 and edited #502, #510 and #657.
+- Checks on the written file: 29 of 29 placed (#662 exempt), every open move ticks on a copy, three `UNORDERED` clashes on `RUNBOOK.md` (48, 49 and 50), scan clean.
+- Next: `/code-check branch`, archive, PR

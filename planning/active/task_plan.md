@@ -4,7 +4,7 @@
 
 A backlog sweep, run as planned work. Its plan session reads the open issues and parks the report as its plan. The build then writes `planning/backlog.md`, files the umbrella issues, and opens one pull request that closes this issue when it merges.
 
-Sweep: 2 moves, 3 batches, 0 closures, 29/29 placed
+Sweep: 1 move, 2 batches, 0 closures, 29/29 placed (2 moves and 3 batches at the park)
 
 ## Decided at the gate
 
@@ -14,14 +14,10 @@ Sweep: 2 moves, 3 batches, 0 closures, 29/29 placed
 - Move 17 (the provincial runs) gains move 50 in `waits on`: a real dependency, since its runs use more than one host and each host's reload has to follow the fix. No other existing row changes.
 - How #661 is fixed (number the rows by `cabd_id`, rather than leave `ogc_fid` out of the digest) is a mechanism: both change the recorded digest once, as any digest free of the arrival order must, and the issue tested the first. The owner's 2026-11-22 answer on #494 set the column layout, which stays; its reason, that recorded digests stay valid, no longer holds (review).
 - Models: `sonnet` for both (well specified, tests in place; a documents re-read).
+- At the resume, 2026-12-23 (owner, asked with three options): one umbrella, move 50 (#664), carrying #660 and #658 as batches 65 and 66. PR #663, open with green checks, already fixes #661, so no batch carries it and it is a line in `## Singles`; the search for open work had covered the other repositories and not this one. This replaces the three bullets above on moves 50 and 51 and on how #661 is fixed; move 17 waits on PR #663, in batch 25's prose and #502, not on move 50.
+- fresh v0.62.0 (2026-12-23, after the park) exports the three functions, so move 49 is `open`.
 
-## Open decisions
-
-1. **What move 50 carries, now that PR #663 fixes #661.** Found at the resume, 2026-12-23: PR #663 (`Closes #661`, opened 15:17Z, checks green) does all of batch 65, the first half of the approved move 50. The pass's search for open work covered the other repositories and not this one.
-   - (a) Recommended: file one umbrella, move 50, carrying #660 and #658; #661 is listed as closing through PR #663. The reason #658 had a move of its own was that the fix's release should not wait on it, and the fix now has its own pull request.
-   - (b) File two umbrellas, move 50 for #660 alone and move 51 for #658; #661 as in (a).
-   - (c) File both umbrellas as approved, batch 65 included, and close PR #663 or fold it into move 50.
-   - If not answered: nothing is filed, and the branch stops here.
+The report below is the parked one, kept as approved; what was written is `planning/backlog.md`.
 
 ## The report
 
@@ -118,12 +114,12 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 
 ## Phase 1: write the pass, file the umbrellas, open the PR
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5: merge `origin/main` first (move 48 may have merged and ticked its row), re-list against the frozen set, and read fresh's releases again (where the three exports are out, write move 49 `open`, correct the `**Verified:**` clause, and drop "(waiting)" from #657's title and its "**Waiting** on" sentence). Where move 48 has merged, correct the clause saying it is claimed and put #656 and #631 under `## Closed and transferred`. Then the append from `findings.md`: the `**Verified:**` block, the two Moves rows, move 17's `waits on`, the three `## Order` rows, the sentence in batch 25, the three batch sections before `## Singles`; then the coverage check with `SWEEP_ISSUE=662`
-- [ ] Step 6 (`UMBRELLAS=2`, the scan)
-- [ ] Step 7: file the two umbrellas (titles and bodies above), write their numbers into the Moves rows, the `## Order` rows and the carry lines, run the tick check, `lanes` and the model check; no closures to comment
-- [ ] Also in step 7, edit two issue bodies (review). #502: "Waiting on the operator's word for the runs, and on nothing else: every move named below had merged by 2026-12-22." becomes "Waiting on the operator's word for the runs, and on move 50; every other move named below had merged by 2026-12-22.", and its batch 25 paragraph gains at its end "The 2026-12-23 pass (#662) adds move 50 (#661, the dams numbered by `cabd_id`: without it a run on more than one host can stop at the host pre-flight)." #510: its third box ends "so its `cabd.dams` is in the one column layout and numbered by `cabd_id`; only after the release that carries #661"
-- [ ] Step 8 on this branch, never the default branch
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] `/backlog-sweep` step 5: merge `origin/main` first (move 48 may have merged and ticked its row), re-list against the frozen set, and read fresh's releases again (where the three exports are out, write move 49 `open`, correct the `**Verified:**` clause, and drop "(waiting)" from #657's title and its "**Waiting** on" sentence). Where move 48 has merged, correct the clause saying it is claimed and put #656 and #631 under `## Closed and transferred`. Then the append from `findings.md`: the `**Verified:**` block, the two Moves rows, move 17's `waits on`, the three `## Order` rows, the sentence in batch 25, the three batch sections before `## Singles`; then the coverage check with `SWEEP_ISSUE=662`
+- [x] Step 6 (one umbrella as decided at the resume, the scan)
+- [x] Step 7: file the umbrella (#664; planned as two), write their numbers into the Moves rows, the `## Order` rows and the carry lines, run the tick check, `lanes` and the model check; no closures to comment
+- [x] Also in step 7, edit two issue bodies (review). #502: "Waiting on the operator's word for the runs, and on nothing else: every move named below had merged by 2026-12-22." becomes "Waiting on the operator's word for the runs, and on move 50; every other move named below had merged by 2026-12-22.", and its batch 25 paragraph gains at its end "The 2026-12-23 pass (#662) adds move 50 (#661, the dams numbered by `cabd_id`: without it a run on more than one host can stop at the host pre-flight)." #510: its third box ends "so its `cabd.dams` is in the one column layout and numbered by `cabd_id`; only after the release that carries #661"
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #662` outside any code span
 

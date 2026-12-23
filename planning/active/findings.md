@@ -10,6 +10,8 @@ Start it with `/planning-init <this issue> park review`.
 
 ## The append
 
+As parked. The build wrote it with one umbrella (#664): batch 66 here is batch 65 in the file, 67 is 66, and batch 65 here is not in it (PR #663).
+
 Each block goes into `planning/backlog.md` as written, `<move 50's umbrella>` and `<move 51's umbrella>` replaced by the numbers step 7 files.
 
 Before the line that opens "How to use this file", with a blank line after it:
