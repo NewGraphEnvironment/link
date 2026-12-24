@@ -38,10 +38,14 @@ PMTiles file from
 [`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md):
 `key`, `md5`, `bytes`, `version_id` once published, the md5s of the
 parts it was built from, and how it was built; an empty list in a tree
-with none) and `tiles_diff` (per pair of configs, its change tiles from
+with none), `tiles_diff` (per pair of configs, its change tiles from
 [`lnk_tiles_diff_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_diff_build.md),
-the same fields with `from` and `to`; an empty list in a tree with
-none).
+the same fields with `from` and `to`; an empty list in a tree with none)
+and `rollup` (the roll-up table from
+[`lnk_scenario_rollup()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_rollup.md):
+`key`, `md5`, `bytes`, `rows`, `version_id` once published, its
+`sources`, each build's `barrier_rules` and `build`; an empty list in a
+tree with none).
 
 ## Details
 
@@ -57,6 +61,7 @@ Other export:
 [`lnk_downstream_files()`](https://newgraphenvironment.github.io/link/reference/lnk_downstream_files.md),
 [`lnk_downstream_load()`](https://newgraphenvironment.github.io/link/reference/lnk_downstream_load.md),
 [`lnk_scenario_export()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_export.md),
+[`lnk_scenario_rollup()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_rollup.md),
 [`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md),
 [`lnk_tiles_diff_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_diff_build.md)
 

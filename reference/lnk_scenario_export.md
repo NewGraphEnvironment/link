@@ -80,6 +80,7 @@ The manifest path, invisibly.
     <root>/provenance/run_uid=<uid>/run_id=<id>/{log,log_input}.parquet
     <root>/provenance/config_hash=<hex>/log_parameters_*.parquet
     <root>/config/sha256-<hex>/<bundle files>
+    <root>/tiles/, <root>/rollup/        written after, from the parts
 
 Rules the export holds to:
 
@@ -112,6 +113,14 @@ Rules the export holds to:
 - **Provenance.** Written once: a provenance file that already exists
   with different bytes stops the export.
 
+- **Tiles and the roll-up table.** Built from the parts after an export
+  ([`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md),
+  [`lnk_tiles_diff_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_diff_build.md),
+  [`lnk_scenario_rollup()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_rollup.md)).
+  An export drops the tiles of each config it names, and the roll-up
+  table whichever config it names, since the table covers every config
+  in the root. Build them again after.
+
 ## See also
 
 Other export:
@@ -119,6 +128,7 @@ Other export:
 [`lnk_db_load()`](https://newgraphenvironment.github.io/link/reference/lnk_db_load.md),
 [`lnk_downstream_files()`](https://newgraphenvironment.github.io/link/reference/lnk_downstream_files.md),
 [`lnk_downstream_load()`](https://newgraphenvironment.github.io/link/reference/lnk_downstream_load.md),
+[`lnk_scenario_rollup()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_rollup.md),
 [`lnk_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_build.md),
 [`lnk_tiles_diff_build()`](https://newgraphenvironment.github.io/link/reference/lnk_tiles_diff_build.md)
 

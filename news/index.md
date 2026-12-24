@@ -1,5 +1,32 @@
 # Changelog
 
+## link (development version)
+
+- **[`lnk_scenario_rollup()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_rollup.md)
+  writes a habitat export’s totals beside its tiles**
+  ([\#631](https://github.com/NewGraphEnvironment/link/issues/631);
+  backlog move 48,
+  [\#656](https://github.com/NewGraphEnvironment/link/issues/656)): one
+  CSV, `rollup/v1/habitat_km.csv`, of spawning and rearing km for every
+  config in the export, per watershed group and species, by access code,
+  the barrier token below and the water the line lies in.
+  `barrier_scenario` names the crossing rules each build counted
+  barriers by.
+  - Its rows sum to
+    [`lnk_rollup_wsg()`](https://newgraphenvironment.github.io/link/reference/lnk_rollup_wsg.md)’s
+    `spawning_km`, `rearing_km` and `rearing_lake_connection_km`. The
+    columns are a versioned contract,
+    `inst/extdata/rollup_habitat_v1.yaml`.
+  - `data-raw/habitat_publish.R --rollup` writes it after an export, or
+    alone on a root already built, and PUBLISH handles it as it does the
+    change tiles.
+    [`lnk_catalog()`](https://newgraphenvironment.github.io/link/reference/lnk_catalog.md)
+    lists it as `rollup`.
+  - **An export into the root drops the table,** since it covers every
+    config there, so write it again before publishing. It needs parts
+    that carry `mapping_code_barrier` (0.114.0).
+  - Mechanics: RUNBOOK §6d.
+
 ## link 0.114.2
 
 - **`cabd.dams` is numbered by `cabd_id`, so the order the CABD API

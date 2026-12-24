@@ -36,6 +36,18 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong><code><a href="../reference/lnk_scenario_rollup.html">lnk_scenario_rollup()</a></code> writes a habitat export’s totals beside its tiles</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/631" class="external-link">#631</a>; backlog move 48, <a href="https://github.com/NewGraphEnvironment/link/issues/656" class="external-link">#656</a>): one CSV, <code>rollup/v1/habitat_km.csv</code>, of spawning and rearing km for every config in the export, per watershed group and species, by access code, the barrier token below and the water the line lies in. <code>barrier_scenario</code> names the crossing rules each build counted barriers by.
+<ul><li>Its rows sum to <code><a href="../reference/lnk_rollup_wsg.html">lnk_rollup_wsg()</a></code>’s <code>spawning_km</code>, <code>rearing_km</code> and <code>rearing_lake_connection_km</code>. The columns are a versioned contract, <code>inst/extdata/rollup_habitat_v1.yaml</code>.</li>
+<li>
+<code>data-raw/habitat_publish.R --rollup</code> writes it after an export, or alone on a root already built, and PUBLISH handles it as it does the change tiles. <code><a href="../reference/lnk_catalog.html">lnk_catalog()</a></code> lists it as <code>rollup</code>.</li>
+<li>
+<strong>An export into the root drops the table,</strong> since it covers every config there, so write it again before publishing. It needs parts that carry <code>mapping_code_barrier</code> (0.114.0).</li>
+<li>Mechanics: RUNBOOK §6d.</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.114.2" id="link-01142">link 0.114.2<a class="anchor" aria-label="anchor" href="#link-01142"></a></h2>
 <ul><li>
 <strong><code>cabd.dams</code> is numbered by <code>cabd_id</code>, so the order the CABD API sends the dams in no longer changes its content digest</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/661" class="external-link">#661</a>). <code>cabd_load()</code> (<code>data-raw/snapshot_bcfp_lib.sh</code>) kept the <code>ogc_fid</code> GDAL assigns on arrival, and the API does not always send one order, so two hosts holding the same 2,593 dams could record different digests and the host pre-flight refused the run before any group was modelled. <code>ogc_fid</code> keeps its name, type and primary key; only which dam gets which number changes. <strong>Digests recorded before this release do not match ones recorded after it,</strong> even where no dam changed, so load every host of a run with this version.</li>

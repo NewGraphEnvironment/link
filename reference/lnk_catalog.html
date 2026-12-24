@@ -79,9 +79,12 @@ builds' tokens, discharge, bundles), <code>files</code> (the provenance and
 bundle files), <code>tiles</code> (per config, its PMTiles file from
 <code><a href="lnk_tiles_build.html">lnk_tiles_build()</a></code>: <code>key</code>, <code>md5</code>, <code>bytes</code>, <code>version_id</code> once
 published, the md5s of the parts it was built from, and how it was
-built; an empty list in a tree with none) and <code>tiles_diff</code> (per pair of
+built; an empty list in a tree with none), <code>tiles_diff</code> (per pair of
 configs, its change tiles from <code><a href="lnk_tiles_diff_build.html">lnk_tiles_diff_build()</a></code>, the same
-fields with <code>from</code> and <code>to</code>; an empty list in a tree with none).</p>
+fields with <code>from</code> and <code>to</code>; an empty list in a tree with none) and
+<code>rollup</code> (the roll-up table from <code><a href="lnk_scenario_rollup.html">lnk_scenario_rollup()</a></code>: <code>key</code>, <code>md5</code>,
+<code>bytes</code>, <code>rows</code>, <code>version_id</code> once published, its <code>sources</code>, each build's
+<code>barrier_rules</code> and <code>build</code>; an empty list in a tree with none).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -97,6 +100,7 @@ command line with the caller's credentials, which a private prefix needs:
 <code><a href="lnk_downstream_files.html">lnk_downstream_files()</a></code>,
 <code><a href="lnk_downstream_load.html">lnk_downstream_load()</a></code>,
 <code><a href="lnk_scenario_export.html">lnk_scenario_export()</a></code>,
+<code><a href="lnk_scenario_rollup.html">lnk_scenario_rollup()</a></code>,
 <code><a href="lnk_tiles_build.html">lnk_tiles_build()</a></code>,
 <code><a href="lnk_tiles_diff_build.html">lnk_tiles_diff_build()</a></code></p></div>
     </div>
