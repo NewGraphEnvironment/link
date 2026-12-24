@@ -61,8 +61,8 @@ By this plan, 2026-12-23 (mechanism):
 - [x] `data-raw/logs/tiles_rollup_631/check.R`: for each config, group and species, the file's sums against `lnk_rollup_wsg()` on the config's own schema with unrounded `metrics`: the three totals, and the same split by `access`, `waterbody` and `connection` (review: the totals alone see none of these). NA from `lnk_rollup_wsg()` reads 0; a group or species missing on either side fails; the largest difference is held to half a millimetre a row plus 1e-9 km
 - [x] `check.R` also compares each token's km, at `access` 1 or 2, with `data-raw/logs/crossing_rule_630/measure/tokens_km.csv` (by group, config and token, three decimals), and the literal scenario string per config. That file holds `default_tuned` and the scenario only, and shares link's lake rule, so it is independent for the token and not for the lakes; for `default`, count the tokens from `zz638_default.streams_mapping_code`
 - [x] `check.R` fails on a hand-edited copy for each of km, access, token, waterbody, and `default_tuned` swapped with `default_tuned_xing`
-- [ ] Publish and read back, on the owner's answer (a) above: the downloaded file's md5 equals the manifest's, and `lnk_catalog()` on the published manifest lists it
-- [ ] `RUNBOOK.md` §6d: the tree listing, a paragraph beside the tiles', the `--rollup` mode, and what drops it; `CLAUDE.md` status; the evidence directory's README
+- [x] Publish and read back, on the owner's answer (a) above: the downloaded file's md5 equals the manifest's, and `lnk_catalog()` on the published manifest lists it
+- [x] `RUNBOOK.md` §6d: the tree listing, a paragraph beside the tiles', the `--rollup` mode, and what drops it; `CLAUDE.md` status; the evidence directory's README
 
 ## Owed at the end (reported, done after merge)
 
@@ -73,7 +73,7 @@ By this plan, 2026-12-23 (mechanism):
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

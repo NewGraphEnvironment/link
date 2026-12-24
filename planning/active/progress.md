@@ -129,3 +129,6 @@ mandate; the merge stays with me.
 - The whole suite at `82f1d996`, in five parallel parts: 8,527 expectations, 0 failed, 11 skipped
 - The live trial manifest equals the local copy of the trial root in every part, tiles file and bundle file, and has no roll-up yet: the publish adds one file and replaces the manifest
 - Left to do: round 3's findings, `/code-check` step 4b's verdict block, publish, `build.log` / `publish.log` / `check.txt` / `readback.txt`, `/planning-archive`, `/gh-pr-push`
+- Round 3 (`review-round3.md`), the enumeration: 35 refusals, no wrong stop on real data; every claim checked, one sentence of the reference page behind round 2's fix. Fixed in `fe648e06`
+- **Published** to `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1` from a clean worktree at `fe648e06`: one new file and the manifest, nothing else changed; read back equal (`data-raw/logs/tiles_rollup_631/`)
+- Round 4 reviews what came after round 3 (`82f1d996..HEAD`): that sentence and the evidence files
