@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.114.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.115.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.115.0" id="link-01150">link 0.115.0<a class="anchor" aria-label="anchor" href="#link-01150"></a></h2>
 <ul><li>
 <strong><code><a href="../reference/lnk_scenario_rollup.html">lnk_scenario_rollup()</a></code> writes a habitat export’s totals beside its tiles</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/631" class="external-link">#631</a>; backlog move 48, <a href="https://github.com/NewGraphEnvironment/link/issues/656" class="external-link">#656</a>): one CSV, <code>rollup/v1/habitat_km.csv</code>, of spawning and rearing km for every config in the export, per watershed group and species, by access code, the barrier token below and the water the line lies in. <code>barrier_scenario</code> names the crossing rules each build counted barriers by.
 <ul><li>Its rows sum to <code><a href="../reference/lnk_rollup_wsg.html">lnk_rollup_wsg()</a></code>’s <code>spawning_km</code>, <code>rearing_km</code> and <code>rearing_lake_connection_km</code>. The columns are a versioned contract, <code>inst/extdata/rollup_habitat_v1.yaml</code>.</li>

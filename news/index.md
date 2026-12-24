@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.115.0
 
 - **[`lnk_scenario_rollup()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_rollup.md)
   writes a habitat export’s totals beside its tiles**
