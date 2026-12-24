@@ -1,3 +1,7 @@
+# link 0.114.2
+
+- **`cabd.dams` is numbered by `cabd_id`, so the order the CABD API sends the dams in no longer changes its content digest** ([#661](https://github.com/NewGraphEnvironment/link/issues/661)). `cabd_load()` (`data-raw/snapshot_bcfp_lib.sh`) kept the `ogc_fid` GDAL assigns on arrival, and the API does not always send one order, so two hosts holding the same 2,593 dams could record different digests and the host pre-flight refused the run before any group was modelled. `ogc_fid` keeps its name, type and primary key; only which dam gets which number changes. **Digests recorded before this release do not match ones recorded after it,** even where no dam changed, so load every host of a run with this version.
+
 # link 0.114.1
 
 - **`default_tuned` says its values were tuned on wet's mean annual discharge,** not fwapg's ([#641](https://github.com/NewGraphEnvironment/link/issues/641); backlog move 47, [#650](https://github.com/NewGraphEnvironment/link/issues/650)). Its `config.yaml` (`description:` and the `discharge_source` comment), its README and `research/habitat_thresholds.md` now name the flow the knowledge repository's evidence build read, and state the differences that remain. No code or output token changes; the `config_hash` of `default_tuned` and `default_tuned_xing` moves, so builds of either made before this release read as another bundle until re-modelled.
