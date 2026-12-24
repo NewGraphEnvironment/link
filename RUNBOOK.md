@@ -825,7 +825,7 @@ named `own`, an unknown species, `barrier_kinds` other than `natural` and, under
 it is reached from the record rule, so the vocabulary refuses before a run opens. The run log
 snapshots further rules (`log_parameters_barrier_lifts`); the `acc` spec digests them. `default` declares one (link#535, `acc-v9`): BT rule `salmon`, two or more salmon records
 (CH, CM, CO, PK, SK; steelhead left out) since 1990, control applied, inherited by
-`default_tuned`, `default_parent` and `default_minimal`; `bcfishpass` declares none.
+every bundle that extends `default`, directly or through a parent; `bcfishpass` declares none.
 
 **One holder per position, and controls by position (link#386).** A gradient barrier is found
 by every group scanning its line (`streams_blk`: every line with a non-6010 segment in the
