@@ -1,5 +1,27 @@
 # Changelog
 
+## link 0.115.1
+
+- **link calls fresh’s exports `frs_habitat_models()`,
+  `frs_near_river_specs()` and `frs_sql_num()` in place of the three
+  internals it took with
+  [`getFromNamespace()`](https://rdrr.io/r/utils/getFromNamespace.html),
+  and pins fresh v0.62.0**
+  ([\#654](https://github.com/NewGraphEnvironment/link/issues/654);
+  backlog move 49,
+  [\#657](https://github.com/NewGraphEnvironment/link/issues/657)). No
+  build output moves: each export returns the internal’s own value.
+  - [`lnk_preflight_fresh()`](https://newgraphenvironment.github.io/link/reference/lnk_preflight_fresh.md)
+    asserts the three exports, and its list of fresh internals is empty.
+    Its walk of link’s namespace now also reads a `fresh::` function
+    passed as a value (`frs_sql_num`, handed to
+    [`vapply()`](https://rdrr.io/r/base/lapply.html)), which it could
+    not see before.
+  - **Every host needs fresh 0.62.0** in its shared library:
+    `load_all()` refuses anything below it. The pin voids the pre-run
+    gate’s record, so run the gate again before the next provincial run.
+  - Mechanics: RUNBOOK §8d.
+
 ## link 0.115.0
 
 - **[`lnk_scenario_rollup()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_rollup.md)
