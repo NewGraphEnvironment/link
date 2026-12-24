@@ -1,0 +1,9 @@
+1078 rows, 48 config-group-species, 2373 comparisons, 0 differ; largest difference 2.7 mm
+edited copy, km, by 3 mm: fails (2)
+edited copy, access, 1 to 2: fails (2)
+edited copy, token, MODELLED to NONE: fails (4)
+edited copy, waterbody, stream to wetland: fails (2)
+edited copy, default_tuned and default_tuned_xing swapped: fails (361)
+edited copy, the same swap with the scenarios put right: fails (360)
+edited copy, one species of one group left out: fails (26)
+PASS

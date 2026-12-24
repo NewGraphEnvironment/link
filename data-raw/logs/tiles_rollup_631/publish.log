@@ -1,0 +1,9 @@
+2026-12-24T03:11:28Z PUBLISH <root> -> s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1
+2026-12-24T03:11:32Z checks: 170 keys listed, 0 of 126 files new, 12 of 12 per-group parts and 3 of 3 tiles unchanged in 3.9 s
+2026-12-24T03:11:32Z checks: the roll-up table is new or changed in 0.0 s
+2026-12-24T03:11:38Z put 0 new files, 27 parts, 0 of 12 per-group parts, 0 of 3 tiles, the roll-up table, the dependency map (8 at once) in 5.4 s
+2026-12-24T03:11:39Z versions recorded for 27 parts, 12 per-group parts and 3 tiles, the roll-up table in 1.5 s
+2026-12-24T03:11:40Z put manifest.json in 0.7 s
+2026-12-24T03:11:43Z 0 stale keys deleted in 2.7 s
+2026-12-24T03:11:44Z read back in 1.6 s
+2026-12-24T03:11:44Z published 27 parts, 12 per-group parts and 3 tiles, the roll-up table; 0 stale keys deleted; 0.3 min in all

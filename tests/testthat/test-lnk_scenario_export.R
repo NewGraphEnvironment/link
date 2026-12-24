@@ -429,6 +429,62 @@ test_that("a re-export keeps the tiles of a config it does not name, drops a nam
                "under another tiles contract")
 })
 
+test_that("an export of any config drops the roll-up table, entry and file (#631)", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  root <- withr::local_tempdir()
+  lnk_scenario_export(conn, c(testcfg = schema), root)
+  mp <- file.path(root, "manifest.json")
+  expect_identical(jsonlite::fromJSON(mp, simplifyVector = FALSE)$rollup, list())
+
+  key <- link:::.lnk_rollup_key()
+  put <- function() {
+    cat <- lnk_catalog(mp)
+    dir.create(dirname(file.path(root, key)), recursive = TRUE,
+               showWarnings = FALSE)
+    writeLines("km", file.path(root, key))
+    link:::.lnk_manifest_rollup_set(root, list(
+      key = key, md5 = unname(tools::md5sum(file.path(root, key))),
+      sources = lapply(seq_len(nrow(cat)), function(i) {
+        list(key = cat$key[i], md5 = cat$md5[i])
+      }),
+      build = list(contract_fingerprint = link:::.lnk_rollup_fingerprint())))
+  }
+  put()
+  expect_length(attr(lnk_catalog(mp), "rollup"), 1L)
+  # a config the table does not cover yet drops it too: it is now short of one
+  s2 <- paste0(schema, "_r")
+  withr::defer(DBI::dbExecute(conn, sprintf(
+    "DROP SCHEMA IF EXISTS %s CASCADE", s2)))
+  link:::.lnk_log_create_tables(conn, s2)
+  export_copy_barriers(conn, schema, s2)
+  for (t in c("streams", "streams_habitat_bt", "streams_habitat_co")) {
+    DBI::dbExecute(conn, sprintf(
+      "CREATE TABLE %s.%s AS SELECT * FROM %s.%s", s2, t, schema, t))
+  }
+  DBI::dbExecute(conn, sprintf(
+    "INSERT INTO %s.log SELECT * FROM %s.log WHERE run_id <> 'r0'", s2, schema))
+  DBI::dbExecute(conn, sprintf(
+    "UPDATE %s.log SET config_name = 'cfg2', run_uid = NULL,
+                        schema_persist = '%s', run_id = run_id || '_b'",
+    s2, s2))
+  # a file of another contract version goes too
+  other <- file.path(root, "rollup", "v9", "x.csv")
+  dir.create(dirname(other))
+  writeLines("x", other)
+  lnk_scenario_export(conn, c(cfg2 = s2), root)
+  expect_length(attr(lnk_catalog(mp), "rollup"), 0L)
+  expect_false(file.exists(file.path(root, key)))
+  expect_false(file.exists(other))
+  # and so does one of a config it covers
+  put()
+  lnk_scenario_export(conn, c(testcfg = schema), root)
+  expect_length(attr(lnk_catalog(mp), "rollup"), 0L)
+  expect_false(file.exists(file.path(root, key)))
+})
+
 test_that("tiles judgements: lost tiles, and tiles beside other parts (#335)", {
   parts <- list(list(config = "a", key = "pa1", md5 = "m1"),
                 list(config = "a", key = "pa2", md5 = "m2"),

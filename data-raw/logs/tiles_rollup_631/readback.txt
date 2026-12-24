@@ -1,0 +1,6 @@
+s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1, downloaded 2026-12-24 (UTC)
+rollup/v1/habitat_km.csv 125525 bytes md5 b823155069bfc26b3fbd854166f9ef34 version vrl5yvKrTPTgNDAq1d.Ruw2YBrX474QA text/csv
+lnk_catalog() on the published manifest lists it: md5 and version equal the downloaded file
+27 parts, 27 sources
+unsigned GET of the table: 403
+same bytes as the checked file

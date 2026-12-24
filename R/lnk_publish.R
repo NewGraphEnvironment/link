@@ -14,7 +14,9 @@
 #' from a dirty tree, or a config was exported from a dirty link tree, or a
 #' config's tiles were built from a dirty link tree, from other parts than
 #' the manifest lists, or under another tiles contract at their key's version
-#' (link#335).
+#' (link#335), or the roll-up table was written from a dirty link tree, from
+#' other parts than all of the manifest's, or under another roll-up contract
+#' (link#631).
 #' Builds are read from the manifest's `configs[].runs`, which every part and
 #' per-group part of the config comes from; recomputes from the
 #' `provenance/recompute_id=<id>/log_recompute.parquet` files the runs name.
@@ -70,10 +72,19 @@
         e$key, e$to, e$from))
     }
   }
+  for (e in m$rollup) {
+    if (flag(e$build$link_dirty)) {
+      out <- c(out, sprintf(paste(
+        "%s: roll-up table written from a dirty link tree (write it again",
+        "from a clean checkout: BUILD --rollup)"), e$key))
+    }
+  }
   out <- c(out, .lnk_manifest_tiles_stale(m),
            .lnk_manifest_tiles_contract_stale(m$tiles),
            .lnk_manifest_tiles_diff_stale(m),
-           .lnk_manifest_tiles_diff_contract_stale(m$tiles_diff))
+           .lnk_manifest_tiles_diff_contract_stale(m$tiles_diff),
+           .lnk_manifest_rollup_stale(m),
+           .lnk_manifest_rollup_contract_stale(m$rollup))
   unique(out)
 }
 
@@ -116,7 +127,7 @@
          if (length(refusals) > 20L) sprintf("\n  ... and %d more",
                                              length(refusals) - 20L),
          "\nRe-model the builds in a dispatch from a clean tree (a tiles ",
-         "line names its own remedy), or set ",
+         "or roll-up line names its own remedy), or set ",
          "LNK_PUBLISH_ALLOW=\"<reason>\", which the manifest records.",
          call. = FALSE)
   }
