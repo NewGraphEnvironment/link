@@ -763,7 +763,7 @@
 .lnk_manifest_write <- function(root, parts, files, configs,
                                 built = Sys.time(), group_parts = NULL,
                                 dependencies = NULL, tiles = NULL,
-                                tiles_diff = NULL) {
+                                tiles_diff = NULL, rollup = NULL) {
   m <- list(
     manifest_version = 1L,
     id = sub("/segment$", "", .lnk_export_dataset()),
@@ -794,6 +794,8 @@
     tiles = if (is.null(tiles)) list() else tiles,
     # one PMTiles file per pair of configs, built after the tiles (link#593)
     tiles_diff = if (is.null(tiles_diff)) list() else tiles_diff,
+    # one roll-up table over every config, written after the parts (link#631)
+    rollup = if (is.null(rollup)) list() else rollup,
     files = files
   )
   path <- file.path(root, "manifest.json")
@@ -827,6 +829,7 @@
 #' <root>/provenance/run_uid=<uid>/run_id=<id>/{log,log_input}.parquet
 #' <root>/provenance/config_hash=<hex>/log_parameters_*.parquet
 #' <root>/config/sha256-<hex>/<bundle files>
+#' <root>/tiles/, <root>/rollup/        written after, from the parts
 #' ```
 #'
 #' Rules the export holds to:
@@ -849,6 +852,11 @@
 #'   hashes the same as the build; otherwise the manifest records why not.
 #' - **Provenance.** Written once: a provenance file that already exists with
 #'   different bytes stops the export.
+#' - **Tiles and the roll-up table.** Built from the parts after an export
+#'   ([lnk_tiles_build()], [lnk_tiles_diff_build()], [lnk_scenario_rollup()]).
+#'   An export drops the tiles of each config it names, and the roll-up table
+#'   whichever config it names, since the table covers every config in the
+#'   root. Build them again after.
 #'
 #' @param conn A DBI connection to the database holding the persist schemas.
 #' @param configs Named character: names are link config names (as logged in
@@ -1209,6 +1217,8 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
     .lnk_tiles_diff_unlink(root, cf)
   }
   .lnk_export_dependencies_swap(root, stage)
+  # the roll-up table covers every config, so any export makes it stale (#631)
+  unlink(Sys.glob(file.path(root, "rollup", "v*")), recursive = TRUE)
   parts <- do.call(rbind, parts)
   parts <- parts[order(parts$key, method = "radix"), , drop = FALSE]
   files <- do.call(rbind, files)
@@ -1219,7 +1229,8 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
                              drop = FALSE]
   cfg_entries <- unname(cfg_entries[order(names(cfg_entries), method = "radix")])
   # a config it names loses its tiles, built from the parts it replaced;
-  # BUILD's --tiles makes them again (link#335)
+  # BUILD's --tiles makes them again (link#335). The roll-up table is never
+  # carried forward: `rollup` is left empty (link#631)
   invisible(.lnk_manifest_write(root, parts, files, cfg_entries, built,
                                 group_parts = group_parts,
                                 dependencies = dependencies,

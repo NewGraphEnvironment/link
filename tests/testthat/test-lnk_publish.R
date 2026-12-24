@@ -587,3 +587,222 @@ test_that("PUBLISH puts change tiles, names their version, and refuses to drop t
   expect_false(grepl("change tiles;", r$out))
   expect_false(grepl("versions recorded for .*change tiles", r$out))
 })
+
+# ---- The roll-up table (link#631) --------------------------------------------
+
+test_that("a roll-up table from a dirty tree, other parts or another contract is refused", {
+  m <- clean_manifest()
+  m$parts <- list(list(config = "default", key = "p1", md5 = "aa"))
+  m$rollup <- list(list(key = "rollup/v1/habitat_km.csv",
+                        sources = list(list(key = "p1", md5 = "aa")),
+                        build = list(link_dirty = FALSE,
+                                     contract_fingerprint = .lnk_rollup_fingerprint())))
+  expect_identical(.lnk_publish_refusals(m, tempdir()), character(0))
+  for (d in list(TRUE, NA, NULL)) {
+    x <- m
+    x$rollup[[1]]$build["link_dirty"] <- list(d)
+    r <- .lnk_publish_refusals(x, tempdir())
+    expect_length(r, 1L)
+    expect_match(r, "written from a dirty link tree.*BUILD --rollup")
+  }
+  x <- m
+  x$parts[[2]] <- list(config = "other", key = "p2", md5 = "m2")
+  expect_match(.lnk_publish_refusals(x, tempdir()), "summed from other parts")
+  x <- m
+  x$rollup[[1]]$build$contract_fingerprint <- strrep("0", 32)
+  expect_match(.lnk_publish_refusals(x, tempdir()), "another roll-up contract")
+})
+
+# publish_tree() plus a stand-in roll-up table over its parts
+publish_tree_rollup <- function(env = parent.frame(), key = "rollup/v1/habitat_km.csv") {
+  root <- publish_tree(env = env)
+  dir.create(file.path(root, dirname(key)), recursive = TRUE)
+  writeLines("config,km", file.path(root, key))
+  rollup_manifest_edit(root, function(m) {
+    m$rollup <- list(list(
+      key = key, bytes = file.size(file.path(root, key)),
+      md5 = unname(tools::md5sum(file.path(root, key))), rows = 0,
+      sources = lapply(m$parts, function(p) list(key = p$key, md5 = p$md5)),
+      build = list(link_dirty = FALSE,
+                   contract_fingerprint = .lnk_rollup_fingerprint())))
+    m
+  })
+}
+
+test_that("PUBLISH puts the roll-up table, names its version, and refuses to drop it", {
+  publish_script()
+  d <- stub_aws()
+  root <- publish_tree_rollup()
+  key <- "habitat/fwa/v1/rollup/v1/habitat_km.csv"
+  pub <- function() {
+    jsonlite::fromJSON(file.path(d, "store", "habitat/fwa/v1/manifest.json"),
+                       simplifyVector = FALSE)
+  }
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  lg <- stub_log(d)
+  puts <- lg[lg$op == "put-object", ]
+  ru <- puts[puts$key == key, ]
+  expect_identical(nrow(ru), 1L)
+  expect_identical(ru$type, "text/csv")
+  expect_gt(puts$start[puts$key == "habitat/fwa/v1/manifest.json"], ru$end)
+  v1 <- jsonlite::fromJSON(file.path(d, "versions.json"))[[key]]
+  expect_identical(pub()$rollup[[1]]$version_id, v1)
+  expect_match(r$out, "put .* tiles, the roll-up table \\(")
+  expect_match(r$out, "versions recorded for .* tiles, the roll-up table")
+  expect_match(r$out, "published .* tiles, the roll-up table;")
+
+  # unchanged on a second publish: not put again, its version from a listing;
+  # a key under rollup/ the manifest does not name is stale
+  gone <- "habitat/fwa/v1/rollup/v1/old.csv"
+  writeLines("old", file.path(d, "store", gone))
+  vf <- file.path(d, "versions.json")
+  v <- jsonlite::fromJSON(vf, simplifyVector = FALSE)
+  v[[gone]] <- "v-old"
+  jsonlite::write_json(v, vf, auto_unbox = TRUE)
+  unlink(file.path(d, "log.jsonl"))
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  lg <- stub_log(d)
+  expect_false(key %in% lg$key[lg$op == "put-object"])
+  expect_match(r$out, "the roll-up table is unchanged")
+  expect_no_match(r$out, "put [^\n]*roll-up table")
+  expect_identical(pub()$rollup[[1]]$version_id, v1)
+  expect_identical(lg$key[lg$op == "delete-object"], gone)
+  expect_true(file.exists(file.path(d, "store", key)))
+
+  # filled under another contract
+  fp <- .lnk_rollup_fingerprint()
+  set_fp <- function(x) {
+    rollup_manifest_edit(root, function(m) {
+      m$rollup[[1]]$build$contract_fingerprint <- x
+      m
+    })
+  }
+  set_fp(strrep("a", 32))
+  unlink(file.path(d, "log.jsonl"))
+  r <- run_publish(root)
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "filled under another roll-up contract")
+  expect_false(any(stub_log(d)$op == "put-object"))
+  set_fp(fp)
+
+  # a root an export left without it is refused, with the remedy
+  rollup_manifest_edit(root, function(m) {
+    m$rollup <- list()
+    m
+  })
+  unlink(file.path(root, "rollup"), recursive = TRUE)
+  unlink(file.path(d, "log.jsonl"))
+  r <- run_publish(root)
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "habitat_km.csv is dropped \\(write it: BUILD --rollup\\)")
+  expect_no_match(r$out, "Seed the root|Tiles:")
+  expect_false(any(stub_log(d)$op == "put-object"))
+  withr::local_envvar(LNK_PUBLISH_REPLACE = "1")
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  expect_false(file.exists(file.path(d, "store", key)))
+  expect_no_match(r$out, "roll-up")
+})
+
+test_that("PUBLISH will not drop a later contract version's roll-up table, even past REPLACE", {
+  publish_script()
+  d <- stub_aws()
+  key <- "rollup/v9/habitat_km.csv"
+  root <- publish_tree_rollup(key = key)
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  rollup_manifest_edit(root, function(m) {
+    m$rollup <- list()
+    m
+  })
+  unlink(file.path(d, "log.jsonl"))
+  withr::local_envvar(LNK_PUBLISH_REPLACE = "1")
+  r <- run_publish(root)
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "a roll-up table a newer link published")
+  expect_false(any(stub_log(d)$op %in% c("put-object", "delete-object")))
+  expect_true(file.exists(file.path(d, "store", "habitat/fwa/v1", key)))
+})
+
+run_build <- function(root, ...) {
+  script <- publish_script()
+  out <- withr::with_envvar(
+    c(LNK_PUBLISH = NA),
+    withr::with_dir(dirname(dirname(script)), suppressWarnings(system2(
+      file.path(R.home("bin"), "Rscript"),
+      c(script, paste0("--root=", root), ...), stdout = TRUE, stderr = TRUE))))
+  list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L)
+}
+
+test_that("BUILD --rollup alone stops on a flag it would ignore, or a root not built or not whole", {
+  skip_if_not_installed("duckdb")
+  root <- local_rollup_tree()
+  mp <- file.path(root, "manifest.json")
+  before <- tools::md5sum(mp)
+  r <- run_build(root, "--rollup", "--tiles", "--tiles-diff=a~b",
+                 "--wsgs=ADMS", "--species=BT", "--replace")
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "--tiles, --tiles-diff=a~b, --wsgs=ADMS, --species=BT, --replace would be ignored")
+  # a misspelled --configs is not a root-only run
+  r <- run_build(root, "--rollup", "--config=default:fresh_default", "extra")
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "--config=default:fresh_default, extra would be ignored")
+  r <- run_build(withr::local_tempdir(), "--rollup")
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "no manifest.json")
+  # a part that is not the manifest's stops it before anything is written
+  p <- list.files(root, "parquet$", recursive = TRUE, full.names = TRUE)[1]
+  write("x", p, append = TRUE)
+  r <- run_build(root, "--rollup")
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "no longer matches its manifest")
+  expect_identical(tools::md5sum(mp), before)
+  expect_false(dir.exists(file.path(root, "rollup")))
+  # without --rollup, --configs is still required
+  r <- run_build(root)
+  expect_match(r$out, "--configs=<config>:<schema>.* is required")
+})
+
+test_that("BUILD --rollup writes the table of a built root, and again after it is lost (live)", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  # the driver reads the local fwapg, so the lines must be that database's
+  skip_if_not(identical(DBI::dbGetInfo(conn)$host, "localhost") &&
+                identical(DBI::dbGetInfo(conn)$dbname, "fwapg"), "not the local fwapg")
+  skip_if(is.na(DBI::dbGetQuery(conn,
+    "SELECT to_regclass('whse_basemapping.fwa_lakes_poly')::text AS t")$t),
+    "no FWA")
+  fwa <- DBI::dbGetQuery(conn, "
+    SELECT blue_line_key, downstream_route_measure,
+           linear_feature_id::integer AS linear_feature_id, edge_type,
+           length_metre, watershed_group_code::text AS watershed_group_code
+      FROM whse_basemapping.fwa_stream_networks_sp
+     WHERE watershed_group_code = 'BULK' ORDER BY linear_feature_id LIMIT 200")
+  skip_if(nrow(fwa) == 0L, "no BULK streams in this database")
+  rows <- data.frame(config = "cfga", species = "BT", fwa, spawning = TRUE,
+                     rearing = FALSE, access = 1L,
+                     mapping_code_barrier = "NONE", stringsAsFactors = FALSE)
+  root <- local_rollup_tree(rows)
+  parts <- tools::md5sum(list.files(file.path(root, "segment"),
+                                    recursive = TRUE, full.names = TRUE))
+  r <- run_build(root, "--rollup")
+  expect_equal(r$status, 0L, info = r$out)
+  expect_match(r$out, "roll-up table rollup/v1/habitat_km.csv")
+  expect_match(r$out, "holds 1 parts, 0 tiles, the roll-up table, and")
+  f <- file.path(root, "rollup/v1/habitat_km.csv")
+  x <- utils::read.csv(f)
+  expect_equal(sum(x$km), sum(fwa$length_metre) / 1000, tolerance = 1e-8)
+  md5 <- tools::md5sum(f)
+  # nothing was exported: the parts are the same files
+  expect_identical(tools::md5sum(names(parts)), parts)
+  # lost, then half-written: neither blocks its own replacement
+  unlink(f)
+  expect_equal(run_build(root, "--rollup")$status, 0L)
+  expect_identical(tools::md5sum(f), md5)
+  writeLines("half", f)
+  expect_equal(run_build(root, "--rollup")$status, 0L)
+  expect_identical(tools::md5sum(f), md5)
+  expect_length(attr(lnk_catalog(file.path(root, "manifest.json")), "rollup"), 1L)
+})

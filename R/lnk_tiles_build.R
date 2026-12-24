@@ -312,10 +312,10 @@
 .lnk_tiles_barrier_check <- function(conn, table, config) {
   x <- DBI::dbGetQuery(conn, sprintf(
     "SELECT species,
-            (count(*) FILTER (WHERE access IS NULL))::integer AS n_access,
-            (count(*) FILTER (WHERE access IN (1, 2)
-                              AND mapping_code_barrier IS NULL))::integer AS n_token
+            (count(*) FILTER (WHERE %s))::integer AS n_access,
+            (count(*) FILTER (WHERE %s))::integer AS n_token
        FROM %s WHERE config = %s GROUP BY species",
+    .lnk_sql_access_missing(), .lnk_sql_token_missing(),
     .lnk_quote_table(conn, table), DBI::dbQuoteLiteral(conn, config)))
   bad <- x[x$n_access > 0L | x$n_token > 0L, , drop = FALSE]
   if (nrow(bad) == 0L) return(invisible(NULL))
@@ -326,6 +326,20 @@
              collapse = ", "),
        ". Export the config again from a build that wrote mapping codes",
        call. = FALSE)
+}
+
+#' Has a segment no access code? As SQL, for the tiles and the roll-up (#631).
+#' @param alias The table alias with its dot, or "".
+#' @noRd
+.lnk_sql_access_missing <- function(alias = "") {
+  sprintf("%saccess IS NULL", alias)
+}
+
+#' Is a segment accessible with no barrier token? As SQL (#630).
+#' @noRd
+.lnk_sql_token_missing <- function(alias = "") {
+  sprintf("%saccess IN (1, 2) AND %smapping_code_barrier IS NULL", alias,
+          alias)
 }
 
 #' tippecanoe's version, refusing where it is not installed.
