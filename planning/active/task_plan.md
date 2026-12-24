@@ -111,9 +111,9 @@ since #657 merged, 0.61.3 at planning) alone, where the shared library is older.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: Phase 1 by the build and `git status`; Phase 2 by the two committed measurements,

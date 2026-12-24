@@ -94,3 +94,11 @@ mandate; the merge stays with me.
   unknown). Lift step: KOTL grayling barriers stay, the UKEC falls and Peace rows lift. Research file, RUNBOOK
   §3 and §5 and `CLAUDE.md` corrected; research check `OK`. Evidence `data-raw/logs/access_columns_658/`.
 
+
+## Validation, 2026-12-24
+- Tests: `devtools::test()` from a frozen worktree at 09798616, `NOT_CRAN=true`, fresh 0.62.0: 8503 pass,
+  0 failed, 2 errors, 11 skipped. Both errors were in `test-lnk_wsg_downstream_check.R`, a relation in a
+  fixed-name `working_guard_*` schema gone mid-test; that file alone then gave 117 pass, 0 errors. The likely
+  cause is another session sharing the schema names; it was not observed. Commits after 09798616 change only
+  documents and planning files, which no test reads.
+- `/code-check branch`: six rounds, ended on an enumeration (`review-verdict.md`, `review-round*.md`).
