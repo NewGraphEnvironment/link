@@ -349,7 +349,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 46 | #645 | 61: tests that need the source checkout run in CI (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/649 | R | — | sonnet |
 | - [x] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/653 | S | 44 | sonnet |
 | - [x] 48 | #656 | 63: a roll-up table beside the tiles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/666 | T | — | opus |
-| - [ ] 49 | #657 | 64: fresh's exports in place of the three internals (1 issue) | open: fresh v0.62.0 exports the three functions | U | — | sonnet |
+| - [x] 49 | #657 | 64: fresh's exports in place of the three internals (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/667 | U | — | sonnet |
 | - [ ] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | open | V | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -1448,7 +1448,7 @@ Members: #631.
 
 ### 64. fresh's exports in place of the three internals
 
-- [ ] Carried by move 49, #657
+- [x] Carried by move 49, #657 (merged in https://github.com/NewGraphEnvironment/link/pull/667)
 
 **Touches:** `DESCRIPTION`, `R/lnk_config.R`, `R/lnk_discharge.R`, `R/lnk_persist_write.R`, `R/lnk_preflight_fresh.R`, `man/lnk_preflight_fresh.Rd`, `inst/extdata/configs/dictionary_species_modelled.csv`, `inst/extdata/configs/README.md`, `tests/testthat/test-lnk_preflight_fresh.R`, `tests/testthat/test-lnk_persist_write.R`, `tests/testthat/test-lnk_rules_build.R`, `tests/testthat/test-pretest.R`, `RUNBOOK.md`, `research/habitat_validation.md`
 
