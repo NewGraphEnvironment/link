@@ -350,7 +350,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/653 | S | 44 | sonnet |
 | - [x] 48 | #656 | 63: a roll-up table beside the tiles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/666 | T | — | opus |
 | - [x] 49 | #657 | 64: fresh's exports in place of the three internals (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/667 | U | — | sonnet |
-| - [ ] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | open | V | — | sonnet |
+| - [x] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/670 | V | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -1469,7 +1469,7 @@ Members: #654.
 
 ### 65. The built package out of the repository
 
-- [ ] Carried by move 50, #664
+- [x] Carried by move 50, #664 (merged in https://github.com/NewGraphEnvironment/link/pull/670)
 
 **Touches:** `link_0.48.0.tar.gz`, `.gitignore`
 
@@ -1481,7 +1481,7 @@ Members: #660.
 
 ### 66. `research/access_columns.md` re-read against the code
 
-- [ ] Carried by move 50, #664
+- [x] Carried by move 50, #664 (merged in https://github.com/NewGraphEnvironment/link/pull/670)
 
 **Touches:** `research/access_columns.md`, `research/README.md`, `RUNBOOK.md`, `CLAUDE.md`
 
