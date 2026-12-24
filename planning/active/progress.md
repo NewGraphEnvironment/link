@@ -99,3 +99,10 @@ mandate; the merge stays with me.
 
 - `rollup` in the manifest, dropped with its file by an export of any config; the stale, contract and lost judgements; `lnk_catalog()`'s `rollup` attribute
 - Next: Phase 3, the driver
+
+### Phase 3, the driver
+
+- `habitat_publish.R --rollup` (alone on a built root, or after `--configs`) and PUBLISH's handling of the table; `.lnk_publish_refusals()` refuses a dirty, stale or other-contract table. `test-lnk_publish.R`: 187 expectations, none failing
+- The members re-check for batch 63 answered `FREE #631` at the resume and again before this commit. Phase 2's was not run before Phase 2: its box was ticked without it, and this one stands for both
+- Commits: Phase 1 `e16e07c4`, Phase 2 `fae58b46`
+- Next: Phase 4, the trial, built from a clean detached worktree at Phase 3's commit

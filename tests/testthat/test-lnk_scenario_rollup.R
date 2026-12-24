@@ -329,7 +329,7 @@ test_that("a live roll-up key dropped or redefined is lost, a later version's ma
   l <- .lnk_manifest_rollup_lost(m(at(0), at(1), at(2)), m())
   expect_length(l, 3L)
   expect_match(l[1], "only LNK_PUBLISH_REPLACE=1")
-  expect_match(l[2], "drops its roll-up table rollup/v1/habitat_km.csv \\(write it: BUILD --rollup\\)")
+  expect_match(l[2], "rollup/v1/habitat_km.csv is dropped \\(write it: BUILD --rollup\\)")
   expect_match(l[3], "newer link")
   expect_identical(attr(l, "later"), c(FALSE, FALSE, TRUE))
   l <- .lnk_manifest_rollup_lost(m(at(1)), m(at(1, "g")))

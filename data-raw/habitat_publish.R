@@ -9,7 +9,8 @@
 #   Rscript data-raw/habitat_publish.R --root=<dir> \
 #     --configs=default:fresh_default[,bcfishpass:fresh] \
 #     [--wsgs=DUNC,KOTL] [--species=BT,RB] [--replace] [--report=<dir>] \
-#     [--tiles] [--tiles-diff=<to>~<from>,...]
+#     [--tiles] [--tiles-diff=<to>~<from>,...] [--rollup]
+#   Rscript data-raw/habitat_publish.R --root=<dir> --rollup [--report=<dir>]
 #
 # --tiles: after the export, build each exported config's PMTiles
 # (lnk_tiles_build(), link#335; tippecanoe on the PATH) at
@@ -22,6 +23,12 @@
 # An export naming either config drops its change tiles, as it drops tiles.
 # PUBLISH puts, versions, deletes and reads back change tiles as it does tiles,
 # and refuses to drop a live change tiles key unless LNK_PUBLISH_REPLACE=1.
+# --rollup: last, write the roll-up table of every config in the root
+# (lnk_scenario_rollup(), link#631) at rollup/v1/habitat_km.csv and list it in
+# the manifest. With no --configs it works on a root already built and exports
+# nothing: the root must match its manifest first, and any other BUILD flag
+# but --report stops the run. An export of any config drops the table, and
+# PUBLISH handles it as it does change tiles.
 #
 # --wsgs / --species into a root that already holds more of a config stop
 # unless --replace: an export replaces each config it names wholesale.
@@ -35,11 +42,11 @@
 #   LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R --root=<dir> \
 #     [--target=s3://fresh-bc/habitat/fwa/v1]
 #
-#   1. The local tree must still match its manifest (every part, file and
-#      tiles file).
+#   1. The local tree must still match its manifest (every part, file, tiles
+#      file and the roll-up table).
 #   2. Before anything is written: this root must not lose anything live
-#      (a config, a group:species pair, a group's newer build, or a config's
-#      tiles; LNK_PUBLISH_REPLACE=1 to remove or roll back on purpose), and each
+#      (a config, a group:species pair, a group's newer build, a config's
+#      tiles or the roll-up table; LNK_PUBLISH_REPLACE=1 to remove or roll back on purpose), and each
 #      provenance/ and config/ key must be absent or carry the same md5 (its
 #      single-PUT ETag under the bucket's SSE-S3). The current ETags come from
 #      one listing of the prefix (list-objects-v2), not a call per key.
@@ -47,29 +54,30 @@
 #      8; link#488, where one at a time took 53 min for a province): parts,
 #      per-group parts whose ETag is not already their md5 (barriers/,
 #      barrier_overrides/, #465), tiles whose ETag is not already their md5
-#      (tiles/, #335), the dependency map (replaced), and the new
+#      (tiles/, #335), the roll-up table under the same test (rollup/, #631),
+#      the dependency map (replaced), and the new
 #      provenance/ and config/ keys, which go with --if-none-match, so they are
 #      written once and never deleted. Each put carries --content-md5, so S3
 #      refuses a body that does not hash to the manifest's md5, and answers
 #      with its VersionId. The pool returns only when every put has, and a
 #      failed put stops PUBLISH before the manifest.
-#   4. Each part's and tiles file's VersionId goes into the manifest: from its
+#   4. Each part's, tiles file's and the roll-up table's VersionId goes into the manifest: from its
 #      put, or for an unchanged one from one list-object-versions of its
 #      prefix.
 #   5. manifest.json goes up last, no-cache.
-#   6. Keys under segment/, barriers/, barrier_overrides/ and tiles/ that the
-#      manifest no longer names are deleted (on the pool). Nothing outside
+#   6. Keys under segment/, barriers/, barrier_overrides/, tiles/ and rollup/
+#      that the manifest no longer names are deleted (on the pool). Nothing outside
 #      them is ever deleted.
 #   7. The published manifest is read back and must list the same parts,
-#      per-group parts, tiles and md5s.
+#      per-group parts, tiles, roll-up table and md5s.
 #
 # Each step prints its seconds, and the end the minutes in all.
 #
 # Before step 2 (link#334): a build in the tree with no run_uid, a dirty
 # link or fresh tree, or no logged thresholds, a recompute with no run_uid or
-# a dirty tree, a config exported from a dirty tree, or tiles built from a
-# dirty tree or from other parts than the manifest lists (#335), refuses the
-# publish
+# a dirty tree, a config exported from a dirty tree, or tiles or a roll-up
+# table built from a dirty tree, from other parts than the manifest lists or
+# under another contract (#335, #631), refuses the publish
 # (.lnk_publish_refusals()). LNK_PUBLISH_ALLOW="<reason>" publishes past it,
 # and the manifest records the reason and the refusals (publish_allowed). The
 # bucket's versioning must be Enabled: each part's and per-group part's S3
@@ -107,11 +115,14 @@ root <- opt("root")
 if (is.null(root)) stop("--root=<dir> is required", call. = FALSE)
 root <- normalizePath(root, mustWork = FALSE)
 
-# Every part and file the manifest lists, checked on disk.
-verify_tree <- function(root) {
+# Every part and file the manifest lists, checked on disk. `rollup = FALSE`
+# leaves the roll-up table out: before it is written again, a lost or changed
+# one must not block its own replacement.
+verify_tree <- function(root, rollup = TRUE) {
   m <- jsonlite::fromJSON(file.path(root, "manifest.json"),
                           simplifyVector = FALSE)
   ent <- c(m$parts, m$group_parts, m$files, m$tiles, m$tiles_diff,
+           if (rollup) m$rollup,
            if (!is.null(m$dependencies)) list(m$dependencies))
   bad <- Filter(Negate(is.null), lapply(ent, function(e) {
     f <- file.path(root, e$key)
@@ -203,6 +214,7 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     # tiles lines carry their own remedies (#335)
     tl_lost <- .lnk_manifest_tiles_lost(live_m, m, live_names)
     td_lost <- .lnk_manifest_tiles_diff_lost(live_m, m)
+    ru_lost <- .lnk_manifest_rollup_lost(live_m, m)
     lost_tiles <- c(tl_lost, .lnk_manifest_tiles_redefined(live_m, m),
                     td_lost)
     # a later contract version's key, which a newer link published: not this
@@ -213,7 +225,12 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
       stop("this root would drop tiles a newer link published: ",
            paste(later, collapse = "; "), call. = FALSE)
     }
-    if ((length(lost) + length(lost_tiles)) > 0L &&
+    if (any(attr(ru_lost, "later"))) {
+      stop("this root would drop a roll-up table a newer link published: ",
+           paste(ru_lost[attr(ru_lost, "later")], collapse = "; "),
+           call. = FALSE)
+    }
+    if ((length(lost) + length(lost_tiles) + length(ru_lost)) > 0L &&
         !identical(Sys.getenv("LNK_PUBLISH_REPLACE"), "1")) {
       stop("this root would replace what is published: ",
            if (length(lost)) paste0(paste(lost, collapse = "; "),
@@ -221,6 +238,8 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
                                     "sync) and re-export"),
            if (length(lost) && length(lost_tiles)) ". Tiles: ",
            if (length(lost_tiles)) paste(lost_tiles, collapse = "; "),
+           if (length(ru_lost) && length(lost) + length(lost_tiles)) ". ",
+           if (length(ru_lost)) paste(ru_lost, collapse = "; "),
            ". LNK_PUBLISH_REPLACE=1 publishes past all of these.",
            call. = FALSE)
     }
@@ -256,6 +275,12 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   }
   td_same <- vapply(m$tiles_diff, function(p) identical(have(p$key), p$md5),
                     logical(1))
+  # the roll-up table is the same bytes from the same parts too (#631)
+  ru_same <- vapply(m$rollup, function(p) identical(have(p$key), p$md5),
+                    logical(1))
+  ru_clause <- function(what) {
+    if (length(m$rollup) == 0L) "" else paste0(", the roll-up table", what)
+  }
   step_done(sprintf("checks: %d keys listed, %d of %d files new, %d of %d per-group parts and %d of %d tiles unchanged",
                     length(etags), length(new_files), length(m$files),
                     sum(gp_same), length(m$group_parts), sum(tl_same),
@@ -263,6 +288,10 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   if (length(m$tiles_diff) > 0L) {
     step_done(sprintf("checks: %d of %d change tiles unchanged", sum(td_same),
                       length(m$tiles_diff)))
+  }
+  if (length(m$rollup) > 0L) {
+    step_done(paste("checks: the roll-up table is",
+                    if (all(ru_same)) "unchanged" else "new or changed"))
   }
 
   # Every put on one pool (LNK_PUBLISH_JOBS at once), each with --content-md5
@@ -289,15 +318,20 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
       .lnk_publish_put_call(bucket, paste(prefix, p$key, sep = "/"),
                             file.path(root, p$key), "application/vnd.pmtiles",
                             p$md5)
+    }),
+    lapply(m$rollup[!ru_same], function(p) {
+      .lnk_publish_put_call(bucket, paste(prefix, p$key, sep = "/"),
+                            file.path(root, p$key), "text/csv", p$md5)
     }))
   res <- .lnk_publish_run(calls, jobs)
   put_version <- vapply(res, .lnk_publish_put_version, character(1))
   names(put_version) <- vapply(calls, function(x) sub("^put ", "", x$label),
                                character(1))
-  step_done(sprintf("put %d new files, %d parts, %d of %d per-group parts, %d of %d tiles%s%s (%d at once)",
+  step_done(sprintf("put %d new files, %d parts, %d of %d per-group parts, %d of %d tiles%s%s%s (%d at once)",
                     length(new_files), length(m$parts), sum(!gp_same),
                     length(m$group_parts), sum(!tl_same), length(m$tiles),
                     td_clause(sum(!td_same), length(m$tiles_diff)),
+                    if (all(ru_same)) "" else ru_clause(""),
                     if (!is.null(m$dependencies)) ", the dependency map" else "",
                     min(jobs, length(calls))))
 
@@ -307,10 +341,11 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # local copy is what is read back; the manifest cannot name its own version
   # (list-object-versions).
   latest <- character(0)
-  if (any(gp_same) || any(tl_same) || any(td_same)) {
+  if (any(gp_same) || any(tl_same) || any(td_same) || any(ru_same)) {
     dirs <- unique(sub("/.*$", "", vapply(c(m$group_parts[gp_same],
                                             m$tiles[tl_same],
-                                            m$tiles_diff[td_same]),
+                                            m$tiles_diff[td_same],
+                                            m$rollup[ru_same]),
                                           function(p) p$key, character(1))))
     for (d in dirs) {
       latest <- c(latest, .lnk_publish_list(bucket, paste0(prefix, "/", d, "/"),
@@ -338,6 +373,9 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   for (i in seq_along(m$tiles_diff)) {
     m$tiles_diff[[i]]$version_id <- version(m$tiles_diff[[i]]$key)
   }
+  for (i in seq_along(m$rollup)) {
+    m$rollup[[i]]$version_id <- version(m$rollup[[i]]$key)
+  }
   if (!is.null(m$dependencies)) {
     m$dependencies$version_id <- version(m$dependencies$key)
   }
@@ -350,9 +388,9 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     unlink(tmp_man)
     stop("could not write the versioned manifest", call. = FALSE)
   }
-  step_done(sprintf("versions recorded for %d parts, %d per-group parts and %d tiles%s",
+  step_done(sprintf("versions recorded for %d parts, %d per-group parts and %d tiles%s%s",
                     length(m$parts), length(m$group_parts), length(m$tiles),
-                    td_clause(length(m$tiles_diff))))
+                    td_clause(length(m$tiles_diff)), ru_clause("")))
   .lnk_publish_run(list(.lnk_publish_put_call(
     bucket, paste(prefix, "manifest.json", sep = "/"), f_man,
     "application/json", unname(tools::md5sum(f_man)),
@@ -360,10 +398,11 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   step_done("put manifest.json")
 
   named <- paste(prefix, vapply(c(m$parts, m$group_parts, m$tiles,
-                                  m$tiles_diff),
+                                  m$tiles_diff, m$rollup),
                                 function(p) p$key, character(1)), sep = "/")
   stale <- character(0)
-  for (d in c("segment", "barriers", "barrier_overrides", "tiles")) {
+  for (d in c("segment", "barriers", "barrier_overrides", "tiles",
+              "rollup")) {
     seg <- paste0(prefix, "/", d, "/")
     keys <- names(.lnk_publish_list(bucket, seg, "etag"))
     st <- setdiff(keys, named)
@@ -407,10 +446,17 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     stop("the published manifest does not list the local change tiles",
          call. = FALSE)
   }
+  ru_keys <- function(mf) {
+    vapply(mf$rollup, function(p) paste(p$key, p$md5), character(1))
+  }
+  if (!identical(ru_keys(pub_m), ru_keys(m))) {
+    stop("the published manifest does not list the local roll-up table",
+         call. = FALSE)
+  }
   step_done("read back")
-  stamp(sprintf("published %d parts, %d per-group parts and %d tiles%s; %d stale keys deleted; %.1f min in all",
+  stamp(sprintf("published %d parts, %d per-group parts and %d tiles%s%s; %d stale keys deleted; %.1f min in all",
                 nrow(pub), length(m$group_parts), length(m$tiles),
-                td_clause(length(m$tiles_diff)),
+                td_clause(length(m$tiles_diff)), ru_clause(""),
                 length(stale),
                 as.numeric(difftime(Sys.time(), t_all, units = "mins"))))
   quit(save = "no")
@@ -418,17 +464,40 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
 
 # ---- BUILD -------------------------------------------------------------------
 configs_arg <- opt("configs")
-if (is.null(configs_arg)) {
-  stop("--configs=<config>:<schema>[,...] is required: say which persist ",
-       "schema holds each config's build", call. = FALSE)
+flags <- commandArgs(trailingOnly = TRUE)
+rollup <- "--rollup" %in% flags
+# --rollup with no --configs: the table of a root already built, no export
+rollup_only <- rollup && is.null(configs_arg)
+if (rollup_only) {
+  other <- grep("^--(tiles|tiles-diff|wsgs|species|replace)(=|$)", flags,
+                value = TRUE)
+  if (length(other) > 0L) {
+    stop("--rollup with no --configs exports nothing, so ",
+         paste(other, collapse = ", "), " would be ignored: leave it out, or ",
+         "name --configs", call. = FALSE)
+  }
+  if (!file.exists(file.path(root, "manifest.json"))) {
+    stop("no manifest.json in ", root, ": --rollup with no --configs works ",
+         "on a root already built", call. = FALSE)
+  }
+  v <- verify_tree(root, rollup = FALSE)
+  if (length(v$bad) > 0L) {
+    stop("the root no longer matches its manifest: ",
+         paste(v$bad, collapse = "; "), call. = FALSE)
+  }
+} else {
+  if (is.null(configs_arg)) {
+    stop("--configs=<config>:<schema>[,...] is required: say which persist ",
+         "schema holds each config's build", call. = FALSE)
+  }
+  pairs <- strsplit(split_csv(configs_arg), ":", fixed = TRUE)
+  if (!all(lengths(pairs) == 2L)) {
+    stop("bad --configs: want <config>:<schema>[,<config>:<schema>]",
+         call. = FALSE)
+  }
+  configs <- stats::setNames(vapply(pairs, `[`, character(1), 2L),
+                             vapply(pairs, `[`, character(1), 1L))
 }
-pairs <- strsplit(split_csv(configs_arg), ":", fixed = TRUE)
-if (!all(lengths(pairs) == 2L)) {
-  stop("bad --configs: want <config>:<schema>[,<config>:<schema>]",
-       call. = FALSE)
-}
-configs <- stats::setNames(vapply(pairs, `[`, character(1), 2L),
-                           vapply(pairs, `[`, character(1), 1L))
 
 conn <- lnk_db_conn(
   dbname = Sys.getenv("LNK_EXPORT_DB", "fwapg"),
@@ -442,12 +511,16 @@ t0 <- Sys.time()
 # inside the checkout would read dirty afterwards); the tiles record the same
 link_state <- list(sha = .lnk_pkg_git_sha("link"),
                    dirty = .lnk_pkg_git_dirty("link"))
-stamp("BUILD ", paste(names(configs), configs, sep = ":", collapse = ","),
-      " -> ", root)
-lnk_scenario_export(conn, configs, root, wsgs = split_csv(opt("wsgs")),
-                    species = split_csv(opt("species")),
-                    replace = "--replace" %in% commandArgs(trailingOnly = TRUE))
-if ("--tiles" %in% commandArgs(trailingOnly = TRUE)) {
+if (rollup_only) {
+  stamp("BUILD the roll-up table of ", root)
+} else {
+  stamp("BUILD ", paste(names(configs), configs, sep = ":", collapse = ","),
+        " -> ", root)
+  lnk_scenario_export(conn, configs, root, wsgs = split_csv(opt("wsgs")),
+                      species = split_csv(opt("species")),
+                      replace = "--replace" %in% flags)
+}
+if ("--tiles" %in% flags) {
   # from the parts just written, checked by md5, into a scratch table
   # lnk_tiles_build() owns and drops (link#335)
   cat_built <- lnk_catalog(file.path(root, "manifest.json"))
@@ -481,6 +554,17 @@ if (length(pairs) > 0L) {
   })
   .lnk_manifest_tiles_diff_set(root, diffs)
 }
+if (rollup) {
+  # last, and over every config in the root, those carried forward too (#631)
+  t1 <- Sys.time()
+  e <- lnk_scenario_rollup(conn, lnk_catalog(file.path(root, "manifest.json")),
+                           root, link_state = link_state)
+  .lnk_manifest_rollup_set(root, e)
+  stamp(sprintf("roll-up table %s: %d rows, %d builds, %.0f kB in %.1f s",
+                e$key, as.integer(e$rows), length(e$barrier_rules),
+                e$bytes / 1e3,
+                as.numeric(difftime(Sys.time(), t1, units = "secs"))))
+}
 DBI::dbDisconnect(conn)
 
 v <- verify_tree(root)
@@ -489,10 +573,11 @@ if (length(v$bad) > 0L) {
        paste(v$bad, collapse = "; "), call. = FALSE)
 }
 cat_local <- lnk_catalog(file.path(root, "manifest.json"))
-stamp("built ", nrow(cat_local), " parts, ",
+stamp(if (rollup_only) "holds " else "built ", nrow(cat_local), " parts, ",
       length(v$manifest$tiles), " tiles, ",
       if (length(v$manifest$tiles_diff) > 0L)
         paste0(length(v$manifest$tiles_diff), " change tiles, ") else "",
+      if (length(v$manifest$rollup) > 0L) "the roll-up table, " else "",
       "and ",
       length(v$manifest$files), " provenance/bundle files in ",
       format(round(difftime(Sys.time(), t0, units = "mins"), 1)),

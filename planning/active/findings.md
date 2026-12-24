@@ -85,3 +85,12 @@ The trial root's 27 parts read in duckdb, joined to a line lookup from the local
 - The province root (built 2026-12-09, `default` alone, 126 parts) has no `mapping_code_barrier` column. The table is refused there until its next export.
 - BUILD always exports first, so today nothing can be added to a built root without rewriting its parts.
 - `load_all()` refuses fresh below 0.61.3, so the prototype ran with a library holding that release.
+
+## Mechanism decisions made in the build (2026-12-24)
+
+- The groups are read from the parts' rows, not the manifest's `wsgs`, and each must have one run in its config's entry
+- A NULL habitat flag or length is refused too, beside the causes the plan lists
+- A cell holding a comma, a quote or a line end is refused, so the CSV never needs quoting
+- The tiles' check and the roll-up share the SQL predicates (`.lnk_sql_access_missing()`, `.lnk_sql_token_missing()`), not the function: one runs in PostgreSQL over a staging table, the other in duckdb over the parts
+- A live roll-up a publish would drop has its own refusal text, and a later contract version's has its own stop that `LNK_PUBLISH_REPLACE=1` does not pass
+- `--report` stays allowed beside `--rollup` alone: it reads the manifest and writes outside the root

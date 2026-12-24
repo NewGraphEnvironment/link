@@ -47,12 +47,12 @@ By this plan, 2026-12-23 (mechanism):
 
 ## Phase 3: The driver (batch 63, #631)
 
-- [ ] Before building: the backlog's members re-check for batch 63, as /planning-init step 4 gives it
-- [ ] Tests first, in `test-lnk_publish.R` on the stub `aws`: put as `text/csv` before the manifest, its `version_id` recorded, skipped when unchanged, kept from the stale delete, a stale key deleted, a drop refused without `LNK_PUBLISH_REPLACE=1`, a dirty or stale one refused, a root with none unchanged from today
-- [ ] `habitat_publish.R` BUILD: `--rollup`, alone on a built root or after `--configs`. Alone, the `--configs` stop, the stamp, the export and the tiles step are skipped, and `--tiles`, `--tiles-diff`, `--wsgs`, `--species` or `--replace` beside it stops the run rather than being ignored. The root must pass `verify_tree()` first with the roll-up entry left out (review: a lost or half-written table would otherwise block its own rebuild), and whole after. `link_state` is read before anything is written
-- [ ] `habitat_publish.R` PUBLISH, at each place it handles tiles: `verify_tree()`, the lost check, the unchanged check, the put, the versions listing, `version_id`, the `named` list, the stale-delete prefixes, the read-back and the summary lines; also BUILD's closing "built ..." line and the script's header
-- [ ] The refusal for a dropped live table names its remedy, `BUILD --rollup`, since `study_area_finish.sh`'s printed republish commands do not pass it
-- [ ] `.lnk_publish_refusals()`: a dirty build, stale sources, another contract; its documentation lists them
+- [x] Before building: the backlog's members re-check for batch 63, as /planning-init step 4 gives it
+- [x] Tests first, in `test-lnk_publish.R` on the stub `aws`: put as `text/csv` before the manifest, its `version_id` recorded, skipped when unchanged, kept from the stale delete, a stale key deleted, a drop refused without `LNK_PUBLISH_REPLACE=1`, a dirty or stale one refused, a root with none unchanged from today
+- [x] `habitat_publish.R` BUILD: `--rollup`, alone on a built root or after `--configs`. Alone, the `--configs` stop, the stamp, the export and the tiles step are skipped, and `--tiles`, `--tiles-diff`, `--wsgs`, `--species` or `--replace` beside it stops the run rather than being ignored. The root must pass `verify_tree()` first with the roll-up entry left out (review: a lost or half-written table would otherwise block its own rebuild), and whole after. `link_state` is read before anything is written
+- [x] `habitat_publish.R` PUBLISH, at each place it handles tiles: `verify_tree()`, the lost check, the unchanged check, the put, the versions listing, `version_id`, the `named` list, the stale-delete prefixes, the read-back and the summary lines; also BUILD's closing "built ..." line and the script's header
+- [x] The refusal for a dropped live table names its remedy, `BUILD --rollup`, since `study_area_finish.sh`'s printed republish commands do not pass it
+- [x] `.lnk_publish_refusals()`: a dirty build, stale sources, another contract; its documentation lists them
 
 ## Phase 4: The trial (batch 63, #631)
 

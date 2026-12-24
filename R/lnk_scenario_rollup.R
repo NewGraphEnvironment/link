@@ -573,9 +573,9 @@ lnk_scenario_rollup <- function(conn, catalog, root,
     "that link (not even LNK_PUBLISH_REPLACE=1 drops it here)")
   both <- intersect(names(o), names(n))
   redef <- both[!mapply(identical, o[both], n[both])]
-  out <- c(sprintf("drops its roll-up table %s (%s)", lost, remedy),
-           sprintf(paste("%s would be filled under another roll-up contract",
-                         "than the published one"), redef))
+  out <- c(sprintf("the roll-up table %s is dropped (%s)", lost, remedy),
+           sprintf(paste("the roll-up table %s would be filled under another",
+                         "roll-up contract than the published one"), redef))
   attr(out, "later") <- c(later, rep(FALSE, length(redef)))
   out
 }
