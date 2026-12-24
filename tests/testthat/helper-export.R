@@ -335,7 +335,7 @@ rollup_lines <- function() {
   data.frame(linear_feature_id = 1:4,
              edge_type = c(1000L, 1200L, 1450L, 1050L),
              waterbody = c("stream", "lake", "lake_connection", "wetland"),
-             stringsAsFactors = FALSE)
+             key_no_polygon = NA_integer_, stringsAsFactors = FALSE)
 }
 
 # Answer the FWA lookup without a database.

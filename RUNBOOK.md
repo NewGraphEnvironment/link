@@ -1953,8 +1953,10 @@ change to what the key holds is a new version, `rollup/v2/`.
   lacks or gives another edge type is a refusal, and so is one whose
   `waterbody_key` is in no lake, reservoir, wetland or river polygon: the
   rules read a line with no polygon as `stream`, so a part-loaded atlas would
-  turn lake km into stream km. A full one has none (BULK, MORR, NATR, LFRA,
-  PARS: 56,186 keyed lines, 2026-12-24). Everything else is summed in
+  turn lake km into stream km. The atlas itself has no polygon for 12 keys (19
+  lines, in CHWK, OKAN, REVL and SHUL, 2026-12-24); those are listed in
+  `.lnk_rollup_keys_no_polygon` and count as `stream`, as in
+  `lnk_rollup_wsg()`. Everything else is summed in
   duckdb from the md5-checked parts, on one thread, so one root and one atlas
   give the same bytes. The entry does not name the atlas it read.
 - **BUILD `--rollup`** writes it last, after an export and its tiles, or alone:

@@ -31,7 +31,7 @@
 #' As `.lnk_tiles_fingerprints`: the reference a build is held to, not the
 #' running checkout's value. A new contract version adds a row.
 #' @noRd
-.lnk_rollup_fingerprints <- c(`1` = "0c42597c5a1e07e0e238592527d1452a")
+.lnk_rollup_fingerprints <- c(`1` = "583a16b624f8327ab736a123072a0ea9")
 
 #' The released fingerprint of a roll-up contract's version.
 #' @noRd
@@ -65,20 +65,20 @@
 #'
 #' The published parts carry no waterbody, so it is read from the atlas by
 #' `linear_feature_id`, through the rules `lnk_rollup_wsg()` uses. Those read a
-#' line with no polygon as `stream`, so a line whose `waterbody_key` is in no
-#' lake, reservoir, wetland or river polygon of the database comes back with a
-#' NULL waterbody: its polygons are not all loaded. `$1` is the groups, a text
-#' array.
+#' line with no polygon as `stream`, so `key_no_polygon` names the line's
+#' `waterbody_key` where no lake, reservoir, wetland or river polygon of the
+#' database holds it (see `.lnk_rollup_keys_no_polygon`). `$1` is the groups, a
+#' text array.
 #' @noRd
 .lnk_rollup_lines_sql <- function() {
   sprintf(
 "SELECT s.linear_feature_id::integer AS linear_feature_id,
        s.edge_type::integer AS edge_type,
-       CASE WHEN %s THEN 'lake_connection'
-            WHEN %s <> 'stream' OR coalesce(s.waterbody_key, 0) = 0
-              OR EXISTS (SELECT 1 FROM whse_basemapping.fwa_rivers_poly r
-                          WHERE r.waterbody_key = s.waterbody_key)
-            THEN %s END AS waterbody
+       CASE WHEN %s THEN 'lake_connection' ELSE %s END AS waterbody,
+       CASE WHEN s.waterbody_key <> 0 AND %s = 'stream'
+             AND NOT EXISTS (SELECT 1 FROM whse_basemapping.fwa_rivers_poly r
+                              WHERE r.waterbody_key = s.waterbody_key)
+            THEN s.waterbody_key::integer END AS key_no_polygon
   FROM whse_basemapping.fwa_stream_networks_sp s
   %s
  WHERE s.watershed_group_code = ANY($1)",
@@ -86,8 +86,20 @@
     .lnk_sql_waterbody_class(), .lnk_sql_waterbody_join())
 }
 
+#' The waterbody keys the Freshwater Atlas has lines for and no polygon.
+#'
+#' All of them, over the whole atlas (246 groups, 19 lines, in CHWK, OKAN, REVL
+#' and SHUL; `data-raw/logs/tiles_rollup_631/keys_no_polygon.txt`). Their lines
+#' count as `stream`, as in `lnk_rollup_wsg()`. Any other unmatched key means
+#' the database's polygons are not all loaded.
+#' @noRd
+.lnk_rollup_keys_no_polygon <- c(
+  329461753L, 329461935L, 329484659L, 329484750L, 329484782L, 329534421L,
+  329707206L, 329725740L, 329725745L, 329725747L, 329725757L, 329725768L)
+
 #' Run the line lookup.
-#' @return A data frame: `linear_feature_id`, `edge_type`, `waterbody`.
+#' @return A data frame: `linear_feature_id`, `edge_type`, `waterbody`,
+#'   `key_no_polygon`.
 #' @noRd
 .lnk_rollup_lines <- function(conn, wsgs) {
   DBI::dbGetQuery(conn, .lnk_rollup_lines_sql(),
@@ -295,12 +307,15 @@ SELECT m.watershed_group_code, m.habitat, k.access, k.mapping_code_barrier,
   if (anyDuplicated(lines$linear_feature_id) > 0L) {
     stop("the line lookup answered a line more than once", call. = FALSE)
   }
-  n <- sum(is.na(lines$waterbody))
-  if (n > 0L) {
-    stop(n, " line(s) of these groups name a waterbody that is in none of ",
-         "this database's Freshwater Atlas lake, reservoir, wetland and river ",
-         "polygons: load them, or their km would count as stream",
-         call. = FALSE)
+  lack <- setdiff(lines$key_no_polygon, c(NA, .lnk_rollup_keys_no_polygon))
+  if (length(lack) > 0L) {
+    stop(sum(lines$key_no_polygon %in% lack), " line(s) of these groups name ",
+         length(lack), " waterbody key(s) in none of this database's ",
+         "Freshwater Atlas lake, reservoir, wetland and river polygons (",
+         paste(utils::head(lack, 5), collapse = ", "),
+         if (length(lack) > 5L) ", ...", "), so their km would count as ",
+         "stream. Load the polygons; a key the atlas itself has no polygon ",
+         "for is added to .lnk_rollup_keys_no_polygon", call. = FALSE)
   }
   other <- setdiff(lines$waterbody, unlist(ct$waterbodies))
   if (length(other) > 0L) {

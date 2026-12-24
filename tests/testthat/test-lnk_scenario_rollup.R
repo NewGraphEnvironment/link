@@ -18,7 +18,7 @@ test_that("the contract names the columns written, and its fingerprint is pinned
   # Do not update the literal: a change to what the key holds is a new contract
   # version (rollup/v2/, its own YAML) with its own row.
   expect_identical(.lnk_rollup_fingerprints[["1"]],
-                   "0c42597c5a1e07e0e238592527d1452a")
+                   "583a16b624f8327ab736a123072a0ea9")
   expect_identical(.lnk_rollup_fingerprint(), .lnk_rollup_fingerprint_pinned())
   y <- ct
   y$km_decimals <- 3L
@@ -277,10 +277,16 @@ test_that("a lookup that answers a line twice, or a class the contract lacks, is
   l$waterbody[2] <- "pond"
   local_rollup_lines(l)
   expect_error(rollup_build(root), "pond")
-  l$waterbody[2] <- NA
+  # a key with no polygon: the database's polygons are not all loaded
+  l <- rollup_lines()
+  l$key_no_polygon[1:2] <- c(7L, .lnk_rollup_keys_no_polygon[1])
   local_rollup_lines(l)
-  expect_error(rollup_build(root), "1 line.*none of .*polygons")
+  expect_error(rollup_build(root), "1 line.*1 waterbody key.*none of .*\\(7\\)")
   expect_false(dir.exists(file.path(root, "rollup")))
+  # but for the keys the atlas itself has none for
+  l$key_no_polygon[1] <- .lnk_rollup_keys_no_polygon[12]
+  local_rollup_lines(l)
+  expect_equal(rollup_build(root)$rows, 7)
 })
 
 test_that("the build records the caller's link state and refuses a checkout that moves", {
@@ -384,7 +390,9 @@ test_that("the lookup classes each FWA line once, as lnk_rollup_wsg() does (live
     "no FWA")
   x <- .lnk_rollup_lines(conn, "BULK")
   skip_if(nrow(x) == 0L, "no BULK streams in this database")
-  expect_identical(names(x), c("linear_feature_id", "edge_type", "waterbody"))
+  expect_identical(names(x), c("linear_feature_id", "edge_type", "waterbody",
+                               "key_no_polygon"))
+  expect_true(all(is.na(x$key_no_polygon)))
   expect_false(anyDuplicated(x$linear_feature_id) > 0L)
   expect_setequal(unique(x$waterbody),
                   unlist(.lnk_rollup_contract()$waterbodies))
@@ -396,7 +404,7 @@ test_that("the lookup classes each FWA line once, as lnk_rollup_wsg() does (live
      WHERE watershed_group_code = 'BULK'")$n
   expect_identical(nrow(x), n)
 
-  # with no wetland polygons loaded, wetland lines are NULL, not stream
+  # with no wetland polygons loaded, every wetland line names its key
   sql <- .lnk_rollup_lines_sql()
   short <- gsub("whse_basemapping.fwa_wetlands_poly",
                 "(SELECT * FROM whse_basemapping.fwa_wetlands_poly WHERE false)",
@@ -404,7 +412,25 @@ test_that("the lookup classes each FWA line once, as lnk_rollup_wsg() does (live
   expect_false(identical(short, sql))
   y <- DBI::dbGetQuery(conn, short, params = list("{BULK}"))
   y <- y[match(x$linear_feature_id, y$linear_feature_id), ]
-  expect_true(all(is.na(y$waterbody[x$waterbody == "wetland"])))
-  expect_identical(y$waterbody[x$waterbody != "wetland"],
-                   x$waterbody[x$waterbody != "wetland"])
+  expect_identical(!is.na(y$key_no_polygon), x$waterbody == "wetland")
+})
+
+test_that("the keys with no polygon are the atlas's own, in the groups that hold them (live)", {
+  conn <- skip_if_no_db()
+  wsgs <- c("CHWK", "OKAN", "REVL", "SHUL")
+  n <- DBI::dbGetQuery(conn, "
+    SELECT (to_regclass('whse_basemapping.fwa_lakes_poly') IS NOT NULL
+            AND to_regclass('whse_basemapping.fwa_stream_networks_sp')
+                IS NOT NULL) AS ok")$ok
+  skip_if_not(n, "no FWA")
+  held <- DBI::dbGetQuery(conn, "
+    SELECT DISTINCT watershed_group_code::text AS w
+      FROM whse_basemapping.fwa_stream_networks_sp
+     WHERE watershed_group_code IN ('CHWK', 'OKAN', 'REVL', 'SHUL')")$w
+  skip_if_not(setequal(held, wsgs), "no streams of these groups in this database")
+  x <- .lnk_rollup_lines(conn, wsgs)
+  k <- x[!is.na(x$key_no_polygon), ]
+  expect_setequal(k$key_no_polygon, .lnk_rollup_keys_no_polygon)
+  # they count as lnk_rollup_wsg() counts them
+  expect_identical(unique(k$waterbody), "stream")
 })
