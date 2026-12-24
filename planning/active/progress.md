@@ -82,3 +82,14 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-24 by the plan session: PLAN-GATE pass 657-backlog-move-49-fresh-s-exports-in-place base=main sha=cc9282adb35ab197f5c718e1362781db89cae629 n=657
+
+## Phase 1, 2026-12-23
+
+- Members re-check for batch 64: the member is free.
+- Pin and `Remotes:` to fresh v0.62.0; the three call sites take the exports; the internals list is empty and the walker reads `fresh::` passed as a value; docs name the exports.
+- Values at the three call sites are identical before and after for all ten bundles.
+- Guards seen red: the value-reference test against the head-only walker. The empty-scan control found its planted call.
+- `lnk_preflight_fresh()`: passes on fresh 0.62.0; on 0.61.3 it fails, naming the three exports and the arguments of two.
+- Suite at the new pin, local database: 8301 passed, 0 failed, 11 skipped (6 want a git-installed fresh, which a scratch library is not; CI has one).
+- Gate map covers every changed file in link and fresh; the reach at v0.62.0 holds the three changed fresh files.
+- Next: `/code-check branch`.

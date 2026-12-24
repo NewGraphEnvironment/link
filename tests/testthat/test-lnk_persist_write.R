@@ -425,9 +425,8 @@ test_that("the delete writes a pair's numbers as fresh stores them (round 3)", {
                          aoi = "ADMS", cfg = cfg, species = "CH"))
   del <- grep("DELETE FROM fresh.streams_near_river", captured, value = TRUE,
               fixed = TRUE)
-  sql_num <- utils::getFromNamespace(".frs_sql_num", "fresh")
   expect_match(del, sprintf("('channel_width', %s::double precision",
-                            sql_num(15.0412345678912)), fixed = TRUE)
+                            fresh::frs_sql_num(15.0412345678912)), fixed = TRUE)
   # both models' pairs: width under cw, discharge under mad
   expect_match(del, "('discharge', 3::double precision", fixed = TRUE)
 })

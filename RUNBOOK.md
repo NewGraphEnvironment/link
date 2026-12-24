@@ -2481,7 +2481,7 @@ next dispatch.**
     is not a vintage-gate primitive: it is a published, versioned dataset, and a host
     running an fwapg config must not need it.
 - **`lnk_habitat_validate()` scores each group on its own model** (#299), from the
-  `cfg` it is handed, resolved by fresh's `.frs_habitat_models()` (one rule for classify
+  `cfg` it is handed, resolved by fresh's `frs_habitat_models()` (one rule for classify
   and validator). A `mad` group's predicates and size relaxation read `mad_m3s`, joined
   from the discharge table on `linear_feature_id` (filled when `cfg` fills, scoped to
   the scored lines); reason labels are shared with `cw`
@@ -2561,7 +2561,7 @@ thresholds.
   - A combination that can emit nothing stops the build: `wetland_flow` without
     the stream door, or `stream` with no stream rule.
 - **What reads discharge.** `.lnk_discharge_read_rules()` asks fresh's resolver
-  (`.frs_near_river_specs()`, through `.lnk_near_river_pairs()`) whether any pair
+  (`frs_near_river_specs()`, through `.lnk_near_river_pairs()`) whether any pair
   measures by discharge under `cw`, or any rule carries `mad:`. Under `model` a
   `cw` group measures rivers by channel width, which fwapg carries on every
   river-polygon row, so `default` needs no discharge fill for its pairs.
@@ -2860,25 +2860,29 @@ hand: a cloud host installs fresh at prep from the `Remotes:` pin, and a persist
 gets it when the run is launched with `--auto-install` (`worker_prep.sh`'s `install-fresh`
 stage), which re-checks its `RemoteSha` against the dispatcher's.
 
-**fresh's internals are pinned by ordered signature (link#504).** link reaches three
-non-exported fresh functions through `getFromNamespace()`: `.frs_habitat_models`,
-`.frs_near_river_specs` and `.frs_sql_num`, all three called positionally. A fourth,
-`.frs_run_connectivity`, left the list when `lnk_pipeline_connect()` moved to the exported
-`fresh::frs_habitat_connect()` (link#584). `lnk_preflight_fresh()` checks each against
-`.lnk_fresh_required_internal_formals()`: it passes when the declared formals are the
-installed function's leading formals, in order, and any formal after them has a default,
-and reports a mismatch as `mismatched_internal_formals` ("changed internal signatures").
-Order is checked because a reordered internal would bind a positional call's arguments
-to the wrong formals with no error. The test compares the installed fresh's formals
-exactly, so a fresh that changes any of them fails CI before it reaches a host. The drift
-guard (`.lnk_fresh_internal_callsites()`) finds every `getFromNamespace()` call on fresh
-in link's namespace and requires the set to equal the pinned list; it refuses a call
-whose `x` or `ns` is not a literal, and does not see `get(…, envir = asNamespace("fresh"))`
-or `asNamespace("fresh")$x`. fresh's contract test of the same internals is
-NewGraphEnvironment/fresh#329. The pin is fresh v0.61.3 since the link release that closed #644:
+**link calls fresh's exports alone (link#654).** fresh 0.62.0 exports the three functions
+link used to take with `getFromNamespace()`: `frs_habitat_models()` (the size model each
+group is on), `frs_near_river_specs()` (the near_river pairs a bundle's rules read) and
+`frs_sql_num()` (a number as fresh writes it into SQL, which the persist delete matches
+stored pairs with). `lnk_preflight_fresh()` asserts the three among the required exports,
+and the named arguments of the first two. Its walk of link's namespace
+(`.lnk_fresh_callsites()`) reads every `fresh::` reference, a function passed as a value
+included, and its test requires each to be a required export. The list of fresh internals
+(`.lnk_fresh_required_internal_formals()`, link#504) is empty, and its guards stay: the
+drift guard (`.lnk_fresh_internal_callsites()`) finds every `getFromNamespace()` call on
+fresh in link's namespace and requires the set to equal the list, and a name added to the
+list is checked by ordered signature (`mismatched_internal_formals`, "changed internal
+signatures"), since fresh promises nothing about an internal's arguments. The guard refuses
+a call whose `x` or `ns` is not a literal, and does not see
+`get(…, envir = asNamespace("fresh"))` or `asNamespace("fresh")$x`.
+
+**The pin is fresh v0.62.0** since the link release that closed #657: from v0.61.3, fresh's
+`R/` gains those three exports and changes one roxygen comment, so no build output moves,
+and link's three call sites return identical values from the exports for every bundle. The
+pin was fresh v0.61.3 since the link release that closed #644:
 its `.frs_connected_waterbody()` computes the lake-adjacent spawning test's valid clusters once
 (NewGraphEnvironment/fresh#382), and fresh's `R/` beyond that differs from v0.60.1 by one roxygen
-comment, with the internals' formals unchanged. It was v0.60.1 from the link release that closed #584:
+comment, with the internals link then took unchanged in their formals. It was v0.60.1 from the link release that closed #584:
 fresh 0.59.0 added the overlay's `range_mode` and the exported `frs_habitat_connect(known =)`,
 which `habitat_range_mode` and `known_spawning_connect` reach, and 0.60.0 gave the tables
 fresh writes a unique key (`linear_feature_id, id_segment, species_code` on

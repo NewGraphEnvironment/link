@@ -425,8 +425,8 @@ print.lnk_config <- function(x, ...) {
 # an unlisted group is cw, and a model other than cw/mad or a duplicated
 # group code is an error. Unnamed, one per `wsg`.
 .lnk_wsg_model <- function(params_method, wsg) {
-  resolve <- utils::getFromNamespace(".frs_habitat_models", "fresh")
-  unname(resolve(wsg, params_method))
+  unname(fresh::frs_habitat_models(wsg_codes = wsg,
+                                   params_method = params_method))
 }
 
 # Absolute path of a provenance entry. Keys are relative to the bundle that

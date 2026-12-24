@@ -27,11 +27,11 @@
 #'   objects reached via [utils::getFromNamespace()].
 #' @param required_internal_formals Named list mapping each non-exported
 #'   `fresh` function link calls to its formal arguments, in order.
-#'   Defaults to `.lnk_fresh_required_internal_formals()`. Order is checked
-#'   here and not for exports because link calls each of the three
-#'   internals positionally, so a reordered signature would bind its
-#'   arguments to the wrong formals without an error, and because fresh
-#'   promises nothing about an internal's arguments between releases. The
+#'   Defaults to `.lnk_fresh_required_internal_formals()`, which is empty:
+#'   link calls fresh's exports alone. Order is checked here and not for
+#'   exports because fresh promises nothing about an internal's arguments
+#'   between releases, so a call by position would bind a reordered
+#'   signature's arguments to the wrong formals without an error. The
 #'   installed function passes when the listed formals are its leading
 #'   formals, in order, and every formal after them has a default: a later
 #'   fresh that adds a trailing optional argument still passes.
@@ -139,10 +139,11 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
   c("frs_aggregate", "frs_barriers_minimal", "frs_break_apply", "frs_break_find",
     "frs_candidates_pick",
     "frs_col_generate", "frs_col_join", "frs_db_conn",
-    "frs_habitat_classify", "frs_habitat_connect",
-    "frs_habitat_overlay", "frs_habitat_predicates", "frs_network_features",
-    "frs_order_child",
-    "frs_params", "frs_point_snap", "frs_wsg_drainage", "frs_wsg_outlets")
+    "frs_habitat_classify", "frs_habitat_connect", "frs_habitat_models",
+    "frs_habitat_overlay", "frs_habitat_predicates", "frs_near_river_specs",
+    "frs_network_features", "frs_order_child",
+    "frs_params", "frs_point_snap", "frs_sql_num", "frs_wsg_drainage",
+    "frs_wsg_outlets")
 }
 
 # Arguments link passes that older fresh releases do not accept. The call
@@ -178,11 +179,17 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 # bundle's range rule and its known-spawning trigger (#573, #132). fresh
 # 0.60.0's unique keys on the tables fresh writes change no formal, so only
 # the Imports floor refuses a fresh without them.
+# frs_habitat_models(), frs_near_river_specs() and frs_sql_num() are exports
+# since fresh 0.62.0, in place of the internals link took before (#654).
+# The first two are called with their arguments named; frs_sql_num() is
+# passed to vapply() and takes its one value by position.
 .lnk_fresh_required_formals <- function() {
   list(frs_db_conn = "connect_timeout",
        frs_habitat_classify = "params_method",
        frs_habitat_predicates = c("model", "near_river_table",
                                   "near_river_lfid"),
+       frs_habitat_models = c("wsg_codes", "params_method"),
+       frs_near_river_specs = c("params", "species", "models"),
        frs_habitat_overlay = "range_mode",
        frs_habitat_connect = c("known", "known_col", "known_species",
                                "known_upstream", "range_mode"),
@@ -217,33 +224,22 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 }
 
 # Non-exported fresh functions link reaches via getFromNamespace(), each
-# with its formals in order (#504). Measured identical at fresh v0.55.1
-# to v0.61.3, and link passes every one of them:
-# - .frs_habitat_models in .lnk_wsg_model() (R/lnk_config.R, #299),
-#   positionally.
-# - .frs_near_river_specs in .lnk_near_river_pairs() (R/lnk_discharge.R,
-#   #364): fresh's own resolver of which near_river pairs a bundle's rules
-#   read, so link never re-derives it; positionally.
-# - .frs_sql_num in .lnk_near_river_pair_sets() (R/lnk_persist_write.R),
-#   the formatter fresh stores a pair's numbers with (#364); positionally,
-#   through vapply().
-# Positional calls make the order load-bearing, so the order is pinned.
-# lnk_pipeline_connect() reached a fourth, .frs_run_connectivity, until it
-# called the exported frs_habitat_connect() of fresh 0.59.0 (#132).
-# A change to this list is a change to fresh's contract test of these
-# internals too (NewGraphEnvironment/fresh#329), which reads the same list.
-# data-raw/query_habitat_thresholds_mad.R reaches another internal,
+# with its formals in order (#504). Empty since fresh 0.62.0 exported the
+# three link took (#654): link calls fresh's exports alone. A name added here
+# is checked for presence and argument order, and the drift guard
+# (.lnk_fresh_internal_callsites()) refuses a getFromNamespace() call on
+# fresh that is not listed.
+# data-raw/query_habitat_thresholds_mad.R reaches an internal,
 # fresh:::.frs_rule_to_sql, off the run path and outside the namespace walk
-# below, so it is not pinned here.
+# below, so it is not listed here.
 .lnk_fresh_required_internal_formals <- function() {
-  list(
-    .frs_habitat_models = c("wsg_codes", "params_method"),
-    .frs_near_river_specs = c("params", "species", "models"),
-    .frs_sql_num = "x")
+  list()
 }
 
+# as.character(): names() of an empty list is NULL, which
+# lnk_preflight_fresh() refuses.
 .lnk_fresh_required_internal <- function() {
-  names(.lnk_fresh_required_internal_formals())
+  as.character(names(.lnk_fresh_required_internal_formals()))
 }
 
 # "fn(want: a, b; have: a, c)" for each internal whose installed formals do
@@ -302,14 +298,13 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
     xs[!vapply(xs, identical, logical(1), quote(expr = ))]
   }
 
+  # Every `::` call is read where it stands, as the head of a call or as a
+  # value: `vapply(x, fresh::frs_sql_num, "")` never calls it by name.
   walk <- function(x) {
-    if (is.call(x)) {
-      fn <- x[[1L]]
-      if (is.call(fn) && length(fn) == 3L && is.name(fn[[1L]]) &&
-          as.character(fn[[1L]]) %in% c("::", ":::") &&
-          identical(as.character(fn[[2L]]), "fresh")) {
-        found <<- c(found, as.character(fn[[3L]]))
-      }
+    if (is.call(x) && length(x) == 3L && is.name(x[[1L]]) &&
+        as.character(x[[1L]]) %in% c("::", ":::") &&
+        identical(as.character(x[[2L]]), "fresh")) {
+      found <<- c(found, as.character(x[[3L]]))
     }
     if (is.call(x) || is.pairlist(x) || is.expression(x) || is.list(x)) {
       for (el in drop_empty(as.list(x))) walk(el)
