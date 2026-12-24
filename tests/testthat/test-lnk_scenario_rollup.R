@@ -295,6 +295,76 @@ test_that("the build records the caller's link state and refuses a checkout that
   expect_error(rollup_build(root), "not the one released")
 })
 
+test_that("a roll-up entry is stale beside any other parts, or another contract", {
+  part <- function(cf, md5) {
+    list(key = sprintf("segment/config=%s/species=BT/part-100.parquet", cf),
+         config = cf, md5 = md5)
+  }
+  parts <- list(part("aa", "1"), part("bb", "2"))
+  e <- list(key = "rollup/v1/habitat_km.csv",
+            sources = lapply(rev(parts), function(p) p[c("key", "md5")]),
+            build = list(contract_fingerprint = .lnk_rollup_fingerprint()))
+  stale <- function(p) .lnk_manifest_rollup_stale(list(parts = p, rollup = list(e)))
+  expect_length(stale(parts), 0L)
+  expect_match(stale(list(parts[[1]], part("bb", "9"))), "other parts")
+  expect_match(stale(c(parts, list(part("cc", "3")))), "other parts")
+  expect_match(stale(parts[1]), "other parts")
+  expect_length(.lnk_manifest_rollup_stale(list(parts = parts)), 0L)
+
+  expect_length(.lnk_manifest_rollup_contract_stale(list(e)), 0L)
+  e2 <- e
+  e2$build$contract_fingerprint <- "old"
+  expect_match(.lnk_manifest_rollup_contract_stale(list(e2)),
+               "another roll-up contract")
+  e2$build <- NULL
+  expect_length(.lnk_manifest_rollup_contract_stale(list(e2)), 1L)
+})
+
+test_that("a live roll-up key dropped or redefined is lost, a later version's marked", {
+  at <- function(v, fp = "f") {
+    list(key = sprintf("rollup/v%d/habitat_km.csv", v),
+         build = list(contract_fingerprint = fp))
+  }
+  m <- function(...) list(rollup = list(...))
+  l <- .lnk_manifest_rollup_lost(m(at(0), at(1), at(2)), m())
+  expect_length(l, 3L)
+  expect_match(l[1], "only LNK_PUBLISH_REPLACE=1")
+  expect_match(l[2], "drops its roll-up table rollup/v1/habitat_km.csv \\(write it: BUILD --rollup\\)")
+  expect_match(l[3], "newer link")
+  expect_identical(attr(l, "later"), c(FALSE, FALSE, TRUE))
+  l <- .lnk_manifest_rollup_lost(m(at(1)), m(at(1, "g")))
+  expect_match(l, "another roll-up contract")
+  expect_identical(attr(l, "later"), FALSE)
+  expect_length(.lnk_manifest_rollup_lost(m(at(1)), m(at(1))), 0L)
+  # manifests from before the table
+  expect_length(.lnk_manifest_rollup_lost(list(), list()), 0L)
+  expect_length(.lnk_manifest_rollup_lost(list(), m(at(1))), 0L)
+})
+
+test_that("setting the entry replaces it by key, and refuses a file or parts it does not describe", {
+  skip_if_not_installed("duckdb")
+  local_rollup_lines()
+  root <- local_rollup_tree()
+  mp <- file.path(root, "manifest.json")
+  before <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
+  e <- rollup_build(root)
+  .lnk_manifest_rollup_set(root, e)
+  .lnk_manifest_rollup_set(root, e)
+  m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
+  expect_length(m$rollup, 1L)
+  # nothing else in the manifest moves
+  m$rollup <- before$rollup
+  expect_identical(m, before)
+  bad <- e
+  bad$sources[[1]]$md5 <- strrep("9", 32)
+  expect_error(.lnk_manifest_rollup_set(root, bad), "other parts")
+  bad <- e
+  bad$build$contract_fingerprint <- "old"
+  expect_error(.lnk_manifest_rollup_set(root, bad), "another roll-up contract")
+  write("x", file.path(root, e$key), append = TRUE)
+  expect_error(.lnk_manifest_rollup_set(root, e), "missing or not the file")
+})
+
 test_that("the lookup classes each FWA line once, as lnk_rollup_wsg() does (live)", {
   conn <- skip_if_no_db()
   skip_if(is.na(DBI::dbGetQuery(conn,

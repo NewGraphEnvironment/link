@@ -39,11 +39,11 @@ By this plan, 2026-12-23 (mechanism):
 
 ## Phase 2: The manifest and the catalog (batch 63, #631)
 
-- [ ] Before building: the backlog's members re-check for batch 63, as /planning-init step 4 gives it
-- [ ] Tests first, in `test-lnk_scenario_export.R` and `test-lnk_catalog.R`: an export of any config drops the entry and the file; an entry whose sources are not all of the manifest's parts is stale; a manifest from before this reads an empty list
-- [ ] `.lnk_manifest_write()` writes `rollup` (a list, empty by default); the export removes `rollup/v*/` files once its parts are swapped in
-- [ ] `.lnk_manifest_rollup_set()`, `_stale()` (sources against every part, by key and md5), `_contract_stale()` and `_lost()` (dropped, redefined, a later version), on the change tiles' pattern
-- [ ] `lnk_catalog()` returns it as the `rollup` attribute, documented; `lnk_scenario_export()`'s documentation gains the tree line and says an export drops it
+- [x] Before building: the backlog's members re-check for batch 63, as /planning-init step 4 gives it
+- [x] Tests first, in `test-lnk_scenario_export.R` and `test-lnk_catalog.R`: an export of any config drops the entry and the file; an entry whose sources are not all of the manifest's parts is stale; a manifest from before this reads an empty list
+- [x] `.lnk_manifest_write()` writes `rollup` (a list, empty by default); the export removes `rollup/v*/` files once its parts are swapped in
+- [x] `.lnk_manifest_rollup_set()`, `_stale()` (sources against every part, by key and md5), `_contract_stale()` and `_lost()` (dropped, redefined, a later version), on the change tiles' pattern
+- [x] `lnk_catalog()` returns it as the `rollup` attribute, documented; `lnk_scenario_export()`'s documentation gains the tree line and says an export drops it
 
 ## Phase 3: The driver (batch 63, #631)
 

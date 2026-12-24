@@ -13,6 +13,28 @@ test_that("a local manifest reads one row per part, hive fields from the key", {
   expect_identical(attr(cat, "configs")[[1]]$config, "cfgx")
 })
 
+test_that("a catalog lists the roll-up table, and none where the manifest has none (#631)", {
+  skip_if_not_installed("duckdb")
+  local_rollup_lines()
+  root <- local_rollup_tree()
+  mp <- file.path(root, "manifest.json")
+  expect_identical(attr(lnk_catalog(mp), "rollup"), list())
+  e <- lnk_scenario_rollup(DBI::ANSI(), lnk_catalog(mp), root)
+  .lnk_manifest_rollup_set(root, e)
+  got <- attr(lnk_catalog(mp), "rollup")
+  expect_length(got, 1L)
+  expect_identical(got[[1]]$key, "rollup/v1/habitat_km.csv")
+  expect_identical(got[[1]]$md5, e$md5)
+  expect_length(got[[1]]$sources, 2L)
+  expect_identical(got[[1]]$barrier_rules[[1]]$scenario, "status")
+  # a manifest written before the table existed
+  rollup_manifest_edit(root, function(m) {
+    m$rollup <- NULL
+    m
+  })
+  expect_identical(attr(lnk_catalog(mp), "rollup"), list())
+})
+
 test_that("a manifest with a bad md5, key or version is refused", {
   skip_if_not_installed("duckdb")
   root <- local_export_tree()

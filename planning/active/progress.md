@@ -92,5 +92,10 @@ mandate; the merge stays with me.
 
 ### Phase 1, the table
 
-- `lnk_scenario_rollup()`, its contract, helper tree and tests. On the trial root's own files: 1,069 rows with 9 of them zero rows, the known habitat above a barrier (MORR SK, 0.037 km a config) in rows of its own
+- `lnk_scenario_rollup()`, its contract, helper tree and tests. On the trial root's own files: 1,078 rows, the prototype's 1,069 and 9 zero rows, the known habitat above a barrier (MORR SK, 0.037 km a config) in rows of its own
 - Next: Phase 2, the manifest and the catalog
+
+### Phase 2, the manifest and the catalog
+
+- `rollup` in the manifest, dropped with its file by an export of any config; the stale, contract and lost judgements; `lnk_catalog()`'s `rollup` attribute
+- Next: Phase 3, the driver

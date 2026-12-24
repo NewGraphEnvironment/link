@@ -61,6 +61,7 @@ into PostgreSQL.
 <root>/provenance/run_uid=<uid>/run_id=<id>/\{log,log_input\}.parquet
 <root>/provenance/config_hash=<hex>/log_parameters_*.parquet
 <root>/config/sha256-<hex>/<bundle files>
+<root>/tiles/, <root>/rollup/        written after, from the parts
 }\if{html}{\out{</div>}}
 
 Rules the export holds to:
@@ -83,6 +84,11 @@ rearing.
 hashes the same as the build; otherwise the manifest records why not.
 \item \strong{Provenance.} Written once: a provenance file that already exists with
 different bytes stops the export.
+\item \strong{Tiles and the roll-up table.} Built from the parts after an export
+(\code{\link[=lnk_tiles_build]{lnk_tiles_build()}}, \code{\link[=lnk_tiles_diff_build]{lnk_tiles_diff_build()}}, \code{\link[=lnk_scenario_rollup]{lnk_scenario_rollup()}}).
+An export drops the tiles of each config it names, and the roll-up table
+whichever config it names, since the table covers every config in the
+root. Build them again after.
 }
 }
 \examples{

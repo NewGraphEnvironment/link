@@ -25,9 +25,12 @@ builds' tokens, discharge, bundles), \code{files} (the provenance and
 bundle files), \code{tiles} (per config, its PMTiles file from
 \code{\link[=lnk_tiles_build]{lnk_tiles_build()}}: \code{key}, \code{md5}, \code{bytes}, \code{version_id} once
 published, the md5s of the parts it was built from, and how it was
-built; an empty list in a tree with none) and \code{tiles_diff} (per pair of
+built; an empty list in a tree with none), \code{tiles_diff} (per pair of
 configs, its change tiles from \code{\link[=lnk_tiles_diff_build]{lnk_tiles_diff_build()}}, the same
-fields with \code{from} and \code{to}; an empty list in a tree with none).
+fields with \code{from} and \code{to}; an empty list in a tree with none) and
+\code{rollup} (the roll-up table from \code{\link[=lnk_scenario_rollup]{lnk_scenario_rollup()}}: \code{key}, \code{md5},
+\code{bytes}, \code{rows}, \code{version_id} once published, its \code{sources}, each build's
+\code{barrier_rules} and \code{build}; an empty list in a tree with none).
 }
 \description{
 The manifest written by \code{\link[=lnk_scenario_export]{lnk_scenario_export()}} is the only index of a

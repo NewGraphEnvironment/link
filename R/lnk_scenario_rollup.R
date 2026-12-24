@@ -499,4 +499,118 @@ lnk_scenario_rollup <- function(conn, catalog, root,
     )
   )
 }
+
+#' A roll-up table whose sources are not every part the manifest lists.
+#'
+#' The table covers every config in the root, so a part added, dropped or
+#' changed since makes it stale.
+#' @param m A manifest as a list.
+#' @return Character, one line per stale entry.
+#' @noRd
+.lnk_manifest_rollup_stale <- function(m) {
+  ids <- function(x) {
+    sort(vapply(x, function(p) paste(p$key, p$md5), character(1)),
+         method = "radix")
+  }
+  have <- ids(m$parts)
+  out <- character(0)
+  for (e in m$rollup) {
+    if (!identical(have, ids(e$sources))) {
+      out <- c(out, sprintf(paste(
+        "the roll-up table %s was summed from other parts than the manifest",
+        "lists (write it again: BUILD --rollup)"), e$key))
+    }
+  }
+  out
+}
+
+#' A roll-up table at this contract version's key written under another.
+#' @noRd
+.lnk_manifest_rollup_contract_stale <- function(entries,
+                                                path = .lnk_rollup_contract_path()) {
+  ct <- .lnk_rollup_contract(path)
+  now <- .lnk_rollup_fingerprint_pinned(ct)
+  pre <- sprintf("rollup/v%d/", as.integer(ct$version))
+  out <- character(0)
+  for (e in entries) {
+    if (!startsWith(as.character(e$key), pre)) next
+    if (!identical(as.character(e$build$contract_fingerprint %||% NA), now)) {
+      out <- c(out, sprintf(paste(
+        "the roll-up table %s was written under another roll-up contract",
+        "(write it again: BUILD --rollup)"), e$key))
+    }
+  }
+  out
+}
+
+#' Live roll-up keys a new manifest would drop, or fill differently.
+#'
+#' As `.lnk_manifest_tiles_diff_lost()`: a key dropped is lost to a page that
+#' reads it, one kept under another contract fingerprint is redefined, and a
+#' dropped key of a later contract version (`attr(, "later")`) is not this
+#' link's to drop even on purpose.
+#' @noRd
+.lnk_manifest_rollup_lost <- function(old, new) {
+  fp <- function(m) {
+    stats::setNames(vapply(m$rollup, function(e) {
+      as.character(e$build$contract_fingerprint %||% NA)
+    }, character(1)), vapply(m$rollup, function(e) as.character(e$key),
+                             character(1)))
+  }
+  o <- fp(old)
+  n <- fp(new)
+  now <- as.integer(.lnk_rollup_contract()$version)
+  lost <- setdiff(names(o), names(n))
+  v <- suppressWarnings(as.integer(sub("^rollup/v([0-9]+)/.*$", "\\1", lost)))
+  later <- !is.na(v) & v > now
+  same <- !is.na(v) & v == now
+  remedy <- rep(sprintf(paste(
+    "an earlier contract version's key, which this link (v%d) does not",
+    "write: only LNK_PUBLISH_REPLACE=1 drops it"), now), length(lost))
+  remedy[same] <- "write it: BUILD --rollup"
+  remedy[later] <- paste(
+    "a later contract version's key, written by a newer link: publish from",
+    "that link (not even LNK_PUBLISH_REPLACE=1 drops it here)")
+  both <- intersect(names(o), names(n))
+  redef <- both[!mapply(identical, o[both], n[both])]
+  out <- c(sprintf("drops its roll-up table %s (%s)", lost, remedy),
+           sprintf(paste("%s would be filled under another roll-up contract",
+                         "than the published one"), redef))
+  attr(out, "later") <- c(later, rep(FALSE, length(redef)))
+  out
+}
+
+#' Put a roll-up entry into a built root's manifest.
+#'
+#' Replaces the entry at its key. The file must be on disk with its md5 and its
+#' sources must be every part the manifest lists now; the manifest is rewritten
+#' atomically.
+#' @noRd
+.lnk_manifest_rollup_set <- function(root, entry) {
+  path <- file.path(root, "manifest.json")
+  m <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+  f <- file.path(root, entry$key)
+  if (!file.exists(f) || !identical(unname(tools::md5sum(f)), entry$md5)) {
+    stop(entry$key, " is missing or not the file its entry describes",
+         call. = FALSE)
+  }
+  # through JSON, so the entry reads as a kept one does
+  new <- jsonlite::fromJSON(jsonlite::toJSON(entry, auto_unbox = TRUE,
+                                             digits = NA, null = "null",
+                                             na = "null"),
+                            simplifyVector = FALSE)
+  m$rollup <- c(Filter(function(e) !identical(e$key, entry$key), m$rollup),
+                list(new))
+  stale <- c(.lnk_manifest_rollup_stale(m),
+             .lnk_manifest_rollup_contract_stale(m$rollup))
+  if (length(stale) > 0L) stop(paste(stale, collapse = "; "), call. = FALSE)
+  tmp <- tempfile(tmpdir = root, fileext = ".json")
+  jsonlite::write_json(m, tmp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  if (!file.rename(tmp, path)) {
+    unlink(tmp)
+    stop("could not move the manifest into place", call. = FALSE)
+  }
+  invisible(path)
+}
 # nolint end: indentation_linter
