@@ -1,0 +1,15 @@
+# What stops a roll-up, counted over the province-wide default build of 2026-11-03
+# (241 groups, in the build's own schema) and the whole Freshwater Atlas, 2026-12-24.
+# Per species: habitat rows, then the rows each refusal would count.
+segments | 5546370 | line missing | 0 | edge differs | 0 | null length | 0
+dup keys | 0
+dup linear_feature_id in atlas | 0 | max lfid | 868144683
+bt | 4033543 | null access | 0 | no token | 0 | null flag | 0
+ch | 3016042 | null access | 0 | no token | 0 | null flag | 0
+cm | 1505476 | null access | 0 | no token | 0 | null flag | 0
+co | 2555125 | null access | 0 | no token | 0 | null flag | 0
+gr | 2058710 | null access | 0 | no token | 0 | null flag | 0
+pk | 2076842 | null access | 0 | no token | 0 | null flag | 0
+sk | 2652099 | null access | 0 | no token | 0 | null flag | 0
+st | 2239258 | null access | 0 | no token | 0 | null flag | 0
+wct | 482797 | null access | 0 | no token | 0 | null flag | 0

@@ -124,3 +124,5 @@ mandate; the merge stays with me.
 - Round 1's fixes: `221b2a97`. The fingerprint is now `0c42597c5a1e07e0e238592527d1452a`; `check.R` passes again on a table built at that commit (1,078 rows, 2,373 comparisons, 0 differ)
 - `lintr` per file against `origin/main`: only hanging-indent notes in tests, the style `main`'s tests already carry
 - Round 2 reviews `221b2a97`
+- Round 2 (`review-round2.md`) found a defect inside round 1's fix: the atlas has no polygon for 12 keys on 19 lines, so the new refusal would have stopped any province root. Rebuilt from the whole population: the class is `lnk_rollup_wsg()`'s again, and only a key outside those 12 is refused (`e84fab87`). Fingerprint now `583a16b624f8327ab736a123072a0ea9`
+- Because of that the loop ends on an enumeration, not a quiet round. Counted over the province-wide `default` build, no refusal fires on any of its 5,546,370 segments (`refusals_province.txt`). Round 3 enumerates every refusal and every claim
