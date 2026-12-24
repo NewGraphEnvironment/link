@@ -106,3 +106,17 @@ mandate; the merge stays with me.
 - The members re-check for batch 63 answered `FREE #631` at the resume and again before this commit. Phase 2's was not run before Phase 2: its box was ticked without it, and this one stands for both
 - Commits: Phase 1 `e16e07c4`, Phase 2 `fae58b46`
 - Next: Phase 4, the trial, built from a clean detached worktree at Phase 3's commit
+
+### Phase 4, the trial (in progress)
+
+- Built from a clean detached worktree at `cab9460b` on a copy of the trial root: 1,078 rows, 1.3 s. `check.R`: 2,373 comparisons, 0 differ, largest difference 2.7 mm, every edited copy fails
+- `RUNBOOK.md` §6d, `NEWS.md` and the `CLAUDE.md` status are written (`c90d492e`); the evidence README waits on the publish
+- **Order changed:** the publish follows `/code-check branch`, so the published entry names the reviewed code. Then rebuild on the copy of the trial root from a clean worktree, run `check.R`, `LNK_PUBLISH=1 ... --target=s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`, download and compare the md5, `lnk_catalog()` on the published manifest, README, tick the boxes
+- `/code-check branch` round 1 (`review-round1.md`): four findings, all fragile. What to do about each:
+  1. `--rollup` alone accepts a misspelled flag: allow only `--root`, `--rollup` and `--report`, refuse every other
+  2. A database lacking lake or wetland polygons classes their lines `stream`, silently: refuse lines whose `waterbody_key` matches no polygon table, once it is measured that a full atlas has none
+  3. `CLAUDE.md` says "Published there": true once the publish above has run, before the PR
+  4. The fingerprint leaves out how `barrier_scenario` is made: factor that into one pure function and fingerprint its result
+  Fixing 2 and 4 moves the fingerprint; nothing is published under v1 yet, so the pin moves with them
+- Then rounds 2 and 3, the verdict block, `/planning-archive`, `/gh-pr-push`
+- Suite in five parallel parts at `c90d492e`: four done, 4,454 expectations, 0 failed; the database part was still running when this was written
