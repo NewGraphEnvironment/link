@@ -47,8 +47,8 @@ grayling and kokanee corrections, and the `CLAUDE.md` sweep.
 Loading the package needs `R_LIBS` set to a scratch library holding fresh at `DESCRIPTION`'s pin (0.62.0
 since #657 merged, 0.61.3 at planning) alone, where the shared library is older.
 
-- [ ] Before building: the backlog's members re-check for batch 66, as `/planning-init` step 4 gives it
-- [ ] Measure which persisted schemas in the local fwapg are settled, SELECT only. Schemas: `fresh_default`,
+- [x] Before building: the backlog's members re-check for batch 66, as `/planning-init` step 4 gives it
+- [x] Measure which persisted schemas in the local fwapg are settled, SELECT only. Schemas: `fresh_default`,
       `fresh`, `fresh_default_mad`, `fresh_default_minimal`, `fresh_default_parent` (not the `_pretest_*`,
       `_dev_20261103`, `_history`, `_535_*` or score and `zz*` scratch). Per schema and group: the newest
       `log` and `log_recompute` rows (versions, `habitat_gate_*`, dates). Per schema, group and species: rows
@@ -59,7 +59,7 @@ since #657 merged, 0.61.3 at planning) alone, where the shared library is older.
         access rows. A zero count over no rows is not evidence: `fresh_default`'s RB and KO habitat tables
         are empty, and most of `fresh`'s BT habitat groups have no access rows
   - commit the script and its CSVs under `data-raw/logs/access_columns_658/`
-- [ ] Measure the grayling and kokanee barriers of `data-raw/logs/access_disagree_349/groups_blocked.csv` at
+- [x] Measure the grayling and kokanee barriers of `data-raw/logs/access_disagree_349/groups_blocked.csv` at
       `default`'s current rules, through the build's own lift step. Commit the script and its CSV
   - in a scratch `zz658_<wsg>` for each group holding a barrier (UKEC, KOTL, UPCE): `lnk_pipeline_setup()`,
         then `.lnk_pipeline_prep_load_aux()`, `_observations(cfg = cfg)`, `_gradient()`, `_natural()` and
@@ -75,7 +75,7 @@ since #657 merged, 0.61.3 at planning) alone, where the shared library is older.
         KOTL barriers stay (0 counting records: the one record is in BULL, which no longer marks GR), the
         Peace rows lift for KO. This is what a re-model would do, not what `fresh_default` holds: it was
         built at a threshold of 5
-- [ ] `research/access_columns.md`, corrected in place:
+- [x] `research/access_columns.md`, corrected in place:
   - (a) "Which schemas are settled": what the measurement shows for each schema, with the build version it
         holds. Expected for `fresh_default`: settled at 0.78.2, holding no RB or KO habitat, and built before
         #427 (thresholds) and #479 (one holder). `score284_*`, named there, no longer exists in the database
@@ -95,7 +95,7 @@ since #657 merged, 0.61.3 at planning) alone, where the shared library is older.
         rule (#535); the export carries `access` beside `has_barriers_dnstr` (#423)
   - the 2026-10 table, verification build and parity paragraphs stay, each dated as what was measured then;
         the `**Verified:**` line takes the date of this re-read, #658 and the new log prefix
-- [ ] `RUNBOOK.md`: §3's bullet that a tolerance could fix A and A′ (b); §5's "persisted under each" and "only
+- [x] `RUNBOOK.md`: §3's bullet that a tolerance could fix A and A′ (b); §5's "persisted under each" and "only
       RB counting for RB"
 - [ ] `CLAUDE.md`: every present-tense statement that repeats or rests on (a) to (d), in the repo's
       "Superseded" style. Found so far: the 2026-10-20 status section (`fresh_default` is not settled; the

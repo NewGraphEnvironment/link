@@ -504,8 +504,8 @@ Two columns answer "is this segment accessible to <sp>", and they used to disagr
 `streams_habitat_<sp>.accessible` is fresh's, computed in `frs_habitat_classify()` and gating
 `spawning` / `rearing` / `lake_rearing` / `wetland_rearing` there; `streams_access.access_<sp>`
 (and `has_barriers_<sp>_dnstr`) is link's, built by this section's `lnk_pipeline_access()`.
-**`access_<sp>` is authoritative.** On `fresh_default` (241 groups) fresh said accessible where
-link said blocked on 1.6–3.5 % of most species' accessible segments, 17 % of RB's and 90 % of
+**`access_<sp>` is authoritative.** On `fresh_default` as built 2026-10-17 (241 groups, before the
+gate) fresh said accessible where link said blocked on 1.6–3.5 % of most species' accessible segments, 17 % of RB's and 90 % of
 KO's, for four reasons (`data-raw/access_disagree_349.R`, `research/access_columns.md`):
 
 | | mechanism | fixed by |
@@ -551,9 +551,10 @@ run group holds `accessible AND access_<sp> = 0`.
   a later re-model of a barrier-holding group (the province-wide lifts, the RB rule) lifts segments
   upstream whose habitat the re-gate already blanked; only re-modelling each of those groups restores
   it. `study_area_verify.sql` fails on such a group (the newest recompute's `habitat_gate_lifted`).
-- A and A′ could be fixed at classify time with a tolerance on fresh's predicate and its override
-  match plus dropping link's rounding in prepare and classify together (NewGraphEnvironment/fresh#258). The gate
-  stays either way: B cannot be seen at classify time on a multi-host run.
+- **The gate is what settles A and A′.** Fixing them at classify time would take a tolerance on
+  fresh's predicate and its override match, plus dropping link's rounding in prepare and classify
+  together; fresh closed the tolerance as not planned (NewGraphEnvironment/fresh#258, 2026-12-03).
+  The gate is needed for B anyway, which cannot be seen at classify time on a multi-host run.
 
 ---
 
@@ -772,15 +773,17 @@ direction. Not yet scoped; candidate issue.
 bcfishpass counts a barrier's upstream observations over **every** group's records
 (`bcfishpass.observations`, each kept by its own group's presence; `smnorris/bcfishpass@620dbe4`
 `load_observations.sql` + `model_access_bt.sql`). link counted only the AOI's
-(`<schema>.observations`), so a barrier on a line several groups share, persisted under each
-(the Peace rows sit under FINA, LPCE, PCEA and UPCE), was lifted only if one holding group had
-enough records *inside itself*. Since #349 `.lnk_pipeline_prep_observations()` also builds
+(`<schema>.observations`), so a barrier on a line several groups share, then persisted under each
+(the Peace rows sat under FINA, LPCE, PCEA and UPCE; since link#479 only the owning group holds a
+gradient position, §8c), was lifted only if one holding group had enough records *inside itself*.
+Since #349 `.lnk_pipeline_prep_observations()` also builds
 `<schema>.observations_province` (every group's records by its own presence, minus exclusions,
 GiST on the ltrees) and `lnk_barrier_overrides()` counts over it. Since #401 the access walk reads
 it too, for code 2 (§2c, "Which records count"); `<schema>.observations` stays AOI-scoped for the
 observation break source and `group_gated`'s gate. Cost: ~4 s per group to build
 both tables, no change to the override step (DUNC, CARP). `default`'s RB row gained a rule shaped like BT's
-(one RB record, only RB counting for RB); before it RB had no rule and nothing lifted for it.
+(one RB record; since link#501 steelhead records count as RB where RB is marked present); before it
+RB had no rule and nothing lifted for it.
 
 **An undated record never counts toward a lift.** A row whose `observation_date_min` is empty
 reads as `1900-01-01` (`R/lnk_barrier_overrides.R`), and `observation_date >= '1900-01-01'` is
