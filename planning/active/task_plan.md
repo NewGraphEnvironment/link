@@ -74,8 +74,8 @@ By this plan, 2026-12-23 (mechanism):
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the numbers by `check.R` against the schemas the parts came from; the refusals by tests that hand each one a tree with that defect; the driver by the stub `aws` tests; "nothing else moved" by the existing export, tiles and publish tests passing unedited except where a summary line gains a clause. The PR body carries `Bump: minor` (a new exported function). `lintr` is compared per file against `origin/main`.
