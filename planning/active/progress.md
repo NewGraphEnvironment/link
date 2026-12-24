@@ -120,3 +120,7 @@ mandate; the merge stays with me.
   Fixing 2 and 4 moves the fingerprint; nothing is published under v1 yet, so the pin moves with them
 - Then rounds 2 and 3, the verdict block, `/planning-archive`, `/gh-pr-push`
 - Suite in five parallel parts at `c90d492e`: four done, 4,454 expectations, 0 failed; the database part was still running when this was written
+- The whole suite at `c90d492e`, in five parallel parts: 8,516 expectations, 0 failed, 10 skipped
+- Round 1's fixes: `221b2a97`. The fingerprint is now `0c42597c5a1e07e0e238592527d1452a`; `check.R` passes again on a table built at that commit (1,078 rows, 2,373 comparisons, 0 differ)
+- `lintr` per file against `origin/main`: only hanging-indent notes in tests, the style `main`'s tests already carry
+- Round 2 reviews `221b2a97`
