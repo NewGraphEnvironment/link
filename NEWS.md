@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.115.0
 
 - **`lnk_scenario_rollup()` writes a habitat export's totals beside its tiles** ([#631](https://github.com/NewGraphEnvironment/link/issues/631); backlog move 48, [#656](https://github.com/NewGraphEnvironment/link/issues/656)): one CSV, `rollup/v1/habitat_km.csv`, of spawning and rearing km for every config in the export, per watershed group and species, by access code, the barrier token below and the water the line lies in. `barrier_scenario` names the crossing rules each build counted barriers by.
   - Its rows sum to `lnk_rollup_wsg()`'s `spawning_km`, `rearing_km` and `rearing_lake_connection_km`. The columns are a versioned contract, `inst/extdata/rollup_habitat_v1.yaml`.
