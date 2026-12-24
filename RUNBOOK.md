@@ -1926,7 +1926,7 @@ spawning and rearing per config, group and species, by access code, barrier
 token and waterbody (`stream`, `lake`, `wetland`, `lake_connection`). A page
 beside the tiles reads its numbers there instead of summing tiles, which cannot
 be summed. Contract: `inst/extdata/rollup_habitat_v1.yaml`, with a fingerprint
-over it and both queries (`.lnk_rollup_fingerprints`), under the tiles' rule: a
+over it, both queries and how a scenario is written (`.lnk_rollup_fingerprints`), under the tiles' rule: a
 change to what the key holds is a new version, `rollup/v2/`.
 
 - **How it sums to `lnk_rollup_wsg()`.** Per config, group and species, the
@@ -1949,13 +1949,17 @@ change to what the key holds is a new version, `rollup/v2/`.
 - **The database supplies only the waterbody.** The parts carry
   `linear_feature_id` and no `waterbody_key`, so each line's water is read from
   the Freshwater Atlas through the package's own rules
-  (`.lnk_sql_waterbody_class()`, `.lnk_sql_lake_connection()`), and a line it
-  lacks or gives another edge type is a refusal. Everything else is summed in
-  duckdb from the md5-checked parts, on one thread, so one root gives the same
-  bytes.
+  (`.lnk_sql_waterbody_class()`, `.lnk_sql_lake_connection()`). A line it
+  lacks or gives another edge type is a refusal, and so is one whose
+  `waterbody_key` is in no lake, reservoir, wetland or river polygon: the
+  rules read a line with no polygon as `stream`, so a part-loaded atlas would
+  turn lake km into stream km. A full one has none (BULK, MORR, NATR, LFRA,
+  PARS: 56,186 keyed lines, 2026-12-24). Everything else is summed in
+  duckdb from the md5-checked parts, on one thread, so one root and one atlas
+  give the same bytes. The entry does not name the atlas it read.
 - **BUILD `--rollup`** writes it last, after an export and its tiles, or alone:
   `habitat_publish.R --root=<dir> --rollup` works on a root already built,
-  exports nothing, and stops on any flag it would ignore. Alone, the root must
+  exports nothing, and stops on any argument but `--report`. Alone, the root must
   match its manifest first, the old table left out, so a lost or half-written
   one does not block its own replacement.
 - **Any export into the root drops it,** entry and file, whichever config it

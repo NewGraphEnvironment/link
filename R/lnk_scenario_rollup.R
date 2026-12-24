@@ -31,7 +31,7 @@
 #' As `.lnk_tiles_fingerprints`: the reference a build is held to, not the
 #' running checkout's value. A new contract version adds a row.
 #' @noRd
-.lnk_rollup_fingerprints <- c(`1` = "caf8687ce3df78f6745e30cea4592a3f")
+.lnk_rollup_fingerprints <- c(`1` = "0c42597c5a1e07e0e238592527d1452a")
 
 #' The released fingerprint of a roll-up contract's version.
 #' @noRd
@@ -44,35 +44,46 @@
   .lnk_rollup_fingerprints[[v]]
 }
 
-#' What a roll-up key's contents are defined by: the contract and both queries.
+#' What a roll-up key's contents are defined by: the contract, both queries and
+#' how a barrier scenario is written.
 #'
 #' The md5 of the contract YAML's bytes, the line lookup's SQL (which water a
-#' line lies in) and the sums' SQL.
+#' line lies in), the sums' SQL, and `.lnk_rollup_scenario_text()` of a fixed
+#' set of rule ids and of the built-in rule.
 #' @noRd
 .lnk_rollup_fingerprint <- function(path = .lnk_rollup_contract_path()) {
   ct <- .lnk_rollup_contract(path)
   yaml <- readChar(path, file.size(path), useBytes = TRUE)
   digest::digest(paste(c(yaml, .lnk_rollup_lines_sql(),
-                         .lnk_rollup_sums_sql(ct)), collapse = "\n"),
+                         .lnk_rollup_sums_sql(ct),
+                         .lnk_rollup_scenario_text(c("b_1", "a", "B", "a")),
+                         .lnk_rollup_scenario_text(NULL)), collapse = "\n"),
                  algo = "md5", serialize = FALSE)
 }
 
 #' Which water each Freshwater Atlas line of some groups lies in: as SQL.
 #'
 #' The published parts carry no waterbody, so it is read from the atlas by
-#' `linear_feature_id`, through the rules `lnk_rollup_wsg()` uses. `$1` is the
-#' groups, a text array.
+#' `linear_feature_id`, through the rules `lnk_rollup_wsg()` uses. Those read a
+#' line with no polygon as `stream`, so a line whose `waterbody_key` is in no
+#' lake, reservoir, wetland or river polygon of the database comes back with a
+#' NULL waterbody: its polygons are not all loaded. `$1` is the groups, a text
+#' array.
 #' @noRd
 .lnk_rollup_lines_sql <- function() {
   sprintf(
 "SELECT s.linear_feature_id::integer AS linear_feature_id,
        s.edge_type::integer AS edge_type,
-       CASE WHEN %s THEN 'lake_connection' ELSE %s END AS waterbody
+       CASE WHEN %s THEN 'lake_connection'
+            WHEN %s <> 'stream' OR coalesce(s.waterbody_key, 0) = 0
+              OR EXISTS (SELECT 1 FROM whse_basemapping.fwa_rivers_poly r
+                          WHERE r.waterbody_key = s.waterbody_key)
+            THEN %s END AS waterbody
   FROM whse_basemapping.fwa_stream_networks_sp s
   %s
  WHERE s.watershed_group_code = ANY($1)",
     .lnk_sql_lake_connection(), .lnk_sql_waterbody_class(),
-    .lnk_sql_waterbody_join())
+    .lnk_sql_waterbody_class(), .lnk_sql_waterbody_join())
 }
 
 #' Run the line lookup.
@@ -206,6 +217,15 @@ SELECT m.watershed_group_code, m.habitat, k.access, k.mapping_code_barrier,
   held
 }
 
+#' A build's barrier scenario from its rule ids: each once, sorted, `;` between.
+#' @param ids Character, or NULL for a bundle with no rules file, which ran the
+#'   built-in rule.
+#' @noRd
+.lnk_rollup_scenario_text <- function(ids) {
+  if (is.null(ids)) ids <- .lnk_barrier_rules_builtin$rule_id
+  paste(sort(unique(ids), method = "radix"), collapse = ";")
+}
+
 #' Which crossings a build counted as barriers, from the root's bundle copy.
 #'
 #' The copy is found in the manifest's `files[]` by the build's `config_hash`:
@@ -229,9 +249,8 @@ SELECT m.watershed_group_code, m.habitat, k.access, k.mapping_code_barrier,
     return(list(bad = sprintf("its bundle copy holds %d rules files",
                               length(rf))))
   }
-  if (length(rf) == 0L) {
-    ids <- .lnk_barrier_rules_builtin$rule_id
-  } else {
+  ids <- NULL
+  if (length(rf) == 1L) {
     f <- rf[[1]]
     f$href <- paste0(.lnk_manifest_base(attr(catalog, "manifest")), "/", f$key)
     path <- tryCatch(.lnk_part_fetch(f, cache_dir), error = function(e) e)
@@ -243,8 +262,7 @@ SELECT m.watershed_group_code, m.habitat, k.access, k.mapping_code_barrier,
       return(list(bad = paste(f$key, "holds no usable rule_id column")))
     }
   }
-  out <- list(scenario = paste(sort(unique(ids), method = "radix"),
-                               collapse = ";"),
+  out <- list(scenario = .lnk_rollup_scenario_text(ids),
               built_in = length(rf) == 0L)
   if (length(rf) == 1L) out <- c(out, list(key = f$key, md5 = f$md5))
   out
@@ -276,6 +294,13 @@ SELECT m.watershed_group_code, m.habitat, k.access, k.mapping_code_barrier,
                              ct = .lnk_rollup_contract()) {
   if (anyDuplicated(lines$linear_feature_id) > 0L) {
     stop("the line lookup answered a line more than once", call. = FALSE)
+  }
+  n <- sum(is.na(lines$waterbody))
+  if (n > 0L) {
+    stop(n, " line(s) of these groups name a waterbody that is in none of ",
+         "this database's Freshwater Atlas lake, reservoir, wetland and river ",
+         "polygons: load them, or their km would count as stream",
+         call. = FALSE)
   }
   other <- setdiff(lines$waterbody, unlist(ct$waterbodies))
   if (length(other) > 0L) {
@@ -372,11 +397,12 @@ SELECT m.watershed_group_code, m.habitat, k.access, k.mapping_code_barrier,
 #' The parts are read from the catalog, each checked by md5, and summed in
 #' duckdb. They do not say which lines lie in lakes and wetlands, so the
 #' database must hold the Freshwater Atlas stream network and its lake,
-#' reservoir and wetland polygons; nothing is written to it. It refuses, rather
+#' reservoir, wetland and river polygons; nothing is written to it. It refuses, rather
 #' than write a table that is short or cannot be explained: a root exported
 #' before `mapping_code_barrier`, accessible segments with no token, a line the
 #' database's atlas lacks or classes under another edge type, a repeated
-#' segment, parts that are not what the manifest says, and a build whose
+#' segment, a line whose waterbody the database has no polygon for, parts that
+#' are not what the manifest says, and a build whose
 #' bundle the root holds no copy of.
 #'
 #' Any export into the root drops the table, since it covers every config

@@ -26,8 +26,8 @@
 # --rollup: last, write the roll-up table of every config in the root
 # (lnk_scenario_rollup(), link#631) at rollup/v1/habitat_km.csv and list it in
 # the manifest. With no --configs it works on a root already built and exports
-# nothing: the root must match its manifest first, and any other BUILD flag
-# but --report stops the run. An export of any config drops the table, and
+# nothing: the root must match its manifest first, and any argument but --root
+# and --report stops the run. An export of any config drops the table, and
 # PUBLISH handles it as it does change tiles.
 #
 # --wsgs / --species into a root that already holds more of a config stop
@@ -469,12 +469,12 @@ rollup <- "--rollup" %in% flags
 # --rollup with no --configs: the table of a root already built, no export
 rollup_only <- rollup && is.null(configs_arg)
 if (rollup_only) {
-  other <- grep("^--(tiles|tiles-diff|wsgs|species|replace)(=|$)", flags,
-                value = TRUE)
+  # every argument but these, so a misspelled --configs is not a silent no-op
+  other <- flags[!grepl("^--(rollup$|root=|report=)", flags)]
   if (length(other) > 0L) {
-    stop("--rollup with no --configs exports nothing, so ",
-         paste(other, collapse = ", "), " would be ignored: leave it out, or ",
-         "name --configs", call. = FALSE)
+    stop("--rollup with no --configs exports nothing and takes only --root ",
+         "and --report, so ", paste(other, collapse = ", "), " would be ",
+         "ignored: leave it out, or name --configs", call. = FALSE)
   }
   if (!file.exists(file.path(root, "manifest.json"))) {
     stop("no manifest.json in ", root, ": --rollup with no --configs works ",

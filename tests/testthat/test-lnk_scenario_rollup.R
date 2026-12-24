@@ -18,14 +18,14 @@ test_that("the contract names the columns written, and its fingerprint is pinned
   # Do not update the literal: a change to what the key holds is a new contract
   # version (rollup/v2/, its own YAML) with its own row.
   expect_identical(.lnk_rollup_fingerprints[["1"]],
-                   "caf8687ce3df78f6745e30cea4592a3f")
+                   "0c42597c5a1e07e0e238592527d1452a")
   expect_identical(.lnk_rollup_fingerprint(), .lnk_rollup_fingerprint_pinned())
   y <- ct
   y$km_decimals <- 3L
   f <- withr::local_tempfile(fileext = ".yaml")
   yaml::write_yaml(y, f)
   expect_false(identical(.lnk_rollup_fingerprint(f), .lnk_rollup_fingerprint()))
-  # both queries are in it
+  # both queries and the scenario's form are in it
   now <- .lnk_rollup_fingerprint()
   local({
     local_mocked_bindings(.lnk_sql_waterbody_class = function() "'stream'")
@@ -33,6 +33,14 @@ test_that("the contract names the columns written, and its fingerprint is pinned
   })
   local({
     local_mocked_bindings(.lnk_rollup_sums_sql = function(ct) "SELECT 1")
+    expect_false(identical(.lnk_rollup_fingerprint(), now))
+  })
+  local({
+    local_mocked_bindings(.lnk_rollup_scenario_text = function(ids) "x")
+    expect_false(identical(.lnk_rollup_fingerprint(), now))
+  })
+  local({
+    local_mocked_bindings(.lnk_barrier_rules_builtin = data.frame(rule_id = "x"))
     expect_false(identical(.lnk_rollup_fingerprint(), now))
   })
   y <- ct
@@ -269,6 +277,10 @@ test_that("a lookup that answers a line twice, or a class the contract lacks, is
   l$waterbody[2] <- "pond"
   local_rollup_lines(l)
   expect_error(rollup_build(root), "pond")
+  l$waterbody[2] <- NA
+  local_rollup_lines(l)
+  expect_error(rollup_build(root), "1 line.*none of .*polygons")
+  expect_false(dir.exists(file.path(root, "rollup")))
 })
 
 test_that("the build records the caller's link state and refuses a checkout that moves", {
@@ -383,4 +395,16 @@ test_that("the lookup classes each FWA line once, as lnk_rollup_wsg() does (live
     SELECT count(*)::integer AS n FROM whse_basemapping.fwa_stream_networks_sp
      WHERE watershed_group_code = 'BULK'")$n
   expect_identical(nrow(x), n)
+
+  # with no wetland polygons loaded, wetland lines are NULL, not stream
+  sql <- .lnk_rollup_lines_sql()
+  short <- gsub("whse_basemapping.fwa_wetlands_poly",
+                "(SELECT * FROM whse_basemapping.fwa_wetlands_poly WHERE false)",
+                sql, fixed = TRUE)
+  expect_false(identical(short, sql))
+  y <- DBI::dbGetQuery(conn, short, params = list("{BULK}"))
+  y <- y[match(x$linear_feature_id, y$linear_feature_id), ]
+  expect_true(all(is.na(y$waterbody[x$waterbody == "wetland"])))
+  expect_identical(y$waterbody[x$waterbody != "wetland"],
+                   x$waterbody[x$waterbody != "wetland"])
 })

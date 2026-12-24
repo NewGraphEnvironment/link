@@ -59,11 +59,12 @@ the root's own copy of the build's bundle, never today's bundle.
 The parts are read from the catalog, each checked by md5, and summed in
 duckdb. They do not say which lines lie in lakes and wetlands, so the
 database must hold the Freshwater Atlas stream network and its lake,
-reservoir and wetland polygons; nothing is written to it. It refuses, rather
+reservoir, wetland and river polygons; nothing is written to it. It refuses, rather
 than write a table that is short or cannot be explained: a root exported
 before \code{mapping_code_barrier}, accessible segments with no token, a line the
 database's atlas lacks or classes under another edge type, a repeated
-segment, parts that are not what the manifest says, and a build whose
+segment, a line whose waterbody the database has no polygon for, parts that
+are not what the manifest says, and a build whose
 bundle the root holds no copy of.
 
 Any export into the root drops the table, since it covers every config

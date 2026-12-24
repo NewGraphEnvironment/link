@@ -592,9 +592,9 @@ test_that("PUBLISH puts change tiles, names their version, and refuses to drop t
 
 test_that("a roll-up table from a dirty tree, other parts or another contract is refused", {
   m <- clean_manifest()
-  m$parts <- list(list(config = "default", key = "p1", md5 = "m1"))
+  m$parts <- list(list(config = "default", key = "p1", md5 = "aa"))
   m$rollup <- list(list(key = "rollup/v1/habitat_km.csv",
-                        sources = list(list(key = "p1", md5 = "m1")),
+                        sources = list(list(key = "p1", md5 = "aa")),
                         build = list(link_dirty = FALSE,
                                      contract_fingerprint = .lnk_rollup_fingerprint())))
   expect_identical(.lnk_publish_refusals(m, tempdir()), character(0))
@@ -745,6 +745,10 @@ test_that("BUILD --rollup alone stops on a flag it would ignore, or a root not b
                  "--wsgs=ADMS", "--species=BT", "--replace")
   expect_false(r$status == 0L, info = r$out)
   expect_match(r$out, "--tiles, --tiles-diff=a~b, --wsgs=ADMS, --species=BT, --replace would be ignored")
+  # a misspelled --configs is not a root-only run
+  r <- run_build(root, "--rollup", "--config=default:fresh_default", "extra")
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "--config=default:fresh_default, extra would be ignored")
   r <- run_build(withr::local_tempdir(), "--rollup")
   expect_false(r$status == 0L, info = r$out)
   expect_match(r$out, "no manifest.json")
