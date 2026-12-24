@@ -69,13 +69,13 @@ By this plan, 2026-12-23 (mechanism):
 - [ ] Tell the Wedzin Kwa webmap the table's key and columns
 - [ ] Ask the owner whether the three trial schemas and the trial root can be dropped: they were kept for this table's check
 - [ ] Say in the PR that the new `data-raw/pretest_inputs.csv` rows void the pre-run gate's record, so this merges before move 17's gate or after its runs
-- [ ] The published province root has no barrier token in its parts, so it gets a table only after its next export
+- [ ] The published province root has no barrier token in its parts, so it gets a table once the next provincial run is exported, before its bundle changes
 
 ## Validation
 
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the numbers by `check.R` against the schemas the parts came from; the refusals by tests that hand each one a tree with that defect; the driver by the stub `aws` tests; "nothing else moved" by the existing export, tiles and publish tests passing unedited except where a summary line gains a clause. The PR body carries `Bump: minor` (a new exported function). `lintr` is compared per file against `origin/main`.
