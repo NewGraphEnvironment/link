@@ -3790,8 +3790,9 @@ only at the end.
 
 ### One holder per position, and the owner rule (link#386)
 
-From 0.93.0 each gradient position is persisted by its owner alone, with controls applied by
-position, and overrides and evidence sit beside the barrier their group holds (§5). So the owner
+From 0.93.0 each gradient position is persisted once, by its owner or, where the owner would never
+hold it, by another group that scans the line (none on `fresh_default` needs that), with controls
+applied by position, and overrides and evidence sit beside the barrier their group holds (§5). So the owner
 rule of `data-raw/recompute_deps.R` is complete for a schema built wholly at 0.93.0 or later;
 the scheduler stays on the line rule until a provincial run has rebuilt every group.
 `study_area_verify.sql` judges the run's groups built at `-v holder_from` (default `0.93.0`) or

@@ -22,7 +22,7 @@ not re-run since, still disagrees as measured below.
 
 ## How much they disagreed, and why
 
-Measured 2026-10-19, before #349: `fresh_default`, 241 groups, run `20261017_004619-3f4c713b`
+Measured 2026-10-20, before #349: `fresh_default`, 241 groups, run `20261017_004619-3f4c713b`
 (`classes.csv`, `summary.md`). Forward = `accessible` TRUE where `access_<sp>` = 0; segments.
 
 | species | forward | of accessible | A rounding | A′ ltree | B cross-group | residual | reverse |
@@ -108,7 +108,7 @@ break, classify and connect (RUNBOOK §2c, "Which records count").
 
 ## What the settle keeps and loses
 
-Counts below were measured 2026-10-19.
+Counts below were measured 2026-10-20.
 
 - **Known habitat:** rows `user_habitat_classification` marks keep `spawning` / `rearing` where
   `access_<sp>` is 0 (fresh's overlay forces them the same way). Province-wide that is CH 189, CM
@@ -120,7 +120,7 @@ Counts below were measured 2026-10-19.
 
 ## Verification build
 
-Measured 2026-10-19: UPCE, CARP and DUNC rebuilt at #349's change under `default` into a scratch
+Measured 2026-10-20: UPCE, CARP and DUNC rebuilt at #349's change under `default` into a scratch
 schema seeded with `fresh_default`'s barriers and overrides, downstream first, with the gate off,
 then recomputed (`verify_build_349.sh`; `baseline/`, `before/`, `after/`). UPCE is in the set
 because it holds the Peace rows that block CARP.
