@@ -42,6 +42,24 @@ Each read is a probe to be repeated by the phase that rests on it.
   and `CLAUDE.md` holds re-model "Owed" lines later runs paid. Neither is one of (a) to (d) or a statement of the
   research file: outside this move.
 
+## Sweep after the corrections (2026-12-24)
+
+Corrected in `CLAUDE.md`: `fresh_default` settled, shared-line copies, the KO record count and threshold of 5,
+the fresh tolerance, the 5-record salmon lifts, "cannot be validated", logged thresholds, and the dam
+placeholders line's "until the provincial run re-models it" (not one of (a) to (d), the same kind of stale
+claim about which build `fresh_default` holds).
+
+Left, and why:
+- Release summaries that say what that release did: "KO stays paused" (0.91.0), the four `ko` overlay cells
+  (#472), "Kokanee waits on" (#534).
+- `fresh#258` used as the name of the metre-rounding family (RUNBOOK §2, the segmentation section,
+  `research/bcfp_segmentation_parity.md`): the plan keeps these.
+- RUNBOOK §5's "CH row = threshold 5": the `bcfishpass` bundle matching bcfishpass, not `default`.
+- RUNBOOK §6d's "(2026-10-14: only DUNC in `fresh_default` ...)": dated.
+- "No local schema has a compatible reader today" (#274): about code moved since a build, which still holds.
+- `score284_<variant>` in RUNBOOK and `research/habitat_validation.md`: the method's schema names.
+- `research/README.md`'s row: the file's scope did not move.
+
 ## Errors Encountered
 
 | Error | Resolution |

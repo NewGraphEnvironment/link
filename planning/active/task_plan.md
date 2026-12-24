@@ -97,7 +97,7 @@ since #657 merged, 0.61.3 at planning) alone, where the shared library is older.
         the `**Verified:**` line takes the date of this re-read, #658 and the new log prefix
 - [x] `RUNBOOK.md`: §3's bullet that a tolerance could fix A and A′ (b); §5's "persisted under each" and "only
       RB counting for RB"
-- [ ] `CLAUDE.md`: every present-tense statement that repeats or rests on (a) to (d), in the repo's
+- [x] `CLAUDE.md`: every present-tense statement that repeats or rests on (a) to (d), in the repo's
       "Superseded" style. Found so far: the 2026-10-20 status section (`fresh_default` is not settled; the
       fresh tolerance; shared-line copies; the KO record count and threshold of 5; the RB rule), the
       presence-check section's "needs 5 records", the 2026-10-21 section's "`fresh_default` ... cannot be
@@ -105,9 +105,9 @@ since #657 merged, 0.61.3 at planning) alone, where the shared library is older.
       `fresh_default` that is DUNC alone" for logged thresholds. The list is not closed: read every line
       `grep -n fresh_default CLAUDE.md` returns (60 at planning), and every line naming kokanee, KO or a
       lift threshold
-- [ ] Sweep the three files and `research/` again for each of (a) to (d) and each "also" item, and record in
+- [x] Sweep the three files and `research/` again for each of (a) to (d) and each "also" item, and record in
       `findings.md` what was left and why. `research/README.md`'s row changes only if the file's scope moves
-- [ ] soul's `research_check.sh` reads `research/access_columns.md` `OK` (under 3,000 words)
+- [x] soul's `research_check.sh` reads `research/access_columns.md` `OK` (under 3,000 words)
 
 ## Validation
 

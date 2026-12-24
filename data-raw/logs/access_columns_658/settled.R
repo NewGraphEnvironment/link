@@ -16,6 +16,11 @@
 #   unsettled  otherwise.
 # The check beside it is the invariant study_area_verify.sql asserts: no row
 # `accessible` TRUE where `access_<sp>` = 0.
+#
+# Two more facts per group, of its newest finished `log` row: `near_river_logged`
+# (`near_river` is not null) and `thresholds_logged` (the row's `config_hash`
+# has rows in `log_parameters_habitat_thresholds`, FALSE where there is no such
+# table).
 
 suppressPackageStartupMessages(library(DBI))
 
@@ -31,13 +36,21 @@ q <- function(sql, ...) DBI::dbGetQuery(conn, sprintf(sql, ...))
 num <- function(x) as.numeric(x) # bigint counts arrive as integer64
 
 one_schema <- function(s) {
+  thresholds <- nrow(q(
+    "SELECT 1 FROM pg_tables WHERE schemaname = '%s'
+        AND tablename = 'log_parameters_habitat_thresholds'", s)) > 0
   log <- q(
     "SELECT DISTINCT ON (watershed_group_code) watershed_group_code AS wsg,
+            near_river IS NOT NULL AS near_river_logged,
+            %s AS thresholds_logged,
             date_start AS log_start, date_end AS log_end,
             link_version AS log_link_version, fresh_version AS log_fresh_version,
             run_uid AS log_run_uid, habitat_gate_n AS log_gate_n
-       FROM %s.log WHERE date_end IS NOT NULL
-      ORDER BY watershed_group_code, date_start DESC, run_id DESC", s)
+       FROM %s.log l WHERE date_end IS NOT NULL
+      ORDER BY watershed_group_code, date_start DESC, run_id DESC",
+    if (thresholds) sprintf(
+      "EXISTS (SELECT 1 FROM %s.log_parameters_habitat_thresholds t
+                WHERE t.config_hash = l.config_hash)", s) else "FALSE", s)
   open <- q(
     "SELECT watershed_group_code AS wsg, max(date_start) AS open_start
        FROM %s.log WHERE date_end IS NULL GROUP BY 1", s)
@@ -100,6 +113,9 @@ one_schema <- function(s) {
        species = species)
 }
 
+near_river_schemas <- q(
+  "SELECT schemaname FROM pg_tables WHERE tablename = 'streams_near_river'"
+)$schemaname
 res <- lapply(schemas, one_schema)
 groups <- do.call(rbind, lapply(res, `[[`, "groups"))
 species <- do.call(rbind, lapply(res, `[[`, "species"))
@@ -143,6 +159,11 @@ for (s in schemas) {
             paste(g$wsg[!is.na(g$open_start) &
                           (is.na(g$log_start) | g$open_start > g$log_start)],
                   collapse = " ")),
+    sprintf("  newest finished builds with near_river logged: %d; with thresholds logged: %d",
+            sum(g$near_river_logged %in% TRUE),
+            sum(g$thresholds_logged %in% TRUE)),
+    paste0("  streams_near_river table: ",
+           s %in% near_river_schemas),
     paste0("  all groups: ", sums(p)),
     paste0("  settled groups: ", sums(p[p$wsg %in% settled, ])),
     sprintf("  species with no habitat row: %s",

@@ -90,3 +90,7 @@ mandate; the merge stays with me.
   Built at the root with the old tarball also there (`R CMD build --no-build-vignettes`): `git status` named
   neither, `git check-ignore -v` named the new rule for both, and `link_0.115.1.tar.gz` held 490 entries, none
   a `.tar.gz`. Both files deleted after.
+- Phase 2 (batch 66): members re-check FREE #658. Settled: `fresh_default` 241/241, `fresh` 12 of 217 (205
+  unknown). Lift step: KOTL grayling barriers stay, the UKEC falls and Peace rows lift. Research file, RUNBOOK
+  §3 and §5 and `CLAUDE.md` corrected; research check `OK`. Evidence `data-raw/logs/access_columns_658/`.
+
