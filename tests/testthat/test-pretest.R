@@ -620,15 +620,16 @@ test_that("no fresh file mapped none is reached at the fresh DESCRIPTION pins", 
 test_that("namespace calls are read from the parsed body and formals, however deparse wraps them", {
   e <- pt_env()
   f <- function(outlets = fresh::frs_wsg_outlets()) {
-    resolve <- utils::getFromNamespace(".frs_habitat_models",
+    resolve <- utils::getFromNamespace(".frs_first_internal",
                                        "fresh")
     a_very_long_name_that_pushes_the_line_past_the_deparse_width <- list(1, 2, 3, 4, 5, 6, 7, 8, 9)
-    specs <- getFromNamespace(".frs_near_river_specs", ns = "fresh")
+    specs <- getFromNamespace(".frs_second_internal", ns = "fresh")
     other <- getFromNamespace("x", "crate")
-    fresh:::.frs_sql_num(1)
+    fresh:::.frs_third_internal(1)
   }
   expect_setequal(e$pretest_ns_calls(f, "fresh"),
-                  c("frs_wsg_outlets", ".frs_habitat_models", ".frs_near_river_specs", ".frs_sql_num"))
+                  c("frs_wsg_outlets", ".frs_first_internal", ".frs_second_internal",
+                    ".frs_third_internal"))
 })
 
 test_that("a new gate script voids a record without anyone listing it", {

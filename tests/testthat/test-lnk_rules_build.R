@@ -1491,9 +1491,9 @@ test_that("default carries CH's near-river pair on its through-wetland lines onl
   expect_null(flow[[1]]$near_river)
   expect_null(flow[[1]]$thresholds)
   expect_false(Filter(is_stream_rule, rear)[[1]]$near_river)
-  specs <- getFromNamespace(".frs_near_river_specs", "fresh")
-  expect_identical(specs(p, names(p), c("cw", "mad"))$measure,
-                   c("channel_width", "discharge"))
+  specs <- fresh::frs_near_river_specs(params = p, species = names(p),
+                                       models = c("cw", "mad"))
+  expect_identical(specs$measure, c("channel_width", "discharge"))
 })
 
 test_that("a door or scope that cannot apply, or would leak the pair, stops (review)", {

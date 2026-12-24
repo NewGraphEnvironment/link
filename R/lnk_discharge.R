@@ -484,7 +484,7 @@
 
 #' The near_river pairs a bundle's rules read, from fresh's resolver
 #'
-#' `fresh:::.frs_near_river_specs()`, the function `frs_habitat_classify()`
+#' `fresh::frs_near_river_specs()`, whose pairs `frs_habitat_classify()`
 #' collects its walks with: each rule's own mapping, or the pair it
 #' inherits from the thresholds CSV when it has a size test, never a
 #' `near_river: false`. Species are `cfg$species` (all of the bundle's
@@ -503,8 +503,9 @@
                                   species = NULL) {
   if (is.null(params)) params <- .lnk_frs_params(cfg)
   species <- species %||% cfg[["species"]] %||% names(params)
-  specs <- utils::getFromNamespace(".frs_near_river_specs", "fresh")
-  specs(params, intersect(species, names(params)), unique(models))
+  fresh::frs_near_river_specs(params = params,
+                              species = intersect(species, names(params)),
+                              models = unique(models))
 }
 
 #' A near_river pair set as one text value, for the run log
