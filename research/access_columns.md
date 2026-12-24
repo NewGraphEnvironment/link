@@ -178,7 +178,7 @@ Read 2026-12-24 in the local database (`access_columns_658/settled.txt`), with t
 - **`fresh_default` is settled but old.** It holds no RB or KO habitat (both were paused when it was
   built), and it predates #427's thresholds and #479's single holder.
 - **Seven of the 241** in each of `fresh_default` and `fresh_default_minimal` (BRID, GRNL, LEUT,
-  LNRS, MURT, PITR, UISR) recorded no gate count: only paused species are present there and they
+  LNRS, MURT, PITR, UISR) recorded no gate count: the build logged no species for them and they
   hold no habitat rows, so there was nothing to gate.
 - **`fresh`'s 205 unknown groups** have no run log, and none of their 15.4 million habitat rows has
   a `streams_access` row, so nothing can be checked for them.
