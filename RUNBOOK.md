@@ -3822,16 +3822,26 @@ therefore sets the layout itself: the API goes into `cabd.dams_load`,
 and `cabd.dams` is rebuilt from it as `ogc_fid, geom`, then CABD’s
 fields in GDAL’s order (read from the catalog, so a new CABD field
 passes through), with its primary key and geometry index, in one
-transaction. That is the layout reloaded hosts already held, so their
-recorded md5s stay valid while CABD returns the same dams. The table is
-dropped without `CASCADE`: ogr2ogr’s own drop under `-overwrite` takes a
-view over the table with it silently, and a plain `DROP` fails the
-snapshot instead (nothing in link creates such a view). The PSCIS views
-need nothing: bcdata does not go through GDAL, and two loads of a view,
-one into a new database, gave one md5. `fresh.modelled_stream_crossings`
-and `bcfishobs.observations` are compared by version id, not content. A
-host loaded before this release holds whichever layout its first load
-gave it until its next `snapshot_bcfp.sh --force`.
+transaction.
+
+It also numbers `ogc_fid` itself, by `cabd_id` (link#661). GDAL numbers
+rows as they arrive, and the API does not always send the dams in one
+order: on 2026-12-22 three requests at one moment returned the same
+2,593 dams in two orders, and a two-host run whose loads held 2,593 rows
+each was refused by `compare_inputs`. An md5 recorded before this rule
+is over GDAL’s numbers, so it does not match one recorded after it even
+where no dam changed. Load every host of a run with the same version.
+§6d says how an export reads a build whose md5 is not the database’s.
+
+The table is dropped without `CASCADE`: ogr2ogr’s own drop under
+`-overwrite` takes a view over the table with it silently, and a plain
+`DROP` fails the snapshot instead (nothing in link creates such a view).
+The PSCIS views need nothing: bcdata does not go through GDAL, and two
+loads of a view, one into a new database, gave one md5.
+`fresh.modelled_stream_crossings` and `bcfishobs.observations` are
+compared by version id, not content. A host loaded before 0.88.0 holds
+whichever layout its first load gave it until its next
+`snapshot_bcfp.sh --force`.
 
 ### The vintage gate reads load stamps (link#265, absorbing \#247)
 
