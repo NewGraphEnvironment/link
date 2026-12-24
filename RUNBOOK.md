@@ -1506,6 +1506,7 @@ s3://fresh-bc/habitat/fwa/v1/            (private until opened; read with creden
   barrier_overrides/config=<config>/part-<WSG>.parquet  one group's persisted overrides
   dependencies/rule=line.parquet                        which groups each group's walk reads
   tiles/v2/config=<config>.pmtiles                      one config's map tiles (#335, #630)
+  rollup/v1/habitat_km.csv                              every config's habitat km (#631)
 ```
 
 **The key is FWA position, `(blue_line_key, downstream_route_measure,
@@ -1579,8 +1580,8 @@ since (all NA) is not a change; a different record stops the export (a changed
 record is a changed build). PUBLISH makes every check before its first write
 (the root must not lose anything live, per the judgement below; each
 write-once key absent or already these bytes), then puts new write-once keys with `--if-none-match`
-and deletes only under `segment/`, `barriers/`, `barrier_overrides/` and
-`tiles/`. A root rebuilt on another host re-serialises
+and deletes only under `segment/`, `barriers/`, `barrier_overrides/`,
+`tiles/` and `rollup/`. A root rebuilt on another host re-serialises
 provenance to other bytes, so seed it from the bucket (`aws s3 sync`) before
 building; PUBLISH refuses rather than overwrite.
 
@@ -1918,6 +1919,55 @@ the tiles test fails until an edit moves to a new version.
   tiles (`.lnk_manifest_tiles_diff_lost()`; a later contract version's key
   even past `LNK_PUBLISH_REPLACE=1`), and a dirty build or stale
   sources are refusals. `lnk_catalog()` returns them as `tiles_diff`.
+
+**The roll-up table: what the root adds up to (#631).** `lnk_scenario_rollup()`
+writes one CSV over every config in the root, `rollup/v1/habitat_km.csv`: km of
+spawning and rearing per config, group and species, by access code, barrier
+token and waterbody (`stream`, `lake`, `wetland`, `lake_connection`). A page
+beside the tiles reads its numbers there instead of summing tiles, which cannot
+be summed. Contract: `inst/extdata/rollup_habitat_v1.yaml`, with a fingerprint
+over it and both queries (`.lnk_rollup_fingerprints`), under the tiles' rule: a
+change to what the key holds is a new version, `rollup/v2/`.
+
+- **How it sums to `lnk_rollup_wsg()`.** Per config, group and species, the
+  `spawning` rows are `spawning_km`; the `rearing` rows but `lake_connection`
+  are `rearing_km`; those are `rearing_lake_connection_km`. Six decimals a row,
+  so a sum over n rows is within n half millimetres. `accessible_km` is not
+  there: the table holds habitat only.
+- **Zero rows.** A species modelled in a group with none of a habitat has one
+  row of 0 km, the last three cells blank; a species not modelled there has no
+  row. Known habitat above a barrier has `access` 0 and no token, in rows of
+  its own, so summing over `access` 1 and 2 leaves it out.
+- **`barrier_scenario`** is the rule ids of the `parameters_barrier_rules.csv`
+  each build ran under, sorted and joined by `;`, read from the root's own
+  bundle copy: `files[]` keys under `config/sha256-<hash>/`, by the group's
+  run's `config_hash`. Never from `bundles[].files`, which lists files only for
+  a hash equal to the bundle's at the last export. A copy with no rules file
+  ran the built-in `status`; a hash with no copy, or two rules files, is a
+  refusal. The ids name rules and not their thresholds: `barrier_rules[]` in
+  the manifest gives each file's key and md5.
+- **The database supplies only the waterbody.** The parts carry
+  `linear_feature_id` and no `waterbody_key`, so each line's water is read from
+  the Freshwater Atlas through the package's own rules
+  (`.lnk_sql_waterbody_class()`, `.lnk_sql_lake_connection()`), and a line it
+  lacks or gives another edge type is a refusal. Everything else is summed in
+  duckdb from the md5-checked parts, on one thread, so one root gives the same
+  bytes.
+- **BUILD `--rollup`** writes it last, after an export and its tiles, or alone:
+  `habitat_publish.R --root=<dir> --rollup` works on a root already built,
+  exports nothing, and stops on any flag it would ignore. Alone, the root must
+  match its manifest first, the old table left out, so a lost or half-written
+  one does not block its own replacement.
+- **Any export into the root drops it,** entry and file, whichever config it
+  names, because the table covers them all: run `--rollup` again before a
+  PUBLISH. The republish commands `study_area_finish.sh` prints do not pass it,
+  so over a published root that has one, that PUBLISH is refused and names the
+  remedy. PUBLISH otherwise treats it as it does change tiles: a dirty build,
+  other sources than every part listed, or another contract is refused, and a
+  later contract version's key is not dropped even with
+  `LNK_PUBLISH_REPLACE=1`. `lnk_catalog()` returns it as `rollup`.
+- **A root exported before `mapping_code_barrier` has none** until every config
+  in it is exported again.
 
 **Not yet:** public read (#548, an infrastructure change after the account's
 budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside

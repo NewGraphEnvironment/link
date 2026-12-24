@@ -17,6 +17,16 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-24) — a roll-up table beside the tiles: `lnk_scenario_rollup()` (#656)
+
+**Backlog move 48 (#656) lands batch 63: #631.** One CSV over every config in an export root, `rollup/v1/habitat_km.csv`: spawning and rearing km per config, group and species, by access code, barrier token and waterbody, with each build's `barrier_scenario`. Summed in duckdb from the md5-checked parts; the database supplies only which water a line lies in. BUILD `--rollup` (after an export, or alone on a built root); any export drops it; PUBLISH treats it as change tiles. On the crossing-rule trial (`default`, `default_tuned`, `default_tuned_xing`; BULK, MORR) its 1,078 rows equal `lnk_rollup_wsg()` in every cell, and its tokens equal #630's measurement. Published there at `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`. Mechanics: RUNBOOK §6d, "The roll-up table". Evidence: `data-raw/logs/tiles_rollup_631/`.
+
+**Owed:** tell the Wedzin Kwa webmap the key and columns; the province's published root gets a table after its next export (its parts predate `mapping_code_barrier`); the pre-run gate before the next provincial run (`pretest_inputs.csv` changed); drop the `zz638_*` schemas and the trial root, on the owner's word.
+
+**Facts not worth re-deriving:**
+- **`bundles[].files` in a manifest lists files only for the hash equal to the bundle's at the last export;** an older build's copy is found in `files[]` by `config/sha256-<hash>/`.
+- **`study_area_finish.sh`'s printed republish commands do not pass `--rollup`,** so over a root that has a table their PUBLISH is refused until it is written.
+
 ## Status (2026-12-20) — kokanee's lake-adjacent spawning step: the cost was the plan, the fix is in fresh (#644)
 
 **Backlog move 45 (#644), batch 60: #636 and #616.** fresh's lake-adjacent spawning statement (`.frs_connected_waterbody()`, which KO takes under `default`) ran 21 to 146 min in KOTL, SHUL and BABL at fresh v0.60.1, where its parts take seconds. PostgreSQL estimated its upstream set at one row and ran the inlined `valid_clusters` again for every row of `clustered`. NewGraphEnvironment/fresh#382 (PR fresh#383, released as fresh v0.61.3, which link pins) writes `valid_clusters AS MATERIALIZED`: link's connect phase drops from 27 to 148 min to 0.2 to 2.8 min in the five cases measured, with identical habitat. Whole `default` builds at the fix: BABL 6.99 min against 135.94 at v0.60.1, KOTL 6.05 against 27.07, every persisted table equal; the 11 other groups the 2026-12-16 run lost build in 2.76 to 8.77 min. The pre-run gate gains `lake_vertices`. Mechanics: RUNBOOK §7 ("The lake-adjacent spawning step"), §8d. Evidence: `data-raw/logs/kokanee_connect_636/`.
