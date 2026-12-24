@@ -5,7 +5,7 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `657-backlog-move-49-fresh-s-exports-in-place` off origin/main
 - Scaffolded PWF baseline from issue #657 with the drafted phases
-- Next: parked 2026-12-23; paste the block under ### Resume into a fresh session
+- Next: the plan gate passed; the build goes on in this session
 
 ### Resume
 
@@ -80,3 +80,5 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+built on 2026-12-24 by the plan session: PLAN-GATE pass 657-backlog-move-49-fresh-s-exports-in-place base=main sha=cc9282adb35ab197f5c718e1362781db89cae629 n=657
