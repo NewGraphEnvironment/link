@@ -102,6 +102,7 @@ link,^R/lnk_scenario_export\.R$,none,not reached from wsg_run_one.R's entry poin
 link,^R/lnk_segment_lines\.R$,none,"segment lines cut from FWA for the habitat tiles and GeoPackage (#335, #332); not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
 link,^R/lnk_tiles_build\.R$,none,"the habitat tiles, built from published parts (#335); not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
 link,^R/lnk_tiles_diff\.R$,none,"the habitat change tiles, built from published parts (#593); not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
+link,^R/lnk_scenario_rollup\.R$,none,"the roll-up table, summed from published parts (#631); not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
 link,^R/lnk_streams_parent\.R$,none,"the post-hoc parent join, run by data-raw/streams_parent_build.R; a parent build reads the table through R/lnk_gradient_parent.R, never this file (test-pretest.R checks it is not reached)"
 link,^R/lnk_wsg_deps\.R$,none,"the line rule of the recompute scheduler and the habitat export (#374, #465): not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
 link,^inst/extdata/configs/{config}/(rules\.yaml|dimensions\.csv|parameters_habitat_thresholds\.csv|parameters_habitat_method\.csv)$,segments,"habitat rules and thresholds, including the near-river pair"
@@ -212,6 +213,7 @@ link,^inst/extdata/schemas/,none,"the export's column contract (lnk_scenario_exp
 link,^inst/extdata/tiles_habitat_v1\.yaml$,none,"the habitat tiles' first contract (#335), which the published v1 files hold; no run reads it"
 link,^inst/extdata/tiles_habitat_v2\.yaml$,none,"the habitat tiles' contract (lnk_tiles_build, #630); no run reads it"
 link,^inst/extdata/tiles_habitat_diff_v1\.yaml$,none,"the habitat change tiles' contract (lnk_tiles_diff_build, #593); no run reads it"
+link,^inst/extdata/rollup_habitat_v1\.yaml$,none,"the roll-up table's contract (lnk_scenario_rollup, #631); no run reads it"
 fresh,^inst/extdata/falls\.csv$,gradient,the falls link reads as natural barriers (lnk_pipeline_prepare)
 fresh,^inst/extdata/falls\.csv$,dams,the falls link reads as natural barriers (lnk_pipeline_prepare)
 fresh,^inst/extdata/wsg_outlet\.csv$,dams,outlets frs_wsg_drainage() walks for the downstream guard

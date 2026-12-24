@@ -1,3 +1,18 @@
+# link 0.115.1
+
+- **link calls fresh's exports `frs_habitat_models()`, `frs_near_river_specs()` and `frs_sql_num()` in place of the three internals it took with `getFromNamespace()`, and pins fresh v0.62.0** ([#654](https://github.com/NewGraphEnvironment/link/issues/654); backlog move 49, [#657](https://github.com/NewGraphEnvironment/link/issues/657)). No build output moves: each export returns the internal's own value.
+  - `lnk_preflight_fresh()` asserts the three exports, and its list of fresh internals is empty. Its walk of link's namespace now also reads a `fresh::` function passed as a value (`frs_sql_num`, handed to `vapply()`), which it could not see before.
+  - **Every host needs fresh 0.62.0** in its shared library: `load_all()` refuses anything below it. The pin voids the pre-run gate's record, so run the gate again before the next provincial run.
+  - Mechanics: RUNBOOK §8d.
+
+# link 0.115.0
+
+- **`lnk_scenario_rollup()` writes a habitat export's totals beside its tiles** ([#631](https://github.com/NewGraphEnvironment/link/issues/631); backlog move 48, [#656](https://github.com/NewGraphEnvironment/link/issues/656)): one CSV, `rollup/v1/habitat_km.csv`, of spawning and rearing km for every config in the export, per watershed group and species, by access code, the barrier token below and the water the line lies in. `barrier_scenario` names the crossing rules each build counted barriers by.
+  - Its rows sum to `lnk_rollup_wsg()`'s `spawning_km`, `rearing_km` and `rearing_lake_connection_km`. The columns are a versioned contract, `inst/extdata/rollup_habitat_v1.yaml`.
+  - `data-raw/habitat_publish.R --rollup` writes it after an export, or alone on a root already built, and PUBLISH handles it as it does the change tiles. `lnk_catalog()` lists it as `rollup`.
+  - **An export into the root drops the table,** since it covers every config there, so write it again before publishing. It needs parts that carry `mapping_code_barrier` (0.114.0).
+  - Mechanics: RUNBOOK §6d.
+
 # link 0.114.2
 
 - **`cabd.dams` is numbered by `cabd_id`, so the order the CABD API sends the dams in no longer changes its content digest** ([#661](https://github.com/NewGraphEnvironment/link/issues/661)). `cabd_load()` (`data-raw/snapshot_bcfp_lib.sh`) kept the `ogc_fid` GDAL assigns on arrival, and the API does not always send one order, so two hosts holding the same 2,593 dams could record different digests and the host pre-flight refused the run before any group was modelled. `ogc_fid` keeps its name, type and primary key; only which dam gets which number changes. **Digests recorded before this release do not match ones recorded after it,** even where no dam changed, so load every host of a run with this version.

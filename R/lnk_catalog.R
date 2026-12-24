@@ -27,9 +27,12 @@
 #'   bundle files), `tiles` (per config, its PMTiles file from
 #'   [lnk_tiles_build()]: `key`, `md5`, `bytes`, `version_id` once
 #'   published, the md5s of the parts it was built from, and how it was
-#'   built; an empty list in a tree with none) and `tiles_diff` (per pair of
+#'   built; an empty list in a tree with none), `tiles_diff` (per pair of
 #'   configs, its change tiles from [lnk_tiles_diff_build()], the same
-#'   fields with `from` and `to`; an empty list in a tree with none).
+#'   fields with `from` and `to`; an empty list in a tree with none) and
+#'   `rollup` (the roll-up table from [lnk_scenario_rollup()]: `key`, `md5`,
+#'   `bytes`, `rows`, `version_id` once published, its `sources`, each build's
+#'   `barrier_rules` and `build`; an empty list in a tree with none).
 #' @family export
 #' @export
 #' @examples
@@ -81,6 +84,7 @@ lnk_catalog <- function(manifest) {
   attr(out, "files") <- m$files
   attr(out, "tiles") <- m$tiles %||% list()
   attr(out, "tiles_diff") <- m$tiles_diff %||% list()
+  attr(out, "rollup") <- m$rollup %||% list()
   out
 }
 

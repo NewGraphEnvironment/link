@@ -80,11 +80,18 @@ test_that("a pre-0.35.0 frs_habitat_classify signature is caught (#286)", {
   ns$frs_point_snap <- function(conn, x, y, srid, tolerance, num_features) NULL
   ns$frs_aggregate <- function(conn, points, features, metrics, id_col,
                                direction, where, to, overwrite) NULL
+  # fresh 0.61.3 exported none of frs_habitat_models(),
+  # frs_near_river_specs() or frs_sql_num() (#654), so none is here
   expected <- c("frs_db_conn(connect_timeout)",
                 "frs_habitat_classify(params_method)",
                 "frs_habitat_predicates(model)",
                 "frs_habitat_predicates(near_river_table)",
                 "frs_habitat_predicates(near_river_lfid)",
+                "frs_habitat_models(wsg_codes)",
+                "frs_habitat_models(params_method)",
+                "frs_near_river_specs(params)",
+                "frs_near_river_specs(species)",
+                "frs_near_river_specs(models)",
                 "frs_habitat_overlay(range_mode)",
                 "frs_habitat_connect(known)", "frs_habitat_connect(known_col)",
                 "frs_habitat_connect(known_species)",
@@ -104,10 +111,16 @@ test_that("a pre-0.35.0 frs_habitat_classify signature is caught (#286)", {
            after = which(expected == "frs_order_child(gradient_max)")))
 })
 
-test_that("the internals' formals list and the internals list agree", {
-  expect_identical(names(.lnk_fresh_required_internal_formals()),
-                   .lnk_fresh_required_internal())
-  expect_length(.lnk_fresh_required_internal(), 3L)
+test_that("link lists no fresh internal (#654)", {
+  expect_length(.lnk_fresh_required_internal_formals(), 0L)
+  # character(0), not NULL: lnk_preflight_fresh() refuses NULL
+  expect_identical(.lnk_fresh_required_internal(), character(0))
+})
+
+test_that("the internals list is derived from the formals list", {
+  local_mocked_bindings(
+    .lnk_fresh_required_internal_formals = function() list(.frs_f = "a"))
+  expect_identical(.lnk_fresh_required_internal(), ".frs_f")
 })
 
 test_that("each declared internal's formals equal the installed fresh's (#504)", {
@@ -156,15 +169,16 @@ test_that("a changed internal signature fails and is named (#504)", {
 })
 
 test_that("lnk_preflight_fresh fails and reports a changed internal signature", {
-  # Against the real fresh: a declared order the installed .frs_habitat_models
-  # does not have, as a reorder in fresh would present.
+  # Against the real fresh: a declared order the installed frs_habitat_models
+  # does not have, as a reorder in fresh would present. An export stands in
+  # for an internal, so this does not depend on one fresh may drop.
   skip_if_not_installed("fresh")
-  want <- list(.frs_habitat_models = c("params_method", "wsg_codes"))
+  want <- list(frs_habitat_models = c("params_method", "wsg_codes"))
   res <- lnk_preflight_fresh(required_internal_formals = want, quiet = TRUE)
   expect_false(res$ok)
   expect_length(res$mismatched_internal_formals, 1L)
   expect_match(res$mismatched_internal_formals,
-               "^\\.frs_habitat_models\\(want: params_method, wsg_codes; ")
+               "^frs_habitat_models\\(want: params_method, wsg_codes; ")
   expect_match(res$message, "changed internal signatures", fixed = TRUE)
 })
 
@@ -234,9 +248,27 @@ test_that(".lnk_fresh_callsites finds a symbol used only as a default argument",
 })
 
 test_that("every getFromNamespace() call on fresh is a pinned internal (#504)", {
-  callsites <- .lnk_fresh_internal_callsites()
-  expect_gt(length(callsites), 0L)   # an empty scan is not a pass
-  expect_setequal(callsites, .lnk_fresh_required_internal())
+  expect_setequal(.lnk_fresh_internal_callsites(),
+                  .lnk_fresh_required_internal())
+})
+
+test_that("the walk over link's namespace finds a getFromNamespace() call on fresh", {
+  # The list is empty, so the test above passes on a walk that reads nothing.
+  # This plants a call in a binding of link's namespace and requires the walk
+  # to find it.
+  local_mocked_bindings(.lnk_fresh_ns = function() {
+    utils::getFromNamespace(".frs_planted", "fresh")
+  })
+  expect_identical(.lnk_fresh_internal_callsites(), ".frs_planted")
+})
+
+test_that(".lnk_fresh_callsites finds a fresh function passed as a value (#654)", {
+  # fresh::frs_sql_num is handed to vapply() in .lnk_near_river_pair_sets(),
+  # never called by name, and a walk of call heads alone does not see it.
+  local_mocked_bindings(.lnk_fresh_ns = function() {
+    vapply(1, fresh::frs_planted_value, "")
+  })
+  expect_true("frs_planted_value" %in% .lnk_fresh_callsites())
 })
 
 test_that(".lnk_fresh_internal_calls_in reads every call shape", {

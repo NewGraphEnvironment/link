@@ -1,0 +1,80 @@
+# link's habitat roll-up table, contract v1 (link#631).
+#
+# One CSV per published root, at <root>/rollup/v1/habitat_km.csv, covering
+# every config in the root: kilometres of spawning and rearing by watershed
+# group, species, access code, barrier token and the kind of water the line
+# lies in. UTF-8, a header line, LF line ends, no quoting; a blank cell is no
+# value. Rows are ordered by the columns, left to right.
+#
+# One row per combination that holds km. Summing km over any columns is safe
+# within one config, species and habitat. Never sum over configs (each models
+# the same streams) or over habitats (a segment can both spawn and rear).
+#
+# lnk_rollup_wsg()'s numbers come back as sums over a config, group and
+# species:
+#   spawning_km                  habitat = spawning, every waterbody
+#   rearing_km                   habitat = rearing, waterbody other than
+#                                lake_connection
+#   rearing_lake_connection_km   habitat = rearing, waterbody = lake_connection
+# accessible_km cannot be had from it: the table holds habitat only, and most
+# accessible stream is not habitat.
+#
+# A species the build modelled in a group, with none of a habitat there, has
+# one row for that habitat with km 0 and access, mapping_code_barrier and
+# waterbody blank. A species not modelled in a group has no row. A group whose
+# only rearing is lake connection lines has those rows and no zero row, so its
+# rearing_km is a sum over no rows: read it as 0.
+#
+# Precision: km has six decimals (1 mm), so a sum over n rows is within n half
+# millimetres of the unrounded one.
+#
+# A change to the file name, the columns, their meaning or the precision is a
+# new contract version and a new key (rollup/v2/), never a change to v1's.
+version: 1
+file: habitat_km.csv
+cols:
+  - name: config
+    type: string
+    notes: link config the habitat was modelled under.
+  - name: barrier_scenario
+    type: string
+    notes: >-
+      Which crossings the group's build counted as human-made barriers: the
+      distinct rule ids of its parameters_barrier_rules.csv, sorted, joined
+      with ";". A bundle with no such file ran link's built-in rule and reads
+      "status". A rule id does not hold its threshold; the manifest entry
+      names each rules file and its md5.
+  - name: watershed_group_code
+    type: string
+    notes: FWA watershed group.
+  - name: species
+    type: string
+    notes: Species code.
+  - name: habitat
+    type: string
+    notes: spawning or rearing.
+  - name: access
+    type: integer
+    notes: >-
+      The species' access code: 0 above a natural barrier (habitat there is
+      known habitat), 1 accessible, 2 accessible with the species recorded
+      upstream. Blank only in a zero row.
+  - name: mapping_code_barrier
+    type: string
+    notes: >-
+      The crossings and dams below, as one word (link's shipped rules: NONE,
+      MODELLED, ASSESSED, DAM or REMEDIATED). Blank in a zero row and where
+      access is 0.
+  - name: waterbody
+    type: string
+    notes: >-
+      Where the line lies: lake (lakes and reservoirs), wetland, stream (river
+      polygons and no polygon), or lake_connection (FWA edge type 1450 in a
+      lake, which joins a tributary mouth to the lake's main flow line and is
+      not a flow path). Blank only in a zero row.
+  - name: km
+    type: double
+    notes: Kilometres of line, six decimals.
+habitats: [spawning, rearing]
+waterbodies: [stream, lake, wetland, lake_connection]
+km_decimals: 6

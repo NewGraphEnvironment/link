@@ -371,15 +371,14 @@ lnk_persist_write <- function(conn, aoi, cfg, species,
 #' @noRd
 .lnk_near_river_pair_sets <- function(cfg, species, schema, near_present) {
   near_pairs <- .lnk_near_river_pairs(cfg, c("cw", "mad"), species = species)
-  # fresh stores both numbers through its own formatter (.frs_sql_num(),
+  # fresh stores both numbers through its own formatter (frs_sql_num(),
   # "%.10g"), and the predicate matches them as that text; the same
   # formatter here makes each comparison a literal against itself.
-  sql_num <- utils::getFromNamespace(".frs_sql_num", "fresh")
   near_vals <- if (nrow(near_pairs) > 0L) {
     paste(sprintf("(%s, %s::double precision, %s::double precision)",
                   vapply(near_pairs$measure, .lnk_quote_literal, ""),
-                  vapply(near_pairs$threshold, sql_num, ""),
-                  vapply(near_pairs$distance_max, sql_num, "")),
+                  vapply(near_pairs$threshold, fresh::frs_sql_num, ""),
+                  vapply(near_pairs$distance_max, fresh::frs_sql_num, "")),
           collapse = ", ")
   }
   c(
