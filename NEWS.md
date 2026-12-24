@@ -1,3 +1,10 @@
+# link 0.115.1
+
+- **link calls fresh's exports `frs_habitat_models()`, `frs_near_river_specs()` and `frs_sql_num()` in place of the three internals it took with `getFromNamespace()`, and pins fresh v0.62.0** ([#654](https://github.com/NewGraphEnvironment/link/issues/654); backlog move 49, [#657](https://github.com/NewGraphEnvironment/link/issues/657)). No build output moves: each export returns the internal's own value.
+  - `lnk_preflight_fresh()` asserts the three exports, and its list of fresh internals is empty. Its walk of link's namespace now also reads a `fresh::` function passed as a value (`frs_sql_num`, handed to `vapply()`), which it could not see before.
+  - **Every host needs fresh 0.62.0** in its shared library: `load_all()` refuses anything below it. The pin voids the pre-run gate's record, so run the gate again before the next provincial run.
+  - Mechanics: RUNBOOK §8d.
+
 # link 0.115.0
 
 - **`lnk_scenario_rollup()` writes a habitat export's totals beside its tiles** ([#631](https://github.com/NewGraphEnvironment/link/issues/631); backlog move 48, [#656](https://github.com/NewGraphEnvironment/link/issues/656)): one CSV, `rollup/v1/habitat_km.csv`, of spawning and rearing km for every config in the export, per watershed group and species, by access code, the barrier token below and the water the line lies in. `barrier_scenario` names the crossing rules each build counted barriers by.
