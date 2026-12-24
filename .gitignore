@@ -33,3 +33,6 @@ data-raw/logs/recompute_parity/*.samples
 data-raw/logs/recompute_parity/*.d.tsv
 tests/testthat/_problems/
 tests/testthat/testthat-problems.rds
+
+# Packages built at the repo root (R CMD build) are never tracked (link#660)
+link_*.tar.gz

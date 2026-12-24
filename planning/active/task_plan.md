@@ -27,10 +27,10 @@ Drafted 2026-12-23 by the planning session; no one approved it in this pane.
 
 The plan review changed nothing here.
 
-- [ ] Before building: the backlog's members re-check for batch 65, as `/planning-init` step 4 gives it
-- [ ] `git rm link_0.48.0.tar.gz`
-- [ ] Add `link_*.tar.gz` to `.gitignore`, with a one-line comment
-- [ ] Prove it: build the package at the repo root (vignettes skipped) with an older `link_0.48.0.tar.gz`
+- [x] Before building: the backlog's members re-check for batch 65, as `/planning-init` step 4 gives it
+- [x] `git rm link_0.48.0.tar.gz`
+- [x] Add `link_*.tar.gz` to `.gitignore`, with a one-line comment
+- [x] Prove it: build the package at the repo root (vignettes skipped) with an older `link_0.48.0.tar.gz`
       also sitting there. `git status --porcelain` names neither file; `git check-ignore -v` names the new
       rule; the new tarball lists no `link_*.tar.gz` inside it, so `.Rbuildignore` needs no row. Delete both
       files after
@@ -44,8 +44,8 @@ modelled in.
 The plan review changed: both measurements (what counts as settled, how the lift step is run), the
 grayling and kokanee corrections, and the `CLAUDE.md` sweep.
 
-Loading the package needs `R_LIBS` set to a scratch library holding fresh at `DESCRIPTION`'s pin (0.61.3)
-alone, where the shared library is older.
+Loading the package needs `R_LIBS` set to a scratch library holding fresh at `DESCRIPTION`'s pin (0.62.0
+since #657 merged, 0.61.3 at planning) alone, where the shared library is older.
 
 - [ ] Before building: the backlog's members re-check for batch 66, as `/planning-init` step 4 gives it
 - [ ] Measure which persisted schemas in the local fwapg are settled, SELECT only. Schemas: `fresh_default`,

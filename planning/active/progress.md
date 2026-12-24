@@ -82,3 +82,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-24, build
+
+- Merged origin/main (moves 48 and 49). Plan stands; one correction: `DESCRIPTION`'s fresh pin is 0.62.0 now.
+- Phase 1 (batch 65): members re-check FREE #660. `link_0.48.0.tar.gz` removed and `link_*.tar.gz` ignored.
+  Built at the root with the old tarball also there (`R CMD build --no-build-vignettes`): `git status` named
+  neither, `git check-ignore -v` named the new rule for both, and `link_0.115.1.tar.gz` held 490 entries, none
+  a `.tar.gz`. Both files deleted after.
