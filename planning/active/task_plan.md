@@ -55,6 +55,6 @@ No pane gate: drafted for the coordinator's plan gate. The issue says there is n
 - [x] Each new or changed guard in the preflight test goes red with its defect restored
 - [x] Tests pass at the new pin, against the local database only: bypass the user environment file (`R_ENVIRON_USER=/dev/null`) and set the `PG*` variables to the local database `tests/testthat/setup.R` tries first. Install the branch's link into the scratch link library first, as CI does, because scripts the tests start run `library(link)`
 - [x] The pre-run gate's map covers every changed file, and its reach at fresh v0.62.0 (`pretest_reach_fresh_at()`) still holds the three files the pin changes under fresh's `R/`: `frs_habitat.R`, `frs_habitat_predicates.R`, `utils.R`. Check that the reach tests in `test-pretest.R` ran rather than skipped
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
