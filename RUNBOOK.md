@@ -2701,8 +2701,8 @@ and reach the DB as a `VALUES` list; no table is needed anywhere.
 
 ## 8c. Downstream state: the guard, and why membership ≠ path
 
-**What a one-group run needs (link#386).** Since 0.93.0 a group holds only the gradient
-positions it owns, so a group built alone into a schema without its line-rule dependencies no
+**What a one-group run needs (link#386).** Since 0.93.0 one group holds each gradient position,
+its owner or, where the owner would never hold it, another that scans the line (§5), so a group built alone into a schema without its line-rule dependencies no
 longer holds the copies of other groups' positions it used to: in `fresh_default` at 0.78.2,
 1,864 non-owner copies, of which 72 lay below segments of the group holding them (the rest are
 on no downstream path of their holder; `data-raw/logs/barrier_copies_386/before_fresh_default/onegroup_*.csv`).

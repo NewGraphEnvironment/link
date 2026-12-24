@@ -31,7 +31,7 @@ The access inputs differ between the shipped configs:
 | Input | `bcfishpass` | `default` |
 |---|---|---|
 | Species the rules model | BT CH CM CO PK SK ST WCT | adds GR, KO, RB |
-| BT lifts on | BT, the salmon and ST, records from 1900 | BT and DV, any date |
+| BT lifts on | BT, the salmon and ST, records from 1900 | BT and DV, any date; also two salmon records since 1990 (#535) |
 | RB lifts | none | one record counting as RB (RB, and ST, SST and WST where RB is present, #501) |
 | Presence table | bcfishpass's | bcfishpass's copy plus link's overlay: a few cells of link's own, then the presence reviews (#402 on 2026-11-01, #501 on 2026-11-23) |
 
