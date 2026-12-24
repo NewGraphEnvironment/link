@@ -212,3 +212,135 @@ local_export_tree <- function(env = parent.frame(), n = 3L, config = "cfgx",
   }
   root
 }
+
+# An export tree holding given segment rows, for the roll-up table (#631):
+# several configs, runs with a config_hash, and bundle files in `files[]`.
+#
+# `rows`: config, species, watershed_group_code, blue_line_key,
+# downstream_route_measure, linear_feature_id, edge_type, length_metre,
+# spawning, rearing, access, mapping_code_barrier; the contract's other columns
+# are filled. One part per config, species and `code` ("100" when absent).
+# `runs`: config, wsg, config_hash; by default every group at `sha256:<config>`.
+# `files`: text by key; by default each hash's rules file with one rule, `status`.
+# `drop`: columns the tree lacks, as one exported before they were added to v1.
+local_rollup_tree <- function(rows = rollup_rows(), runs = NULL, files = NULL,
+                              drop = NULL, env = parent.frame()) {
+  root <- withr::local_tempdir(.local_envir = env)
+  cols <- link:::.lnk_export_cols()
+  cols <- cols[!names(cols) %in% drop]
+  if (is.null(rows$code)) rows$code <- "100"
+  if (is.null(runs)) {
+    runs <- unique(data.frame(config = rows$config,
+                              wsg = rows$watershed_group_code,
+                              config_hash = paste0("sha256:", rows$config)))
+  }
+  if (is.null(files)) {
+    h <- unique(runs$config_hash)
+    files <- stats::setNames(
+      rep(rollup_rules_csv("status"), length(h)),
+      sprintf("config/%s/parameters_barrier_rules.csv",
+              sub("^sha256:", "sha256-", h)))
+  }
+  set <- split(rows, paste(rows$config, rows$species, rows$code))
+  parts <- do.call(rbind, lapply(set, function(x) {
+    out <- as.data.frame(lapply(names(cols), function(n) {
+      if (!is.null(x[[n]])) return(x[[n]])
+      switch(cols[[n]], integer = rep(1L, nrow(x)), double = rep(1, nrow(x)),
+             string = rep("x", nrow(x)), logical = rep(FALSE, nrow(x)))
+    }), stringsAsFactors = FALSE)
+    names(out) <- names(cols)
+    key <- sprintf("segment/config=%s/species=%s/part-%s.parquet",
+                   x$config[1], x$species[1], x$code[1])
+    link:::.lnk_parquet_write(out, file.path(root, key))
+    e <- link:::.lnk_file_entry(root, key)
+    data.frame(key = key, dataset = "habitat/fwa/v1/segment",
+               config = x$config[1], species = x$species[1], code = x$code[1],
+               drainage = "Fraser",
+               wsgs = paste(sort(unique(x$watershed_group_code)),
+                            collapse = ","),
+               rows = nrow(x), bytes = e$bytes, md5 = e$md5,
+               stringsAsFactors = FALSE)
+  }))
+  rownames(parts) <- NULL
+  fl <- do.call(rbind, lapply(names(files), function(k) {
+    dir.create(dirname(file.path(root, k)), recursive = TRUE,
+               showWarnings = FALSE)
+    writeLines(files[[k]], file.path(root, k))
+    e <- link:::.lnk_file_entry(root, k)
+    e$kind <- "bundle"
+    e$run_key <- NA_character_
+    e
+  }))
+  configs <- lapply(split(runs, runs$config), function(r) {
+    list(config = r$config[1],
+         # a bundle changed since the build lists no files here (#656 review)
+         bundles = lapply(unique(r$config_hash), function(h) {
+           list(config_hash = h, prefix = NULL)
+         }),
+         runs = lapply(seq_len(nrow(r)), function(i) {
+           list(run_id = paste0("r", i), watershed_group_code = r$wsg[i],
+                config_hash = r$config_hash[i])
+         }))
+  })
+  link:::.lnk_manifest_write(root, parts, fl, unname(configs))
+  if (length(drop)) {
+    rollup_manifest_edit(root, function(m) {
+      m$datasets[[1]]$schema$cols <- Filter(function(x) !x$name %in% drop,
+                                            m$datasets[[1]]$schema$cols)
+      m
+    })
+  }
+  root
+}
+
+# A rules file naming these rule ids, one row each, as one string.
+rollup_rules_csv <- function(ids) {
+  paste(c("rule_id,applies_to,notes", sprintf('%s,*,"a, note"', ids)),
+        collapse = "\n")
+}
+
+# Rewrite a tree's manifest through `f`.
+rollup_manifest_edit <- function(root, f) {
+  mp <- file.path(root, "manifest.json")
+  m <- f(jsonlite::fromJSON(mp, simplifyVector = FALSE))
+  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
+                       null = "null", na = "null")
+  invisible(root)
+}
+
+# One group, two species: BT spawns and rears on a stream (line 1), rears in a
+# lake (2), on a lake connection line (3) and, above a barrier, in a wetland
+# (4); CO is modelled and holds nothing.
+rollup_rows <- function(config = "cfga") {
+  bt <- data.frame(
+    config = config, species = "BT", watershed_group_code = "ADMS",
+    blue_line_key = c(10L, 10L, 10L, 20L, 30L, 40L),
+    downstream_route_measure = c(0, 100, 250, 0, 0, 0),
+    linear_feature_id = c(1L, 1L, 1L, 2L, 3L, 4L),
+    edge_type = c(1000L, 1000L, 1000L, 1200L, 1450L, 1050L),
+    length_metre = c(100, 150.0004, 50, 300, 40, 70),
+    spawning = c(TRUE, TRUE, FALSE, FALSE, FALSE, FALSE),
+    rearing = c(TRUE, FALSE, FALSE, TRUE, TRUE, TRUE),
+    access = c(2L, 2L, 0L, 1L, 1L, 0L),
+    mapping_code_barrier = c("NONE", "NONE", NA, "MODELLED", "MODELLED", NA),
+    stringsAsFactors = FALSE)
+  co <- bt
+  co$species <- "CO"
+  co$spawning <- co$rearing <- FALSE
+  rbind(bt, co)
+}
+
+# The lines rollup_rows() names, as the FWA lookup answers.
+rollup_lines <- function() {
+  data.frame(linear_feature_id = 1:4,
+             edge_type = c(1000L, 1200L, 1450L, 1050L),
+             waterbody = c("stream", "lake", "lake_connection", "wetland"),
+             stringsAsFactors = FALSE)
+}
+
+# Answer the FWA lookup without a database.
+local_rollup_lines <- function(lines = rollup_lines(), env = parent.frame()) {
+  testthat::local_mocked_bindings(
+    .lnk_rollup_lines = function(conn, wsgs) lines,
+    .package = "link", .env = env)
+}

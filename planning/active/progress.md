@@ -83,3 +83,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-24 (UTC), the build
+
+- Resumed at the merge of origin/main (0.114.2). Of the files the plan names only `RUNBOOK.md` and `CLAUDE.md` had moved, on `cabd.dams` numbering (#661), nothing the plan touches: the plan stands
+- Decision 1 read from the issue body: (a), publish to the trial address
+- The shared library holds fresh 0.61.2 and other R sessions were running, so everything here runs with a scratch library holding 0.61.3
+
+### Phase 1, the table
+
+- `lnk_scenario_rollup()`, its contract, helper tree and tests. On the trial root's own files: 1,069 rows with 9 of them zero rows, the known habitat above a barrier (MORR SK, 0.037 km a config) in rows of its own
+- Next: Phase 2, the manifest and the catalog

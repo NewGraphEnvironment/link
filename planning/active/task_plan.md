@@ -4,6 +4,10 @@ link publishes habitat tiles per config but no table of what they add up to. A p
 
 ## Decided at the gate
 
+By the owner, 2026-12-24 (#656's body, answering decision 1):
+
+- **(a) The finished table is published to the trial's storage address**, `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`, private, once every check passes. It adds one small file and replaces the trial's index file; the 27 data files and one small lookup file are uploaded again with the same contents, and the maps stay as they are. Undone by putting back the earlier index, which the bucket keeps, and deleting the file.
+
 By the owner, 2026-12-19 (#631's body):
 
 - The table is CSV.
@@ -21,24 +25,17 @@ By this plan, 2026-12-23 (mechanism):
 - **`--rollup` works on a built root without `--configs`.** BUILD exports first otherwise, which would rewrite the trial's parts under another link. With `--configs` it runs after the export and tiles.
 - **A contract version and a pinned fingerprint**, as the tiles have: the YAML, the lookup SQL and the sums SQL. A change to what the key holds is `rollup/v2/`.
 
-## Open decisions
-
-1. **Publish the finished table to the trial's storage address at the end of the build?** The address is `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`, private, where the three trial maps of the Bulkley and Morice already are.
-   - (a) Recommended: publish it there once every check passes. The map page can then read the table beside the maps. It adds one small file and replaces the trial's index file; the 27 data files and one small lookup file are uploaded again with the same contents, and the maps stay as they are. It can be undone: put back the earlier index, which the bucket keeps, and delete the file.
-   - (b) build and check it on this machine only, and publish later on your word. Nothing changes online, and the move's last check (reading it back from the trial address) stays owed.
-   If not answered: nothing is published, as (b), and the publish is listed as owed.
-
 ## Phase 1: The table (batch 63, #631)
 
-- [ ] Before building: the backlog's members re-check for batch 63, as /planning-init step 4 gives it
-- [ ] Setup: `load_all()` refuses fresh below 0.61.3. Where the library holds an older one, install the released v0.61.3 with `pak` if no other R session is running, and report it; otherwise run with a scratch library that holds it
-- [ ] Extend `tests/testthat/helper-export.R` first (review): `local_export_tree()` writes no runs, bundles or files, one config, and nonsense tokens and access. The tests need given rows, several configs, runs with a `config_hash`, and rules files listed in `files[]`
-- [ ] Tests first, `tests/testthat/test-lnk_scenario_rollup.R`, on such a tree with the line lookup mocked: the grouping, known habitat with access 0 in its own rows, the lake connection value, the zero row, two configs, two builds of one config at two hashes, a bundle entry with a null prefix whose copy is in `files[]`, a bundle with no rules file, the same bytes from two runs
-- [ ] `inst/extdata/rollup_habitat_v1.yaml`: key, columns with types and meanings, the waterbody values, the precision, how to get `spawning_km`, `rearing_km` and `rearing_lake_connection_km` back; that accessible km cannot be had from it, because it holds habitat only; that a blank `access` is only ever a zero row while a blank token is also known habitat above a barrier (`access` 0); and that a group whose only rearing is lake connection lines has no zero row
-- [ ] `lnk_scenario_rollup(conn, catalog, root, cache_dir, link_state)` in `R/lnk_scenario_rollup.R`: parts through `.lnk_part_fetch()`, the lookup from `.lnk_sql_waterbody_class()`, `.lnk_sql_lake_connection()` and `.lnk_sql_waterbody_join()`, sums on one duckdb thread, rows in `radix` order, written as LF text and renamed into place. It returns the manifest entry: `key`, `bytes`, `md5`, `rows`, `sources` (every part's key and md5), `barrier_rules` (config, `config_hash`, scenario, the rules file's key and md5) and `build` (link version, sha, dirty, contract version and fingerprint)
-- [ ] It refuses, naming the cause and each config: a tree with no `mapping_code_barrier` column; an accessible segment with no token, or a NULL access (the rule in `.lnk_tiles_barrier_check()`, `R/lnk_tiles_build.R`, which reads a PostgreSQL table; share the rule and leave the tiles' message as it is); a line the database's FWA lacks; an `edge_type` that differs from FWA's; a build whose bundle the root holds no copy of, or whose copy's md5 differs; and, because reading in duckdb skips what `lnk_db_load()` checks (review), columns that are not the manifest's, a part whose rows are not the manifest's count, a repeated segment key within a config and species, a config of the manifest with no parts in the catalog, and a group with no run in its config; a checkout that moved during the build
-- [ ] "Modelled", for the zero row, is a group with rows in the species' part, not the run's species list: an export can name fewer species
-- [ ] `NAMESPACE`, `man/` (the `export` family's cross-links move seven other pages), and `none` rows in `data-raw/pretest_inputs.csv` for the R file and the YAML
+- [x] Before building: the backlog's members re-check for batch 63, as /planning-init step 4 gives it
+- [x] Setup: `load_all()` refuses fresh below 0.61.3. Where the library holds an older one, install the released v0.61.3 with `pak` if no other R session is running, and report it; otherwise run with a scratch library that holds it
+- [x] Extend `tests/testthat/helper-export.R` first (review): `local_export_tree()` writes no runs, bundles or files, one config, and nonsense tokens and access. The tests need given rows, several configs, runs with a `config_hash`, and rules files listed in `files[]`
+- [x] Tests first, `tests/testthat/test-lnk_scenario_rollup.R`, on such a tree with the line lookup mocked: the grouping, known habitat with access 0 in its own rows, the lake connection value, the zero row, two configs, two builds of one config at two hashes, a bundle entry with a null prefix whose copy is in `files[]`, a bundle with no rules file, the same bytes from two runs
+- [x] `inst/extdata/rollup_habitat_v1.yaml`: key, columns with types and meanings, the waterbody values, the precision, how to get `spawning_km`, `rearing_km` and `rearing_lake_connection_km` back; that accessible km cannot be had from it, because it holds habitat only; that a blank `access` is only ever a zero row while a blank token is also known habitat above a barrier (`access` 0); and that a group whose only rearing is lake connection lines has no zero row
+- [x] `lnk_scenario_rollup(conn, catalog, root, cache_dir, link_state)` in `R/lnk_scenario_rollup.R`: parts through `.lnk_part_fetch()`, the lookup from `.lnk_sql_waterbody_class()`, `.lnk_sql_lake_connection()` and `.lnk_sql_waterbody_join()`, sums on one duckdb thread, rows in `radix` order, written as LF text and renamed into place. It returns the manifest entry: `key`, `bytes`, `md5`, `rows`, `sources` (every part's key and md5), `barrier_rules` (config, `config_hash`, scenario, the rules file's key and md5) and `build` (link version, sha, dirty, contract version and fingerprint)
+- [x] It refuses, naming the cause and each config: a tree with no `mapping_code_barrier` column; an accessible segment with no token, or a NULL access (the rule in `.lnk_tiles_barrier_check()`, `R/lnk_tiles_build.R`, which reads a PostgreSQL table; share the rule and leave the tiles' message as it is); a line the database's FWA lacks; an `edge_type` that differs from FWA's; a build whose bundle the root holds no copy of, or whose copy's md5 differs; and, because reading in duckdb skips what `lnk_db_load()` checks (review), columns that are not the manifest's, a part whose rows are not the manifest's count, a repeated segment key within a config and species, a config of the manifest with no parts in the catalog, and a group with no run in its config; a checkout that moved during the build
+- [x] "Modelled", for the zero row, is a group with rows in the species' part, not the run's species list: an export can name fewer species
+- [x] `NAMESPACE`, `man/` (the `export` family's cross-links move seven other pages), and `none` rows in `data-raw/pretest_inputs.csv` for the R file and the YAML
 
 ## Phase 2: The manifest and the catalog (batch 63, #631)
 
@@ -64,7 +61,7 @@ By this plan, 2026-12-23 (mechanism):
 - [ ] `data-raw/logs/tiles_rollup_631/check.R`: for each config, group and species, the file's sums against `lnk_rollup_wsg()` on the config's own schema with unrounded `metrics`: the three totals, and the same split by `access`, `waterbody` and `connection` (review: the totals alone see none of these). NA from `lnk_rollup_wsg()` reads 0; a group or species missing on either side fails; the largest difference is held to half a millimetre a row plus 1e-9 km
 - [ ] `check.R` also compares each token's km, at `access` 1 or 2, with `data-raw/logs/crossing_rule_630/measure/tokens_km.csv` (by group, config and token, three decimals), and the literal scenario string per config. That file holds `default_tuned` and the scenario only, and shares link's lake rule, so it is independent for the token and not for the lakes; for `default`, count the tokens from `zz638_default.streams_mapping_code`
 - [ ] `check.R` fails on a hand-edited copy for each of km, access, token, waterbody, and `default_tuned` swapped with `default_tuned_xing`
-- [ ] Publish and read back, only as the owner answers above: the downloaded file's md5 equals the manifest's, and `lnk_catalog()` on the published manifest lists it
+- [ ] Publish and read back, on the owner's answer (a) above: the downloaded file's md5 equals the manifest's, and `lnk_catalog()` on the published manifest lists it
 - [ ] `RUNBOOK.md` §6d: the tree listing, a paragraph beside the tiles', the `--rollup` mode, and what drops it; `CLAUDE.md` status; the evidence directory's README
 
 ## Owed at the end (reported, done after merge)
