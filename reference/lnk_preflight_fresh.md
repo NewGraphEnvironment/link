@@ -45,14 +45,14 @@ lnk_preflight_fresh(
 
   Named list mapping each non-exported `fresh` function link calls to
   its formal arguments, in order. Defaults to
-  `.lnk_fresh_required_internal_formals()`. Order is checked here and
-  not for exports because link calls each of the three internals
-  positionally, so a reordered signature would bind its arguments to the
-  wrong formals without an error, and because fresh promises nothing
-  about an internal's arguments between releases. The installed function
-  passes when the listed formals are its leading formals, in order, and
-  every formal after them has a default: a later fresh that adds a
-  trailing optional argument still passes.
+  `.lnk_fresh_required_internal_formals()`, which is empty: link calls
+  fresh's exports alone. Order is checked here and not for exports
+  because fresh promises nothing about an internal's arguments between
+  releases, so a call by position would bind a reordered signature's
+  arguments to the wrong formals without an error. The installed
+  function passes when the listed formals are its leading formals, in
+  order, and every formal after them has a default: a later fresh that
+  adds a trailing optional argument still passes.
 
 - min_version:
 
@@ -104,7 +104,7 @@ res <- lnk_preflight_fresh(quiet = TRUE)
 res$ok
 #> [1] TRUE
 res$version
-#> [1] "0.61.3"
+#> [1] "0.62.0"
 
 # A symbol fresh does not export fails, and is named in the report:
 bad <- lnk_preflight_fresh(required = "frs_not_a_real_export", quiet = TRUE)
