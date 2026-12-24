@@ -107,7 +107,7 @@ since #657 merged, 0.61.3 at planning) alone, where the shared library is older.
       lift threshold
 - [x] Sweep the three files and `research/` again for each of (a) to (d) and each "also" item, and record in
       `findings.md` what was left and why. `research/README.md`'s row changes only if the file's scope moves
-- [x] soul's `research_check.sh` reads `research/access_columns.md` `OK` (under 3,000 words)
+- [x] The shared research check reads `research/access_columns.md` `OK` (under 3,000 words)
 
 ## Validation
 

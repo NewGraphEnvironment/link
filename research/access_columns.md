@@ -3,7 +3,8 @@
 **Verified:** 2026-12-24 · **Issues:** #349 (and #336, its DUNC BT instance), #658 · **Produced by:**
 `data-raw/access_disagree_349.R`, `data-raw/overrides_scope_time_349.R`, log prefixes
 `data-raw/logs/access_disagree_349/` and `data-raw/logs/access_columns_658/` · **Archive:**
-`planning/archive/2026-10-issue-349-accessible-vs-access/`
+`planning/archive/2026-10-issue-349-accessible-vs-access/`,
+`planning/archive/2026-12-issue-664-built-package-access-research/`
 
 A link build carries two answers to "is this segment accessible to <sp>":
 
