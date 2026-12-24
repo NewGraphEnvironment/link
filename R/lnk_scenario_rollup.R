@@ -416,8 +416,9 @@ SELECT m.watershed_group_code, m.habitat, k.access, k.mapping_code_barrier,
 #' than write a table that is short or cannot be explained: a root exported
 #' before `mapping_code_barrier`, accessible segments with no token, a line the
 #' database's atlas lacks or classes under another edge type, a repeated
-#' segment, a line whose waterbody the database has no polygon for, parts that
-#' are not what the manifest says, and a build whose
+#' segment, a line whose waterbody the database has no polygon for (but the 12
+#' the atlas itself has none for, which count as stream), parts that are not
+#' what the manifest says, and a build whose
 #' bundle the root holds no copy of.
 #'
 #' Any export into the root drops the table, since it covers every config
