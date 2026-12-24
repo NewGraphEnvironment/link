@@ -57,4 +57,4 @@ No pane gate: drafted for the coordinator's plan gate. The issue says there is n
 - [x] The pre-run gate's map covers every changed file, and its reach at fresh v0.62.0 (`pretest_reach_fresh_at()`) still holds the three files the pin changes under fresh's `R/`: `frs_habitat.R`, `frs_habitat_predicates.R`, `utils.R`. Check that the reach tests in `test-pretest.R` ran rather than skipped
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
