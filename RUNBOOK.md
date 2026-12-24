@@ -504,8 +504,8 @@ Two columns answer "is this segment accessible to <sp>", and they used to disagr
 `streams_habitat_<sp>.accessible` is fresh's, computed in `frs_habitat_classify()` and gating
 `spawning` / `rearing` / `lake_rearing` / `wetland_rearing` there; `streams_access.access_<sp>`
 (and `has_barriers_<sp>_dnstr`) is link's, built by this section's `lnk_pipeline_access()`.
-**`access_<sp>` is authoritative.** On `fresh_default` (241 groups) fresh said accessible where
-link said blocked on 1.6–3.5 % of most species' accessible segments, 17 % of RB's and 90 % of
+**`access_<sp>` is authoritative.** On `fresh_default` as built 2026-10-17 (241 groups, before the
+gate) fresh said accessible where link said blocked on 1.6–3.5 % of most species' accessible segments, 17 % of RB's and 90 % of
 KO's, for four reasons (`data-raw/access_disagree_349.R`, `research/access_columns.md`):
 
 | | mechanism | fixed by |
@@ -551,9 +551,10 @@ run group holds `accessible AND access_<sp> = 0`.
   a later re-model of a barrier-holding group (the province-wide lifts, the RB rule) lifts segments
   upstream whose habitat the re-gate already blanked; only re-modelling each of those groups restores
   it. `study_area_verify.sql` fails on such a group (the newest recompute's `habitat_gate_lifted`).
-- A and A′ could be fixed at classify time with a tolerance on fresh's predicate and its override
-  match plus dropping link's rounding in prepare and classify together (NewGraphEnvironment/fresh#258). The gate
-  stays either way: B cannot be seen at classify time on a multi-host run.
+- **The gate is what settles A and A′.** Fixing them at classify time would take a tolerance on
+  fresh's predicate and its override match, plus dropping link's rounding in prepare and classify
+  together; fresh closed the tolerance as not planned (NewGraphEnvironment/fresh#258, 2026-12-03).
+  The gate is needed for B anyway, which cannot be seen at classify time on a multi-host run.
 
 ---
 
@@ -772,15 +773,18 @@ direction. Not yet scoped; candidate issue.
 bcfishpass counts a barrier's upstream observations over **every** group's records
 (`bcfishpass.observations`, each kept by its own group's presence; `smnorris/bcfishpass@620dbe4`
 `load_observations.sql` + `model_access_bt.sql`). link counted only the AOI's
-(`<schema>.observations`), so a barrier on a line several groups share, persisted under each
-(the Peace rows sit under FINA, LPCE, PCEA and UPCE), was lifted only if one holding group had
-enough records *inside itself*. Since #349 `.lnk_pipeline_prep_observations()` also builds
+(`<schema>.observations`), so a barrier on a line several groups share, then persisted under each
+(the Peace rows sat under FINA, LPCE, PCEA and UPCE; since link#479 one group holds each gradient
+position, "One holder per position" below), was lifted only if one holding group had enough records
+*inside itself*.
+Since #349 `.lnk_pipeline_prep_observations()` also builds
 `<schema>.observations_province` (every group's records by its own presence, minus exclusions,
 GiST on the ltrees) and `lnk_barrier_overrides()` counts over it. Since #401 the access walk reads
 it too, for code 2 (§2c, "Which records count"); `<schema>.observations` stays AOI-scoped for the
 observation break source and `group_gated`'s gate. Cost: ~4 s per group to build
 both tables, no change to the override step (DUNC, CARP). `default`'s RB row gained a rule shaped like BT's
-(one RB record, only RB counting for RB); before it RB had no rule and nothing lifted for it.
+(one RB record; since link#501 steelhead records count as RB where RB is marked present); before it
+RB had no rule and nothing lifted for it.
 
 **An undated record never counts toward a lift.** A row whose `observation_date_min` is empty
 reads as `1900-01-01` (`R/lnk_barrier_overrides.R`), and `observation_date >= '1900-01-01'` is
@@ -821,7 +825,7 @@ named `own`, an unknown species, `barrier_kinds` other than `natural` and, under
 it is reached from the record rule, so the vocabulary refuses before a run opens. The run log
 snapshots further rules (`log_parameters_barrier_lifts`); the `acc` spec digests them. `default` declares one (link#535, `acc-v9`): BT rule `salmon`, two or more salmon records
 (CH, CM, CO, PK, SK; steelhead left out) since 1990, control applied, inherited by
-`default_tuned`, `default_parent` and `default_minimal`; `bcfishpass` declares none.
+every bundle that extends `default`, directly or through a parent; `bcfishpass` declares none.
 
 **One holder per position, and controls by position (link#386).** A gradient barrier is found
 by every group scanning its line (`streams_blk`: every line with a non-6010 segment in the
@@ -2697,8 +2701,8 @@ and reach the DB as a `VALUES` list; no table is needed anywhere.
 
 ## 8c. Downstream state: the guard, and why membership ≠ path
 
-**What a one-group run needs (link#386).** Since 0.93.0 a group holds only the gradient
-positions it owns, so a group built alone into a schema without its line-rule dependencies no
+**What a one-group run needs (link#386).** Since 0.93.0 one group holds each gradient position,
+its owner or, where the owner would never hold it, another that scans the line (§5), so a group built alone into a schema without its line-rule dependencies no
 longer holds the copies of other groups' positions it used to: in `fresh_default` at 0.78.2,
 1,864 non-owner copies, of which 72 lay below segments of the group holding them (the rest are
 on no downstream path of their holder; `data-raw/logs/barrier_copies_386/before_fresh_default/onegroup_*.csv`).
@@ -3729,9 +3733,12 @@ only at the end.
   the persist schema's views read every group's rows, by position, not by
   group. A watershed group is not one drainage, so the outlet closure
   (`frs_wsg_drainage()`) misses readers in 150 of 241 groups; and gradient
-  barriers are found along the whole of every line a group touches and
-  persisted under its code, so a group that owns no segment of the path can
-  still hold a row on it. `data-raw/recompute_deps.R` writes the **line**
+  barriers are found along the whole of every line a group touches, and one
+  is held by the group owning its segment or, where that group would never
+  hold it, by another that scans the line (§5, "One holder per position"), so
+  a group that owns no segment of the path can still hold a row on it (builds
+  before link#479 persisted every scanner's copy).
+  `data-raw/recompute_deps.R` writes the **line**
   rule, complete by construction: every group touching any line whose code
   is an ancestor of, or equal to, one of the group's codes (FWA only, about 80
   s, in the background through spin and prep; no leg is dispatched without it).
@@ -3783,8 +3790,9 @@ only at the end.
 
 ### One holder per position, and the owner rule (link#386)
 
-From 0.93.0 each gradient position is persisted by its owner alone, with controls applied by
-position, and overrides and evidence sit beside the barrier their group holds (§5). So the owner
+From 0.93.0 each gradient position is persisted once, by its owner or, where the owner would never
+hold it, by another group that scans the line (none on `fresh_default` needs that), with controls
+applied by position, and overrides and evidence sit beside the barrier their group holds (§5). So the owner
 rule of `data-raw/recompute_deps.R` is complete for a schema built wholly at 0.93.0 or later;
 the scheduler stays on the line rule until a provincial run has rebuilt every group.
 `study_area_verify.sql` judges the run's groups built at `-v holder_from` (default `0.93.0`) or
@@ -3835,7 +3843,7 @@ and writes `<TS>_outside_readers.tsv` (`wsg class reason reads`):
   run, or re-model each under the run_uid (`LNK_HABITAT_GATE=0 LNK_GUARD_DOWNSTREAM=warn`),
   which makes it a run group, then `--recompute-only`; its own readers are named on that pass.
 - **What it means today.** Every local schema was built before `R/` last changed
-  (`fresh_default` at 0.68.0), so every reader there is refused. After the next provincial
+  (`fresh_default` at 0.78.2), so every reader there is refused. After the next provincial
   run, a partial run at that run's commit recomputes its readers. Measured: a six-group North
   Thompson run has 65 readers by the line rule (every Fraser group reads LFRA), the 34-group
   field scope 78. Evidence: `data-raw/logs/partial_readers_274/`.

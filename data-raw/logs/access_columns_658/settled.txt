@@ -1,0 +1,61 @@
+read 2026-12-24 16:22:39 UTC, the local fwapg; SELECT only
+
+fresh_default
+  groups: 241 (settled 241, unsettled 0, unknown 0)
+  finished model rows from link 0.78.2
+  finished recompute rows from link 0.78.2
+  newest write: recompute 241, model 0; newest writes 2026-11-03 to 2026-11-03
+  groups with an open log row newer than the finished one: 
+  newest finished builds with near_river logged: 241; with thresholds logged: 241
+  streams_near_river table: TRUE
+  all groups: rows 20,619,892; accessible 7,038,798; no access row 0; access NULL 0; accessible where access = 0 0
+  settled groups: rows 20,619,892; accessible 7,038,798; no access row 0; access NULL 0; accessible where access = 0 0
+  species with no habitat row: KO RB
+
+fresh
+  groups: 217 (settled 12, unsettled 0, unknown 205)
+  finished model rows from link 0.68.6, 0.69.1
+  finished recompute rows from link 0.68.6, 0.69.1
+  newest write: recompute 12, model 0; newest writes 2026-10-27 to 2026-10-28
+  groups with an open log row newer than the finished one: 
+  newest finished builds with near_river logged: 12; with thresholds logged: 12
+  streams_near_river table: TRUE
+  all groups: rows 16,708,387; accessible 5,639,373; no access row 15,378,163; access NULL 0; accessible where access = 0 0
+  settled groups: rows 1,330,224; accessible 543,579; no access row 0; access NULL 0; accessible where access = 0 0
+  species with no habitat row: 
+
+fresh_default_mad
+  groups: 19 (settled 19, unsettled 0, unknown 0)
+  finished model rows from link 0.105.0
+  finished recompute rows from link 0.105.0
+  newest write: recompute 19, model 0; newest writes 2026-12-05 to 2026-12-05
+  groups with an open log row newer than the finished one: 
+  newest finished builds with near_river logged: 19; with thresholds logged: 19
+  streams_near_river table: TRUE
+  all groups: rows 3,094,182; accessible 1,151,111; no access row 0; access NULL 0; accessible where access = 0 0
+  settled groups: rows 3,094,182; accessible 1,151,111; no access row 0; access NULL 0; accessible where access = 0 0
+  species with no habitat row: KO
+
+fresh_default_minimal
+  groups: 241 (settled 241, unsettled 0, unknown 0)
+  finished model rows from link 0.78.1
+  finished recompute rows from link 0.78.1
+  newest write: recompute 241, model 0; newest writes 2026-11-02 to 2026-11-03
+  groups with an open log row newer than the finished one: 
+  newest finished builds with near_river logged: 241; with thresholds logged: 241
+  streams_near_river table: TRUE
+  all groups: rows 18,371,675; accessible 6,239,067; no access row 0; access NULL 0; accessible where access = 0 0
+  settled groups: rows 18,371,675; accessible 6,239,067; no access row 0; access NULL 0; accessible where access = 0 0
+  species with no habitat row: KO RB
+
+fresh_default_parent
+  groups: 4 (settled 4, unsettled 0, unknown 0)
+  finished model rows from link 0.81.0
+  finished recompute rows from link 
+  newest write: recompute 0, model 4; newest writes 2026-11-13 to 2026-11-13
+  groups with an open log row newer than the finished one: 
+  newest finished builds with near_river logged: 4; with thresholds logged: 4
+  streams_near_river table: TRUE
+  all groups: rows 1,130,654; accessible 338,487; no access row 0; access NULL 0; accessible where access = 0 0
+  settled groups: rows 1,130,654; accessible 338,487; no access row 0; access NULL 0; accessible where access = 0 0
+  species with no habitat row: GR KO RB WCT
