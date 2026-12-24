@@ -262,6 +262,27 @@ a research issue filed by this pass and left for the next to place, and the 2026
 a historical file move 24 left as it is) · the pass's own issue, #655 · two umbrellas filed, for moves 48 and 49,
 and one research issue
 
+**Verified:** 2026-12-23 against 29 open issues · **Produced by:** a read of the three open issues the file did
+not place (#658, #660, #661) and their comments (none carried any); each premise against `origin/main` (750690a8,
+link 0.114.1) or its source: four requests for the snapshot script's own CABD URL at one moment (2026-12-23) each
+returned 2,593 dams, equal when matched on `cabd_id` (unique, none missing), in two different orders, and
+`cabd_load()` (`data-raw/snapshot_bcfp_lib.sh`) on `main` numbers them as they arrive while
+`.lnk_table_content_md5()` hashes that number, so #661 is open and can stop any run on more than one host, and
+PR #663, open with its checks green, numbers them by `cabd_id` and closes it on merge, so no move plans it again;
+`link_0.48.0.tar.gz` (7.4 MB) is tracked at the root since 01686c904 and nothing in the repository names it, while
+`R CMD build` leaves a package's own earlier builds out by itself, so #660 needs no `.Rbuildignore` row;
+`research/access_columns.md` still calls `fresh_default` unsettled, points at a tolerance issue fresh closed as not
+planned (2026-12-03), as `RUNBOOK.md` §3 does, and gives a lift threshold of 5 records where `default`'s
+`parameters_fresh.csv` holds 2, so #658 is open; open work in the other repositories on these subjects
+(`org:NewGraphEnvironment is:open cabd`, `... streams_access`, `... "content md5"`): the infrastructure repository's
+scheduled provincial runs, stopped at the host pre-flight on 2026-12-22 by #661 and held until its fix is released,
+and crate's table snapshot contract; the outside waits re-read: fresh v0.62.0 (2026-12-23) exports the three
+functions, so move 49 is open; crate's contract (move 15), fwapg's decision on the default downstream walk (#366)
+and fresh's move giving `id_segment` its identity at assignment (#203) are still open; move 48 is claimed, its plan
+parked on its branch; the research check (2 files flagged: `access_columns.md` on age, placed by this pass, and the
+2026-05-11 parity record on sections, a historical file move 24 left as it is) · the pass's own issue, #662 · one
+umbrella filed, for move 50
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -328,7 +349,8 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 46 | #645 | 61: tests that need the source checkout run in CI (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/649 | R | — | sonnet |
 | - [x] 47 | #650 | 62: `default_tuned`'s description names the flow its values were tuned on (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/653 | S | 44 | sonnet |
 | - [ ] 48 | #656 | 63: a roll-up table beside the tiles (1 issue) | open: start here | T | — | opus |
-| - [ ] 49 | #657 | 64: fresh's exports in place of the three internals (1 issue) | **waiting** on the first fresh release after v0.61.3 that exports the three functions | U | — | sonnet |
+| - [ ] 49 | #657 | 64: fresh's exports in place of the three internals (1 issue) | open: fresh v0.62.0 exports the three functions | U | — | sonnet |
+| - [ ] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | open | V | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -409,6 +431,8 @@ built and knowledge#120 reads it.
 | 62 | #650 | `default_tuned`'s tuned-on flow: #641 | 1 | — | likely | one bundle's config and README and one research sentence say the same wrong thing, so one edit and one `config_hash` move fix all three, after move 44's builds of a child of the bundle merge |
 | 63 | #656 | a roll-up table beside the tiles: #631 | 1 | the publish to the trial prefix, on the owner's word | — | #638's plan gate made it a pull request of its own; the trial's schemas and root it is checked against are still there |
 | 64 | #657 | fresh's exports in place of the three internals: #654 | 1 | — | likely | one pin bump and three call sites; fresh keeps the internals until link has moved |
+| 65 | #664 | the built package out of the repository: #660 | 1 | — | likely | one file and one ignore line, too small for a move of its own |
+| 66 | #664 | `research/access_columns.md` re-read against the code: #658 | 1 | — | likely | the same stale statements in a research file, `RUNBOOK.md` and `CLAUDE.md`; no code moves, so it and batch 65 share one plan and one pull request |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -767,6 +791,7 @@ one fresh, `streams_parent` rebuilt, then a province-wide `default_parent` build
 each bundle first, and every host's primitives are re-snapshotted. Gate: the operator's word, and the run
 decisions stated per run; whether move 11's `acc` row goes in first. It waits on moves 31 and 34 (the fresh pin the
 builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 37 and 38, so the runs wait on them through it. Move 45 (the kokanee spawning step, which stopped 13 groups of the 2026-12-16 run) lands before it too.
+PR #663 (#661, the dams numbered by `cabd_id`) merges before it too: without it a run on more than one host can stop at the host pre-flight, and #510's `snapshot_bcfp.sh --force` on each host comes after its release, since the dams' digest changes once at the first load with it.
 knowledge waits on it: knowledge#220
 lists this build as member 2 of its publish umbrella.
 
@@ -1442,8 +1467,40 @@ in `R/`, the preflight passes with no internals listed and still fails on a fres
 suite passes at the new pin.
 Members: #654.
 
+### 65. The built package out of the repository
+
+- [ ] Carried by move 50, #664
+
+**Touches:** `link_0.48.0.tar.gz`, `.gitignore`
+
+#660 (a 7.4 MB built package is tracked at the root of `main` since 0.48.0, so every clone checks it out, and nothing
+stops the next one). Remove the file and ignore `link_*.tar.gz`. `R CMD build` already leaves a package's own earlier
+builds out of the one it makes, so `.Rbuildignore` needs nothing. The copy in history stays, as the issue says. Gate:
+none. Done when: the file is out of the tree, and a package built at the root does not show in `git status`.
+Members: #660.
+
+### 66. `research/access_columns.md` re-read against the code
+
+- [ ] Carried by move 50, #664
+
+**Touches:** `research/access_columns.md`, `research/README.md`, `RUNBOOK.md`, `CLAUDE.md`
+
+#658 (the research check flags the file on age: its `**Verified:**` line reads 2026-10-20). Re-read each section
+against `R/lnk_habitat_gate.R`, `R/lnk_barrier_overrides.R`, `R/lnk_pipeline_access.R` and `RUNBOOK.md` §3 and §5, keep
+the 2026-10 measurements as dated measurements, correct what moved in place, and date the line. Stale at the read:
+(a) "Which schemas are settled" lists `fresh_default` as not settled, and it was rebuilt province-wide on 2026-10-23
+and 2026-11-03, each run ending in a recompute (check whether the `default` run of 2026-12-16, which lost 13 groups,
+wrote to it before calling it settled); (b) the tolerance in fresh for the near-equal case is an issue fresh
+closed as not planned, and `RUNBOOK.md` §3 points at the same one as a fix that could come; (c) the lift thresholds of
+5 records for grayling and kokanee are 2 in `default` now, so the conclusion that grayling's 1 to 3 records leave ELKR,
+BULL and TURN blocked is read again at 2; (d) kokanee's presence, given as CARP, NATR and PARS, is 129 groups since
+#553. In `CLAUDE.md`, every present-tense statement that repeats or rests on (a) to (d) is corrected too: search it for each, since no list is kept here. `research/README.md`'s row changes only if the file's scope moves. Gate: none; the file says what the code does.
+Done when: (a) to (d) are each corrected in every one of the three files that states or rests on it, and the research check reads the file `OK`.
+Members: #658.
+
 ## Singles
 
+- #661: `cabd_load()` numbers the dams as they arrive, so one set of dams can hash two ways; PR #663 fixes it and closes it on merge.
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key; fresh's half is its open move giving `id_segment` its identity at assignment (its two earlier issues closed).
 - #366: the downstream checks reviewed against fwapg's walk measurement; waits on fwapg#36.
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
