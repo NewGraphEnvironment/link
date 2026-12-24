@@ -128,7 +128,10 @@ count and, on a `loader` row, a `content_md5` of the table as loaded
 says whether two loads hold the same rows. It is not a version: nothing can be
 re-fetched from it. The md5 is over each row's text in column order, so the
 layout matters: `cabd_load()` rebuilds `cabd.dams` as `ogc_fid, geom`, then
-CABD's fields, on every host (0.88.0, link#494). A PSCIS table loaded by the
+CABD's fields, on every host (0.88.0, link#494). So does the row number: the API
+can send the same dams in more than one order (seen 2026-12-22, link#661), so
+`ogc_fid` is numbered by `cabd_id`, not by arrival, and a digest recorded before
+that rule matches none recorded after it. A PSCIS table loaded by the
 WFS fallback keeps another md5 than a `bc2pg` one holding equal values, and
 only `source_artifact.notes`, which `log_input` does not copy, says which path
 loaded it. A load recorded before link#465 has no md5: the pre-run check across

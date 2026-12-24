@@ -237,9 +237,14 @@ SQL
 # is the first ogr2ogr load (PSCIS goes through bcdata), so its cabd.dams came
 # out geom-last and its md5 differed from every other host's. The layout is
 # therefore set here, not left to GDAL: the API is loaded into a staging table,
-# and the table is rebuilt from it with ogc_fid and geom first. That is the
-# layout every reloaded host already held, so their recorded md5s stay valid
-# while CABD returns the same dams.
+# and the table is rebuilt from it with ogc_fid and geom first.
+#
+# ogc_fid is numbered here too, by cabd_id (link#661). GDAL numbers rows as they
+# arrive, and the API does not always send the dams in one order (measured
+# 2026-12-22: three requests at one moment, the same 2,593 dams, two orders), so
+# GDAL's number made one set of dams hash two ways. Every md5 recorded before
+# this rule is over GDAL's numbers and matches none recorded after it. COLLATE
+# "C" keeps the order free of the database's locale.
 #
 # The target is dropped without CASCADE, so a view over it fails the load
 # rather than vanishing (ogr2ogr's own drop under -overwrite takes a dependent
@@ -263,7 +268,9 @@ BEGIN
     FROM pg_attribute
    WHERE attrelid = '$stg'::regclass AND attnum > 0 AND NOT attisdropped
      AND attname NOT IN ('ogc_fid', 'geom');
-  EXECUTE format('CREATE TABLE $tbl AS SELECT ogc_fid, geom, %s FROM $stg ORDER BY ogc_fid', cols);
+  EXECUTE format('CREATE TABLE $tbl AS
+                    SELECT (row_number() OVER (ORDER BY cabd_id COLLATE "C"))::int AS ogc_fid, geom, %s
+                      FROM $stg ORDER BY 1', cols);
   EXECUTE 'ALTER TABLE $tbl ADD PRIMARY KEY (ogc_fid)';
   EXECUTE format('CREATE INDEX %I ON $tbl USING gist (geom)',
                  split_part('$tbl', '.', 2) || '_geom_geom_idx');
