@@ -13,9 +13,9 @@
 | file | 126 kB |
 | time to write | 2 s |
 | comparisons against the schemas and #630's token measurement | 2,373: 0 differ |
-| largest difference | 2.7 mm |
+| largest difference from the schemas | 2.7 mm |
 
-The comparisons are every cell of habitat, access code and waterbody and the three totals against `lnk_rollup_wsg()` on each config's own schema, unrounded, held to half a millimetre a row; km per barrier token against each schema's mapping codes, and for `default_tuned` and `default_tuned_xing` against `crossing_rule_630/measure/tokens_km.csv`; and each config's scenario against the rule ids written in the script. `lnk_rollup_wsg()` and the table share link's lake and connection rules, so this shows the table applies them as the package does, not that the rules are right.
+The comparisons are every cell of habitat, access code and waterbody and the three totals against `lnk_rollup_wsg()` on each config's own schema, unrounded, held to half a millimetre a row; km per barrier token against each schema's mapping codes, and for `default_tuned` and `default_tuned_xing` against `crossing_rule_630/measure/tokens_km.csv`, held to the half metre its three decimals allow; and each config's scenario against the rule ids written in the script. `lnk_rollup_wsg()` and the table share link's lake and connection rules, so this shows the table applies them as the package does, not that the rules are right.
 
 Seven copies edited by hand each fail the check: a km, an access code, a token and a waterbody changed in one row, the two tuned configs swapped with and without their scenarios, and a species left out (`check.txt`).
 
@@ -23,11 +23,11 @@ Known habitat above a barrier is 0.037 km in each config (MORR sockeye spawning,
 
 A line whose `waterbody_key` is in no lake, reservoir, wetland or river polygon stops the build, because a part-loaded atlas would count lake km as stream km. The Freshwater Atlas itself has no polygon for 12 keys, on 19 lines in CHWK, OKAN, REVL and SHUL (`keys_no_polygon.txt`, all 246 groups, 2026-12-24). Those pass, as `stream`, which is how `lnk_rollup_wsg()` counts them.
 
-No other refusal fires on real data either: over the province-wide `default` build (241 groups, 5,546,370 segments, 9 species) none has a line the atlas lacks or gives another edge type, a repeated key, a missing length, flag or access code, or an accessible segment with no token (`refusals_province.txt`).
+No segment of the province-wide `default` build of 2026-11-03 (241 groups, 5,546,370 segments, 9 species) would stop a table: none has a line the atlas lacks or gives another edge type, a repeated key, a missing length, flag or access code, or an accessible segment with no token (`refusals_province.txt`).
 
 ## The trial
 
-At `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1` (private), beside the tiles #630 published: `rollup/v1/habitat_km.csv`, written and published from a clean worktree at `fe648e06`. The parts, tiles and bundle files there are the same bytes as before; the publish added the table and replaced the manifest, whose `rollup` entry names the table's md5 and version. The downloaded file is byte for byte the one `check.R` passed, and an unsigned request for it is refused (`readback.txt`).
+At `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1` (private), beside the tiles #630 published: `rollup/v1/habitat_km.csv`, written and published from a clean worktree at `fe648e06`. The parts, tiles and bundle files there are the same bytes as before; the publish added the table, put the 27 parts and the dependency map again (as every publish does, so they have new version ids) and replaced the manifest, whose `rollup` entry names the table's md5 and version. The downloaded file is byte for byte the one `check.R` passed, and an unsigned request for it is refused (`readback.txt`).
 
 ## Files
 
