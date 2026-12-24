@@ -121,8 +121,6 @@ that read in its own archive.
 - **`observation_exclusions.csv`.** It moves lifts, but it is a list of corrections to
   records, which a reviewer extends one record at a time, as the bcfishpass CSVs are
   extended. Putting it in `acc` would mint a token per review.
-- **Species pooling.** `species_pooling.csv` is read by the validator only, never by the
-  pipeline.
 
 ## How the acc digest is built
 
