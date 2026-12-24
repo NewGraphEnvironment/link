@@ -60,6 +60,16 @@ Left, and why:
 - `score284_<variant>` in RUNBOOK and `research/habitat_validation.md`: the method's schema names.
 - `research/README.md`'s row: the file's scope did not move.
 
+## Code-check round 1 (2026-12-24)
+
+Five findings, all stale or false statements (`review-round1.md`), all fixed. The fifth was taken with a
+change: a gradient position is not always held by the owning group (`.lnk_sql_gradient_held()` keeps it in
+another scanning group where the owner would never hold it), so the copies of "only the owning group" written
+by this move were too strong too. Missed by the sweep because it searched `CLAUDE.md` by schema name and
+kokanee, not for the holding of copies, and because the "cannot be validated" line was retired on the table
+existing rather than on the validator's own check. R file comments that describe the holder rule were not read:
+the plan changes no R code.
+
 ## Errors Encountered
 
 | Error | Resolution |

@@ -84,12 +84,13 @@ bcfishpass lifts a natural barrier when enough observations lie upstream of it, 
 the records inside the group running. A barrier on a line several groups share was persisted
 under each (the two Peace rows at 1,684,183 m and 1,706,110 m on blue_line_key 359572348 sat under
 FINA, LPCE, PCEA and UPCE; FWA places them in UPCE), so it was lifted only where one of those
-groups held enough records inside itself. Since #479 (link 0.93.0) only the group owning the
-segment holds a gradient position; a build from before it keeps the copies.
+groups held enough records inside itself. Since #479 (link 0.93.0) one group holds each gradient
+position, the owner of its segment where that group would hold it; a build from before it keeps
+the copies.
 
 - **BT TURN:** a UKEC barrier with 69 BT records upstream province-wide, 0 inside UKEC.
 - **KO:** above 1,706,110 m, post-1990, PCEA 63, FINA 27, FINL 22, PARS 12, FIRE 11 and six more
-  groups. `default` then marked KO only in CARP, NATR and PARS, so 17 records counted, against a
+  groups. `default` then marked KO only in CARP, KOTL, NATR and PARS, so 17 records counted, against a
   threshold of 5. It has marked KO in 129 groups since #516, PCEA, FINA and FINL among them and
   CARP not, and 172 records count there now.
 - **RB** had no observation rule in `default` at all, so nothing lifted for it. #349 gave it one
@@ -176,6 +177,9 @@ Read 2026-12-24 in the local database (`access_columns_658/settled.txt`), with t
 
 - **`fresh_default` is settled but old.** It holds no RB or KO habitat (both were paused when it was
   built), and it predates #427's thresholds and #479's single holder.
+- **Seven of the 241** in each of `fresh_default` and `fresh_default_minimal` (BRID, GRNL, LEUT,
+  LNRS, MURT, PITR, UISR) recorded no gate count: only paused species are present there and they
+  hold no habitat rows, so there was nothing to gate.
 - **`fresh`'s 205 unknown groups** have no run log, and none of their 15.4 million habitat rows has
   a `streams_access` row, so nothing can be checked for them.
 - `score284_*`, named here before, is no longer in that database.

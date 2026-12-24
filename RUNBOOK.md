@@ -774,8 +774,9 @@ bcfishpass counts a barrier's upstream observations over **every** group's recor
 (`bcfishpass.observations`, each kept by its own group's presence; `smnorris/bcfishpass@620dbe4`
 `load_observations.sql` + `model_access_bt.sql`). link counted only the AOI's
 (`<schema>.observations`), so a barrier on a line several groups share, then persisted under each
-(the Peace rows sat under FINA, LPCE, PCEA and UPCE; since link#479 only the owning group holds a
-gradient position, §8c), was lifted only if one holding group had enough records *inside itself*.
+(the Peace rows sat under FINA, LPCE, PCEA and UPCE; since link#479 one group holds each gradient
+position, "One holder per position" below), was lifted only if one holding group had enough records
+*inside itself*.
 Since #349 `.lnk_pipeline_prep_observations()` also builds
 `<schema>.observations_province` (every group's records by its own presence, minus exclusions,
 GiST on the ltrees) and `lnk_barrier_overrides()` counts over it. Since #401 the access walk reads
@@ -3732,9 +3733,12 @@ only at the end.
   the persist schema's views read every group's rows, by position, not by
   group. A watershed group is not one drainage, so the outlet closure
   (`frs_wsg_drainage()`) misses readers in 150 of 241 groups; and gradient
-  barriers are found along the whole of every line a group touches and
-  persisted under its code, so a group that owns no segment of the path can
-  still hold a row on it. `data-raw/recompute_deps.R` writes the **line**
+  barriers are found along the whole of every line a group touches, and one
+  is held by the group owning its segment or, where that group would never
+  hold it, by another that scans the line (§5, "One holder per position"), so
+  a group that owns no segment of the path can still hold a row on it (builds
+  before link#479 persisted every scanner's copy).
+  `data-raw/recompute_deps.R` writes the **line**
   rule, complete by construction: every group touching any line whose code
   is an ancestor of, or equal to, one of the group's codes (FWA only, about 80
   s, in the background through spin and prep; no leg is dispatched without it).
@@ -3838,7 +3842,7 @@ and writes `<TS>_outside_readers.tsv` (`wsg class reason reads`):
   run, or re-model each under the run_uid (`LNK_HABITAT_GATE=0 LNK_GUARD_DOWNSTREAM=warn`),
   which makes it a run group, then `--recompute-only`; its own readers are named on that pass.
 - **What it means today.** Every local schema was built before `R/` last changed
-  (`fresh_default` at 0.68.0), so every reader there is refused. After the next provincial
+  (`fresh_default` at 0.78.2), so every reader there is refused. After the next provincial
   run, a partial run at that run's commit recomputes its readers. Measured: a six-group North
   Thompson run has 65 readers by the line rule (every Fraser group reads LFRA), the 34-group
   field scope 78. Evidence: `data-raw/logs/partial_readers_274/`.
