@@ -1,3 +1,8 @@
+# link 0.115.2
+
+- **The runbook says who holds a gradient barrier position and what the access gate settles, as the code and the persisted schemas stand** ([#658](https://github.com/NewGraphEnvironment/link/issues/658); backlog move 50, [#664](https://github.com/NewGraphEnvironment/link/issues/664)). One group holds each gradient position: its owner or, where the owner would never hold it, another group that scans the line. The gate is what settles a segment fresh and link read differently, since the tolerance proposed for fresh was closed as not planned. `research/access_columns.md` is re-read the same way, with its measurements under `data-raw/logs/access_columns_658/`. No code change.
+- **A built package, `link_0.48.0.tar.gz` (7.4 MB), is out of the repository,** and `link_*.tar.gz` is ignored ([#660](https://github.com/NewGraphEnvironment/link/issues/660)). It stays in git history.
+
 # link 0.115.1
 
 - **link calls fresh's exports `frs_habitat_models()`, `frs_near_river_specs()` and `frs_sql_num()` in place of the three internals it took with `getFromNamespace()`, and pins fresh v0.62.0** ([#654](https://github.com/NewGraphEnvironment/link/issues/654); backlog move 49, [#657](https://github.com/NewGraphEnvironment/link/issues/657)). No build output moves: each export returns the internal's own value.
