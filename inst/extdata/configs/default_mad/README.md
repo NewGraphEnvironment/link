@@ -20,4 +20,4 @@ A group missing from `parameters_habitat_method.csv` falls back to `cw`; every g
 
 ## Its name in the vocabulary
 
-The vocabulary names segments, access, gradient and the discharge source, not the size model or the thresholds, so this bundle resolves to the same four tokens as `default_tuned` (`cut-full-top-5 acc-v10 grad-seg q-wet-fill`). Anything keyed by tokens alone conflates the two; `<schema>.log.config_name` and `config_hash` tell them apart.
+The vocabulary names segments, access, gradient and the discharge source, not the size model or the thresholds, so this bundle resolves to the same four tokens as `default_tuned` (`cut-full-top-5 acc-v11 grad-seg q-wet-fill`). Anything keyed by tokens alone conflates the two; `<schema>.log.config_name` and `config_hash` tell them apart.

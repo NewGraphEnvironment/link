@@ -23,7 +23,7 @@ Every host that runs this bundle needs wet's table loaded (`data-raw/discharge_w
 
 ## Its name in the vocabulary
 
-The vocabulary names segments, access, gradient and the discharge source, not the size model, so this bundle resolves to `cut-min-2 acc-v10 grad-seg q-wet-fill`: `default_minimal`'s tokens but for the flow token. A `default_minimal` child with `default`'s table and the same two discharge keys would resolve the same four; `<schema>.log.config_name` and `config_hash` tell such builds apart.
+The vocabulary names segments, access, gradient and the discharge source, not the size model, so this bundle resolves to `cut-min-2 acc-v11 grad-seg q-wet-fill`: `default_minimal`'s tokens but for the flow token. A `default_minimal` child with `default`'s table and the same two discharge keys would resolve the same four; `<schema>.log.config_name` and `config_hash` tell such builds apart.
 
 ## Running it
 
