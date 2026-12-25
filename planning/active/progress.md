@@ -7,6 +7,13 @@
 - Scaffolded PWF baseline from issue #673 with the drafted phases
 - Next: parked 2026-12-25; paste the block under ### Resume into a fresh session
 
+## Phase 1, 2026-12-25
+
+- Resumed at e1ba81b6: `origin/main` had not moved, no open decisions, no answers owed. Re-list at the go: 25 open against 25 frozen, none closed or new; PR #672 still open, crate's and fwapg's waits still open.
+- Wrote the pass into `planning/backlog.md`; filed the umbrella, #674 (move 51); edited the bodies of #502, #510 and #540.
+- Checks: coverage 25/25 placed; tick clean for moves 15, 17, 25 and 51; `lanes` prints only the ordered 17 and 51 clash on `CLAUDE.md`; scan clean on the file and the four bodies.
+- Next: `/code-check branch`, archive, PR
+
 ### Resume
 
 ```
