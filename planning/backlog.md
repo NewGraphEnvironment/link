@@ -283,6 +283,22 @@ parked on its branch; the research check (2 files flagged: `access_columns.md` o
 2026-05-11 parity record on sections, a historical file move 24 left as it is) · the pass's own issue, #662 · one
 umbrella filed, for move 50
 
+**Verified:** 2026-12-25 against 25 open issues · **Produced by:** a read of the three open issues the file did
+not place (#668, #669, #671) and their comments (none carried any); each premise against `origin/main` (e1ba81b6,
+link 0.115.2): `.github/workflows/sync-bcfishpass-csvs.yml` sets no `timeout-minutes`, and its last ten runs took 2.4
+to 4.8 minutes, so #668 is open; `default`'s presence table leaves coho unmarked in NAZR, in the copy and the overlay,
+and the tracker holds no coho row for it, so #669 is open; PR #672, open at that read, merged on 2026-12-25 as link 0.115.3 before this pass did
+and closed #671, so no move plans it; open work in the other repositories on these subjects
+(`repo:NewGraphEnvironment/knowledge is:open coho`): the pull request that writes the owner's upper Fraser coho rule
+(decided 2026-12-24) into that repository's research, and a pick report that waits on #669's release; #540 waits on nothing outside this file since
+2026-12-24, when its target groups were chosen (MORR, BULK, PINE and SETN); the outside waits
+re-read: crate's snapshot contract (move 15) and fwapg's decision on the default downstream walk (#366) are still open,
+and fresh's half of #203 is done (v0.64.0, 2026-12-24: the segment number stays per watershed group, and rows are
+matched on the parent line and both measures where both tables carry them), past link's pin of v0.62.0, the latest being v0.64.1, which no open
+issue here asks for; every move in move 17's `waits on` was ticked before this pass; no open move is claimed; the
+research check (1 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it is) ·
+the pass's own issue, #673 · one umbrella filed, for move 51
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -320,7 +336,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/594 | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39, 40, 45 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39, 40, 45, 51 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
@@ -351,11 +367,12 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 48 | #656 | 63: a roll-up table beside the tiles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/666 | T | — | opus |
 | - [x] 49 | #657 | 64: fresh's exports in place of the three internals (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/667 | U | — | sonnet |
 | - [x] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/670 | V | — | sonnet |
+| - [ ] 51 | #674 | 67, 68: coho in the Nazko, and a timeout on the weekly CSV sync (2 issues) | open: start here, before move 17's builds | C | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, a few target groups drawn on the parent gradient (the two issues it waited on, #480 and #531, are closed, so it is free once knowledge names the groups), #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (groups chosen 2026-12-24; it waits on nothing outside this file, and is built after move 51, since its full and minimal builds need one `acc` token and move 51 changes it), #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -433,6 +450,8 @@ built and knowledge#120 reads it.
 | 64 | #657 | fresh's exports in place of the three internals: #654 | 1 | — | likely | one pin bump and three call sites; fresh keeps the internals until link has moved |
 | 65 | #664 | the built package out of the repository: #660 | 1 | — | likely | one file and one ignore line, too small for a move of its own |
 | 66 | #664 | `research/access_columns.md` re-read against the code: #658 | 1 | — | likely | the same stale statements in a research file, `RUNBOOK.md` and `CLAUDE.md`; no code moves, so it and batch 65 share one plan and one pull request |
+| 67 | #674 | coho in the Nazko: #669 | 1 | — | likely | one presence cell and one `acc` row, by a rule the owner decided on 2026-12-24; before move 17's provincial builds, so they carry it and `default`'s groups are re-modelled once |
+| 68 | #674 | a timeout on the weekly CSV sync: #668 | 1 | — | likely | one line in one workflow, too small for a move of its own |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -761,6 +780,7 @@ whether the public read is ready or #334 stays open on it. One full publish meas
 published snapshot back into its table and refuse a content md5 that differs from its key, record it as
 `recorded_by = 'export'`, and load observations and modelled crossings by version id). Its decisions are in
 its body. Waits on crate#66 (open) and on batch 21, which settles the layout the loader writes into.
+Members: #491.
 
 ### 24. Rainbow trout back in `default`, and the presence review's last rows
 
@@ -792,8 +812,10 @@ each bundle first, and every host's primitives are re-snapshotted. Gate: the ope
 decisions stated per run; whether move 11's `acc` row goes in first. It waits on moves 31 and 34 (the fresh pin the
 builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 37 and 38, so the runs wait on them through it. Move 45 (the kokanee spawning step, which stopped 13 groups of the 2026-12-16 run) lands before it too.
 PR #663 (#661, the dams numbered by `cabd_id`) merges before it too: without it a run on more than one host can stop at the host pre-flight, and #510's `snapshot_bcfp.sh --force` on each host comes after its release, since the dams' digest changes once at the first load with it.
-knowledge waits on it: knowledge#220
-lists this build as member 2 of its publish umbrella.
+Move 51 (coho in the Nazko, #669, which moves the `acc` token of `default` and the bundles that extend it) lands before it too, so the builds carry it and are not owed again.
+knowledge waits on it: its publish umbrella,
+knowledge#301, which took in knowledge#220 on 2026-11-29.
+Members: #490, #510.
 
 ### 26. fresh's internals pinned by argument, at fresh 0.56.0
 
@@ -897,6 +919,7 @@ check flags 22 files: grown (`words` or `sections`) and undated as those issues 
 #83 (species-dependent dam handling). Move 11 split them out: one issue replacing both is drafted in #479's
 archived plan, to be filed once the owner has read it. Gate: that read; a deliberate departure from
 bcfishpass. It waits on move 40, which also edits `R/lnk_barriers_unify.R` (#612's pass).
+Members: #201, #83.
 
 ### 35. The vocabulary fill without the Imports floors
 
@@ -1498,10 +1521,54 @@ BULL and TURN blocked is read again at 2; (d) kokanee's presence, given as CARP,
 Done when: (a) to (d) are each corrected in every one of the three files that states or rests on it, and the research check reads the file `OK`.
 Members: #658.
 
+### 67. Coho in the Nazko
+
+- [ ] Carried by move 51, #674
+
+**Touches:** `inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv`, `inst/extdata/configs/default/wsg_species_presence_review.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/vocabulary.csv`, `inst/extdata/configs/default_mad/README.md`, `inst/extdata/configs/default_minimal_mad/README.md`, `inst/extdata/configs/default_tuned_xing/README.md`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_log.R`, `tests/testthat/test-lnk_csv_sync.R`, `research/species_presence.md`, `research/habitat_thresholds.md`, `CLAUDE.md`, a new `data-raw/logs/presence_check_669/`
+
+#669 (mark coho present in NAZR in `default`'s presence table, the one cell the owner's upper Fraser coho rule of
+2026-12-24 changes: a group comes in on surveys in two or more years, or on one survey confirmed by a photo, a genetic
+or an eDNA sample, and a group already in stays; the Nazko has DFO records of 1999 and 2001, weak ones, which the owner
+accepted knowing it). The change is an overlay row with its reason and a tracker row: the
+presence check reads the Province's observations and link's own, so it will flag the cell `present_unsupported`, and the
+row takes that flag, decision `add`, issue `#669`, and a story that opens with the owner's decision. DFO's
+counts do not go into `observations_link.csv`: the issue finds the overlay row enough, and a row there would feed the
+breaks and the lifts and needs a stream and a measure the counts do not give. The cell is in the `acc` spec, so all
+seven bundles of the `default` family take a new `acc` row (`introduced` and the old row's `retired` both `next`), the
+overlay's checksum in `config.yaml` is written by hand, `config_hash` moves for the family, and the presence digest in
+`test-lnk_csv_sync.R` is pinned again with the one cell named. `research/species_presence.md` states the rule for upper
+Fraser coho and the new overlay counts, inside the research check's 3,000 words (2,840 now), and no longer that every flagged cell is
+`keep`; `research/habitat_thresholds.md` names the token too, swapped in place, since it holds 2,997 words. The overlay reason and the
+research file cite the knowledge repository's `research/coho_upper_fraser.md` at a commit on its default branch, once
+its open pull request has merged; until then, at the commit #669 gives. Gate: none, the owner has decided the cell and
+the rule. Done when: NAZR `co` reads `t` in the loaded table of `default` and `default_tuned`, and no other species cell
+moves; a run of `data-raw/wsg_species_presence_check.R` with `--seed-tracker`,
+`--out=data-raw/logs/presence_check_669` and
+`--evidence=data-raw/logs/presence_check_402/evidence` (without `--out` it overwrites the dated record in
+`presence_check_402/`) flags NAZR `co` `present_unsupported` and leaves its decided row
+unchanged (a row it adds for another cell, on newer records, is reported and not decided here); the vocabulary resolves
+for the seven bundles of the `default` family at the new `acc` token (the test has no line for `default_parent`, so it
+gains one) and for `bcfishpass` unchanged; and the research check reads both research files `OK`. After the release, the
+merging session gives its version on the knowledge issue that waits on it (named in #669). The check needs fresh at
+link's `DESCRIPTION` pin and a local fwapg holding `fresh_default`, so the host has both before the build starts.
+Members: #669.
+
+### 68. A timeout on the weekly CSV sync
+
+- [ ] Carried by move 51, #674
+
+**Touches:** `.github/workflows/sync-bcfishpass-csvs.yml`
+
+#668 (the weekly override-CSV sync sets no `timeout-minutes`, so a stuck run holds a runner for GitHub's default six
+hours). Add `timeout-minutes: 20` to its one job; its last ten runs took 2.4 to 4.8 minutes. Gate: none. Done when: the
+job carries the line. After the merge, the merging session starts a run by hand from the default branch and it ends
+inside 20 minutes; a red exit for shape or review drift is the sync's own result, not this change's.
+Members: #668.
+
 ## Singles
 
-- #661: `cabd_load()` numbers the dams as they arrive, so one set of dams can hash two ways; PR #663 fixes it and closes it on merge.
-- #203: a globally unique `id_segment` re-models every persist schema and changes the export key; fresh's half is its open move giving `id_segment` its identity at assignment (its two earlier issues closed).
+- #203: a globally unique `id_segment` re-models every persist schema and changes the export key. fresh's half is done (v0.64.0, 2026-12-24): it keeps the number per watershed group and matches rows on the parent line and both measures where both tables carry them, so what is left is link's own choice, best read again when link's fresh pin reaches v0.64.0.
 - #366: the downstream checks reviewed against fwapg's walk measurement; waits on fwapg#36.
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
 - #332: a desktop GeoPackage of the export; after move 5, with its QGIS consumer.
@@ -1509,6 +1576,8 @@ Members: #658.
 
 ## Closed and transferred
 
+- #671: closed 2026-12-25 by PR #672 (0.115.3), after this pass's report: `verify_extra.sql` judges each input table on its recorded version or md5, falls back to the row-count estimate only where it has neither, and names the one that fails.
+- #661: closed 2026-12-24 by PR #663 (0.114.2): `cabd.dams` is numbered by `cabd_id`, so one set of dams gives one digest.
 - #637: closed 2026-12-18 by PR #642 (0.112.3), move 43's merge, after this pass's report and before its go.
 - #626: closed 2026-12-18 by PR #642 (0.112.3), batch 57: `lnk_presence(groups =)` ignores the case of species codes.
 - #593: closed 2026-12-14 by PR #618 (0.110.0), on the publish track: the change tiles of `default` against `default_tuned` on BULK and MORR, after this pass's report and before its go.
