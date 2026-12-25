@@ -343,7 +343,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | done: https://github.com/NewGraphEnvironment/link/pull/544 | E | — | opus |
 | - [x] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/558 | E | 22, 24, 26 | fable then opus |
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
-| - [ ] 25 | #537 | 34: dams and barrier ingredients (2 issues) | **waiting** on the owner reading the dam-and-access issue drafted in #479's archived plan, and filing it | G | 40 | fable |
+| - [ ] 25 | #537 | 34: dams and barrier ingredients (1 issue) | **waiting** until the habitat review map is out (its target-group build is #540), since this move changes the `barriers` table every build reads | G | 40 | fable |
 | - [x] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/560 | H | — | sonnet |
 | - [x] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/562 | C | — | opus |
 | - [x] 30 | #565 | 39: two research files back under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/568 | C | 27 | sonnet |
@@ -417,7 +417,7 @@ built and knowledge#120 reads it.
 | 31 | #534 | six presence cells: #515 (#516 left 2026-11-29) | 1 | each of the six cells from the literature | — | one presence overlay and one `acc` row |
 | 32 | #535 | which crossing and lift rules `default` adopts: #341, #520 | 2 | the values and their sources; adopt or reject the second BT rule | — | one `acc` row, one write-up in `research/barrier_rules.md` |
 | 33 | #536 | the research files: #508, #509 | 2 | none | — | one pass over `research/` |
-| 34 | #537 | dams and barrier ingredients: #201, #83 | 2 | the owner's read of #479's draft | — | one issue replaces both before any code |
+| 34 | #537 | dams and barrier ingredients: #678 | 1 | the questions #678 lists | — | #678 replaced #201 and #83 (filed 2026-12-25) |
 | 35 | #550 | the vocabulary fill without the Imports floors: #545 | 1 | — | likely | it runs at every token release; move 23's may be the next, and waits on it |
 | 36 | #551 | closure runs model the groups the line rule reads: #546 | 1 | #546's option; the variants base's order | — | one small closure run into an empty schema proves it |
 | 37 | #552 | a link-owned table of fish observations: #542 | 1 | its shape and columns; what it feeds; how a source is cited; the first row's date and place | — | one new bundle file and its reader, before any row is added |
@@ -916,10 +916,10 @@ check flags 22 files: grown (`words` or `sections`) and undated as those issues 
 **Touches:** `R/lnk_barriers_unify.R`
 
 #201 (carry barrier ingredients and classify access late, per species, with an evidence-based dam override),
-#83 (species-dependent dam handling). Move 11 split them out: one issue replacing both is drafted in #479's
-archived plan, to be filed once the owner has read it. Gate: that read; a deliberate departure from
-bcfishpass. It waits on move 40, which also edits `R/lnk_barriers_unify.R` (#612's pass).
-Members: #201, #83.
+#83 (species-dependent dam handling). Move 11 split them out: #678, from the draft in
+#479's archived plan, replaced both. Gate: the questions #678 lists; a deliberate departure from bcfishpass.
+It waits until the habitat review map is out; move 40, which edited `R/lnk_barriers_unify.R` too, is done.
+Members: #678, filed 2026-12-25 from that draft; #201 and #83 are closed as replaced by it.
 
 ### 35. The vocabulary fill without the Imports floors
 
