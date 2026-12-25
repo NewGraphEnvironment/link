@@ -46,9 +46,9 @@ The Plan review (`review-plan.md`) changed this phase: how R is run, the tracker
 
 ## Phase 2: A timeout on the weekly CSV sync (batch 68, #668)
 
-- [ ] Before building: the backlog's members re-check for batch 68, as /planning-init step 4 gives it
-- [ ] `.github/workflows/sync-bcfishpass-csvs.yml`: `timeout-minutes: 20` on its one job, `sync`
-- [ ] The file still parses as YAML and `jobs.sync.timeout-minutes` reads 20
+- [x] Before building: the backlog's members re-check for batch 68, as /planning-init step 4 gives it
+- [x] `.github/workflows/sync-bcfishpass-csvs.yml`: `timeout-minutes: 20` on its one job, `sync`
+- [x] The file still parses as YAML and `jobs.sync.timeout-minutes` reads 20
 
 ## Owed at the end (reported, done after merge)
 
