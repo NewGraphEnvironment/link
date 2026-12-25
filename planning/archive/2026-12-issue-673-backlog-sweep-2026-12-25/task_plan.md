@@ -106,13 +106,13 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - [x] Also in step 7, edit three issue bodies. #502: "Waiting on the operator's word for the runs. Every move named below had merged by 2026-12-22, and" becomes "Waiting on the operator's word for the runs, and on move 51. Every other move named below had merged by 2026-12-22, and"; "so each merges before this move's gate or after its runs." becomes "so each merges before this move's gate or after its runs (both merged on 2026-12-24)."; and its batch 25 paragraph gains at its end "The 2026-12-25 pass (#673) adds move 51 (coho in the Nazko, #669, which moves the `acc` token of `default` and the bundles that extend it), so the builds carry it." #510: its first box reads "(0.62.0 since 2026-12-24, #654)" in place of "(0.61.3 on 2026-12-22, and #654 moves it again)". #540: "it waits on nothing." becomes "it waits on nothing outside link, and is built after move 51 of `planning/backlog.md` (#669), which changes the `acc` token its full and minimal builds must share."
 - [x] Step 8 on this branch, never the default branch
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #673` outside any code span
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #673` outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes; the tick check and coverage check stand in)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Proof: step 5's coverage check reads every frozen issue placed; step 7's tick check ticks every open move on a copy; `lanes` prints the ordered `CLAUDE.md` clash of moves 17 and 51 and nothing else; step 6's scan reads clean. Coverage, ticks and lanes were run on the draft in this session with a stand-in umbrella number, and read so.
