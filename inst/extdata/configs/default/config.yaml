@@ -316,8 +316,8 @@ provenance:
     shape_checksum: sha256:161bef58151083d80bd226022a46aed5a35a5acd1526dfc3deac42cb6ae952fc
   overrides/wsg_species_presence_overlay.csv:
     source: link (hand-authored; link#431). Link's cells on the presence copy, one row each with its reason; #402's decisions land here
-    synced: '2026-12-13'
-    checksum: sha256:7df0c6a39c41dcbb77e28c9f9447b354f699b96e0799699b8efb2778e759a5f1
+    synced: '2026-12-25'
+    checksum: sha256:67e150821581672d987719bdd40211adec0fa81be65859cdfffc22eaadd537c5
     shape_checksum: sha256:eb72f24aa4e2850578d9ce3feadf0125eb8bd1c95a16215705e8c57dc8aee324
   overrides/user_modelled_crossing_fixes.csv:
     source: https://github.com/smnorris/bcfishpass

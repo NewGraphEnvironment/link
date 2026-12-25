@@ -267,31 +267,36 @@ test_that("the vocabulary only grows against the default branch", {
 test_that("each shipped config resolves to its tokens", {
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default")),
-    c(cut = "cut-full-top-5", acc = "acc-v10", grad = "grad-seg",
+    c(cut = "cut-full-top-5", acc = "acc-v11", grad = "grad-seg",
       flow = "q-fwapg"))
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default_tuned")),
-    c(cut = "cut-full-top-5", acc = "acc-v10", grad = "grad-seg",
+    c(cut = "cut-full-top-5", acc = "acc-v11", grad = "grad-seg",
       flow = "q-wet-fill"))
   # A barrier rule reaches no token, so the scenario shares default_tuned's (#630).
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default_tuned_xing")),
-    c(cut = "cut-full-top-5", acc = "acc-v10", grad = "grad-seg",
+    c(cut = "cut-full-top-5", acc = "acc-v11", grad = "grad-seg",
       flow = "q-wet-fill"))
   # default_mad shares default_tuned's four tokens (its README says so).
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default_mad")),
-    c(cut = "cut-full-top-5", acc = "acc-v10", grad = "grad-seg",
+    c(cut = "cut-full-top-5", acc = "acc-v11", grad = "grad-seg",
       flow = "q-wet-fill"))
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default_minimal")),
-    c(cut = "cut-min-2", acc = "acc-v10", grad = "grad-seg",
+    c(cut = "cut-min-2", acc = "acc-v11", grad = "grad-seg",
       flow = "q-fwapg"))
   # default_minimal_mad shares default_minimal's cut and default_tuned's flow.
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default_minimal_mad")),
-    c(cut = "cut-min-2", acc = "acc-v10", grad = "grad-seg",
+    c(cut = "cut-min-2", acc = "acc-v11", grad = "grad-seg",
       flow = "q-wet-fill"))
+  # default_parent shares default's cut, access and flow; it reads the
+  # minimal parent's gradient.
+  expect_identical(lnk_vocabulary_resolve(lnk_config("default_parent")),
+                   c(cut = "cut-full-top-5", acc = "acc-v11",
+                     grad = "grad-parent-2", flow = "q-fwapg"))
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("bcfishpass")),
     c(cut = "cut-full-ssf-all-4", acc = "acc-bcfp-6", grad = "grad-seg",
