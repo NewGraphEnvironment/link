@@ -22,3 +22,10 @@
   near-river population read from each rule's own terms, an interrupted `run.sh` stops its driver (tested on a stub)
 - Code-check round 3: 2 findings, neither inside an earlier fix; 22 restated facts listed against their source, the two
   the only failures. Fixed: the driver runs under `run.sh`'s own bash; the README's vocabulary call. Code frozen here
+
+## Phases 2 and 3, 2026-12-25
+
+- Build worktree at `ec033c70`; schemas created; pre-flight passes. `run.sh` steps minimal to parent launched 19:27 UTC as
+  one chain that stops at the first failure
+- `publish.sh` and `check_export.R` written for Phase 5 (an export's dependency map always covers the province, so four
+  groups do not shrink what `default`'s readers use)

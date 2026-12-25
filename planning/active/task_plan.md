@@ -65,9 +65,9 @@ Mechanism, decided here:
 - [x] fresh v0.62.0 installed from its tag into a scratch library for this move; the shared library is not changed
 - [x] Primitives reloaded (`snapshot_bcfp.sh --with-bcfp-views --force`), after checking no other session is reading
       the database. This replaces the local observation, crossing and dam tables
-- [ ] The reload's row in `data-raw/logs/bcfp_baselines.csv` landed and is committed, then a detached build worktree at
+- [x] The reload's row in `data-raw/logs/bcfp_baselines.csv` landed and is committed, then a detached build worktree at
       that commit: every run, seed, export and publish goes from it, so docs can go on in the branch checkout
-- [ ] The three new persist schemas created; `--preflight-only` passes for each run it can judge
+- [x] The three new persist schemas created; `--preflight-only` passes for each run it can judge
 
 ## Phase 3: Builds, one at a time
 
