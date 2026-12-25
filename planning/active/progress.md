@@ -17,3 +17,6 @@
   pre-flight, commit the `bcfp_baselines.csv` row, build worktree) and Phase 3 with `run.sh`, one step at a time:
   init, minimal, keep, tuned, parents, seed, parent
 - Frozen from the end of the review to the publish: `R/`, `inst/`, `DESCRIPTION`
+- Reload finished (exit 0); vintage pre-flight passes; ledger row committed (`d92d4d7b`). Live tests pass (findings)
+- Code-check round 2: 3 findings, all in `run.sh` and `proof.R`, none in the package; fixed: kept tables indexed, BT's
+  near-river population read from each rule's own terms, an interrupted `run.sh` stops its driver (tested on a stub)

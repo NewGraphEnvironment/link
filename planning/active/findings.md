@@ -65,9 +65,10 @@ Relates to #463, #480, #490, #531, #332.
 - **The driver's pre-flight needs fresh's recorded sha,** so fresh goes in with pak from its tag; `R CMD INSTALL` from a
   checkout records none.
 - **Tests:** the 55 test files that use no database take about 4 min on six workers (3,698 pass, 0 fail). The live files
-  run one at a time after the reload. Lints on the changed files: none new against `origin/main`.
+  ran after it on three workers, files sharing a schema on one (12 min): 4,899 pass, 5 skip, one stale test, below. Lints on the changed files: none new against `origin/main`.
 
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| Live test "guard fails loud and names the dams" failed after the 2026-12-25 reload | CABD renamed Site C to The John Horgan Dam (`957546a9-…`, still a barrier, code 1); the test matches the id now. No package code keys on the name |

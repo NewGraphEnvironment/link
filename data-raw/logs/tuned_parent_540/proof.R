@@ -154,7 +154,7 @@ invisible(dbExecute(conn, "DROP TABLE IF EXISTS pg_temp.k_c, pg_temp.k_p, pg_tem
 for (x in list(c("k_c", S_CONTROL), c("k_p", S_PARENT), c("k_f", S_FULL))) {
   dbExecute(conn, sprintf(
     "CREATE TEMP TABLE %s AS SELECT watershed_group_code AS wsg, id_segment, %s, gradient,
-            length_metre, edge_type, channel_width, geom
+            length_metre, edge_type, waterbody_key, channel_width, geom
        FROM %s.streams WHERE watershed_group_code IN (%s)", x[1], key, x[2], in_wsgs))
   dbExecute(conn, sprintf("CREATE INDEX ON pg_temp.%s (wsg, blue_line_key, dm)", x[1]))
   dbExecute(conn, sprintf("ANALYZE pg_temp.%s", x[1]))
@@ -182,7 +182,7 @@ dbExecute(conn, "DROP TABLE IF EXISTS pg_temp.s")
 dbExecute(conn, sprintf(
   "CREATE TEMP TABLE s AS
    SELECT c.wsg, c.id_segment AS id_c, p.id_segment AS id_p, f.id_segment AS id_f,
-          c.blue_line_key, c.dm, c.length_metre, c.edge_type, c.channel_width, c.geom,
+          c.blue_line_key, c.dm, c.length_metre, c.edge_type, c.waterbody_key, c.channel_width, c.geom,
           c.gradient AS g_control, p.gradient AS g_parent, f.gradient AS g_full,
           pr.gradient_minimal AS g_minimal, pr.id_segment_minimal AS id_m
      FROM pg_temp.k_c c
@@ -307,11 +307,20 @@ pairs <- do.call(rbind, lapply(c("spawn", "rear"), function(st) {
 stop_on(nrow(pairs) == 0L || any(pairs$measure != "discharge"), "near_river: a pair is not measured by discharge")
 near <- do.call(rbind, lapply(seq_len(nrow(pairs)), function(i) {
   p <- pairs[i, ]
-  # The lines the pair is read on: the rules of the stage that carry an edge
-  # list and are not stamped near_river: false.
+  # The lines the pair is read on: the stage's rules that carry an edge list and
+  # are not stamped near_river: false, each with its own in_waterbody term.
   rs <- Filter(function(r) !is.null(r$edge_types_explicit) && !isFALSE(r$near_river) && !isFALSE(r$thresholds),
                rules[[p$species]][[p$stage]])
-  edges <- sort(unique(unlist(lapply(rs, `[[`, "edge_types_explicit"))))
+  plain <- Filter(function(r) is.null(r$waterbody_type), rs)
+  open_edges <- unlist(lapply(Filter(function(r) is.null(r$in_waterbody), plain), `[[`, "edge_types_explicit"))
+  # A polygon rule adds no line where a plain rule already reads its edge types
+  # everywhere; one that would add lines has no term here, so refuse it.
+  extra <- setdiff(unlist(lapply(setdiff(rs, plain), `[[`, "edge_types_explicit")), open_edges)
+  if (!length(plain) || length(extra)) stop("near_river: ", p$species, " ", p$stage, "'s rules are not read here", call. = FALSE)
+  lines <- paste(vapply(plain, function(r) {
+    wb <- if (is.null(r$in_waterbody)) "" else if (isTRUE(r$in_waterbody)) " AND s.waterbody_key IS NOT NULL" else " AND s.waterbody_key IS NULL"
+    sprintf("(s.edge_type IN (%s)%s)", paste(r$edge_types_explicit, collapse = ", "), wb)
+  }, ""), collapse = " OR ")
   do.call(rbind, lapply(wsgs, function(w) {
     kept <- sprintf("%s.%s", S_KEPT, tolower(w))
     walk <- sprintf("%s.near_%s_%s_%s", S_KEPT, tolower(w), tolower(p$species), p$stage)
@@ -333,7 +342,7 @@ near <- do.call(rbind, lapply(seq_len(nrow(pairs)), function(i) {
            LEFT JOIN %1$s.streams_habitat_%7$s h ON h.id_segment = s.id_p AND h.watershed_group_code = s.wsg
            LEFT JOIN own ON own.id_segment = s.id_p
            LEFT JOIN %8$s par ON par.id_segment = s.id_m
-          WHERE s.wsg = %2$s AND a.access_%7$s >= 1 AND s.edge_type IN (%9$s)
+          WHERE s.wsg = %2$s AND a.access_%7$s >= 1 AND (%9$s)
             AND (m.mad_m3s IS NULL OR m.mad_m3s < %10$s) AND s.g_parent <= %11$s)
        SELECT count(*) AS n, coalesce(sum(len), 0) / 1000 AS km_read,
               coalesce(sum(len) FILTER (WHERE own_near), 0) / 1000 AS km_own_near,
@@ -343,7 +352,7 @@ near <- do.call(rbind, lapply(seq_len(nrow(pairs)), function(i) {
               coalesce(sum(len) FILTER (WHERE own_near AND NOT par_near), 0) / 1000 AS km_dropped
          FROM x",
       S_PARENT, lit(w), format(p$q_min), format(p$d_max), flag, kept, tolower(p$species), walk,
-      paste(edges, collapse = ", "), format(p$mad_min), format(p$g_max))
+      lines, format(p$mad_min), format(p$g_max))
     cbind(data.frame(wsg = w, species = p$species, stage = p$stage, q_min = p$q_min, d_max = p$d_max), round(as.data.frame(lapply(d, as.numeric)), 3))
   }))
 }))

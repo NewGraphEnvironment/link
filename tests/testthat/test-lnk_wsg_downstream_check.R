@@ -121,7 +121,9 @@ test_that("guard fails loud and names the dams when they are unpersisted", {
   loaded <- lnk_load_overrides(cfg)
   cfg$pipeline$schema <- "fresh_guard_test_absent"   # nothing persisted here
 
-  expect_error(lnk_wsg_downstream_check(conn, "PARS", cfg, loaded), "Site C")
+  # Site C, by its CABD id: CABD renamed it The John Horgan Dam in 2026-12.
+  expect_error(lnk_wsg_downstream_check(conn, "PARS", cfg, loaded),
+               "957546a9-e6c7-46bf-947a-b17d8a818d71")
   expect_error(lnk_wsg_downstream_check(conn, "PARS", cfg, loaded),
                "W.A.C. Bennett")
   # Names the WSGs to model first, not just "closure not persisted".

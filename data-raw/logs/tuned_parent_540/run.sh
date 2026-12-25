@@ -57,6 +57,9 @@ step_keep() {
   for w in ${FOUR//,/ }; do
     l=$(printf '%s' "$w" | tr '[:upper:]' '[:lower:]')
     q "DROP TABLE IF EXISTS zz540_minimal.$l; CREATE TABLE zz540_minimal.$l AS SELECT * FROM working_$l.streams" > /dev/null
+    # CREATE TABLE AS copies no index, and frs_near_river() looks each segment up
+    # by line and measure once per origin and main stem: hours per walk without one.
+    q "CREATE INDEX ON zz540_minimal.$l (blue_line_key, downstream_route_measure); CREATE INDEX ON zz540_minimal.$l (id_segment); ANALYZE zz540_minimal.$l" > /dev/null
     n=$(q "SELECT count(*) FROM zz540_minimal.$l")
     m=$(q "SELECT count(*) FROM fresh_default_minimal_mad.streams p JOIN zz540_minimal.$l k USING (id_segment, blue_line_key, downstream_route_measure) WHERE p.watershed_group_code = '$w'")
     echo "$w kept $n segments, $m of them the persisted build's"
@@ -80,11 +83,30 @@ step_parent() { drive --config=default_tuned_parent --schema=fresh_default_tuned
 for s in "$@"; do
   case "$s" in init|minimal|keep|tuned|parents|seed|parent) ;; *) echo "unknown step: $s" >&2; exit 2 ;; esac
 done
+# Stopping run.sh stops the build: the step runs in the background, where Ctrl-C
+# does not reach it, so its whole tree is held, ended and released. Held first,
+# or a loop whose current group is killed would start the next one.
+tree() { local c; echo "$1"; for c in $(pgrep -P "$1"); do tree "$c"; done; }
+CHILD=""
+halt() {
+  trap - INT TERM
+  if [ -n "$CHILD" ] && kill -0 "$CHILD" 2>/dev/null; then
+    local pids; pids=$(tree "$CHILD")
+    # shellcheck disable=SC2086
+    { kill -STOP $pids; pids=$(tree "$CHILD"); kill -TERM $pids; kill -CONT $pids; } 2>/dev/null || true
+    wait "$CHILD" 2>/dev/null || true
+  fi
+  echo "[540] STOPPED; a statement already sent may still run in the database: check pg_stat_activity before starting again"
+  exit 130
+}
+trap halt INT TERM
 for s in "$@"; do
   t0=$(date +%s); a=$(date -u +%FT%TZ); rc=0
   echo "[540] $a $s starts at $SHA"
   # In a child shell with errexit on: a function called on the left of || runs with it off.
-  ( set -e; "step_$s" ) > "$LNK540_OUT/$s.log" 2>&1 & wait $! || rc=$?
+  ( set -e; "step_$s" ) > "$LNK540_OUT/$s.log" 2>&1 & CHILD=$!
+  wait "$CHILD" || rc=$?
+  CHILD=""
   printf '%s\t%s\t%s\t%s\t%s\n' "$s" "$a" "$(date -u +%FT%TZ)" "$(( ($(date +%s) - t0 + 30) / 60 ))" "$rc" >> "$LNK540_OUT/steps.tsv"
   echo "[540] $(date -u +%FT%TZ) $s exit=$rc"
   [ "$rc" -eq 0 ] || { tail -25 "$LNK540_OUT/$s.log"; echo "[540] FAILED at $s"; exit 1; }
