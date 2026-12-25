@@ -12,7 +12,9 @@
 - Resumed at e1ba81b6: `origin/main` had not moved, no open decisions, no answers owed. Re-list at the go: 25 open against 25 frozen, none closed or new; PR #672 still open, crate's and fwapg's waits still open.
 - Wrote the pass into `planning/backlog.md`; filed the umbrella, #674 (move 51); edited the bodies of #502, #510 and #540.
 - Checks: coverage 25/25 placed; tick clean for moves 15, 17, 25 and 51; `lanes` prints only the ordered 17 and 51 clash on `CLAUDE.md`; scan clean on the file and the four bodies.
-- Next: `/code-check branch`, archive, PR
+- Review round 1: one finding, fixed (the presence check's `--out`). Round 2: clean.
+- PR #672 merged on 2026-12-25 (0.115.3) and closed #671 while round 2 ran: merged `origin/main`, and moved #671 from `## Singles` to `## Closed and transferred`, as the plan's step 5 says. The report and the append above are as drafted, before that.
+- Next: round 3, archive, PR
 
 ### Resume
 

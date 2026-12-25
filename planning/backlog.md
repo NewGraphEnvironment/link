@@ -287,8 +287,8 @@ umbrella filed, for move 50
 not place (#668, #669, #671) and their comments (none carried any); each premise against `origin/main` (e1ba81b6,
 link 0.115.2): `.github/workflows/sync-bcfishpass-csvs.yml` sets no `timeout-minutes`, and its last ten runs took 2.4
 to 4.8 minutes, so #668 is open; `default`'s presence table leaves coho unmarked in NAZR, in the copy and the overlay,
-and the tracker holds no coho row for it, so #669 is open; PR #672, open with its checks green, fixes #671 and closes
-it on merge, so no move plans it again; open work in the other repositories on these subjects
+and the tracker holds no coho row for it, so #669 is open; PR #672, open at that read, merged on 2026-12-25 as link 0.115.3 before this pass did
+and closed #671, so no move plans it; open work in the other repositories on these subjects
 (`repo:NewGraphEnvironment/knowledge is:open coho`): the pull request that writes the owner's upper Fraser coho rule
 (decided 2026-12-24) into that repository's research, and a pick report that waits on #669's release; #540 waits on nothing outside this file since
 2026-12-24, when its target groups were chosen (MORR, BULK, PINE and SETN); the outside waits
@@ -1568,7 +1568,6 @@ Members: #668.
 
 ## Singles
 
-- #671: `verify_extra.sql` refuses a run on an estimated row count and names no table; PR #672 fixes it and closes it on merge.
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key. fresh's half is done (v0.64.0, 2026-12-24): it keeps the number per watershed group and matches rows on the parent line and both measures where both tables carry them, so what is left is link's own choice, best read again when link's fresh pin reaches v0.64.0.
 - #366: the downstream checks reviewed against fwapg's walk measurement; waits on fwapg#36.
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
@@ -1577,6 +1576,7 @@ Members: #668.
 
 ## Closed and transferred
 
+- #671: closed 2026-12-25 by PR #672 (0.115.3), after this pass's report: `verify_extra.sql` judges each input table on its recorded version or md5, falls back to the row-count estimate only where it has neither, and names the one that fails.
 - #661: closed 2026-12-24 by PR #663 (0.114.2): `cabd.dams` is numbered by `cabd_id`, so one set of dams gives one digest.
 - #637: closed 2026-12-18 by PR #642 (0.112.3), move 43's merge, after this pass's report and before its go.
 - #626: closed 2026-12-18 by PR #642 (0.112.3), batch 57: `lnk_presence(groups =)` ignores the case of species codes.
