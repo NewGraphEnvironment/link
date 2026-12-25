@@ -31,7 +31,7 @@ The Plan review (`review-plan.md`) changed this phase: how R is run, the tracker
 - [x] `devtools::test()` passes and lint shows nothing new in the files touched
 - [x] Commit the edits above together, as named files (`/code-check` runs once over the whole branch before the pull request, its fixes as follow-up commits): a commit holding only part of them is a config that resolves to no token, and the check run needs a clean tree. Do not amend or rebase that commit afterwards, because the run's `stamp.txt` records its sha
 - [x] From that committed tree: `data-raw/wsg_species_presence_check.R --seed-tracker --out=data-raw/logs/presence_check_669 --evidence=data-raw/logs/presence_check_402/evidence` (without `--out` it overwrites the dated record). Expected, as tried in memory on 2026-12-25:
-  - `stamp.txt` reads `tracker: 0 added, 0 pending refreshed, 261 no longer flagged`; the long console list is normal, since it names every row the reviews have carried out
+  - `stamp.txt` reads `tracker: 0 added, 0 pending refreshed, 261 no longer flagged`; the long console list is normal: it names the decided rows no longer flagged (248 `add`, 12 `remove`, and `MESI` `SK`, `keep`, its record since excluded)
   - `git diff --exit-code` on the whole tracker passes
   - `disagreements.csv` flags 96 cells (84 `absent_recorded`, 12 `present_unsupported`): the set in `presence_check_516/after/` plus NAZR `co`
   - report only differences from these; a `pending` row added from newer records is kept and named in the PR, not decided. Commit the outputs with a short `README.md`
