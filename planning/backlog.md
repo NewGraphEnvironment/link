@@ -1543,8 +1543,10 @@ Fraser coho and the new overlay counts, inside the research check's 3,000 words 
 research file cite the knowledge repository's `research/coho_upper_fraser.md` at a commit on its default branch, once
 its open pull request has merged; until then, at the commit #669 gives. Gate: none, the owner has decided the cell and
 the rule. Done when: NAZR `co` reads `t` in the loaded table of `default` and `default_tuned`, and no other species cell
-moves; a run of `data-raw/wsg_species_presence_check.R` with `--seed-tracker` and
-`--evidence=data-raw/logs/presence_check_402/evidence` flags NAZR `co` `present_unsupported` and leaves its decided row
+moves; a run of `data-raw/wsg_species_presence_check.R` with `--seed-tracker`,
+`--out=data-raw/logs/presence_check_669` and
+`--evidence=data-raw/logs/presence_check_402/evidence` (without `--out` it overwrites the dated record in
+`presence_check_402/`) flags NAZR `co` `present_unsupported` and leaves its decided row
 unchanged (a row it adds for another cell, on newer records, is reported and not decided here); the vocabulary resolves
 for the seven bundles of the `default` family at the new `acc` token (the test has no line for `default_parent`, so it
 gains one) and for `bcfishpass` unchanged; and the research check reads both research files `OK`. After the release, the
