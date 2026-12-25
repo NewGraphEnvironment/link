@@ -367,7 +367,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 48 | #656 | 63: a roll-up table beside the tiles (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/666 | T | — | opus |
 | - [x] 49 | #657 | 64: fresh's exports in place of the three internals (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/667 | U | — | sonnet |
 | - [x] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/670 | V | — | sonnet |
-| - [ ] 51 | #674 | 67, 68: coho in the Nazko, and a timeout on the weekly CSV sync (2 issues) | open: start here, before move 17's builds | C | — | sonnet |
+| - [x] 51 | #674 | 67, 68: coho in the Nazko, and a timeout on the weekly CSV sync (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/679 | C | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -1523,7 +1523,7 @@ Members: #658.
 
 ### 67. Coho in the Nazko
 
-- [ ] Carried by move 51, #674
+- [x] Carried by move 51, #674 (merged in https://github.com/NewGraphEnvironment/link/pull/679)
 
 **Touches:** `inst/extdata/configs/default/overrides/wsg_species_presence_overlay.csv`, `inst/extdata/configs/default/wsg_species_presence_review.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/vocabulary.csv`, `inst/extdata/configs/default_mad/README.md`, `inst/extdata/configs/default_minimal_mad/README.md`, `inst/extdata/configs/default_tuned_xing/README.md`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_log.R`, `tests/testthat/test-lnk_csv_sync.R`, `research/species_presence.md`, `research/habitat_thresholds.md`, `CLAUDE.md`, a new `data-raw/logs/presence_check_669/`
 
@@ -1556,7 +1556,7 @@ Members: #669.
 
 ### 68. A timeout on the weekly CSV sync
 
-- [ ] Carried by move 51, #674
+- [x] Carried by move 51, #674 (merged in https://github.com/NewGraphEnvironment/link/pull/679)
 
 **Touches:** `.github/workflows/sync-bcfishpass-csvs.yml`
 
