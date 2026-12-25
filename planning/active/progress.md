@@ -94,3 +94,10 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-25 by the plan session: PLAN-GATE pass 674-backlog-move-51-coho-in-the-nazko-and-a base=main sha=73f832b27e16063bd4a47d0ce86f22add8081148 n=674
+
+## Phase 1, 2026-12-25
+
+- Completed: NAZR coho marked (overlay, checksum, tracker row, `acc-v11`, pins, READMEs); the presence check run into `data-raw/logs/presence_check_669/` printed what the plan expected (96 flagged, NAZR `co` the one new cell, the tracker unchanged); research files and `CLAUDE.md` updated. `devtools::test()`: 8521 passed, 0 failed, 11 skipped
+- Commits: 8e37e3a8, and the commit holding this entry
+- Next: Phase 2
+

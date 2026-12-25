@@ -30,19 +30,19 @@ The Plan review (`review-plan.md`) changed this phase: how R is run, the tracker
 - [x] Prove it: all seven `default`-family bundles resolve at `acc-v11` with `cut`, `grad` and `flow` unchanged; `config_hash` moves for those seven and for none of `bcfishpass`, `default_extrabreaks`, `default_rearbreaks`; `bcfishpass`'s tokens and presence table are unchanged; `lnk_pipeline_species()` for NAZR gains CO and nothing else; with the overlay row taken out in a scratch copy the new pins fail
 - [x] `devtools::test()` passes and lint shows nothing new in the files touched
 - [x] Commit the edits above together, as named files (`/code-check` runs once over the whole branch before the pull request, its fixes as follow-up commits): a commit holding only part of them is a config that resolves to no token, and the check run needs a clean tree. Do not amend or rebase that commit afterwards, because the run's `stamp.txt` records its sha
-- [ ] From that committed tree: `data-raw/wsg_species_presence_check.R --seed-tracker --out=data-raw/logs/presence_check_669 --evidence=data-raw/logs/presence_check_402/evidence` (without `--out` it overwrites the dated record). Expected, as tried in memory on 2026-12-25:
+- [x] From that committed tree: `data-raw/wsg_species_presence_check.R --seed-tracker --out=data-raw/logs/presence_check_669 --evidence=data-raw/logs/presence_check_402/evidence` (without `--out` it overwrites the dated record). Expected, as tried in memory on 2026-12-25:
   - `stamp.txt` reads `tracker: 0 added, 0 pending refreshed, 261 no longer flagged`; the long console list is normal, since it names every row the reviews have carried out
   - `git diff --exit-code` on the whole tracker passes
   - `disagreements.csv` flags 96 cells (84 `absent_recorded`, 12 `present_unsupported`): the set in `presence_check_516/after/` plus NAZR `co`
   - report only differences from these; a `pending` row added from newer records is kept and named in the PR, not decided. Commit the outputs with a short `README.md`
-- [ ] `research/species_presence.md`, within 3,000 words (2,840 by the research check now):
+- [x] `research/species_presence.md`, within 3,000 words (2,840 by the research check now):
   - the status line: 249 cells added, 96 cells flagged (95 `keep`, NAZR `co` `add`), `#669` among its issues, `presence_check_669/` among its dated measurements, `Verified` date
   - the overlay at 263 rows, 121 cells added by the reviews; the tracker's row count as the run leaves it (357 expected)
   - no longer that every flagged cell is `keep`
   - under `## The rule`: the upper Fraser coho exception with the cited file at its commit, and that the check does not read DFO's counts, which is why NAZR `co` flags
-- [ ] `research/habitat_thresholds.md`: the `acc` token swapped in place (it holds 2,997 words, so add none)
-- [ ] The research check reads both files `OK`
-- [ ] `CLAUDE.md`: a status block for move 51 (what moved; `config_hash` moves for the `default` family; owed: the pre-run gate before the next provincial run, which re-models the family at `acc-v11`)
+- [x] `research/habitat_thresholds.md`: the `acc` token swapped in place (it holds 2,997 words, so add none)
+- [x] The research check reads both files `OK`
+- [x] `CLAUDE.md`: a status block for move 51 (what moved; `config_hash` moves for the `default` family; owed: the pre-run gate before the next provincial run, which re-models the family at `acc-v11`)
 
 ## Phase 2: A timeout on the weekly CSV sync (batch 68, #668)
 
