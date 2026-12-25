@@ -43,6 +43,30 @@ Relates to #463, #480, #490, #531, #332.
 - **#462's "near-river distance costs nothing" does not carry over.** It was measured with chinook's pair on
   1050/1150 lines only. `default_tuned` applies near-river pairs to more lines and species, so it is measured again.
 
+## For the hand-off, the record and the PR, 2026-12-25
+
+- **No vocabulary row is added.** "Recorded in the vocabulary" is met by the existing `grad-parent-2` row.
+- **A build persists only its own bundle's near-river pairs,** and drops `mad_m3s` with its working schema, so another
+  bundle's distances on that network cannot be computed later unless the run used `--keep-working`. `run.sh` keeps the
+  minimal build's four working tables for this. For RUNBOOK §6b or `research/minimal_network.md`.
+- **The export of `default_tuned_parent` cannot feed a one-group run:** the groups below the four are marked
+  `not_exported`, and `lnk_downstream_load()` refuses. Say so in the hand-off.
+- **`fresh_default_minimal_mad`'s four groups carry access, gated habitat and mapping codes that miss downstream
+  barriers.** Only their cuts and slopes are to be read. Say so in the hand-off.
+- **PUBLISH puts every segment part of every config in the manifest again, changed or not**
+  (`data-raw/habitat_publish.R:311-316`): this publish re-uploads all 140 of `default`'s parts (1.04 GB) with the same
+  bytes and new version ids. The plan said `default`'s files are not touched; their content is not, their versions are.
+- **If the export's columns change, the scheduled provincial publish of `default` stops** until this config is exported
+  again or removed.
+- **The live root is newer than `CLAUDE.md` says:** exported 2026-12-25T16:11:50Z by link 0.115.3 (run
+  `20261225_090537-5117538f`, 241 groups, `cut-full-top-5 acc-v10`), not the 2026-11-14 export. Correct it in Phase 6.
+- **`data-raw/barriers_seed.R` has no test file.** The `gradient` exemption is proved by round 1's trace of every reader
+  (`review-round1.md`) and by the seed run.
+- **The driver's pre-flight needs fresh's recorded sha,** so fresh goes in with pak from its tag; `R CMD INSTALL` from a
+  checkout records none.
+- **Tests:** the 55 test files that use no database take about 4 min on six workers (3,698 pass, 0 fail). The live files
+  run one at a time after the reload. Lints on the changed files: none new against `origin/main`.
+
 ## Errors Encountered
 
 | Error | Resolution |

@@ -6,3 +6,14 @@
 - Created branch `540-draw-knowledge-s-tuned-thresholds-on-the` off origin/main
 - Scaffolded PWF baseline from issue #540 with approved phases
 - Next: start Phase 1
+
+## Phase 1, 2026-12-25
+
+- Completed: the bundle, both guard fixes, tests, RUNBOOK (`d01759d7`); code-check round 1, 3 documentation findings, all
+  fixed, no code bug (`76cb8c63`, with `run.sh` and `proof.R` in `data-raw/logs/tuned_parent_540/`)
+- Plan review: 9 findings, none a blocker, folded into the plan (`review-plan.md`)
+- Running: the primitives reload (`snapshot_bcfp.sh --with-bcfp-views --force`), on its last table at 18:40 UTC
+- Next: rounds 2 and 3 of `/code-check branch`; live-database tests once the reload ends; then Phase 2 (vintage
+  pre-flight, commit the `bcfp_baselines.csv` row, build worktree) and Phase 3 with `run.sh`, one step at a time:
+  init, minimal, keep, tuned, parents, seed, parent
+- Frozen from the end of the review to the publish: `R/`, `inst/`, `DESCRIPTION`
