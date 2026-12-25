@@ -1,3 +1,9 @@
+# link 0.116.0
+
+- **`default` marks coho (CO) present in the Nazko (NAZR), by the rule the owner decided for coho in the upper Fraser** ([#669](https://github.com/NewGraphEnvironment/link/issues/669); backlog move 51, [#674](https://github.com/NewGraphEnvironment/link/issues/674), [#679](https://github.com/NewGraphEnvironment/link/pull/679)). A group comes in on surveys in two or more years, or on one survey confirmed by a photo, a genetic or an eDNA sample. It is the only presence cell that moves. `acc-v11` replaces `acc-v10` for the seven `default`-family bundles and their `config_hash` moves, so earlier builds of them read as another bundle; `bcfishpass`, `default_extrabreaks` and `default_rearbreaks` are unchanged.
+  - No Nazko build was made, so the length of its coho habitat is not yet measured. `inst/extdata/` changed, so run the pre-run gate again before the next provincial run.
+- **The weekly sync of bcfishpass's override CSVs stops after 20 minutes** ([#668](https://github.com/NewGraphEnvironment/link/issues/668)) in place of GitHub's default six hours.
+
 # link 0.115.3
 
 - **The verify step of a provincial run judges each input table on its content, and names the one that fails** ([#671](https://github.com/NewGraphEnvironment/link/issues/671), [#672](https://github.com/NewGraphEnvironment/link/pull/672)). `data-raw/logs/provincial_246/verify_extra.sql` compared a row-count estimate that can move between two groups, so it could refuse a run whose hosts read the same tables. It now compares each table's version or md5 over the run's finished groups, and asserts the estimate only for a table that has neither. The message gives the table and its value on each host, and the report prints before the assertions. No build output moves.
