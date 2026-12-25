@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.115.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.115.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,9 +32,14 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.115.3/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.115.3" id="link-01153">link 0.115.3<a class="anchor" aria-label="anchor" href="#link-01153"></a></h2>
+<ul><li>
+<strong>The verify step of a provincial run judges each input table on its content, and names the one that fails</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/671" class="external-link">#671</a>, <a href="https://github.com/NewGraphEnvironment/link/pull/672" class="external-link">#672</a>). <code>data-raw/logs/provincial_246/verify_extra.sql</code> compared a row-count estimate that can move between two groups, so it could refuse a run whose hosts read the same tables. It now compares each table’s version or md5 over the run’s finished groups, and asserts the estimate only for a table that has neither. The message gives the table and its value on each host, and the report prints before the assertions. No build output moves.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.115.2" id="link-01152">link 0.115.2<a class="anchor" aria-label="anchor" href="#link-01152"></a></h2>
 <ul><li>

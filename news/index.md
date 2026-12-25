@@ -1,5 +1,19 @@
 # Changelog
 
+## link 0.115.3
+
+- **The verify step of a provincial run judges each input table on its
+  content, and names the one that fails**
+  ([\#671](https://github.com/NewGraphEnvironment/link/issues/671),
+  [\#672](https://github.com/NewGraphEnvironment/link/pull/672)).
+  `data-raw/logs/provincial_246/verify_extra.sql` compared a row-count
+  estimate that can move between two groups, so it could refuse a run
+  whose hosts read the same tables. It now compares each table’s version
+  or md5 over the run’s finished groups, and asserts the estimate only
+  for a table that has neither. The message gives the table and its
+  value on each host, and the report prints before the assertions. No
+  build output moves.
+
 ## link 0.115.2
 
 - **The runbook says who holds a gradient barrier position and what the
