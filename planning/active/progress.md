@@ -5,7 +5,7 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `674-backlog-move-51-coho-in-the-nazko-and-a` off origin/main
 - Scaffolded PWF baseline from issue #674 with the drafted phases
-- Next: parked 2026-12-25; paste the block under ### Resume into a fresh session
+- Next: the plan gate passed; the build goes on in this session
 
 ### Resume
 
@@ -92,3 +92,5 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+built on 2026-12-25 by the plan session: PLAN-GATE pass 674-backlog-move-51-coho-in-the-nazko-and-a base=main sha=73f832b27e16063bd4a47d0ce86f22add8081148 n=674
