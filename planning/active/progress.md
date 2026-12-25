@@ -20,3 +20,5 @@
 - Reload finished (exit 0); vintage pre-flight passes; ledger row committed (`d92d4d7b`). Live tests pass (findings)
 - Code-check round 2: 3 findings, all in `run.sh` and `proof.R`, none in the package; fixed: kept tables indexed, BT's
   near-river population read from each rule's own terms, an interrupted `run.sh` stops its driver (tested on a stub)
+- Code-check round 3: 2 findings, neither inside an earlier fix; 22 restated facts listed against their source, the two
+  the only failures. Fixed: the driver runs under `run.sh`'s own bash; the README's vocabulary call. Code frozen here

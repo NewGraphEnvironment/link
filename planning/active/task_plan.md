@@ -57,13 +57,13 @@ Mechanism, decided here:
       mixed cut tokens refuse (shown failing first); the "only `default_parent`" tests in `test-lnk_vocabulary.R` and
       `test-lnk_gradient_parent.R` name both bundles; bundle lists in `test-lnk_config.R`
 - [x] RUNBOOK §6b, §7 and §8c. No version change; the PR says `Bump: minor`
-- [ ] `/code-check branch`, then commit; from here `R/`, `inst/` and `DESCRIPTION` are frozen until the publish, because
+- [x] `/code-check branch`, then commit; from here `R/`, `inst/` and `DESCRIPTION` are frozen until the publish, because
       a change there voids the proof
 
 ## Phase 2: Host ready
 
 - [x] fresh v0.62.0 installed from its tag into a scratch library for this move; the shared library is not changed
-- [ ] Primitives reloaded (`snapshot_bcfp.sh --with-bcfp-views --force`), after checking no other session is reading
+- [x] Primitives reloaded (`snapshot_bcfp.sh --with-bcfp-views --force`), after checking no other session is reading
       the database. This replaces the local observation, crossing and dam tables
 - [ ] The reload's row in `data-raw/logs/bcfp_baselines.csv` landed and is committed, then a detached build worktree at
       that commit: every run, seed, export and publish goes from it, so docs can go on in the branch checkout

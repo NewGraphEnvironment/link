@@ -3,7 +3,7 @@
 # the two networks its parents are joined from, on the dispatcher's local fwapg.
 #
 # Usage: LNK540_REPO=<clean build worktree> LNK540_OUT=<dir> R_LIBS=<lib with
-#   the pinned fresh> bash run.sh <step> [step ...]
+#   the pinned fresh> <bash 5.1+> run.sh <step> [step ...]
 # Steps, in order:
 #   init     create the three persist schemas, so each run's --pretest-note
 #            has somewhere to be recorded
@@ -20,6 +20,8 @@
 # One step at a time: two builds of a group share working_<wsg>.
 # Stops at the first step that fails.
 set -euo pipefail
+# The driver needs bash 5.1; it runs under this script's own bash, not the first on PATH.
+[ "${BASH_VERSINFO[0]}" -ge 5 ] || { echo "REFUSE: start run.sh with bash 5.1 or later" >&2; exit 1; }
 : "${LNK540_REPO:?a clean build worktree}" "${LNK540_OUT:?where step logs go}" "${R_LIBS:?library with the pinned fresh}"
 export R_LIBS PGPASSWORD="${PGPASSWORD:-postgres}"
 # A reason left in the environment would mark every run's downstream check as
@@ -34,7 +36,7 @@ cd "$LNK540_REPO"
 [ -z "$(git status --porcelain -- . ':(exclude)data-raw/logs')" ] || { echo "REFUSE: $LNK540_REPO is not clean" >&2; exit 1; }
 SHA=$(git rev-parse HEAD)
 q() { psql -h localhost -U postgres -d fwapg -XAt -v ON_ERROR_STOP=1 -c "$1"; }
-drive() { bash data-raw/study_area_run.sh "$@" --recompute-jobs=8 --pretest-note="$GATE" --run-label=540; }
+drive() { "$BASH" data-raw/study_area_run.sh "$@" --recompute-jobs=8 --pretest-note="$GATE" --run-label=540; }
 
 step_init() {
   Rscript -e '

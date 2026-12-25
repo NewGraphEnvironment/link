@@ -7,7 +7,7 @@ The `default_tuned` bundle classified on each full segment's minimal parent's gr
 | `schema` | `fresh_default_tuned_parent` | Persist schema, beside `fresh_default_tuned` and `fresh_default_minimal_mad` |
 | `gradient` | `source: parent`, `minimal_config: default_minimal_mad`, `schema_full: fresh_default_tuned` | Classify on the gradient of the `default_minimal_mad` segment each segment lies in, read from `fresh_default_tuned.streams_parent` |
 
-Everything else is inherited, so its output tokens are `default_tuned`'s except for the gradient (`lnk_vocabulary_resolve("default_tuned_parent")`).
+Everything else is inherited, so its output tokens are `default_tuned`'s except for the gradient (`lnk_vocabulary_resolve(lnk_config("default_tuned_parent"))`).
 
 ## Why
 
