@@ -32,7 +32,7 @@ The owner approved the plan on 2026-12-25, which takes the recommended option (a
      joined on, and `default_tuned_xing` would inherit the change.
 2. **Where the export is published.**
    - (a) Recommended: the live `habitat/fwa/v1`, as the issue says, as a second config beside `default`. Private;
-     `default`'s files are not touched. The scheduled provincial publish copies the live root first, so it carries
+     `default`'s content does not change (its segment parts are uploaded again with the same bytes). The scheduled provincial publish copies the live root first, so it carries
      this config along. One cost: if the export's columns change later, that job stops until this config is
      exported again or removed.
    - (b) a trial prefix of its own. Nothing live is touched, but knowledge reads another address.
@@ -49,22 +49,24 @@ Mechanism, decided here:
 
 ## Phase 1: Bundle and guards
 
-- [ ] `inst/extdata/configs/default_tuned_parent/` (`config.yaml`, `README.md`): `extends: default_tuned`; `gradient:
+- [x] `inst/extdata/configs/default_tuned_parent/` (`config.yaml`, `README.md`): `extends: default_tuned`; `gradient:
       source: parent`, `minimal_config: default_minimal_mad`, `schema_full: fresh_default_tuned`
-- [ ] `data-raw/streams_parent.R`: accept `cut-min` and its numbered successors, and require one `token_cut` per schema
-- [ ] `data-raw/barriers_seed.R`: exempt the `gradient` pipeline key, with the reason
-- [ ] Tests: the bundle is `default_tuned` but for its gradient and schema; its four tokens; `cut-min-2` pairs join and
+- [x] `data-raw/streams_parent.R`: accept `cut-min` and its numbered successors, and require one `token_cut` per schema
+- [x] `data-raw/barriers_seed.R`: exempt the `gradient` pipeline key, with the reason
+- [x] Tests: the bundle is `default_tuned` but for its gradient and schema; its four tokens; `cut-min-2` pairs join and
       mixed cut tokens refuse (shown failing first); the "only `default_parent`" tests in `test-lnk_vocabulary.R` and
       `test-lnk_gradient_parent.R` name both bundles; bundle lists in `test-lnk_config.R`
-- [ ] RUNBOOK §6b, §7 and §8c. No version change; the PR says `Bump: minor`
-- [ ] `/code-check`, then commit: the builds run from this commit
+- [x] RUNBOOK §6b, §7 and §8c. No version change; the PR says `Bump: minor`
+- [ ] `/code-check branch`, then commit; from here `R/`, `inst/` and `DESCRIPTION` are frozen until the publish, because
+      a change there voids the proof
 
 ## Phase 2: Host ready
 
-- [ ] fresh v0.62.0 installed from its tag into a scratch library for this move; the shared library is not changed
+- [x] fresh v0.62.0 installed from its tag into a scratch library for this move; the shared library is not changed
 - [ ] Primitives reloaded (`snapshot_bcfp.sh --with-bcfp-views --force`), after checking no other session is reading
       the database. This replaces the local observation, crossing and dam tables
-- [ ] A detached build worktree at the Phase 1 commit, so docs can go on while it runs
+- [ ] The reload's row in `data-raw/logs/bcfp_baselines.csv` landed and is committed, then a detached build worktree at
+      that commit: every run, seed, export and publish goes from it, so docs can go on in the branch checkout
 - [ ] The three new persist schemas created; `--preflight-only` passes for each run it can judge
 
 ## Phase 3: Builds, one at a time
@@ -72,22 +74,27 @@ Mechanism, decided here:
 `study_area_run.sh` on the dispatcher only, `--recompute-jobs=8`, the default 30 min statement bound. Two builds at once
 share working schemas and have stalled before, so they are not run in parallel.
 
-- [ ] `default_minimal_mad` into `fresh_default_minimal_mad`: the four, `--buckets-exact`. First, because it is short
-      and shows a bad setup early
+- [ ] `default_minimal_mad` into `fresh_default_minimal_mad`: the four, `--buckets-exact --keep-working`, with
+      `LNK_GUARD_DOWNSTREAM_NOTE` set on this command only. First, because it is short and shows a bad setup early
+- [ ] Its four working `streams` tables (they hold `mad_m3s`) copied to a scratch schema before the next run overwrites them
 - [ ] `default_tuned` into `fresh_default_tuned`: closure of the four, 49 groups
-- [ ] `streams_parent_build.R --wsgs=BULK,MORR,PINE,SETN` on that pair, then `--verify`
-- [ ] `barriers_seed.R` from `default_tuned` into `fresh_default_tuned_parent`: the 45 other groups, for the four
+- [ ] `streams_parent_build.R --schema=fresh_default_tuned --schema-minimal=fresh_default_minimal_mad
+      --wsgs=BULK,MORR,PINE,SETN --out=<new dir>`, then the same with `--verify` and another `--out`
+- [ ] `barriers_seed.R` from `default_tuned` into `fresh_default_tuned_parent`: the 27 groups the four read
 - [ ] `default_tuned_parent` into `fresh_default_tuned_parent`: the four, `--buckets-exact`
 
 ## Phase 4: Proof
 
 In `data-raw/logs/tuned_parent_540/`, adapted from `data-raw/logs/grad_parent_463/proof.R`.
 
-- [ ] `study_area_verify.sql` passes for each run, with its expected group count
+- [ ] `study_area_verify.sql` passes for each run (4, 49 and 4 groups), and the parent run's downstream checks read `pass`,
+      not `override`
 - [ ] Against `fresh_default_tuned`: same segments, same access, every gradient the parent's, and every habitat
       difference on a changed-gradient segment or in a cluster holding one
 - [ ] km by species and group, tuned on own slope against parent slope
-- [ ] The near-river cost: km that would change if each pair read the parent's distance. Reported, not fixed
+- [ ] Every species the bundle models is compared, KO and RB included
+- [ ] The near-river cost for all four pairs, walked on the kept minimal streams: km that would change if each pair read
+      the parent's distance. Reported, not fixed
 
 ## Phase 5: Export and publish
 
@@ -99,6 +106,7 @@ In `data-raw/logs/tuned_parent_540/`, adapted from `data-raw/logs/grad_parent_46
 
 ## Phase 6: Record
 
+- [ ] The driver's logs copied from the build worktree to the branch
 - [ ] Evidence README, `research/minimal_network.md`, `NEWS.md`, `CLAUDE.md` status
 - [ ] `/code-check branch`, `/planning-archive`, `/gh-pr-push`
 
