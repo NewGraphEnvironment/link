@@ -1283,8 +1283,8 @@ segments without a row, and rows whose `overlap_m + straddle_m` is not the segme
 `length_metre`. A reader can apply that last test itself: it is the guard against a stale
 row that `run_id_full` cannot give without the log.
 
-**Its token, and the build that reads it (link#463).** `grad-parent`
-(`gradient=parent;parent_cut=cut-min`) names reading the parent's gradient on a full
+**Its token, and the build that reads it (link#463).** `grad-parent-2`
+(`gradient=parent;parent_cut=cut-min-2`; `grad-parent` on `cut-min` until 0.93.0) names reading the parent's gradient on a full
 network, apart from `grad-seg` on the same network. A bundle gets it with:
 
 ```yaml
@@ -1313,7 +1313,7 @@ Two judgements guard it. **Before the log row opens** (`.lnk_gradient_parent_jud
 refuses unless the persist schema is neither `schema_full` nor the minimal schema, the
 group's newest builds in both are closed, clean, on one fresh sha, with the same species,
 the parent bundle's `cut`, `acc` and `flow` tokens and `grad-seg` (the minimal one with
-`cut-min`), and `streams_parent` holds a row for every segment, joined from exactly those
+the cut its grad token names, `cut-min-2`), and `streams_parent` holds a row for every segment, joined from exactly those
 two runs on that minimal schema, each row's `overlap_m + straddle_m` the segment's length.
 **Before setting gradient** (`.lnk_gradient_parent_apply()`), it reads the newest builds
 again and refuses if either was re-modelled since the judgement. It then maps each working
@@ -1342,8 +1342,9 @@ What follows from it:
   That was `default`'s one pair; `default_tuned_parent` carries more pairs, on more lines, and
   its cost is measured on its own (`data-raw/logs/tuned_parent_540/`).
 - **For a few groups, seed the barriers below them** (`barriers_seed.R`, §8c) from the full
-  build the parents were joined on: a group with no parent rows cannot be modelled under a
-  parent bundle, so a closure run is refused at the first downstream group.
+  build the parents were joined on, and run the few with `--buckets-exact`. A group with no
+  parent rows cannot be modelled under a parent bundle, so in a closure run each downstream
+  group fails in turn, the few still build, and the run ends INCOMPLETE.
 
 On BULK, SETN, MORK and COTR a `default_parent` build holds `default`'s segments and access
 exactly, and every habitat difference sits on a segment whose gradient changed or in a

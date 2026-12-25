@@ -26,7 +26,8 @@ bash data-raw/study_area_run.sh --config=default_minimal_mad --schema=fresh_defa
 bash data-raw/study_area_run.sh --config=default_tuned --schema=fresh_default_tuned ...
 Rscript data-raw/streams_parent_build.R --schema=fresh_default_tuned \
   --schema-minimal=fresh_default_minimal_mad --wsgs=<groups> --out=<new dir>
-bash data-raw/study_area_run.sh --config=default_tuned_parent --schema=fresh_default_tuned_parent ...
+bash data-raw/study_area_run.sh --config=default_tuned_parent --schema=fresh_default_tuned_parent \
+  --focal=<groups> --buckets-exact ...
 ```
 
 A build reads the barriers of the groups downstream of it. For a few groups, load those rows from the `default_tuned` build with `data-raw/barriers_seed.R` instead of modelling them again: the parent gradient reaches no barrier row, and this bundle cannot model a group with no parent rows. Every host that runs it needs wet's discharge table (`data-raw/discharge_wet_load.R`).
