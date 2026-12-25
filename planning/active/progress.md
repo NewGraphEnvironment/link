@@ -107,3 +107,8 @@ built on 2026-12-25 by the plan session: PLAN-GATE pass 674-backlog-move-51-coho
 - Commits: the commit holding this entry
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
 
+## Review, 2026-12-25
+
+- `/code-check branch`: three rounds. Round 1 found one sentence in the run's README that was true of 260 of the 261 rows it described (fixed, 3037ad61); rounds 2 and 3 clean
+- Next: `/planning-archive`, `/gh-pr-push`
+

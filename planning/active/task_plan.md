@@ -58,9 +58,9 @@ The Plan review (`review-plan.md`) changed this phase: how R is run, the tracker
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Each change is proved as its phase says: the two loaded tables differ in one cell, the tokens move on `acc` alone, the check flags the cell and leaves the decided row, and the workflow file parses with the timeout.
