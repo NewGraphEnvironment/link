@@ -312,8 +312,8 @@ prints since #376 (`remote_run`, `data-raw/study_area_remote.sh`), so #677 is op
 other repositories on these subjects (`org:NewGraphEnvironment is:open "state_clean"`, `... "lnk_scenario_export"`,
 `... "discharge_fill"`, `... "skip_if_no_db"`): none that edits these files; #540 closed 2026-12-26 with PR #680
 (0.117.0), which leaves the review map's grades and its habitat layer (#332) next on the publish track; the published
-root's `default` was exported again on 2026-12-25 (241 groups, link 0.115.3) and carries `access`, so of what #577
-waited on, the lifecycle exclusion for its tiles and the operator's word are left; the outside waits re-read: crate's snapshot contract (move 15), fwapg's
+root's `default` was exported again on 2026-12-25 (241 groups, link 0.115.3) and carries `access`, which meets the
+first item of the list in #577's body, and the rest of that list stands as written there; the outside waits re-read: crate's snapshot contract (move 15), fwapg's
 decision on the default downstream walk (#366) and the habitat review map (move 25), all still open; fresh's latest
 release is v0.66.0, past link's pin of v0.62.0, which no open issue here asks for; every move in move 17's
 `waits on` is ticked, so it waits on the operator's word alone; no open move is claimed and no pull request is open;
@@ -394,7 +394,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (closed by PR #680), #332, the habitat layer the review map reads, GeoParquet since 2026-11-29 where its title says GeoPackage (knowledge#301), which waits on the private grade set of knowledge#302, free to run since #540 merged, #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on a lifecycle exclusion for its tiles and on the operator's word (the published `default` carries `access` since its export of 2026-12-25); #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #480 and #490, are placed in their moves) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (closed by PR #680), #332, the habitat layer the review map reads, GeoParquet since 2026-11-29 where its title says GeoPackage (knowledge#301), which waits on the private grade set of knowledge#302, free to run since #540 merged, #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on what its body lists under "Before it" and on the operator's word (the first item, an export that carries `access`, was met on 2026-12-25); #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #480 and #490, are placed in their moves) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -1626,7 +1626,8 @@ a test refuses a fixed name. Its table is not a full list: the
 persist, prepare, break, PSCIS, snapping and working-schema tests hold fixed names too, `test-lnk_load.R` writes fixed tables into
 `working`, and `skip_if_no_db()` creates `working` itself, where two runs starting together can meet the same
 duplicate-key error. The refusing test reads the source of the live tests, so it tells a name handed to a stubbed
-connection from one created in a database. The issue also reports that a run meant to be offline still reaches a local
+connection from one created in a database. `lnk_tiles_build()` and `lnk_tiles_diff_build()`, called with no `table`,
+make the fixed schema `zz_lnk_tiles` themselves, which a read of the tests' source does not show. The issue also reports that a run meant to be offline still reaches a local
 database. That stays as it is: with names made per run it can no longer break another run. Gate: none. Done
 when: two runs of the live suite at once on one database both pass, and the refusing test fails on a fixed name put back.
 Members: #676.
