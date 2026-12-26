@@ -30,4 +30,5 @@
 - `publish.sh` and `check_export.R` written for Phase 5 (an export's dependency map always covers the province, so four
   groups do not shrink what `default`'s readers use)
 - `minimal` 36 min, `tuned` 255 min (49 groups), `parents` built and verified, all exit 0. `seed` stalled on a query plan
-  and was restarted 2026-12-26 00:51 UTC with nested loops off for that step (findings, Errors); `parent` follows it
+  and was restarted 2026-12-26 00:51 UTC with nested loops off, failed at its bound
+  on ZYMO, and was restarted 01:12 UTC on fresh statistics and `random_page_cost=4` (findings, Errors); `parent` follows it

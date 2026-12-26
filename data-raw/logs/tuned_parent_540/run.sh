@@ -76,11 +76,14 @@ step_parents() {
     Rscript data-raw/streams_parent_build.R $s --out="$LNK540_OUT/streams_parent_verify" --verify
 }
 step_seed() {
-  # The export joins the filled discharge inline, and in some groups the planner
-  # re-checks the group's coverage once per segment (BBAR ran 31 min; 3 s with
-  # another plan). Nested loops are priced out for this step: the plan moves, the
-  # rows do not. The bound makes a stall fail.
-  PGOPTIONS='-c enable_nestloop=off -c statement_timeout=10min' \
+  # The export joins the filled discharge inline, and the planner can look it up
+  # once per segment, scanning the national table each time (BBAR ran 31 min).
+  # Two things avoid it: statistics that hold every group (autovacuum's missed
+  # the last one written), and dearer index lookups. All 27 groups then read in
+  # about 2 s each. The plan moves, the rows do not. The bound makes a stall fail.
+  q "SELECT format('ANALYZE %I.%I;', schemaname, tablename) FROM pg_tables WHERE schemaname = 'fresh_default_tuned'" |
+    while IFS= read -r s; do q "$s" > /dev/null; done
+  PGOPTIONS='-c random_page_cost=4 -c statement_timeout=10min' \
   Rscript data-raw/barriers_seed.R --from=default_tuned:fresh_default_tuned \
     --to=default_tuned_parent:fresh_default_tuned_parent \
     --groups="$SEED" --targets="$FOUR" --root="$LNK540_OUT.seed_root"
