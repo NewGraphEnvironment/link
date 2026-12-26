@@ -1,0 +1,76 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] MORR prologue 1.23 s
+NOTICE:  table "zz_lnk_access_prior_morr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_morr" does not exist, skipping
+
+MORR BLOCKED (link#386) — 6 modelled group(s) touching a line on MORR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KISP, KLUM, LKEL, LSKE, MSKE, USKE.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[guard] OVERRIDE accepted, recorded in the run log: link#540: only this network's cuts and slopes are read, and neither depends on other groups; its access codes miss downstream barriers
+[wsg_recompute_one] MORR downstream check override in 1.2 s
+[wsg_recompute_one] MORR habitat gate: 1313 segments (711.124 km) settled
+[wsg_recompute_one] MORR recomputed in 0.43 min (persist=fresh_default_minimal_mad)
+[1] 0
+[1] 0
+[wsg_recompute_one] SETN prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_setn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_setn" does not exist, skipping
+
+SETN BLOCKED (link#386) — 13 modelled group(s) touching a line on SETN's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: BBAR, CHWK, COTR, DOGC, FRCN, HARR, LFRA, MFRA, MORK, NARC, TABR, TWAC, UFRA.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[guard] OVERRIDE accepted, recorded in the run log: link#540: only this network's cuts and slopes are read, and neither depends on other groups; its access codes miss downstream barriers
+[wsg_recompute_one] SETN downstream check override in 2.2 s
+[wsg_recompute_one] SETN habitat gate: 4763 segments (2930.779 km) settled
+[wsg_recompute_one] SETN recomputed in 1.14 min (persist=fresh_default_minimal_mad)
+[1] 0
+[1] 0
+[wsg_recompute_one] PINE prologue 1.10 s
+NOTICE:  table "zz_lnk_access_prior_pine" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_pine" does not exist, skipping
+
+PINE BLOCKED (link#386) — 7 modelled group(s) touching a line on PINE's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINA, LBTN, LPCE, MURR, PARA, PCEA, UPCE.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[guard] OVERRIDE accepted, recorded in the run log: link#540: only this network's cuts and slopes are read, and neither depends on other groups; its access codes miss downstream barriers
+[wsg_recompute_one] PINE downstream check override in 1.7 s
+[wsg_recompute_one] PINE habitat gate: 679 segments (370.790 km) settled
+[wsg_recompute_one] PINE recomputed in 0.43 min (persist=fresh_default_minimal_mad)
+[1] 0
+[1] 0
+[wsg_recompute_one] BULK prologue 1.21 s
+NOTICE:  table "zz_lnk_access_prior_bulk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bulk" does not exist, skipping
+
+BULK BLOCKED (link#386) — 7 modelled group(s) touching a line on BULK's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KISP, KLUM, LKEL, LSKE, MSKE, USKE, ZYMO.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[guard] OVERRIDE accepted, recorded in the run log: link#540: only this network's cuts and slopes are read, and neither depends on other groups; its access codes miss downstream barriers
+[wsg_recompute_one] BULK downstream check override in 0.9 s
+[wsg_recompute_one] BULK habitat gate: 707 segments (379.780 km) settled
+[wsg_recompute_one] BULK recomputed in 0.59 min (persist=fresh_default_minimal_mad)

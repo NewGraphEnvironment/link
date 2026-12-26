@@ -74,20 +74,20 @@ Mechanism, decided here:
 `study_area_run.sh` on the dispatcher only, `--recompute-jobs=8`, the default 30 min statement bound. Two builds at once
 share working schemas and have stalled before, so they are not run in parallel.
 
-- [ ] `default_minimal_mad` into `fresh_default_minimal_mad`: the four, `--buckets-exact --keep-working`, with
+- [x] `default_minimal_mad` into `fresh_default_minimal_mad`: the four, `--buckets-exact --keep-working`, with
       `LNK_GUARD_DOWNSTREAM_NOTE` set on this command only. First, because it is short and shows a bad setup early
-- [ ] Its four working `streams` tables (they hold `mad_m3s`) copied to a scratch schema before the next run overwrites them
-- [ ] `default_tuned` into `fresh_default_tuned`: closure of the four, 49 groups
-- [ ] `streams_parent_build.R --schema=fresh_default_tuned --schema-minimal=fresh_default_minimal_mad
+- [x] Its four working `streams` tables (they hold `mad_m3s`) copied to a scratch schema before the next run overwrites them
+- [x] `default_tuned` into `fresh_default_tuned`: closure of the four, 49 groups
+- [x] `streams_parent_build.R --schema=fresh_default_tuned --schema-minimal=fresh_default_minimal_mad
       --wsgs=BULK,MORR,PINE,SETN --out=<new dir>`, then the same with `--verify` and another `--out`
-- [ ] `barriers_seed.R` from `default_tuned` into `fresh_default_tuned_parent`: the 27 groups the four read
-- [ ] `default_tuned_parent` into `fresh_default_tuned_parent`: the four, `--buckets-exact`
+- [x] `barriers_seed.R` from `default_tuned` into `fresh_default_tuned_parent`: the 27 groups the four read
+- [x] `default_tuned_parent` into `fresh_default_tuned_parent`: the four, `--buckets-exact`
 
 ## Phase 4: Proof
 
 In `data-raw/logs/tuned_parent_540/`, adapted from `data-raw/logs/grad_parent_463/proof.R`.
 
-- [ ] `study_area_verify.sql` passes for each run (4, 49 and 4 groups), and the parent run's downstream checks read `pass`,
+- [x] `study_area_verify.sql` passes for each run (4, 49 and 4 groups), and the parent run's downstream checks read `pass`,
       not `override`
 - [ ] Against `fresh_default_tuned`: same segments, same access, every gradient the parent's, and every habitat
       difference on a changed-gradient segment or in a cluster holding one

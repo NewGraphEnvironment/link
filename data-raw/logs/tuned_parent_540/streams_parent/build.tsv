@@ -1,0 +1,5 @@
+wsg	status	minutes	n_full	n_minimal	km	n_straddle	km_straddle	max_straddle_m	why
+SETN	ok	0.049	81010	72851	26020.2414780514	3	0.003	1	
+PINE	ok	0.033	46777	40917	14814.5767970614	0	0	0	
+BULK	ok	0.024	42534	36371	14642.213915852	4	0.004	1	
+MORR	ok	0.018	28868	26788	9033.09639321247	0	0	0	

@@ -2,9 +2,10 @@
 # publish.sh — #540: add default_tuned_parent to the live habitat export.
 #
 # Usage: LNK540_REPO=<clean build worktree> LNK540_ROOT=<dir outside any checkout> \
-#   LNK540_OUT=<dir> R_LIBS=<lib with the pinned fresh> <bash 5.1+> publish.sh <seed|build|publish|readback>
+#   LNK540_OUT=<dir> R_LIBS=<lib with the pinned fresh> <bash 5.1+> publish.sh <seed|build|check|publish|readback>
 #   seed      copy the live root (every config it holds) to LNK540_ROOT
 #   build     export the four groups into it, then check_export.R
+#   check     check_export.R alone, on a root already built
 #   publish   refuses unless the live manifest is still the seeded one, then
 #             LNK_PUBLISH=1. Outward-facing: run it on the owner's word only
 #   readback  the published manifest and parts against the local root
@@ -34,8 +35,13 @@ case "${1:-}" in
     PGOPTIONS='-c random_page_cost=4 -c statement_timeout=10min' \
     Rscript data-raw/habitat_publish.R --root="$LNK540_ROOT" --configs="$C:fresh_$C" \
       --wsgs=BULK,MORR,PINE,SETN --report="$LNK540_OUT/report"
-    Rscript "$HERE/check_export.R" --root="$LNK540_ROOT" \
-      --seeded="$LNK540_OUT/seeded.json" --out="$LNK540_OUT" ;;
+    "$BASH" "$HERE/publish.sh" check ;;
+  check)
+    # The build rewrote the root's dependency map, so the live one is read again.
+    K=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["dependencies"]["key"])' "$LNK540_OUT/seeded.json")
+    aws s3 cp --only-show-errors "$T/$K" "$LNK540_OUT/live_dependencies.parquet"
+    Rscript "$HERE/check_export.R" --root="$LNK540_ROOT" --seeded="$LNK540_OUT/seeded.json" \
+      --deps="$LNK540_OUT/live_dependencies.parquet" --out="$LNK540_OUT" ;;
   publish)
     grep -q '^pass$' "$LNK540_OUT/export_verdict.txt" || { echo "REFUSE: check_export.R has not passed" >&2; exit 1; }
     [ "$(live_md5)" = "$(md5 -q "$LNK540_OUT/seeded.json")" ] || { echo "REFUSE: the live manifest is not the seeded one; seed and build again" >&2; exit 1; }
@@ -59,5 +65,5 @@ print(f"store: {len(ent) - len(bad)} of {len(ent)} manifest entries hold their m
 sys.exit(1 if bad or not ent else 0)
 P
     ;;
-  *) echo "usage: publish.sh <seed|build|publish|readback>" >&2; exit 2 ;;
+  *) echo "usage: publish.sh <seed|build|check|publish|readback>" >&2; exit 2 ;;
 esac
