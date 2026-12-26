@@ -64,13 +64,13 @@ No batch has a gate; headless `likely` for all three. Touches, done-when and why
 - [x] Also in step 7, edit the bodies of #502, #537, #577 and #332 as `findings.md` gives them, each old string checked to occur once in the live body first
 - [x] Step 8 on this branch, never the default branch
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #682` outside any code span
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #682` outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes; the tick check and coverage check stand in)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Proof: step 5's coverage check reads every frozen issue placed; step 7's tick check ticks every open move on a copy; `lanes` prints the three pairs above and no `UNKNOWN`; step 6's scan reads clean. Coverage, ticks and lanes were run on the draft in this session with a stand-in umbrella number, and read so.
