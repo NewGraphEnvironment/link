@@ -60,7 +60,7 @@ GR is in PINE only.
 | BT spawning | 1 m³/s, 500 m | 91.3 km | 0 |
 | CO rearing | 3 m³/s, 2,000 m | 35.9 km | 0 |
 
-Under `default`, with one pair on through-wetland lines, the same measurement gave 0 km (#462, `data-raw/logs/grad_parent_463/`). So a tuning that scored these pairs on the minimal network reads up to that much more habitat than this build holds.
+#462 measured 0 km for `default`'s one pair, chinook's on through-wetland lines, by channel width on BULK, SETN, MORK and COTR (`data-raw/logs/grad_parent_463/`). So a tuning that scored these pairs on the minimal network reads up to that much more habitat than this build holds.
 
 ## The export
 

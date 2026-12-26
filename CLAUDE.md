@@ -26,8 +26,8 @@ The settled findings behind the methods (what is known, with provenance and the 
 **Facts not worth re-deriving:**
 - **The near-river pairs are what still departs from the tuning network:** read on the parent's distance, `default_tuned`'s four pairs would let in up to 175 km of ST rearing and 106 of CH rearing on these groups; #462's 0 km was `default`'s one pair.
 - **An export of a bundle that fills discharge can stall on its plan:** `ANALYZE` the persist schema and set `PGOPTIONS='-c random_page_cost=4'` first (2 s a query, one per species and group, against over 31 min). `default` does not fill, so it is not affected. An autoanalyzed table can miss the last group a run wrote.
-- **An export clears `version_id` on every part and the dependency map, and PUBLISH writes it again,** and PUBLISH re-uploads every config's segment parts, so compare manifests on `md5`.
-- **The live root was exported 2026-12-25 by link 0.115.3** (241 groups of `default`, `acc-v10`); the statements below that name a 2026-11-14 export describe an earlier one.
+- **An export clears `version_id` on every part and the dependency map, and PUBLISH writes it again,** and PUBLISH re-uploads every config's segment parts, so compare parts on `md5` and the dependency map on its pairs (an export writes that file again).
+- **`default` in the live root was exported 2026-12-25 by link 0.115.3** (241 groups, `acc-v10`); the statements below that name a 2026-11-14 export describe an earlier one.
 - **If the export's columns change, the scheduled publish of `default` stops** until this config is exported again or removed.
 
 ## Status (2026-12-25) — coho in the Nazko; a timeout on the weekly CSV sync (#674)

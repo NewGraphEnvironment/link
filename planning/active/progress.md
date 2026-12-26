@@ -45,3 +45,7 @@
   each sentence names what it was measured over
 - Next: round 5, an enumeration (a finding sat inside a fix): every sentence written since round 3 against its source,
   and the two scripts' changes; then the verdict (step 4b, `INSIDE=yes`), `/planning-archive`, `/gh-pr-push` (`Bump: minor`)
+- Round 4 fixes: `008717d9`. Offline tests on it: 3,698 pass, 0 fail
+- Code-check round 5, the enumeration: 124 statements written since round 3, each against its source: 120 right, 4 with a
+  false part (wording only, one inside a round 4 fix), all fixed; the round 4 script changes hold on stubs
+- Next: the verdict, `/planning-archive`, `/gh-pr-push` (`Bump: minor`)

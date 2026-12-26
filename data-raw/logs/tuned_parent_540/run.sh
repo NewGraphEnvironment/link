@@ -77,7 +77,7 @@ step_parents() {
 }
 step_seed() {
   # The export joins the filled discharge inline, and the planner can look it up
-  # once per segment, scanning the national table each time (BBAR ran 31 min).
+  # once per segment, scanning the whole discharge table each time (BBAR ran 31 min).
   # Two things avoid it: statistics that hold every group (autovacuum's missed
   # the last one written), and dearer index lookups. The query then takes
   # about 2 s in all 27 groups (one per species and group). The plan moves, the rows do not. The bound makes a stall fail.
