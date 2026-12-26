@@ -32,3 +32,10 @@
 - `minimal` 36 min, `tuned` 255 min (49 groups), `parents` built and verified, all exit 0. `seed` stalled on a query plan
   and was restarted 2026-12-26 00:51 UTC with nested loops off, failed at its bound
   on ZYMO, and was restarted 01:12 UTC on fresh statistics and `random_page_cost=4` (findings, Errors); `parent` follows it
+
+## Phases 4, 5 and 6, 2026-12-26
+
+- Proof passes on the four groups; the export check passes and fails on four altered manifests; published 02:06 UTC and
+  read back, 2,974 of 2,974 entries at their md5 (`6c9c4b0e`)
+- Evidence README, research, RUNBOOK, NEWS and CLAUDE.md written
+- Next: a `/code-check branch` round over everything since round 3, the verdict, archive, PR

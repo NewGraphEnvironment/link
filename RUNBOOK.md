@@ -1339,8 +1339,12 @@ What follows from it:
   lines under `default`) reads `streams_near_river` on the working network, not the
   parent's. On the four proof groups that costs nothing: over all 1050/1150 segments the
   two distances differ on 94, none across 1,000 m (link#462, `data-raw/logs/grad_parent_463/`).
-  That was `default`'s one pair; `default_tuned_parent` carries more pairs, on more lines, and
-  its cost is measured on its own (`data-raw/logs/tuned_parent_540/`).
+  That was `default`'s one pair. `default_tuned_parent` carries four, on more lines, and there
+  the parent's distance would let in up to 175 km of ST rearing, 106 of CH rearing, 91 of BT
+  spawning and 36 of CO rearing on MORR, BULK, PINE and SETN (link#540,
+  `data-raw/logs/tuned_parent_540/`). To measure that for another bundle, run the minimal build
+  with `--keep-working`: a build persists only its own bundle's pairs and drops `mad_m3s` with
+  its working schema.
 - **For a few groups, seed the barriers below them** (`barriers_seed.R`, §8c) from the full
   build the parents were joined on, and run the few with `--buckets-exact`. A group with no
   parent rows cannot be modelled under a parent bundle, so in a closure run each downstream
@@ -1350,7 +1354,9 @@ On BULK, SETN, MORK and COTR a `default_parent` build holds `default`'s segments
 exactly, and every habitat difference sits on a segment whose gradient changed or in a
 connected cluster holding one. Rearing rises (CH +3.9 %, ST +3.3 % over the four groups),
 the way it does on the minimal network itself; spawning moves within 0.33 %
-(`data-raw/logs/grad_parent_463/README.md`).
+(`data-raw/logs/grad_parent_463/README.md`). A `default_tuned_parent` build passes the same
+checks against `default_tuned` on MORR, BULK, PINE and SETN: rearing rises by up to 2.7 % (CO)
+(`data-raw/logs/tuned_parent_540/README.md`).
 
 Only gradient is carried. Discharge needs no column: neither network crosses an FWA
 segment boundary, and discharge is per FWA segment, so a full segment and its parent read

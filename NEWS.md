@@ -1,3 +1,11 @@
+# link (development version)
+
+- **`default_tuned_parent` draws the knowledge repository's tuned thresholds on the slope they were tuned on** ([#540](https://github.com/NewGraphEnvironment/link/issues/540)). It is `default_tuned` with each full segment classified on the gradient of the `default_minimal_mad` segment it lies in. No other bundle's tokens or `config_hash` move, and no vocabulary row is added.
+  - Built for MORR, BULK, PINE and SETN and published beside `default` in the private habitat export. Segments and access equal `default_tuned`'s, and rearing rises by up to 2.7 % (coho).
+  - The near-river distances stay each segment's own: the parent's would let in up to 175 km more steelhead rearing over the four groups.
+  - `data-raw/streams_parent.R` accepts `cut-min`'s numbered successors, which it had refused since 0.93.0, and refuses a schema holding more than one `cut` token. `data-raw/barriers_seed.R` seeds a bundle that differs only in where it reads its gradient.
+  - Mechanics: RUNBOOK §6b, §8c. Evidence: `data-raw/logs/tuned_parent_540/`.
+
 # link 0.116.0
 
 - **`default` marks coho (CO) present in the Nazko (NAZR), by the rule the owner decided for coho in the upper Fraser** ([#669](https://github.com/NewGraphEnvironment/link/issues/669); backlog move 51, [#674](https://github.com/NewGraphEnvironment/link/issues/674), [#679](https://github.com/NewGraphEnvironment/link/pull/679)). A group comes in on surveys in two or more years, or on one survey confirmed by a photo, a genetic or an eDNA sample. It is the only presence cell that moves. `acc-v11` replaces `acc-v10` for the seven `default`-family bundles and their `config_hash` moves, so earlier builds of them read as another bundle; `bcfishpass`, `default_extrabreaks` and `default_rearbreaks` are unchanged.

@@ -89,25 +89,25 @@ In `data-raw/logs/tuned_parent_540/`, adapted from `data-raw/logs/grad_parent_46
 
 - [x] `study_area_verify.sql` passes for each run (4, 49 and 4 groups), and the parent run's downstream checks read `pass`,
       not `override`
-- [ ] Against `fresh_default_tuned`: same segments, same access, every gradient the parent's, and every habitat
+- [x] Against `fresh_default_tuned`: same segments, same access, every gradient the parent's, and every habitat
       difference on a changed-gradient segment or in a cluster holding one
-- [ ] km by species and group, tuned on own slope against parent slope
-- [ ] Every species the bundle models is compared, KO and RB included
-- [ ] The near-river cost for all four pairs, walked on the kept minimal streams: km that would change if each pair read
+- [x] km by species and group, tuned on own slope against parent slope
+- [x] Every species the bundle models is compared, KO and RB included
+- [x] The near-river cost for all four pairs, walked on the kept minimal streams: km that would change if each pair read
       the parent's distance. Reported, not fixed
 
 ## Phase 5: Export and publish
 
-- [ ] Root seeded from the live bucket; `habitat_publish.R --configs=default_tuned_parent:fresh_default_tuned_parent
+- [x] Root seeded from the live bucket; `habitat_publish.R --configs=default_tuned_parent:fresh_default_tuned_parent
       --wsgs=BULK,MORR,PINE,SETN`
-- [ ] Local check: the parts load back equal to the database, and `default`'s entries equal the live manifest's
-- [ ] The live manifest read again just before publishing; if a scheduled run replaced it, reseed and rebuild
-- [ ] Publish per decision 2, then read back and compare md5s
+- [x] Local check: the parts load back equal to the database, and `default`'s entries equal the live manifest's
+- [x] The live manifest read again just before publishing; if a scheduled run replaced it, reseed and rebuild
+- [x] Publish per decision 2, then read back and compare md5s
 
 ## Phase 6: Record
 
-- [ ] The driver's logs copied from the build worktree to the branch
-- [ ] Evidence README, `research/minimal_network.md`, `NEWS.md`, `CLAUDE.md` status
+- [x] The driver's logs copied from the build worktree to the branch
+- [x] Evidence README, `research/minimal_network.md`, `NEWS.md`, `CLAUDE.md` status
 - [ ] `/code-check branch`, `/planning-archive`, `/gh-pr-push`
 
 ## Owed at the end (reported, done after merge)
