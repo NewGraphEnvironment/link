@@ -108,7 +108,7 @@ In `data-raw/logs/tuned_parent_540/`, adapted from `data-raw/logs/grad_parent_46
 
 - [x] The driver's logs copied from the build worktree to the branch
 - [x] Evidence README, `research/minimal_network.md`, `NEWS.md`, `CLAUDE.md` status
-- [ ] `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+- [x] `/code-check branch`, `/planning-archive`, `/gh-pr-push`
 
 ## Owed at the end (reported, done after merge)
 
@@ -117,10 +117,10 @@ In `data-raw/logs/tuned_parent_540/`, adapted from `data-raw/logs/grad_parent_46
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 - Tests split by file into independent sets run side by side, with the live-database files in one set so they do
   not collide; then `lintr` on changed files. No test is skipped to save time.
