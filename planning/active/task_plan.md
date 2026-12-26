@@ -63,13 +63,13 @@ No batch has a gate; headless `likely` for all three. Touches, done-when and why
 - [x] Step 7: file the umbrella, write its number in place of `#990` in all seven lines (`grep -c '#990' planning/backlog.md` then prints 0), then the tick check, `lanes` and the model check; no closures to comment
 - [x] Also in step 7, edit the bodies of #502, #537, #577 and #332 as `findings.md` gives them, each old string checked to occur once in the live body first
 - [x] Step 8 on this branch, never the default branch
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #682` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the tick check and coverage check stand in)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes; the tick check and coverage check stand in)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 

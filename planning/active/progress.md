@@ -99,3 +99,8 @@ mandate; the merge stays with me.
 - Bodies of #502, #537, #577 and #332 edited, each read back equal to what was sent.
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`.
 - After round 4: the review map's grades were uploaded while the review ran, so the backlog, #537 and #683 now give that as a dated fact, and batch 69 says to keep `fresh_default_tuned` until its proof has run. `findings.md` keeps the texts as first filed.
+
+## Review, 2026-12-26
+
+- `/code-check branch`: five rounds. Round 1 found 3 (fixed), round 2 none, round 3 found 1 (fixed), round 4 found 2 (fixed), round 5 none. No finding was inside an earlier round's fix.
+- Next: `/planning-archive`, `/gh-pr-push`.
