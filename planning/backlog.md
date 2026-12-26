@@ -311,7 +311,8 @@ its step 5 from a bare `wait`, while the study-area driver has judged a remote c
 prints since #376 (`remote_run`, `data-raw/study_area_remote.sh`), so #677 is open; open work in the organization's
 other repositories on these subjects (`org:NewGraphEnvironment is:open "state_clean"`, `... "lnk_scenario_export"`,
 `... "discharge_fill"`, `... "skip_if_no_db"`): none that edits these files; #540 closed 2026-12-26 with PR #680
-(0.117.0), which leaves the review map's grades and its habitat layer (#332) next on the publish track; the published
+(0.117.0), which leaves the review map's habitat layer (#332) next on the publish track, since the grades it reads were
+uploaded the same day (knowledge#302); the published
 root's `default` was exported again on 2026-12-25 (241 groups, link 0.115.3) and carries `access`, which meets the
 first item of the list in #577's body, and the rest of that list stands as written there; the outside waits re-read: crate's snapshot contract (move 15), fwapg's
 decision on the default downstream walk (#366) and the habitat review map (move 25), all still open; fresh's latest
@@ -364,7 +365,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | done: https://github.com/NewGraphEnvironment/link/pull/544 | E | — | opus |
 | - [x] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/558 | E | 22, 24, 26 | fable then opus |
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
-| - [ ] 25 | #537 | 34: dams and barrier ingredients (1 issue) | **waiting** until the habitat review map is out (its target-group build landed 2026-12-26; its grades and layers are to come), since this move changes the `barriers` table every build reads | G | 40 | fable |
+| - [ ] 25 | #537 | 34: dams and barrier ingredients (1 issue) | **waiting** until the habitat review map is out (its target-group build and its grades landed 2026-12-26; its habitat layer, #332, is to come), since this move changes the `barriers` table every build reads | G | 40 | fable |
 | - [x] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/560 | H | — | sonnet |
 | - [x] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/562 | C | — | opus |
 | - [x] 30 | #565 | 39: two research files back under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/568 | C | 27 | sonnet |
@@ -394,7 +395,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (closed by PR #680), #332, the habitat layer the review map reads, GeoParquet since 2026-11-29 where its title says GeoPackage (knowledge#301), which waits on the private grade set of knowledge#302, free to run since #540 merged, #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on what its body lists under "Before it" and on the operator's word (the first item, an export that carries `access`, was met on 2026-12-25); #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #480 and #490, are placed in their moves) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (closed by PR #680), #332, the habitat layer the review map reads, a GeoParquet file (the grades it reads were uploaded on 2026-12-26, and its body gives their path and columns), #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on what its body lists under "Before it" and on the operator's word (the first item, an export that carries `access`, was met on 2026-12-25); #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #480 and #490, are placed in their moves) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -946,8 +947,8 @@ barrier rule can block a species, and a lift rule names the barrier kinds it may
 2026-12-25, from the draft in #479's archived plan. The files above are a start, not a full list: its plan searches
 again for every reader of what it changes. The export's barrier parts carry `blocks_species` too, and a one-group run loads them, so dropping that column
 (its first question) reaches what is published. Gate: the questions #678 lists; a deliberate departure from bcfishpass.
-It waits until the habitat review map is out: the map's target-group build, #540, landed on 2026-12-26 (0.117.0), and
-its grades and layers are still to come. Move 40, which edited `R/lnk_barriers_unify.R` too, is done.
+It waits until the habitat review map is out: the map's target-group build, #540, landed on 2026-12-26 (0.117.0) and
+its grades the same day, and its habitat layer (#332) is still to come. Move 40, which edited `R/lnk_barriers_unify.R` too, is done.
 Members: #678.
 
 ### 35. The vocabulary fill without the Imports floors
@@ -1610,8 +1611,8 @@ the pre-run gate's `segments` input, so if the plan shares a helper there, this 
 after its runs; `R/lnk_scenario_export.R` alone voids nothing. Gate: none. Done when: the exported rows of two groups,
 one of them CHWK, are identical before and after; every species of CHWK exports in under 60 s at default planner
 settings (the limit #681 used), and so does a group the `streams` statistics do not hold, proved on a scratch copy; and `CLAUDE.md` no longer tells a reader to set
-`random_page_cost`. The proof reads `fresh_default_tuned`, which holds CHWK and is due to be dropped once the review
-map's grades are done (#540's owed list), so it runs before that.
+`random_page_cost`. The proof reads `fresh_default_tuned`, which holds CHWK and is on #540's list of
+schemas to drop once the review map's grades are done. They are done, so keep that schema until this proof has run.
 Members: #681.
 
 ### 70. Live tests name their schemas per run

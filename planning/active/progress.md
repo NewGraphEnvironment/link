@@ -98,3 +98,4 @@ mandate; the merge stays with me.
 - Umbrella filed as #683 and written in place of the stand-in in seven lines. Every open move ticks on a copy; `lanes` prints the three planned pairs and no `UNKNOWN`; `next` names #683.
 - Bodies of #502, #537, #577 and #332 edited, each read back equal to what was sent.
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`.
+- After round 4: the review map's grades were uploaded while the review ran, so the backlog, #537 and #683 now give that as a dated fact, and batch 69 says to keep `fresh_default_tuned` until its proof has run. `findings.md` keeps the texts as first filed.
