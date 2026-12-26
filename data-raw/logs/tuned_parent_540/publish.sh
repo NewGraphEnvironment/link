@@ -27,6 +27,8 @@ case "${1:-}" in
     [ "$(live_md5)" = "$(md5 -q "$LNK540_OUT/seeded.json")" ] || { echo "REFUSE: the live manifest moved during the copy; seed again" >&2; exit 1; }
     echo "seeded: $(md5 -q "$LNK540_OUT/seeded.json")" ;;
   build)
+    # The plan run.sh's seed step needs, for the same export query.
+    PGOPTIONS='-c enable_nestloop=off -c statement_timeout=10min' \
     Rscript data-raw/habitat_publish.R --root="$LNK540_ROOT" --configs="$C:fresh_$C" \
       --wsgs=BULK,MORR,PINE,SETN --report="$LNK540_OUT/report"
     Rscript "$HERE/check_export.R" --root="$LNK540_ROOT" \

@@ -29,3 +29,5 @@
   one chain that stops at the first failure
 - `publish.sh` and `check_export.R` written for Phase 5 (an export's dependency map always covers the province, so four
   groups do not shrink what `default`'s readers use)
+- `minimal` 36 min, `tuned` 255 min (49 groups), `parents` built and verified, all exit 0. `seed` stalled on a query plan
+  and was restarted 2026-12-26 00:51 UTC with nested loops off for that step (findings, Errors); `parent` follows it
