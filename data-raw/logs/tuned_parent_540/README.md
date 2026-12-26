@@ -2,7 +2,7 @@
 
 **Question.** Does a build that reads knowledge's tuned thresholds (`default_tuned`) on each full segment's minimal-network parent's gradient, the gradient they were tuned on, change only what that gradient decides? What does it cost that the near-river distances stay each segment's own?
 
-**Answer.** Yes: on all four groups the segments and every access column are `default_tuned`'s, and every habitat difference sits on a segment whose gradient changed or in a cluster holding one. Rearing rises for most species, by 2.7 % at most (coho), and spawning moves by under 0.3 % for all but three. The near-river distances do cost something here: reading the parent's would let in up to 175 km more steelhead rearing and 106 km more chinook rearing. The build is published beside `default` at `s3://fresh-bc/habitat/fwa/v1` (private), config `default_tuned_parent`.
+**Answer.** Yes: on all four groups the segments and every access column are `default_tuned`'s, and every habitat difference sits on a segment whose gradient changed or in a cluster holding one. Over the four groups together, rearing rises for most species, by 2.7 % at most (coho), and spawning moves by under 0.3 % for all but GR, KO and SK; in one group a species can move more (sockeye rearing in BULK, 40 to 47 km). The near-river distances do cost something here: reading the parent's would let in up to 175 km more steelhead rearing and 106 km more chinook rearing. The build is published beside `default` at `s3://fresh-bc/habitat/fwa/v1` (private), config `default_tuned_parent`.
 
 ## Runs
 
@@ -64,11 +64,11 @@ Under `default`, with one pair on through-wetland lines, the same measurement ga
 
 ## The export
 
-`publish.sh` copied the live root, exported the four groups into it, and published. `check_export.R` passed first (`publish/`): each species' parts equal the database both ways in the groups that model it, the dependency map holds the live one's pairs, and every entry of `default` has its content unchanged. It was then shown to fail on four altered manifests. After the publish, all 2,974 manifest entries hold their md5 in the bucket. PUBLISH uploaded `default`'s 140 segment parts again with the same bytes, so their version ids moved.
+`publish.sh` copied the live root, exported the four groups into it, and published. `check_export.R` passed first (`publish/`): each species' rows equal the database both ways in the groups that model it, the dependency map holds the live one's pairs, and every entry of `default` has its content unchanged. Widened after the publish and run again on the same root, it compares 21 of the 28 columns (all but the seven ratios, which the export computes from them) and every column of the eight barrier parts (`export_check.csv`, `export_barriers.csv`). It fails on four altered manifests (`altered_manifests.txt`). After the publish, all 2,974 manifest entries hold their md5 in the bucket. PUBLISH uploaded `default`'s 140 segment parts again with the same bytes, so their version ids moved.
 
 ## What went wrong on the way
 
-- **The seed's export stalled twice on a query plan.** `lnk_scenario_export()` joins the filled discharge inline, and the planner can look it up once per segment, scanning the whole discharge table each time. BBAR ran 31 min. With `enable_nestloop=off`, a wrong fix passed on a plan check that looked for the wrong thing, ZYMO hit a 10 min bound: the table's statistics predated the last group written, so 23,859 segments read as 1. `ANALYZE` and `random_page_cost=4` bring every group to about 2 s. Only a bundle with `discharge_fill: true` can meet it.
+- **The seed's export stalled twice on a query plan.** `lnk_scenario_export()` joins the filled discharge inline, and the planner can look it up once per segment, scanning the whole discharge table each time. BBAR ran 31 min. With `enable_nestloop=off`, a wrong fix passed on a plan check that looked for the wrong thing, ZYMO hit a 10 min bound: the table's statistics predated the last group written, so 23,859 segments read as 1. `ANALYZE` and `random_page_cost=4` bring the query to about 2 s; the export runs one per species and group, 165 for these 27 groups. Only a bundle with `discharge_fill: true` can meet it.
 - **`check_export.R` first refused a good export:** it compared `version_id`, which an export clears; a named vector with an unnamed one; and every species in every group.
 
 ## Limits

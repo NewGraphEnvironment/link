@@ -79,8 +79,8 @@ step_seed() {
   # The export joins the filled discharge inline, and the planner can look it up
   # once per segment, scanning the national table each time (BBAR ran 31 min).
   # Two things avoid it: statistics that hold every group (autovacuum's missed
-  # the last one written), and dearer index lookups. All 27 groups then read in
-  # about 2 s each. The plan moves, the rows do not. The bound makes a stall fail.
+  # the last one written), and dearer index lookups. The query then takes
+  # about 2 s in all 27 groups (one per species and group). The plan moves, the rows do not. The bound makes a stall fail.
   q "SELECT format('ANALYZE %I.%I;', schemaname, tablename) FROM pg_tables WHERE schemaname = 'fresh_default_tuned'" |
     while IFS= read -r s; do q "$s" > /dev/null; done
   PGOPTIONS='-c random_page_cost=4 -c statement_timeout=10min' \

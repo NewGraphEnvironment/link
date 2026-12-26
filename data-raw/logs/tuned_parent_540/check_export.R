@@ -1,18 +1,22 @@
 #!/usr/bin/env Rscript
-# check_export.R — #540: the exported default_tuned_parent parts equal the
-# database, and nothing the live root held for any other config changed.
+# check_export.R — #540: the exported default_tuned_parent parts equal what the
+# database holds, and nothing the live root held for any other config changed.
 #
 #   R_LIBS=<lib> Rscript check_export.R --root=<export root> --seeded=<live manifest>
 #     --deps=<the live dependency map's file> --out=<dir>
 #
-# An entry is compared without its version_id: an export clears it on every
-# entry and PUBLISH writes the new one. A species is compared in the groups the
+# A part is compared without its version_id: an export clears it on every part
+# and on the dependency map, and PUBLISH writes the new one. A species is compared in the groups the
 # build's log says it modelled, and those pairs must be the exported ones.
 #
 # Loads the four groups' parts into a scratch table (lnk_db_load(), which checks
-# each part's md5) and compares it both ways with streams, streams_habitat_<sp>
-# and streams_access. Writes export_check.csv and export_verdict.txt; exit 1 on
-# any difference.
+# each part's md5) and compares them both ways with the persisted tables, and
+# discharge with the minimal build's kept working streams (no persisted table
+# holds it, and both builds read one value per FWA segment). Compared: 21 of the
+# 28 columns, all but the seven ratios, which the export computes from them and
+# the logged thresholds. The barriers and barrier_overrides parts are compared
+# row for row on every column. Writes export_check.csv, export_barriers.csv and
+# export_verdict.txt; exit 1 on any difference.
 suppressPackageStartupMessages(pkgload::load_all(quiet = TRUE))
 opt <- function(n) sub(paste0("^--", n, "="), "", grep(paste0("^--", n, "="), commandArgs(TRUE), value = TRUE))
 root <- opt("root"); seeded <- opt("seeded"); out <- opt("out"); deps <- opt("deps")
@@ -78,21 +82,34 @@ log <- DBI::dbGetQuery(conn, sprintf(
 got <- DBI::dbGetQuery(conn, "SELECT DISTINCT watershed_group_code::text AS wsg, species::text AS sp FROM zz540_minimal.export")
 bad(nrow(log) == 0L || !setequal(paste(log$wsg, log$sp), paste(got$wsg, got$sp)),
     "the exported groups and species are not the ones the build modelled")
+DBI::dbExecute(conn, paste("CREATE TEMP TABLE zz540_q AS", paste(sprintf(
+  "SELECT DISTINCT '%s'::text AS wsg, linear_feature_id::bigint AS lf, mad_m3s, mad_m3s_source FROM zz540_minimal.%s",
+  wsgs, tolower(wsgs)), collapse = " UNION ALL ")))
+DBI::dbExecute(conn, "CREATE UNIQUE INDEX ON zz540_q (wsg, lf)")
+DBI::dbExecute(conn, "ANALYZE zz540_q")
 cols <- c("accessible", "spawning", "rearing", "lake_rearing", "wetland_rearing")
 res <- do.call(rbind, lapply(sp, function(x) {
   l <- tolower(x)
   db <- sprintf(
     "SELECT s.watershed_group_code::text AS wsg, s.blue_line_key, s.downstream_route_measure AS dm,
-            s.upstream_route_measure AS um, s.length_metre AS len, s.gradient::double precision AS g, %s, a.access_%s::integer AS access
-       FROM %s.streams s
-       LEFT JOIN %s.streams_habitat_%s h USING (id_segment, watershed_group_code)
-       LEFT JOIN %s.streams_access a USING (id_segment, watershed_group_code)
-      WHERE s.watershed_group_code IN (%s)",
-    paste(sprintf("coalesce(h.%1$s, false) AS %1$s", cols), collapse = ", "), l, S, S, l, S,
+            s.upstream_route_measure AS um, s.length_metre AS len, s.gradient::double precision AS g, %1$s,
+            a.access_%2$s::integer AS access, s.linear_feature_id::bigint AS lf, s.stream_order::integer AS o,
+            s.edge_type::integer AS e, s.channel_width::double precision AS cw, s.channel_width_source::text AS cws,
+            a.has_barriers_%2$s_dnstr AS hb, nullif(split_part(m.mapping_code_%2$s, ';', 2), '') AS mb,
+            q.mad_m3s AS q, q.mad_m3s_source AS qs
+       FROM %3$s.streams s
+       LEFT JOIN %3$s.streams_habitat_%2$s h USING (id_segment, watershed_group_code)
+       LEFT JOIN %3$s.streams_access a USING (id_segment, watershed_group_code)
+       LEFT JOIN %3$s.streams_mapping_code m USING (id_segment, watershed_group_code)
+       LEFT JOIN zz540_q q ON q.wsg = s.watershed_group_code AND q.lf = s.linear_feature_id
+      WHERE s.watershed_group_code IN (%4$s)",
+    paste(sprintf("coalesce(h.%1$s, false) AS %1$s", cols), collapse = ", "), l, S,
     paste(sprintf("'%s'", unique(log$wsg[log$sp == x])), collapse = ", "))
   ex <- sprintf(
     "SELECT watershed_group_code::text AS wsg, blue_line_key, downstream_route_measure AS dm,
-            upstream_route_measure AS um, length_metre AS len, gradient AS g, %s, access
+            upstream_route_measure AS um, length_metre AS len, gradient AS g, %s, access,
+            linear_feature_id::bigint, stream_order, edge_type, channel_width, channel_width_source::text,
+            has_barriers_dnstr, mapping_code_barrier::text, mad_m3s, mad_m3s_source::text
        FROM zz540_minimal.export WHERE species = '%s'", paste(cols, collapse = ", "), x)
   d <- DBI::dbGetQuery(conn, sprintf(
     "SELECT (SELECT count(*) FROM (%1$s) a)::integer AS n_db, (SELECT count(*) FROM (%2$s) b)::integer AS n_export,
@@ -105,7 +122,31 @@ print(res)
 bad(nrow(res) == 0L || any(res$n_db == 0L), "a species has no rows to compare")
 bad(any(res$db_only != 0L | res$export_only != 0L), "the parts differ from the database")
 DBI::dbExecute(conn, "DROP TABLE zz540_minimal.export")
+
+# --- the barrier parts, every column ------------------------------------------
+con <- DBI::dbConnect(duckdb::duckdb())
+gp <- Filter(function(e) identical(e$config, C), new$group_parts)
+bar <- do.call(rbind, lapply(gp, function(e) {
+  tb <- basename(e$dataset)
+  ex <- DBI::dbGetQuery(con, sprintf("SELECT * EXCLUDE (config) FROM read_parquet('%s')", file.path(root, e$key)))
+  num <- c("blue_line_key", "watershed_key", "downstream_route_measure")
+  sel <- vapply(names(ex), function(n) {
+    if (n %in% num) return(n)
+    if (n == "geom") return("encode(ST_AsBinary(geom), 'hex') AS geom")
+    sprintf("%1$s::text AS %1$s", n)
+  }, "")
+  db <- DBI::dbGetQuery(conn, sprintf("SELECT %s FROM %s.%s WHERE watershed_group_code = '%s'",
+                                      paste(sel, collapse = ", "), S, tb, e$wsg))
+  if (!is.null(ex$geom)) ex$geom <- tolower(ex$geom)
+  key <- function(d) sort(do.call(paste, c(lapply(d, function(v) if (is.numeric(v)) sprintf("%.17g", v) else v), sep = "|")), method = "radix")
+  data.frame(dataset = tb, wsg = e$wsg, n_db = nrow(db), n_export = nrow(ex), same = identical(key(db), key(ex)))
+}))
+DBI::dbDisconnect(con, shutdown = TRUE)
 DBI::dbDisconnect(conn)
+utils::write.csv(bar, file.path(out, "export_barriers.csv"), row.names = FALSE)
+print(bar)
+bad(nrow(bar) != 2L * length(wsgs) || !all(bar$same) || any(bar$n_db[bar$dataset == "barriers"] == 0L),
+    "a barrier part differs from the database")
 if (length(fail)) {
   writeLines(c("fail", fail), verdict)
   stop(paste(fail, collapse = "; "), call. = FALSE)

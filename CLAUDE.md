@@ -19,15 +19,15 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-12-26) — knowledge's tuned thresholds on the parent gradient, `default_tuned_parent`, for four groups (#540)
 
-**`default_tuned_parent` (`extends: default_tuned`, schema `fresh_default_tuned_parent`) reads each full segment's `default_minimal_mad` parent's gradient,** under `cut-full-top-5 acc-v11 grad-parent-2 q-wet-fill`; no vocabulary row is added and no other bundle's `config_hash` moves. Built for MORR, BULK, PINE and SETN (run `20261226_011920-2e8703f0`) and published beside `default` at `s3://fresh-bc/habitat/fwa/v1`. Segments and access equal `default_tuned`'s; rearing rises by up to 2.7 % (CO). Mechanics: RUNBOOK §6b, §8c. Write-up: `research/minimal_network.md`. Evidence: `data-raw/logs/tuned_parent_540/`.
+**`default_tuned_parent` (`extends: default_tuned`, schema `fresh_default_tuned_parent`) reads each full segment's `default_minimal_mad` parent's gradient,** under `cut-full-top-5 acc-v11 grad-parent-2 q-wet-fill`; no vocabulary row is added and no other bundle's `config_hash` moves. Built for MORR, BULK, PINE and SETN (run `20261226_011920-2e8703f0`) and published beside `default` at `s3://fresh-bc/habitat/fwa/v1`. Segments and access equal `default_tuned`'s; over the four together rearing rises by up to 2.7 % (CO), in one group by more (BULK SK, 40 to 47 km). Mechanics: RUNBOOK §6b, §8c. Write-up: `research/minimal_network.md`. Evidence: `data-raw/logs/tuned_parent_540/`.
 
 **Owed:** tell the knowledge repository the config, schema, run id, address and limits (the evidence README); the export's inline discharge join (an issue drafted, on the owner's word); the pre-run gate before the next provincial run (`inst/extdata/` changed); drop the build worktree, its R library, the export root, `zz540_minimal` and the three persist schemas once knowledge has graded, on the owner's word.
 
 **Facts not worth re-deriving:**
 - **The near-river pairs are what still departs from the tuning network:** read on the parent's distance, `default_tuned`'s four pairs would let in up to 175 km of ST rearing and 106 of CH rearing on these groups; #462's 0 km was `default`'s one pair.
-- **An export of a bundle that fills discharge can stall on its plan:** `ANALYZE` the persist schema and set `PGOPTIONS='-c random_page_cost=4'` first (2 s a group, against over 31 min). `default` does not fill, so it is not affected. An autoanalyzed table can miss the last group a run wrote.
-- **An export clears `version_id` on every manifest entry and PUBLISH writes it again,** and PUBLISH re-uploads every config's segment parts, so compare manifests on `md5`.
-- **The live root was exported 2026-12-25 by link 0.115.3** (241 groups of `default`, `acc-v10`); the statements below that name a 2026-11-14 export describe the one before it.
+- **An export of a bundle that fills discharge can stall on its plan:** `ANALYZE` the persist schema and set `PGOPTIONS='-c random_page_cost=4'` first (2 s a query, one per species and group, against over 31 min). `default` does not fill, so it is not affected. An autoanalyzed table can miss the last group a run wrote.
+- **An export clears `version_id` on every part and the dependency map, and PUBLISH writes it again,** and PUBLISH re-uploads every config's segment parts, so compare manifests on `md5`.
+- **The live root was exported 2026-12-25 by link 0.115.3** (241 groups of `default`, `acc-v10`); the statements below that name a 2026-11-14 export describe an earlier one.
 - **If the export's columns change, the scheduled publish of `default` stops** until this config is exported again or removed.
 
 ## Status (2026-12-25) — coho in the Nazko; a timeout on the weekly CSV sync (#674)

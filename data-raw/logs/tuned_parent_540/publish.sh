@@ -21,6 +21,8 @@ cd "$LNK540_REPO"
 [ -z "$(git status --porcelain -- . ':(exclude)data-raw/logs')" ] || { echo "REFUSE: $LNK540_REPO is not clean" >&2; exit 1; }
 live_md5() { aws s3 cp --only-show-errors "$T/manifest.json" "$LNK540_OUT/live_now.json" && md5 -q "$LNK540_OUT/live_now.json"; }
 
+# A verdict is of one root: whatever changes or rechecks the root drops it first.
+case "${1:-}" in seed | build | check) rm -f "$LNK540_OUT/export_verdict.txt" ;; esac
 case "${1:-}" in
   seed)
     aws s3 sync --only-show-errors --delete "$T" "$LNK540_ROOT"

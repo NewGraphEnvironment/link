@@ -39,3 +39,9 @@
   read back, 2,974 of 2,974 entries at their md5 (`6c9c4b0e`)
 - Evidence README, research, RUNBOOK, NEWS and CLAUDE.md written
 - Next: a `/code-check branch` round over everything since round 3, the verdict, archive, PR
+- Tests on the final tree (`a40020b8`): offline 3,698 pass, live 4,912 pass, 4 skip, 0 fail
+- Code-check round 4: 6 findings, none in the package or the published data; 4 and 6 sit inside the seed and `version_id`
+  fixes. All fixed: the verdict is dropped when the root changes, the check covers 21 columns and the barrier parts, and
+  each sentence names what it was measured over
+- Next: round 5, an enumeration (a finding sat inside a fix): every sentence written since round 3 against its source,
+  and the two scripts' changes; then the verdict (step 4b, `INSIDE=yes`), `/planning-archive`, `/gh-pr-push` (`Bump: minor`)

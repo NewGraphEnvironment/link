@@ -1355,8 +1355,8 @@ exactly, and every habitat difference sits on a segment whose gradient changed o
 connected cluster holding one. Rearing rises (CH +3.9 %, ST +3.3 % over the four groups),
 the way it does on the minimal network itself; spawning moves within 0.33 %
 (`data-raw/logs/grad_parent_463/README.md`). A `default_tuned_parent` build passes the same
-checks against `default_tuned` on MORR, BULK, PINE and SETN: rearing rises by up to 2.7 % (CO)
-(`data-raw/logs/tuned_parent_540/README.md`).
+checks against `default_tuned` on MORR, BULK, PINE and SETN: over the four groups rearing
+rises by up to 2.7 % (CO) (`data-raw/logs/tuned_parent_540/README.md`).
 
 Only gradient is carried. Discharge needs no column: neither network crosses an FWA
 segment boundary, and discharge is per FWA segment, so a full segment and its parent read
