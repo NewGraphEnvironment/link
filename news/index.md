@@ -1,13 +1,14 @@
 # Changelog
 
-## link (development version)
+## link 0.117.0
 
 - **`default_tuned_parent` draws the knowledge repository’s tuned
   thresholds on the slope they were tuned on**
-  ([\#540](https://github.com/NewGraphEnvironment/link/issues/540)). It
-  is `default_tuned` with each full segment classified on the gradient
-  of the `default_minimal_mad` segment it lies in. No other bundle’s
-  tokens or `config_hash` move, and no vocabulary row is added.
+  ([\#540](https://github.com/NewGraphEnvironment/link/issues/540),
+  [\#680](https://github.com/NewGraphEnvironment/link/pull/680)). It is
+  `default_tuned` with each full segment classified on the gradient of
+  the `default_minimal_mad` segment it lies in. No other bundle’s tokens
+  or `config_hash` move, and no vocabulary row is added.
   - Built for MORR, BULK, PINE and SETN and published beside `default`
     in the private habitat export. Segments and access equal
     `default_tuned`’s, and over the four groups together rearing rises
