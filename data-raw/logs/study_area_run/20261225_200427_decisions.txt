@@ -1,0 +1,5 @@
+  focal MORR,BULK,PINE,SETN: 11 kept
+    BT,CH,CM,CO,KO,PK,RB,SK,ST: 7 groups (LFRA,LSKE,HARR,KLUM,FRCN,BULK,SETN)
+    BT,GR,RB: 2 groups (LPCE,PINE)
+    BT,CH,CM,CO,PK,RB,SK,ST: 1 group (KISP)
+    BT,CH,CO,PK,RB,SK,ST: 1 group (MORR)

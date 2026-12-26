@@ -1,0 +1,15 @@
+[study_area_compare] 21 rows across 4/4 WSGs -> ~/Projects/repo/link-540-build/data-raw/logs/study_area_run/20261225_192738_compare.csv
+# A tibble: 21 × 7
+   wsg   species total_segs match_pct n_diffs top_pattern      top_pattern_count
+ * <chr> <chr>        <int>     <dbl>   <int> <chr>                        <int>
+ 1 BULK  BT           36233      89.5    3806 "REAR;NONE | AC…               363
+ 2 BULK  CH           36233      92.4    2753 "ACCESS;NONE | …               665
+ 3 BULK  CM           36233      87.6    4475 "SPAWN;NONE | A…              3290
+ 4 BULK  CO           36233      90.4    3484 "REAR;NONE | AC…               659
+ 5 BULK  PK           36233      94.5    1980 "ACCESS;NONE | …              1064
+ 6 BULK  SK           36233      99.0     371 "ACCESS;NONE | "               110
+ 7 BULK  ST           36233      90.4    3484 "REAR;NONE | AC…               875
+ 8 MORR  BT           26764      90.3    2607 "REAR;NONE | AC…              1038
+ 9 MORR  CH           26764      89.0    2956 "REAR;NONE | AC…              1670
+10 MORR  CO           26764      87.3    3411 "REAR;NONE | AC…              1809
+# ℹ 11 more rows

@@ -1,0 +1,40 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] MORR prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_morr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_morr" does not exist, skipping
+
+[wsg_recompute_one] MORR downstream check pass in 0.8 s
+[wsg_recompute_one] MORR habitat gate: 1313 segments (653.351 km) settled
+[wsg_recompute_one] MORR recomputed in 0.58 min (persist=fresh_default_tuned_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SETN prologue 0.95 s
+NOTICE:  table "zz_lnk_access_prior_setn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_setn" does not exist, skipping
+
+[wsg_recompute_one] SETN downstream check pass in 1.8 s
+[wsg_recompute_one] SETN habitat gate: 4822 segments (1393.170 km) settled
+[wsg_recompute_one] SETN recomputed in 1.56 min (persist=fresh_default_tuned_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] PINE prologue 1.02 s
+NOTICE:  table "zz_lnk_access_prior_pine" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_pine" does not exist, skipping
+
+[wsg_recompute_one] PINE downstream check pass in 1.7 s
+[wsg_recompute_one] PINE habitat gate: 682 segments (298.285 km) settled
+[wsg_recompute_one] PINE recomputed in 0.55 min (persist=fresh_default_tuned_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BULK prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_bulk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bulk" does not exist, skipping
+
+[wsg_recompute_one] BULK downstream check pass in 0.9 s
+[wsg_recompute_one] BULK habitat gate: 709 segments (214.746 km) settled
+[wsg_recompute_one] BULK recomputed in 1.02 min (persist=fresh_default_tuned_parent)

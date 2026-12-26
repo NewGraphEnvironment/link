@@ -1,0 +1,4 @@
+NOTICE:  NOTE: 21 group(s) recomputed unchecked, the post-condition overridden (reason in fresh_default_tuned.log_recompute.notes; link#546): COLR, COTR, DOGC, FINA, KHOR, LARL, LNAR, MFRA, MORK, MSKE, NARC, NASR, OKAN, PARA, TABR, THOM, TWAC, UBTN, UNAR, UPCE, USKE
+NOTICE:  one holder per position (link#386): judged 49 group(s) built at 0.93.0 or later
+NOTICE:  PSCIS placement (link#529): judged 49 group(s) built at 0.96.0 or later
+NOTICE:  PASS: run 20261225_200427-72714fce -- 49 WSG(s), all modelled, recomputed, settled, segmented and provenanced

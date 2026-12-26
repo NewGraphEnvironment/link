@@ -10,11 +10,12 @@
 #   - both builds are closed, neither link nor fresh was dirty, fresh's sha
 #     is known;
 #   - each schema holds one link_sha, fresh_sha, config_name, config_hash,
-#     token_acc, token_flow and token_grad;
+#     token_cut, token_acc, token_flow and token_grad;
 #   - the two sides share fresh_sha, token_acc, token_flow and token_grad, and
 #     each group's species;
-#   - the minimal side's cut token is cut-min and the full side's a cut-full-*
-#     token (so a schema is never paired with itself);
+#   - the minimal side's cut token is cut-min or a numbered successor
+#     (cut-min-2, link#386) and the full side's a cut-full-* token (so a
+#     schema is never paired with itself);
 #   - the code between the two link_shas is the same on the modelling path,
 #     judged as the pre-run gate judges a record (pretest_record_check()):
 #     the same fresh pin in DESCRIPTION, and every file changed between the
@@ -69,7 +70,7 @@ streams_parent_rows_why <- function(pair) {
   if (any(dirty)) return(paste0("builds from a dirty or unknown tree: ", grp(pair, dirty)))
   if (anyNA(pair$fresh_sha)) return(paste0("no fresh sha: ", grp(pair, is.na(pair$fresh_sha))))
   per_side <- c("link_sha", "fresh_sha", "config_name", "config_hash",
-                "token_acc", "token_flow", "token_grad")
+                "token_cut", "token_acc", "token_flow", "token_grad")
   for (side in list(f, m)) {
     for (col in per_side) {
       v <- unique(side[[col]])
@@ -85,7 +86,9 @@ streams_parent_rows_why <- function(pair) {
                      m$schema[1], m[[col]][1]))
     }
   }
-  if (!all(m$token_cut %in% "cut-min")) {
+  # A successor token is still the minimal network: the vocabulary retires
+  # cut-min for cut-min-2 when the code moves its cuts (link#386, link#540).
+  if (!all(grepl("^cut-min(-[0-9]+)?$", m$token_cut))) {
     return(sprintf("%s is not cut at cut-min: %s", m$schema[1],
                    paste(sort(unique(m$token_cut)), collapse = ", ")))
   }

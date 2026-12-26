@@ -37,6 +37,40 @@ test_that("a pair built alike joins", {
   expect_identical(e$streams_parent_rows_why(spb_pair()), "")
 })
 
+test_that("a pair on a later minimal cut token joins; one token per side (#540)", {
+  e <- spb_env()
+  # cut-min was retired for cut-min-2 (#386): a numbered successor is still
+  # the minimal network, whatever its number.
+  for (cut in c("cut-min-2", "cut-min-13")) {
+    p <- spb_pair()
+    p$token_cut[3:4] <- cut
+    expect_identical(e$streams_parent_rows_why(p), "", info = cut)
+  }
+  for (cut in c("cut-min-", "cut-min-x", "cut-minimal", "xcut-min", NA)) {
+    p <- spb_pair()
+    p$token_cut[3:4] <- cut
+    expect_true(nzchar(e$streams_parent_rows_why(p)), info = cut)
+  }
+  # Two cut tokens in one schema are two networks.
+  p <- spb_pair()
+  p$token_cut[4] <- "cut-min-2"
+  expect_match(e$streams_parent_rows_why(p),
+               "fresh_default_minimal holds 2 values of token_cut")
+  p <- spb_pair()
+  p$token_cut[2] <- "cut-full-top-5"
+  expect_match(e$streams_parent_rows_why(p),
+               "fresh_default holds 2 values of token_cut")
+})
+
+test_that("the live minimal bundles' cut tokens pass the pair guard (#540)", {
+  e <- spb_env()
+  for (b in c("default_minimal", "default_minimal_mad")) {
+    p <- spb_pair()
+    p$token_cut[3:4] <- lnk_vocabulary_resolve(lnk_config(b))[["cut"]]
+    expect_identical(e$streams_parent_rows_why(p), "", info = b)
+  }
+})
+
 test_that("each way a pair can differ refuses, naming why", {
   e <- spb_env()
   set <- function(col, i, v) {

@@ -29,7 +29,7 @@ test_that("a gradient setting is checked when the manifest loads", {
   expect_error(lnk_config(dir), "source must be segment or parent")
 })
 
-test_that("only default_parent resolves grad-parent, and only its grad differs from default", {
+test_that("default_parent resolves grad-parent, and only its grad differs from default", {
   par <- lnk_vocabulary_resolve(lnk_config("default_parent"))
   def <- lnk_vocabulary_resolve(lnk_config("default"))
   expect_identical(par[["grad"]], "grad-parent-2")
@@ -59,6 +59,11 @@ test_that("a parent setting whose minimal config is not a cut-min sibling refuse
   expect_error(link:::.lnk_gradient_parent(with_min("default_minimal",
                                                     schema_minimal = "elsewhere")),
                "schema_minimal elsewhere is not minimal_config")
+  # default_tuned reads wet's discharge, so its parents cannot come from
+  # default_minimal, which reads fwapg's (#540).
+  tuned <- lnk_config("default_tuned_parent")
+  tuned$pipeline$gradient$minimal_config <- "default_minimal"
+  expect_error(lnk_vocabulary_resolve(tuned), "another flow spec")
   same <- with_min("default_minimal", schema_minimal = "fresh_default_minimal")
   expect_identical(link:::.lnk_gradient_parent(same)$schema_minimal,
                    "fresh_default_minimal")

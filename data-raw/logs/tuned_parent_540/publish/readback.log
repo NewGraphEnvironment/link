@@ -1,0 +1,3 @@
+manifest: the local root's, byte for byte
+readback: 31 files equal the local root's
+store: 2974 of 2974 manifest entries hold their md5

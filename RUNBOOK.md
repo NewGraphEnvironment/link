@@ -1160,7 +1160,7 @@ to its `log` row (`token_cut`, `token_acc`, `token_grad`, `token_flow`).
 |---|---|---|---|
 | cut | `cut-` | break sources in order, `observation_breaks` (when observations cut), gradient classes, and which of the definite-barrier, control and habitat-classification files the bundle declares | canonical string |
 | acc | `acc-` | the modelled species, each species' `access_gradient_max` and `observation_*` lifts, the presence table, `pipeline: observation_upstream` (resolved; #401), the gradient class each access label maps to (`.lnk_classes_bcfp`, held in code), and the presence groups (the bundle's `presence_groups.csv` since #292, else `lnk_presence()`'s default) | sha256 of the parsed values |
-| grad | `grad-` | how segment gradient is measured | `gradient=segment` (`grad-seg`, every bundle but one); `gradient=parent;parent_cut=cut-min` (`grad-parent`, `default_parent`, below); `gradient=fwa_segment` (`grad-fwa`, which no build writes: a consumer's name for reading the Freshwater Atlas segment's gradient) |
+| grad | `grad-` | how segment gradient is measured | `gradient=segment` (`grad-seg`, every bundle but two); `gradient=parent;parent_cut=cut-min-2` (`grad-parent-2`, `default_parent` and `default_tuned_parent`, below; `grad-parent` until 0.93.0); `gradient=fwa_segment` (`grad-fwa`, which no build writes: a consumer's name for reading the Freshwater Atlas segment's gradient) |
 | flow | `q-` | `discharge_source` and `discharge_fill` | canonical string |
 
 **How a cut token is keyed.** `cut-<source set>[-<qualifier>...]`: the source set says
@@ -1267,7 +1267,8 @@ both networks' km, and every full segment gets a row. The group's rows are repla
 transaction, so a refusal leaves the old ones. `data-raw/streams_parent_build.R` runs it
 over every group both schemas hold, after judging the pair once: both builds closed and
 clean, one `link_sha`, `fresh_sha`, `config_name`, `config_hash` and `acc`, `flow` and
-`grad` token per schema and the same across them, `cut-min` against a `cut-full-*` token,
+`grad` token per schema and the same across them, one cut token per schema, `cut-min` or a
+numbered successor (`cut-min-2`) against a `cut-full-*` token,
 the same species per group, and no modelling-path change between the two `link_sha`s,
 judged as the pre-run gate judges a record (`pretest_inputs.csv`, the fresh pin, and a
 `none` file not reached from `wsg_run_one.R` at HEAD). Raw sha equality is not needed: the
@@ -1282,8 +1283,8 @@ segments without a row, and rows whose `overlap_m + straddle_m` is not the segme
 `length_metre`. A reader can apply that last test itself: it is the guard against a stale
 row that `run_id_full` cannot give without the log.
 
-**Its token, and the build that reads it (link#463).** `grad-parent`
-(`gradient=parent;parent_cut=cut-min`) names reading the parent's gradient on a full
+**Its token, and the build that reads it (link#463).** `grad-parent-2`
+(`gradient=parent;parent_cut=cut-min-2`; `grad-parent` on `cut-min` until 0.93.0) names reading the parent's gradient on a full
 network, apart from `grad-seg` on the same network. A bundle gets it with:
 
 ```yaml
@@ -1301,11 +1302,18 @@ parent's `gradient_minimal`, so a rule tuned on the minimal network reads the gr
 was tuned on. `.lnk_config_pipeline_check()` validates the keys at load (`source: segment`
 is the default and takes no other key).
 
+`default_tuned_parent` (`extends: default_tuned`, link#540) does the same for knowledge's tuned
+thresholds: `schema_full: fresh_default_tuned` and `minimal_config: default_minimal_mad`. Its
+parents cannot come from `default_minimal`, because the grad spec refuses a minimal config
+whose flow differs, and `default_tuned` reads wet's discharge with the fill. It resolves to
+`default_tuned`'s tokens but `grad-parent-2`. What follows holds for both bundles, each with
+its own full and minimal schemas.
+
 Two judgements guard it. **Before the log row opens** (`.lnk_gradient_parent_judge()`), it
 refuses unless the persist schema is neither `schema_full` nor the minimal schema, the
 group's newest builds in both are closed, clean, on one fresh sha, with the same species,
 the parent bundle's `cut`, `acc` and `flow` tokens and `grad-seg` (the minimal one with
-`cut-min`), and `streams_parent` holds a row for every segment, joined from exactly those
+the cut its grad token names, `cut-min-2`), and `streams_parent` holds a row for every segment, joined from exactly those
 two runs on that minimal schema, each row's `overlap_m + straddle_m` the segment's length.
 **Before setting gradient** (`.lnk_gradient_parent_apply()`), it reads the newest builds
 again and refuses if either was re-modelled since the judgement. It then maps each working
@@ -1331,12 +1339,24 @@ What follows from it:
   lines under `default`) reads `streams_near_river` on the working network, not the
   parent's. On the four proof groups that costs nothing: over all 1050/1150 segments the
   two distances differ on 94, none across 1,000 m (link#462, `data-raw/logs/grad_parent_463/`).
+  That was `default`'s one pair. `default_tuned_parent` carries four, on more lines, and there
+  the parent's distance would let in up to 175 km of ST rearing, 106 of CH rearing, 91 of BT
+  spawning and 36 of CO rearing on MORR, BULK, PINE and SETN (link#540,
+  `data-raw/logs/tuned_parent_540/`). To measure that for another bundle, run the minimal build
+  with `--keep-working`: a build persists only its own bundle's pairs and drops `mad_m3s` with
+  its working schema.
+- **For a few groups, seed the barriers below them** (`barriers_seed.R`, §8c) from the full
+  build the parents were joined on, and run the few with `--buckets-exact`. A group with no
+  parent rows cannot be modelled under a parent bundle, so in a closure run each downstream
+  group fails in turn, the few still build, and the run ends INCOMPLETE.
 
 On BULK, SETN, MORK and COTR a `default_parent` build holds `default`'s segments and access
 exactly, and every habitat difference sits on a segment whose gradient changed or in a
 connected cluster holding one. Rearing rises (CH +3.9 %, ST +3.3 % over the four groups),
 the way it does on the minimal network itself; spawning moves within 0.33 %
-(`data-raw/logs/grad_parent_463/README.md`).
+(`data-raw/logs/grad_parent_463/README.md`). A `default_tuned_parent` build passes the same
+checks against `default_tuned` on MORR, BULK, PINE and SETN: over the four groups rearing
+rises by up to 2.7 % (CO) (`data-raw/logs/tuned_parent_540/README.md`).
 
 Only gradient is carried. Discharge needs no column: neither network crosses an FWA
 segment boundary, and discharge is per FWA segment, so a full segment and its parent read
@@ -2525,6 +2545,10 @@ next dispatch.**
     segments, access and habitat, other barrier-below marks and second tokens. It needs
     wet's table as `default_tuned` does, and `barriers_seed.R` refuses to seed it from
     another bundle, because its barrier rules differ.
+  - **`default_tuned_parent`** (#540) is `default_tuned` with each segment reading its
+    minimal parent's gradient (`fresh_default_tuned_parent`), so set beside
+    `default_tuned` it measures the parent gradient alone: the same segments and access
+    (§6b, "Its token, and the build that reads it").
   - **Every host that runs a wet config needs wet's table**, `cw` groups included,
     because prepare joins discharge for every group; prepare stops with the load
     command when it is missing. `lnk_preflight_discharge(conn, cfg)` checks a database.
@@ -2773,7 +2797,8 @@ Rscript data-raw/barriers_seed.R --from=default:zz480_default \
 
 It refuses, before writing anything, when the two bundles resolve to another `cut` or `acc` token,
 model other species, read another override file (bar the habitat thresholds and method table) or
-another pipeline key (bar the schema and the discharge source and fill); when a source group's
+another pipeline key (bar the schema, the discharge source and fill, and the gradient source, which
+no barrier row reads: link#540); when a source group's
 newest finished build is not the source bundle as it is now (its tokens, config and `config_hash`);
 and when `--root` holds another build of a group. It exports the groups once into `--root`
 (`lnk_scenario_export()`, reused by a later call whose manifest names them and those builds) and loads, per

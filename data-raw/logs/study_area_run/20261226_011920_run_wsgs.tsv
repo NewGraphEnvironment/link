@@ -1,0 +1,5 @@
+wsg	host	skip	run_uid	bucket_mode
+BULK	dispatcher	no	20261226_011920-2e8703f0	exact
+MORR	dispatcher	no	20261226_011920-2e8703f0	exact
+PINE	dispatcher	no	20261226_011920-2e8703f0	exact
+SETN	dispatcher	no	20261226_011920-2e8703f0	exact

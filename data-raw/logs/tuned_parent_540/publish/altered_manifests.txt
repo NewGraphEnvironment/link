@@ -1,0 +1,4 @@
+part_md5 exit=1 another config's parts changed;
+group_md5 exit=1 another config's group_parts changed;
+file_md5 exit=1 a provenance or config file left the manifest or changed;
+dep_md5 exit=1 --deps is not the live dependency map;
