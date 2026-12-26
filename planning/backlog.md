@@ -299,6 +299,27 @@ issue here asks for; every move in move 17's `waits on` was ticked before this p
 research check (1 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it is) ·
 the pass's own issue, #673 · one umbrella filed, for move 51
 
+**Verified:** 2026-12-26 against 23 open issues · **Produced by:** a read of the three open issues the file did
+not place (#676, #677, #681) and of #678, filed after the last pass and written into batch 34 by hand, and their
+comments (none carried any); each premise against `origin/main` (97c007d5, link 0.117.0): `.lnk_export_rows()`
+(`R/lnk_scenario_export.R`) still joins `.lnk_discharge_sql()` inline, once per species and group, while
+`.lnk_discharge_join()` and `.lnk_discharge_coverage()` read it into an analyzed temp table first, so #681 is open;
+sixteen live test files work in a schema with a fixed name, six more than #676's table lists, one more
+(`test-lnk_load.R`) writes fixed tables into `working`, and `skip_if_no_db()` still tries the local database before
+it reads `PG*`, so #676 is open; `data-raw/state_clean.sh` still reads each remote drop from `ssh`'s exit status and
+its step 5 from a bare `wait`, while the study-area driver has judged a remote command by what the remote shell
+prints since #376 (`remote_run`, `data-raw/study_area_remote.sh`), so #677 is open; open work in the organization's
+other repositories on these subjects (`org:NewGraphEnvironment is:open "state_clean"`, `... "lnk_scenario_export"`,
+`... "discharge_fill"`, `... "skip_if_no_db"`): none that edits these files; #540 closed 2026-12-26 with PR #680
+(0.117.0), which leaves the review map's grades and its habitat layer (#332) next on the publish track; the published
+root's `default` was exported again on 2026-12-25 (241 groups, link 0.115.3) and carries `access`, so of what #577
+waited on, the lifecycle exclusion for its tiles and the operator's word are left; the outside waits re-read: crate's snapshot contract (move 15), fwapg's
+decision on the default downstream walk (#366) and the habitat review map (move 25), all still open; fresh's latest
+release is v0.66.0, past link's pin of v0.62.0, which no open issue here asks for; every move in move 17's
+`waits on` is ticked, so it waits on the operator's word alone; no open move is claimed and no pull request is open;
+the research check (1 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it
+is) · the pass's own issue, #682 · one umbrella filed, for move 52
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -343,7 +364,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | done: https://github.com/NewGraphEnvironment/link/pull/544 | E | — | opus |
 | - [x] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/558 | E | 22, 24, 26 | fable then opus |
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
-| - [ ] 25 | #537 | 34: dams and barrier ingredients (1 issue) | **waiting** until the habitat review map is out (its target-group build is #540), since this move changes the `barriers` table every build reads | G | 40 | fable |
+| - [ ] 25 | #537 | 34: dams and barrier ingredients (1 issue) | **waiting** until the habitat review map is out (its target-group build landed 2026-12-26; its grades and layers are to come), since this move changes the `barriers` table every build reads | G | 40 | fable |
 | - [x] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/560 | H | — | sonnet |
 | - [x] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/562 | C | — | opus |
 | - [x] 30 | #565 | 39: two research files back under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/568 | C | 27 | sonnet |
@@ -368,11 +389,12 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 49 | #657 | 64: fresh's exports in place of the three internals (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/667 | U | — | sonnet |
 | - [x] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/670 | V | — | sonnet |
 | - [x] 51 | #674 | 67, 68: coho in the Nazko, and a timeout on the weekly CSV sync (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/679 | C | — | sonnet |
+| - [ ] 52 | #683 | 69, 70, 71: the export reads filled discharge once per group, live tests name their schemas per run, `state_clean.sh` reads a remote drop from what it prints (3 issues) | open: start here | C | — | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (groups chosen 2026-12-24; it waits on nothing outside this file, and is built after move 51, since its full and minimal builds need one `acc` token and move 51 changes it), #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on an export carrying `access` and on the operator's word; #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #332, #480 and #490, are placed in their moves and singles) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (closed by PR #680), #332, the habitat layer the review map reads, GeoParquet since 2026-11-29 where its title says GeoPackage (knowledge#301), which waits on the private grade set of knowledge#302, free to run since #540 merged, #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on a lifecycle exclusion for its tiles and on the operator's word (the published `default` carries `access` since its export of 2026-12-25); #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #480 and #490, are placed in their moves) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -452,6 +474,9 @@ built and knowledge#120 reads it.
 | 66 | #664 | `research/access_columns.md` re-read against the code: #658 | 1 | — | likely | the same stale statements in a research file, `RUNBOOK.md` and `CLAUDE.md`; no code moves, so it and batch 65 share one plan and one pull request |
 | 67 | #674 | coho in the Nazko: #669 | 1 | — | likely | one presence cell and one `acc` row, by a rule the owner decided on 2026-12-24; before move 17's provincial builds, so they carry it and `default`'s groups are re-modelled once |
 | 68 | #674 | a timeout on the weekly CSV sync: #668 | 1 | — | likely | one line in one workflow, too small for a move of its own |
+| 69 | #683 | the export reads filled discharge once per group: #681 | 1 | — | likely | first in the move: its proof reads a build that is due to be dropped, and the province-wide `default_mad` build of move 17 would need a planner setting to export without it |
+| 70 | #683 | live tests name their schemas per run: #676 | 1 | — | likely | the suite proves the other two batches, and two sessions sharing a database read its collisions as regressions |
+| 71 | #683 | `state_clean.sh` reads a remote drop from what it prints: #677 | 1 | — | likely | one script and its test, too small for a move of its own; useful before move 17's host steps, and not a wait |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -812,7 +837,8 @@ each bundle first, and every host's primitives are re-snapshotted. Gate: the ope
 decisions stated per run; whether move 11's `acc` row goes in first. It waits on moves 31 and 34 (the fresh pin the
 builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 37 and 38, so the runs wait on them through it. Move 45 (the kokanee spawning step, which stopped 13 groups of the 2026-12-16 run) lands before it too.
 PR #663 (#661, the dams numbered by `cabd_id`) merges before it too: without it a run on more than one host can stop at the host pre-flight, and #510's `snapshot_bcfp.sh --force` on each host comes after its release, since the dams' digest changes once at the first load with it.
-Move 51 (coho in the Nazko, #669, which moves the `acc` token of `default` and the bundles that extend it) lands before it too, so the builds carry it and are not owed again.
+Move 51 (coho in the Nazko, #669, which moves the `acc` token of `default` and the bundles that extend it) lands before it too, so the builds carry it and are not owed again (merged 2026-12-25, PR #679).
+Move 52 merges before this move's pre-run gate or after its runs, if batch 69 edits `R/lnk_discharge.R`, which the gate watches.
 knowledge waits on it: its publish umbrella,
 knowledge#301, which took in knowledge#220 on 2026-11-29.
 Members: #490, #510.
@@ -913,13 +939,16 @@ check flags 22 files: grown (`words` or `sections`) and undated as those issues 
 
 - [ ] Carried by move 25, #537
 
-**Touches:** `R/lnk_barriers_unify.R`
+**Touches:** `R/lnk_barriers_unify.R`, `R/lnk_barriers_views.R`, `R/lnk_barrier_rules.R`, `R/lnk_lift_rules.R`, `R/lnk_barrier_overrides.R`, `R/lnk_persist_init.R`, `R/lnk_pipeline_access.R`, `R/lnk_pipeline_prepare.R`, `R/lnk_presence_measures.R`, `R/lnk_vocabulary.R`, `R/lnk_wsg_downstream_check.R`, `inst/extdata/configs/dictionary_parameters_barrier_rules.csv`, `inst/extdata/configs/dictionary_parameters_barrier_lifts.csv`, `inst/extdata/configs/README.md`, `tests/testthat/test-lnk_barriers_unify.R`, `tests/testthat/test-lnk_barriers_views.R`, `tests/testthat/test-lnk_barrier_rules.R`, `tests/testthat/test-lnk_barrier_overrides.R`, `tests/testthat/test-lnk_persist_init.R`, `tests/testthat/test-lnk_persist_write.R`, `tests/testthat/test-lnk_observation_records.R`, `tests/testthat/test-lnk_presence_measures.R`, `tests/testthat/test-lnk_downstream.R`, `tests/testthat/test-lnk_export_groups.R`, `research/barrier_rules.md`, `RUNBOOK.md`, `CLAUDE.md`
 
-#201 (carry barrier ingredients and classify access late, per species, with an evidence-based dam override),
-#83 (species-dependent dam handling). Move 11 split them out: #678, from the draft in
-#479's archived plan, replaced both. Gate: the questions #678 lists; a deliberate departure from bcfishpass.
-It waits until the habitat review map is out; move 40, which edited `R/lnk_barriers_unify.R` too, is done.
-Members: #678, filed 2026-12-25 from that draft; #201 and #83 are closed as replaced by it.
+#678 (per-species rules for dams, and lift rules that can open one: `barriers` carries what a row is made of, a
+barrier rule can block a species, and a lift rule names the barrier kinds it may lift). It replaced #201 and #83 on
+2026-12-25, from the draft in #479's archived plan. The files above are the ones its phases reach, and its plan narrows
+them. The export's barrier parts carry `blocks_species` too, and a one-group run loads them, so dropping that column
+(its first question) reaches what is published. Gate: the questions #678 lists; a deliberate departure from bcfishpass.
+It waits until the habitat review map is out: the map's target-group build, #540, landed on 2026-12-26 (0.117.0), and
+its grades and layers are still to come. Move 40, which edited `R/lnk_barriers_unify.R` too, is done.
+Members: #678.
 
 ### 35. The vocabulary fill without the Imports floors
 
@@ -1566,16 +1595,71 @@ job carries the line. After the merge, the merging session starts a run by hand 
 inside 20 minutes; a red exit for shape or review drift is the sync's own result, not this change's.
 Members: #668.
 
+### 69. The export reads filled discharge once per group
+
+- [ ] Carried by move 52, #683
+
+**Touches:** `R/lnk_scenario_export.R`, `R/lnk_discharge.R`, `tests/testthat/test-lnk_scenario_export.R`, `tests/testthat/test-lnk_discharge.R`, `RUNBOOK.md`, `CLAUDE.md`, a new `data-raw/logs/export_discharge_681/`
+
+#681 (`lnk_scenario_export()` joins the filled discharge inline, and on some plans looks it up again for every
+segment: over 31 min for one group and species, against 2 to 3 s). Read the group's discharge into an indexed, analyzed
+temp table and join that, as the build and the coverage count already do. The export loops species first, then groups,
+so a table made inside `.lnk_export_rows()` is made again for every species: keep each group's table for the export,
+told apart by group, source and fill, since two bundles in one export can differ in both. `R/lnk_discharge.R` is on
+the pre-run gate's `segments` input, so if the plan shares a helper there, this move merges before move 17's gate or
+after its runs; `R/lnk_scenario_export.R` alone voids nothing. Gate: none. Done when: the exported rows of two groups,
+one of them CHWK, are identical before and after; every species of CHWK exports in under 60 s at default planner
+settings (the limit #681 used), and so does a group the `streams` statistics do not hold, proved on a scratch copy; and `CLAUDE.md` no longer tells a reader to set
+`random_page_cost`. The proof reads `fresh_default_tuned`, which holds CHWK and is due to be dropped once the review
+map's grades are done (#540's owed list), so it runs before that.
+Members: #681.
+
+### 70. Live tests name their schemas per run
+
+- [ ] Carried by move 52, #683
+
+**Touches:** `tests/testthat/setup.R`, a new `tests/testthat/helper-schema.R`, a new `tests/testthat/test-schema_names.R`, `tests/testthat/test-lnk_access.R`, `tests/testthat/test-lnk_aggregate.R`, `tests/testthat/test-lnk_barrier_overrides.R`, `tests/testthat/test-lnk_discharge.R`, `tests/testthat/test-lnk_habitat_gate.R`, `tests/testthat/test-lnk_habitat_validate.R`, `tests/testthat/test-lnk_habitat_validate_band.R`, `tests/testthat/test-lnk_load.R`, `tests/testthat/test-lnk_persist_init.R`, `tests/testthat/test-lnk_pipeline_break.R`, `tests/testthat/test-lnk_pipeline_prepare.R`, `tests/testthat/test-lnk_pipeline_pscis_build.R`, `tests/testthat/test-lnk_points_snap.R`, `tests/testthat/test-lnk_tiles_build.R`, `tests/testthat/test-lnk_tiles_diff.R`, `tests/testthat/test-lnk_working_schemas.R`, `tests/testthat/test-lnk_wsg_downstream_check.R`
+
+#676 (live tests that create schemas under a fixed name break each other when two runs share a database). One helper
+names a schema for the run, every live test that holds a fixed name uses it (a name already made per run may stay), and
+a test refuses a fixed name. Its table is not a full list: the
+persist, prepare, break, PSCIS, snapping and working-schema tests hold fixed names too, `test-lnk_load.R` writes fixed tables into
+`working`, and `skip_if_no_db()` creates `working` itself, where two runs starting together can meet the same
+duplicate-key error. The refusing test reads the source of the live tests, so it tells a name handed to a stubbed
+connection from one created in a database. The issue also reports that a run meant to be offline still reaches a local
+database. That stays as it is: with names made per run it can no longer break another run. Gate: none. Done
+when: two runs of the live suite at once on one database both pass, and the refusing test fails on a fixed name put back.
+Members: #676.
+
+### 71. `state_clean.sh` reads a remote drop from what it prints
+
+- [ ] Carried by move 52, #683
+
+**Touches:** `data-raw/state_clean.sh`, `tests/testthat/test-state_clean.R`
+
+#677 (a drop that fails on a remote host prints `dropped` where the host's SSH server passes no exit status back, and
+step 5's reloads are a bare `wait` on any host, so a failed reload prints `snapshot reloaded`). Judge both by a status
+the remote side prints last, no status counting as a failure, as `data-raw/study_area_remote.sh` does. The drops
+send their SQL on standard input, and today's stub `ssh` prints nothing and exits 0, so the tests' stub has to run its
+command first. The remote command is `docker exec ... psql`, so the tests stub `docker` as well, or a host that has the
+container would run the drops for real. A reload test runs a copy of the script in a temporary tree, with a stub
+`snapshot_bcfp.sh` and `HOME` pointed there, since the real one puts its own directories ahead of a stubbed `PATH` and
+the remote leg changes into the real checkout. Step 5's local reload is one of the bare waits too. Gate: none. Done when: a stub `ssh` that runs its
+command and always exits 0 makes a failed drop, and a failed reload, end the script non-zero and named by host.
+Members: #677.
+
 ## Singles
 
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key. fresh's half is done (v0.64.0, 2026-12-24): it keeps the number per watershed group and matches rows on the parent line and both measures where both tables carry them, so what is left is link's own choice, best read again when link's fresh pin reaches v0.64.0.
 - #366: the downstream checks reviewed against fwapg's walk measurement; waits on fwapg#36.
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
-- #332: a desktop GeoPackage of the export; after move 5, with its QGIS consumer.
 - #270: fwapg's load trace as `loader` rows; move 6 (PR #485) shipped the wrapper, which can be checked only at the next Freshwater Atlas reload.
 
 ## Closed and transferred
 
+- #540: closed 2026-12-26 by PR #680 (0.117.0), on the publish track: `default_tuned_parent` built for MORR, BULK, PINE and SETN and published beside `default`.
+- #201: closed 2026-12-25 as replaced by #678, which carries its questions on barrier ingredients and lifting a dam.
+- #83: closed 2026-12-25 as replaced by #678, which puts per-species dam rules in the barrier rules table.
 - #671: closed 2026-12-25 by PR #672 (0.115.3), after this pass's report: `verify_extra.sql` judges each input table on its recorded version or md5, falls back to the row-count estimate only where it has neither, and names the one that fails.
 - #661: closed 2026-12-24 by PR #663 (0.114.2): `cabd.dams` is numbered by `cabd_id`, so one set of dams gives one digest.
 - #637: closed 2026-12-18 by PR #642 (0.112.3), move 43's merge, after this pass's report and before its go.

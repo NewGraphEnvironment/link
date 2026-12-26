@@ -57,12 +57,12 @@ No batch has a gate; headless `likely` for all three. Touches, done-when and why
 
 ## Phase 1: write the pass, file the umbrella, open the PR
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5: merge `origin/main` first, then re-list against the frozen set, and correct any clause of the `**Verified:**` block that has moved. Then apply `planning/active/backlog.patch` with `git apply --3way`, and run the coverage check with `SWEEP_ISSUE=682`
-- [ ] Step 6: draft the umbrella body from `findings.md` to `$GD/umbrella_52.md`, `UMBRELLAS=1`, and the scan
-- [ ] Step 7: file the umbrella, write its number in place of `#990` in all seven lines (`grep -c '#990' planning/backlog.md` then prints 0), then the tick check, `lanes` and the model check; no closures to comment
-- [ ] Also in step 7, edit the bodies of #502, #537, #577 and #332 as `findings.md` gives them, each old string checked to occur once in the live body first
-- [ ] Step 8 on this branch, never the default branch
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] `/backlog-sweep` step 5: merge `origin/main` first, then re-list against the frozen set, and correct any clause of the `**Verified:**` block that has moved. Then apply `planning/active/backlog.patch` with `git apply --3way`, and run the coverage check with `SWEEP_ISSUE=682`
+- [x] Step 6: draft the umbrella body from `findings.md` to `$GD/umbrella_52.md`, `UMBRELLAS=1`, and the scan
+- [x] Step 7: file the umbrella, write its number in place of `#990` in all seven lines (`grep -c '#990' planning/backlog.md` then prints 0), then the tick check, `lanes` and the model check; no closures to comment
+- [x] Also in step 7, edit the bodies of #502, #537, #577 and #332 as `findings.md` gives them, each old string checked to occur once in the live body first
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #682` outside any code span
 
