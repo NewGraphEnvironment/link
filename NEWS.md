@@ -1,6 +1,6 @@
-# link (development version)
+# link 0.117.0
 
-- **`default_tuned_parent` draws the knowledge repository's tuned thresholds on the slope they were tuned on** ([#540](https://github.com/NewGraphEnvironment/link/issues/540)). It is `default_tuned` with each full segment classified on the gradient of the `default_minimal_mad` segment it lies in. No other bundle's tokens or `config_hash` move, and no vocabulary row is added.
+- **`default_tuned_parent` draws the knowledge repository's tuned thresholds on the slope they were tuned on** ([#540](https://github.com/NewGraphEnvironment/link/issues/540), [#680](https://github.com/NewGraphEnvironment/link/pull/680)). It is `default_tuned` with each full segment classified on the gradient of the `default_minimal_mad` segment it lies in. No other bundle's tokens or `config_hash` move, and no vocabulary row is added.
   - Built for MORR, BULK, PINE and SETN and published beside `default` in the private habitat export. Segments and access equal `default_tuned`'s, and over the four groups together rearing rises by up to 2.7 % (coho).
   - The near-river distances stay each segment's own: the parent's would let in up to 175 km more steelhead rearing over the four groups.
   - `data-raw/streams_parent.R` accepts `cut-min`'s numbered successors, which it had refused since 0.93.0, and refuses a schema holding more than one `cut` token. `data-raw/barriers_seed.R` seeds a bundle that differs only in where it reads its gradient.
