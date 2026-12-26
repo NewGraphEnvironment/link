@@ -1,0 +1,17 @@
+Warning message:
+reference has 0 rows for LPCE — not modelled there; returning NA stats. 
+[study_area_compare] 64 rows across 11/11 WSGs -> ~/Projects/repo/link-540-build/data-raw/logs/study_area_run/20261225_200427_compare.csv
+# A tibble: 64 × 7
+   wsg   species total_segs match_pct n_diffs top_pattern      top_pattern_count
+ * <chr> <chr>        <int>     <dbl>   <int> <chr>                        <int>
+ 1 BULK  BT           42367      85.4    6172 "ACCESS;NONE | …              1042
+ 2 BULK  CH           42367      91.1    3772 "ACCESS;NONE | …               668
+ 3 BULK  CM           42367      86.8    5572 "SPAWN;NONE | A…              3774
+ 4 BULK  CO           42367      89.6    4419 "REAR;NONE | AC…               666
+ 5 BULK  PK           42367      94.0    2548 "ACCESS;NONE | …              1207
+ 6 BULK  SK           42367      99.0     445 "ACCESS;NONE | "               110
+ 7 BULK  ST           42367      89.3    4544 "ACCESS;NONE | …               700
+ 8 FRCN  BT           29096      92.5    2183 "SPAWN;DAM | SP…               242
+ 9 FRCN  CH           29096      96.6    1003 "REAR;NONE | AC…               233
+10 FRCN  CM           29096      97.6     703 "SPAWN;NONE | A…               199
+# ℹ 54 more rows

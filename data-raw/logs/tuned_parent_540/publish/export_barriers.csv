@@ -1,0 +1,9 @@
+"dataset","wsg","n_db","n_export","same"
+"barrier_overrides","BULK",280,280,TRUE
+"barrier_overrides","MORR",115,115,TRUE
+"barrier_overrides","PINE",66,66,TRUE
+"barrier_overrides","SETN",1033,1033,TRUE
+"barriers","BULK",61009,61009,TRUE
+"barriers","MORR",39231,39231,TRUE
+"barriers","PINE",84248,84248,TRUE
+"barriers","SETN",147818,147818,TRUE

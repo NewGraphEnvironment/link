@@ -354,7 +354,18 @@ test_that("default_minimal_mad differs from default_minimal only in its flow tok
   expect_identical(mm[others], minimal[others])
 })
 
-test_that("grad-parent-2 is live and only default_parent resolves to it (#444, #463, #386)", {
+test_that("default_tuned_parent differs from default_tuned only in its grad token (#540)", {
+  tp <- lnk_vocabulary_resolve(lnk_config("default_tuned_parent"))
+  tuned <- lnk_vocabulary_resolve(lnk_config("default_tuned"))
+  expect_identical(tp[["grad"]], "grad-parent-2")
+  others <- c("cut", "acc", "flow")
+  expect_identical(tp[others], tuned[others])
+  # Its parents' network shares acc and flow, or the spec would refuse.
+  mm <- lnk_vocabulary_resolve(lnk_config("default_minimal_mad"))
+  expect_identical(mm[c("acc", "flow")], tuned[c("acc", "flow")])
+})
+
+test_that("grad-parent-2 is live and only the parent bundles resolve to it (#444, #463, #386, #540)", {
   v <- lnk_vocabulary_read()
   row <- v[v$token == "grad-parent-2", ]
   expect_equal(nrow(row), 1L)
@@ -367,7 +378,8 @@ test_that("grad-parent-2 is live and only default_parent resolves to it (#444, #
     tok <- tryCatch(lnk_vocabulary_resolve(lnk_config(cf)), error = function(e) NULL)
     if (is.null(tok)) next
     resolved <- resolved + 1L
-    want <- if (identical(cf, "default_parent")) "grad-parent-2" else "grad-seg"
+    parents <- c("default_parent", "default_tuned_parent")
+    want <- if (cf %in% parents) "grad-parent-2" else "grad-seg"
     expect_identical(tok[["grad"]], want, info = cf)
   }
   # Five bundles resolve today; none resolving would pass the loop vacuously.

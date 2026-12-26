@@ -1,0 +1,30 @@
+name: default_tuned_parent
+description: |
+  The `default_tuned` bundle classified on each full segment's minimal
+  parent's gradient (link#540): the habitat thresholds knowledge tunes
+  against fish observations, drawn on link's full network, each reading the
+  gradient it was tuned on. The network is cut as `default_tuned` cuts it;
+  before classify each segment's gradient is set to the gradient of the
+  `default_minimal_mad` segment it lies in, read from
+  `fresh_default_tuned.streams_parent` (lnk_streams_parent(), built by
+  data-raw/streams_parent_build.R). The parents come from
+  `default_minimal_mad` and not `default_minimal`, because a parent is read
+  only from a minimal network on the same discharge (token q-wet-fill). A
+  build refuses unless the group's newest `fresh_default_tuned` and
+  `fresh_default_minimal_mad` builds are the ones that table was joined from,
+  and unless it cut exactly the segments `fresh_default_tuned` holds. It runs
+  only where both schemas and the table exist (the dispatcher). The persisted
+  `gradient` is the parent's, the value classify read; the segment's own sits
+  at the same position in `fresh_default_tuned.streams`. `config_hash` covers
+  this file and those of `default_tuned` and `default`, not
+  `default_minimal_mad`'s: the minimal build's run id in the log row's notes
+  says which parents were read.
+
+extends: default_tuned
+
+pipeline:
+  schema: fresh_default_tuned_parent
+  gradient:
+    source: parent
+    minimal_config: default_minimal_mad
+    schema_full: fresh_default_tuned

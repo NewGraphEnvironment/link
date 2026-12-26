@@ -25,7 +25,8 @@
 # Refuses before writing anything when the two bundles resolve to another
 # `cut` or `acc` token, model other species, read another override file (bar
 # the habitat thresholds and method table) or another pipeline key (bar the
-# schema and the discharge source and fill); when a source group's newest
+# schema, the discharge source and fill, and the gradient source); when a
+# source group's newest
 # finished build is not the source bundle as it is now (tokens, config name,
 # config_hash); and when --root holds other builds of a group than that one.
 #
@@ -102,8 +103,11 @@ for (ax in c("cut", "acc")) {
 # correction files, the definite, control and habitat-classification rows,
 # observation records and exclusions, cabd_additions_barriers): every loaded
 # override file but the habitat thresholds and method table, and every
-# pipeline key but the schema and the discharge source and fill, must be
-# the same in both bundles (bundle_cfg() in habitat_variants_build.R compares
+# pipeline key but the schema, the discharge source and fill, and the
+# gradient source, must be the same in both bundles. The gradient source
+# (`pipeline: gradient:`, link#463) sets each segment's gradient after the
+# streams are cut, and no barrier row reads a segment's gradient: gradient
+# barriers are found on the FWA lines before that (link#540). (bundle_cfg() in habitat_variants_build.R compares
 # the override files the same way; it does not compare pipeline keys).
 if (!identical(cfg_from$species, cfg_to$species) ||
     !identical(cfg_from$species_paused, cfg_to$species_paused)) {
@@ -115,7 +119,7 @@ own <- c("parameters_habitat_thresholds", "parameters_habitat_method")
 k <- setdiff(union(names(ld_from), names(ld_to)), own)
 dk <- k[!vapply(k, function(x) identical(ld_from[[x]], ld_to[[x]]), logical(1))]
 pk <- setdiff(union(names(cfg_from$pipeline), names(cfg_to$pipeline)),
-              c("schema", "discharge_source", "discharge_fill"))
+              c("schema", "discharge_source", "discharge_fill", "gradient"))
 dp <- pk[!vapply(pk, function(x) identical(cfg_from$pipeline[[x]],
                                            cfg_to$pipeline[[x]]), logical(1))]
 if (length(dk) + length(dp) > 0L) {

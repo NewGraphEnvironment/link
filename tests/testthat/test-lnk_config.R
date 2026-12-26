@@ -413,6 +413,32 @@ test_that("default_tuned_xing is default_tuned but for its barrier rules and sch
   expect_identical(lnk_vocabulary_resolve(cfg), lnk_vocabulary_resolve(tuned))
 })
 
+# -- default_tuned_parent: default_tuned on its parents' gradient (#540) ------
+
+test_that("default_tuned_parent is default_tuned but for its gradient and schema", {
+  cfg <- lnk_config("default_tuned_parent")
+  tuned <- lnk_config("default_tuned")
+  expect_identical(cfg$extends, "default_tuned")
+  expect_identical(cfg$chain, c(cfg$dir, tuned$chain))
+  expect_identical(cfg$pipeline$schema, "fresh_default_tuned_parent")
+  expect_setequal(names(cfg$pipeline), c(names(tuned$pipeline), "gradient"))
+  keys <- setdiff(names(tuned$pipeline), "schema")
+  expect_identical(cfg$pipeline[keys], tuned$pipeline[keys])
+  expect_identical(cfg$files, tuned$files)
+  expect_identical(cfg$rules, tuned$rules)
+  expect_identical(cfg$dimensions, tuned$dimensions)
+  expect_identical(cfg$species, tuned$species)
+  # The full build it is joined on is default_tuned's own schema, and the
+  # parents default_minimal_mad's.
+  expect_identical(cfg$pipeline$gradient$schema_full, tuned$pipeline$schema)
+  p <- .lnk_gradient_parent(cfg)
+  expect_identical(p$minimal_cfg$name, "default_minimal_mad")
+  expect_identical(p$schema_minimal,
+                   lnk_config("default_minimal_mad")$pipeline$schema)
+  v <- lnk_config_verify(cfg)
+  expect_false(any(v$byte_drift | v$shape_drift | v$missing))
+})
+
 # -- default_minimal_mad: the minimal network on mad, wet filled (#598) --------
 
 test_that("default_minimal_mad is default_minimal on mad, on wet's filled discharge", {
@@ -798,7 +824,8 @@ test_that("no shipped bundle pauses a species since kokanee's return (#516)", {
   rules_sp <- c("BT", "CH", "CM", "CO", "PK", "SK", "ST", "WCT", "KO", "RB", "GR")
   # KO is modelled again since #516 (RB since #501)
   for (b in c("default", "default_tuned", "default_tuned_xing", "default_minimal",
-              "default_parent", "default_mad", "default_minimal_mad",
+              "default_parent", "default_tuned_parent", "default_mad",
+              "default_minimal_mad",
               "default_extrabreaks", "default_rearbreaks")) {
     expect_identical(lnk_config(b)$species, rules_sp, info = b)
     expect_identical(lnk_config(b)$species_paused, character(0), info = b)
@@ -930,7 +957,8 @@ test_that("the bcfishpass bundle takes bcfishpass's join and trigger lists", {
   expect_null(def$pipeline$known_spawning_connect)
   # default's children inherit the rule (default_minimal and
   # default_minimal_mad are held to their parents' pipeline elsewhere).
-  for (b in c("default_tuned", "default_parent", "default_mad")) {
+  for (b in c("default_tuned", "default_parent", "default_tuned_parent",
+              "default_mad")) {
     expect_identical(lnk_config(b)$pipeline$habitat_range_mode,
                      "contain_round", info = b)
   }

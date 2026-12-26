@@ -11,7 +11,7 @@
 #
 # First it judges the pair once (data-raw/streams_parent.R): both builds
 # closed and clean, one code, config, fresh and acc/flow/grad token per schema
-# and the same across them, cut-min against a cut-full-* token, the same
+# and the same across them, cut-min (or cut-min-N) against a cut-full-* token, the same
 # species per group, and the same modelling code between the two link_shas, as
 # the pre-run gate judges a record. Whether a file mapped `none` is reached from
 # wsg_run_one.R is judged on the code loaded here (HEAD), the same limit the
