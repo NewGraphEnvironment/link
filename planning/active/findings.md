@@ -28,7 +28,7 @@ Start it with `/planning-init <this issue> park review`.
 **#502**
 
 - old: `Waiting on the operator's word for the runs, and on move 51. Every other move named below had merged by 2026-12-22, and`
-  new: `Waiting on the operator's word for the runs. Every move named below had merged by 2026-12-25, and`
+  new: `Waiting on the operator's word for the runs. Every move named below but move 52 had merged by 2026-12-25, and`
 - old: `which moves the `acc` token of `default` and the bundles that extend it), so the builds carry it.`
   new: the same, then ` It merged on 2026-12-25 (PR #679). The 2026-12-26 pass (#682) adds nothing to wait on: move 52 (#U) merges before this move's pre-run gate or after its runs if it edits `R/lnk_discharge.R`, which the gate watches, and without its #681 the `default_mad` build needs a planner setting to export.`
 
@@ -39,7 +39,7 @@ Start it with `/planning-init <this issue> park review`.
 - old: `**Why here:** one issue, #678, replaced both before any code.`
   new: `**Why here:** one issue, #678, which replaced #201 and #83 before any code.`
 - old: `**Touches:** `R/lnk_barriers_unify.R`.`
-  new: the Touches line of batch 34 in `planning/backlog.md`, followed by ` The plan narrows them.`
+  new: the Touches line of batch 34 in `planning/backlog.md`, followed by `. The list is a start: the plan searches again for every reader of what it changes.`
 
 **#577**
 

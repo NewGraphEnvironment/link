@@ -96,5 +96,5 @@ mandate; the merge stays with me.
 - Re-list at the go: 23 open against 23 frozen, none closed, none new, no open pull request. The `**Verified:**` block's outside facts were read again (crate#66, fwapg#36, knowledge#301 and #302 open; fresh v0.66.0; link pins v0.62.0) and none had moved.
 - `backlog.patch` applied cleanly. Coverage: all 23 placed. Scan: clean.
 - Umbrella filed as #683 and written in place of the stand-in in seven lines. Every open move ticks on a copy; `lanes` prints the three planned pairs and no `UNKNOWN`; `next` names #683.
-- Bodies of #502, #537, #577 and #332 edited, each read back equal to what was sent. #577's second replacement also takes a host name out of the sentence it changes, which `findings.md` did not have.
+- Bodies of #502, #537, #577 and #332 edited, each read back equal to what was sent.
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`.
