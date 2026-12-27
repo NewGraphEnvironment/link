@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.117.1
 
 - **An export of a bundle that fills discharge no longer stalls on its
   query plan**
