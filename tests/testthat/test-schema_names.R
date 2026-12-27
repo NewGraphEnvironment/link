@@ -9,8 +9,8 @@
 #   opens nothing and still makes the schema, so it is followed too.
 # - A value is fixed when it is a string constant or is built only from them,
 #   through a variable, a file-level constant or an argument's default. One that
-#   takes anything from the run (a process id, a random draw, test_schema_name(),
-#   an argument) is not.
+#   takes anything from the run (a process id, tempfile(), test_schema_name(), an
+#   argument) is not. A random draw is: a seed set by any test repeats it.
 # - Refused in live code, where the schema is fixed: SQL that creates, drops or
 #   writes, whether the name stands in it or is filled in; DBI::Id() and the DBI
 #   writers; `cfg$pipeline$schema <-`; an output table (`to`, `table_to`,
@@ -129,9 +129,10 @@ sn_named <- function(cl) {
   tryCatch(match.call(def, cl, expand.dots = FALSE), error = function(e) cl)
 }
 
-# What makes a name the run's own.
-sn_run_sources <- c("Sys.getpid", "test_schema_name", "local_test_schema", "tempfile",
-                    "sample", "sample.int", "runif", "Sys.time")
+# What makes a name the run's own, and what only looks as if it does: a draw
+# from R's random stream repeats in every run once any test sets a seed.
+sn_run_sources <- c("Sys.getpid", "test_schema_name", "local_test_schema", "tempfile")
+sn_random <- c("sample", "sample.int", "runif", "rnorm", "stri_rand_strings")
 
 # Whether a value is the same in every run, given the names known to be. Names
 # are assigned to a fixed point; `base` holds the file-level constants in sight.
@@ -152,6 +153,7 @@ sn_fixed_names <- function(expr, base = character()) {
           length(x) > 2L && is.call(x[[3]]) && sn_fun(x[[3]]) == "function") {
       return(is_fixed(x[[3]][[3]]))
     }
+    if (is.call(x) && sn_fun(x) %in% sn_random) return(TRUE)
     if (!is.call(x) || !sn_fun(x) %in% build) return(FALSE)
     if (sn_fun(x) %in% c("$", "[[", "[")) return(is_fixed(x[[2]]))
     all(vapply(as.list(x)[-1], is_fixed, NA))
@@ -549,7 +551,9 @@ test_that("the check refuses each way a fixed name reaches the database (#676)",
   refused(block("  s <- 'probe'", "  t <- paste0(s, '.t_', Sys.getpid())"), "for the run in the fixed")
   refused(block("  s <- 'probe'", "  t <- sprintf('%s.t_%d', s, Sys.getpid())"),
           "for the run in the fixed")
-  refused(block("  t <- paste0('probe.t_', sample.int(1e6, 1L))"), "fixed schema of 'probe.t_'")
+  # a random draw, which a seed set by any earlier test repeats
+  refused(block("  s <- paste0('probe_', paste(sample(letters, 8), collapse = ''))",
+                "  DBI::dbExecute(conn, sprintf('CREATE SCHEMA %s', s))"), "writes to `s`")
   refused(block("  t <- paste0('probe.', basename(tempfile('t')))"), "fixed schema of 'probe.'")
   # a schema named for the run whose drop is thrown away
   refused(block("  s <- local_test_schema(conn, 'probe')", "  on.exit(unlink(f))"),

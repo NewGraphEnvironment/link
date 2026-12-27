@@ -160,3 +160,12 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
   schema names, 77 in the test's population and refused once fixed, 1 a written exception, 1 the gap above (closed), 1 the
   test's own; no live test writes to any other schema under a fixed name. Every remote step of `state_clean.sh` is in a
   table with what the run says when it fails
+- The whole suite at the tip (`719d18a0`): 109 files, 8,827 expectations, 0 failures, the baseline's 10 skips
+
+## Code check, round 4 (2026-12-27 UTC)
+
+- 2 findings, both on lines earlier rounds changed. A schema named by `sample()` alone repeats between runs once any test
+  sets a seed, and one does: two runs of those two files side by side failed. The fixture takes its name from the helper,
+  and the check counts a random draw as fixed. An empty `--hosts=` or `--cy-workspaces=` is refused
+- Enumerations: 13 values `state_clean.sh` takes from an option or a command and uses as a host, schema, table or status,
+  the two empty options the only gaps; 108 sources of a per-run name in the live tests, the random draw the only wrong one

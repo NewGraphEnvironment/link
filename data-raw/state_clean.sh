@@ -67,12 +67,13 @@ SAW_SCHEMAS=0
 SCOPED_TABLES=""
 SAW_TABLES=0
 EXTRA_HOSTS=""
+SAW_HOSTS=0
 CY_SAW=0
 for arg in "$@"; do
   case "$arg" in
     --cy-workspaces=*) CY_WORKSPACES="${arg#--cy-workspaces=}"; CY_SAW=1 ;;
     --tables=*)        SCOPED_TABLES="${arg#--tables=}"; SAW_TABLES=1 ;;
-    --hosts=*)         EXTRA_HOSTS="${arg#--hosts=}" ;;
+    --hosts=*)         EXTRA_HOSTS="${arg#--hosts=}"; SAW_HOSTS=1 ;;
     --skip-m1)         SKIP_M1=1 ;;
     --skip-cy)         SKIP_CY=1 ;;
     --schemas=*)       SCOPED_SCHEMAS="${arg#--schemas=}"; SAW_SCHEMAS=1 ;;
@@ -87,6 +88,16 @@ done
 if [ "$SAW_SCHEMAS" = "1" ] && [ -z "$SCOPED_SCHEMAS" ]; then
   echo "FATAL: --schemas= requires at least one schema (got empty value)." >&2
   echo "       Omit --schemas= entirely to invoke the heuristic full-wipe mode." >&2
+  exit 1
+fi
+
+# Nor may an empty host list: the hosts asked for would be left out in silence.
+if [ "$SAW_HOSTS" = "1" ] && [ -z "$EXTRA_HOSTS" ]; then
+  echo "FATAL: --hosts= requires at least one host (got empty value)." >&2
+  exit 1
+fi
+if ! [[ "$CY_WORKSPACES" =~ ^[A-Za-z0-9_-]+(,[A-Za-z0-9_-]+)*$ ]]; then
+  echo "FATAL: --cy-workspaces= '$CY_WORKSPACES' is not a comma-separated list of workspaces." >&2
   exit 1
 fi
 

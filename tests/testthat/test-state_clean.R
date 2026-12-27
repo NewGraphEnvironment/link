@@ -223,3 +223,12 @@ test_that("a cloud host asked for by name is not left out in silence (#677)", {
     expect_false(any(grepl("^ssh", r$calls)))
   }
 })
+
+test_that("an empty host list is refused, as an empty schema or table list is (#677)", {
+  for (a in c("--hosts=", "--cy-workspaces=", "--cy-workspaces=job1,,job2", "--cy-workspaces=,")) {
+    r <- sc_run(paste("--tables=fresh.t", a))
+    expect_gt(r$status, 0L, label = a)
+    expect_match(r$out, paste0("FATAL: ", sub("=.*", "=", a)), fixed = TRUE, info = a)
+    expect_identical(r$calls, character(), info = a)
+  }
+})

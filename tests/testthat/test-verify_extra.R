@@ -23,13 +23,9 @@ ve_file <- function() {
 # row_count, version, md5). `extra` adds rows to log (and their log_input
 # rows by run_id) that are not finished groups of run ru1.
 ve_schema <- function(conn, inputs, hosts = 2L, extra = NULL, env = parent.frame()) {
-  s <- paste0("zz671_", paste(sample(letters, 8, replace = TRUE), collapse = ""))
-  withr::defer({
-    DBI::dbExecute(conn, "SET client_min_messages = warning")
-    DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  }, envir = env)
+  s <- local_test_schema(conn, "verify", env)
+  withr::defer(DBI::dbExecute(conn, "SET client_min_messages = warning"), envir = env)
   q <- function(...) DBI::dbExecute(conn, sprintf(...))
-  q("CREATE SCHEMA %s", s)
   q("CREATE TABLE %s.log (run_id int, run_uid text, watershed_group_code text,
        host text, config_hash text, config_drift boolean, date_start timestamptz,
        date_end timestamptz)", s)
