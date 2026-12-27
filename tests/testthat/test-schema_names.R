@@ -136,6 +136,7 @@ sn_named <- function(cl) {
 sn_run_sources <- c("Sys.getpid", "test_schema_name", "local_test_schema", "tempfile")
 sn_repeats <- c("sample", "sample.int", "runif", "rnorm", "stri_rand_strings",
                 "Sys.time", "Sys.Date", "date")
+sn_base <- ls(baseenv(), all.names = TRUE)
 
 # Whether a value is the same in every run, given the names known to be. Names
 # are assigned to a fixed point; `base` holds the file-level constants in sight.
@@ -157,8 +158,10 @@ sn_fixed_names <- function(expr, base = character()) {
       return(is_fixed(x[[3]][[3]]))
     }
     if (!is.call(x)) return(FALSE)
-    # a draw or a clock, whatever it is wrapped in, with nothing of the run
+    # a draw or a clock, through base R's own functions, with nothing of the run;
+    # a fixture handed one may still name its schema for the run
     if (!sn_fun(x) %in% setdiff(build, c("$", "[[", "[")) &&
+          (sn_fun(x) %in% sn_repeats || sn_fun(x) %in% sn_base) &&
           any(sn_repeats %in% sn_calls(x)) && !any(sn_run_sources %in% sn_calls(x))) {
       return(TRUE)
     }
@@ -612,6 +615,16 @@ test_that("the check lets through what cannot collide (#676)", {
   passes("  s <- test_schema_name('probe')", "  cfg$pipeline$schema <- s",
          "  lnk_tiles_build(conn, cat, 'cfg', root, table = paste0(s, '.t'))")
   passes("  DBI::dbWriteTable(conn, 't', d, temporary = TRUE)")
+  # a fixture that names its schema for the run, handed a clock or a draw
+  for (x in c("Sys.time()", "sample(1:9, 3)", "format(Sys.Date())")) {
+    expect_identical(sn_refuse(list("test-x.R" = c(
+      "local_probe <- function(conn, x, env = parent.frame()) {",
+      "  local_test_schema(conn, 'probe', env)", "}",
+      "test_that('x', {", "  conn <- skip_if_no_db()",
+      sprintf("  s <- local_probe(conn, %s)", x),
+      "  DBI::dbExecute(conn, sprintf('CREATE TABLE %s.t (x int)', s))", "})"))),
+      character())
+  }
   # a stubbed connection reaches no database
   expect_identical(sn_refuse(list("test-x.R" = c(
     "test_that('x', {", "  conn <- fake_conn()",

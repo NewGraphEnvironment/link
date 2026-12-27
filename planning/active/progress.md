@@ -178,3 +178,14 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
 - Enumerations: 158 calls in 43 files make a schema in live test code, none named by a draw, a clock or a constant alone;
   the 59 files that name a database, each run twice at once with a seed set first: 0 failures, 164 schemas a side, none
   made by both. 6 options, 42 stubbed runs
+- The whole suite at `27ca1ec1`: 109 files, 8,945 expectations, 0 failures, the baseline's 10 skips; no schema of the tests'
+  left behind
+
+## Code check, round 6 (2026-12-27 UTC)
+
+- 1 finding, inside round 5's fix: the refusing test turned away a fixture that names its schema for the run when it was
+  handed a clock or a random draw. It failed loudly and no test has the shape. The rule now follows a draw through base R's
+  functions only
+- The loop ends on the enumeration, not on a quiet round: the 4 list options of `state_clean.sh` by 12 states (48, all
+  right), and the 11 calls in the tests that draw or read a clock (5 in live code, the verdict right on each), run again
+  after this last fix. The fix itself had no reviewer after it: its cases and the enumeration test are what check it
