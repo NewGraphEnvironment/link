@@ -17,6 +17,16 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-26) — filled-discharge exports, test schemas named per run, remote drops that report failure (#683)
+
+**Backlog move 52 (#683) lands batches 69 to 71: #681, #676 and #677.** An export of a bundle that fills discharge reads each group's filled discharge once into a temp table and runs that query with nested loops off; `default` does not fill and keeps its SQL. Live tests take their schemas from `local_test_schema()`, named for the run, and `test-schema_names.R` refuses a fixed name in live code. `state_clean.sh` judges each remote drop and reload by the status the remote shell prints. No token, bundle or persisted value moves. Evidence: `data-raw/logs/export_discharge_681/`.
+
+**Owed:** `fresh_default_tuned` is no longer needed by #681's proof, dropped on the owner's word; `state_clean.sh`'s last check prints blank counts for a remote host (an issue drafted for the owner).
+
+**Facts not worth re-deriving:**
+- **An `on.exit()` without `add = TRUE` replaces what `withr::defer()` set earlier in the same test,** so a schema's drop is lost and each run leaves one behind; the refusing test names it.
+- **Fresh statistics on the temp table alone do not fix the plan:** where `streams`' statistics lack a group, the planner still expects one row and loops the remaining joins (34 s a species on 23,859 rows).
+
 ## Status (2026-12-26) — knowledge's tuned thresholds on the parent gradient, `default_tuned_parent`, for four groups (#540)
 
 **`default_tuned_parent` (`extends: default_tuned`, schema `fresh_default_tuned_parent`) reads each full segment's `default_minimal_mad` parent's gradient,** under `cut-full-top-5 acc-v11 grad-parent-2 q-wet-fill`; no vocabulary row is added and no other bundle's `config_hash` moves. Built for MORR, BULK, PINE and SETN (run `20261226_011920-2e8703f0`) and published beside `default` at `s3://fresh-bc/habitat/fwa/v1`. Segments and access equal `default_tuned`'s; over the four together rearing rises by up to 2.7 % (CO), in one group by more (BULK SK, 40 to 47 km). Mechanics: RUNBOOK §6b, §8c. Write-up: `research/minimal_network.md`. Evidence: `data-raw/logs/tuned_parent_540/`.
