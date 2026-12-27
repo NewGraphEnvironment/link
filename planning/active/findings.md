@@ -98,3 +98,8 @@ fresh 0.62.0 ahead of the shared one. crate 0.26.0 meets the export's floor.
   outer writer overwrites the status marker. So the remote drops pass the log's path and redirect nothing.
 - **The refusing test reads parsed code, so a new way to write a table needs a verb in `sn_verb`.** It judges live blocks
   only; a stubbed connection's fixed names pass.
+- **A check that recognises shapes misses the next shape; test it on the population it guards.** Two review rounds each found
+  a spelling the refusing test let through. Making every per-run name in the live tests fixed, one at a time, and requiring
+  a refusal found three more in one run, and keeps finding them as tests are added.
+- **Read the list of writers from the package, not by hand:** a link function writes to its `schema` when its own SQL does or
+  it calls one that does, and `match.call()` on its signature names a table handed over by position.

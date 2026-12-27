@@ -125,18 +125,6 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
   `wait` for the reloads 11
 - Next: read the logged DDL (last open box of Phase 2), `/code-check branch`, archive, PR
 
-## Where the build stands (2026-12-26)
-
-- Done: phases 1 to 3 (`aade4032`, `10dbc2fb`, `57a1a914`)
-- The live suite with its DDL logged (57 files, 5,242 expectations, 0 failures): 29,432 statements, every schema named for
-  the run but `provenance`, temporary tables, `fresh` (one `CREATE SCHEMA IF NOT EXISTS` by `lnk_pipeline_setup()`, never
-  dropped) and GDAL's own metadata tables
-- The same log showed one schema left behind by each run: an `on.exit()` without `add = TRUE` in `test-lnk_load.R` replaced
-  the deferred drop. Fixed, and the refusing test now names that pattern; it flags the file as it was
-- The scratch worktrees are removed
-- Next: the whole suite once at the branch's tip, `/code-check branch`, `/planning-archive`, `/gh-pr-push` (`Closes #683`,
-  `Bump: patch`), and the PR's checks read to the end
-
 ## Code check, round 1 (2026-12-26)
 
 - The whole suite at the tip before it: 109 files, 8,715 expectations, 0 failures, the baseline's 10 skips
@@ -154,3 +142,11 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
   found three more shapes (an output table by position, names made by `vapply()`, a schema handed to a link function that
   writes), so link's writers are now read from the package and arguments are matched by its own signatures. What it does not
   refuse is listed in the test with the reason: a session's name, a schema that must not exist, one only looked for
+
+## Where the build stands (2026-12-26, 2:35 UTC on the 27th)
+
+- Phases 1 to 3 and review rounds 1 and 2 are done and pushed (`da40ded7`). Round 3, the enumeration round, is running; its
+  file is `review-round3.md`
+- Next: fix what it finds (and another round if it lands inside a fix), the whole suite at the tip (split over four
+  workers; about 8 min), the verdict through `/code-check` step 4b (`ENDED=enumeration`, `INSIDE=yes`),
+  `/planning-archive`, `/gh-pr-push` (`Closes #683`, `Bump: patch`), the PR's checks to the end
