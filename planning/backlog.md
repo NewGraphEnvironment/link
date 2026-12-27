@@ -390,7 +390,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 49 | #657 | 64: fresh's exports in place of the three internals (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/667 | U | — | sonnet |
 | - [x] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/670 | V | — | sonnet |
 | - [x] 51 | #674 | 67, 68: coho in the Nazko, and a timeout on the weekly CSV sync (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/679 | C | — | sonnet |
-| - [ ] 52 | #683 | 69, 70, 71: the export reads filled discharge once per group, live tests name their schemas per run, `state_clean.sh` reads a remote drop from what it prints (3 issues) | open: start here | C | — | opus |
+| - [x] 52 | #683 | 69, 70, 71: the export reads filled discharge once per group, live tests name their schemas per run, `state_clean.sh` reads a remote drop from what it prints (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/685 | C | — | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -1598,7 +1598,7 @@ Members: #668.
 
 ### 69. The export reads filled discharge once per group
 
-- [ ] Carried by move 52, #683
+- [x] Carried by move 52, #683 (merged in https://github.com/NewGraphEnvironment/link/pull/685)
 
 **Touches:** `R/lnk_scenario_export.R`, `R/lnk_discharge.R`, `tests/testthat/test-lnk_scenario_export.R`, `tests/testthat/test-lnk_discharge.R`, `RUNBOOK.md`, `CLAUDE.md`, a new `data-raw/logs/export_discharge_681/`
 
@@ -1617,7 +1617,7 @@ Members: #681.
 
 ### 70. Live tests name their schemas per run
 
-- [ ] Carried by move 52, #683
+- [x] Carried by move 52, #683 (merged in https://github.com/NewGraphEnvironment/link/pull/685)
 
 **Touches:** `tests/testthat/setup.R`, a new `tests/testthat/helper-schema.R`, a new `tests/testthat/test-schema_names.R`, `tests/testthat/test-lnk_access.R`, `tests/testthat/test-lnk_aggregate.R`, `tests/testthat/test-lnk_barrier_overrides.R`, `tests/testthat/test-lnk_discharge.R`, `tests/testthat/test-lnk_habitat_gate.R`, `tests/testthat/test-lnk_habitat_validate.R`, `tests/testthat/test-lnk_habitat_validate_band.R`, `tests/testthat/test-lnk_load.R`, `tests/testthat/test-lnk_persist_init.R`, `tests/testthat/test-lnk_pipeline_break.R`, `tests/testthat/test-lnk_pipeline_prepare.R`, `tests/testthat/test-lnk_pipeline_pscis_build.R`, `tests/testthat/test-lnk_points_snap.R`, `tests/testthat/test-lnk_tiles_build.R`, `tests/testthat/test-lnk_tiles_diff.R`, `tests/testthat/test-lnk_working_schemas.R`, `tests/testthat/test-lnk_wsg_downstream_check.R`
 
@@ -1635,7 +1635,7 @@ Members: #676.
 
 ### 71. `state_clean.sh` reads a remote drop from what it prints
 
-- [ ] Carried by move 52, #683
+- [x] Carried by move 52, #683 (merged in https://github.com/NewGraphEnvironment/link/pull/685)
 
 **Touches:** `data-raw/state_clean.sh`, `tests/testthat/test-state_clean.R`
 
