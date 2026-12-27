@@ -18,6 +18,8 @@ test_schema_name <- function(tag) {
 
 # Make the schema, and drop it when `env` (the test) ends. Call it after the
 # connection's own disconnect is deferred, so the drop runs first.
+# An on.exit() later in the same test needs `add = TRUE`: without it, it
+# replaces the drop and the schema stays. test-schema_names.R refuses that.
 local_test_schema <- function(conn, tag, env = parent.frame()) {
   s <- test_schema_name(tag)
   DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))

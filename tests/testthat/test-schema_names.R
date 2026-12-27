@@ -231,6 +231,10 @@ sn_refuse <- function(files) {
               as.character(v))
         }
       }
+      if (f == "on.exit" && !isTRUE(a[["add"]]) &&
+          "local_test_schema" %in% sn_calls(u$expr)) {
+        say("on.exit() without `add = TRUE` replaces the schema's drop", "on.exit(")
+      }
       if (f %in% c("lnk_tiles_build", "lnk_tiles_diff_build") &&
           !"table" %in% names(a)) {
         say(sprintf("%s() with no `table` works in its own fixed schema", f), f)
@@ -289,6 +293,9 @@ test_that("the check refuses each way a fixed name reaches the database (#676)",
   refused(block("  lnk_load(conn, csv = f, to = 'working.t')"), "'working.t'")
   refused(block("  lnk_load(conn, csv = f, to = 'zz_probe.t')"), "'zz_probe.t'")
   refused(block("  lnk_tiles_build(conn, cat, 'cfg', root)"), "no `table`")
+  # a schema named for the run whose drop is thrown away
+  refused(block("  s <- local_test_schema(conn, 'probe')", "  on.exit(unlink(f))"),
+          "on.exit\\(\\) without")
   # a fixture handed its connection, in the test's file and in a helper
   fixture <- c("local_probe <- function(conn) {", "  s <- 'probe'",
                "  DBI::dbExecute(conn, sprintf('CREATE SCHEMA %s', s))", "}")
@@ -319,6 +326,7 @@ test_that("the check lets through what cannot collide (#676)", {
          "  DBI::dbExecute(conn, sprintf(\"INSERT INTO %s.t VALUES ('%s')\", s, w))")
   passes("  DBI::dbExecute(conn, 'CREATE TEMP TABLE zz_probe AS SELECT 1')",
          "  f(conn, 'zz_probe')", "  DBI::dbExecute(conn, 'DROP TABLE zz_probe')")
+  passes("  s <- local_test_schema(conn, 'probe')", "  on.exit(unlink(f), add = TRUE)")
   passes("  tbl <- 'pg_temp.lnk_test_net'",
          "  DBI::dbExecute(conn, sprintf('CREATE TABLE %s (x int)', tbl))")
   passes("  DBI::dbExecute(conn, 'DELETE FROM provenance.source_artifact WHERE host = $1')")

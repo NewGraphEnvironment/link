@@ -128,7 +128,11 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
 ## Where the build stands (2026-12-26)
 
 - Done: phases 1 to 3 (`aade4032`, `10dbc2fb`, `57a1a914`)
-- In flight: the live suite with its DDL logged (last open box of Phase 2). Read the statements for any schema that is
-  neither named for a run nor shared on purpose, tick the box, remove the detached worktrees
-- Then: the whole suite once at the branch's tip, `/code-check branch`, `/planning-archive`, `/gh-pr-push` (`Closes #683`,
+- The live suite with its DDL logged (57 files, 5,242 expectations, 0 failures): 29,432 statements, every schema named for
+  the run but `provenance`, temporary tables, `fresh` (one `CREATE SCHEMA IF NOT EXISTS` by `lnk_pipeline_setup()`, never
+  dropped) and GDAL's own metadata tables
+- The same log showed one schema left behind by each run: an `on.exit()` without `add = TRUE` in `test-lnk_load.R` replaced
+  the deferred drop. Fixed, and the refusing test now names that pattern; it flags the file as it was
+- The scratch worktrees are removed
+- Next: the whole suite once at the branch's tip, `/code-check branch`, `/planning-archive`, `/gh-pr-push` (`Closes #683`,
   `Bump: patch`), and the PR's checks read to the end

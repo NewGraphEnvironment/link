@@ -27,7 +27,7 @@ test_that("override_load errors on multiple missing files", {
 
 test_that("override_load validates destination table name", {
   tmp <- tempfile(fileext = ".csv")
-  on.exit(unlink(tmp))
+  on.exit(unlink(tmp), add = TRUE)
   writeLines("modelled_crossing_id,barrier_result_code\n1001,BARRIER", tmp)
   expect_error(
     lnk_load(NULL, csv = tmp, to = "bad;table"),
@@ -40,7 +40,7 @@ test_that("override_load validates destination table name", {
 test_that("override_load rejects CSV missing required columns", {
   conn <- skip_if_no_db()
   tmp <- tempfile(fileext = ".csv")
-  on.exit(unlink(tmp))
+  on.exit(unlink(tmp), add = TRUE)
   writeLines("wrong_id,barrier_result_code\n1001,BARRIER", tmp)
 
   expect_error(
@@ -55,7 +55,7 @@ test_that("override_load rejects CSV missing required columns", {
 test_that("override_load rejects CSV missing cols_required", {
   conn <- skip_if_no_db()
   tmp <- tempfile(fileext = ".csv")
-  on.exit(unlink(tmp))
+  on.exit(unlink(tmp), add = TRUE)
   writeLines("modelled_crossing_id,other_col\n1001,foo", tmp)
 
   expect_error(
@@ -124,7 +124,7 @@ test_that("override_load errors when all CSVs are empty", {
   conn <- skip_if_no_db()
   s <- local_test_schema(conn, "load")
   tmp <- tempfile(fileext = ".csv")
-  on.exit(unlink(tmp))
+  on.exit(unlink(tmp), add = TRUE)
   writeLines("modelled_crossing_id,barrier_result_code", tmp)
 
   expect_error(

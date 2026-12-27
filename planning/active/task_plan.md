@@ -94,7 +94,7 @@ Each is a mechanism choice made while planning (2026-12-26); the issue body says
 - [x] Prove the refusing test on planted cases kept in the test: one per shape it refuses (a fixture handed its
       connection among them) and one per shape it lets through (a read of `fresh_default` among them); then put the band
       fixture's fixed name back in a copy and watch it fail
-- [ ] Prove it misses nothing: run the live suite once with `log_statement=ddl` set for its sessions only (`PGOPTIONS`),
+- [x] Prove it misses nothing: run the live suite once with `log_statement=ddl` set for its sessions only (`PGOPTIONS`),
       and list every schema and non-temporary table created or dropped. Each is named per run, or is on a short written
       list of shared objects with its reason (`provenance.source_artifact`: made only where absent, never dropped, rows
       keyed by host and process id). Rows written to a shared table do not show there, so those are checked by reading
