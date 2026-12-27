@@ -105,3 +105,30 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
 - A group's filled discharge is staged once per source for all its species; the filled query runs without nested loops
 - 36 of 36 species and group rows identical; CHWK 1.3 to 3.0 s a species; ZYMO with statistics that lack it 1.4 to 1.6 s,
   where the old SQL passed 60 s
+
+## Phase 2 (batch 70, #676)
+
+- Member re-check: #676 free
+- Baseline at `c12c3732`: 108 files, 8,592 expectations, 0 failures, 10 skips (3 for a database migration, 6 for an
+  installed fresh with no recorded commit, 1 for a worktree)
+- `local_test_schema()` in the 17 listed files; `skip_if_no_db()` creates nothing
+- The refusing test passes on the tree, flags 87 places in those 17 files and `setup.R` as they were, and catches the
+  band, validate, `working` and tiles names put back
+- Two live suites at once on one database, three workers each: 57 files, 5,242 expectations, 0 failures and 4 skips on
+  each side, the baseline's own 4
+- Running: the live suite once with its DDL logged, from a detached worktree at `git rev-parse HEAD` of the conversion commit
+
+## Phase 3 (batch 71, #677)
+
+- Member re-check: #677 free
+- Script and tests written and passing (69); the original script fails 23 of them, a drop judged by `ssh` 11, and a bare
+  `wait` for the reloads 11
+- Next: read the logged DDL (last open box of Phase 2), `/code-check branch`, archive, PR
+
+## Where the build stands (2026-12-26)
+
+- Done: phases 1 to 3 (`aade4032`, `10dbc2fb`, `57a1a914`)
+- In flight: the live suite with its DDL logged (last open box of Phase 2). Read the statements for any schema that is
+  neither named for a run nor shared on purpose, tick the box, remove the detached worktrees
+- Then: the whole suite once at the branch's tip, `/code-check branch`, `/planning-archive`, `/gh-pr-push` (`Closes #683`,
+  `Bump: patch`), and the PR's checks read to the end

@@ -84,3 +84,18 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 
 **Environment.** The installed fresh is below link's floor of 0.62.0, so the work runs with a library that holds
 fresh 0.62.0 ahead of the shared one. crate 0.26.0 meets the export's floor.
+
+## Learned while building (2026-12-26)
+
+- **A temp table with fresh statistics does not fix a query whose other tables' statistics lack the group.** The planner
+  still expects one row from `streams` and loops the habitat, access and mapping-code joins, which grows with the square
+  of the group (34 s a species on 23,859 rows). Test a planner fix on a copy whose statistics lack the group, not only on
+  the analyzed schema.
+- **An unfilled export (`default`) can meet the same loops** where the statistics lack a group. It is left alone: its join
+  to the whole discharge table would be read in full under a hash, and this move keeps the scheduled export's SQL as it is.
+- **The validator, `discharge_fill_count.R` and `habitat_variants_score.R` read the filled discharge inline too.** No stall
+  is recorded there and #681 does not name them.
+- **A function that opens its own log, called inside a subshell already redirected to that path, loses what it wrote:** the
+  outer writer overwrites the status marker. So the remote drops pass the log's path and redirect nothing.
+- **The refusing test reads parsed code, so a new way to write a table needs a verb in `sn_verb`.** It judges live blocks
+  only; a stubbed connection's fixed names pass.
