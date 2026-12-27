@@ -169,3 +169,12 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
   and the check counts a random draw as fixed. An empty `--hosts=` or `--cy-workspaces=` is refused
 - Enumerations: 13 values `state_clean.sh` takes from an option or a command and uses as a host, schema, table or status,
   the two empty options the only gaps; 108 sources of a per-run name in the live tests, the random draw the only wrong one
+
+## Code check, round 5 (2026-12-27 UTC)
+
+- 1 finding, on a line round 4 changed: a host list spread over lines, or given twice, still left hosts out with exit 0. The
+  separate guards are gone; one check judges the whole value of all four list options before anything splits it, and
+  refuses a second copy. The test takes the options from the script itself, so a new one is not missed
+- Enumerations: 158 calls in 43 files make a schema in live test code, none named by a draw, a clock or a constant alone;
+  the 59 files that name a database, each run twice at once with a seed set first: 0 failures, 164 schemas a side, none
+  made by both. 6 options, 42 stubbed runs

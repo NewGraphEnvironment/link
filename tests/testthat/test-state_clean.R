@@ -15,7 +15,8 @@ sc_source <- function() {
   p
 }
 
-# Run the script with `args`. The stub ssh runs its command as the remote shell
+# Run the script with `args`, one string split on spaces, or I() of a vector with
+# one argument in each element. The stub ssh runs its command as the remote shell
 # would, on the same stubs, and exits `ssh_rc` whatever the command returned: 0
 # is what Tailscale SSH to macOS does. `ssh_run = FALSE` is a server that ran
 # nothing and printed nothing. The local checkout and the one the remote side
@@ -86,7 +87,7 @@ sc_run <- function(args, ps_out = "", psql_rc = 0L, docker_rc = 0L, ssh_rc = 0L,
   out <- suppressWarnings(system2(
     hosts_bash(),
     c(shQuote(file.path(local, "state_clean.sh")),
-      shQuote(unlist(strsplit(args, " ", fixed = TRUE)))),
+      shQuote(if (inherits(args, "AsIs")) args else unlist(strsplit(args, " ", fixed = TRUE)))),
     stdout = TRUE, stderr = TRUE, stdin = "/dev/null"))
   list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L,
        calls = if (file.exists(rec)) readLines(rec) else character())
@@ -105,11 +106,11 @@ test_that("--tables= drops each listed table on the local host only, and kills n
 test_that("--tables= refuses an empty value and an entry that is not schema.table", {
   e <- sc_run("--tables=")
   expect_gt(e$status, 0L)
-  expect_match(e$out, "requires at least one")
+  expect_match(e$out, "FATAL: --tables= '' is not", fixed = TRUE)
   for (bad in c("streams", "a.b.c", "Fresh.t", "fresh.t;drop", "fresh.t'x")) {
     r <- sc_run(paste0("--tables=", bad))
     expect_gt(r$status, 0L, label = bad)
-    expect_match(r$out, "not schema.table", info = bad)
+    expect_match(r$out, "each item is schema.table", info = bad)
     expect_length(r$calls, 0L)
   }
 })
@@ -224,11 +225,26 @@ test_that("a cloud host asked for by name is not left out in silence (#677)", {
   }
 })
 
-test_that("an empty host list is refused, as an empty schema or table list is (#677)", {
-  for (a in c("--hosts=", "--cy-workspaces=", "--cy-workspaces=job1,,job2", "--cy-workspaces=,")) {
-    r <- sc_run(paste("--tables=fresh.t", a))
-    expect_gt(r$status, 0L, label = a)
-    expect_match(r$out, paste0("FATAL: ", sub("=.*", "=", a)), fixed = TRUE, info = a)
-    expect_identical(r$calls, character(), info = a)
+test_that("a list option is taken whole or refused: nothing asked for is left out (#677)", {
+  ok <- c("--tables=" = "fresh.t", "--schemas=" = "fresh_x", "--hosts=" = "hosta",
+          "--cy-workspaces=" = "job1")
+  # every option of the script that takes a list is here
+  src <- readLines(sc_source(), warn = FALSE)
+  opts <- unique(unlist(regmatches(src, gregexpr("^ +--[a-z-]+=(?=\\*\\))", src, perl = TRUE))))
+  expect_setequal(trimws(opts), names(ok))
+  for (o in names(ok)) {
+    v <- ok[[o]]
+    base <- if (o %in% c("--tables=", "--schemas=")) character() else "--tables=fresh.t"
+    for (bad in c("", ",", paste0(v, ",,", v), paste0(v, ","), paste0(v, "\n", v),
+                  paste0("\n", v), paste0(v, " ", v), paste0(v, "'"))) {
+      r <- sc_run(I(c(base, paste0(o, bad))))
+      expect_gt(r$status, 0L, label = paste0(o, bad))
+      expect_match(r$out, paste0("FATAL: ", o, " '"), fixed = TRUE, info = paste0(o, bad))
+      expect_identical(r$calls, character(), info = paste0(o, bad))
+    }
+    r <- sc_run(I(c(base, paste0(o, v), paste0(o, v))))
+    expect_gt(r$status, 0L, label = paste(o, "twice"))
+    expect_match(r$out, paste0("FATAL: ", o, " is given twice"), fixed = TRUE, info = o)
+    expect_identical(r$calls, character(), info = o)
   }
 })

@@ -69,53 +69,46 @@ SAW_TABLES=0
 EXTRA_HOSTS=""
 SAW_HOSTS=0
 CY_SAW=0
+# An option that takes a list: the whole value is matched before anything splits
+# it, and it is given once. Whatever a split or a second copy would drop (an
+# empty value, a line after the first, an earlier list) would otherwise be left
+# out with exit 0, or fall through to the wipe of every schema.
+list_arg() {  # <option> <value> <times seen before> <pattern of one item> <what an item is>
+  [ "$3" = "0" ] || { echo "FATAL: $1 is given twice; name everything in one list." >&2; exit 1; }
+  [[ "$2" =~ ^$4(,$4)*$ ]] || {
+    echo "FATAL: $1 '$2' is not a comma-separated list, on one line, where each item is $5." >&2
+    exit 1
+  }
+}
 for arg in "$@"; do
   case "$arg" in
-    --cy-workspaces=*) CY_WORKSPACES="${arg#--cy-workspaces=}"; CY_SAW=1 ;;
-    --tables=*)        SCOPED_TABLES="${arg#--tables=}"; SAW_TABLES=1 ;;
-    --hosts=*)         EXTRA_HOSTS="${arg#--hosts=}"; SAW_HOSTS=1 ;;
+    --cy-workspaces=*)
+      CY_WORKSPACES="${arg#*=}"
+      list_arg --cy-workspaces= "$CY_WORKSPACES" "$CY_SAW" '[A-Za-z0-9_-]+' "a workspace"
+      CY_SAW=1 ;;
+    --tables=*)
+      # lower-case identifiers only, so nothing can close the quote the SQL is built in
+      SCOPED_TABLES="${arg#*=}"
+      list_arg --tables= "$SCOPED_TABLES" "$SAW_TABLES" '[a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*' \
+        "schema.table (lower-case letters, digits, underscore)"
+      SAW_TABLES=1 ;;
+    --hosts=*)
+      EXTRA_HOSTS="${arg#*=}"
+      list_arg --hosts= "$EXTRA_HOSTS" "$SAW_HOSTS" '[A-Za-z0-9_.@][A-Za-z0-9_.@-]*' "an ssh target"
+      SAW_HOSTS=1 ;;
+    --schemas=*)
+      SCOPED_SCHEMAS="${arg#*=}"
+      list_arg --schemas= "$SCOPED_SCHEMAS" "$SAW_SCHEMAS" '[A-Za-z_][A-Za-z0-9_]*' \
+        "a schema (leave --schemas= out for the full wipe)"
+      SAW_SCHEMAS=1 ;;
     --skip-m1)         SKIP_M1=1 ;;
     --skip-cy)         SKIP_CY=1 ;;
-    --schemas=*)       SCOPED_SCHEMAS="${arg#--schemas=}"; SAW_SCHEMAS=1 ;;
     *) echo "FATAL: unknown arg: $arg" >&2; exit 1 ;;
   esac
 done
 
-# Guard against empty `--schemas=` falling through to the destructive
-# heuristic full-wipe. Callers that build the arg dynamically and end
-# up with an empty value need to know — silently wiping `fresh` is the
-# wrong default for "the operator forgot to populate $VAR".
-if [ "$SAW_SCHEMAS" = "1" ] && [ -z "$SCOPED_SCHEMAS" ]; then
-  echo "FATAL: --schemas= requires at least one schema (got empty value)." >&2
-  echo "       Omit --schemas= entirely to invoke the heuristic full-wipe mode." >&2
-  exit 1
-fi
-
-# Nor may an empty host list: the hosts asked for would be left out in silence.
-if [ "$SAW_HOSTS" = "1" ] && [ -z "$EXTRA_HOSTS" ]; then
-  echo "FATAL: --hosts= requires at least one host (got empty value)." >&2
-  exit 1
-fi
-if ! [[ "$CY_WORKSPACES" =~ ^[A-Za-z0-9_-]+(,[A-Za-z0-9_-]+)*$ ]]; then
-  echo "FATAL: --cy-workspaces= '$CY_WORKSPACES' is not a comma-separated list of workspaces." >&2
-  exit 1
-fi
-
-# --tables= must name tables, and an empty value must not fall through to a
-# schema-wide wipe. Each entry is schema.table, lower-case identifiers only, so
-# nothing can close the quote the SQL is built in.
 if [ "$SAW_TABLES" = "1" ]; then
-  if [ -z "$SCOPED_TABLES" ]; then
-    echo "FATAL: --tables= requires at least one schema.table (got empty value)." >&2
-    exit 1
-  fi
   IFS=',' read -ra TBL_ARR <<< "$SCOPED_TABLES"
-  for t in "${TBL_ARR[@]}"; do
-    if ! [[ "$t" =~ ^[a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*$ ]]; then
-      echo "FATAL: --tables= entry '$t' is not schema.table (lower-case letters, digits, underscore)." >&2
-      exit 1
-    fi
-  done
   # Local by default: other hosts only when named.
   SKIP_M1=1
   [ "$CY_SAW" = "1" ] || SKIP_CY=1
@@ -139,9 +132,6 @@ source "$REPO_ROOT/data-raw/study_area_remote.sh"
 
 if [ -n "$EXTRA_HOSTS" ]; then
   IFS=',' read -ra XH_ARR <<< "$EXTRA_HOSTS"
-  for h in "${XH_ARR[@]}"; do
-    [[ "$h" =~ ^[A-Za-z0-9_.@][A-Za-z0-9_.@-]*$ ]] || { echo "FATAL: --hosts= entry '$h' is not an ssh target" >&2; exit 1; }
-  done
 fi
 
 # --- Resolve cypher IPs ---
