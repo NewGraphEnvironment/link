@@ -46,14 +46,9 @@ test_that("sizes are formatted", {
 
 test_that("lnk_working_schemas lists a stamped schema and a scratch persist schema (live)", {
   conn <- skip_if_no_db()
-  a <- "zz_lnk_t525_stamped"
-  b <- "zz_lnk_t525_logged"
-  c <- "zz_lnk_t525_bare"
-  for (s in c(a, b, c)) DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  withr::defer(for (s in c(a, b, c)) {
-    DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  })
-  for (s in c(a, b, c)) DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
+  a <- local_test_schema(conn, "t525_stamped")
+  b <- local_test_schema(conn, "t525_logged")
+  c <- local_test_schema(conn, "t525_bare")
   DBI::dbExecute(conn, sprintf("COMMENT ON SCHEMA %s IS %s", a, DBI::dbQuoteString(
     conn, .lnk_working_stamp("u-1", NA_character_,
                              time = as.POSIXct("2026-11-30 01:00:00", tz = "UTC")))))
@@ -63,7 +58,7 @@ test_that("lnk_working_schemas lists a stamped schema and a scratch persist sche
   DBI::dbExecute(conn, sprintf(
     "INSERT INTO %s.log VALUES ('u-old', NULL, '2026-11-01 00:00:00+00'),
                                (NULL, 'lab-new', '2026-11-02 00:00:00+00')", b))
-  r <- lnk_working_schemas(conn, pattern = "^zz_lnk_t525_")
+  r <- lnk_working_schemas(conn, pattern = sprintf("^(%s|%s|%s)$", a, b, c))
   expect_identical(r$schema[1], a)          # largest first
   expect_setequal(r$schema, c(a, b, c))
   ra <- r[r$schema == a, ]

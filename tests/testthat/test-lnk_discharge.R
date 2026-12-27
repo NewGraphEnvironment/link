@@ -151,10 +151,7 @@ test_that("the join writes double precision, and moves between fill states", {
   conn <- discharge_conn()
   k <- discharge_cases(conn)
   skip_if(is.na(k$absent_up), "no absent edge 1250 line")
-  s <- "zz_lnk_discharge_probe"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
-  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA %s CASCADE", s)))
+  s <- local_test_schema(conn, "discharge")
   DBI::dbExecute(conn, sprintf(
     "CREATE TABLE %s.streams AS
      SELECT linear_feature_id, watershed_group_code, edge_type
@@ -330,10 +327,7 @@ test_that("the join writes wet's annual pick for every line it carries", {
                                         table = "fwa_v1_segment_monthly"))) {
     testthat::skip("no wet discharge in this database")
   }
-  s <- "zz_lnk_discharge_wet_probe"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
-  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA %s CASCADE", s)))
+  s <- local_test_schema(conn, "discharge_wet")
   DBI::dbExecute(conn, sprintf(
     "CREATE TABLE %s.streams AS
      SELECT linear_feature_id, watershed_group_code, edge_type

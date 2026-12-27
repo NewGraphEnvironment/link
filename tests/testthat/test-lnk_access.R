@@ -83,15 +83,11 @@ test_that(".lnk_table_exists is TRUE for a VIEW, not only a table", {
                       user = "postgres", password = "postgres")
   withr::defer(DBI::dbDisconnect(conn))
 
-  DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS zz_lnk_view_probe")
-  withr::defer(
-    try(DBI::dbExecute(conn, "DROP SCHEMA zz_lnk_view_probe CASCADE"),
-        silent = TRUE))
-  DBI::dbExecute(conn,
-    "CREATE OR REPLACE VIEW zz_lnk_view_probe.v AS SELECT 1 AS a")
+  s <- local_test_schema(conn, "view")
+  DBI::dbExecute(conn, sprintf("CREATE VIEW %s.v AS SELECT 1 AS a", s))
 
-  expect_true(link:::.lnk_table_exists(conn, "zz_lnk_view_probe.v"))
-  expect_false(link:::.lnk_table_exists(conn, "zz_lnk_view_probe.absent"))
+  expect_true(link:::.lnk_table_exists(conn, paste0(s, ".v")))
+  expect_false(link:::.lnk_table_exists(conn, paste0(s, ".absent")))
 })
 
 test_that("the merge keeps an absent species' -9 (#351)", {

@@ -23,16 +23,8 @@ test_that(".lnk_hvb_density returns NA, never 0 or Inf, on an empty side", {
 # -> added {3, 4} 0.2 km; removed {2} 0.1 km; core (all three) {1} 0.1 km.
 # BBBB: segs 3 and 4 rearing everywhere, so nothing moves.
 local_band_fixture <- function(conn, env = parent.frame()) {
-  ss <- c(ref = "zz_lnk_band_ref", new = "zz_lnk_band_new",
-          core = "zz_lnk_band_core", odd = "zz_lnk_band_odd")
-  for (s in ss) {
-    DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-    DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
-  }
-  withr::defer(for (s in ss) {
-    try(DBI::dbExecute(conn, sprintf("DROP SCHEMA %s CASCADE", s)),
-        silent = TRUE)
-  }, envir = env)
+  ss <- vapply(c(ref = "ref", new = "new", core = "core", odd = "odd"),
+               function(k) local_test_schema(conn, paste0("band_", k), env), "")
   wsg <- c(rep("AAAA", 5), rep("BBBB", 4))
   ids <- c(1:5, 1:4)
   streams <- data.frame(id_segment = ids, watershed_group_code = wsg,
@@ -157,7 +149,7 @@ test_that("lnk_habitat_validate_band stops when segmentation differs", {
     lnk_habitat_validate_band(conn, aoi = "CCCC", species = "BT",
                               flag = "rearing", schema = ss$new,
                               schema_ref = ss$ref, observations = band_obs()),
-    "no streams for: zz_lnk_band_new:CCCC")
+    sprintf("no streams for: %s:CCCC", ss$new))
 })
 
 test_that("lnk_habitat_validate_band stops on a schema that modelled no habitat for a WSG", {
@@ -168,7 +160,7 @@ test_that("lnk_habitat_validate_band stops on a schema that modelled no habitat 
     "DELETE FROM %s.streams_habitat_bt WHERE watershed_group_code = 'BBBB'",
     ss$new))
   expect_error(run_band(conn, ss),
-               "no habitat rows for: zz_lnk_band_new\\.streams_habitat_bt:BBBB")
+               sprintf("no habitat rows for: %s\\.streams_habitat_bt:BBBB", ss$new))
 })
 
 test_that("lnk_habitat_validate_band rejects an observations frame without segments", {

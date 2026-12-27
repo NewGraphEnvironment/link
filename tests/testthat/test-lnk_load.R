@@ -45,7 +45,7 @@ test_that("override_load rejects CSV missing required columns", {
 
   expect_error(
     lnk_load(
-      conn, csv = tmp, to = "working.test_overrides",
+      conn, csv = tmp, to = paste0(test_schema_name("load"), ".t"),
       cols_id = "modelled_crossing_id"
     ),
     "missing required columns.*modelled_crossing_id"
@@ -60,7 +60,7 @@ test_that("override_load rejects CSV missing cols_required", {
 
   expect_error(
     lnk_load(
-      conn, csv = tmp, to = "working.test_overrides",
+      conn, csv = tmp, to = paste0(test_schema_name("load"), ".t"),
       cols_required = c("barrier_result_code")
     ),
     "missing required columns.*barrier_result_code"
@@ -69,9 +69,7 @@ test_that("override_load rejects CSV missing cols_required", {
 
 test_that("override_load writes to database and returns table name", {
   conn <- skip_if_no_db()
-  DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS working")
-  dest <- "working.test_ol"
-  on.exit(DBI::dbExecute(conn, paste("DROP TABLE IF EXISTS", dest)))
+  dest <- paste0(local_test_schema(conn, "load"), ".test_ol")
 
   csv_path <- system.file("extdata", "overrides_example.csv", package = "link")
   result <- lnk_load(conn, csv = csv_path, to = dest)
@@ -83,9 +81,7 @@ test_that("override_load writes to database and returns table name", {
 
 test_that("override_load appends multiple CSVs", {
   conn <- skip_if_no_db()
-  DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS working")
-  dest <- "working.test_ol_multi"
-  on.exit(DBI::dbExecute(conn, paste("DROP TABLE IF EXISTS", dest)))
+  dest <- paste0(local_test_schema(conn, "load"), ".test_ol_multi")
 
   tmp1 <- tempfile(fileext = ".csv")
   tmp2 <- tempfile(fileext = ".csv")
@@ -109,9 +105,7 @@ test_that("override_load appends multiple CSVs", {
 
 test_that("override_load with overwrite=TRUE replaces existing data", {
   conn <- skip_if_no_db()
-  DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS working")
-  dest <- "working.test_ol_ow"
-  on.exit(DBI::dbExecute(conn, paste("DROP TABLE IF EXISTS", dest)))
+  dest <- paste0(local_test_schema(conn, "load"), ".test_ol_ow")
 
   tmp <- tempfile(fileext = ".csv")
   on.exit(unlink(tmp), add = TRUE)
@@ -128,13 +122,14 @@ test_that("override_load with overwrite=TRUE replaces existing data", {
 
 test_that("override_load errors when all CSVs are empty", {
   conn <- skip_if_no_db()
+  s <- local_test_schema(conn, "load")
   tmp <- tempfile(fileext = ".csv")
   on.exit(unlink(tmp))
   writeLines("modelled_crossing_id,barrier_result_code", tmp)
 
   expect_error(
     suppressWarnings(
-      lnk_load(conn, csv = tmp, to = "working.test_ol_empty")
+      lnk_load(conn, csv = tmp, to = paste0(s, ".test_ol_empty"))
     ),
     "empty"
   )
@@ -142,9 +137,7 @@ test_that("override_load errors when all CSVs are empty", {
 
 test_that("override_load notes missing provenance columns", {
   conn <- skip_if_no_db()
-  DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS working")
-  dest <- "working.test_ol_noprov"
-  on.exit(DBI::dbExecute(conn, paste("DROP TABLE IF EXISTS", dest)))
+  dest <- paste0(local_test_schema(conn, "load"), ".test_ol_noprov")
 
   tmp <- tempfile(fileext = ".csv")
   on.exit(unlink(tmp), add = TRUE)

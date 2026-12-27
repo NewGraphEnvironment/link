@@ -143,9 +143,7 @@ test_that("lnk_points_snap snaps a pg_temp table (resolved, not matched by name)
   has <- DBI::dbGetQuery(conn,
     "SELECT to_regclass('whse_basemapping.fwa_stream_networks_sp') IS NOT NULL AS f")$f
   skip_if(!isTRUE(has), "no FWA streams")
-  DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_snap478 CASCADE")
-  withr::defer(DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_snap478 CASCADE"))
-  DBI::dbExecute(conn, "CREATE SCHEMA zz_test_snap478")
+  s <- local_test_schema(conn, "snap")
   # a point on the first segment of a real stream
   DBI::dbExecute(conn, "
     CREATE TEMP TABLE pts478 AS
@@ -154,9 +152,10 @@ test_that("lnk_points_snap snaps a pg_temp table (resolved, not matched by name)
      WHERE watershed_group_code = 'ADMS' AND edge_type = 1000
        AND localcode_ltree IS NOT NULL
      ORDER BY linear_feature_id LIMIT 1")
-  lnk_points_snap(conn, "pg_temp.pts478", "zz_test_snap478.snapped",
+  lnk_points_snap(conn, "pg_temp.pts478", paste0(s, ".snapped"),
                   id_col = "site_id", snap_tolerance = 10)
-  got <- DBI::dbGetQuery(conn, "SELECT site_id, distance_to_stream FROM zz_test_snap478.snapped")
+  got <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT site_id, distance_to_stream FROM %s.snapped", s))
   expect_identical(nrow(got), 1L)
   expect_lt(got$distance_to_stream, 0.01)
 })
@@ -185,27 +184,26 @@ test_that("no PSCIS candidate snaps to a placeholder (999.*) stream", {
            to_regclass('whse_basemapping.fwa_stream_networks_sp') IS NOT NULL AS fwa")
   skip_if(!isTRUE(has$pscis) || !isTRUE(has$fwa), "no PSCIS or FWA tables")
   # the PSCIS points within 150 m of a placeholder segment
-  DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_snap313 CASCADE")
-  withr::defer(DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_snap313 CASCADE"))
-  DBI::dbExecute(conn, "CREATE SCHEMA zz_test_snap313")
-  DBI::dbExecute(conn, "
-    CREATE TABLE zz_test_snap313.pts AS
+  s <- local_test_schema(conn, "snap_999")
+  DBI::dbExecute(conn, sprintf("
+    CREATE TABLE %s.pts AS
     SELECT p.stream_crossing_id, p.geom
     FROM whse_fish.pscis_assessment_svw p
     WHERE EXISTS (SELECT 1 FROM whse_basemapping.fwa_stream_networks_sp s
                   -- text, not <@: the ltree index made this run for minutes
                   WHERE (s.wscode_ltree::text = '999'
                          OR left(s.wscode_ltree::text, 4) = '999.')
-                    AND ST_DWithin(s.geom, p.geom, 150))")
-  n_pts <- DBI::dbGetQuery(conn, "SELECT count(*)::int AS n FROM zz_test_snap313.pts")$n
+                    AND ST_DWithin(s.geom, p.geom, 150))", s))
+  n_pts <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT count(*)::int AS n FROM %s.pts", s))$n
   skip_if(n_pts == 0L, "no PSCIS point near a placeholder stream")
-  lnk_points_snap(conn, "zz_test_snap313.pts", "zz_test_snap313.snapped",
+  lnk_points_snap(conn, paste0(s, ".pts"), paste0(s, ".snapped"),
                   id_col = "stream_crossing_id", snap_tolerance = 150,
                   num_features = 5L)
-  got <- DBI::dbGetQuery(conn, "
+  got <- DBI::dbGetQuery(conn, sprintf("
     SELECT count(*)::int AS n,
            count(*) FILTER (WHERE wscode_ltree <@ '999'::ltree)::int AS n999
-    FROM zz_test_snap313.snapped")
+    FROM %s.snapped", s))
   expect_gt(got$n, 0L)
   expect_identical(got$n999, 0L)
 })

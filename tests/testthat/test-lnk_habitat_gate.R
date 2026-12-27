@@ -87,11 +87,7 @@ test_that("the gate blanks blocked rows, keeps the overlay, counts lifts", {
   conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
                       user = "postgres", password = "postgres")
   withr::defer(DBI::dbDisconnect(conn))
-  s <- "zz_lnk_gate_probe"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
-  withr::defer(try(DBI::dbExecute(conn, sprintf("DROP SCHEMA %s CASCADE", s)),
-                   silent = TRUE))
+  s <- local_test_schema(conn, "gate")
 
   # 1 blocked, all flags; 2 accessible; 3 absent (-9); 4 blocked, inside the
   # overlay's spawning reach; 5 lifted since the prior compute, flags FALSE;
@@ -228,11 +224,7 @@ test_that("the gate keeps exactly the flags the overlay sets, mode by mode", {
   conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
                       user = "postgres", password = "postgres")
   withr::defer(DBI::dbDisconnect(conn))
-  s <- "zz_lnk_gate_range"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
-  withr::defer(try(DBI::dbExecute(conn, sprintf("DROP SCHEMA %s CASCADE", s)),
-                   silent = TRUE))
+  s <- local_test_schema(conn, "gate_range")
   # Line 10, known spawning on [100, 200]: 1 the range itself; 2 starts
   # 0.4 m before it; 3 straddles its end; 4 touches its end; 5 inside.
   # Line 20, known [0, 50]: 6 straddles its end. Line 30: 9 has 6's

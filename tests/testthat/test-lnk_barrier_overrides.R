@@ -309,11 +309,7 @@ test_that("each lift's evidence lists the records that met the rule, once each (
                       user = "postgres", password = "postgres")
   on.exit(DBI::dbDisconnect(conn), add = TRUE)
   ex <- function(sql) DBI::dbExecute(conn, sql)
-  s <- "zz_lnk_bo_evidence_test"
-  ex(sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  ex(sprintf("CREATE SCHEMA %s", s))
-  on.exit(ex(sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)), add = TRUE,
-          after = FALSE)
+  s <- local_test_schema(conn, "bo_evidence")
   # Barrier A (line 10 at 100) is held twice, as natural_barriers can hold a
   # position (link#367); barrier B is on line 10 at 900.
   ex(sprintf("CREATE TABLE %s.nb (blue_line_key int,

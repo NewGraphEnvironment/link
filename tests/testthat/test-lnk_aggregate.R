@@ -29,10 +29,7 @@ test_that("lnk_aggregate counts tributaries, not the main stem below, and stops 
   has <- DBI::dbGetQuery(conn,
     "SELECT to_regclass('whse_basemapping.fwa_stream_networks_sp') IS NOT NULL AS f")$f
   skip_if(!isTRUE(has), "no FWA streams")
-  s <- "zz_test_agg478"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
+  s <- local_test_schema(conn, "agg")
 
   # One junction: tributary t's first segment, the main stem's segment just
   # above the junction (up) and just below it (dn), and the one below that.
@@ -107,16 +104,15 @@ test_that("lnk_aggregate counts tributaries, not the main stem below, and stops 
       v(barriers_anthropogenic_id, blue_line_key, downstream_route_measure)",
     s, as.integer(blk), ds_up + 0.5, ds_up + 1))
 
-  DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS zz_test_agg478_out")
-  withr::defer(DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_agg478_out CASCADE"))
+  out <- local_test_schema(conn, "agg_out")
   suppressMessages(lnk_aggregate(conn, paste0(s, ".crossings"), schema = s,
-                                 to = "zz_test_agg478_out.up", config = "test",
+                                 to = paste0(out, ".up"), config = "test",
                                  barriers = paste0(s, ".barriers")))
   got <- DBI::dbGetQuery(conn, sprintf(
     "SELECT aggregated_crossings_id AS id, config, species_code, spawning_km,
             rearing_km, rearing_stream_km, spawning_belowupstrbarriers_km,
             rearing_belowupstrbarriers_km
-       FROM zz_test_agg478_out.up ORDER BY 1"))
+       FROM %s.up ORDER BY 1", out))
   num <- function(x) as.numeric(x)
   expect_identical(got$id, c(1L, 2L, 3L))
   expect_identical(unique(got$config), "test")
@@ -144,14 +140,11 @@ test_that("lnk_aggregate counts tributaries, not the main stem below, and stops 
 
 test_that("lnk_aggregate refuses a crossing id that is not unique", {
   conn <- skip_if_no_db()
-  s <- "zz_test_agg478b"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
+  s <- local_test_schema(conn, "agg_dup")
   DBI::dbExecute(conn, sprintf("CREATE TABLE %s.streams (id_segment int, watershed_group_code text)", s))
   DBI::dbExecute(conn, sprintf("CREATE TABLE %s.streams_habitat_bt (id_segment int, watershed_group_code text, spawning bool, rearing bool)", s))
   DBI::dbExecute(conn, sprintf("CREATE TABLE %s.crossings AS SELECT * FROM (VALUES (1, 1, 1.0::float8), (1, 1, 2.0::float8)) v(aggregated_crossings_id, blue_line_key, downstream_route_measure)", s))
-  expect_error(lnk_aggregate(conn, paste0(s, ".crossings"), s, "working.zz_agg478_up", "test"),
+  expect_error(lnk_aggregate(conn, paste0(s, ".crossings"), s, paste0(s, "_out.up"), "test"),
                "not unique")
   # `to` is dropped and recreated, so it may not be a table this reads
   expect_error(lnk_aggregate(conn, paste0(s, ".crossings"), s, paste0(s, ".streams"), "test"),
@@ -180,10 +173,7 @@ test_that("a crossing where two FWA segments overlap is counted once (#478)", {
        AND b.localcode_ltree IS NOT NULL AND NOT a.wscode_ltree <@ '999'
      ORDER BY a.linear_feature_id LIMIT 1")
   skip_if(nrow(o) == 0L, "no overlapping segments in ADMS on this database")
-  s <- "zz_test_agg478c"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
+  s <- local_test_schema(conn, "agg_overlap")
   # every segment of the line, spawning throughout
   DBI::dbExecute(conn, sprintf("
     CREATE TABLE %1$s.streams AS
@@ -202,12 +192,11 @@ test_that("a crossing where two FWA segments overlap is counted once (#478)", {
     SELECT 1 AS aggregated_crossings_id, %2$d AS blue_line_key,
            %3$.17g::double precision AS downstream_route_measure",
     s, as.integer(o$blue_line_key), o$m))
-  DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS zz_test_agg478_out")
-  withr::defer(DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_agg478_out CASCADE"))
+  out <- local_test_schema(conn, "agg_out")
   suppressMessages(lnk_aggregate(conn, paste0(s, ".crossings"), s,
-                                 "zz_test_agg478_out.upc", "test"))
-  got <- as.numeric(DBI::dbGetQuery(conn,
-    "SELECT spawning_km FROM zz_test_agg478_out.upc")$spawning_km)
+                                 paste0(out, ".upc"), "test"))
+  got <- as.numeric(DBI::dbGetQuery(conn, sprintf(
+    "SELECT spawning_km FROM %s.upc", out))$spawning_km)
   # each distinct segment upstream of the point once (fwa_upstream's own test)
   want <- as.numeric(DBI::dbGetQuery(conn, sprintf("
     SELECT sum(f.length_metre::numeric) / 1000 AS km

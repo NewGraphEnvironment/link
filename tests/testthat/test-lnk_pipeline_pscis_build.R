@@ -215,9 +215,7 @@ test_that("the PSCIS pick ends on a key that breaks every output-changing tie", 
 
 test_that("the PSCIS pick gives one answer whatever the row order (link#277)", {
   conn <- skip_if_no_db()
-  withr::defer(DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_pick277 CASCADE"))
-  DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_pick277 CASCADE")
-  DBI::dbExecute(conn, "CREATE SCHEMA zz_test_pick277")
+  s <- local_test_schema(conn, "pick")
 
   # One PSCIS candidate on one linear feature, joined to two modelled
   # crossings: the shape of #362's ADMS 356333200 tie. Score and weighted
@@ -236,17 +234,17 @@ test_that("the PSCIS pick gives one answer whatever the row order (link#277)", {
     modelled_xing_dist_instream = c(40, 25)
   )
   picks <- vapply(list(cand, cand[2:1, ]), function(d) {
-    DBI::dbWriteTable(conn, DBI::Id(schema = "zz_test_pick277", table = "cand"),
+    DBI::dbWriteTable(conn, DBI::Id(schema = s, table = "cand"),
                       d, overwrite = TRUE)
     fresh::frs_candidates_pick(
       conn,
-      table_in = "zz_test_pick277.cand",
-      table_to = "zz_test_pick277.picked",
+      table_in = paste0(s, ".cand"),
+      table_to = paste0(s, ".picked"),
       col_key = "stream_crossing_id",
       exp_filter = "name_score != -100 AND width_order_score != -100 AND multiple_match_ind IS NULL",
       order_by = link:::.lnk_pscis_pick_order
     )
-    got <- DBI::dbGetQuery(conn, "SELECT modelled_crossing_id FROM zz_test_pick277.picked")
+    got <- DBI::dbGetQuery(conn, sprintf("SELECT modelled_crossing_id FROM %s.picked", s))
     got$modelled_crossing_id
   }, integer(1))
   # The closest modelled crossing wins in both row orders.
@@ -255,18 +253,16 @@ test_that("the PSCIS pick gives one answer whatever the row order (link#277)", {
 
 test_that("a tie at a shared vertex goes to the segment starting there (link#478)", {
   conn <- skip_if_no_db()
-  withr::defer(DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_pick478 CASCADE"))
-  DBI::dbExecute(conn, "DROP SCHEMA IF EXISTS zz_test_pick478 CASCADE")
-  DBI::dbExecute(conn, "CREATE SCHEMA zz_test_pick478")
+  s <- local_test_schema(conn, "pick_tie")
   pick <- function(d) {
-    DBI::dbWriteTable(conn, DBI::Id(schema = "zz_test_pick478", table = "cand"),
+    DBI::dbWriteTable(conn, DBI::Id(schema = s, table = "cand"),
                       d, overwrite = TRUE)
     fresh::frs_candidates_pick(
-      conn, table_in = "zz_test_pick478.cand", table_to = "zz_test_pick478.picked",
+      conn, table_in = paste0(s, ".cand"), table_to = paste0(s, ".picked"),
       col_key = "stream_crossing_id",
       exp_filter = "name_score != -100 AND width_order_score != -100 AND multiple_match_ind IS NULL",
       order_by = link:::.lnk_pscis_pick_order)
-    DBI::dbGetQuery(conn, "SELECT linear_feature_id FROM zz_test_pick478.picked")$linear_feature_id
+    DBI::dbGetQuery(conn, sprintf("SELECT linear_feature_id FROM %s.picked", s))$linear_feature_id
   }
   base <- data.frame(stream_crossing_id = 1L, name_score = 0L,
                      width_order_score = 0L, multiple_match_ind = NA,
@@ -293,10 +289,7 @@ test_that("a tie at a shared vertex goes to the segment starting there (link#478
 
 test_that("each placed PSCIS records whether the snap or the xref placed it (link#529)", {
   conn <- skip_if_no_db()
-  s <- "zz_test_pscis529"
-  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)))
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
+  s <- local_test_schema(conn, "pscis")
   # A small PSCIS source: ADMS's assessments, so the snap is quick.
   DBI::dbExecute(conn, sprintf("
     CREATE TABLE %s.pscis_src AS

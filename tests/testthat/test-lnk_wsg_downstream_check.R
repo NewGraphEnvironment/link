@@ -119,7 +119,7 @@ test_that("guard fails loud and names the dams when they are unpersisted", {
   conn <- skip_if_no_db()
   cfg <- lnk_config("bcfishpass")
   loaded <- lnk_load_overrides(cfg)
-  cfg$pipeline$schema <- "fresh_guard_test_absent"   # nothing persisted here
+  cfg$pipeline$schema <- test_schema_name("absent")   # nothing persisted here
 
   # Site C, by its CABD id: CABD renamed it The John Horgan Dam in 2026-12.
   expect_error(lnk_wsg_downstream_check(conn, "PARS", cfg, loaded),
@@ -134,7 +134,7 @@ test_that("warn mode returns a note instead of erroring", {
   conn <- skip_if_no_db()
   cfg <- lnk_config("bcfishpass")
   loaded <- lnk_load_overrides(cfg)
-  cfg$pipeline$schema <- "fresh_guard_test_absent"
+  cfg$pipeline$schema <- test_schema_name("absent")
 
   suppressMessages(
     r <- lnk_wsg_downstream_check(conn, "PARS", cfg, loaded, on_fail = "warn"))
@@ -148,7 +148,7 @@ test_that("override proceeds and carries the justification into the note", {
   conn <- skip_if_no_db()
   cfg <- lnk_config("bcfishpass")
   loaded <- lnk_load_overrides(cfg)
-  cfg$pipeline$schema <- "fresh_guard_test_absent"
+  cfg$pipeline$schema <- test_schema_name("absent")
 
   suppressMessages(
     r <- lnk_wsg_downstream_check(conn, "PARS", cfg, loaded,
@@ -179,12 +179,7 @@ test_that("guard probe agrees with prep_dams on what blocks (anti-drift)", {
   conn <- skip_if_no_db()
   cfg <- lnk_config("bcfishpass")
   loaded <- lnk_load_overrides(cfg)
-  schema <- "working_guard_drift"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", schema))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", schema))
-  withr::defer(
-    try(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", schema)),
-        silent = TRUE))
+  schema <- local_test_schema(conn, "guard_drift")
 
   .lnk_pipeline_prep_dams(conn, conn_tunnel = conn, aoi = "KOTL",
                           schema = schema, loaded = loaded)
@@ -212,12 +207,7 @@ test_that("the guard sees the cabd_additions dams only when they are barriers", 
   conn <- skip_if_no_db()
   cfg <- lnk_config("default")
   loaded <- lnk_load_overrides(cfg)
-  schema <- "working_guard_usa"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", schema))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", schema))
-  withr::defer(
-    try(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", schema)),
-        silent = TRUE))
+  schema <- local_test_schema(conn, "guard_usa")
 
   outlets <- fresh::frs_wsg_outlets()
   on <- .lnk_dams_blocking_downstream(conn, "KOTL", loaded, outlets,

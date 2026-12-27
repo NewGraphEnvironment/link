@@ -267,9 +267,7 @@ test_that("a config's tiles hold every segment with its rows' values (live)", {
   })
   cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
   out_root <- withr::local_tempdir()
-  tbl <- sprintf("zz_lnk_tiles_test.seg_%d", Sys.getpid())
-  withr::defer(DBI::dbExecute(conn,
-                              "DROP SCHEMA IF EXISTS zz_lnk_tiles_test CASCADE"))
+  tbl <- paste0(local_test_schema(conn, "tiles"), ".seg")
   e <- lnk_tiles_build(conn, cat, "cfgt", out_root, table = tbl,
                        cache_dir = withr::local_tempdir())
   expect_equal(e$key, "tiles/v2/config=cfgt.pmtiles")
@@ -325,7 +323,6 @@ test_that("a config's tiles hold every segment with its rows' values (live)", {
     }
   }
   # the scratch table must not exist beforehand
-  DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS zz_lnk_tiles_test")
   DBI::dbExecute(conn, sprintf("CREATE TABLE %s (x int)", tbl))
   expect_error(lnk_tiles_build(conn, cat, "cfgt", out_root, table = tbl),
                "exists")
@@ -335,12 +332,14 @@ test_that("parts with no barrier token on an accessible segment are refused (liv
   skip_if_not_installed("duckdb")
   skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
   conn <- local_fwapg()
+  tbl <- paste0(local_test_schema(conn, "tiles"), ".seg")
   build <- function(tweak) {
     tr <- local_tiles_tree(conn, n = 8L, tweak = tweak)
     root <- withr::local_tempdir()
     e <- tryCatch(
       lnk_tiles_build(conn, lnk_catalog(file.path(tr$root, "manifest.json")),
-                      "cfgt", root, cache_dir = withr::local_tempdir()),
+                      "cfgt", root, table = tbl,
+                      cache_dir = withr::local_tempdir()),
       error = conditionMessage)
     list(e = e, files = list.files(root, recursive = TRUE))
   }
@@ -404,6 +403,7 @@ test_that("a build whose checkout moves while it runs is refused (live)", {
   skip_if_not_installed("duckdb")
   skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
   conn <- local_fwapg()
+  tbl <- paste0(local_test_schema(conn, "tiles"), ".seg")
   tr <- local_tiles_tree(conn, n = 4L)
   cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
   n <- 0L
@@ -412,12 +412,12 @@ test_that("a build whose checkout moves while it runs is refused (live)", {
     if (n == 1L) "aaaa" else "bbbb"
   })
   expect_error(lnk_tiles_build(conn, cat, "cfgt", withr::local_tempdir(),
-                               cache_dir = withr::local_tempdir()),
+                               table = tbl, cache_dir = withr::local_tempdir()),
                "changed during the build")
   # a caller's state read before its export must be this checkout's
   n <- 1L
   expect_error(lnk_tiles_build(conn, cat, "cfgt", withr::local_tempdir(),
-                               cache_dir = withr::local_tempdir(),
+                               table = tbl, cache_dir = withr::local_tempdir(),
                                link_state = list(sha = "zzzz", dirty = FALSE)),
                "moved between the caller's read")
 })
@@ -426,12 +426,13 @@ test_that("the entry records the caller's link state, read before its export (li
   skip_if_not_installed("duckdb")
   skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
   conn <- local_fwapg()
+  tbl <- paste0(local_test_schema(conn, "tiles"), ".seg")
   tr <- local_tiles_tree(conn, n = 4L)
   cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
   local_mocked_bindings(.lnk_pkg_git_sha = function(pkg) "aaaa",
                         .lnk_pkg_git_dirty = function(pkg) TRUE)
   e <- lnk_tiles_build(conn, cat, "cfgt", withr::local_tempdir(),
-                       cache_dir = withr::local_tempdir(),
+                       table = tbl, cache_dir = withr::local_tempdir(),
                        link_state = list(sha = "aaaa", dirty = FALSE))
   expect_false(e$build$link_dirty)
   expect_equal(e$build$link_sha, "aaaa")
