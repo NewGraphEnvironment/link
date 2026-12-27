@@ -131,15 +131,14 @@ Each is a mechanism choice made while planning (2026-12-26); the issue body says
 ## Owed at the end (reported, done after merge)
 
 - [ ] `fresh_default_tuned` is no longer needed by this proof; dropping it stays on the owner's word
-- [ ] Report to the owner, with a drafted issue: the last step of `state_clean.sh` prints blank counts for a remote host,
-      because `ssh` joins the query's words and the remote shell refuses its parentheses. No member issue names it
+- [ ] Show the owner a drafted issue: the clean-up script's closing check prints blank counts for a remote host, since the query's words are joined on the way and the remote shell refuses its parentheses
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: Phase 1 by identical rows and seconds per species at the server's own settings, on a held
 schema and on one whose statistics lack the group; Phase 2 by two suites at once, the logged DDL and a planted fixed
