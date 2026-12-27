@@ -27,10 +27,14 @@ skip_if_no_db <- function() {
   if (is.null(conn)) {
     testthat::skip("No database connection available")
   }
-  # Check write permission
+  # Check write permission by asking, not by making a schema: two runs starting
+  # together can both fail on the same CREATE SCHEMA IF NOT EXISTS, which would
+  # read as a read-only database and skip every live test (link#676).
   can_write <- tryCatch({
-    DBI::dbExecute(conn, "CREATE SCHEMA IF NOT EXISTS working")
-    TRUE
+    isTRUE(DBI::dbGetQuery(conn, "
+      SELECT has_database_privilege(current_database(), 'CREATE')
+             AND NOT pg_is_in_recovery()
+             AND current_setting('transaction_read_only') = 'off' AS ok")$ok)
   }, error = function(e) FALSE)
   if (!can_write) {
     DBI::dbDisconnect(conn)

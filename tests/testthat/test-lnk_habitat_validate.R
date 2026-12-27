@@ -369,12 +369,7 @@ test_that("lnk_habitat_validate validates its arguments before touching the DB",
 #   seg 2 100-200  spawning, rearing; a lake connection line (edge 1450 in
 #                  a lake polygon), so cost splits it out of rearing_km
 local_validate_fixture <- function(conn, env = parent.frame()) {
-  s <- "zz_lnk_validate_probe"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
-  withr::defer(
-    try(DBI::dbExecute(conn, sprintf("DROP SCHEMA %s CASCADE", s)),
-        silent = TRUE), envir = env)
+  s <- local_test_schema(conn, "validate", env)
   wsg <- c(rep("AAAA", 5), "BBBB", "BBBB")
   ids <- c(1:5, 1L, 2L)
   lake_key <- DBI::dbGetQuery(conn, "

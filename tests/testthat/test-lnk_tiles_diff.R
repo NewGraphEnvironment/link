@@ -270,9 +270,7 @@ test_that("change tiles hold every segment with each cell's change (live)", {
   tr <- local_diff_tree(conn)
   cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
   out_root <- withr::local_tempdir()
-  tbl <- sprintf("zz_lnk_tiles_test.diff_%d", Sys.getpid())
-  withr::defer(DBI::dbExecute(conn,
-                              "DROP SCHEMA IF EXISTS zz_lnk_tiles_test CASCADE"))
+  tbl <- paste0(local_test_schema(conn, "tiles_diff"), ".diff")
   e <- lnk_tiles_diff_build(conn, cat, from = "aa", to = "bb", out_root,
                             table = tbl, cache_dir = withr::local_tempdir())
   expect_equal(e$key, "tiles/diff/v1/bb~aa.pmtiles")
@@ -325,9 +323,7 @@ test_that("change tiles refuse two networks or two accesses (live)", {
   skip_if_not_installed("duckdb")
   skip_if(!nzchar(Sys.which("tippecanoe")), "tippecanoe not installed")
   conn <- local_fwapg()
-  withr::defer(DBI::dbExecute(conn,
-                              "DROP SCHEMA IF EXISTS zz_lnk_tiles_test CASCADE"))
-  tbl <- sprintf("zz_lnk_tiles_test.diff_%d", Sys.getpid())
+  tbl <- paste0(local_test_schema(conn, "tiles_diff"), ".diff")
   tr <- local_diff_tree(conn, drop_to = 2L)
   cat <- lnk_catalog(file.path(tr$root, "manifest.json"))
   out_root <- withr::local_tempdir()

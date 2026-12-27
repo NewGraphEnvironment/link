@@ -114,6 +114,212 @@ test_that("a fanned-out discharge join is refused", {
     "fanned out")
 })
 
+# A filled build over the export fixture (link#681). The fixture's lines are not
+# Freshwater Atlas lines, so the filled subquery is a stand-in over its
+# discharge table: scoped to the group's lines as the real one is, doubled for
+# wet so the two sources differ, and counted by a sequence each time the
+# database reads it. The R function can be called once and its SQL pasted into
+# every species' query, so its calls are not what is counted. ADMS gains CO,
+# so one group has two species.
+local_export_filled <- function(conn, schema, env = parent.frame()) {
+  DBI::dbExecute(conn, sprintf("CREATE SEQUENCE %s.reads", schema))
+  DBI::dbExecute(conn, sprintf(
+    "INSERT INTO %s.streams_habitat_co VALUES
+       (1, 'ADMS', true, false, true, false, false),
+       (2, 'ADMS', false, false, false, false, false)", schema))
+  DBI::dbExecute(conn, sprintf(
+    "UPDATE %s.log SET discharge_fill = true, discharge_source = 'wet',
+            species = CASE WHEN run_id = 'r1' THEN '{BT,CO}' ELSE species END",
+    schema))
+  testthat::local_mocked_bindings(
+    .lnk_discharge_sql = function(wsg = NULL, fill = FALSE, lines = NULL,
+                                  source = "fwapg") {
+      if (!isTRUE(fill)) {
+        return(sprintf("(SELECT linear_feature_id, mad_m3s,
+                                'modelled'::text AS mad_m3s_source
+                           FROM %s.discharge)", schema))
+      }
+      sprintf(
+        "(WITH n AS MATERIALIZED (SELECT nextval('%1$s.reads') AS i)
+          SELECT d.linear_feature_id, d.mad_m3s * %2$d AS mad_m3s,
+                 'fill_upstream'::text AS mad_m3s_source
+            FROM %1$s.discharge d CROSS JOIN n
+           WHERE d.linear_feature_id IN (
+             SELECT linear_feature_id FROM %1$s.streams
+              WHERE watershed_group_code = '%3$s'))",
+        schema, if (identical(source, "wet")) 2L else 1L, wsg)
+    },
+    .package = "link", .env = env)
+}
+
+# How many times the filled discharge was read.
+filled_reads <- function(conn, schema) {
+  r <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT last_value::integer AS n, is_called FROM %s.reads", schema))
+  if (r$is_called) r$n else 0L
+}
+
+# The export's own temp tables still on the connection.
+staged_left <- function(conn) {
+  DBI::dbGetQuery(conn,
+    "SELECT relname FROM pg_class
+      WHERE relnamespace = pg_my_temp_schema()
+        AND relname LIKE 'zz\\_lnk\\_export\\_%' AND relkind = 'r'")$relname
+}
+
+part_mad <- function(root, config, species, code) {
+  x <- read_parquet_duck(file.path(root, sprintf(
+    "segment/config=%s/species=%s/part-%s.parquet", config, species, code)))
+  x[order(x$watershed_group_code, x$downstream_route_measure),
+    c("watershed_group_code", "mad_m3s", "mad_m3s_source")]
+}
+
+test_that("an export reads a group's filled discharge once for all its species (#681)", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  local_export_filled(conn, schema)
+  root <- withr::local_tempdir()
+
+  lnk_scenario_export(conn, c(testcfg = schema), root, wsgs = "ADMS")
+  expect_identical(filled_reads(conn, schema), 1L)
+  for (sp in c("BT", "CO")) {
+    m <- part_mad(root, "testcfg", sp, "100")
+    expect_equal(m$mad_m3s, c(1, 1), info = sp)
+    expect_identical(m$mad_m3s_source, rep("fill_upstream", 2), info = sp)
+  }
+  expect_length(staged_left(conn), 0L)
+})
+
+test_that("groups sharing a species each get their own filled discharge (#681)", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  local_export_filled(conn, schema)
+  root <- withr::local_tempdir()
+
+  lnk_scenario_export(conn, c(testcfg = schema), root)
+  m <- part_mad(root, "testcfg", "BT", "100")
+  expect_identical(m$watershed_group_code, c("ADMS", "ADMS", "LFRA"))
+  expect_equal(m$mad_m3s, c(1, 1, 0.04))
+  # three groups: BULK's too, once each
+  expect_identical(filled_reads(conn, schema), 3L)
+})
+
+test_that("two configs that fill from different sources keep them apart (#681)", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  local_export_filled(conn, schema)
+  s2 <- paste0(schema, "_b")
+  withr::defer(DBI::dbExecute(conn, sprintf(
+    "DROP SCHEMA IF EXISTS %s CASCADE", s2)))
+  link:::.lnk_log_create_tables(conn, s2)
+  export_copy_barriers(conn, schema, s2)
+  for (t in c("streams", "streams_habitat_bt", "streams_habitat_co")) {
+    DBI::dbExecute(conn, sprintf(
+      "CREATE TABLE %s.%s AS SELECT * FROM %s.%s", s2, t, schema, t))
+  }
+  DBI::dbExecute(conn, sprintf(
+    "INSERT INTO %s.log SELECT * FROM %s.log WHERE run_id = 'r1'", s2, schema))
+  DBI::dbExecute(conn, sprintf(
+    "UPDATE %s.log SET config_name = 'cfg2', run_uid = NULL,
+            discharge_source = 'fwapg', schema_persist = '%s',
+            run_id = run_id || '_b'", s2, s2))
+  root <- withr::local_tempdir()
+
+  lnk_scenario_export(conn, c(testcfg = schema, cfg2 = s2), root, wsgs = "ADMS")
+  expect_equal(part_mad(root, "testcfg", "BT", "100")$mad_m3s, c(1, 1))
+  expect_equal(part_mad(root, "cfg2", "BT", "100")$mad_m3s, c(0.5, 0.5))
+  expect_identical(filled_reads(conn, schema), 2L)
+})
+
+test_that("a filled read keeps the fan-out refusal, stands alone, and leaves nothing (#681)", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  local_export_filled(conn, schema)
+  run <- export_run(conn, schema, "ADMS")
+
+  # called on its own, a filled build reads through a table of its own
+  got <- link:::.lnk_export_rows(conn, schema, "ADMS", "BT", run)
+  expect_equal(got$mad_m3s, c(1, 1))
+  expect_length(staged_left(conn), 0L)
+
+  DBI::dbExecute(conn, sprintf(
+    "INSERT INTO %s.discharge VALUES (101, 0.6)", schema))
+  expect_error(link:::.lnk_export_rows(conn, schema, "ADMS", "BT", run),
+               "fanned out")
+  expect_length(staged_left(conn), 0L)
+
+  # an export that fails after its first species drops its tables too
+  DBI::dbExecute(conn, sprintf(
+    "DELETE FROM %s.discharge WHERE mad_m3s = 0.6", schema))
+  DBI::dbExecute(conn, sprintf(
+    "UPDATE %s.log SET species = '{BT,SK}' WHERE run_id = 'r1'", schema))
+  expect_error(lnk_scenario_export(conn, c(testcfg = schema),
+                                   withr::local_tempdir(), wsgs = "ADMS"),
+               "has no rows for it")
+  expect_length(staged_left(conn), 0L)
+})
+
+test_that("a filled read keeps nested loops out of its own query only (#681)", {
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  local_export_filled(conn, schema)
+  run <- export_run(conn, schema, "ADMS")
+  unfilled <- run
+  unfilled$discharge_fill <- FALSE
+  setting <- function() {
+    as.character(DBI::dbGetQuery(conn, "SELECT current_setting('enable_nestloop') AS v")$v)
+  }
+  # the setting in force when the rows are read
+  seen <- NULL
+  real <- DBI::dbGetQuery
+  local_mocked_bindings(dbGetQuery = function(conn, statement, ...) {
+    if (grepl("AS has_barriers_dnstr", statement, fixed = TRUE)) {
+      seen <<- real(conn, "SELECT current_setting('enable_nestloop') AS v")$v
+    }
+    real(conn, statement, ...)
+  }, .package = "DBI")
+  link:::.lnk_export_rows(conn, schema, "ADMS", "BT", run)
+  expect_identical(seen, "off")
+  expect_identical(setting(), "on")
+  link:::.lnk_export_rows(conn, schema, "ADMS", "BT", unfilled)
+  expect_identical(seen, "on")
+
+  # the caller's own value comes back, after an error too
+  DBI::dbExecute(conn, "SET enable_nestloop = off")
+  link:::.lnk_export_rows(conn, schema, "ADMS", "BT", run)
+  expect_identical(setting(), "off")
+  DBI::dbExecute(conn, "SET enable_nestloop = on")
+  DBI::dbExecute(conn, sprintf(
+    "INSERT INTO %s.discharge VALUES (101, 0.6)", schema))
+  expect_error(link:::.lnk_export_rows(conn, schema, "ADMS", "BT", run),
+               "fanned out")
+  expect_identical(setting(), "on")
+})
+
+test_that("a build that does not fill joins the discharge table as it is (#681)", {
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  staged <- 0L
+  local_mocked_bindings(.lnk_export_discharge_stage = function(...) {
+    staged <<- staged + 1L
+    stop("staged")
+  })
+  adms <- link:::.lnk_export_rows(conn, schema, "ADMS", "BT",
+                                  export_run(conn, schema, "ADMS"))
+  expect_equal(adms$mad_m3s, c(0.5, 0.5))
+  expect_identical(staged, 0L)
+})
+
 test_that("the export writes one part per drainage, md5s that match, and FALSE for an unmodelled species", {
   skip_if_not_installed("duckdb")
   conn <- skip_if_no_db()

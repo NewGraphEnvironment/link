@@ -17,15 +17,25 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-26) — filled-discharge exports, test schemas named per run, remote drops that report failure (#683)
+
+**Backlog move 52 (#683) lands batches 69 to 71: #681, #676 and #677.** An export of a bundle that fills discharge reads each group's filled discharge once into a temp table and runs that query with nested loops off; `default` does not fill and keeps its SQL. The live tests that made a schema under a fixed name take it from `local_test_schema()`, named for the run (names already made with the process id stay), and `test-schema_names.R` refuses a fixed name in live code. `state_clean.sh` judges each remote drop and reload by the status the remote shell prints. No token, bundle or persisted value moves. Evidence: `data-raw/logs/export_discharge_681/`.
+
+**Owed:** `fresh_default_tuned` is no longer needed by #681's proof, dropped on the owner's word; `state_clean.sh`'s last check prints blank counts for a remote host (an issue drafted for the owner).
+
+**Facts not worth re-deriving:**
+- **An `on.exit()` without `add = TRUE` replaces what `withr::defer()` set earlier in the same test,** so a schema's drop is lost and each run leaves one behind; the refusing test names it.
+- **Fresh statistics on the temp table alone do not fix the plan:** where `streams`' statistics lack a group, the planner still expects one row and loops the remaining joins (35 s a species on 23,859 rows).
+
 ## Status (2026-12-26) — knowledge's tuned thresholds on the parent gradient, `default_tuned_parent`, for four groups (#540)
 
 **`default_tuned_parent` (`extends: default_tuned`, schema `fresh_default_tuned_parent`) reads each full segment's `default_minimal_mad` parent's gradient,** under `cut-full-top-5 acc-v11 grad-parent-2 q-wet-fill`; no vocabulary row is added and no other bundle's `config_hash` moves. Built for MORR, BULK, PINE and SETN (run `20261226_011920-2e8703f0`) and published beside `default` at `s3://fresh-bc/habitat/fwa/v1`. Segments and access equal `default_tuned`'s; over the four together rearing rises by up to 2.7 % (CO), in one group by more (BULK SK, 40 to 47 km). Mechanics: RUNBOOK §6b, §8c. Write-up: `research/minimal_network.md`. Evidence: `data-raw/logs/tuned_parent_540/`.
 
-**Owed:** tell the knowledge repository the config, schema, run id, address and limits (the evidence README); the export's inline discharge join (an issue drafted, on the owner's word); the pre-run gate before the next provincial run (`inst/extdata/` changed); drop the build worktree, its R library, the export root, `zz540_minimal` and the three persist schemas once knowledge has graded, on the owner's word.
+**Owed:** tell the knowledge repository the config, schema, run id, address and limits (the evidence README); the pre-run gate before the next provincial run (`inst/extdata/` changed); drop the build worktree, its R library, the export root, `zz540_minimal` and the three persist schemas once knowledge has graded, on the owner's word.
 
 **Facts not worth re-deriving:**
 - **The near-river pairs are what still departs from the tuning network:** read on the parent's distance, `default_tuned`'s four pairs would let in up to 175 km of ST rearing and 106 of CH rearing on these groups; #462's 0 km was `default`'s one pair.
-- **An export of a bundle that fills discharge can stall on its plan:** `ANALYZE` the persist schema and set `PGOPTIONS='-c random_page_cost=4'` first (2 s a query, one per species and group, against over 31 min). `default` does not fill, so it is not affected. An autoanalyzed table can miss the last group a run wrote.
+- **An export of a bundle that fills discharge needs no planner setting since #681:** each group's filled discharge is read once into a temp table, and the query runs without nested loops, so statistics that miss the last group a run wrote no longer stall it (1.3 to 5 s a species and group). `default` does not fill and keeps its plain join.
 - **An export clears `version_id` on every part and the dependency map, and PUBLISH writes it again,** and PUBLISH re-uploads every config's segment parts, so compare parts on `md5` and the dependency map on its pairs (an export writes that file again).
 - **`default` in the live root was exported 2026-12-25 by link 0.115.3** (241 groups, `acc-v10`); the statements below that name a 2026-11-14 export describe an earlier one.
 - **If the export's columns change, the scheduled publish of `default` stops** until this config is exported again or removed.

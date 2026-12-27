@@ -176,7 +176,7 @@ export_run <- function(conn, schema, wsg) {
 
 read_parquet_duck <- function(path, sql = "SELECT * FROM read_parquet(%s, hive_partitioning = false)") {
   con <- DBI::dbConnect(duckdb::duckdb())
-  on.exit(DBI::dbDisconnect(con, shutdown = TRUE))
+  on.exit(DBI::dbDisconnect(con, shutdown = TRUE), add = TRUE)
   DBI::dbGetQuery(con, sprintf(sql, DBI::dbQuoteString(con, path)))
 }
 

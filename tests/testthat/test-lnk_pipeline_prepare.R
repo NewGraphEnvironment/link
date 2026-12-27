@@ -987,13 +987,7 @@ test_that(".lnk_pipeline_prep_dams output is stable (golden, pre-refactor)", {
   conn <- skip_if_no_db()
   cfg <- lnk_config("bcfishpass")
   loaded <- lnk_load_overrides(cfg)
-  schema <- "working_golden_dams"
-
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", schema))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", schema))
-  withr::defer(
-    try(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", schema)),
-        silent = TRUE))
+  schema <- local_test_schema(conn, "golden_dams")
 
   # ADMS: smallest WSG that still carries dams.
   .lnk_pipeline_prep_dams(conn, conn_tunnel = conn, aoi = "ADMS",
@@ -1204,11 +1198,7 @@ test_that("the province table lifts a barrier the AOI table cannot (DB)", {
   conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
                       user = "postgres", password = "postgres")
   withr::defer(DBI::dbDisconnect(conn))
-  s <- "zz_lnk_obs_scope_probe"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
-  withr::defer(try(DBI::dbExecute(conn, sprintf("DROP SCHEMA %s CASCADE", s)),
-                   silent = TRUE))
+  s <- local_test_schema(conn, "obs_scope")
 
   # One barrier on line 1 at 100 m, held by group AAAA. One RB observation
   # 5 km upstream on the same line, recorded in group BBBB.
@@ -1283,12 +1273,7 @@ test_that("a non-logical cabd_additions_barriers fails at config load", {
 
 test_that("prep_dams makes the placeholders barriers under default only", {
   conn <- skip_if_no_db()
-  schema <- "working_usa_dams"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", schema))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", schema))
-  withr::defer(
-    try(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", schema)),
-        silent = TRUE))
+  schema <- local_test_schema(conn, "usa_dams")
 
   got <- lapply(c("bcfishpass", "default"), function(nm) {
     cfg <- lnk_config(nm)

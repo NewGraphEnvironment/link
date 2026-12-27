@@ -604,11 +604,7 @@ test_that("a wide table missing a species column gains it and keeps its rows (#2
   conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
                       user = "postgres", password = "postgres")
   withr::defer(DBI::dbDisconnect(conn))
-  s <- "zz_lnk_wide_probe"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
-  withr::defer(try(DBI::dbExecute(conn, sprintf("DROP SCHEMA %s CASCADE", s)),
-                   silent = TRUE))
+  s <- local_test_schema(conn, "wide")
   DBI::dbExecute(conn, sprintf(
     "CREATE TABLE %s.streams_access (id_segment integer, watershed_group_code text,
        access_bt integer, has_barriers_bt_dnstr boolean)", s))

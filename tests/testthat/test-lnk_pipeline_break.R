@@ -132,11 +132,7 @@ test_that("top_per_species keeps exactly each species' top on a line (live, #396
   conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,
                       user = "postgres", password = "postgres")
   withr::defer(DBI::dbDisconnect(conn))
-  s <- "zz_test_obs_breaks"
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
-  drop_sql <- sprintf("DROP SCHEMA IF EXISTS %s CASCADE", s)
-  withr::defer(DBI::dbExecute(conn, drop_sql))
+  s <- local_test_schema(conn, "obs_breaks")
   # One line: BT at 100.4 and 520.6 (the lower one is not a top), CO at 300.2;
   # a second line holding only a BT record at 50.
   DBI::dbExecute(conn, sprintf(

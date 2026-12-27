@@ -42,7 +42,14 @@
 #                          --cy-workspaces= is given.
 #   --hosts=A,B            ssh targets to include in --tables= / --schemas=.
 #
-# Each host's drop is checked: a failed psql fails the run (exit 1).
+# Each host's drop, and each host's reload in step 5, is checked: a failure is
+# named by host and ends the run (exit 1). A remote one is judged by the status
+# the remote shell prints after the command, never by ssh's own, which some
+# servers return as 0 whatever the command did (remote_run,
+# data-raw/study_area_remote.sh; link#677). remote_run connects in batch mode,
+# so a host that would ask for a password or a new host key fails here.
+#
+# Logs go to a directory of their own per run, printed at the start.
 #
 # Derives cypher IPs from tofu state (workspaces job1,job2,job3 by default).
 #
@@ -60,44 +67,48 @@ SAW_SCHEMAS=0
 SCOPED_TABLES=""
 SAW_TABLES=0
 EXTRA_HOSTS=""
+SAW_HOSTS=0
 CY_SAW=0
+# An option that takes a list: the whole value is matched before anything splits
+# it, and it is given once. Whatever a split or a second copy would drop (an
+# empty value, a line after the first, an earlier list) would otherwise be left
+# out with exit 0, or fall through to the wipe of every schema.
+list_arg() {  # <option> <value> <times seen before> <pattern of one item> <what an item is>
+  [ "$3" = "0" ] || { echo "FATAL: $1 is given twice; name everything in one list." >&2; exit 1; }
+  [[ "$2" =~ ^$4(,$4)*$ ]] || {
+    echo "FATAL: $1 '$2' is not a comma-separated list, on one line, where each item is $5." >&2
+    exit 1
+  }
+}
 for arg in "$@"; do
   case "$arg" in
-    --cy-workspaces=*) CY_WORKSPACES="${arg#--cy-workspaces=}"; CY_SAW=1 ;;
-    --tables=*)        SCOPED_TABLES="${arg#--tables=}"; SAW_TABLES=1 ;;
-    --hosts=*)         EXTRA_HOSTS="${arg#--hosts=}" ;;
+    --cy-workspaces=*)
+      CY_WORKSPACES="${arg#*=}"
+      list_arg --cy-workspaces= "$CY_WORKSPACES" "$CY_SAW" '[A-Za-z0-9_-]+' "a workspace"
+      CY_SAW=1 ;;
+    --tables=*)
+      # lower-case identifiers only, so nothing can close the quote the SQL is built in
+      SCOPED_TABLES="${arg#*=}"
+      list_arg --tables= "$SCOPED_TABLES" "$SAW_TABLES" '[a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*' \
+        "schema.table (lower-case letters, digits, underscore)"
+      SAW_TABLES=1 ;;
+    --hosts=*)
+      EXTRA_HOSTS="${arg#*=}"
+      list_arg --hosts= "$EXTRA_HOSTS" "$SAW_HOSTS" '[A-Za-z0-9_.@][A-Za-z0-9_.@-]*' "an ssh target"
+      SAW_HOSTS=1 ;;
+    --schemas=*)
+      SCOPED_SCHEMAS="${arg#*=}"
+      list_arg --schemas= "$SCOPED_SCHEMAS" "$SAW_SCHEMAS" '[A-Za-z_][A-Za-z0-9_]*' \
+        "a schema (leave --schemas= out for the full wipe)"
+      SAW_SCHEMAS=1 ;;
     --skip-m1)         SKIP_M1=1 ;;
     --skip-cy)         SKIP_CY=1 ;;
-    --schemas=*)       SCOPED_SCHEMAS="${arg#--schemas=}"; SAW_SCHEMAS=1 ;;
     *) echo "FATAL: unknown arg: $arg" >&2; exit 1 ;;
   esac
 done
 
-# Guard against empty `--schemas=` falling through to the destructive
-# heuristic full-wipe. Callers that build the arg dynamically and end
-# up with an empty value need to know — silently wiping `fresh` is the
-# wrong default for "the operator forgot to populate $VAR".
-if [ "$SAW_SCHEMAS" = "1" ] && [ -z "$SCOPED_SCHEMAS" ]; then
-  echo "FATAL: --schemas= requires at least one schema (got empty value)." >&2
-  echo "       Omit --schemas= entirely to invoke the heuristic full-wipe mode." >&2
-  exit 1
-fi
-
-# --tables= must name tables, and an empty value must not fall through to a
-# schema-wide wipe. Each entry is schema.table, lower-case identifiers only, so
-# nothing can close the quote the SQL is built in.
 if [ "$SAW_TABLES" = "1" ]; then
-  if [ -z "$SCOPED_TABLES" ]; then
-    echo "FATAL: --tables= requires at least one schema.table (got empty value)." >&2
-    exit 1
-  fi
   IFS=',' read -ra TBL_ARR <<< "$SCOPED_TABLES"
-  for t in "${TBL_ARR[@]}"; do
-    if ! [[ "$t" =~ ^[a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*$ ]]; then
-      echo "FATAL: --tables= entry '$t' is not schema.table (lower-case letters, digits, underscore)." >&2
-      exit 1
-    fi
-  done
   # Local by default: other hosts only when named.
   SKIP_M1=1
   [ "$CY_SAW" = "1" ] || SKIP_CY=1
@@ -116,13 +127,25 @@ if ps -ef | grep -E "study_area_run" | grep -v grep >/dev/null; then
 fi
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=study_area_remote.sh
+source "$REPO_ROOT/data-raw/study_area_remote.sh"
+
+if [ -n "$EXTRA_HOSTS" ]; then
+  IFS=',' read -ra XH_ARR <<< "$EXTRA_HOSTS"
+fi
 
 # --- Resolve cypher IPs ---
-declare -A CY_IPS
+declare -A CY_IPS=()
 if [ "$SKIP_CY" = "0" ]; then
   IFS=',' read -ra WS_ARR <<< "$CY_WORKSPACES"
   for WS in "${WS_ARR[@]}"; do
-    IP=$(cd ~/Projects/repo/rtj/env/do/dev/cypher && TF_WORKSPACE="$WS" tofu output -raw droplet_ip 2>/dev/null) || {
+    # A workspace with nothing up exits 0 and prints a warning where the address
+    # would be, so the answer is read, not the status.
+    IP=$(cd ~/Projects/repo/rtj/env/do/dev/cypher && TF_WORKSPACE="$WS" tofu output -raw droplet_ip 2>/dev/null) || IP=""
+    [[ "$IP" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || {
+      # Asked for by name, it is a host whose drop would not happen; from the
+      # default list, it is a workspace that is not up.
+      [ "$CY_SAW" = "0" ] || { echo "FATAL: no address for the cypher in workspace '$WS' (--cy-workspaces=); nothing was dropped" >&2; exit 1; }
       echo "WARN: no cypher in workspace $WS — skipping"
       continue
     }
@@ -130,7 +153,9 @@ if [ "$SKIP_CY" = "0" ]; then
   done
 fi
 
+LOG_DIR=$(mktemp -d "${TMPDIR:-/tmp}/state_clean.XXXXXX") || exit 1
 echo "=== state_clean.sh starting $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
+echo "  logs: $LOG_DIR"
 echo "  hosts: local$([ "$SKIP_M1" = "0" ] && echo " + M1")$([ -n "$EXTRA_HOSTS" ] && echo " + $EXTRA_HOSTS")$([ "$SKIP_CY" = "0" ] && echo " + ${#CY_IPS[@]} cyphers" || echo " + no cyphers")"
 
 # --- Step 1: kill in-flight processes ---
@@ -185,51 +210,53 @@ CREATE SCHEMA fresh;"
   echo "--- step 2-4: drop stale schemas + recreate fresh, parallel ---"
 fi
 
-# One entry per host: its pid, label and log, so each exit status is read
-# (psql with ON_ERROR_STOP exits non-zero on a failed drop; an ssh that cannot
-# connect does too).
-DROP_PIDS=(); DROP_LABELS=(); DROP_LOGS=()
-drop_start() {   # label, log, then the command words
-  local label="$1" log="$2"; shift 2
-  ( printf '%s\n' "$DROP_SQL" | "$@" ) > "$log" 2>&1 &
-  DROP_PIDS+=("$!"); DROP_LABELS+=("$label"); DROP_LOGS+=("$log")
+# One entry per host: its pid, label and log, so each host's status is read and
+# named. Used for the drops here and the reloads in step 5.
+JOB_PIDS=(); JOB_LABELS=(); JOB_LOGS=()
+job_log() { printf '%s/%s_%02d_%s.log' "$LOG_DIR" "$1" "${#JOB_PIDS[@]}" "${2//[^A-Za-z0-9]/_}"; }
+job_add() { JOB_PIDS+=("$1"); JOB_LABELS+=("$2"); JOB_LOGS+=("$3"); }
+# jobs_wait <what> <done word>: wait for each, name each, and return 1 when any
+# failed.
+jobs_wait() {
+  local i fail=0
+  for i in "${!JOB_PIDS[@]}"; do
+    if wait "${JOB_PIDS[$i]}"; then
+      echo "  ✓ ${JOB_LABELS[$i]}: $2"
+    else
+      echo "  ✗ ${JOB_LABELS[$i]}: $1 FAILED — see ${JOB_LOGS[$i]}" >&2
+      fail=1
+    fi
+  done
+  JOB_PIDS=(); JOB_LABELS=(); JOB_LOGS=()
+  return "$fail"
 }
-PSQL_ARGS=(-X -v ON_ERROR_STOP=1)
-PGPASSWORD=postgres drop_start local /tmp/clean_m4.log \
-  psql -h localhost -p 5432 -U postgres -d fwapg "${PSQL_ARGS[@]}"
 
-if [ "$SKIP_M1" = "0" ]; then
-  drop_start m1 /tmp/clean_m1.log \
-    ssh m1 'docker exec -i fresh-db psql -U postgres -d fwapg -X -v ON_ERROR_STOP=1'
-fi
+# A remote drop is judged by the status the remote shell prints (remote_run),
+# which writes the log itself: a redirect here to the same file would write
+# over that status.
+drop_remote() {   # label, ssh target
+  local log; log=$(job_log drop "$1")
+  ( printf '%s\n' "$DROP_SQL" | remote_run "$2" \
+      'docker exec -i fresh-db psql -U postgres -d fwapg -X -v ON_ERROR_STOP=1' "$log" ) &
+  job_add "$!" "$1" "$log"
+}
+
+LOCAL_LOG=$(job_log drop local)
+( printf '%s\n' "$DROP_SQL" | PGPASSWORD=postgres \
+    psql -h localhost -p 5432 -U postgres -d fwapg -X -v ON_ERROR_STOP=1 ) > "$LOCAL_LOG" 2>&1 &
+job_add "$!" local "$LOCAL_LOG"
+
+[ "$SKIP_M1" = "1" ] || drop_remote m1 m1
 
 if [ -n "$EXTRA_HOSTS" ]; then
-  IFS=',' read -ra XH_ARR <<< "$EXTRA_HOSTS"
-  for h in "${XH_ARR[@]}"; do
-    [[ "$h" =~ ^[A-Za-z0-9_.@][A-Za-z0-9_.@-]*$ ]] || { echo "FATAL: --hosts= entry '$h' is not an ssh target" >&2; exit 1; }
-    drop_start "$h" "/tmp/clean_host_${h//[^A-Za-z0-9]/_}.log" \
-      ssh "$h" 'docker exec -i fresh-db psql -U postgres -d fwapg -X -v ON_ERROR_STOP=1'
-  done
+  for h in "${XH_ARR[@]}"; do drop_remote "$h" "$h"; done
 fi
 
 if [ "$SKIP_CY" = "0" ]; then
-  for WS in "${!CY_IPS[@]}"; do
-    IP="${CY_IPS[$WS]}"
-    drop_start "cy[$WS]" "/tmp/clean_$WS.log" \
-      ssh "cypher@$IP" 'docker exec -i fresh-db psql -U postgres -d fwapg -X -v ON_ERROR_STOP=1'
-  done
+  for WS in "${!CY_IPS[@]}"; do drop_remote "cy[$WS]" "cypher@${CY_IPS[$WS]}"; done
 fi
 
-DROP_FAIL=0
-for i in "${!DROP_PIDS[@]}"; do
-  if wait "${DROP_PIDS[$i]}"; then
-    echo "  ✓ ${DROP_LABELS[$i]}: dropped"
-  else
-    echo "  ✗ ${DROP_LABELS[$i]}: drop FAILED — see ${DROP_LOGS[$i]}" >&2
-    DROP_FAIL=1
-  fi
-done
-if [ "$DROP_FAIL" = "1" ]; then
+if ! jobs_wait drop dropped; then
   echo "FATAL: a host's drop failed; state is not as asked." >&2
   exit 1
 fi
@@ -252,30 +279,27 @@ fi
 
 echo "--- step 5: snapshot_bcfp.sh --force on all hosts ---"
 
-(
-  cd "$REPO_ROOT" && PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg \
-    bash data-raw/snapshot_bcfp.sh --force > "/tmp/snap_m4.log" 2>&1
-) &
+PG_LOCAL='PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg'
+reload_remote() {   # label, ssh target
+  local log; log=$(job_log snap "$1")
+  remote_run "$2" "export $PG_LOCAL && cd ~/Projects/repo/link && bash data-raw/snapshot_bcfp.sh --force" "$log" &
+  job_add "$!" "$1" "$log"
+}
 
-if [ "$SKIP_M1" = "0" ]; then
-  (
-    ssh m1 'export PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg && \
-            cd ~/Projects/repo/link && bash data-raw/snapshot_bcfp.sh --force' > "/tmp/snap_m1.log" 2>&1
-  ) &
-fi
+LOCAL_LOG=$(job_log snap local)
+( cd "$REPO_ROOT" && env $PG_LOCAL bash data-raw/snapshot_bcfp.sh --force ) > "$LOCAL_LOG" 2>&1 &
+job_add "$!" local "$LOCAL_LOG"
+
+[ "$SKIP_M1" = "1" ] || reload_remote m1 m1
 
 if [ "$SKIP_CY" = "0" ]; then
-  for WS in "${!CY_IPS[@]}"; do
-    IP="${CY_IPS[$WS]}"
-    (
-      ssh "cypher@$IP" "cd ~/Projects/repo/link && \
-        export PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg && \
-        bash data-raw/snapshot_bcfp.sh --force" > "/tmp/snap_$WS.log" 2>&1
-    ) &
-  done
+  for WS in "${!CY_IPS[@]}"; do reload_remote "cy[$WS]" "cypher@${CY_IPS[$WS]}"; done
 fi
 
-wait
+if ! jobs_wait reload reloaded; then
+  echo "FATAL: a host's snapshot reload failed; its fresh.modelled_stream_crossings is missing or old." >&2
+  exit 1
+fi
 echo "  ✓ snapshot reloaded"
 
 # --- Verify ---
