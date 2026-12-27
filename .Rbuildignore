@@ -16,3 +16,5 @@
 ^research$
 ^CITATION\.cff$
 ^\.git$
+^\.pre-commit-config\.yaml$
+^\.gitleaks\.toml$
