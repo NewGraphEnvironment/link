@@ -98,3 +98,10 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-filled-discharge-exports base=main sha=c12c37325294cc514ed024756cb44909b12dd751 n=683
+
+## Phase 1 (batch 69, #681)
+
+- Member re-check: #681 free
+- A group's filled discharge is staged once per source for all its species; the filled query runs without nested loops
+- 36 of 36 species and group rows identical; CHWK 1.3 to 3.0 s a species; ZYMO with statistics that lack it 1.4 to 1.6 s,
+  where the old SQL passed 60 s

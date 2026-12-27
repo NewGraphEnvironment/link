@@ -19,6 +19,9 @@ Each is a mechanism choice made while planning (2026-12-26); the issue body says
   apart by source and group; the fill is implied, so an unfilled read of the same group and source can never pick it up.
 - **The staged table keeps duplicate lines** (a plain index, no `DISTINCT`), so the export's "a join fanned out" refusal
   still fires.
+- **The filled query runs with nested loops off, and puts the caller's setting back** (decided while building, from the
+  scratch copy). The temp table alone left ZYMO at 23 to 35 s a species when the statistics lack the group, growing with
+  the square of the group; with it, 1.4 to 1.6 s. A build that does not fill is not touched.
 - **"Default planner settings" are the database server's own** (`random_page_cost` 1.1 on the proof database), with no
   `PGOPTIONS` and no `SET`.
 - **`skip_if_no_db()` checks for write permission without creating anything.** Two runs starting together can meet a
@@ -29,11 +32,11 @@ Each is a mechanism choice made while planning (2026-12-26); the issue body says
 
 ## Phase 1: Batch 69, the export reads filled discharge once per group (#681)
 
-- [ ] Before building: the backlog's members re-check for batch 69, as /planning-init step 4 gives it
-- [ ] Record the "before" rows first, from a worktree at the branch point (`c12c3732`): `.lnk_export_rows()` for every
+- [x] Before building: the backlog's members re-check for batch 69, as /planning-init step 4 gives it
+- [x] Record the "before" rows first, from a worktree at the branch point (`c12c3732`): `.lnk_export_rows()` for every
       species of CHWK (9) and BBAR (7) in `fresh_default_tuned`, saved as RDS outside the repo. The old code can stall
       at the server's settings, so this side alone runs under `random_page_cost=4`; the setting changes the plan, not the rows
-- [ ] Failing tests in `tests/testthat/test-lnk_scenario_export.R`: (a) with the fixture's builds set to
+- [x] Failing tests in `tests/testthat/test-lnk_scenario_export.R`: (a) with the fixture's builds set to
       `discharge_fill = true` and `.lnk_discharge_sql()` mocked to a fixture subquery, an export of two species over one
       group reads the filled discharge once, counted in the database (the subquery calls `nextval()` on a fixture
       sequence) and not by calls to the R function, which an inline join would also pass. The fixture gains CO habitat
@@ -42,26 +45,26 @@ Each is a mechanism choice made while planning (2026-12-26); the issue body says
       (d) an unfilled build stages nothing; (e) no staged table is left on the connection after a finished export or a failed one;
       (f) a filled export of two groups that share a species gives each group its own values, since a table told apart
       by source alone would join the wrong group's lines, read NULL and pass the row count
-- [ ] `.lnk_export_discharge_stage(conn, wsg, source)` in `R/lnk_scenario_export.R`: `CREATE TEMP TABLE` from
+- [x] `.lnk_export_discharge_stage(conn, wsg, source)` in `R/lnk_scenario_export.R`: `CREATE TEMP TABLE` from
       `.lnk_discharge_sql(wsg, fill = TRUE, source)`, an index on `linear_feature_id`, `ANALYZE`; returns `pg_temp.<name>`
-- [ ] `.lnk_export_rows()` takes the relation to join (`discharge = NULL`: for a filled build it stages its own and drops
+- [x] `.lnk_export_rows()` takes the relation to join (`discharge = NULL`: for a filled build it stages its own and drops
       it, so a direct call is safe on any plan too); `lnk_scenario_export()` keeps one per source and group across its
       species loop and drops them all on exit
-- [ ] Proof script and output in `data-raw/logs/export_discharge_681/` (its README, `rows.csv`, `timing.csv`): at the
+- [x] Proof script and output in `data-raw/logs/export_discharge_681/` (its README, `rows.csv`, `timing.csv`): at the
       server's settings, every species of CHWK and BBAR `identical()` to the before rows; seconds per species, each under
       60, timed one at a time (only the before rows may be read side by side)
-- [ ] The missing-statistics proof, on a scratch schema made per run and dropped after: make the tables the
+- [x] The missing-statistics proof, on a scratch schema made per run and dropped after: make the tables the
       export reads (`streams`, `streams_habitat_<sp>`, `streams_access`, `streams_mapping_code`, and the log tables) with
       `LIKE ... INCLUDING ALL`, so the copy has the source's keys and indexes, autovacuum off; insert one group,
       `ANALYZE`, then insert ZYMO. Record that `pg_stats` does not hold ZYMO and that `EXPLAIN` expects about one segment
-- [ ] On that copy, the control: a plain `EXPLAIN` of the old inline SQL shows the fill's lookup under a nested loop, so
+- [x] On that copy, the control: a plain `EXPLAIN` of the old inline SQL shows the fill's lookup under a nested loop, so
       the copy does reproduce the defect. Then `.lnk_export_rows()` for every species of ZYMO, under 60 s each and
       identical to its rows read from `fresh_default_tuned`. `lnk_scenario_export()` is not the call here: it refuses a
       copy whose log names another schema
-- [ ] One whole `lnk_scenario_export()` of CHWK and BBAR to a scratch root at the server's settings: its parts hold the
+- [x] One whole `lnk_scenario_export()` of CHWK and BBAR to a scratch root at the server's settings: its parts hold the
       same rows, and the server log, with `log_statement=ddl` set for that session (no planner setting), shows one staged
       table per group
-- [ ] `CLAUDE.md`: replace the `random_page_cost` fact and the owed "inline discharge join" line in the #540 status;
+- [x] `CLAUDE.md`: replace the `random_page_cost` fact and the owed "inline discharge join" line in the #540 status;
       `RUNBOOK.md` §6d: how the export reads a filled discharge; `NEWS.md` bullet
 
 ## Phase 2: Batch 70, live tests name their schemas per run (#676)

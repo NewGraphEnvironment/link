@@ -141,8 +141,9 @@
 #' on the full persist key, so a group sharing an `id_segment` with another
 #' cannot fan out (#203). The species must be one the build modelled: a
 #' habitat table with no rows for the group stops, rather than reading FALSE
-#' for a species that was never classified there. Discharge is the
-#' subquery the run classified on, with the run's logged fill. Ratios use the
+#' for a species that was never classified there. Discharge is what the run
+#' classified on, with the run's logged fill; a filled one is read into a temp
+#' table first (`.lnk_export_discharge_stage()`). Ratios use the
 #' thresholds the run logged at its `config_hash`, so they agree with the
 #' flags; where the run logged none (builds before #282), they are NA.
 #' `mapping_code_barrier` is the second token of the persisted
@@ -155,10 +156,13 @@
 #' @param sp One species code.
 #' @param run One row of `<schema>.log` (a list or one-row data frame) with
 #'   `config_hash` and `discharge_fill`.
+#' @param discharge Optional: the temp table this group's filled discharge is
+#'   already in, for a caller reading several species. `NULL` makes one here
+#'   when the build fills, and drops it after.
 #' @return A data frame in the column contract's order, sorted by
 #'   `blue_line_key`, `downstream_route_measure`.
 #' @noRd
-.lnk_export_rows <- function(conn, schema, wsg, sp, run) {
+.lnk_export_rows <- function(conn, schema, wsg, sp, run, discharge = NULL) {
   .lnk_validate_identifier(schema, "schema")
   if (!grepl("^[A-Z]{4}$", wsg)) stop("wsg must be a 4-letter code", call. = FALSE)
   if (!grepl("^[A-Z]{2,3}$", sp)) stop("sp must be a species code", call. = FALSE)
@@ -215,8 +219,24 @@
   ratio <- function(num, den, as) {
     sprintf("%s / nullif(%s, 0) AS %s", num, den, as)
   }
-  fill <- isTRUE(as.logical(run$discharge_fill[[1]]))
   source <- .lnk_export_discharge_source(run$discharge_source[[1]])
+  if (!.lnk_export_discharge_filled(run)) {
+    discharge <- .lnk_discharge_sql(wsg = wsg, fill = FALSE, source = source)
+  } else if (is.null(discharge)) {
+    discharge <- .lnk_export_discharge_stage(conn, wsg, source)
+    on.exit(.lnk_export_discharge_drop(conn, discharge), add = TRUE)
+  }
+  if (.lnk_export_discharge_filled(run)) {
+    # What is left are equality joins within one group. Where the statistics
+    # lack the group the planner expects 1 segment and loops over the whole
+    # group once per segment (34 s on 23,859 segments, growing with the
+    # square; link#681). Not for an unfilled build: its join is to the whole
+    # discharge table, which a hash would read in full for every query.
+    nestloop <- DBI::dbGetQuery(conn, "SHOW enable_nestloop")[[1]]
+    DBI::dbExecute(conn, "SET enable_nestloop = off")
+    on.exit(try(DBI::dbExecute(conn, paste("SET enable_nestloop =", nestloop)),
+                silent = TRUE), add = TRUE)
+  }
 
   sql <- sprintf(
     "WITH thr AS (%s), acc AS (%s)
@@ -282,7 +302,7 @@
     } else {
       ""
     },
-    .lnk_discharge_sql(wsg = wsg, fill = fill, source = source),
+    discharge,
     DBI::dbQuoteLiteral(conn, wsg))
 
   out <- .lnk_df_plain(DBI::dbGetQuery(conn, sql))
@@ -296,6 +316,53 @@
       schema, wsg, sp, nrow(out), n), call. = FALSE)
   }
   .lnk_export_conform(out)
+}
+
+#' Whether the build an export reads filled its discharge
+#' @noRd
+.lnk_export_discharge_filled <- function(run) {
+  isTRUE(as.logical(run$discharge_fill[[1]]))
+}
+
+#' Read one group's filled discharge into a temp table, for the export to join
+#'
+#' Joined inline, the fill's per-line lookups can be planned once per segment,
+#' each time scanning the whole discharge table: over 31 min for one group and
+#' species, where this takes seconds on any plan (link#681). It is what
+#' `.lnk_discharge_join()` and `.lnk_discharge_coverage()` do for the same
+#' reason. Every species of the group joins the one table, so the export makes
+#' it once per source and group. A line the source holds twice stays twice:
+#' `.lnk_export_rows()` refuses the fan-out.
+#'
+#' @param conn DBI connection.
+#' @param wsg One watershed group code.
+#' @param source A discharge source (`.lnk_discharge_sources()`).
+#' @return The temp table's name, qualified with `pg_temp`.
+#' @noRd
+.lnk_export_discharge_stage <- function(conn, wsg, source) {
+  name <- sprintf("zz_lnk_export_discharge_%s_%s", source, tolower(wsg))
+  tbl <- paste0("pg_temp.", name)
+  .lnk_db_execute(conn, sprintf(
+    "CREATE TEMP TABLE %s AS
+     SELECT d.linear_feature_id, d.mad_m3s, d.mad_m3s_source FROM %s d",
+    name, .lnk_discharge_sql(wsg = wsg, fill = TRUE, source = source)))
+  ok <- FALSE
+  on.exit(if (!ok) .lnk_export_discharge_drop(conn, tbl), add = TRUE)
+  .lnk_db_execute(conn, sprintf("CREATE INDEX ON %s (linear_feature_id)", tbl))
+  .lnk_db_execute(conn, sprintf("ANALYZE %s", tbl))
+  ok <- TRUE
+  tbl
+}
+
+#' Drop the export's temp tables. Runs from `on.exit()`, so a connection that
+#' has failed does not replace the error that ended the export.
+#' @noRd
+.lnk_export_discharge_drop <- function(conn, tables) {
+  for (t in tables) {
+    try(DBI::dbExecute(conn, sprintf("DROP TABLE IF EXISTS %s", t)),
+        silent = TRUE)
+  }
+  invisible(NULL)
 }
 
 #' Parse a Postgres text[] as RPostgres returns it (`"{BT,CH}"`).
@@ -1028,6 +1095,10 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
   files <- list(prev$files)
   group_parts <- list(prev$group_parts)
   cfg_entries <- prev$configs
+  # Each group's filled discharge, read once and kept across the species loop
+  # (link#681): `<source> <group>` to its temp table.
+  staged <- list()
+  on.exit(.lnk_export_discharge_drop(conn, unlist(staged)), add = TRUE)
   for (cf in unique(names(configs))) {
     r_set <- runs[names(configs) == cf]
     r_cf <- do.call(rbind, r_set)
@@ -1051,7 +1122,17 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
         if (length(w_code) == 0L) next
         rows <- do.call(rbind, lapply(w_code, function(w) {
           run <- r_cf[r_cf$watershed_group_code == w, , drop = FALSE]
-          .lnk_export_rows(conn, run$schema_export[[1]], w, sp, run)
+          flow <- NULL
+          if (.lnk_export_discharge_filled(run)) {
+            source <- .lnk_export_discharge_source(run$discharge_source[[1]])
+            at <- paste(source, w)
+            if (is.null(staged[[at]])) {
+              staged[[at]] <<- .lnk_export_discharge_stage(conn, w, source)
+            }
+            flow <- staged[[at]]
+          }
+          .lnk_export_rows(conn, run$schema_export[[1]], w, sp, run,
+                           discharge = flow)
         }))
         key <- sprintf("segment/config=%s/species=%s/part-%s.parquet",
                        cf, sp, code)

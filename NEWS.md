@@ -1,3 +1,7 @@
+# link (development version)
+
+- **An export of a bundle that fills discharge no longer stalls on its query plan** ([#681](https://github.com/NewGraphEnvironment/link/issues/681); backlog move 52, [#683](https://github.com/NewGraphEnvironment/link/issues/683)). `lnk_scenario_export()` reads each group's filled discharge once, into a temp table every species joins, where it was looked up again for each species and on some plans for each segment (over 31 min for one group and species). It now takes 1.3 to 5 s a species and group at the server's own settings, also where the statistics do not hold the group. The exported rows are identical, and a bundle that does not fill (`default`) is read as before. Evidence: `data-raw/logs/export_discharge_681/`.
+
 # link 0.117.0
 
 - **`default_tuned_parent` draws the knowledge repository's tuned thresholds on the slope they were tuned on** ([#540](https://github.com/NewGraphEnvironment/link/issues/540), [#680](https://github.com/NewGraphEnvironment/link/pull/680)). It is `default_tuned` with each full segment classified on the gradient of the `default_minimal_mad` segment it lies in. No other bundle's tokens or `config_hash` move, and no vocabulary row is added.
