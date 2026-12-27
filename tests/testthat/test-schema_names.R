@@ -13,16 +13,16 @@
 #   is not.
 # - Refused in live code, where the schema is fixed: SQL that creates, drops or
 #   writes, whether the name stands in it or is filled in; DBI::Id() and the DBI
-#   writers; `cfg$pipeline$schema <-`; an output table handed over by name (`to`,
-#   `table_to`, `table`), and the functions that make the schema they are given;
-#   a table named for the run in a fixed schema; any string under a prefix that
-#   scratch schemas take; a tiles builder with no `table`, whose own default
-#   schema is fixed.
+#   writers; `cfg$pipeline$schema <-`; an output table (`to`, `table_to`,
+#   `table_out`) or a script's `LNK_SCHEMA`; the `schema` or `table` handed to a
+#   link function that writes, by name or by position; a table named for the run
+#   in a fixed schema; any string under a prefix that scratch schemas take; a
+#   tiles builder with no `table`, whose own default schema is fixed.
 # - Refused too: an on.exit() without `add = TRUE`, which replaces the drop that
 #   local_test_schema() deferred, in the test or in a fixture it calls.
 # Temporary tables belong to one session and pass, as do reads of a real schema.
-# Not seen: a fixed name outside those prefixes that only a package function not
-# listed here writes to.
+# That it sees the ways these tests name a schema is itself tested: each name
+# they build for the run is made fixed in turn, and must be refused.
 
 # Schemas live tests may write to under their own name, and why that is safe.
 schema_names_shared <- c(
@@ -110,6 +110,25 @@ sn_live <- function(units) {
   live
 }
 
+# SQL or a name put together from string constants, as the one string it is.
+sn_fold <- function(x) {
+  if (is.call(x) && sn_fun(x) %in% c("paste", "paste0") &&
+        all(vapply(as.list(x)[-1], is.character, NA))) {
+    return(eval(x, baseenv()))
+  }
+  x
+}
+
+# A call to one of link's functions, its arguments named as the function names
+# them, so an output table handed over by position is seen as one.
+sn_named <- function(cl) {
+  f <- sn_fun(cl)
+  def <- if (nzchar(f)) get0(f, envir = asNamespace("link"), mode = "function",
+                             inherits = FALSE)
+  if (is.null(def)) return(cl)
+  tryCatch(match.call(def, cl, expand.dots = FALSE), error = function(e) cl)
+}
+
 # Whether a value is the same in every run, given the names known to be. Names
 # are assigned to a fixed point; `base` holds the file-level constants in sight.
 sn_fixed_names <- function(expr, base = character()) {
@@ -124,6 +143,11 @@ sn_fixed_names <- function(expr, base = character()) {
     }
     if (is.numeric(x) || is.logical(x)) return(TRUE)
     if (is.symbol(x)) return(as.character(x) %in% fixed)
+    # a vector of names made by a function that is given nothing of the run
+    if (is.call(x) && sn_fun(x) %in% c("vapply", "sapply", "lapply") &&
+          length(x) > 2L && is.call(x[[3]]) && sn_fun(x[[3]]) == "function") {
+      return(is_fixed(x[[3]][[3]]))
+    }
     if (!is.call(x) || !sn_fun(x) %in% build) return(FALSE)
     if (sn_fun(x) %in% c("$", "[[", "[")) return(is_fixed(x[[2]]))
     all(vapply(as.list(x)[-1], is_fixed, NA))
@@ -178,14 +202,15 @@ sn_lead <- function(cl, is_fixed) {
   out
 }
 
-# SQL that makes, drops or writes to what is named next.
+# What a schema name follows: SQL that makes, drops or writes to it, or a
+# script's setting.
 sn_verb <- paste0(
-  "(?:(?:CREATE|DROP|ALTER) SCHEMA(?: IF (?:NOT )?EXISTS)?|",
+  "(?:LNK_SCHEMA=|--schema=|(?:(?:CREATE|DROP|ALTER) SCHEMA(?: IF (?:NOT )?EXISTS)?|",
   "CREATE (?:UNLOGGED )?TABLE(?: IF NOT EXISTS)?|",
   "CREATE (?:OR REPLACE )?(?:MATERIALIZED )?VIEW|CREATE SEQUENCE|",
   "(?:DROP|ALTER) (?:TABLE|VIEW|MATERIALIZED VIEW|SEQUENCE)(?: IF EXISTS)?|",
   "INSERT INTO|DELETE FROM|TRUNCATE(?: TABLE)?|UPDATE|",
-  "COMMENT ON (?:SCHEMA|TABLE))\\s+\"?")
+  "COMMENT ON (?:SCHEMA|TABLE))\\s+\"?)")
 
 sn_squash <- function(x) gsub("\\s+", " ", x)
 
@@ -195,7 +220,7 @@ sn_written <- function(s) {
   m <- regmatches(s, gregexpr(paste0(sn_verb, "(?!IF )[A-Za-z_][A-Za-z0-9_]*(\\.)?"), s,
                               perl = TRUE))[[1]]
   if (length(m) == 0L) return(character())
-  schema_ddl <- grepl("SCHEMA", m)
+  schema_ddl <- grepl("SCHEMA|--schema", m)
   qualified <- endsWith(m, ".")
   sub("\\.$", "", sub(paste0("^", sn_verb), "", m[schema_ddl | qualified], perl = TRUE))
 }
@@ -217,26 +242,59 @@ sn_slots <- function(s) {
 
 sn_prefix <- "^(zz_|lnk_test_|working(_|[.]|$))[A-Za-z0-9_]*([.][A-Za-z0-9_]+)?$"
 
-# Functions that make the schema named in their second argument.
-sn_makers <- c("lnk_pipeline_setup", ".lnk_log_create_tables")
+# link's functions that write to a schema they are handed: those whose own SQL
+# does, and those that call one. Read from the package, so no list goes stale,
+# and once.
+sn_cache <- new.env()
+sn_link_writers <- function(ns = asNamespace("link")) {
+  if (!is.null(sn_cache$writers)) return(sn_cache$writers)
+  f <- Filter(function(x) is.function(get(x, ns)), ls(ns, all.names = TRUE))
+  body_of <- stats::setNames(lapply(f, function(x) body(get(x, ns))), f)
+  writes <- vapply(body_of, function(b) {
+    hit <- FALSE
+    sn_walk(b, function(cl) {
+      for (s in Filter(is.character, lapply(as.list(cl)[-1], sn_fold))) {
+        for (one in s[!is.na(s)]) {
+          if (length(sn_written(one)) || length(sn_slots(one))) hit <<- TRUE
+        }
+      }
+      if (sn_fun(cl) %in% sn_writers) hit <<- TRUE
+    })
+    hit
+  }, NA)
+  calls <- lapply(body_of, sn_calls)
+  repeat {
+    now <- writes | vapply(calls, function(x) any(f[writes] %in% x), NA)
+    if (identical(now, writes)) break
+    writes <- now
+  }
+  sn_cache$writers <- f[writes]
+  sn_cache$writers
+}
 sn_writers <- c("dbWriteTable", "dbCreateTable", "dbAppendTable", "dbRemoveTable")
 
-sn_refuse <- function(files) {
-  all_units <- sn_units(files)
-  # file-level constants, seen from their own file, or from every file if a
-  # helper holds them
-  const <- lapply(all_units, function(u) {
+# The name each unit gives a string constant at file level, if it does. Seen from
+# its own file, or from every file if a helper holds it.
+sn_constants <- function(units) {
+  lapply(units, function(u) {
     e <- u$expr
     if (is.call(e) && sn_fun(e) %in% c("<-", "=") && is.symbol(e[[2]]) &&
           sn_fixed_names(NULL)$is(e[[3]])) as.character(e[[2]])
   })
-  in_sight <- function(file) {
-    keep <- vapply(all_units, function(u) {
-      u$file == file || grepl("^(helper|setup)", u$file)
-    }, NA)
-    setdiff(unlist(const[keep]), "schema_names_shared")
+}
+
+sn_refuse <- function(files) sn_refuse_units(sn_units(files))
+
+# `only` judges those units alone, with the rest in sight.
+sn_refuse_units <- function(all_units, live = which(sn_live(all_units)), only = live,
+                            link_writers = sn_link_writers(),
+                            const = sn_constants(all_units)) {
+  file <- vapply(all_units, function(u) u$file, "")
+  helper <- grepl("^(helper|setup)", file)
+  in_sight <- function(x) {
+    setdiff(unlist(const[helper | file == x]), "schema_names_shared")
   }
-  units <- all_units[sn_live(all_units)]
+  units <- all_units[intersect(only, live)]
   out <- character()
   for (u in units) {
     fx <- sn_fixed_names(u$expr, in_sight(u$file))
@@ -278,7 +336,7 @@ sn_refuse <- function(files) {
     })
     sn_walk(u$expr, function(cl) {
       f <- sn_fun(cl)
-      a <- as.list(cl)[-1]
+      a <- lapply(as.list(sn_named(cl))[-1], sn_fold)
       for (i in which(vapply(a, function(x) is.character(x) && !anyNA(x), NA))) {
         s <- a[[i]]
         for (w in setdiff(unlist(lapply(s, sn_written)), schema_names_shared)) {
@@ -293,7 +351,8 @@ sn_refuse <- function(files) {
           fill <- Filter(function(x) {
             !is.character(x) || all(grepl("^[A-Za-z_][A-Za-z0-9_]*([.][A-Za-z0-9_]+)?$", x))
           }, a[-seq_len(i)])
-          pasted <- grepl(paste0(sn_verb, "$"), paste0(sn_squash(s), " "), perl = TRUE)
+          pasted <- any(grepl(paste0(sn_verb, "$"), paste0(sn_squash(s), c("", " ")),
+                              perl = TRUE))
           for (k in c(sn_slots(s), if (pasted) 1L)) {
             if (k <= length(fill)) judge(fill[[k]], "SQL writes to")
           }
@@ -312,15 +371,15 @@ sn_refuse <- function(files) {
             identical(cl[[2]][[3]], quote(schema))) {
         judge(cl[[3]], "a config's schema")
       }
-      for (k in intersect(c("to", "table_to", "table"), names(a))) {
+      handed <- c("to", "table_to", "table_out", "LNK_SCHEMA",
+                  if (f %in% link_writers) c("table", "schema"))
+      for (k in intersect(handed, names(a))) {
         v <- a[[k]]
-        if (is.call(v) || (is.character(v) && grepl(".", v[1], fixed = TRUE))) {
+        # a word with no schema is a config's name (`to = "default"`), not a table
+        if (!is.character(v) || k %in% c("LNK_SCHEMA", "schema") ||
+              grepl(".", v[1], fixed = TRUE)) {
           judge(v, sprintf("`%s =`", k))
         }
-      }
-      if (f %in% sn_makers && length(a) > 1L) {
-        v <- named(a, "schema")
-        judge(if (is.null(v)) a[[2]] else v, sprintf("%s() makes", f))
       }
       if (f == "on.exit" && !isTRUE(named(a, "add"))) {
         say("on.exit() without `add = TRUE` replaces the schema's drop", "on.exit(")
@@ -350,6 +409,61 @@ test_that("no live test makes, drops or writes to a schema under a fixed name (#
                     "local_export_fixture", "skip_if_no_db") %in%
                     vapply(live, function(u) u$name, "")))
   expect_identical(sn_refuse(files), character())
+})
+
+test_that("each name the live tests build for the run is refused once fixed (#676)", {
+  units <- sn_units(sn_read())
+  live <- which(sn_live(units))
+  file <- vapply(units, function(u) u$file, "")
+  helper <- grepl("^(helper|setup)", file)
+  writers <- sn_link_writers()
+  const <- sn_constants(units)
+  expect_true(all(c("lnk_pipeline_setup", "lnk_load", "lnk_tiles_build") %in% writers))
+  expect_false("lnk_config" %in% writers)
+
+  built <- function(x) {
+    is.call(x) && (sn_fun(x) %in% c("local_test_schema", "test_schema_name") ||
+                     (sn_fun(x) %in% c("paste0", "paste", "sprintf") &&
+                        "Sys.getpid" %in% sn_calls(x)))
+  }
+  paths <- function(x, at = integer()) {
+    if (built(x)) return(list(at))
+    out <- list()
+    if (is.call(x) || is.pairlist(x)) {
+      for (i in seq_along(x)) {
+        e <- tryCatch(x[[i]], error = function(e) NULL)
+        if (!missing(e) && !is.null(e)) out <- c(out, paths(e, c(at, i)))
+      }
+    }
+    out
+  }
+  # Built for the run, and no schema a test makes or writes to:
+  other <- c(
+    # a session's application_name
+    "test-lnk_stall.R: lnk_test_stall_%d_%d",
+    # a schema that must not exist, for a dump that has to fail
+    "test-schema_consolidate.R: lnk_test_absent_",
+    # one the test only looks for in a listing
+    "test-lnk_working_schemas.R: t525_bare")
+  n <- 0L
+  missed <- character()
+  for (i in setdiff(live, which(file %in% c("test-schema_names.R", "helper-schema.R")))) {
+    for (p in paths(units[[i]]$expr)) {
+      was <- units[[i]]$expr[[p]]
+      label <- paste(deparse(was), collapse = " ")
+      label <- gsub('"', "", regmatches(label, regexpr('"[^"]*"', label)))
+      if (grepl("-", label, fixed = TRUE)) next   # a host's name, not a schema's
+      u <- units
+      u[[i]]$expr[[p]] <- "fixedprobe"
+      only <- which(helper | file == file[i])
+      n <- n + 1L
+      if (length(sn_refuse_units(u, live, only, writers, const)) == 0L) {
+        missed <- c(missed, paste0(file[i], ": ", label))
+      }
+    }
+  }
+  expect_gt(n, 80L)
+  expect_setequal(missed, other)
 })
 
 test_that("the check refuses each way a fixed name reaches the database (#676)", {
@@ -394,6 +508,19 @@ test_that("the check refuses each way a fixed name reaches the database (#676)",
           "writes to `t`")
   refused(block("  s <- 'probe'", "  q('INSERT INTO %s.t (a, b)', 'VALUES (1, 2)', s)"),
           "writes to `s`")
+  # an output table in a variable or by position, SQL put together inside
+  # sprintf(), names made by vapply(), and a script's schema
+  refused(block("  t <- 'fresh.t'", "  lnk_load(conn, csv = f, to = t)"), "`to =` `t`")
+  refused(block("  s <- 'probe'", "  lnk_aggregate(conn, x, s, paste0(s, '.t'), 'cfg')"),
+          "`to =` `paste0")
+  refused(block("  s <- 'probe'",
+                "  DBI::dbExecute(conn, sprintf(paste('INSERT INTO %s.t', 'VALUES (1)'), s))"),
+          "writes to `s`")
+  refused(block("  ss <- vapply(1:2, function(k) 'probe', '')",
+                "  DBI::dbExecute(conn, sprintf('DROP SCHEMA %s', ss[[1]]))"), "writes to `ss")
+  refused(block("  s <- 'probe'", "  run(p, env = c(paste0('LNK_SCHEMA=', s), 'LNK_LOG=0'))"),
+          "writes to `s`")
+  refused(block("  withr::local_envvar(c(LNK_SCHEMA = 'probe'))"), "LNK_SCHEMA")
   # a constant held by the file, by a helper, or as an argument's default
   use <- "  DBI::dbExecute(conn, sprintf('CREATE SCHEMA %s', PROBE))"
   refused(list("test-x.R" = c("PROBE <- 'probe'", block(use)[[1]])), "writes to `PROBE`")
@@ -407,8 +534,10 @@ test_that("the check refuses each way a fixed name reaches the database (#676)",
   refused(block("  DBI::dbWriteTable(conn, 't', d)"), "a table `\"t\"`")
   refused(block("  cfg$pipeline$schema <- 'fresh_probe'", "  lnk_persist_init(conn, cfg)"),
           "a config's schema")
-  refused(block("  .lnk_log_create_tables(conn, 'probe')"), "makes `\"probe\"`")
+  refused(block("  .lnk_log_create_tables(conn, 'probe')"), "`schema =` `\"probe\"`")
   refused(block("  lnk_aggregate(conn, x, s, to = 'fresh.t')"), "`to =` `\"fresh.t\"`")
+  refused(block("  s <- 'probe'", "  lnk_pipeline_break(conn, 'ADMS', cfg, loaded, s)"),
+          "`schema =` `s`")
   # a table for the run in a fixed schema: another run drops the schema under it
   refused(block("  t <- sprintf('probe.t_%d', Sys.getpid())"), "fixed schema of 'probe.t_'")
   refused(block("  s <- 'probe'", "  t <- paste0(s, '.t_', Sys.getpid())"), "for the run in the fixed")

@@ -39,7 +39,8 @@ test_that("prepare's join fails with the way to load a missing source", {
     .lnk_discharge_state = function(conn, source) {
       data.frame(exists = FALSE, valued = FALSE, comment = NA_character_)
     }, .package = "link")
-  expect_error(link:::.lnk_discharge_join(conn, "x.streams", "ADMS",
+  streams <- paste0(test_schema_name("absent"), ".streams")
+  expect_error(link:::.lnk_discharge_join(conn, streams, "ADMS",
                                           source = "wet"),
                "wet::wet_db_load")
 })

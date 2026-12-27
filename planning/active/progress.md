@@ -145,3 +145,12 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
   places in 21 files of the tree as it was before the branch
 - `stats_copy.R` measures the temp table with nested loops left on (36.4 and 35.3 s), so the reason for the setting has a file
 - `state_clean.sh` refuses a cloud host named by hand whose address cannot be read
+
+## Code check, round 2 (2026-12-26)
+
+- 1 finding, inside round 1's fix: the refusing test passed an output table held in a variable and SQL put together inside
+  `sprintf()`. So the loop ends by an enumeration, not by a quiet round
+- The enumeration is a test: every name the live tests build for the run is made fixed in turn and must be refused. It
+  found three more shapes (an output table by position, names made by `vapply()`, a schema handed to a link function that
+  writes), so link's writers are now read from the package and arguments are matched by its own signatures. What it does not
+  refuse is listed in the test with the reason: a session's name, a schema that must not exist, one only looked for
