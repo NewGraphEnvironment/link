@@ -1923,7 +1923,13 @@ like:**
   Carrying them would change the export’s contract.
 - **`mad_m3s`** is read at export from the table the run classified on,
   with the run’s logged `discharge_fill`. It agrees with the flags while
-  that table is unchanged.
+  that table is unchanged. A build that fills has each group’s discharge
+  read once, into an indexed, analyzed temp table that every species
+  joins (`.lnk_export_discharge_stage()`, \#681), and its query runs
+  with nested loops off: inline, the fill’s lookups could run once per
+  segment (over 31 min for one group and species), and with statistics
+  that lack the group the other joins loop too. A build that does not
+  fill joins the table as it is.
 - **Ratios** are against the thresholds the run *logged* at its
   `config_hash`. Builds before \#282 logged none, so their
   spawning/rearing ratios are NA and `thresholds_logged` says so

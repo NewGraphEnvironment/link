@@ -1,5 +1,41 @@
 # Changelog
 
+## link (development version)
+
+- **An export of a bundle that fills discharge no longer stalls on its
+  query plan**
+  ([\#681](https://github.com/NewGraphEnvironment/link/issues/681);
+  backlog move 52,
+  [\#683](https://github.com/NewGraphEnvironment/link/issues/683)).
+  [`lnk_scenario_export()`](https://newgraphenvironment.github.io/link/reference/lnk_scenario_export.md)
+  reads each group’s filled discharge once, into a temp table every
+  species joins, where it was looked up again for each species and on
+  some plans for each segment (over 31 min for one group and species).
+  It now takes 1.3 to 5 s a species and group at the server’s own
+  settings, also where the statistics do not hold the group. The
+  exported rows are identical, and a bundle that does not fill
+  (`default`) is read as before. Evidence:
+  `data-raw/logs/export_discharge_681/`.
+- **`data-raw/state_clean.sh` ends in an error when a drop or a reload
+  fails on a remote host**
+  ([\#677](https://github.com/NewGraphEnvironment/link/issues/677)).
+  Each is judged by the status the remote shell prints, not by `ssh`’s,
+  which some servers return as 0 whatever the command did, and each
+  reload in step 5 is checked and named by host, the local one included.
+  A remote drop or reload connects in batch mode, so a host that would
+  ask for a password or a new host key fails there. A cloud host named
+  in `--cy-workspaces=` whose address cannot be read ends the run before
+  anything is dropped. An option that takes a list (`--hosts=`,
+  `--cy-workspaces=`, `--tables=`, `--schemas=`) is refused where it is
+  empty, malformed, spread over lines or given twice, where part of it
+  could be left out with a clean exit. Logs go to a directory made per
+  run, printed at the start.
+- **Two runs of the test suite can share a database**
+  ([\#676](https://github.com/NewGraphEnvironment/link/issues/676)).
+  Every live test’s schema is named for its run, the ones that were
+  fixed through the new `local_test_schema()`; `skip_if_no_db()` no
+  longer creates a `working` schema, and a test refuses a fixed name.
+
 ## link 0.117.0
 
 - **`default_tuned_parent` draws the knowledge repository’s tuned
