@@ -19,13 +19,13 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-12-26) — filled-discharge exports, test schemas named per run, remote drops that report failure (#683)
 
-**Backlog move 52 (#683) lands batches 69 to 71: #681, #676 and #677.** An export of a bundle that fills discharge reads each group's filled discharge once into a temp table and runs that query with nested loops off; `default` does not fill and keeps its SQL. Live tests take their schemas from `local_test_schema()`, named for the run, and `test-schema_names.R` refuses a fixed name in live code. `state_clean.sh` judges each remote drop and reload by the status the remote shell prints. No token, bundle or persisted value moves. Evidence: `data-raw/logs/export_discharge_681/`.
+**Backlog move 52 (#683) lands batches 69 to 71: #681, #676 and #677.** An export of a bundle that fills discharge reads each group's filled discharge once into a temp table and runs that query with nested loops off; `default` does not fill and keeps its SQL. The live tests that made a schema under a fixed name take it from `local_test_schema()`, named for the run (names already made with the process id stay), and `test-schema_names.R` refuses a fixed name in live code. `state_clean.sh` judges each remote drop and reload by the status the remote shell prints. No token, bundle or persisted value moves. Evidence: `data-raw/logs/export_discharge_681/`.
 
 **Owed:** `fresh_default_tuned` is no longer needed by #681's proof, dropped on the owner's word; `state_clean.sh`'s last check prints blank counts for a remote host (an issue drafted for the owner).
 
 **Facts not worth re-deriving:**
 - **An `on.exit()` without `add = TRUE` replaces what `withr::defer()` set earlier in the same test,** so a schema's drop is lost and each run leaves one behind; the refusing test names it.
-- **Fresh statistics on the temp table alone do not fix the plan:** where `streams`' statistics lack a group, the planner still expects one row and loops the remaining joins (34 s a species on 23,859 rows).
+- **Fresh statistics on the temp table alone do not fix the plan:** where `streams`' statistics lack a group, the planner still expects one row and loops the remaining joins (35 s a species on 23,859 rows).
 
 ## Status (2026-12-26) — knowledge's tuned thresholds on the parent gradient, `default_tuned_parent`, for four groups (#540)
 

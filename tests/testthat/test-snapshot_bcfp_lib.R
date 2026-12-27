@@ -282,7 +282,7 @@ cabd_live <- function(env = parent.frame()) {
 
 cabd_live_run <- function(lv, cmd, path = NULL) {
   script <- tempfile(fileext = ".sh")
-  on.exit(unlink(script))
+  on.exit(unlink(script), add = TRUE)
   writeLines(c("set -euo pipefail", sprintf("DATABASE_URL=%s", lv$url),
                'PSQL="psql $DATABASE_URL -v ON_ERROR_STOP=1"',
                sprintf(". %s", shQuote(sb_lib())), cmd), script)

@@ -11,11 +11,13 @@ analyzed temp table once per source, and every species joins that. Run 2026-12-2
 | Rows before against after: CHWK 9 species, BBAR 7, SETN 9, UBTN 3, and ZYMO 8 on the scratch copy | 36 of 36 `identical()` | `rows.csv` |
 | Seconds per species after, each making its own temp table: CHWK, BBAR | 1.3 to 3.0, the first read of CHWK the longest | `timing.csv` |
 | A group the `streams` statistics lack (ZYMO, 23,859 segments, estimated at 1) | the old SQL passed a 60 s limit; after, 1.4 to 1.6 s per species | `stats_copy.txt`, `plan_before.txt`, `timing.csv` |
-| One whole export of CHWK and BBAR | its parts hold the same rows; the server's log shows one staged table per group, both dropped | `rows.csv` (`part_identical`) |
+| One whole export of CHWK and BBAR | its parts hold the same rows | `rows.csv` (`part_identical`) |
 
-- **The temp table alone was not enough.** On the scratch copy it left ZYMO at 23 to 35 s per species: expecting one
+- **The temp table alone was not enough.** On the scratch copy it left ZYMO at 36.4 s (BT) and 35.3 s (CH; `stats_copy.txt`): expecting one
   segment, the planner also looped over the group's habitat, access and mapping-code rows once per segment, which grows
   with the square of the group. The filled query therefore runs with nested loops off, and puts the caller's setting back.
+- **One staged table per group:** the server's own log of that whole export showed one made for each group and both
+  dropped. It was read during the run and not kept; `test-lnk_scenario_export.R` counts the reads.
 - **The before side ran under `random_page_cost=4`,** because the old SQL can stall without it. The setting changes the
   plan, not the rows. SETN and UBTN ran side by side with their before rows, so their seconds are upper bounds.
 - **The fill itself is small here:** wet's discharge values nearly every main stem, so 0 to 3 rows of a group are filled.

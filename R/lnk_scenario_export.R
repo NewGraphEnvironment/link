@@ -229,7 +229,7 @@
   if (.lnk_export_discharge_filled(run)) {
     # What is left are equality joins within one group. Where the statistics
     # lack the group the planner expects 1 segment and loops over the whole
-    # group once per segment (34 s on 23,859 segments, growing with the
+    # group once per segment (35 s on 23,859 segments, growing with the
     # square; link#681). Not for an unfilled build: its join is to the whole
     # discharge table, which a hash would read in full for every query.
     nestloop <- DBI::dbGetQuery(conn, "SHOW enable_nestloop")[[1]]

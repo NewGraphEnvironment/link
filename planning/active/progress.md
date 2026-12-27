@@ -136,3 +136,12 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
 - The scratch worktrees are removed
 - Next: the whole suite once at the branch's tip, `/code-check branch`, `/planning-archive`, `/gh-pr-push` (`Closes #683`,
   `Bump: patch`), and the PR's checks read to the end
+
+## Code check, round 1 (2026-12-26)
+
+- The whole suite at the tip before it: 109 files, 8,715 expectations, 0 failures, the baseline's 10 skips
+- 7 findings, all real, all fixed. The refusing test is rebuilt around one question, whether a value is the same in every
+  run, asked wherever a name reaches the database, in place of patterns for `sprintf()` and `DBI::Id()`; it now flags 120
+  places in 21 files of the tree as it was before the branch
+- `stats_copy.R` measures the temp table with nested loops left on (36.4 and 35.3 s), so the reason for the setting has a file
+- `state_clean.sh` refuses a cloud host named by hand whose address cannot be read

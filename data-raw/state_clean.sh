@@ -134,11 +134,14 @@ if [ -n "$EXTRA_HOSTS" ]; then
 fi
 
 # --- Resolve cypher IPs ---
-declare -A CY_IPS
+declare -A CY_IPS=()
 if [ "$SKIP_CY" = "0" ]; then
   IFS=',' read -ra WS_ARR <<< "$CY_WORKSPACES"
   for WS in "${WS_ARR[@]}"; do
     IP=$(cd ~/Projects/repo/rtj/env/do/dev/cypher && TF_WORKSPACE="$WS" tofu output -raw droplet_ip 2>/dev/null) || {
+      # Asked for by name, it is a host whose drop would not happen; from the
+      # default list, it is a workspace that is not up.
+      [ "$CY_SAW" = "0" ] || { echo "FATAL: no address for the cypher in workspace '$WS' (--cy-workspaces=); nothing was dropped" >&2; exit 1; }
       echo "WARN: no cypher in workspace $WS — skipping"
       continue
     }

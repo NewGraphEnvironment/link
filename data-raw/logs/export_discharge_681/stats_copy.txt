@@ -2,3 +2,5 @@ groups in the statistics: {BBAR}
 estimate for ZYMO : Index Scan using streams_watershed_group_code_idx on streams  (cost=0.29..1.41 rows=1 width=879)
 segments held: 23859
 the old SQL, ZYMO BT : Failed to fetch row : ERROR: canceling statement due to statement timeout
+nested loops left on, ZYMO BT: 36.4 s
+nested loops left on, ZYMO CH: 35.3 s

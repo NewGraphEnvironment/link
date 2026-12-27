@@ -73,7 +73,6 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - `lnk_tiles_build()` and `lnk_tiles_diff_build()` name a table per process in the fixed schema `zz_lnk_tiles`; four
   test calls pass no `table`.
 - `skip_if_no_db()` turns any error of `CREATE SCHEMA IF NOT EXISTS working` into a skip, so a collision there hides tests.
-- The database server logs to standard error with `log_statement` off and allows 40 connections.
 
 **Batch 71.**
 - `remote_run()` (`data-raw/study_area_remote.sh`) passes standard input through, prints the remote status last, and
@@ -89,7 +88,7 @@ fresh 0.62.0 ahead of the shared one. crate 0.26.0 meets the export's floor.
 
 - **A temp table with fresh statistics does not fix a query whose other tables' statistics lack the group.** The planner
   still expects one row from `streams` and loops the habitat, access and mapping-code joins, which grows with the square
-  of the group (34 s a species on 23,859 rows). Test a planner fix on a copy whose statistics lack the group, not only on
+  of the group (35 s a species on 23,859 rows). Test a planner fix on a copy whose statistics lack the group, not only on
   the analyzed schema.
 - **An unfilled export (`default`) can meet the same loops** where the statistics lack a group. It is left alone: its join
   to the whole discharge table would be read in full under a hash, and this move keeps the scheduled export's SQL as it is.

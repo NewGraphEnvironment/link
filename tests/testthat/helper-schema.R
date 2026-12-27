@@ -1,8 +1,9 @@
 # Schemas for live tests, named for the run that makes them (link#676).
 #
 # Two runs of the suite can share a database. A schema under a fixed name is
-# then dropped by one run while the other reads it, so every live test that
-# makes one takes its name from here; test-schema_names.R refuses a fixed one.
+# then dropped by one run while the other reads it, so a new live test takes its
+# name from here; test-schema_names.R refuses a fixed one. Older tests build
+# theirs from the process id, which keeps two runs on one machine apart.
 
 # `zz_lnk_t_<tag>_<pid>_<random>`. The process id alone is not enough: two hosts
 # or containers on one database can share it. The random part comes from

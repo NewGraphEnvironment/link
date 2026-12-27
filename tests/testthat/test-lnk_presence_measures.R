@@ -105,7 +105,7 @@ test_that("live: the barrier test reads a falls below, not one above", {
                                password = "postgres"),
                    error = function(e) NULL)
   skip_if(is.null(conn), "local fwapg not reachable")
-  on.exit(DBI::dbDisconnect(conn))
+  on.exit(DBI::dbDisconnect(conn), add = TRUE)
   ok <- tryCatch(DBI::dbGetQuery(conn, "SELECT 1 FROM fresh_default.barriers LIMIT 1"),
                  error = function(e) NULL)
   skip_if(is.null(ok) || nrow(ok) == 0L, "fresh_default.barriers not built")

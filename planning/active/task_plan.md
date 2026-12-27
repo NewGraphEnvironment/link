@@ -20,7 +20,7 @@ Each is a mechanism choice made while planning (2026-12-26); the issue body says
 - **The staged table keeps duplicate lines** (a plain index, no `DISTINCT`), so the export's "a join fanned out" refusal
   still fires.
 - **The filled query runs with nested loops off, and puts the caller's setting back** (decided while building, from the
-  scratch copy). The temp table alone left ZYMO at 23 to 35 s a species when the statistics lack the group, growing with
+  scratch copy). The temp table alone left ZYMO at 35 s a species when the statistics lack the group, growing with
   the square of the group; with it, 1.4 to 1.6 s. A build that does not fill is not touched.
 - **"Default planner settings" are the database server's own** (`random_page_cost` 1.1 on the proof database), with no
   `PGOPTIONS` and no `SET`.
@@ -144,7 +144,6 @@ Each is a mechanism choice made while planning (2026-12-26); the issue body says
 How each change is proved: Phase 1 by identical rows and seconds per species at the server's own settings, on a held
 schema and on one whose statistics lack the group; Phase 2 by two suites at once, the logged DDL and a planted fixed
 name; Phase 3 by a stub `ssh` that always exits 0. Lints compared per file against `origin/main`. The live suite and
-the before rows are split into independent parts and run side by side, at most six database workers in all, since the
-server allows 40 connections. Anything timed runs alone.
+the before rows are split into independent parts and run side by side, at most six database workers in all. Anything timed runs alone.
 
 `Bump: patch` in the PR body: no exported function changes its arguments or its output.

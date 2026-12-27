@@ -6,7 +6,8 @@
 #
 # On the copy: the late group's estimate, the plan of the old inline SQL and
 # that SQL under a 60 s limit (the control), then every species of the late
-# group through this checkout. The scratch schema is dropped at the end.
+# group through this checkout, and two of them again with nested loops left on.
+# The scratch schema is dropped at the end.
 a <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(a) == 6L)
 src <- a[3]
@@ -88,6 +89,17 @@ main <- function() {
     cat(sprintf("copy,%s,%s,%d,%.2f,%s\n", late, sp, nrow(x), t,
                 DBI::dbGetQuery(conn, "SHOW random_page_cost")[[1]]),
         file = file.path(out, sprintf("timing_%s.csv", late)), append = TRUE)
+  }
+
+  # the temp table with nested loops left on: what the setting is for
+  run <- DBI::dbExecute
+  for (sp in species[1:2]) {
+    t <- testthat::with_mocked_bindings(
+      system.time(.lnk_export_rows(conn, s, late, sp, run_of(s)))[["elapsed"]],
+      dbExecute = function(conn, statement, ...) {
+        run(conn, sub("enable_nestloop = off", "enable_nestloop = on", statement), ...)
+      }, .package = "DBI")
+    cat(sprintf("nested loops left on, %s %s: %.1f s\n", late, sp, t))
   }
 }
 main()
