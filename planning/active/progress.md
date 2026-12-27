@@ -150,3 +150,13 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 683-backlog-move-52-fill
 - Next: fix what it finds (and another round if it lands inside a fix), the whole suite at the tip (split over four
   workers; about 8 min), the verdict through `/code-check` step 4b (`ENDED=enumeration`, `INSIDE=yes`),
   `/planning-archive`, `/gh-pr-push` (`Closes #683`, `Bump: patch`), the PR's checks to the end
+
+## Code check, round 3 (2026-12-27 UTC)
+
+- 2 findings, both on lines earlier rounds changed. `state_clean.sh` took a warning printed with exit 0 for a cloud host's
+  address: the answer is now read, not the status, and the stub gives the real one. The enumeration test knew only the
+  process id and the helper as the run's own sources: random draws, `tempfile()` and the time count too
+- The terminal check, made by the reviewer from the server's log of all 57 live test files and from the parsed code: 80
+  schema names, 77 in the test's population and refused once fixed, 1 a written exception, 1 the gap above (closed), 1 the
+  test's own; no live test writes to any other schema under a fixed name. Every remote step of `state_clean.sh` is in a
+  table with what the run says when it fails

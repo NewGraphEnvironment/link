@@ -9,8 +9,8 @@
 #   opens nothing and still makes the schema, so it is followed too.
 # - A value is fixed when it is a string constant or is built only from them,
 #   through a variable, a file-level constant or an argument's default. One that
-#   takes anything from the run (a process id, test_schema_name(), an argument)
-#   is not.
+#   takes anything from the run (a process id, a random draw, test_schema_name(),
+#   an argument) is not.
 # - Refused in live code, where the schema is fixed: SQL that creates, drops or
 #   writes, whether the name stands in it or is filled in; DBI::Id() and the DBI
 #   writers; `cfg$pipeline$schema <-`; an output table (`to`, `table_to`,
@@ -128,6 +128,10 @@ sn_named <- function(cl) {
   if (is.null(def)) return(cl)
   tryCatch(match.call(def, cl, expand.dots = FALSE), error = function(e) cl)
 }
+
+# What makes a name the run's own.
+sn_run_sources <- c("Sys.getpid", "test_schema_name", "local_test_schema", "tempfile",
+                    "sample", "sample.int", "runif", "Sys.time")
 
 # Whether a value is the same in every run, given the names known to be. Names
 # are assigned to a fixed point; `base` holds the file-level constants in sight.
@@ -318,7 +322,7 @@ sn_refuse_units <- function(all_units, live = which(sn_live(all_units)), only = 
             if (is.character(v)) v[1] else if (is.symbol(v)) v else show(v))
       }
     }
-    per_run <- function(cl) any(c("Sys.getpid", "test_schema_name") %in% sn_calls(cl))
+    per_run <- function(cl) any(sn_run_sources %in% sn_calls(cl))
     named <- function(a, k) if (k %in% names(a)) a[[k]]
     skip <- character()   # the constant part of a name built for the run
     sn_walk(u$expr, function(cl) {
@@ -421,10 +425,12 @@ test_that("each name the live tests build for the run is refused once fixed (#67
   expect_true(all(c("lnk_pipeline_setup", "lnk_load", "lnk_tiles_build") %in% writers))
   expect_false("lnk_config" %in% writers)
 
+  # the helper's call itself, or a name pasted from another of the run's sources
+  helpers <- c("local_test_schema", "test_schema_name")
   built <- function(x) {
-    is.call(x) && (sn_fun(x) %in% c("local_test_schema", "test_schema_name") ||
+    is.call(x) && (sn_fun(x) %in% helpers ||
                      (sn_fun(x) %in% c("paste0", "paste", "sprintf") &&
-                        "Sys.getpid" %in% sn_calls(x)))
+                        any(setdiff(sn_run_sources, helpers) %in% sn_calls(x))))
   }
   paths <- function(x, at = integer()) {
     if (built(x)) return(list(at))
@@ -543,6 +549,8 @@ test_that("the check refuses each way a fixed name reaches the database (#676)",
   refused(block("  s <- 'probe'", "  t <- paste0(s, '.t_', Sys.getpid())"), "for the run in the fixed")
   refused(block("  s <- 'probe'", "  t <- sprintf('%s.t_%d', s, Sys.getpid())"),
           "for the run in the fixed")
+  refused(block("  t <- paste0('probe.t_', sample.int(1e6, 1L))"), "fixed schema of 'probe.t_'")
+  refused(block("  t <- paste0('probe.', basename(tempfile('t')))"), "fixed schema of 'probe.'")
   # a schema named for the run whose drop is thrown away
   refused(block("  s <- local_test_schema(conn, 'probe')", "  on.exit(unlink(f))"),
           "on.exit\\(\\) without")

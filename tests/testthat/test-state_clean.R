@@ -23,7 +23,7 @@ sc_source <- function() {
 # snapshot_bcfp.sh, so either reload can fail alone.
 sc_run <- function(args, ps_out = "", psql_rc = 0L, docker_rc = 0L, ssh_rc = 0L,
                    ssh_run = TRUE, snap_local_rc = 0L, snap_remote_rc = 0L,
-                   tofu_rc = 0L,
+                   tofu_rc = 0L, tofu_out = "192.0.2.1",
                    env = parent.frame()) {
   src <- sc_source()
   d <- normalizePath(withr::local_tempdir(.local_envir = env))
@@ -62,7 +62,8 @@ sc_run <- function(args, ps_out = "", psql_rc = 0L, docker_rc = 0L, ssh_rc = 0L,
     stub(n, sprintf('echo "%s $*" >> "%s"', n, rec))
   }
   stub("tofu", sprintf('echo "tofu $*" >> "%s"', rec),
-       sprintf("[ %d = 0 ] || exit %d", tofu_rc, tofu_rc), "echo 192.0.2.1")
+       sprintf("[ %d = 0 ] || exit %d", tofu_rc, tofu_rc),
+       sprintf("printf '%%b' %s", shQuote(tofu_out)))
   for (f in c("state_clean.sh", "study_area_remote.sh")) {
     from <- if (f == "state_clean.sh") src else {
       testthat::test_path("..", "..", "data-raw", f)
@@ -204,14 +205,21 @@ test_that("a failed reload is named by host and ends the run, on either side (#6
 })
 
 test_that("a cloud host asked for by name is not left out in silence (#677)", {
-  r <- sc_run("--tables=fresh.t --cy-workspaces=job1", tofu_rc = 1L)
-  expect_gt(r$status, 0L)
-  expect_match(r$out, "no address for the cypher in workspace 'job1'", fixed = TRUE)
-  expect_false(any(grepl("^(psql|ssh|docker)", r$calls)))
-  # the default list is whichever are up
-  r <- sc_run("--skip-m1", tofu_rc = 1L)
-  expect_identical(r$status, 0L)
-  expect_match(r$out, "WARN: no cypher in workspace job1", fixed = TRUE)
-  expect_no_match(r$out, "unbound variable")
-  expect_match(r$out, "local: reloaded", fixed = TRUE)
+  # a workspace that is not up answers with a warning and exits 0; one that
+  # cannot be read fails
+  none <- "\\nWarning: No outputs found\\n\\nThe state file either has no outputs defined\\n"
+  down <- list(list(tofu_out = none), list(tofu_rc = 1L), list(tofu_out = ""))
+  for (x in down) {
+    r <- do.call(sc_run, c("--tables=fresh.t --cy-workspaces=job1", x))
+    expect_gt(r$status, 0L)
+    expect_match(r$out, "no address for the cypher in workspace 'job1'", fixed = TRUE)
+    expect_false(any(grepl("^(psql|ssh|docker)", r$calls)))
+    # the default list is whichever are up
+    r <- do.call(sc_run, c("--skip-m1", x))
+    expect_identical(r$status, 0L)
+    expect_match(r$out, "WARN: no cypher in workspace job1", fixed = TRUE)
+    expect_no_match(r$out, "unbound variable")
+    expect_match(r$out, "local: reloaded", fixed = TRUE)
+    expect_false(any(grepl("^ssh", r$calls)))
+  }
 })

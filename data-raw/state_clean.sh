@@ -138,7 +138,10 @@ declare -A CY_IPS=()
 if [ "$SKIP_CY" = "0" ]; then
   IFS=',' read -ra WS_ARR <<< "$CY_WORKSPACES"
   for WS in "${WS_ARR[@]}"; do
-    IP=$(cd ~/Projects/repo/rtj/env/do/dev/cypher && TF_WORKSPACE="$WS" tofu output -raw droplet_ip 2>/dev/null) || {
+    # A workspace with nothing up exits 0 and prints a warning where the address
+    # would be, so the answer is read, not the status.
+    IP=$(cd ~/Projects/repo/rtj/env/do/dev/cypher && TF_WORKSPACE="$WS" tofu output -raw droplet_ip 2>/dev/null) || IP=""
+    [[ "$IP" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || {
       # Asked for by name, it is a host whose drop would not happen; from the
       # default list, it is a workspace that is not up.
       [ "$CY_SAW" = "0" ] || { echo "FATAL: no address for the cypher in workspace '$WS' (--cy-workspaces=); nothing was dropped" >&2; exit 1; }
