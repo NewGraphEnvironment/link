@@ -69,64 +69,64 @@ Each is a mechanism choice made while planning (2026-12-26); the issue body says
 
 ## Phase 2: Batch 70, live tests name their schemas per run (#676)
 
-- [ ] Before building: the backlog's members re-check for batch 70, as /planning-init step 4 gives it
-- [ ] Commit first: the pre-run gate's live test skips most of itself on an uncommitted tree, and a baseline would record
+- [x] Before building: the backlog's members re-check for batch 70, as /planning-init step 4 gives it
+- [x] Commit first: the pre-run gate's live test skips most of itself on an uncommitted tree, and a baseline would record
       that as normal. Then the baseline: the live suite once on this branch, files split over three workers, failures and skips recorded, so a
       failure that was there before is not read as this phase's
-- [ ] `tests/testthat/helper-schema.R`: `test_schema_name(tag)` gives `zz_lnk_t_<tag>_<pid>_<random>` (lower case, at most
+- [x] `tests/testthat/helper-schema.R`: `test_schema_name(tag)` gives `zz_lnk_t_<tag>_<pid>_<random>` (lower case, at most
       63 bytes, the random part not drawn from R's seed, since two hosts or containers can share a pid), and
       `local_test_schema(conn, tag, env)` creates it and drops it when the test ends
-- [ ] `skip_if_no_db()` asks for the CREATE privilege and a writable session instead of creating `working`
-- [ ] Move every fixed name to the helper, in the files batch 70 lists: access, aggregate (three schemas and `_out`),
+- [x] `skip_if_no_db()` asks for the CREATE privilege and a writable session instead of creating `working`
+- [x] Move every fixed name to the helper, in the files batch 70 lists: access, aggregate (three schemas and `_out`),
       barrier overrides, discharge (two), habitat gate (two), habitat validate, validate band (four, two of them inside
       expected messages), load (tables in `working`), persist init (`zz_lnk_wide_probe`), pipeline break, pipeline
       prepare (`working_golden_dams`, `working_usa_dams`, `zz_lnk_obs_scope_probe`), PSCIS build (three), points snap
       (two), tiles build and tiles diff, working schemas (three, and the pattern that lists them), downstream check
       (two, and the absent schema it names). A name already made per run may stay
-- [ ] The tiles tests that call a builder with no `table` pass one in a per-run schema, since the builder's own default
+- [x] The tiles tests that call a builder with no `table` pass one in a per-run schema, since the builder's own default
       schema `zz_lnk_tiles` is fixed; the package's default does not change
-- [ ] `tests/testthat/test-schema_names.R`, the refusing test: parse each test file, the helper files and
+- [x] `tests/testthat/test-schema_names.R`, the refusing test: parse each test file, the helper files and
       `setup.R`. Live is every block that opens a database connection, and every file-level function a live block calls,
       directly or through others, since the band and validate fixtures are handed their connection and hold the fixed
       names. In live code refuse a fixed name that is created, dropped or written to, `working` included, also when it
       reaches the statement through a variable or `sprintf()`, and a tiles builder called with no `table`. A read of a
       real schema (`fresh_default`), a temporary table, a stubbed connection and a name built with the process id pass. It names the file, the line and the helper to use
-- [ ] Prove the refusing test on planted cases kept in the test: one per shape it refuses (a fixture handed its
+- [x] Prove the refusing test on planted cases kept in the test: one per shape it refuses (a fixture handed its
       connection among them) and one per shape it lets through (a read of `fresh_default` among them); then put the band
       fixture's fixed name back in a copy and watch it fail
 - [ ] Prove it misses nothing: run the live suite once with `log_statement=ddl` set for its sessions only (`PGOPTIONS`),
       and list every schema and non-temporary table created or dropped. Each is named per run, or is on a short written
       list of shared objects with its reason (`provenance.source_artifact`: made only where absent, never dropped, rows
       keyed by host and process id). Rows written to a shared table do not show there, so those are checked by reading
-- [ ] Two whole live suites started together on one database, three workers each: both pass, and no test skips that the
+- [x] Two whole live suites started together on one database, three workers each: both pass, and no test skips that the
       baseline ran. The box stays open until both pass; a collision too large to fix here goes under an open-decisions
       heading for the owner, since relaxing the issue's acceptance is not the builder's to decide
 
 ## Phase 3: Batch 71, `state_clean.sh` reads a remote drop from what it prints (#677)
 
-- [ ] Before building: the backlog's members re-check for batch 71, as /planning-init step 4 gives it
-- [ ] Failing tests first, in `tests/testthat/test-state_clean.R`. The `ssh` stub drops its options, runs its command with
+- [x] Before building: the backlog's members re-check for batch 71, as /planning-init step 4 gives it
+- [x] Failing tests first, in `tests/testthat/test-state_clean.R`. The `ssh` stub drops its options, runs its command with
       `sh -c` and always exits 0; `docker` is stubbed too, so no test reaches a real container. A failed remote drop ends
       the script non-zero and names the host; so does an `ssh` that prints no status; a good drop still passes, and its
       SQL arrives on standard input
-- [ ] Remote drops go through `remote_run()` (the named hosts, the always-included remote and the cloud hosts); the
+- [x] Remote drops go through `remote_run()` (the named hosts, the always-included remote and the cloud hosts); the
       local drop keeps its own exit status. For a remote host `remote_run()` owns the log file, with no outer redirect to the
       same path: two writers opening one file overwrote the status marker when tried
-- [ ] `remote_run()` connects in batch mode with a 15 s limit, where these calls were plain `ssh`: a host that would prompt
+- [x] `remote_run()` connects in batch mode with a 15 s limit, where these calls were plain `ssh`: a host that would prompt
       now fails. Say so in the header comment and `NEWS.md`, and name `state_clean.sh` in the header of
       `data-raw/study_area_remote.sh` as one of the scripts that source it
-- [ ] Step 5: one process id, label and log per reload, the local one included; each remote reload through `remote_run()`;
+- [x] Step 5: one process id, label and log per reload, the local one included; each remote reload through `remote_run()`;
       a failed reload is named by host and ends the script non-zero, and `snapshot reloaded` prints only when all passed
-- [ ] Logs go to a directory made per run, named in the output and in each failure line
-- [ ] Reload tests run a copy of `state_clean.sh` and `study_area_remote.sh` in a temporary tree, with a stub
+- [x] Logs go to a directory made per run, named in the output and in each failure line
+- [x] Reload tests run a copy of `state_clean.sh` and `study_area_remote.sh` in a temporary tree, with a stub
       `snapshot_bcfp.sh` and `HOME` pointed at a second tree holding the path the remote leg changes into, so each side's
       reload can fail alone: local fails, remote fails with `ssh` exiting 0, both pass
-- [ ] These tests run the full wipe, so they fail closed: before the script starts, the harness asserts that `psql`,
+- [x] These tests run the full wipe, so they fail closed: before the script starts, the harness asserts that `psql`,
       `docker`, `ssh`, `ps`, `kill`, `pkill`, `xargs` and `tofu` all resolve inside the stub directory. They also assert
       the real checkout's snapshot script was not called. The existing `^ssh somehost docker exec` assertion changes,
       since options now come before the host
-- [ ] Restore each defect in a copy (the exit status read from `ssh`, the bare `wait`) and watch the matching test fail
-- [ ] The script's header comment says how each host is judged; `NEWS.md` bullet
+- [x] Restore each defect in a copy (the exit status read from `ssh`, the bare `wait`) and watch the matching test fail
+- [x] The script's header comment says how each host is judged; `NEWS.md` bullet
 
 ## Owed at the end (reported, done after merge)
 

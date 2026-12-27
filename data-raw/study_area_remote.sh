@@ -1,5 +1,6 @@
 # data-raw/study_area_remote.sh — how the driver runs a command on a remote
-# host and judges it (link#376). Sourced by study_area_run.sh and by
+# host and judges it (link#376). Sourced by study_area_run.sh, by
+# state_clean.sh (remote_run alone, link#677) and by
 # tests/testthat/test-study_area_remote.R. Sourcing defines functions only.
 #
 # The rule: a remote command is judged by what the remote shell PRINTS, never

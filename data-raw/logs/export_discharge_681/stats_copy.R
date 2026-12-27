@@ -9,7 +9,10 @@
 # group through this checkout. The scratch schema is dropped at the end.
 a <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(a) == 6L)
-held <- a[4]; late <- a[5]; src <- a[3]; out <- a[6]
+src <- a[3]
+held <- a[4]
+late <- a[5]
+out <- a[6]
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 suppressMessages(pkgload::load_all(a[2], quiet = TRUE, helpers = FALSE))
 conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L,

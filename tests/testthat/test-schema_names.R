@@ -171,8 +171,9 @@ sn_slots <- function(s) {
   at <- ifelse(grepl("^%[0-9]+\\$", ph),
                suppressWarnings(as.integer(sub("^%([0-9]+)\\$.*", "\\1", ph))),
                cumsum(!grepl("^%[0-9]+\\$", ph)))
-  before <- vapply(g, function(i) grepl(paste0(sn_verb, "$"), substr(s, 1L, i - 1L),
-                                        perl = TRUE), NA)
+  before <- vapply(g, function(i) {
+    grepl(paste0(sn_verb, "$"), substr(s, 1L, i - 1L), perl = TRUE)
+  }, NA)
   unique(at[before])
 }
 
