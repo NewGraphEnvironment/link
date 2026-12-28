@@ -35,7 +35,7 @@
 
 `holds_196` is knowledge's test of whether the pick holds on the 196-group evaluation; FALSE does not refuse a row here. Every spawning stage but BT's is `no_response`, WCT rearing `underpowered`, RB and KO `not_modelled`: those keep `default`'s values, and their tuning is a knowledge issue drafted with #480 (taking over #343 and #322). GR rearing and BT spawning were fitted on width; under `mad` they run on `default`'s MAD floors (0.021 and 0.041 m³/s), and BT spawning's width (2 m) is not read.
 
-**The three open maxima (#690, owner 2026-12-28).** No fish record set `default`'s upper limits, the published rules carry none, and on `mad` they left the Bulkley and lower Morice main stems out. `default_tuned` reads 9999 (`open_cells` in the fill script). A large river is then drawn bank to bank, while its CH records are from the margins (`data-raw/logs/rearing_limits_690/`).
+**The three open maxima (#690, owner 2026-12-28).** No fish record set `default`'s upper limits, the published rules carry none, and on `mad` they left the Bulkley, and for CO and ST the lower Morice, out. `default_tuned` reads 9999 (`open_cells` in the fill script). A large river is then drawn bank to bank, while its CH records are from the margins (`data-raw/logs/rearing_limits_690/`).
 
 What the values were tuned on, stated rather than corrected (decisions 3 and 6): `default`'s minimal network (`cut-min`, run `20261102_203300-60ab009d`) with wet's annual discharge as `knw_link_flow()` reads it (a segment with none takes its parent's; a 0 stays); `default_tuned` runs on the full network with main stems filled. knowledge#348 retunes on wet's discharge, #349 on the full network.
 
@@ -43,7 +43,7 @@ Retired with #480: link's own calibrations in `default_tuned` (BT `rear_gradient
 
 ## What it changes, and where each change comes from
 
-Built before #583 (GR 0.0349 and 4 m, CH 0.28 in `default`). Built on one segmentation (`default`'s base over the closure of the nine BT groups of #331, PARS, BULK and MORR; `default_tuned` and `default_mad`, which is `default` with every group on `mad` on wet with fill, classified as bundle variants on it), rearing and spawning km in the two groups that between them hold BT, GR, CH, CO and ST (`km_pars_bulk.csv`):
+Built before #583 (GR 0.0349 and 4 m, CH 0.28 in `default`) and before #690 (CH, CO and ST rearing stopped at the maxima). Built on one segmentation (`default`'s base over the closure of the nine BT groups of #331, PARS, BULK and MORR; `default_tuned` and `default_mad`, which is `default` with every group on `mad` on wet with fill, classified as bundle variants on it), rearing and spawning km in the two groups that between them hold BT, GR, CH, CO and ST (`km_pars_bulk.csv`):
 
 | Group | Species | Spawn `default` | Spawn `default_mad` | Spawn `default_tuned` | Rear `default` | Rear `default_mad` | Rear `default_tuned` |
 |---|---|---|---|---|---|---|---|

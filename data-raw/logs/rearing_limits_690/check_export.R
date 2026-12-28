@@ -6,10 +6,11 @@
 #     --deps=<the live dependency map's file> --proof=<dir> --out=<dir>
 #
 # --proof holds proof.R's folder for each of the two bundles. Both must have
-# passed, unaltered, and the run the exported parts were built by must be the
-# one default_tuned_parent's proof read: the tokens and the database cannot tell
-# the new build from the one it replaces. The verdict names the manifest it is
-# of, which publish.sh compares before it uploads.
+# passed, unaltered, on the build and the recompute that wrote each group's rows
+# last, by run_id and recompute_id, in the database now and (for the config
+# exported) in the manifest: the tokens and the run_uid cannot tell a build from
+# one it replaces. The verdict names the manifest it is of, which publish.sh
+# compares before it uploads.
 #
 # A part is compared without its version_id: an export clears it on every part
 # and on the dependency map, and PUBLISH writes the new one. A species is compared in the groups the
@@ -70,21 +71,40 @@ for (what in c("tiles", "tiles_diff", "rollup")) {
 cfg <- Filter(function(e) identical(e$config, C), new$configs)
 bad(length(cfg) != 1L, "the manifest does not list the config once")
 bad(!setequal(unlist(cfg[[1]]$wsgs), wsgs), "the config's groups are not the four")
-proved <- lapply(c("default_tuned", C), function(b) {
-  f <- file.path(proof, b, "verdict.csv")
-  if (!file.exists(f)) return(NA_character_)
-  v <- utils::read.csv(f, colClasses = "character")
-  if (nrow(v) == 1L && v$bundle == b && v$altered == "none" && v$verdict == "pass") v$new_run else NA_character_
-})
-bad(anyNA(proved), "proof.R has not passed for both bundles")
-bad(!identical(unlist(cfg[[1]]$run_uids), proved[[2]]), "the exported run is not the one proof.R passed")
 bad(!identical(unlist(cfg[[1]]$tokens[c("cut", "acc", "grad", "flow")], use.names = FALSE),
                unname(lnk_vocabulary_resolve(lnk_config(C))[c("cut", "acc", "grad", "flow")])),
     "the config's tokens are not the bundle's")
 
+# --- the rows proof.R passed are the rows there now, and the rows exported -----
+ids_of <- function(b) {
+  v <- file.path(proof, b, c("verdict.csv", "ids.csv"))
+  if (!all(file.exists(v))) return(NULL)
+  x <- utils::read.csv(v[1], colClasses = "character")
+  ok <- nrow(x) == 1L && x$bundle == b && x$altered == "none" && x$verdict == "pass"
+  if (isTRUE(ok)) utils::read.csv(v[2], colClasses = "character") else NULL
+}
+ids_now <- function(conn, b) {
+  one <- function(tb, id) DBI::dbGetQuery(conn, sprintf(
+    "SELECT DISTINCT ON (watershed_group_code) watershed_group_code::text AS wsg, %2$s FROM fresh_%3$s.%1$s
+      WHERE watershed_group_code IN ('BULK', 'MORR', 'PINE', 'SETN') ORDER BY watershed_group_code, date_start DESC",
+    tb, id, b))
+  merge(one("log", "run_id"), one("log_recompute", "recompute_id"), by = "wsg")
+}
 # --- the parts against the database --------------------------------------------
 conn <- lnk_db_conn(dbname = "fwapg", host = "localhost", port = 5432L, user = "postgres", password = "postgres")
 DBI::dbExecute(conn, "SET client_min_messages = warning")
+for (b in c("default_tuned", C)) {
+  p <- ids_of(b)
+  bad(is.null(p), paste("proof.R has not passed for", b))
+  bad(!identical(p, ids_now(conn, b)) || !identical(p$wsg, wsgs), paste("the rows proof.R read for", b, "are not the newest now"))
+}
+p <- ids_of(C)
+runs <- cfg[[1]]$runs
+runs <- runs[order(vapply(runs, `[[`, "", "watershed_group_code"), method = "radix")]
+bad(!identical(vapply(runs, `[[`, "", "watershed_group_code"), wsgs) ||
+      !identical(vapply(runs, `[[`, "", "run_id"), p$run_id) ||
+      !all(mapply(function(r, id) paste0("provenance/recompute_id=", id) %in% unlist(r$recompute_keys), runs, p$recompute_id)),
+    "the exported builds and recomputes are not the ones proof.R read")
 DBI::dbExecute(conn, "DROP TABLE IF EXISTS zz690_kept.export")
 cat <- lnk_catalog(file.path(root, "manifest.json"))
 lnk_db_load(conn, cat, configs = C, table = "zz690_kept.export", cache_dir = tempfile("parts"))

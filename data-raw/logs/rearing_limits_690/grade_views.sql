@@ -12,8 +12,7 @@
 \set ON_ERROR_STOP on
 \if :{?run_uid}
 \else
-\echo 'give -v run_uid='
-\quit 3
+DO $$ BEGIN RAISE EXCEPTION 'give -v run_uid='; END $$;
 \endif
 BEGIN;
 SELECT set_config('zz690.run_uid', :'run_uid', true) AS run \gset

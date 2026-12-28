@@ -37,7 +37,8 @@
 #
 # Writes habitat.csv (km before and after per group, species and flag),
 # gains.csv (km gained per river, with its discharge), not_drawn.csv (km above
-# the old limit still not rearing, and why), builds.csv, checks.csv, verdict.csv.
+# the old limit still not rearing, and why), builds.csv, ids.csv (the builds and
+# recomputes read), checks.csv, verdict.csv.
 
 suppressPackageStartupMessages(library(DBI))
 argv <- commandArgs(trailingOnly = TRUE)
@@ -102,6 +103,15 @@ b_old <- newest(paste0(OLD, "log"), "old")
 b_new <- newest(paste0(NEW, ".log"), "new")
 b <- rbind(b_old, b_new)
 write(b, "builds.csv")
+# The rows this proof reads, named by the build and the recompute that wrote
+# them last: check_export.R refuses an export of any other. A run_uid would not
+# do, since a group can be built or recomputed again under the same one.
+write(q("SELECT l.wsg, l.run_id, r.recompute_id FROM
+           (SELECT DISTINCT ON (watershed_group_code) watershed_group_code::text AS wsg, run_id
+              FROM %1$s.log WHERE watershed_group_code IN (%2$s) ORDER BY watershed_group_code, date_start DESC) l
+           LEFT JOIN (SELECT DISTINCT ON (watershed_group_code) watershed_group_code::text AS wsg, recompute_id
+              FROM %1$s.log_recompute WHERE watershed_group_code IN (%2$s) ORDER BY watershed_group_code, date_start DESC) r
+           USING (wsg) ORDER BY 1", NEW, groups), "ids.csv")
 check("builds: the four groups are finished and clean in both",
       identical(b_old$wsg, WSGS) && identical(b_new$wsg, WSGS) && !anyNA(b$date_end) &&
         all(b$link_dirty %in% FALSE) && all(b$fresh_dirty %in% FALSE) && all(b$config_name == bundle),

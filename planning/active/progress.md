@@ -15,6 +15,11 @@
 - `proof.R` dry-run on a synthetic new build (since dropped): 15 of 15 checks pass, and each of the three altered copies fails its own check and no other.
 - The library the plan's builds need did not exist any more, so fresh 0.62.0 was installed from its tag into a new one.
 
+- Build chain started 15:42 UTC from a detached worktree at `5c875557` (`run.sh init minimal tuned keep parents parent verify`), while the review went on: round 1 found the config change clean. If a later round changes `R/`, `inst/` or the driver, the chain is run again.
+- Code-check round 1 (`6c3ec95a`): 1 finding, the publish gate did not ask for the proof's pass. Round 2 (`5c875557`): 4 findings, one inside round 1's fix (a `run_uid` does not name a build), so the loop ends by enumeration. The gate now matches `run_id` and `recompute_id` per group, in the database and in the manifest; tested on the live export's copy with matching ids and with a stale one.
+- `review_set_proof.R` (Phase 5) written and dry-run on the published set against itself: 21 of 23 checks pass, the two on what moved fail, as they must.
+- The published review set and grades are copied aside, outside the checkout, before anything replaces them.
+
 ### Resume
 
 ```
