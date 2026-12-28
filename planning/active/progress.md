@@ -18,6 +18,8 @@
 
 - Round 2 (`review-round2.md`): round 1's fixes hold. One bug, in `run.sh`'s log filter (an empty alternative the system grep refuses), and one overstated sentence; both fixed. No finding so far was inside a fix. Round 3 next, then the build.
 
+- Round 3 (`review-round3.md`): clean, with `run.sh build` and `prove` run as committed from a throwaway clone. Phases 1 to 3 are done. Next: the build the receipt records, the proof, PUBLISH, the screens.
+
 ### Resume into a fresh session
 
 ### Resume

@@ -60,7 +60,7 @@ Changed by the review: PUBLISH is told where the live set is, and the code clean
 - [x] PUBLISH reads `<set>/receipt.json` before any put, and refuses tiles whose `context$inputs` sha256s are not the ones it names: the set was replaced since, or was never published
 - [x] Tests through the `aws` stub, with a review set put in its store first: receipt last, each file read back, 403 for an unsigned request, stale tiles refused before any put
 - [x] `devtools::document()`, lintr on the changed files, `pkgdown::check_pkgdown()`, `devtools::test()` in full
-- [ ] `/code-check branch` over Phases 1 to 3 before Phase 4, since the receipt records the commit the tiles are built from. If R code or the contract changes after Phase 4, build, prove and publish again
+- [x] `/code-check branch` over Phases 1 to 3 before Phase 4, since the receipt records the commit the tiles are built from. If R code or the contract changes after Phase 4, build, prove and publish again
 
 ## Phase 4: build, prove, publish
 
