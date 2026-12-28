@@ -30,6 +30,8 @@
 
 - Built, proved and published again from `ecd40276`: the tiles and `keys.json` have the bytes of the first publish, the receipt is new, 403 unsigned, and the four screens are the same pictures.
 
+- Round 7 (`review-round7.md`), over what changed since round 6: clean. Full suite at `d101d3ff`: 1,891 tests in 111 files, 0 failed, 12 skipped; the review files' tests again at `ecd40276`. Next: archive, PR.
+
 ### Resume into a fresh session
 
 ### Resume
