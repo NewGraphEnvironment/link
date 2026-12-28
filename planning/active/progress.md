@@ -22,6 +22,8 @@
 
 - Phase 4: built from `04795ae8` with a clean tree, proved (18 of 18; the altered set fails its three), published, read back, 403 unsigned. Phase 5: four screens on the published file, 20,121 segments read, all equal; screenshots sent to the owner. Phase 6: README, RUNBOOK, CLAUDE.md. Next: round 4 over those, the verdict, the full suite, archive, PR.
 
+- Round 4 (`review-round4.md`), over the docs: two wrong sentences, neither inside an earlier fix. The proof's distances are Web Mercator metres, not ground metres, and only six of the twelve species and stages have grade columns. Fixed in the README, CLAUDE.md, findings and the proof's own messages, and the proof run again on the published build's files. Round 5 over these.
+
 ### Resume into a fresh session
 
 ### Resume

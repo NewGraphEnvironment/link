@@ -201,10 +201,10 @@ unit <- 2 * pi * 6378137 / 2^14 / 4096
 # of a degree; tippecanoe also drops vertices within a unit of the line
 edge <- sqrt(2) * (unit + 5e-7 * pi * 6378137 / 180)
 check("a sample's points in the tiles are on the set's lines, within a tile unit each way",
-      max(off[1, ]) <= edge, sprintf("%d segments, at most %.2f m off; a unit is %.2f m",
+      max(off[1, ]) <= edge, sprintf("%d segments, at most %.2f Web Mercator m off; a unit is %.2f",
                                      ncol(off), max(off[1, ]), unit))
 check("and the set's lines are drawn whole, within a unit more",
-      max(off[2, ]) <= edge + unit, sprintf("at most %.2f m from a vertex to the tiles",
+      max(off[2, ]) <= edge + unit, sprintf("at most %.2f Web Mercator m from a vertex to the tiles",
                                             max(off[2, ])))
 
 # ---- the words ---------------------------------------------------------------

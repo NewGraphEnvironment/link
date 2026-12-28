@@ -2,7 +2,7 @@
 
 **Verified:** 2026-12-28 · **Issues:** #694 (from #332) · **Produced by:** `run.sh`, `proof.R`, `altered.R`, `screens.R` and `page.html` (this directory), over `lnk_review_tiles_build()` and `data-raw/habitat_review_tiles_publish.R`
 
-One PMTiles file a map draws the habitat review set from: a line per segment, and per species and stage whether `default_tuned_parent` and `default` draw it, its grade or why it has none, and access. What each rule is stands in a small file beside it. Published privately at `s3://fresh-bc/habitat/review_tiles/` as `review.pmtiles`, `keys.json` and `receipt.json`. Contract: `inst/extdata/review_tiles_v1.yaml`. Mechanics: RUNBOOK §6d, "The review tiles".
+One PMTiles file a map draws the habitat review set from: a line per segment, with access per species, and per species and stage whether `default_tuned_parent` and `default` draw it. Six of the twelve species and stages (rearing of bull trout, chinook, coho, grayling and steelhead, and bull trout spawning) also have columns for the grade and for why a segment has none. What each rule is stands in a small file beside it. Published privately at `s3://fresh-bc/habitat/review_tiles/` as `review.pmtiles`, `keys.json` and `receipt.json`. Contract: `inst/extdata/review_tiles_v1.yaml`. Mechanics: RUNBOOK §6d, "The review tiles".
 
 ## Measurement
 
@@ -15,10 +15,10 @@ One PMTiles file a map draws the habitat review set from: a line per segment, an
 | `review.pmtiles` | 65.8 MB |
 | zooms | 5 to 14 |
 | time to build | under a minute |
-| furthest a sampled point in the tiles sits from the set's line, at zoom 14 | 0.58 m |
-| furthest a vertex of the set's line sits from the tiles', at zoom 14 | 0.95 m |
+| furthest a sampled point in the tiles sits from the set's line, at zoom 14 | 0.58 Web Mercator m |
+| furthest a vertex of the set's line sits from the tiles', at zoom 14 | 0.95 Web Mercator m |
 
-A tile unit at zoom 14 is 0.60 m on the ground in the sample (1,000 segments).
+The two distances are over 1,000 sampled segments. A tile unit at zoom 14 is 0.60 Web Mercator m. On the ground at these latitudes (50 to 56 degrees north) a Web Mercator metre is 0.56 to 0.64 m, so a unit is 0.33 to 0.38 m.
 
 **Built from `04795ae8` and uploaded on 2026-12-28 UTC.** Each file read back as it was sent, and an unsigned request for each is refused (`publish.log`, which gives their S3 versions).
 

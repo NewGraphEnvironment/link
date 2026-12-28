@@ -12,8 +12,8 @@ PASS grade is the set's in each group, absent where it is blank: 227550 values o
 PASS grade_class is the set's in each group, absent where it is blank: 227550 values over 12 keys and 4 groups
 PASS no_grade is the set's in each group, absent where it is blank: 674841 values over 12 keys and 4 groups
 PASS access is the set's in each group, absent where it is blank: 1711228 values over 12 keys and 4 groups
-PASS a sample's points in the tiles are on the set's lines, within a tile unit each way: 1000 segments, at most 0.58 m off; a unit is 0.60 m
-PASS and the set's lines are drawn whole, within a unit more: at most 0.95 m from a vertex to the tiles
+PASS a sample's points in the tiles are on the set's lines, within a tile unit each way: 1000 segments, at most 0.58 Web Mercator m off; a unit is 0.60
+PASS and the set's lines are drawn whole, within a unit more: at most 0.95 Web Mercator m from a vertex to the tiles
 PASS keys.json is the key table, every key and value: 14 keys, 0 columns differ
 PASS each key with groups has its columns under its prefix: 12 keys
 18 of 18 checks pass
