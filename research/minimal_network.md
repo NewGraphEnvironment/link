@@ -106,7 +106,7 @@ Raw numbers: `lifts.csv` (per species and per group), `lifts_obs.csv`.
 - **Rearing rises for most species, over the four groups together:** CO +2.7 %, SK +2.2 %, GR +1.8 %, CH +1.4 %, ST +1.2 %, BT and RB +0.2 %, KO unchanged. Spawning moves by under 0.3 % except GR (−1.0 %), SK (+1.5 %) and KO (41 to 45 km). By group it can move more: SK rearing in BULK goes from 40 to 47 km. The gradient changed on 11,646 of 64,510 km.
 - **Every habitat difference is explained:** 3,159 on a segment whose gradient changed, 585 in a cluster holding one, none otherwise.
 - **The near-river distances cost up to 175 km of ST rearing, 106 of CH rearing, 91 of BT spawning and 36 of CO rearing,** the km the parent's distance would let in (an upper bound, before connectivity). A cut on the full network makes shorter segments, and a segment's distance to a river is its own.
-- **Rebuilt since with the CH, CO and ST rearing maxima open** (#690, `data-raw/logs/rearing_limits_690/README.md`). Both bundles gain the same km, on rivers above the old limits, so the rise reads CO +2.5 %, CH +1.3 % and ST +1.1 %; every other figure above stands.
+- **Rebuilt since with the CH, CO and ST rearing maxima open** (#690, `data-raw/logs/rearing_limits_690/README.md`). Both bundles gain the same km, on rivers above the old limits, so the rise reads CO +2.5 %, CH +1.3 % and ST +1.1 %. Two more differences sit on a changed gradient (3,161; one segment of the Bridge River, for CO and ST). The other figures above stand.
 
 ## What is not measured
 

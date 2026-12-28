@@ -2,7 +2,7 @@
 
 **Question.** `default_tuned` and `default_tuned_parent` stopped chinook, coho and steelhead rearing at a mean annual discharge of 100, 40 and 60 m³/s. No fish record set those limits and the published rules carry none. What does opening them change, and does it change anything else?
 
-**Answer.** It adds 981.4 km of rearing over the three species in the Morice, Bulkley and Seton groups, all of it on stretches above an old limit: the Bulkley River for all three species, the lower Morice River for coho and steelhead, and, which the issue did not name, the Fraser River and the lower Bridge River in Seton. No rearing is lost, and no other segment, slope, access code, barrier, species or stage moves. The four groups are rebuilt under both bundles, `default_tuned_parent` is published in place of the last build, and the knowledge repository's grades are the same row for row.
+**Answer.** It adds 981.4 km of rearing over the three species in the Morice, Bulkley and Seton groups, all of it on stretches above an old limit: the Bulkley River for all three species, the lower Morice River for coho and steelhead, and, which the issue did not name, the Fraser River and the lower Bridge River in Seton. No rearing is lost, and no segment, slope, access code or barrier moves, nor any other species or stage. One steelhead mapping code in SETN follows its rearing. The four groups are rebuilt under both bundles, `default_tuned_parent` is published in place of the last build, and the knowledge repository's grades are the same row for row.
 
 ## Runs
 
@@ -17,7 +17,7 @@ From one clean commit, `5c875557`, on fresh 0.62.0, on one host, one step at a t
 
 - Each run is MORR, BULK, PINE and SETN alone. No threshold reaches a barrier or an access code, so the barrier rows the schemas already held for the groups below them stand. The habitat the other 45 groups hold in `fresh_default_tuned` is still at the old limits.
 - `study_area_verify.sql` passes for each run (`verify/`), and no downstream check was overridden in the two tuned runs. In the minimal run it is, by design: only that network's cuts and slopes are read.
-- The driver's logs: `data-raw/logs/study_area_run/20261228_154223_*`, `20261228_161529_*`, `20261228_165453_*`. They name 20 groups outside the `default_tuned` run that read SETN's barriers; those barriers are the same rows as before.
+- The driver's logs: `data-raw/logs/study_area_run/20261228_154223_*`, `20261228_161529_*`, `20261228_165453_*`. They name 20 groups outside the `default_tuned` run that read a rebuilt group's barriers (SETN's for 16); those barriers are the same rows as before.
 - The runs were launched with a written `--pretest-note` in place of the pre-run gate: they are not provincial.
 
 ## What moved
@@ -43,7 +43,7 @@ Where the gain lies (`gains.csv`), in km:
 
 Chinook gains nothing on the Morice, which is below its old limit there. Of the km above an old limit, 10.8 are still not drawn, nearly all of them coho on the Bridge that coho cannot reach (`not_drawn.csv`).
 
-**What the added km do not say.** Rearing drawn on a large river is the whole channel line. The chinook records there come from river margins ([`research/habitat_thresholds.md`](../../../research/habitat_thresholds.md)), and the coho and steelhead records there have not been studied yet.
+**What the added km do not say.** Rearing drawn on a large river is the whole channel line. The chinook records there come from river margins (the knowledge repository's `research/chinook_stream_size.md`), and the coho and steelhead records there have not been studied yet.
 
 ## The export and the grades
 

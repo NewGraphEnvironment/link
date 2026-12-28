@@ -1,9 +1,9 @@
 # link (development version)
 
 - **`default_tuned` draws chinook, coho and steelhead rearing on large rivers** ([#690](https://github.com/NewGraphEnvironment/link/issues/690)). Its rearing rules stopped at a mean annual discharge of 100, 40 and 60 m³/s, limits taken over from `default` that no fish record set and the knowledge repository's published rules do not carry. They are open now, in `default_tuned` and in `default_tuned_parent` and `default_tuned_xing`, which inherit them.
-  - On MORR, BULK, PINE and SETN rearing rises by 255 km for chinook, 364 km for coho and 362 km for steelhead: on the Bulkley River for all three, the lower Morice River for coho and steelhead, and the Fraser and Bridge rivers in the Seton group for all three. None is lost, and no segment, access code, barrier, spawning or other species moves.
+  - On MORR, BULK, PINE and SETN rearing rises by 255 km for chinook, 364 km for coho and 362 km for steelhead: on the Bulkley River for all three, the lower Morice River for coho and steelhead, and the Fraser and Bridge rivers in the Seton group for all three. None is lost, and no segment, access code, barrier, spawning or other species moves; one steelhead mapping code follows its rearing.
   - The four groups are rebuilt and published: the habitat export and the review set with its map tiles. The knowledge repository's grades, made again, are the same.
-  - The review set and its map tiles say beside their other limits that rearing drawn on a large river is the whole channel line.
+  - The map tiles' `keys.json` says, beside its other limits, that rearing drawn on a large river is the whole channel line.
   - `config_hash` moves for the three bundles. No output token, and no other bundle, moves.
   - Evidence: `data-raw/logs/rearing_limits_690/`.
 

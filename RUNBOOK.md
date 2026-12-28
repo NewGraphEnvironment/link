@@ -2078,7 +2078,7 @@ and `data-raw/habitat_review_tiles_publish.R` builds and publishes them at
   `grade_class`.
 - **`keys.json` holds what a map says beside the lines,** for every key, the ones
   with no lines (westslope cutthroat) included: status, what is drawn, the
-  difference, and the three limits that go beside the grades. tippecanoe carries
+  difference, and the four limits that go beside the grades. tippecanoe carries
   no metadata of ours.
 - **Make them again whenever the review set is replaced:**
   `Rscript data-raw/habitat_review_tiles_publish.R --dir=<dir>`, then the same
