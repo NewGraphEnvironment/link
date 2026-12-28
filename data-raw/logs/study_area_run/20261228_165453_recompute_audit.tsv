@@ -1,0 +1,3 @@
+wsg	dep	dep_host	clock	recompute_start	dep_landed	verdict
+BULK	MORR	dispatcher	database	2026-12-28T17:13:16Z	2026-12-28T17:05:02Z	ok
+MORR	BULK	dispatcher	database	2026-12-28T17:13:16Z	2026-12-28T17:13:14Z	ok
