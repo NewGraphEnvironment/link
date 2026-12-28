@@ -2,7 +2,7 @@
 
 **Verified:** 2026-12-28 · **Issues:** #694 (from #332) · **Produced by:** `run.sh`, `proof.R`, `altered.R`, `screens.R` and `page.html` (this directory), over `lnk_review_tiles_build()` and `data-raw/habitat_review_tiles_publish.R`
 
-One PMTiles file a map draws the habitat review set from: a line per segment, with access per species, and per species and stage whether `default_tuned_parent` and `default` draw it. Six of the twelve species and stages (rearing of bull trout, chinook, coho, grayling and steelhead, and bull trout spawning) also have columns for the grade and for why a segment has none. What each rule is stands in a small file beside it. Published privately at `s3://fresh-bc/habitat/review_tiles/` as `review.pmtiles`, `keys.json` and `receipt.json`. Contract: `inst/extdata/review_tiles_v1.yaml`. Mechanics: RUNBOOK §6d, "The review tiles".
+One PMTiles file a map draws the habitat review set from: a line per segment, with access per species, and per species and stage whether `default_tuned_parent` and `default` draw it. Where the review set has a grade, or a reason for having none, the tiles have it too. What each rule is stands in a small file beside it. Published privately at `s3://fresh-bc/habitat/review_tiles/` as `review.pmtiles`, `keys.json` and `receipt.json`. Contract: `inst/extdata/review_tiles_v1.yaml`. Mechanics: RUNBOOK §6d, "The review tiles".
 
 ## Measurement
 
@@ -24,7 +24,7 @@ The two distances are over 1,000 sampled segments. A tile unit at zoom 14 is 0.6
 
 ### Why one layer with a column per species and stage
 
-Three layouts were tried on the published set while planning, with shorter column names than the contract's:
+Three layouts were tried on the published set while planning, with a length column and unrounded grades, which the contract does not have:
 
 | layout | features | file | result |
 |---|---:|---:|---|
@@ -32,7 +32,7 @@ Three layouts were tried on the published set while planning, with shorter colum
 | 12 layers in one file | 1,711,228 | none | tiles pass 500 KB from zoom 7, and tippecanoe stops |
 | a file per species and stage (chinook rearing) | 152,412 | 45.7 MB | complete; largest tile 160 KB |
 
-A view of 1440 by 900 pixels near Houston at zoom 9 fetches 468 KB from the first and 351 KB from the third, which would need twelve files. The published file is the first layout.
+A view of 1440 by 900 pixels near Houston at zoom 9 fetches 468 KB from the first and 351 KB from the third, which would need twelve files. The published file is the first layout. With the contract's own columns the 12 layers do build, to 160 MB, but a map fetches every layer of a tile and tiles at zooms 8 to 10 leave out more short lines (measured in `/code-check` round 5).
 
 ## How it was checked
 

@@ -2055,9 +2055,8 @@ and `data-raw/habitat_review_tiles_publish.R` builds and publishes them at
 
 - **One layer, `habitat_review`, with one feature per segment** and a column per
   species and stage (`bt_rear_habitat_tuned`, `bt_rear_grade_class`), access once
-  per species (`bt_access`). A layer per species and stage in one file fails:
-  tippecanoe stops at zoom 9 on its 500 KB tile limit, and a map would fetch
-  every layer of a tile anyway.
+  per species (`bt_access`). A layer per species and stage would make the
+  file 2.4 times the size, and a map would fetch every layer of a tile anyway.
 - **What is blank in the set is absent in the tiles, never 0.** `grade` is
   rounded to 4 decimals, so a 0 is a grade under 0.00005; colour by
   `grade_class`.

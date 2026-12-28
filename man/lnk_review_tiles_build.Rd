@@ -27,9 +27,9 @@ and stage.
 \description{
 Writes one PMTiles file a review map can draw from: each segment of a
 habitat review set (\code{\link[=lnk_review_build]{lnk_review_build()}}) once, with a column per species
-and stage for the habitat each config draws, the segment's grade and its
-class or why it has none, and the species' access. What each species' rule
-is, its status and how much of it is drawn go in \code{keys.json} beside the
+and stage for the habitat each config draws, the species' access and, where
+the set has them, the segment's grade and its class or why it has none. What
+each species' rule is, its status and how much of it is drawn go in \code{keys.json} beside the
 tiles, with the limits a map says beside the grades. The layer, the columns
 and the zoom a segment can first appear at are the contract
 \code{inst/extdata/review_tiles_v1.yaml}.

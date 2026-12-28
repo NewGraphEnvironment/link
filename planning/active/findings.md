@@ -22,7 +22,7 @@ Compressed KB a 1440 x 900 view fetches, wide file against chinook rearing's own
 - Only 38,463 of the 199,189 segments are drawn by either config for any key.
 - Reading the set, reprojecting 4,452,149 vertices and writing the wide features took about 12 s. sf and the database give the same coordinates: at most 8.5e-14 degrees apart on 400 points.
 - duckdb's R package does not carry the `json` extension: `json_object()` stops with an autoload error until it is installed from the network.
-- The trial's columns had short names and `length_metre`; the contract's differ, so the final size will too.
+- The trial's columns had short names, `length_metre` and unrounded grades; the contract's differ, so the final size does too, and with the contract's columns the 12 layers do build, to 160 MB (round 5).
 - The bucket's CORS rule allows GET and HEAD from any origin and exposes `ETag`. Its 30-day rule for replaced copies is by prefix.
 
 ## Read in the code
