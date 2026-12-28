@@ -50,13 +50,13 @@ fill_table <- function(extra = NULL) {
   )
 }
 
-run_fill <- function(tbl, md5 = "none") {
+run_fill <- function(tbl, md5 = "none", base = fill_base()) {
   tf <- tempfile(fileext = ".csv")
   utils::write.csv(tbl, tf, row.names = FALSE)
   out <- tempfile(fileext = ".csv")
   res <- suppressWarnings(system2(
     file.path(R.home("bin"), "Rscript"),
-    c(shQuote(fill_script()), paste0("--table=", tf), paste0("--base=", fill_base()),
+    c(shQuote(fill_script()), paste0("--table=", tf), paste0("--base=", base),
       paste0("--out=", out), paste0("--md5=", md5)),
     stdout = TRUE, stderr = TRUE))
   list(status = attr(res, "status") %||% 0L, text = paste(res, collapse = "\n"),
@@ -113,9 +113,14 @@ test_that("rows that are not fitted leave default's value", {
   expect_equal(cell(r$out, "WCT", "rear_mad_min"), cell(base, "WCT", "rear_mad_min"))
   expect_equal(cell(r$out, "WCT", "rear_gradient_max"), cell(base, "WCT", "rear_gradient_max"))
   as_chr <- function(x) vapply(x, as.character, character(nrow(x)))
+  # CO's rearing maximum is opened, not filled (link#690).
   keep <- c("CO", "RB", "SK", "PK")
-  expect_identical(as_chr(r$out[r$out$species_code %in% keep, ]),
-                   as_chr(base[base$species_code %in% keep, ]))
+  cols <- setdiff(names(base), "rear_mad_max")
+  expect_identical(as_chr(r$out[r$out$species_code %in% keep, cols]),
+                   as_chr(base[base$species_code %in% keep, cols]))
+  for (sp in setdiff(keep, "CO")) {
+    expect_identical(cell(r$out, sp, "rear_mad_max"), cell(base, sp, "rear_mad_max"), info = sp)
+  }
 })
 
 test_that("a kept cell keeps default's value, and a stale keep refuses", {
@@ -128,6 +133,41 @@ test_that("a kept cell keeps default's value, and a stale keep refuses", {
   r2 <- run_fill(tbl)
   expect_false(identical(r2$status, 0L))
   expect_match(r2$text, "keep_cells names cells no fitted row fills")
+})
+
+test_that("the rearing maxima no fish record set are opened, and no other (#690)", {
+  base <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
+  r <- run_fill(fill_table())
+  expect_identical(r$status, 0L, info = r$text)
+  for (sp in c("CH", "CO", "ST")) {
+    expect_lt(cell(base, sp, "rear_mad_max"), 9999)
+    expect_equal(cell(r$out, sp, "rear_mad_max"), 9999, info = sp)
+    expect_match(r$text, paste0(sp, ":rear_mad_max opened"), fixed = TRUE)
+  }
+  expect_equal(cell(r$out, "WCT", "rear_mad_max"), 40)
+  expect_equal(cell(r$out, "WCT", "spawn_mad_max"), 59.15)
+})
+
+test_that("an open_cells entry that no longer fits refuses", {
+  # default's own limit already open: nothing is left to open.
+  base <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
+  for (v in c(9999, NA)) {
+    b <- base
+    b$rear_mad_max[b$species_code == "CO"] <- v
+    f <- tempfile(fileext = ".csv")
+    utils::write.csv(b, f, row.names = FALSE, na = "NA", quote = TRUE)
+    r <- run_fill(fill_table(), base = f)
+    expect_false(identical(r$status, 0L), info = v)
+    expect_match(r$text, "open_cells names cells already open in", fixed = TRUE)
+    expect_match(r$text, "CO:rear_mad_max", fixed = TRUE)
+    expect_null(r$out)
+  }
+  # A published maximum: the fitted value and the open one cannot both stand.
+  r2 <- run_fill(fill_table(fill_row("CH", "rear", "fitted", "size", "rear_mad_max",
+                                     value = "250")))
+  expect_false(identical(r2$status, 0L))
+  expect_match(r2$text, "open_cells names cells a fitted row fills: CH:rear_mad_max", fixed = TRUE)
+  expect_null(r2$out)
 })
 
 test_that("an unknown link_parameter, config or status refuses", {
@@ -149,7 +189,7 @@ test_that("a table whose md5 is not the pinned one refuses", {
   expect_match(r$text, "is not the pinned")
 })
 
-test_that("only the filled cells differ from default's file", {
+test_that("only the filled and opened cells differ from default's file", {
   base <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
   r <- run_fill(fill_table())
   expect_identical(r$status, 0L, info = r$text)
@@ -168,5 +208,6 @@ test_that("only the filled cells differ from default's file", {
   expect_setequal(changed, c(
     "BT:spawn_river_measure", "BT:spawn_river_discharge_min", "BT:spawn_river_distance_max",
     "CH:rear_mad_min", "CH:rear_gradient_max", "CH:rear_river_measure",
-    "CH:rear_river_channel_width_min"))
+    "CH:rear_river_channel_width_min",
+    "CH:rear_mad_max", "CO:rear_mad_max", "ST:rear_mad_max"))
 })

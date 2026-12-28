@@ -7,6 +7,14 @@
 - Scaffolded PWF baseline from issue #690 with the drafted phases
 - Next: parked 2026-12-28; paste the block under ### Resume into a fresh session
 
+### Resumed 2026-12-28 (15:01 UTC)
+
+- No file the plan names moved on main since the park; merged origin/main (`e6c06c12`). The issue holds no plan-gate answers and the plan lists no open decision.
+- Phase 1 built: `open_cells` in the fill script, three cells moved, `rules.yaml`'s body identical, three bundles' `config_hash` moved and no token (`config_hashes.tsv`). Suite: 110 files, 0 failures.
+- `run.sh before` ran (40 s): both schemas' four groups copied to `zz690_before`.
+- `proof.R` dry-run on a synthetic new build (since dropped): 15 of 15 checks pass, and each of the three altered copies fails its own check and no other.
+- The library the plan's builds need did not exist any more, so fresh 0.62.0 was installed from its tag into a new one.
+
 ### Resume
 
 ```

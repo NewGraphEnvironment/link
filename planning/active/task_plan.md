@@ -23,13 +23,13 @@ Every R command runs with `R_LIBS` naming a library that holds link's pinned fre
 
 Changed by the review: an existing test that breaks is named, and how to build the rules without rewriting them.
 
-- [ ] Tests first. `test-thresholds_knowledge_fill.R`: the three cells read 9999, WCT's stays 40, the changed-cell list gains the three, an `open_cells` entry whose base is already open refuses as stale, and one a fitted row also fills refuses. `run_fill()` gains a base argument for the stale case, and "rows that are not fitted leave default's value", which compares CO's whole row with `default`'s, leaves out that one cell. `test-lnk_config.R`: the expected differences from `default` gain `CH,rear_mad_max,100,9999`, `CO,rear_mad_max,40,9999` and `ST,rear_mad_max,60,9999`; `default_tuned_parent` and `default_tuned_xing` read the same table; `default` and `default_mad` keep 100, 40 and 60
-- [ ] `open_cells` in `data-raw/thresholds_knowledge_fill.R`, then run it. Only the three cells of `default_tuned/parameters_habitat_thresholds.csv` change
-- [ ] Build the rules to a temporary file with `lnk_rules_build()` and compare: `rules.yaml`'s body must not move, so it is not rewritten. Do not run `data-raw/build_rules.R`, which rewrites four rules files in place
-- [ ] `default_tuned/config.yaml`: the description, the provenance source, `synced`, and both checksums by hand
-- [ ] `default_tuned/README.md`: its "MAD maxima" sentence, and what opens them; the comment above the `test-lnk_config.R` list, which says only fitted cells differ
-- [ ] No output token moves (`test-lnk_vocabulary.R` holds that); `config_hash` moves for `default_tuned`, `default_tuned_parent` and `default_tuned_xing` only. Record the hashes of every bundle before and after
-- [ ] `data-raw/logs/rearing_limits_690/`: `run.sh`, `proof.R`, `publish.sh`, `check_export.R`, adapted from `data-raw/logs/tuned_parent_540/` (Phases 2 and 3 say how). All of those name `zz540_minimal`, which is gone: read `zz690_kept`
+- [x] Tests first. `test-thresholds_knowledge_fill.R`: the three cells read 9999, WCT's stays 40, the changed-cell list gains the three, an `open_cells` entry whose base is already open refuses as stale, and one a fitted row also fills refuses. `run_fill()` gains a base argument for the stale case, and "rows that are not fitted leave default's value", which compares CO's whole row with `default`'s, leaves out that one cell. `test-lnk_config.R`: the expected differences from `default` gain `CH,rear_mad_max,100,9999`, `CO,rear_mad_max,40,9999` and `ST,rear_mad_max,60,9999`; `default_tuned_parent` and `default_tuned_xing` read the same table; `default` and `default_mad` keep 100, 40 and 60
+- [x] `open_cells` in `data-raw/thresholds_knowledge_fill.R`, then run it. Only the three cells of `default_tuned/parameters_habitat_thresholds.csv` change
+- [x] Build the rules to a temporary file with `lnk_rules_build()` and compare: `rules.yaml`'s body must not move, so it is not rewritten. Do not run `data-raw/build_rules.R`, which rewrites four rules files in place
+- [x] `default_tuned/config.yaml`: the description, the provenance source, `synced`, and both checksums by hand
+- [x] `default_tuned/README.md`: its "MAD maxima" sentence, and what opens them; the comment above the `test-lnk_config.R` list, which says only fitted cells differ
+- [x] No output token moves (`test-lnk_vocabulary.R` holds that); `config_hash` moves for `default_tuned`, `default_tuned_parent` and `default_tuned_xing` only. Record the hashes of every bundle before and after
+- [x] `data-raw/logs/rearing_limits_690/`: `run.sh`, `proof.R`, `publish.sh`, `check_export.R`, adapted from `data-raw/logs/tuned_parent_540/` (Phases 2 and 3 say how). All of those name `zz540_minimal`, which is gone: read `zz690_kept`
 - [ ] `devtools::test()` file by file in parallel, lintr on the changed files, then `/code-check branch`. This comes before any build, because every build, grade and receipt records the commit it was made from
 
 ## Phase 2: Rebuild the four groups, and measure
@@ -37,7 +37,7 @@ Changed by the review: an existing test that breaks is named, and how to build t
 Changed by the review: `init` comes first, `keep` checks another schema, the comparison is by position, and each proof has a folder of its own.
 
 - [ ] Before anything: `fresh_default_tuned` and `fresh_default_tuned_parent` still exist with their 2026-12-25 and 2026-12-26 builds; wet's table comment still reads built 2026-10-24; free disk is at least 100 GB; no other session is building these groups; the input check passes. If the input check refuses on age alone, run with `--preflight-note` naming this comparison, never a reload
-- [ ] `run.sh before`: copy the four groups' `streams`, `streams_access`, every `streams_habitat_<sp>`, `streams_mapping_code`, `barriers`, `barrier_overrides` and `log` from both schemas into `zz690_before`, and `streams_parent` from `fresh_default_tuned`, the only one that has it. Check the counts
+- [x] `run.sh before`: copy the four groups' `streams`, `streams_access`, every `streams_habitat_<sp>`, `streams_mapping_code`, `barriers`, `barrier_overrides` and `log` from both schemas into `zz690_before`, and `streams_parent` from `fresh_default_tuned`, the only one that has it. Check the counts
 - [ ] `run.sh init minimal tuned keep parents parent`, from a clean detached worktree at the Phase 1 commit, detached from the session, one run at a time (two builds of a group share a working schema):
   - `init`: as #540's. `fresh_default_minimal_mad` does not exist, and the driver records `--pretest-note` in a run's schema before it creates one, so without this the first run stops
   - `minimal`: `default_minimal_mad`, the four, exact list, with the written reason for its downstream check (about 36 min)
