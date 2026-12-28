@@ -1,5 +1,29 @@
 # Changelog
 
+## link 0.119.0
+
+- **[`lnk_review_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_review_tiles_build.md)
+  makes map tiles of the habitat review set**
+  ([\#694](https://github.com/NewGraphEnvironment/link/issues/694),
+  [\#698](https://github.com/NewGraphEnvironment/link/pull/698)). One
+  PMTiles file, a line per segment, with each species and stage’s
+  habitat under `default_tuned_parent` and under `default`, access, and
+  the grade or why there is none. `keys.json` beside it says what each
+  rule is and the limits a map shows with the grades. It needs no
+  database.
+  - Built for MORR, BULK, PINE and SETN (199,189 segments, zooms 5 to
+    14, 65.8 MB) and published privately with a receipt. Columns:
+    `inst/extdata/review_tiles_v1.yaml`. Look a segment up at zoom 14: a
+    line too short to draw at a lower zoom is left out of it.
+  - The tiles do not follow the review set. After a new one,
+    `data-raw/habitat_review_tiles_publish.R` builds and publishes them
+    again, and it refuses tiles made from another review set than the
+    published one.
+  - [`lnk_review_build()`](https://newgraphenvironment.github.io/link/reference/lnk_review_build.md)
+    and its publish refuse to replace another output’s `receipt.json`.
+    No model output, token or `config_hash` moves.
+  - Mechanics: RUNBOOK §6d. Evidence: `data-raw/logs/review_tiles_694/`.
+
 ## link 0.118.0
 
 - **[`lnk_review_build()`](https://newgraphenvironment.github.io/link/reference/lnk_review_build.md)
