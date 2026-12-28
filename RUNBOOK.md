@@ -1648,6 +1648,20 @@ What follows from it:
   with `--buckets-exact`. A group with no parent rows cannot be modelled
   under a parent bundle, so in a closure run each downstream group fails
   in turn, the few still build, and the run ends INCOMPLETE.
+- **A changed habitat threshold rebuilds only the few, not the groups
+  below them** (link#690). No cell of
+  `parameters_habitat_thresholds.csv` reaches a barrier or an access
+  code, so the barrier rows the others hold in both schemas still stand.
+  Their habitat in `fresh_default_tuned` stays at the old thresholds
+  until they are rebuilt too: read none of it as current. For
+  `default_tuned_parent`, in order, at one commit and all
+  `--buckets-exact`: `default_minimal_mad` (again, because the pair is
+  refused when its two commits differ on the modelling path, which a
+  bundle’s files are on), `default_tuned` into the schema that holds the
+  groups below, `streams_parent`, then `default_tuned_parent` into its
+  seeded schema. `data-raw/logs/rearing_limits_690/run.sh` is that
+  chain, and `proof.R` beside it shows that nothing but the threshold’s
+  own habitat moved.
 
 On BULK, SETN, MORK and COTR a `default_parent` build holds `default`’s
 segments and access exactly, and every habitat difference sits on a
@@ -1657,7 +1671,8 @@ does on the minimal network itself; spawning moves within 0.33 %
 (`data-raw/logs/grad_parent_463/README.md`). A `default_tuned_parent`
 build passes the same checks against `default_tuned` on MORR, BULK, PINE
 and SETN: over the four groups rearing rises by up to 2.7 % (CO)
-(`data-raw/logs/tuned_parent_540/README.md`).
+(`data-raw/logs/tuned_parent_540/README.md`; 2.5 % since both were
+rebuilt with the CH, CO and ST rearing maxima open, \#690).
 
 Only gradient is carried. Discharge needs no column: neither network
 crosses an FWA segment boundary, and discharge is per FWA segment, so a
@@ -2426,6 +2441,13 @@ EPSG:3005), `keys.parquet` (the grades’ key table, byte for byte) and
   with `LNK_PUBLISH=1`. About 10 s once the inputs are cached. The
   receipt goes up last, all three are read back by sha256, and an
   unsigned request for each must answer 403.
+- **After a new build of `default_tuned_parent`**, in order (link#690):
+  export it, have the knowledge repository grade it, build this set,
+  then its tiles. The grading script refuses a schema whose logs hold
+  two runs, which a rebuilt schema’s do; give it the schema of views
+  `data-raw/logs/rearing_limits_690/grade_views.sql` makes of the new
+  run instead of deleting log rows. Between the export and the grades
+  this set cannot be built.
 - **It refuses, naming each cause, and a count where rows are at
   fault,** grades made from another `run_uid`, `config_hash` or groups
   than the export’s config; a key whose groups are not the ones the
@@ -2469,7 +2491,7 @@ build: `review.pmtiles`, `keys.json` and `receipt.json`. Contract:
   `grade_class`.
 - **`keys.json` holds what a map says beside the lines,** for every key,
   the ones with no lines (westslope cutthroat) included: status, what is
-  drawn, the difference, and the three limits that go beside the grades.
+  drawn, the difference, and the four limits that go beside the grades.
   tippecanoe carries no metadata of ours.
 - **Make them again whenever the review set is replaced:**
   `Rscript data-raw/habitat_review_tiles_publish.R --dir=<dir>`, then
@@ -2862,7 +2884,10 @@ too.
   columns). csv-sync ignores it (`source` is fresh, not bcfishpass).
   Never tune here: `default_tuned`’s values come from knowledge’s
   published table through `data-raw/thresholds_knowledge_fill.R` since
-  \#480, and its tests pin them.
+  \#480, and its tests pin them. That script also opens the maxima the
+  owner chose to open (`open_cells`: CH, CO and ST `rear_mad_max`,
+  \#690), which no fish record set and the published table does not
+  carry.
 - **A bundle that declares none falls back to fresh’s copy**, with a
   message, and its `config_hash` then covers that file as
   `fresh:parameters_habitat_thresholds.csv`.
