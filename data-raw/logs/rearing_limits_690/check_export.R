@@ -3,7 +3,13 @@
 # database holds, and nothing the live root held for any other config changed.
 #
 #   R_LIBS=<lib> Rscript check_export.R --root=<export root> --seeded=<live manifest>
-#     --deps=<the live dependency map's file> --out=<dir>
+#     --deps=<the live dependency map's file> --proof=<dir> --out=<dir>
+#
+# --proof holds proof.R's folder for each of the two bundles. Both must have
+# passed, unaltered, and the run the exported parts were built by must be the
+# one default_tuned_parent's proof read: the tokens and the database cannot tell
+# the new build from the one it replaces. The verdict names the manifest it is
+# of, which publish.sh compares before it uploads.
 #
 # A part is compared without its version_id: an export clears it on every part
 # and on the dependency map, and PUBLISH writes the new one. A species is compared in the groups the
@@ -19,9 +25,9 @@
 # export_verdict.txt; exit 1 on any difference.
 suppressPackageStartupMessages(pkgload::load_all(quiet = TRUE))
 opt <- function(n) sub(paste0("^--", n, "="), "", grep(paste0("^--", n, "="), commandArgs(TRUE), value = TRUE))
-root <- opt("root"); seeded <- opt("seeded"); out <- opt("out"); deps <- opt("deps")
+root <- opt("root"); seeded <- opt("seeded"); out <- opt("out"); deps <- opt("deps"); proof <- opt("proof")
 stopifnot(length(root) == 1L, length(seeded) == 1L, length(out) == 1L,
-          length(deps) == 1L, file.exists(deps))
+          length(deps) == 1L, file.exists(deps), length(proof) == 1L)
 C <- "default_tuned_parent"
 S <- "fresh_default_tuned_parent"
 wsgs <- c("BULK", "MORR", "PINE", "SETN")
@@ -64,6 +70,14 @@ for (what in c("tiles", "tiles_diff", "rollup")) {
 cfg <- Filter(function(e) identical(e$config, C), new$configs)
 bad(length(cfg) != 1L, "the manifest does not list the config once")
 bad(!setequal(unlist(cfg[[1]]$wsgs), wsgs), "the config's groups are not the four")
+proved <- lapply(c("default_tuned", C), function(b) {
+  f <- file.path(proof, b, "verdict.csv")
+  if (!file.exists(f)) return(NA_character_)
+  v <- utils::read.csv(f, colClasses = "character")
+  if (nrow(v) == 1L && v$bundle == b && v$altered == "none" && v$verdict == "pass") v$new_run else NA_character_
+})
+bad(anyNA(proved), "proof.R has not passed for both bundles")
+bad(!identical(unlist(cfg[[1]]$run_uids), proved[[2]]), "the exported run is not the one proof.R passed")
 bad(!identical(unlist(cfg[[1]]$tokens[c("cut", "acc", "grad", "flow")], use.names = FALSE),
                unname(lnk_vocabulary_resolve(lnk_config(C))[c("cut", "acc", "grad", "flow")])),
     "the config's tokens are not the bundle's")
@@ -151,5 +165,5 @@ if (length(fail)) {
   writeLines(c("fail", fail), verdict)
   stop(paste(fail, collapse = "; "), call. = FALSE)
 }
-writeLines("pass", verdict)
+writeLines(paste("pass", unname(tools::md5sum(file.path(root, "manifest.json")))), verdict)
 message("check_export: pass")

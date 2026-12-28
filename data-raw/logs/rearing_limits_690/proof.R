@@ -22,7 +22,8 @@
 #   access     any streams_access value differing
 #   barriers   a barriers or barrier_overrides row differing
 #   habitat    a flag differing for another species, in PINE, or other than rearing
-#   lost       rearing lost anywhere (losses.csv names the segments)
+#   lost       rearing lost anywhere (losses.csv names the segments, and the gain
+#              nearest each)
 #   gained     a gain that is neither on a segment above its old limit nor in a
 #              cluster of gained segments, with straight-line links of at most
 #              10 km, that holds one
@@ -263,7 +264,9 @@ for (sp in OPENED) {
            max(CASE WHEN g.above THEN 0 ELSE (SELECT ST_Distance(g.geom, a.geom) FROM g a WHERE a.above AND a.wsg = g.wsg
                                                ORDER BY a.geom <-> g.geom LIMIT 1) END) AS m_to_one_above
       FROM g JOIN c USING (wsg, cid) GROUP BY 1, 2, 3, 4 ORDER BY 1, 3, 6 DESC", sp)
-  losses[[sp]] <- q("SELECT s.wsg, '%1$s' AS species, s.blue_line_key, s.dm, s.um, s.gnis_name, s.len, s.gradient, s.mad_m3s
+  losses[[sp]] <- q("SELECT s.wsg, '%1$s' AS species, s.blue_line_key, s.dm, s.um, s.gnis_name, s.len, s.gradient, s.mad_m3s,
+                            (SELECT g.gnis_name FROM g WHERE g.wsg = s.wsg ORDER BY g.geom <-> s.geom LIMIT 1) AS nearest_gain,
+                            (SELECT min(ST_Distance(g.geom, s.geom)) FROM g WHERE g.wsg = s.wsg) AS m_to_gain
                        FROM s JOIN h_%1$s h USING (wsg, id_o) WHERE h.o_rearing AND NOT h.n_rearing ORDER BY 1, 3, 4", sp)
   left[[sp]] <- q("SELECT s.wsg, '%1$s' AS species, coalesce(s.gnis_name, '(unnamed)') AS river, s.edge_type,
                           CASE WHEN a.access_%1$s < 1 THEN 'not accessible' WHEN s.gradient > %3$s THEN 'too steep'

@@ -2,7 +2,7 @@
 # publish.sh — #690: replace default_tuned_parent in the live habitat export.
 #
 # Usage: LNK690_REPO=<clean build worktree> LNK690_ROOT=<dir outside any checkout> \
-#   LNK690_OUT=<dir> R_LIBS=<lib with the pinned fresh> <bash 5.1+> publish.sh <seed|build|check|publish|readback>
+#   LNK690_OUT=<dir> LNK690_PROOF=<proof.R's two folders> R_LIBS=<lib with the pinned fresh> <bash 5.1+> publish.sh <seed|build|check|publish|readback>
 #   seed      copy the live root (every config it holds) to LNK690_ROOT
 #   build     export the four groups into it, then check_export.R
 #   check     check_export.R alone, on a root already built
@@ -11,7 +11,7 @@
 #   readback  the published manifest and parts against the local root
 # PUBLISH puts every segment part again, default's included, with the same bytes.
 set -euo pipefail
-: "${LNK690_REPO:?}" "${LNK690_ROOT:?}" "${LNK690_OUT:?}" "${R_LIBS:?}"
+: "${LNK690_REPO:?}" "${LNK690_ROOT:?}" "${LNK690_OUT:?}" "${LNK690_PROOF:?}" "${R_LIBS:?}"
 export R_LIBS
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 T=s3://fresh-bc/habitat/fwa/v1
@@ -38,9 +38,10 @@ case "${1:-}" in
     K=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["dependencies"]["key"])' "$LNK690_OUT/seeded.json")
     aws s3 cp --only-show-errors "$T/$K" "$LNK690_OUT/live_dependencies.parquet"
     Rscript "$HERE/check_export.R" --root="$LNK690_ROOT" --seeded="$LNK690_OUT/seeded.json" \
-      --deps="$LNK690_OUT/live_dependencies.parquet" --out="$LNK690_OUT" ;;
+      --deps="$LNK690_OUT/live_dependencies.parquet" --proof="$LNK690_PROOF" --out="$LNK690_OUT" ;;
   publish)
-    grep -q '^pass$' "$LNK690_OUT/export_verdict.txt" || { echo "REFUSE: check_export.R has not passed" >&2; exit 1; }
+    [ "$(cat "$LNK690_OUT/export_verdict.txt")" = "pass $(md5 -q "$LNK690_ROOT/manifest.json")" ] ||
+      { echo "REFUSE: check_export.R has not passed on this root" >&2; exit 1; }
     [ "$(live_md5)" = "$(md5 -q "$LNK690_OUT/seeded.json")" ] || { echo "REFUSE: the live manifest is not the seeded one; seed and build again" >&2; exit 1; }
     LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R --root="$LNK690_ROOT" --target="$T" ;;
   readback)
