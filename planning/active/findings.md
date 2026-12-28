@@ -97,3 +97,10 @@ Its plan puts the limits the map shows in `inst/extdata/review_tiles_v1.yaml`, c
 ## #697, filed after this plan was drafted
 
 It proposes 0.15 for `default`'s bull trout rearing gradient. `default_tuned` keeps the published rule's 0.1049 there, so these builds do not change. If it merges first: the expected-differences list in `test-lnk_config.R` gains a bull trout row, `default_tuned`'s table is filled again from the new base, and a newer export of `default` would move `habitat_default` for bull trout, which Phase 5 would then have to expect.
+
+## For the evidence README (2026-12-28)
+
+- `proof.R` takes about 60 to 75 s a bundle (62 s alone; it was 111 s with four at once before each side of a comparison was read once); `run.sh before` 40 s; `review_set_proof.R` 16 s.
+- The plan says a lost segment is printed with its cluster. `proof.R` writes each lost segment to `losses.csv` with its nearest gained segment and the distance to it instead.
+- An `ANALYZE` with no table named walks the whole database, over 6 minutes here: a scratch script names its tables.
+- The grading script and its check are unchanged between the knowledge checkout used last time and its main, and both read a schema of views.
