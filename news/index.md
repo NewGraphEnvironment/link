@@ -1,10 +1,11 @@
 # Changelog
 
-## link (development version)
+## link 0.120.0
 
 - **`default_tuned` draws chinook, coho and steelhead rearing on large
   rivers**
-  ([\#690](https://github.com/NewGraphEnvironment/link/issues/690)). Its
+  ([\#690](https://github.com/NewGraphEnvironment/link/issues/690),
+  [\#699](https://github.com/NewGraphEnvironment/link/pull/699)). Its
   rearing rules stopped at a mean annual discharge of 100, 40 and 60
   m³/s, limits taken over from `default` that no fish record set and the
   knowledge repository’s published rules do not carry. They are open
