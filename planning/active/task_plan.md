@@ -77,17 +77,17 @@ Changed by the review: the set's proof needs one check moved, and the last set i
 
 - [x] Wait for #694's merge. If it has not merged when Phase 4 ends, push, write in `progress.md` that this phase waits on it, and stop there
 - [x] Merge main in. Add the sentence the owner asked for beside the limits the map shows, in `inst/extdata/review_tiles_v1.yaml`, and beside the limits in `review_segment_v1.yaml`'s header: rearing drawn on a large river is the whole channel line, the chinook records there are from river margins, and coho and steelhead have not been looked at there. Before writing the last clause, read whether the knowledge repository has since published its count of catches on large rivers; if it has, say what it found instead. `test-lnk_review_tiles.R` counts three limits in two places; both become four
-- [ ] `/code-check` that change and commit it, so the tree is clean, then build the review set into a directory outside the checkout and prove it with a copy of `data-raw/logs/review_segment_332/proof.R` in this issue's evidence folder, writing to a subfolder. One check there wants the km of #540's table and would fail on any new build: point it at Phase 2's km. Its row counts should hold
+- [x] `/code-check` that change and commit it, so the tree is clean, then build the review set into a directory outside the checkout and prove it with a copy of `data-raw/logs/review_segment_332/proof.R` in this issue's evidence folder, writing to a subfolder. One check there wants the km of #540's table and would fail on any new build: point it at Phase 2's km. Its row counts should hold
 - [x] Download the published `segments.parquet` first, because publishing replaces it. Against it: the same 1,711,228 rows and 199,189 segments, `habitat_default` unchanged, `habitat_tuned` changed only for the three keys, by the km of Phase 2
-- [ ] Publish the review set; read back by sha256 and refused unsigned
-- [ ] Build, prove and publish the tiles with #694's own command and proof, and check that their receipt names this review set. That proof was not written when this was planned: read it for numbers of the old build
+- [x] Publish the review set; read back by sha256 and refused unsigned
+- [x] Build, prove and publish the tiles with #694's own command and proof, and check that their receipt names this review set. That proof was not written when this was planned: read it for numbers of the old build
 
 ## Phase 6: Docs
 
-- [ ] `data-raw/logs/rearing_limits_690/README.md`: the question, the answer, the runs, km before and after, the rivers, the limits
-- [ ] `research/habitat_thresholds.md`: the three cells and why they are open. It is over the length the research check allows, so take out as much as goes in. `research/minimal_network.md`: the `default_tuned_parent` km that moved
-- [ ] RUNBOOK §6d and §7 where they describe the bundle or how to rebuild the review set: the four-group rebuild order, and that a threshold change needs no new downstream groups
-- [ ] CLAUDE.md status block
+- [x] `data-raw/logs/rearing_limits_690/README.md`: the question, the answer, the runs, km before and after, the rivers, the limits
+- [x] `research/habitat_thresholds.md`: the three cells and why they are open. It is over the length the research check allows, so take out as much as goes in. `research/minimal_network.md`: the `default_tuned_parent` km that moved
+- [x] RUNBOOK §6d and §7 where they describe the bundle or how to rebuild the review set: the four-group rebuild order, and that a threshold change needs no new downstream groups
+- [x] CLAUDE.md status block
 - [ ] PR body: `Bump: minor`, km before and after, and the rivers the issue did not name
 
 ## Owed at the end (reported, done after merge)
@@ -99,7 +99,7 @@ Changed by the review: the set's proof needs one check moved, and the last set i
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

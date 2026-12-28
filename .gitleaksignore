@@ -1,3 +1,4 @@
 # Harmless findings in files that take no comment, one fingerprint a line (.gitleaks.toml).
 # The sha256 of the review set's keys.parquet, which the rule reads as a key by its name.
 data-raw/logs/review_tiles_694/receipt.json:generic-api-key:5
+data-raw/logs/rearing_limits_690/review_tiles/receipt.json:generic-api-key:5

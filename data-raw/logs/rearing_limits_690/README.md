@@ -43,12 +43,20 @@ Where the gain lies (`gains.csv`), in km:
 
 Chinook gains nothing on the Morice, which is below its old limit there. Of the km above an old limit, 10.8 are still not drawn, nearly all of them coho on the Bridge that coho cannot reach (`not_drawn.csv`).
 
-**What the added km do not say.** Rearing drawn on a large river is the whole channel line. The chinook records there come from river margins (the knowledge repository's `research/chinook_stream_size.md`), and the coho and steelhead records there have not been studied yet.
+**What the added km do not say.** Rearing drawn on a large river is the whole channel line. The chinook records there come from river margins (the knowledge repository's `research/chinook_stream_size.md`), and the coho and steelhead records there have not been studied yet. The Bridge River is this large only by its modelled natural flow: most of its km here lie below Terzaghi Dam, where the flow the fish meet is not the natural one.
 
 ## The export and the grades
 
 - `publish.sh` replaced `default_tuned_parent` in the live export. `check_export.R` passed first (`publish/`): the export holds the builds and recomputes the proof read, by id, its rows equal the database's both ways, and no other config's entry changed. After it, all 3,022 entries of the manifest hold their md5 in the bucket.
 - The grading script refuses a schema whose logs hold two runs, so it read `grade_views.sql`'s views of the new run. All 902,391 grade rows equal the last set's. In the key table chinook, coho and steelhead rearing now read as the published rule drawn whole, and the other eleven keys read as before, but for the run they name.
+
+## The review set and its tiles
+
+Both were made at `5af9efbb`, after the grades, and published in place of the last ones.
+
+- **The review set** (`review_set/`): `review_set_proof.R` passes its 23 checks. The set has the same 1,711,228 rows on 199,189 segments, and only `habitat_tuned` and what the keys say of their rule moved, for chinook, coho and steelhead rearing, by the km above.
+- **The tiles** (`review_tiles/`): the proof of `data-raw/logs/review_tiles_694/` passes its 18 checks against that set, and fails on a copy of the set with three values changed (`altered.log`). Their `keys.json` carries a fourth limit: rearing drawn on a large river is the whole channel line.
+- Each file was read back as sent, and an unsigned request for it is refused.
 
 ## Files
 
