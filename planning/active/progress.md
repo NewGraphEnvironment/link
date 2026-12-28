@@ -101,4 +101,7 @@ mandate; the merge stays with me.
 - `planning/backlog.md` written from `backlog_edits.py`: 7 edits, coverage 21/21, every open move ticks on a copy, `lanes` with no clash, scan clean
 - #502's batch section written from the file and its head edited; #687's two asks edited; the order put on #332 as a comment
 - The research issue filed: #689, placed by the next pass
-- Next: `/code-check branch`, archive, PR
+- `/code-check branch`, five rounds: 2, 1, 2 and 5 findings, then clean over an enumeration of 98 members. Every one but the run count in the research issue's text was in batch 25's passage on #687; round 3's two and two of round 4's five were inside earlier fixes, so after round 4 the passage was cut to checked facts and move 17's plan left to define how the old flow is recovered and the count made
+- #502, #687 and #689 re-written from the file after each fix; the copy-first note put on fresh#420 and knowledge#541 as comments
+- #690 was filed during the review and is left, with #689, for the next pass
+- Next: archive, PR

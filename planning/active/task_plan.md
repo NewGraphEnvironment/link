@@ -59,14 +59,14 @@ No plan gate in this pane: drafted for the coordinator's plan gate, which passes
 - [x] Step 7: no umbrella and no closure. File the research issue from `findings.md`, after a duplicate search. Run the tick check, `lanes` and the model check
 - [x] Also in step 7: the umbrella block with `MOVES="17"` rewrites #502's batch section from the file. `findings.md` lists the `UMBRELLA-LOST` lines read at the plan, none of which has to be carried. Then the two hand edits there, #502's head and #687's body, by the rule `findings.md` gives, and the comment on #332. Run the umbrella block again after any later edit to `planning/backlog.md`
 - [x] Step 8 on this branch, never the default branch
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push
 - [ ] `/planning-archive`, then `/gh-pr-push`, with the push re-read between them over the archived `findings.md` (`FROZEN=`); the PR body carrying `Closes #688` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the tick check and coverage check stand in)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes; the tick check and coverage check stand in)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
