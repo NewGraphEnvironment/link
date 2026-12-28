@@ -1,3 +1,12 @@
+# link 0.118.0
+
+- **`lnk_review_build()` writes what two configs draw, with the knowledge repository's grades, as one GeoParquet** ([#332](https://github.com/NewGraphEnvironment/link/issues/332)). One row per segment, species and stage (rearing or spawning): the segment's line cut from the Freshwater Atlas, its habitat under `default_tuned_parent` and `default`, its grade or why it has none, and what its rule is. It is the source for the map the tuned habitat definitions are reviewed on.
+  - Built for MORR, BULK, PINE and SETN (1,711,228 rows on 199,189 segments, 61 MB) and published privately with the key table and a receipt. Columns: `inst/extdata/review_segment_v1.yaml`.
+  - It stops, naming each cause, where the grades were made from another build than the export holds, where a segment and its grade do not match one to one, or where the two configs are not one network.
+  - `data-raw/habitat_review_publish.R` builds and publishes it. No model output, token or `config_hash` moves.
+  - Mechanics: RUNBOOK §6d. Evidence: `data-raw/logs/review_segment_332/`.
+- **Each action the workflows run is pinned to a commit, and a pre-commit hook scans staged changes for secrets** ([#686](https://github.com/NewGraphEnvironment/link/pull/686)). Install the hook once per clone with `pre-commit install --allow-missing-config`. Neither configuration file is in the built package.
+
 # link 0.117.1
 
 - **An export of a bundle that fills discharge no longer stalls on its query plan** ([#681](https://github.com/NewGraphEnvironment/link/issues/681); backlog move 52, [#683](https://github.com/NewGraphEnvironment/link/issues/683)). `lnk_scenario_export()` reads each group's filled discharge once, into a temp table every species joins, where it was looked up again for each species and on some plans for each segment (over 31 min for one group and species). It now takes 1.3 to 5 s a species and group at the server's own settings, also where the statistics do not hold the group. The exported rows are identical, and a bundle that does not fill (`default`) is read as before. Evidence: `data-raw/logs/export_discharge_681/`.

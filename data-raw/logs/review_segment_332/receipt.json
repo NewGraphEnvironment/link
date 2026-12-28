@@ -1,0 +1,189 @@
+{
+  "context": {
+    "inputs": {},
+    "lockfile_sha256": null,
+    "run": {},
+    "session": null,
+    "time": "2026-12-28T04:48:02Z",
+    "toolchain": {
+      "GDAL": "3.8.5",
+      "PostGIS": "3.5.2",
+      "R": "4.5.2",
+      "duckdb": "1.5.6",
+      "sf": "1.1.2"
+    }
+  },
+  "output": {
+    "name": "review_segment",
+    "receipt_version": "1.0.0",
+    "schema": null,
+    "scope": null
+  },
+  "recipe": {
+    "code": {
+      "link": {
+        "commit": "98640e6fa33d39080ff246156d747a3bd2423310",
+        "dirty": false,
+        "version": "0.117.1"
+      }
+    },
+    "config": {
+      "files": {
+        "inst/extdata/epsg_3005.projjson": "fdb391b9740126d8516096d1d16f73c3d79f17c1e2d5a64b1067f922a871eb0e",
+        "inst/extdata/review_segment_v1.yaml": "9fe37739727b19b9c64e29aee23b24b44cd6e78f74b7bea643fcadb7228f5c05"
+      },
+      "settings": {
+        "default": {
+          "config": "default",
+          "config_hash": [
+            "sha256:b10fcf19c36f98b3d0e1628fa4174d206344ac1173009f4db97a014904cb29ec"
+          ],
+          "discharge_source": [
+            "fwapg"
+          ],
+          "exported_by_link": "0.115.3",
+          "run_uid": [
+            "20261225_090537-5117538f"
+          ],
+          "tokens": [
+            "cut-full-top-5 acc-v10 grad-seg q-fwapg"
+          ]
+        },
+        "groups": [
+          "BULK",
+          "MORR",
+          "PINE",
+          "SETN"
+        ],
+        "keys": [
+          "BT_rear_v1",
+          "BT_spawn_v1",
+          "CH_rear_v1",
+          "CH_spawn_v1",
+          "CO_rear_v1",
+          "CO_spawn_v1",
+          "GR_rear_v1",
+          "GR_spawn_v1",
+          "SK_rear_v1",
+          "SK_spawn_v1",
+          "ST_rear_v1",
+          "ST_spawn_v1"
+        ],
+        "tuned": {
+          "config": "default_tuned_parent",
+          "config_hash": [
+            "sha256:33ecdb293b5960ece6d3ed7bd9e80f1a473cd3b7d5f17d961f216e9c2b1d4f53"
+          ],
+          "discharge_source": [
+            "wet"
+          ],
+          "exported_by_link": "0.116.0",
+          "run_uid": [
+            "20261226_011920-2e8703f0"
+          ],
+          "tokens": [
+            "cut-full-top-5 acc-v11 grad-parent-2 q-wet-fill"
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "fwa_stream_networks_sp": {
+        "none": "the database's Freshwater Atlas has no version; each line is held to its segment's length"
+      },
+      "habitat_default": {
+        "version_id": "03e531a3b3791430f049f6138848f9e7;450d614e9874b74d05d0a082fd2eded3;2b730b0f9f732d53fc59e118828b0bb5;0eed73d553ac4d52853ba9c95a60f6a7;9348d52027f499b48d84142f9a362dd8;6eba3462a9d40fc110691eb4a392e9f7;2ac6b0b21a55b3b95d29ea130aa09821;ca29df720754bb28506751e4c457cca3;f3d655c13402104cc719e63b64b0f962;40c71896bbf76eed082dbe61f9ea6475;e6d476fb593576fd8ad253a7e88db064;e6c996db7bd615e55728f04f44c27fbe"
+      },
+      "habitat_tuned": {
+        "version_id": "b7f48da7ff258933d79a17053f684b90;84c4fa41d23f895f8bdbc9da109c187a;bed9712bff93d845b26518c57a7347be;5fc6561745e38ca3f6775b49e73cfce7;71e403169c946810a775bbb19d83ff2b;1946be040ea67799b5c50e50b72a8fcc;a0f25ffd8335e28f556035c9e6a7fdb5;b02d1014b29e733b770962ba8bebafa5;80c447fee1992e0859a3bdcb2a04cee0;dd14b6b6a74a53940c2fed72ddf9b2f6;410bd95b73eccc3c722c6495e5da2680;a16458d1197d6f48da4a4d1449ad3cb7"
+      },
+      "review_grade": {
+        "recipe_id": "d31d40460e1df466b90d84cb792f460a10fedcdf8016d42dbe3668f6af5ed1fd"
+      }
+    },
+    "recipe_id": "797825c164aaa2aa3120f98511143457948ab3b643350e8f4cb9b1e81e202eec",
+    "seed": null
+  },
+  "result": {
+    "fingerprint": {},
+    "parts": {
+      "keys.parquet": {
+        "bytes": 6334,
+        "sha256": "148afb1427ea735931eb10d56b1f80cef6c651e33af9fa106dc5734e05bd4a1f"
+      },
+      "segments.parquet": {
+        "bytes": 60906880,
+        "sha256": "f8bbed7285cb3ae4f78955646f73de8f010710ad598d701fe35dff5ba3e467fd"
+      }
+    },
+    "summary": {
+      "km_default_BT_rear": 9372.012685014377,
+      "km_default_BT_spawn": 5306.0149589794,
+      "km_default_CH_rear": 4718.297915326642,
+      "km_default_CH_spawn": 2464.6090459473935,
+      "km_default_CO_rear": 5323.24708391112,
+      "km_default_CO_spawn": 3404.6958156148407,
+      "km_default_GR_rear": 1210.4550861210057,
+      "km_default_GR_spawn": 800.7714598485098,
+      "km_default_SK_rear": 859.3436918774056,
+      "km_default_SK_spawn": 500.53335621110887,
+      "km_default_ST_rear": 5813.694874504864,
+      "km_default_ST_spawn": 2597.936446920192,
+      "km_tuned_BT_rear": 5148.164165105003,
+      "km_tuned_BT_spawn": 5569.0691269995805,
+      "km_tuned_CH_rear": 3464.557114473098,
+      "km_tuned_CH_spawn": 1979.3933087191838,
+      "km_tuned_CO_rear": 4370.272405977628,
+      "km_tuned_CO_spawn": 2555.6792930694996,
+      "km_tuned_GR_rear": 1039.4663023955263,
+      "km_tuned_GR_spawn": 623.7677281642772,
+      "km_tuned_SK_rear": 841.9833795456257,
+      "km_tuned_SK_spawn": 443.47821713734896,
+      "km_tuned_ST_rear": 3646.129029275916,
+      "km_tuned_ST_spawn": 2094.6110069795373,
+      "rows": 1711228,
+      "rows_BT_rear": 199189,
+      "rows_BT_spawn": 199189,
+      "rows_CH_rear": 152412,
+      "rows_CH_spawn": 152412,
+      "rows_CO_rear": 152412,
+      "rows_CO_spawn": 152412,
+      "rows_GR_rear": 46777,
+      "rows_GR_spawn": 46777,
+      "rows_SK_rear": 152412,
+      "rows_SK_spawn": 152412,
+      "rows_ST_rear": 152412,
+      "rows_ST_spawn": 152412,
+      "segments": 199189
+    },
+    "tolerance": {
+      "summary": {
+        "km_default_BT_rear": 0.000001,
+        "km_default_BT_spawn": 0.000001,
+        "km_default_CH_rear": 0.000001,
+        "km_default_CH_spawn": 0.000001,
+        "km_default_CO_rear": 0.000001,
+        "km_default_CO_spawn": 0.000001,
+        "km_default_GR_rear": 0.000001,
+        "km_default_GR_spawn": 0.000001,
+        "km_default_SK_rear": 0.000001,
+        "km_default_SK_spawn": 0.000001,
+        "km_default_ST_rear": 0.000001,
+        "km_default_ST_spawn": 0.000001,
+        "km_tuned_BT_rear": 0.000001,
+        "km_tuned_BT_spawn": 0.000001,
+        "km_tuned_CH_rear": 0.000001,
+        "km_tuned_CH_spawn": 0.000001,
+        "km_tuned_CO_rear": 0.000001,
+        "km_tuned_CO_spawn": 0.000001,
+        "km_tuned_GR_rear": 0.000001,
+        "km_tuned_GR_spawn": 0.000001,
+        "km_tuned_SK_rear": 0.000001,
+        "km_tuned_SK_spawn": 0.000001,
+        "km_tuned_ST_rear": 0.000001,
+        "km_tuned_ST_spawn": 0.000001
+      },
+      "tables": {}
+    }
+  }
+}
