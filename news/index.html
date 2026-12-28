@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.117.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.118.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,11 +32,11 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.118.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.118.0" id="link-01180">link 0.118.0<a class="anchor" aria-label="anchor" href="#link-01180"></a></h2>
 <ul><li>
 <strong><code><a href="../reference/lnk_review_build.html">lnk_review_build()</a></code> writes what two configs draw, with the knowledge repository’s grades, as one GeoParquet</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/332" class="external-link">#332</a>). One row per segment, species and stage (rearing or spawning): the segment’s line cut from the Freshwater Atlas, its habitat under <code>default_tuned_parent</code> and <code>default</code>, its grade or why it has none, and what its rule is. It is the source for the map the tuned habitat definitions are reviewed on.
 <ul><li>Built for MORR, BULK, PINE and SETN (1,711,228 rows on 199,189 segments, 61 MB) and published privately with the key table and a receipt. Columns: <code>inst/extdata/review_segment_v1.yaml</code>.</li>
@@ -45,6 +45,8 @@
 <code>data-raw/habitat_review_publish.R</code> builds and publishes it. No model output, token or <code>config_hash</code> moves.</li>
 <li>Mechanics: RUNBOOK §6d. Evidence: <code>data-raw/logs/review_segment_332/</code>.</li>
 </ul></li>
+<li>
+<strong>Each action the workflows run is pinned to a commit, and a pre-commit hook scans staged changes for secrets</strong> (<a href="https://github.com/NewGraphEnvironment/link/pull/686" class="external-link">#686</a>). Install the hook once per clone with <code>pre-commit install --allow-missing-config</code>. Neither configuration file is in the built package.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.117.1" id="link-01171">link 0.117.1<a class="anchor" aria-label="anchor" href="#link-01171"></a></h2>

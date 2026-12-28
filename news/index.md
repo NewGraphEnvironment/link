@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.118.0
 
 - **[`lnk_review_build()`](https://newgraphenvironment.github.io/link/reference/lnk_review_build.md)
   writes what two configs draw, with the knowledge repository’s grades,
@@ -21,6 +21,12 @@
     model output, token or `config_hash` moves.
   - Mechanics: RUNBOOK §6d. Evidence:
     `data-raw/logs/review_segment_332/`.
+- **Each action the workflows run is pinned to a commit, and a
+  pre-commit hook scans staged changes for secrets**
+  ([\#686](https://github.com/NewGraphEnvironment/link/pull/686)).
+  Install the hook once per clone with
+  `pre-commit install --allow-missing-config`. Neither configuration
+  file is in the built package.
 
 ## link 0.117.1
 
