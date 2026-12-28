@@ -33,6 +33,11 @@ Compressed KB a 1440 x 900 view fetches, wide file against chinook rearing's own
 - `helper-review.R` builds whole small sets with no database, so the tiles' tests need none. Its key table lacks `reference`, which the published one has.
 - link's checkout needs fresh 0.62.0 or later to load; crate 0.26.0 is enough for the receipt.
 
+## Found while building (2026-12-28)
+
+- **R's `as.numeric()` is not correctly rounded at 17 digits.** It misread the last bit of 12,460 of 100,000 measures printed by `tippecanoe-decode`, so a first proof read the tiles as having lost 25,471 upstream measures and 19 keys. duckdb parses all 199,189 as the set's own values. Parse with duckdb or jsonlite when comparing doubles written as text.
+- **At zoom 14 a point sits up to 0.58 m from the set's line, and a vertex up to 0.95 m from the drawn one** (1,000 segments; a tile unit is 0.60 m): rounding to the unit, and tippecanoe dropping vertices within a unit of the line.
+
 ## Issue context
 
 **If we do it:** the review map for the Morice, Bulkley, Pine and Seton has one private PMTiles file to draw from, where each segment shows, per species and stage, whether the tuned rule and `default` draw it, its grade and what its rule is. **If we never do:** the review set (#332) stays a 61 MB GeoParquet a browser cannot page through, and the tuned definitions are not looked at on a map.

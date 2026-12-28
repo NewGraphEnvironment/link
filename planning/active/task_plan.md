@@ -23,43 +23,43 @@ Every R command, in every phase, runs with `R_LIBS` naming a library that holds 
 
 Changed by the review: the columns, layer, coordinate digits and `keys.json` layout are written out; the fixtures gain `reference`; a fetch route is named.
 
-- [ ] `inst/extdata/review_tiles_v1.yaml`:
+- [x] `inst/extdata/review_tiles_v1.yaml`:
   - files `review.pmtiles` and `keys.json`; layer `habitat_review`; bands and zooms as `tiles_habitat_v2.yaml`
   - segment columns `blue_line_key`, `downstream_route_measure`, `upstream_route_measure`, `watershed_group_code`, `stream_order`, `edge_type`
   - per species and stage, `<species>_<stage>_` and each of `habitat_tuned`, `habitat_default`, `grade`, `grade_class`, `no_grade`, `stream_branch`; per species, `<species>_access`
   - flags (`stream_branch` included) are 0 or 1; any value blank in the set is absent. `stream_branch` is blank where the key's `grades` is `none`
   - `grade` at 4 decimals, so 0 is a grade under 0.00005 (15,053 rows of the published set) and never "no grade", which is an absent value
   - the fields of `keys.json` (Phase 2), and the three limits as sentences. The one on lines with no segment names its four groups beside its figure (1,107 of 65,617 km in the Bulkley, Morice, Pine and Seton), so it stays true if the set's groups change
-- [ ] `helper-review.R`: `review_keys()` gains `reference` (double), and `local_review_grades()` writes it to the key table and its manifest schema. `.lnk_review_grade_cols` is left alone
-- [ ] Tests first, `tests/testthat/test-lnk_review_tiles.R`, on the sets that helper builds: one feature per segment; every column's value written out; a species not modelled in a segment's group has no property; a withheld grade has `no_grade` and no `grade`; a FALSE flag is 0; a grade that rounds to 0 is 0; the measures round-trip exactly
-- [ ] `R/lnk_review_tiles.R`, reading: the contract; then a set from a directory or an `s3://` address. The receipt's `output$name` must be `review_segment`, each file must match the size and sha256 the receipt names, `segments.parquet` must have the columns of `review_segment_v1.yaml`, and `keys.parquet` every key column `keys.json` needs. `.lnk_review_fetch()` gains its cache folder and its wording as arguments, today's values by default, and the set is cached under `review_segment/`
-- [ ] Writing: newline-delimited GeoJSON in `blue_line_key`, `downstream_route_measure` order, coordinates in WGS84 at 7 decimals as the other tiles. The text is assembled in duckdb SQL without its `json` extension, which is not in the R package and would be downloaded. The measures go through duckdb's own cast to text, which round-trips; jsonlite writes 15 digits and would move them
-- [ ] Refuse, with a count: a segment whose rows disagree on a segment column, its line or its access; two rows for one segment, species and stage; a string value that would need escaping
-- [ ] Rows in `data-raw/pretest_inputs.csv` for the new R file and contract (`none`), so the pre-run gate does not refuse them as unmapped
+- [x] `helper-review.R`: `review_keys()` gains `reference` (double), and `local_review_grades()` writes it to the key table and its manifest schema. `.lnk_review_grade_cols` is left alone
+- [x] Tests first, `tests/testthat/test-lnk_review_tiles.R`, on the sets that helper builds: one feature per segment; every column's value written out; a species not modelled in a segment's group has no property; a withheld grade has `no_grade` and no `grade`; a FALSE flag is 0; a grade that rounds to 0 is 0; the measures round-trip exactly
+- [x] `R/lnk_review_tiles.R`, reading: the contract; then a set from a directory or an `s3://` address. The receipt's `output$name` must be `review_segment`, each file must match the size and sha256 the receipt names, `segments.parquet` must have the columns of `review_segment_v1.yaml`, and `keys.parquet` every key column `keys.json` needs. `.lnk_review_fetch()` gains its cache folder and its wording as arguments, today's values by default, and the set is cached under `review_segment/`
+- [x] Writing: newline-delimited GeoJSON in `blue_line_key`, `downstream_route_measure` order, coordinates in WGS84 at 7 decimals as the other tiles. The text is assembled in duckdb SQL without its `json` extension, which is not in the R package and would be downloaded. The measures go through duckdb's own cast to text, which round-trips; jsonlite writes 15 digits and would move them
+- [x] Refuse, with a count: a segment whose rows disagree on a segment column, its line or its access; two rows for one segment, species and stage; a string value that would need escaping
+- [x] Rows in `data-raw/pretest_inputs.csv` for the new R file and contract (`none`), so the pre-run gate does not refuse them as unmapped
 
 ## Phase 2: the build
 
 Changed by the review: the receipt's fields are named (crate refuses a field of our own in `context`), and the read-back's method is given.
 
-- [ ] `lnk_review_tiles_build(set, dir, cache_dir)`, exported: features, tippecanoe through `.lnk_tippecanoe_args()` in a directory of its own with `name = "link habitat review"`, then `keys.json`, then the receipt. That helper is not edited: its output is part of the released tiles' pinned fingerprint. The old receipt is removed first, so a failed build leaves none
-- [ ] `keys.json`: `contract_version`, `layer`, `review_segment_recipe_id`, `config_tuned` and `config_default` (from the set's receipt), `groups`, `limits`, and `keys`, one per row of the key table: `rule_id`, `species_code`, `stage`, `column_prefix`, `status`, `drawn`, `rule_published`, `rule_drawn`, `difference`, `grades`, `reference`, `groups`. `groups` is always an array, empty for a key with none, whose `column_prefix` is null. A missing value is null, never left out or "NA"; numbers keep their full digits
-- [ ] Read back before the receipt is written: tippecanoe exited 0; the PMTiles header's top zoom (byte 101, counted from 0) is the contract's; and `tippecanoe-decode -c` at that zoom, streamed in chunks with the two key columns read by pattern, gives as many distinct segments as features written. Its exit status is checked, and both programs are looked for before anything is built. tippecanoe can stop part way and leave a file: it did, at zoom 8, in the 12-layer trial
-- [ ] The receipt, by crate:
+- [x] `lnk_review_tiles_build(set, dir, cache_dir)`, exported: features, tippecanoe through `.lnk_tippecanoe_args()` in a directory of its own with `name = "link habitat review"`, then `keys.json`, then the receipt. That helper is not edited: its output is part of the released tiles' pinned fingerprint. The old receipt is removed first, so a failed build leaves none
+- [x] `keys.json`: `contract_version`, `layer`, `review_segment_recipe_id`, `config_tuned` and `config_default` (from the set's receipt), `groups`, `limits`, and `keys`, one per row of the key table: `rule_id`, `species_code`, `stage`, `column_prefix`, `status`, `drawn`, `rule_published`, `rule_drawn`, `difference`, `grades`, `reference`, `groups`. `groups` is always an array, empty for a key with none, whose `column_prefix` is null. A missing value is null, never left out or "NA"; numbers keep their full digits
+- [x] Read back before the receipt is written: tippecanoe exited 0; the PMTiles header's top zoom (byte 101, counted from 0) is the contract's; and `tippecanoe-decode -c` at that zoom, streamed in chunks with the two key columns read by pattern, gives as many distinct segments as features written. Its exit status is checked, and both programs are looked for before anything is built. tippecanoe can stop part way and leave a file: it did, at zoom 8, in the 12-layer trial
+- [x] The receipt, by crate:
   - `output$name` `review_tiles`; `lockfile = NULL`, `publish = TRUE`
   - `recipe$code$link` (commit, version, dirty), read before anything is written, and the commit checked again at the end, as `lnk_review_build()` does; `recipe$config$files` the new contract; `recipe$inputs$review_segment` the set's `recipe_id`
   - `context$inputs$review_segment` the sha256 of each of the set's files, with no `href`; `context$toolchain$tippecanoe`; `context$run$features_md5`
   - `result$parts` the two files; the summary holds features, and rows per key
-- [ ] Tests: the same set gives the same bytes twice; a fixture tiled and decoded holds its values; a tippecanoe that fails, or stops at a lower zoom, is an error and leaves no receipt. `.lnk_pkg_git_state` is mocked for the tiles build too, since `review_build()`'s mock ends when it returns. Those needing tippecanoe skip with "tippecanoe not installed", which the CI job accepts
+- [x] Tests: the same set gives the same bytes twice; a fixture tiled and decoded holds its values; a tippecanoe that fails, or stops at a lower zoom, is an error and leaves no receipt. `.lnk_pkg_git_state` is mocked for the tiles build too, since `review_build()`'s mock ends when it returns. Those needing tippecanoe skip with "tippecanoe not installed", which the CI job accepts
 
 ## Phase 3: publishing
 
 Changed by the review: PUBLISH is told where the live set is, and the code clean-up moves here from Phase 6.
 
-- [ ] `.lnk_review_publish()` and `.lnk_review_publish_check()` take what they send (the output's name, its files, their content types and the words of the progress line) as an argument, the review set's by default, so its tests pass unedited. Types: `application/vnd.pmtiles` and `application/json`
-- [ ] `data-raw/habitat_review_tiles_publish.R`: BUILD by default, `--dir=` and `--set=`; PUBLISH with `LNK_PUBLISH=1`, `--dir=`, `--set=` and `--target=`. `--set` defaults to `s3://fresh-bc/habitat/review_segment` and `--target` to `s3://fresh-bc/habitat/review_tiles`. An option the mode does not take is refused
-- [ ] PUBLISH reads `<set>/receipt.json` before any put, and refuses tiles whose `context$inputs` sha256s are not the ones it names: the set was replaced since, or was never published
-- [ ] Tests through the `aws` stub, with a review set put in its store first: receipt last, each file read back, 403 for an unsigned request, stale tiles refused before any put
-- [ ] `devtools::document()`, lintr on the changed files, `pkgdown::check_pkgdown()`, `devtools::test()` in full
+- [x] `.lnk_review_publish()` and `.lnk_review_publish_check()` take what they send (the output's name, its files, their content types and the words of the progress line) as an argument, the review set's by default, so its tests pass unedited. Types: `application/vnd.pmtiles` and `application/json`
+- [x] `data-raw/habitat_review_tiles_publish.R`: BUILD by default, `--dir=` and `--set=`; PUBLISH with `LNK_PUBLISH=1`, `--dir=`, `--set=` and `--target=`. `--set` defaults to `s3://fresh-bc/habitat/review_segment` and `--target` to `s3://fresh-bc/habitat/review_tiles`. An option the mode does not take is refused
+- [x] PUBLISH reads `<set>/receipt.json` before any put, and refuses tiles whose `context$inputs` sha256s are not the ones it names: the set was replaced since, or was never published
+- [x] Tests through the `aws` stub, with a review set put in its store first: receipt last, each file read back, 403 for an unsigned request, stale tiles refused before any put
+- [x] `devtools::document()`, lintr on the changed files, `pkgdown::check_pkgdown()`, `devtools::test()` in full
 - [ ] `/code-check branch` over Phases 1 to 3 before Phase 4, since the receipt records the commit the tiles are built from. If R code or the contract changes after Phase 4, build, prove and publish again
 
 ## Phase 4: build, prove, publish

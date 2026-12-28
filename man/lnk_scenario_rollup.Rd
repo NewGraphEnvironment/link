@@ -92,6 +92,7 @@ Other export:
 \code{\link{lnk_downstream_files}()},
 \code{\link{lnk_downstream_load}()},
 \code{\link{lnk_review_build}()},
+\code{\link{lnk_review_tiles_build}()},
 \code{\link{lnk_scenario_export}()},
 \code{\link{lnk_tiles_build}()},
 \code{\link{lnk_tiles_diff_build}()}

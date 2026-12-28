@@ -5,7 +5,14 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `694-review-map-tiles-pmtiles-of-the-habitat` off origin/main
 - Scaffolded PWF baseline from issue #694 with the drafted phases
-- Next: parked 2026-12-28; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-28; paste the block under ## Session 2026-12-28, the build
+
+- Resumed: nothing had moved on main since the park, and no decision was open.
+- Phases 1 to 3 written and tested: contract, features, build, read-back, publish and its driver. A trial build of the published set: 199,189 features, 65.8 MB, 34 s.
+- `proof.R` and `altered.R` drafted against the trial tiles: 18 of 18 checks pass, and the altered copy fails the three it should.
+- Full suite in four shards: 1,890 tests, none failing. Lint: nothing in the new R file or driver. `check_pkgdown()` clean.
+
+### Resume into a fresh session
 
 ### Resume
 
