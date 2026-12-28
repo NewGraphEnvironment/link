@@ -56,12 +56,12 @@ The groups and the species and stages come from the grades: the groups they
 were made for, and each row of their key table whose species the build
 models there. A species the build models with no key has no rows.
 
-It stops, naming each cause with a count, rather than write a set whose
-parts disagree: grades made from another build than the export holds; a
-grade row with no segment, or a segment with no grade row where its key has
-grades; a segment under one config only, or at another position or access
-under the other; a file that is not what its manifest says; and a database
-whose atlas gives a segment no single line of its own length.
+It stops, naming each cause, rather than write a set whose parts disagree:
+grades made from another build than the export holds; a grade row with no
+segment, or a segment with no grade row where its key has grades; a segment
+under one config only, or at another position or access under the other; a
+file that is not what its manifest says; and a database whose atlas gives a
+segment no single line of its own length.
 }
 \examples{
 \dontrun{

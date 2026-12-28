@@ -79,9 +79,8 @@ cols:
   - name: accessible
     type: logical
     notes: >-
-      No natural barrier to the species below, as the model's habitat step read
-      it. Where it and access disagree, access is right. The same under both
-      configs.
+      The model's flag for no natural barrier to the species below. Where it and
+      access disagree, access is right. The same under both configs.
   - name: access
     type: integer
     notes: >-

@@ -2,7 +2,7 @@
 # The habitat review set (link#332): one GeoParquet of what two configs draw
 # for a few watershed groups, with the grades the knowledge repository made
 # from the same build. Every input is checked before anything is joined, and
-# every refusal names its cause and a count.
+# every refusal names its cause, with a count where rows are at fault.
 
 #' The review set's column contract.
 #' @noRd
@@ -237,12 +237,13 @@
   id
 }
 
-#' Read a grades set: its manifest, then only the files it lists, each checked.
+#' Read a grades set: its manifest, its receipt, and the files the manifest
+#' lists, each checked.
 #'
 #' @param manifest Path or URL of the grades' `manifest.json`.
 #' @return A list: `provenance`, `entries` (as `.lnk_review_entries()`, with
-#'   `local`), `keys` (the key table, a data frame), `keys_file` and
-#'   `recipe_id`.
+#'   `local`), `keys` (the key table, a data frame), `keys_file`,
+#'   `keys_sha256` and `recipe_id`.
 #' @noRd
 .lnk_review_grades <- function(duck, manifest, cache_dir) {
   m <- tryCatch(jsonlite::fromJSON(.lnk_fetch_text(manifest),
@@ -684,7 +685,7 @@
   }
   .lnk_review_refuse(bad)
   out <- .lnk_df_plain(x[, c("i", "xmin", "ymin", "xmax", "ymax")])
-  # duckdb takes a plain list of raw vectors as BLOB, not RPostgres' class
+  # a plain list of raw vectors, without RPostgres' class
   out$wkb <- unclass(x$wkb)
   attributes(out$wkb) <- NULL
   out
@@ -860,12 +861,12 @@
 #' were made for, and each row of their key table whose species the build
 #' models there. A species the build models with no key has no rows.
 #'
-#' It stops, naming each cause with a count, rather than write a set whose
-#' parts disagree: grades made from another build than the export holds; a
-#' grade row with no segment, or a segment with no grade row where its key has
-#' grades; a segment under one config only, or at another position or access
-#' under the other; a file that is not what its manifest says; and a database
-#' whose atlas gives a segment no single line of its own length.
+#' It stops, naming each cause, rather than write a set whose parts disagree:
+#' grades made from another build than the export holds; a grade row with no
+#' segment, or a segment with no grade row where its key has grades; a segment
+#' under one config only, or at another position or access under the other; a
+#' file that is not what its manifest says; and a database whose atlas gives a
+#' segment no single line of its own length.
 #'
 #' @param conn A DBI connection to PostgreSQL holding the Freshwater Atlas
 #'   stream network. It writes one temporary table and drops it.
@@ -1034,8 +1035,8 @@ lnk_review_build <- function(conn, catalog, grades, dir,
 # ---- publishing --------------------------------------------------------------
 
 #' Check a built set against its own receipt before it is sent.
-#' @return A list per file: `file`, `sha256`; stops when the directory is not
-#'   what its receipt says, or link's tree was not clean.
+#' @return Each file's sha256, a list named by file; stops when the directory is
+#'   not what its receipt says, or link's tree was not clean.
 #' @noRd
 .lnk_review_publish_check <- function(dir, ct = .lnk_review_contract()) {
   r <- crate::crt_receipt_read(dir)

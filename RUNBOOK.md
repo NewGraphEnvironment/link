@@ -2014,8 +2014,9 @@ build replaces it: `segments.parquet` (GeoParquet 1.1, EPSG:3005), `keys.parquet
 (the grades' key table, byte for byte) and `receipt.json` (crate's receipt,
 which is its only index). Contract: `inst/extdata/review_segment_v1.yaml`.
 
-- **The grades' keys make the rows:** one per segment, species and stage for
-  every key that names groups, drawn or not. A species the build models with no
+- **The grades' keys make the rows:** one for every segment of the groups a key
+  names, drawn or not, so a segment in PINE has four rows and one in the other
+  three groups ten. A species the build models with no
   key (CM, KO, PK, RB) has no rows; westslope cutthroat has keys and no groups,
   so its status is in `keys.parquet` alone. Take a key's status from there.
 - **Rebuild it** after either input is published again, from a commit with
@@ -2024,7 +2025,7 @@ which is its only index). Contract: `inst/extdata/review_segment_v1.yaml`.
   `LNK_PUBLISH=1`. About 10 s once the inputs are cached. The receipt goes up
   last, all three are read back by sha256, and an unsigned request for each must
   answer 403.
-- **It refuses, with a count for each cause,** grades made from another
+- **It refuses, naming each cause, and a count where rows are at fault,** grades made from another
   `run_uid`, `config_hash` or groups than the export's config; a key whose groups
   are not the ones the export models its species in; a grade row with no segment,
   or the reverse; a segment under one config only, or at another position or

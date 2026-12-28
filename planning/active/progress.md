@@ -106,3 +106,4 @@ mandate; the merge stays with me.
 - `/code-check branch` round 1 started 2026-12-28 04:19 UTC, findings to `review-round1.md`. Not pushed yet: the push waits for the review, so a finding about published text can be folded in first.
 - Next: fix round 1's findings and `altered.R` (findings.md), rounds 2 and 3, `run.sh build` from a clean commit, `run.sh publish`, evidence README, #332's body, `/planning-archive`, `/gh-pr-push`.
 - Code-check rounds 1 and 2 done (six and four findings, no code defect; one of round 2's was inside a round 1 rewording, so the loop ends on an enumeration of the branch's claims). The row test now pins every column (25 column mutants, `mutants.csv`).
+- Code-check round 3 enumerated the branch's 267 claims: 13 false in five findings, all wording, fixed in every copy. The build and upload follow from that commit, then a last round over those fixes and the build's logs.

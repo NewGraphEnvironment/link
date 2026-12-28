@@ -2,7 +2,7 @@
 
 - **`lnk_review_build()` writes what two configs draw, with the knowledge repository's grades, as one GeoParquet** ([#332](https://github.com/NewGraphEnvironment/link/issues/332)). One row per segment, species and stage (rearing or spawning): the segment's line cut from the Freshwater Atlas, its habitat under `default_tuned_parent` and `default`, its grade or why it has none, and what its rule is. It is the source for the map the tuned habitat definitions are reviewed on.
   - Built for MORR, BULK, PINE and SETN (1,711,228 rows on 199,189 segments, 61 MB) and published privately with the key table and a receipt. Columns: `inst/extdata/review_segment_v1.yaml`.
-  - It stops, naming each cause and a count, where the grades were made from another build than the export holds, where a segment and its grade do not match one to one, or where the two configs are not one network.
+  - It stops, naming each cause, where the grades were made from another build than the export holds, where a segment and its grade do not match one to one, or where the two configs are not one network.
   - `data-raw/habitat_review_publish.R` builds and publishes it. No model output, token or `config_hash` moves.
   - Mechanics: RUNBOOK §6d. Evidence: `data-raw/logs/review_segment_332/`.
 

@@ -3,8 +3,8 @@
 #
 # BUILD (default): lnk_review_build() into a local directory, from the
 # published habitat export and the published grades. Reads the bucket with the
-# caller's aws credentials and the Freshwater Atlas from the database; writes
-# only files.
+# caller's aws credentials and the Freshwater Atlas from the database, where it
+# writes one temporary table; the set goes to files.
 #
 #   Rscript data-raw/habitat_review_publish.R --dir=<dir> \
 #     [--grades=s3://fresh-bc/habitat/review_grade/manifest.json] \
@@ -26,7 +26,7 @@
 #
 # Build from a commit with nothing uncommitted, an untracked file included, or
 # PUBLISH refuses the set. Give a directory outside the checkout: one inside it
-# is itself an untracked file, so the next build would be refused.
+# is itself an untracked file, so PUBLISH would refuse the next set built.
 #
 # Database for BUILD: local docker fwapg by default; override with
 # LNK_EXPORT_DB / LNK_EXPORT_HOST / LNK_EXPORT_PORT / LNK_EXPORT_USER /
