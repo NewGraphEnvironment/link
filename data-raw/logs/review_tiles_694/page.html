@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- A page to check the habitat review tiles (link#694): one species and stage
+     at a time, from review.pmtiles and keys.json. Not the review map.
+
+     The two addresses come in the page's fragment, which no server is sent:
+       page.html#tiles=<address>&keys=<address>&key=CH_rear_v1&at=<lng>,<lat>,<zoom>
+     With none, it reads review.pmtiles and keys.json beside it, from a server
+     that answers range requests. screens.R opens it on the published files. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Habitat review tiles: a check</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"></script>
+<style>
+  body { margin: 0; font: 14px/1.35 system-ui, sans-serif; color: #222; }
+  #map { position: absolute; inset: 0 0 0 380px; }
+  #side { position: absolute; inset: 0 auto 0 0; width: 344px; padding: 14px 18px;
+          overflow-y: auto; background: #fff; }
+  select { font: inherit; width: 100%; padding: 6px; }
+  h1 { font-size: 18px; margin: 0 0 10px; }
+  h2 { font-size: 14px; margin: 12px 0 3px; }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0; padding-left: 18px; }
+  .row { display: flex; align-items: center; gap: 10px; margin: 3px 0; }
+  .row svg { flex: none; }
+</style>
+</head>
+<body>
+<div id="side">
+  <h1>Habitat review tiles</h1>
+  <select id="key" aria-label="Species and stage"></select>
+  <div id="words"></div>
+  <h2>Who draws the line as habitat</h2><div id="drawn"></div>
+  <h2>Grade</h2><div id="grade"></div>
+  <h2>Beside the grades</h2><ul id="limits"></ul>
+</div>
+<div id="map"></div>
+<script>
+const at = new URLSearchParams(location.hash.slice(1));
+const here = (f) => new URL(f, location.href.split('#')[0]).href;
+const tiles = at.get('tiles') || here('review.pmtiles');
+const [lng, lat, zoom] = (at.get('at') || '-126.65,54.4,9').split(',').map(Number);
+const species = { BT: 'Bull trout', CH: 'Chinook salmon', CO: 'Coho', GR: 'Arctic grayling',
+                  SK: 'Sockeye', ST: 'Steelhead', WCT: 'Westslope cutthroat trout' };
+const stage = { rear: 'rearing', spawn: 'spawning' };
+const drawnWords = { published: 'The tuned rule, all of it.', part: 'Part of the tuned rule.',
+                     default: 'The default rule, not a tuned one.' };
+const classes = { '0-0.2': '#a6dba0', '0.2-0.4': '#5aae61', '0.4-0.6': '#1b9e9e',
+                  '0.6-0.8': '#2b6cb0', '0.8-1': '#9b30d0' };
+const none = '#c4c4c4';
+const who = { both: ['#222222', 'both configs'], tuned: ['#d7301f', 'the tuned config alone'],
+              def: ['#ff9d2e', 'default alone'] };
+
+const line = (core, casing, w) => `<svg width="46" height="14">` +
+  (casing ? `<line x1="2" x2="44" y1="7" y2="7" stroke="${casing}" stroke-width="9"/>` : '') +
+  `<line x1="2" x2="44" y1="7" y2="7" stroke="${core}" stroke-width="${w}"/></svg>`;
+const row = (svg, text) => `<div class="row">${svg}<span>${text}</span></div>`;
+const text = (s) => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol('pmtiles', protocol.tile);
+const map = new maplibregl.Map({ container: 'map', center: [lng, lat], zoom,
+  style: 'https://tiles.openfreemap.org/styles/positron', attributionControl: { compact: false } });
+map.addControl(new maplibregl.ScaleControl({ maxWidth: 160 }), 'bottom-right');
+map.on('error', (e) => { window.pageError = String(e.error && e.error.message || e); });
+
+let words;
+function show(id) {
+  const k = words.keys.find((x) => x.rule_id === id);
+  const p = k.column_prefix;
+  document.getElementById('words').innerHTML =
+    `<h2>Status</h2><p>${text(k.status)}</p>` +
+    `<h2>What is drawn</h2><p>${text(drawnWords[k.drawn])}</p>` +
+    (k.difference ? `<p>It ${text(k.difference)}.</p>` : '') +
+    `<h2>Watershed groups</h2><p>${k.groups.length ? text(k.groups.join(', ')) :
+      'None of these groups: the species is not modelled here, so there are no lines.'}</p>`;
+  const graded = k.grades === 'graded';
+  document.getElementById('grade').innerHTML = graded ?
+    Object.entries(classes).map(([c, col]) => row(line(col, null, 5), c.replace('-', ' to '))).join('') +
+      row(line(none, null, 5), 'no grade') :
+    `<p>${k.grades === 'withheld' ? 'Withheld for this species and stage.' :
+      'None made for this species and stage.'}</p>` + row(line(none, null, 5), 'no grade');
+  document.getElementById('drawn').innerHTML =
+    Object.values(who).map(([c, t]) => row(line(none, c, 4), t)).join('') +
+    row(line(none, null, 1.5), 'neither');
+  for (const l of ['casing', 'thin', 'core']) if (map.getLayer(l)) map.removeLayer(l);
+  window.shown = p ? p : 'no lines';
+  if (!p) return;
+  const t = ['==', ['get', p + 'habitat_tuned'], 1];
+  const d = ['==', ['get', p + 'habitat_default'], 1];
+  const colour = ['match', ['get', p + 'grade_class'],
+                  ...Object.entries(classes).flat(), none];
+  const above = map.getStyle().layers.find((l) => l.type === 'symbol');
+  const add = (id, filter, paint) => map.addLayer({ id, type: 'line', source: 'review',
+    'source-layer': words.layer, filter, paint, layout: { 'line-cap': 'round', 'line-join': 'round' } },
+    above && above.id);
+  const w = (a, b) => ['interpolate', ['linear'], ['zoom'], 8, a, 13, b];
+  // a species not modelled in a segment's group has no columns, so no line
+  add('thin', ['all', ['has', p + 'habitat_tuned'], ['!', ['any', t, d]]],
+      { 'line-color': colour, 'line-width': w(0.6, 1.6) });
+  add('casing', ['any', t, d], { 'line-width': w(4.5, 11),
+      'line-color': ['case', ['all', t, d], who.both[0], t, who.tuned[0], who.def[0]] });
+  add('core', ['any', t, d], { 'line-color': colour, 'line-width': w(2, 6) });
+}
+
+// The segments of the tiles in view, once each, with one key's values.
+window.readSegments = (prefix) => {
+  const out = new Map();
+  for (const f of map.querySourceFeatures('review', { sourceLayer: words.layer })) {
+    const q = f.properties;
+    const v = {};
+    for (const n of ['habitat_tuned', 'habitat_default', 'grade', 'grade_class', 'no_grade', 'stream_branch'])
+      v[n] = q[prefix + n] ?? null;
+    out.set(q.blue_line_key + ' ' + q.downstream_route_measure,
+      { blue_line_key: q.blue_line_key, downstream_route_measure: q.downstream_route_measure, ...v });
+  }
+  return [...out.values()];
+};
+
+Promise.all([fetch(at.get('keys') || here('keys.json')).then((r) => r.json()),
+             new Promise((ok) => map.on('load', ok))]).then(([k]) => {
+  words = k;
+  // town names over a drawn line need more than the basemap's thin halo
+  for (const l of map.getStyle().layers.filter((l) => l.type === 'symbol' && /^label/.test(l.id))) {
+    map.setPaintProperty(l.id, 'text-halo-color', '#ffffff');
+    map.setPaintProperty(l.id, 'text-halo-width', 2.5);
+  }
+  protocol.add(new pmtiles.PMTiles(tiles));
+  map.addSource('review', { type: 'vector', url: 'pmtiles://' + tiles });
+  document.getElementById('limits').innerHTML = k.limits.map((l) => `<li>${text(l)}</li>`).join('');
+  const s = document.getElementById('key');
+  s.innerHTML = k.keys.map((x) => `<option value="${x.rule_id}">${species[x.species_code] || x.species_code} ${stage[x.stage]}</option>`).join('');
+  s.onchange = () => show(s.value);
+  s.value = at.get('key') || k.keys[0].rule_id;
+  show(s.value);
+  map.once('idle', () => { window.pageReady = true; });
+}).catch((e) => { window.pageError = String(e); });
+</script>
+</body>
+</html>

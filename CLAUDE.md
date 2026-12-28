@@ -17,11 +17,21 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-28) — map tiles of the habitat review set (#694)
+
+**`lnk_review_tiles_build()` makes one PMTiles file from a review set (#332), with no database:** a line per segment (199,189 in MORR, BULK, PINE and SETN), access per species, and the two configs' habitat per species and stage, with the grade, or why there is none, where the review set has one. A column is absent from a segment where the set is blank. `keys.json` beside it says what each rule is. Published privately at `s3://fresh-bc/habitat/review_tiles/` (65.8 MB), each build replacing it; PUBLISH refuses tiles made from another review set than the published one. Contract `inst/extdata/review_tiles_v1.yaml`; driver `data-raw/habitat_review_tiles_publish.R`. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §6d, "The review tiles". Evidence: `data-raw/logs/review_tiles_694/`.
+
+**Owed:** tell the knowledge repository the path, the layer, the column names and `keys.json`; tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_tiles/` too; after any new review set, build and publish the tiles again.
+
+**Facts not worth re-deriving:**
+- **Only zoom 14 holds every segment:** a line too short to draw at a lower zoom is left out of it.
+- **On some machines R's `as.numeric()` misreads the last bit of a 17-digit number,** as `tippecanoe-decode` prints them; compare them with duckdb.
+
 ## Status (2026-12-28) — the habitat review set: two configs, the grades and the lines in one GeoParquet (#332)
 
 **`lnk_review_build()` joins `default_tuned_parent`'s and `default`'s habitat to the knowledge repository's grades for MORR, BULK, PINE and SETN, and cuts each segment's line from the atlas:** 1,711,228 rows (199,189 segments, 12 keys of species and stage), published privately at `s3://fresh-bc/habitat/review_segment/` as `segments.parquet`, `keys.parquet` and `receipt.json`, each build replacing it. Contract `inst/extdata/review_segment_v1.yaml`; driver `data-raw/habitat_review_publish.R`. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §6d, "The review set". Evidence: `data-raw/logs/review_segment_332/`.
 
-**Owed:** tell the knowledge repository the path, the columns, the row count and the four species with no key (CM, KO, PK, RB), and file the review-map tiles issue with this file as its source; tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_grade/` and `review_segment/`; fresh 0.62.0 and a current crate into each host's shared library.
+**Owed:** tell the knowledge repository the path, the columns, the row count and the four species with no key (CM, KO, PK, RB); tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_grade/` and `review_segment/`; fresh 0.62.0 and a current crate into each host's shared library.
 
 **Facts not worth re-deriving:**
 - **Some atlas lines have no segment:** the builds model none without a local watershed code (1,107 of 65,617 km in the four groups, mostly side channels), so a gap on a map of segments is not "no habitat".

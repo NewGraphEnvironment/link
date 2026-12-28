@@ -1,0 +1,10 @@
+2026-12-28T15:52:01Z PUBLISH final2 -> s3://fresh-bc/habitat/review_tiles
+2026-12-28T15:52:02Z made from the review set in s3://fresh-bc/habitat/review_segment
+2026-12-28T15:52:09Z put keys.json and review.pmtiles
+2026-12-28T15:52:10Z put receipt.json
+2026-12-28T15:52:17Z read back 3 files, each as sent
+2026-12-28T15:52:17Z an unsigned request for each is refused (403)
+2026-12-28T15:52:17Z keys.json version 3HuiXshYSBW1O3D28yqGPsBew6VyDez3
+2026-12-28T15:52:17Z review.pmtiles version qDTECzd0evkHzafmBQusGDhPyNQVGCHs
+2026-12-28T15:52:17Z receipt.json version C.t1PWTHbUnR3lCmx2eoDjrYtqugsS_c
+2026-12-28T15:52:17Z published
