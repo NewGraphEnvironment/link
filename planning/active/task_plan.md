@@ -66,24 +66,24 @@ Changed by the review: PUBLISH is told where the live set is, and the code clean
 
 Changed by the review: the proof's tolerance, how the altered copy is used, and what must be committed first.
 
-- [ ] Commit everything first, `planning/active/` included: an untracked file anywhere but `data-raw/logs/` marks the tree dirty, and PUBLISH refuses the build. Build into a directory outside the checkout
-- [ ] `data-raw/logs/review_tiles_694/proof.R`, which uses none of the builder's code: decode the top zoom and compare every segment and column with `segments.parquet`, in each group. Flags, access, classes and reasons exactly; grades within 5e-5 plus 1e-9 (1,209 correctly rounded grades differ by a hair over 5e-5); absent exactly where the set is blank. Hold a sample of lines to the set's within a tile unit. About a minute
-- [ ] Show the proof can fail: compare the same tiles, not tiled again, with a copy of the set in which one flag, one grade and one `no_grade` are changed; those checks fail and no others
-- [ ] PUBLISH to the private path; the log says each file read back as sent and refused unsigned (403). If the harness refuses the upload, report it and hand over the one command
+- [x] Commit everything first, `planning/active/` included: an untracked file anywhere but `data-raw/logs/` marks the tree dirty, and PUBLISH refuses the build. Build into a directory outside the checkout
+- [x] `data-raw/logs/review_tiles_694/proof.R`, which uses none of the builder's code: decode the top zoom and compare every segment and column with `segments.parquet`, in each group. Flags, access, classes and reasons exactly; grades within 5e-5 plus 1e-9 (1,209 correctly rounded grades differ by a hair over 5e-5); absent exactly where the set is blank. Hold a sample of lines to the set's within a tile unit. About a minute
+- [x] Show the proof can fail: compare the same tiles, not tiled again, with a copy of the set in which one flag, one grade and one `no_grade` are changed; those checks fail and no others
+- [x] PUBLISH to the private path; the log says each file read back as sent and refused unsigned (403). If the harness refuses the upload, report it and hand over the one command
 
 ## Phase 5: the file opens on a map
 
 Changed by the review: the screenshots stay out of this public repository.
 
-- [ ] `data-raw/logs/review_tiles_694/page.html`: MapLibre and the pmtiles reader at pinned versions, one species and stage at a time from a list, coloured by grade class, with drawn by tuned, by `default` or by both told apart, the key's status, what is drawn, the difference and the three limits beside it, over a basemap that names towns. A page to check the file, not the review map, whose hosting is outside this issue
-- [ ] Open it on the published file through signed addresses passed at run time, never written to a file, a log or a commit; capture after a real wait. Screens: a graded key, a withheld one (coho rearing), a key with no grades, and grayling in the Pine. Commit the page and a table saying, per screen, how many segments were read from it and how many equalled the set, with no grade in it
-- [ ] Read each screenshot against the cartography checks, keep them outside the checkout, and send them to the owner from the session (SendUserFile)
+- [x] `data-raw/logs/review_tiles_694/page.html`: MapLibre and the pmtiles reader at pinned versions, one species and stage at a time from a list, coloured by grade class, with drawn by tuned, by `default` or by both told apart, the key's status, what is drawn, the difference and the three limits beside it, over a basemap that names towns. A page to check the file, not the review map, whose hosting is outside this issue
+- [x] Open it on the published file through signed addresses passed at run time, never written to a file, a log or a commit; capture after a real wait. Screens: a graded key, a withheld one (coho rearing), a key with no grades, and grayling in the Pine. Commit the page and a table saying, per screen, how many segments were read from it and how many equalled the set, with no grade in it
+- [x] Read each screenshot against the cartography checks, keep them outside the checkout, and send them to the owner from the session (SendUserFile)
 
 ## Phase 6: docs
 
-- [ ] RUNBOOK §6d, "The review tiles", and the paragraph on what stays private under `habitat/` names `review_tiles/` too
-- [ ] `data-raw/logs/review_tiles_694/README.md`: what was measured, the three layouts' figures, the proof
-- [ ] CLAUDE.md status block
+- [x] RUNBOOK §6d, "The review tiles", and the paragraph on what stays private under `habitat/` names `review_tiles/` too
+- [x] `data-raw/logs/review_tiles_694/README.md`: what was measured, the three layouts' figures, the proof
+- [x] CLAUDE.md status block
 - [ ] PR body: `Bump: minor`, and each of the issue's "Done when" lines with its evidence
 
 ## Owed at the end (reported, done after merge)

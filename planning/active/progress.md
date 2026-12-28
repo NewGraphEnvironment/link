@@ -20,6 +20,8 @@
 
 - Round 3 (`review-round3.md`): clean, with `run.sh build` and `prove` run as committed from a throwaway clone. Phases 1 to 3 are done. Next: the build the receipt records, the proof, PUBLISH, the screens.
 
+- Phase 4: built from `04795ae8` with a clean tree, proved (18 of 18; the altered set fails its three), published, read back, 403 unsigned. Phase 5: four screens on the published file, 20,121 segments read, all equal; screenshots sent to the owner. Phase 6: README, RUNBOOK, CLAUDE.md. Next: round 4 over those, the verdict, the full suite, archive, PR.
+
 ### Resume into a fresh session
 
 ### Resume
