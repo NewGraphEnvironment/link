@@ -93,3 +93,7 @@ Read from `fresh_default_tuned_parent` (run `20261226_011920-2e8703f0`) and wet'
 ## #694
 
 Its plan puts the limits the map shows in `inst/extdata/review_tiles_v1.yaml`, copied into `keys.json`, and its PUBLISH refuses tiles whose review set is not the published one. So publishing a new review set before #694 has published would stop it.
+
+## #697, filed after this plan was drafted
+
+It proposes 0.15 for `default`'s bull trout rearing gradient. `default_tuned` keeps the published rule's 0.1049 there, so these builds do not change. If it merges first: the expected-differences list in `test-lnk_config.R` gains a bull trout row, `default_tuned`'s table is filled again from the new base, and a newer export of `default` would move `habitat_default` for bull trout, which Phase 5 would then have to expect.
