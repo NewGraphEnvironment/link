@@ -92,8 +92,8 @@ The six keys with groups and no grade file have `stream_branch`, `grade`, `grade
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: every refusal by a fixture that fails when its check is removed; the file by `proof.R` against the parts and grade files themselves; the upload by reading it back. The test files run in independent groups at the same time, and `R CMD check` and `lintr` beside them, so no check is dropped to save time. Before measuring anything, check that no other session is using the database.
