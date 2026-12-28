@@ -89,7 +89,7 @@ test_that("the contract is whole and its columns are the review set's", {
   expect_false(anyDuplicated(cols) > 0L)
   expect_true(all(cols %in% names(.lnk_review_cols())))
   expect_false("accessible" %in% cols)
-  expect_length(ct$limits, 3L)
+  expect_length(ct$limits, 4L)
   # every key column link reads is written, beside the one it makes
   expect_setequal(unlist(ct$keys_json$key),
                   c(names(.lnk_review_tiles_keys), "column_prefix"))
@@ -288,8 +288,9 @@ test_that("keys.json holds every key, with null where a value is missing", {
   expect_identical(w[c("config_tuned", "config_default")],
                    list(config_tuned = "tuned", config_default = "default"))
   expect_identical(w$groups, list("ADMS", "BULK"))
-  expect_length(w$limits, 3L)
+  expect_length(w$limits, 4L)
   expect_match(w$limits[[3]], "1,107 of 65,617 km in the Bulkley, Morice, Pine and Seton")
+  expect_match(w$limits[[4]], "coho and steelhead have not been studied there yet")
   expect_length(w$keys, 6L)
   for (k in w$keys) expect_identical(names(k), unlist(ct$keys_json$key))
   expect_identical(w$keys[[1]], list(
