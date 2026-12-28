@@ -46,3 +46,15 @@ Keys with grade rows: bull trout rearing and spawning, chinook, grayling and ste
 - Group lists come in three orders (the grades' manifest, the export's entry, the keys): compare as sets.
 
 The plan was reviewed before the baseline: `review-plan.md`.
+
+## While building (2026-12-28)
+
+- **`altered.R` writes its copies without the `geo` metadata,** so `proof.R`'s "GDAL opens it" fails on all four for that reason and says nothing about the alteration. Carry the metadata over, or say so in the evidence README.
+- Trial build, uncommitted tree, cached inputs: 10.4 s, 1,711,228 rows, 199,189 segments, 60,906,880 bytes. Lines at most 3.3e-10 m off `length_metre`; ends at most 1.6e-10 m off their atlas feature.
+- **`default` draws more rearing than the tuned config** in the four groups (km): BT 9,372.0 against 5,148.2, CH 4,718.3 / 3,464.6, CO 5,323.2 / 4,370.3, GR 1,210.5 / 1,039.5, SK 859.3 / 842.0, ST 5,813.7 / 3,646.1.
+- **duckdb 1.5.6 reads a BLOB column named by a file's `geo` metadata as `GEOMETRY(...)`,** with no spatial extension loaded; `SET enable_geoparquet_conversion = false` gives the stored bytes, which a check of the written column types needs.
+- `Rscript -e "<code>"` unescapes backslashes, so code with regexes must be run from a file (`mutants.py` measured nothing until it was).
+- crate exports no way to recompute a receipt's `recipe_id` without its validator, which needs a package link does not use. Raise with crate if a second reader needs it.
+- link has no `.gitattributes`; crate advises pinning line endings for files whose bytes enter a `recipe_id` (the contract and the CRS text do). Every host that builds is macOS or Linux, so not done.
+- Issue #548 (public read) no longer exists; `RUNBOOK.md` now names the change without the number.
+- Two `test-pretest.R` tests skip on this machine; the reasons were not read.
