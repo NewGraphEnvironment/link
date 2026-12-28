@@ -30,7 +30,7 @@ Changed by the review: an existing test that breaks is named, and how to build t
 - [x] `default_tuned/README.md`: its "MAD maxima" sentence, and what opens them; the comment above the `test-lnk_config.R` list, which says only fitted cells differ
 - [x] No output token moves (`test-lnk_vocabulary.R` holds that); `config_hash` moves for `default_tuned`, `default_tuned_parent` and `default_tuned_xing` only. Record the hashes of every bundle before and after
 - [x] `data-raw/logs/rearing_limits_690/`: `run.sh`, `proof.R`, `publish.sh`, `check_export.R`, adapted from `data-raw/logs/tuned_parent_540/` (Phases 2 and 3 say how). All of those name `zz540_minimal`, which is gone: read `zz690_kept`
-- [ ] `devtools::test()` file by file in parallel, lintr on the changed files, then `/code-check branch`. This comes before any build, because every build, grade and receipt records the commit it was made from
+- [x] `devtools::test()` file by file in parallel, lintr on the changed files, then `/code-check branch`. This comes before any build, because every build, grade and receipt records the commit it was made from
 
 ## Phase 2: Rebuild the four groups, and measure
 
@@ -100,8 +100,8 @@ Changed by the review: the set's proof needs one check moved, and the last set i
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 - The limit is the only thing that changed: `proof.R`, with PINE as the control and three altered copies it fails on.
