@@ -57,6 +57,8 @@ Then its head, by hand:
 
 **#332**, a comment and no body edit, since another session holds it, and only while it is open: `Backlog pass #688: this branch's rows in data-raw/pretest_inputs.csv void a pre-run gate record, so it merges before move 17's gate (#502) or after its runs. Nothing else to do here.`
 
+**The two sibling reload issues** (fresh#420, knowledge#541), a comment on each, added at code-check round 2: copy the old annual pick to a side table before the drop, since #687's count needs it.
+
 ## The research issue, as it will be filed
 
 Title: `Re-verify research/recompute_cost.md`
