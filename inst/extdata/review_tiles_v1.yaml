@@ -101,8 +101,9 @@ limits:
     Some streams in the Freshwater Atlas have no segment here, so a gap is not
     "no habitat": 1,107 of 65,617 km in the Bulkley, Morice, Pine and Seton
     watershed groups, mostly side channels.
-# The zoom a segment first appears at, by its stream order: the first band
-# whose order_min it reaches. Every segment is in every tile at maxzoom.
+# The lowest zoom a segment can appear at, by its stream order: the first band
+# whose order_min it reaches. One too short to draw at a zoom is left out of it,
+# so only maxzoom holds every segment: look a segment up there.
 bands:
   - {order_min: 8, minzoom: 5}
   - {order_min: 7, minzoom: 6}

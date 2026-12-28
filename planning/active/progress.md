@@ -12,6 +12,10 @@
 - `proof.R` and `altered.R` drafted against the trial tiles: 18 of 18 checks pass, and the altered copy fails the three it should.
 - Full suite in four shards: 1,890 tests, none failing. Lint: nothing in the new R file or driver. `check_pkgdown()` clean.
 
+- `/code-check branch` round 1 (`review-round1.md`): four fragile findings, none a bug. Fixed: PUBLISH takes only an `s3://` set and compares its `recipe_id` too; neither output is built or published over the other's receipt; the contract says a segment *can* first appear at its band's zoom, and only the top zoom holds all. `tiles_habitat_v2.yaml` has the older sentence and is fingerprinted, so it is left.
+- `page.html`, `screens.R` and `run.sh` written and tried on the trial tiles through a local range server: 4 screens, every segment read equal to the set. RUNBOOK section drafted in place. None reviewed yet: they go into round 2's diff.
+- Then: rounds 2 and 3 at least, build from a clean commit, prove, publish, screens on the published file, evidence README, CLAUDE.md block, one more round over those, verdict, archive, PR.
+
 ### Resume into a fresh session
 
 ### Resume

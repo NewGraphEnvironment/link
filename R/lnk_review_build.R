@@ -932,6 +932,7 @@ lnk_review_build <- function(conn, catalog, grades, dir,
          "the receipt records", call. = FALSE)
   }
   ct <- .lnk_review_contract()
+  .lnk_review_receipt_free(dir, "review_segment")
 
   duck <- DBI::dbConnect(duckdb::duckdb())
   on.exit(DBI::dbDisconnect(duck, shutdown = TRUE), add = TRUE)
@@ -1038,6 +1039,22 @@ lnk_review_build <- function(conn, catalog, grades, dir,
 
 # ---- publishing --------------------------------------------------------------
 
+#' Refuse a directory whose receipt is another output's.
+#'
+#' The review set and its tiles both write `receipt.json`, so one built over
+#' the other would take away the receipt that says what the first files are.
+#' @param where The directory as the caller names it, for the message.
+#' @noRd
+.lnk_review_receipt_free <- function(dir, name, where = dir) {
+  if (!file.exists(file.path(dir, "receipt.json"))) return(invisible(NULL))
+  held <- crate::crt_receipt_read(dir)$output$name
+  if (!identical(held, name)) {
+    stop(where, " holds the receipt of another output (", held,
+         "), which this would replace; give another place", call. = FALSE)
+  }
+  invisible(NULL)
+}
+
 #' What a publish sends, for the review set.
 #' @return A list: `name`, the receipt's `output$name`; `label`, whose receipt
 #'   it is in a message; and `types`, each file's content type, named by file.
@@ -1113,6 +1130,14 @@ lnk_review_build <- function(conn, catalog, grades, dir,
          "replaces this one could not be undone", call. = FALSE)
   }
   key <- function(f) paste(at$key, f, sep = "/")
+  if (key("receipt.json") %in%
+        names(.lnk_publish_list(at$bucket, key("receipt.json")))) {
+    live <- tempfile("review_live")
+    on.exit(unlink(live, recursive = TRUE), add = TRUE)
+    .lnk_fetch_file(paste(target, "receipt.json", sep = "/"),
+                    file.path(live, "receipt.json"))
+    .lnk_review_receipt_free(live, output$name, target)
+  }
   put <- function(f, type) {
     p <- file.path(dir, f)
     # each build overwrites these keys, so none may be cached

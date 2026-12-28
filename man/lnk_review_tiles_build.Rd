@@ -31,7 +31,7 @@ and stage for the habitat each config draws, the segment's grade and its
 class or why it has none, and the species' access. What each species' rule
 is, its status and how much of it is drawn go in \code{keys.json} beside the
 tiles, with the limits a map says beside the grades. The layer, the columns
-and the zoom a segment first appears at are the contract
+and the zoom a segment can first appear at are the contract
 \code{inst/extdata/review_tiles_v1.yaml}.
 }
 \details{

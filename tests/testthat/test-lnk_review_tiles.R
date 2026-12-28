@@ -535,11 +535,46 @@ test_that("tiles of another review set than the published one are refused", {
   unlink(at, recursive = TRUE)
   expect_error(publish_tiles(d))
   no_put()
+  # the same files published again under another recipe, which keys.json names
+  dir.create(at)
+  file.copy(list.files(set, full.names = TRUE), at)
+  review_json_edit(file.path(at, "receipt.json"), function(r) {
+    r$recipe$recipe_id <- strrep("0", 64)
+    r
+  })
+  expect_error(publish_tiles(d), "not made from the review set in s3://b/")
+  no_put()
+  # the set they were made from, but not a published one
+  expect_error(.lnk_review_tiles_publish(d, set, tiles_target),
+               "must be an s3:// address")
   # a review set's directory, and tiles of a changed tree
   expect_error(publish_tiles(set), "does not hold the review tiles' receipt")
   tiles_build_bare(set, d, state = list(sha = strrep("d", 40), dirty = TRUE))
   expect_error(publish_tiles(d), "uncommitted changes")
   no_put()
+})
+
+test_that("one output's receipt is not replaced by another's", {
+  set <- local_tiles_set()
+  held <- tools::md5sum(list.files(set, full.names = TRUE))
+  # built into the review set's own directory
+  expect_error(tiles_build_bare(set, set), "another output \\(review_segment\\)")
+  expect_identical(tools::md5sum(list.files(set, full.names = TRUE)), held)
+  d <- withr::local_tempdir()
+  tiles_build_bare(set, d)
+  expect_error(review_build(local_review_habitat(), local_review_grades(), d),
+               "another output \\(review_tiles\\)")
+  # or published over it, either way round
+  s <- local_tiles_bucket(set)
+  expect_error(.lnk_review_tiles_publish(d, tiles_source, tiles_source),
+               "s3://b/habitat/review_segment holds the receipt of another output")
+  expect_false("put-object" %in% stub_log(s)$op)
+  publish_tiles(d)
+  expect_error(.lnk_review_publish(set, tiles_target),
+               "s3://b/habitat/review_tiles holds the receipt of another output")
+  # over its own kind it goes up again
+  publish_tiles(d)
+  expect_identical(sum(stub_log(s)$op == "put-object"), 6L)
 })
 
 test_that("the driver refuses an option its mode does not take", {

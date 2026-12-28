@@ -432,7 +432,7 @@
 #' class or why it has none, and the species' access. What each species' rule
 #' is, its status and how much of it is drawn go in `keys.json` beside the
 #' tiles, with the limits a map says beside the grades. The layer, the columns
-#' and the zoom a segment first appears at are the contract
+#' and the zoom a segment can first appear at are the contract
 #' `inst/extdata/review_tiles_v1.yaml`.
 #'
 #' Three files land in `dir`: `review.pmtiles`, `keys.json` and
@@ -497,6 +497,7 @@ lnk_review_tiles_build <- function(set, dir,
   }
   ct <- .lnk_review_tiles_contract()
   set_ct <- .lnk_review_contract()
+  .lnk_review_receipt_free(dir, "review_tiles")
 
   duck <- DBI::dbConnect(duckdb::duckdb())
   on.exit(DBI::dbDisconnect(duck, shutdown = TRUE), add = TRUE)
@@ -573,16 +574,26 @@ lnk_review_tiles_build <- function(set, dir,
 #'
 #' Refused, before any put, when the tiles were not made from the review set
 #' that is published now: a map would draw another set than the one beside it.
-#' @param set The published review set's address.
+#' The set's recipe is compared as well as its files, because `keys.json` names
+#' it, and the same files can be published again under another.
+#' @param set The published review set's `s3://` address. A local directory is
+#'   refused: tiles of a set nobody published would pass against it.
 #' @param target,jobs,say As `.lnk_review_publish()`.
 #' @noRd
 .lnk_review_tiles_publish <- function(dir, set, target, jobs = 2L,
                                       say = message) {
   out <- .lnk_review_tiles_output()
+  if (!startsWith(set, "s3://")) {
+    stop("the review set to publish beside must be an s3:// address, not ",
+         set, call. = FALSE)
+  }
   .lnk_review_publish_check(dir, out)
-  made <- unlist(crate::crt_receipt_read(dir)$context$inputs$review_segment)
-  live <- vapply(.lnk_review_tiles_receipt(set)$parts, function(p) p$sha256,
-                 character(1))
+  r <- crate::crt_receipt_read(dir)
+  now <- .lnk_review_tiles_receipt(set)
+  made <- c(unlist(r$context$inputs$review_segment),
+            recipe_id = r$recipe$inputs$review_segment$recipe_id)
+  live <- c(vapply(now$parts, function(p) p$sha256, character(1)),
+            recipe_id = now$recipe_id)
   if (!setequal(names(made), names(live)) ||
       !identical(made[names(live)], live)) {
     stop("these tiles were not made from the review set in ", set,
