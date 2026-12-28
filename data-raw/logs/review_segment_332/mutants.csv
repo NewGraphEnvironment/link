@@ -1,0 +1,57 @@
+removed,test,failed,errored,passed,verdict
+lists an unusable path,grades files that are not,1,0,7,caught
+schema lacks %s,grades files that are not,1,0,7,caught
+its columns are not the ones its,grades files that are not,1,0,7,caught
+"holds %.0f rows, the manifest says %.0f"", entry$path",grades files that are not,1,0,7,caught
+does not match the size and sha256 in the grades',grades files that are not,2,0,6,caught
+is not a version 1 manifest,grades files that are not,1,0,7,caught
+does not list one key table,grades files that are not,1,0,7,caught
+receipt names other files,a receipt of other files,2,0,1,caught
+receipt holds no recipe_id,a receipt of other files,1,0,2,caught
+does not hold config ',a config with no one,1,0,3,caught
+does not name one build,a config with no one,2,0,2,caught
+with no run_uid or config_hash,a config with no one,1,0,3,caught
+"""link_config"", p$link_config",grades of another build,1,0,5,caught
+"""link_run_uid"", p$link_run_uid",grades of another build,1,0,5,caught
+"""link_config_hash""",grades of another build,1,0,5,caught
+"""groups"", p$groups",grades of another build,1,0,5,caught
+link_config (in the key table),grades of another build,1,0,5,caught
+link_run_uid (in the key table),grades of another build,1,0,5,caught
+the key table repeats,a key table that disagrees,2,0,9,caught
+"has no status, rule or drawn",a key table that disagrees,3,0,8,caught
+"names groups %s, the export",a key table that disagrees,3,0,8,caught
+has more than one grade file,a key table that disagrees,1,0,10,caught
+has grades and no grade file,a key table that disagrees,1,0,10,caught
+"a grade file for %s, which no key",a key table that disagrees,1,0,10,caught
+has no access column,parts that are not what,1,0,4,caught
+does not hold the columns its manifest names,parts that are not what,1,0,4,caught
+"holds %.0f rows, the manifest says %.0f"", p$key",parts that are not what,1,0,4,caught
+"its parts hold %s, its key names",parts that are not what,1,0,4,caught
+the atlas gave %d lines,each line is cut,1,0,11,caught
+atlas feature is on another stream,each line is cut,1,0,11,caught
+over 1 mm off their segment's,each line is cut,1,0,11,caught
+the atlas here is not in EPSG:3005,each line is cut,1,0,11,caught
+its columns are not the contract's,a file that is not what was asked,1,0,5,caught
+"it holds %.0f rows, not",a file that is not what was asked,1,0,5,caught
+rows carry a grade row,a file that is not what was asked,1,0,5,caught
+rows have no line,a file that is not what was asked,0,1,5,caught
+its geo metadata does not name,a file that is not what was asked,1,1,4,caught
+could not read link's commit,a tree link cannot read,0,1,0,caught
+does not hold a review set's receipt,a set that should not go up,0,1,7,caught
+no longer matches its receipt,a set that should not go up,1,1,4,caught
+uncommitted changes; build,a set that should not go up,5,0,5,caught
+does not keep versions,a set that should not go up,4,0,6,caught
+with no / at its end,a set that should not go up,0,1,8,caught
+is not the file sent,a set that is readable,1,0,2,caught
+was not refused with a 403,a set that is readable,2,0,1,caught
+(none),a config with no one,0,0,4,passes
+(none),a file that is not what was asked,0,0,6,passes
+(none),a key table that disagrees,0,0,11,passes
+(none),a receipt of other files,0,0,3,passes
+(none),a set that is readable,0,0,3,passes
+(none),a set that should not go up,0,0,10,passes
+(none),a tree link cannot read,0,0,5,passes
+(none),each line is cut,0,0,12,passes
+(none),grades files that are not,0,0,8,passes
+(none),grades of another build,0,0,6,passes
+(none),parts that are not what,0,0,5,passes

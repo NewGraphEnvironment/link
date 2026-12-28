@@ -1,0 +1,141 @@
+# link's habitat review set, contract v1 (link#332).
+#
+# Three files in one directory (published privately under
+# habitat/review_segment/), which each build replaces whole:
+#   segments.parquet   one row per segment, species and stage: the line, the
+#                      habitat two configs draw, the grade, the rule and its
+#                      status (the columns below), GeoParquet 1.1
+#   keys.parquet       the key table the rows are drawn from, its bytes as the
+#                      knowledge repository wrote them. A key with no groups
+#                      (the build models its species in none of them) has a
+#                      status there and no row here
+#   receipt.json       what made the set: crate's receipt, the set's one index.
+#                      It names each file's sha256
+#
+# A row exists for every segment of the groups a key names, whether the rule
+# draws it or not, so a line repeats once per species and stage. Never sum
+# length_metre over species or stages. link models no atlas line without a local
+# watershed code (mostly side channels; 1,106 of 65,616 km in BULK, MORR, PINE
+# and SETN), so those have no row: a gap there is not "no habitat".
+#
+# What a grade is, and two limits to carry beside it:
+# - A grade is expected use per standard electrofishing visit, 0 to 1, against
+#   the rate of 1 its key names (`reference`, in keys.parquet). It is not
+#   habitat quality. Bull trout spawning's is per visit that caught bull trout
+#   and recorded their maturity, so its grades do not compare with rearing's.
+# - Bull trout spawning's grades run higher off the lines link draws than on
+#   them: link stops at a 5.49 % gradient, and the curve still expects use
+#   above it.
+# - Near-river distances are each segment's own, for the lines and the grades,
+#   not those of the coarser segment the thresholds were tuned on. Those would
+#   let in more habitat (data-raw/logs/tuned_parent_540/README.md).
+#
+# The columns from species_code and from stream_branch to grades carry the
+# knowledge repository's names and values: a change to one is agreed there
+# first. A change to the files, the columns, their meaning, the order or the
+# CRS is a new contract version.
+version: 1
+files:
+  segments: segments.parquet
+  keys: keys.parquet
+crs: EPSG:3005
+geometry_type: LineString
+order_by: [blue_line_key, downstream_route_measure, species_code, stage]
+# which habitat flag each stage reads
+stages:
+  rear: rearing
+  spawn: spawning
+cols:
+  - name: blue_line_key
+    type: integer
+    notes: Freshwater Atlas stream the segment lies on. With downstream_route_measure, the segment's key.
+  - name: downstream_route_measure
+    type: double
+    notes: Where the segment starts, metres up the stream from its mouth.
+  - name: upstream_route_measure
+    type: double
+    notes: Where it ends. The next segment's start can differ by under a centimetre.
+  - name: watershed_group_code
+    type: string
+    notes: FWA watershed group.
+  - name: linear_feature_id
+    type: integer
+    notes: The atlas feature the line is cut from.
+  - name: stream_order
+    type: integer
+    notes: Strahler order.
+  - name: edge_type
+    type: integer
+    notes: FWA edge type (1000 single-line stream, 1250 double-line river, 1450 lake connection, ...).
+  - name: length_metre
+    type: double
+    notes: The segment's length. The line's is within 1 mm of it.
+  - name: species_code
+    type: string
+    notes: Species code.
+  - name: stage
+    type: string
+    notes: rear or spawn.
+  - name: accessible
+    type: logical
+    notes: No natural barrier to the species below. The same under both configs.
+  - name: access
+    type: integer
+    notes: >-
+      The species' access code: 0 above a natural barrier, 1 accessible, 2
+      accessible with the species recorded upstream. The same under both configs.
+  - name: habitat_tuned
+    type: logical
+    notes: >-
+      Habitat for this species and stage under the config the grades were made
+      from. Includes lake connection lines (edge type 1450) for rearing.
+  - name: habitat_default
+    type: logical
+    notes: The same under link's default config.
+  - name: stream_branch
+    type: logical
+    notes: >-
+      False on lines through lakes, wetlands and double-line rivers, where the
+      grade reaches past the visits its curve was fitted on. Blank where the key
+      has no grade file.
+  - name: grade
+    type: double
+    notes: Expected use per standard electrofishing visit, 0 to 1. Not habitat quality.
+  - name: grade_class
+    type: string
+    notes: The grade's fifth, as 0.2-0.4.
+  - name: no_grade
+    type: string
+    notes: >-
+      Why a grade is missing: withheld, not_accessible, no_gradient or no_size.
+      Blank where there is a grade, and where the key has no grade file
+      (grades reads none).
+  - name: rule_id
+    type: string
+    notes: The key's rule; joins keys.parquet.
+  - name: status
+    type: string
+    notes: >-
+      tuned (a rule fitted on fish records), underpowered, no response (not
+      scored) or no stream rule (the species rears in lakes).
+  - name: drawn
+    type: string
+    notes: How much of the tuned rule link draws - published (all), part or default.
+  - name: rule_published
+    type: string
+    notes: The tuned rule.
+  - name: rule_drawn
+    type: string
+    notes: The rule link draws.
+  - name: difference
+    type: string
+    notes: The difference between the two, in words.
+  - name: grades
+    type: string
+    notes: graded, withheld or none, for the key as a whole.
+  - name: bbox
+    type: bbox
+    notes: The line's box (xmin, ymin, xmax, ymax), the GeoParquet covering readers filter on.
+  - name: geometry
+    type: geometry
+    notes: The segment's line, 2D WKB in BC Albers, cut from its atlas feature at the two measures.

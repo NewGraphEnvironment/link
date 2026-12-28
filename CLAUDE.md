@@ -17,6 +17,17 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-28) — the habitat review set: two configs, the grades and the lines in one GeoParquet (#332)
+
+**`lnk_review_build()` joins `default_tuned_parent`'s and `default`'s habitat to the knowledge repository's grades for MORR, BULK, PINE and SETN, and cuts each segment's line from the atlas:** 1,711,228 rows (199,189 segments, 12 keys of species and stage), published privately at `s3://fresh-bc/habitat/review_segment/` as `segments.parquet`, `keys.parquet` and `receipt.json`, each build replacing it. Contract `inst/extdata/review_segment_v1.yaml`; driver `data-raw/habitat_review_publish.R`. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §6d, "The review set". Evidence: `data-raw/logs/review_segment_332/`.
+
+**Owed:** tell the knowledge repository the path, the columns, the row count and the four species with no key (CM, KO, PK, RB), and file the review-map tiles issue with this file as its source; tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_grade/` and `review_segment/`; fresh 0.62.0 and a current crate into each host's shared library.
+
+**Facts not worth re-deriving:**
+- **Some atlas lines have no segment:** the builds model none without a local watershed code (1,106 of 65,616 km in the four groups, mostly side channels), so a gap on a map of segments is not "no habitat".
+- **duckdb 1.5 reads a GeoParquet column as its own `GEOMETRY` type;** `SET enable_geoparquet_conversion = false` gives the stored WKB.
+- **A new export of either config, or new grades, stops the next build unless both agree** on the run, the hash, the groups and the segments.
+
 ## Status (2026-12-26) — filled-discharge exports, test schemas named per run, remote drops that report failure (#683)
 
 **Backlog move 52 (#683) lands batches 69 to 71: #681, #676 and #677.** An export of a bundle that fills discharge reads each group's filled discharge once into a temp table and runs that query with nested loops off; `default` does not fill and keeps its SQL. The live tests that made a schema under a fixed name take it from `local_test_schema()`, named for the run (names already made with the process id stay), and `test-schema_names.R` refuses a fixed name in live code. `state_clean.sh` judges each remote drop and reload by the status the remote shell prints. No token, bundle or persisted value moves. Evidence: `data-raw/logs/export_discharge_681/`.

@@ -36,37 +36,37 @@ The six keys with groups and no grade file have `stream_branch`, `grade`, `grade
 
 ## Phase 1: the contract and the inputs, checked before any join
 
-- [ ] A library of its own holding fresh 0.62.0 (link's pin; the shared one holds 0.61.2, and `load_all()` refuses it), set with `R_LIBS` for every test, build and check command. Check with `packageVersion("fresh")` first
-- [ ] `inst/extdata/review_segment_v1.yaml`: file names, the columns above with type and notes, sort order, CRS. The notes carry the issue's two limits (bull trout spawning's grades run higher off the drawn lines; near-river distances are each segment's own), and that a grade is expected use per visit and not habitat quality
-- [ ] `inst/extdata/epsg_3005.projjson`: the CRS as shipped text, so bytes do not move with the PROJ version; a test compares it with `sf::st_crs(3005)` as a CRS, not as text
-- [ ] `R/lnk_review_build.R`, internals: read the grades' `manifest.json`, then only the files it lists, from a local directory or `s3://` with `.lnk_fetch_file()` (`.lnk_part_fetch()` needs an md5 and a `key`, which these entries lack). Two entry shapes: the grades' files are `files[].parts[]` (`path`, `rows`, `bytes`, `sha256`, `keys`) with `schema` on the parent; the key table is a flat entry. Each file is held to its sha256, bytes, rows, and the names and types in `schema`
-- [ ] The grades' `receipt.json`, which their manifest does not list, is read as a named exception for its `recipe_id`, and refused unless every part's sha256 in it is the manifest's
-- [ ] Refuse, comparing sets and never order: `link_config`, `link_run_uid`, `link_config_hash` or `groups` that are not the tuned config's in the habitat catalog; a key's `groups` that are not the target groups in the catalog's `wsgs` for its species (a key with `groups` NA or empty draws no rows: `nzchar(NA)` is TRUE); a key that says `graded` or `withheld`, has groups, and has no grade file, or the reverse
-- [ ] Refuse in the grade files, with a count per cause: a repeated key; `species_code`, `stage` or `rule_id` that is not the path's or the key's; both or neither of `grade` and `no_grade`; a grade under a `withheld` key
-- [ ] Tests on fixture files, one per refusal, each shown to fail with its check removed
-- [ ] `data-raw/pretest_inputs.csv`: a `none` row for each new `R/` and `inst/extdata/` file; `test-pretest.R` passes
+- [x] A library of its own holding fresh 0.62.0 (link's pin; the shared one holds 0.61.2, and `load_all()` refuses it), set with `R_LIBS` for every test, build and check command. Check with `packageVersion("fresh")` first
+- [x] `inst/extdata/review_segment_v1.yaml`: file names, the columns above with type and notes, sort order, CRS. The notes carry the issue's two limits (bull trout spawning's grades run higher off the drawn lines; near-river distances are each segment's own), and that a grade is expected use per visit and not habitat quality
+- [x] `inst/extdata/epsg_3005.projjson`: the CRS as shipped text, so bytes do not move with the PROJ version; a test compares it with `sf::st_crs(3005)` as a CRS, not as text
+- [x] `R/lnk_review_build.R`, internals: read the grades' `manifest.json`, then only the files it lists, from a local directory or `s3://` with `.lnk_fetch_file()` (`.lnk_part_fetch()` needs an md5 and a `key`, which these entries lack). Two entry shapes: the grades' files are `files[].parts[]` (`path`, `rows`, `bytes`, `sha256`, `keys`) with `schema` on the parent; the key table is a flat entry. Each file is held to its sha256, bytes, rows, and the names and types in `schema`
+- [x] The grades' `receipt.json`, which their manifest does not list, is read as a named exception for its `recipe_id`, and refused unless every part's sha256 in it is the manifest's
+- [x] Refuse, comparing sets and never order: `link_config`, `link_run_uid`, `link_config_hash` or `groups` that are not the tuned config's in the habitat catalog; a key's `groups` that are not the target groups in the catalog's `wsgs` for its species (a key with `groups` NA or empty draws no rows: `nzchar(NA)` is TRUE); a key that says `graded` or `withheld`, has groups, and has no grade file, or the reverse
+- [x] Refuse in the grade files, with a count per cause: a repeated key; `species_code`, `stage` or `rule_id` that is not the path's or the key's; both or neither of `grade` and `no_grade`; a grade under a `withheld` key
+- [x] Tests on fixture files, one per refusal, each shown to fail with its check removed
+- [x] `data-raw/pretest_inputs.csv`: a `none` row for each new `R/` and `inst/extdata/` file; `test-pretest.R` passes
 
 ## Phase 2: the join, the lines and the file
 
-- [ ] Fetch both configs' parts with `.lnk_part_fetch()` (md5-checked), only for the key species, keep the four groups, and confirm each key's groups against the rows
-- [ ] Refuse, with a count per cause, comparing with `IS DISTINCT FROM`: a repeated segment key in a part; one segment key with two positions across species; a segment under one config only; `upstream_route_measure`, `linear_feature_id`, `watershed_group_code`, `access` or `accessible` that differs between the configs; a grade row with no segment, or a segment with no grade row where the key has a grade file; a grade row whose position or `accessible` differs. `length_metre` is compared within 1 mm, never exactly: it differs by up to 5e-12 m between the grades and the parts
-- [ ] Lines: the distinct segments go to a temporary table, `.lnk_segment_lines_sql()` cuts them (its `geom` wrapped for `ST_AsBinary()` and the bbox), `.lnk_segment_lines_refuse()` refuses any with no single line, and a cut more than 1 mm off `length_metre` is refused (this database's atlas is not the build's)
-- [ ] Write with one thread, ZSTD, the contract's order, `geo` metadata with the `bbox` covering; write to a temporary name and rename
-- [ ] Read back before returning: row count, columns and types against the contract, the `geo` key, and no NULL geometry
-- [ ] `receipt.json` by `crate::crt_receipt_write(publish = TRUE)`, in the shapes crate accepts:
+- [x] Fetch both configs' parts with `.lnk_part_fetch()` (md5-checked), only for the key species, keep the four groups, and confirm each key's groups against the rows
+- [x] Refuse, with a count per cause, comparing with `IS DISTINCT FROM`: a repeated segment key in a part; one segment key with two positions across species; a segment under one config only; `upstream_route_measure`, `linear_feature_id`, `watershed_group_code`, `access` or `accessible` that differs between the configs; a grade row with no segment, or a segment with no grade row where the key has a grade file; a grade row whose position or `accessible` differs. `length_metre` is compared within 1 mm, never exactly: it differs by up to 5e-12 m between the grades and the parts
+- [x] Lines: the distinct segments go to a temporary table, `.lnk_segment_lines_sql()` cuts them (its `geom` wrapped for `ST_AsBinary()` and the bbox), `.lnk_segment_lines_refuse()` refuses any with no single line, and a cut more than 1 mm off `length_metre` is refused (this database's atlas is not the build's)
+- [x] Write with one thread, ZSTD, the contract's order, `geo` metadata with the `bbox` covering; write to a temporary name and rename
+- [x] Read back before returning: row count, columns and types against the contract, the `geo` key, and no NULL geometry
+- [x] `receipt.json` by `crate::crt_receipt_write(publish = TRUE)`, in the shapes crate accepts:
   - `code$link`: the full commit, version, and `dirty`; an NA `dirty` (link could not read its tree) is refused first with link's own message
   - `config$files`: the contract and the projjson, each named, since an absolute path unnamed is refused
   - `config$settings`: groups, keys, and per config the `run_uid`, config hash, tokens, discharge source and exporting link version, read from the manifest's `runs[]` for the four groups only (`default`'s entry covers 241). `run_uid`, never `run_id`, which starts with a machine name
   - `inputs`: the grades by `recipe_id`; each config by `version_id`, its parts' md5s joined by `;` in key order (an `md5` field is refused, and an md5 under `sha256` too); the atlas as `none`, with why
   - `result$summary`: single numbers under flat names (`rows`, `rows_BT_rear`, `km_tuned_BT_rear`, `km_default_BT_rear`, ...)
-- [ ] crate 0.26.0 or later is asked for when the function runs, as the export does. `Imports:` keeps its low floor, so a host with an older crate can still model (RUNBOOK §6d)
-- [ ] Export `lnk_review_build(conn, catalog, grades, dir, config = "default_tuned_parent", config_default = "default", cache_dir =)`; roxygen with a `\dontrun{}` example
-- [ ] Tests: a fixture tree for each refusal; two builds give the same bytes for the two parquet files and the same `recipe_id` (the receipt holds its write time); a live test cuts real lines (`local_fwapg()`, `local_test_schema()` where a schema is needed)
+- [x] crate 0.26.0 or later is asked for when the function runs, as the export does. `Imports:` keeps its low floor, so a host with an older crate can still model (RUNBOOK §6d)
+- [x] Export `lnk_review_build(conn, catalog, grades, dir, config = "default_tuned_parent", config_default = "default", cache_dir =)`; roxygen with a `\dontrun{}` example
+- [x] Tests: a fixture tree for each refusal; two builds give the same bytes for the two parquet files and the same `recipe_id` (the receipt holds its write time); a live test cuts real lines (`local_fwapg()`, `local_test_schema()` where a schema is needed)
 
 ## Phase 3: the driver and the real build
 
-- [ ] `data-raw/habitat_review_publish.R`: BUILD by default; `LNK_PUBLISH=1` uploads a built directory and rebuilds nothing. PUBLISH: the directory matches its receipt, link's tree was clean, the bucket's versioning is Enabled; the parquet files in one `.lnk_publish_run()` and the receipt in a second, since a run makes every call it is given before it stops on a failure; then read all three back by sha256, and require an unsigned request to answer HTTP 403 exactly
-- [ ] A stub-`aws` test holds the order (receipt last) and that a failed parquet put leaves the receipt unsent
+- [x] `data-raw/habitat_review_publish.R`: BUILD by default; `LNK_PUBLISH=1` uploads a built directory and rebuilds nothing. PUBLISH: the directory matches its receipt, link's tree was clean, the bucket's versioning is Enabled; the parquet files in one `.lnk_publish_run()` and the receipt in a second, since a run makes every call it is given before it stops on a failure; then read all three back by sha256, and require an unsigned request to answer HTTP 403 exactly
+- [x] A stub-`aws` test holds the order (receipt last) and that a failed parquet put leaves the receipt unsent
 - [ ] Commit everything, the planning files included (an untracked file reads as a dirty tree), then BUILD from that commit into a directory outside the checkout; log to `data-raw/logs/review_segment_332/`
 - [ ] Prove the build in `proof.R`, reading the written file and never the builder's numbers or its receipt:
   - 1,711,228 rows; 902,391 of them with a grade row; rows per `no_grade` and `grade_class` equal the grade files'
@@ -78,9 +78,9 @@ The six keys with groups and no grade file have `stream_branch`, `grade`, `grade
 
 ## Phase 4: what readers and later work need
 
-- [ ] RUNBOOK §6d: "The review set", with the path, the refusals, why the order is by segment, and how to rebuild; correct the "Not yet" line that lists a desktop GeoPackage
-- [ ] RUNBOOK §6d: a new dated sentence that the review sets under `habitat/` are private, so a public read grant leaves them out. The owner's dated sentence there keeps its words. The issue that section cites for public read, in three places, no longer resolves: say so, or drop the number
-- [ ] `NEWS.md` bullet under a development heading, and a short CLAUDE.md status block with what is owed
+- [x] RUNBOOK §6d: "The review set", with the path, the refusals, why the order is by segment, and how to rebuild; correct the "Not yet" line that lists a desktop GeoPackage
+- [x] RUNBOOK §6d: a new dated sentence that the review sets under `habitat/` are private, so a public read grant leaves them out. The owner's dated sentence there keeps its words. The issue that section cites for public read, in three places, no longer resolves: say so, or drop the number
+- [x] `NEWS.md` bullet under a development heading, and a short CLAUDE.md status block with what is owed
 - [ ] Correct #332's body: the open points as decided, the path, the columns, and the four modelled species left out
 
 ## Owed at the end (reported, done after merge)

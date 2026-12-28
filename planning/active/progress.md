@@ -94,3 +94,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-28 (UTC), resumed
+
+- Merged origin/main (`CLAUDE.md` conventions only); the plan stands. No gate answers on #332, no open decisions.
+- Phases 1 and 2: `R/lnk_review_build.R`, the contract, the CRS text and tests. A trial build from an uncommitted tree gives 1,711,228 rows in 10 s once the inputs are cached. 45 refusals written in R each fail a test when removed (`mutants.csv`); the SQL ones are switched off inside the tests.
+- Phase 3, first half: the driver, `proof.R` (19 checks pass on the trial build) and `altered.R` (fails on four altered copies). The real build and the upload wait for the review, since they must come from the reviewed commit.
+- Departures from the plan: crate exports no recipe-id function and its validator needs a package link does not use, so the grades' receipt is held to its files' sha256 and the id's form, not recomputed. The proof puts each line's ends back on the atlas feature by projection (`ST_InterpolatePoint`), not by locating the measures again.
+- Found: some atlas lines hold no segment, because the builds model none without a local watershed code (1,106 of 65,616 km in the four groups). Said in the contract and the RUNBOOK.
