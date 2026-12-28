@@ -1351,7 +1351,9 @@ What follows from it:
   group fails in turn, the few still build, and the run ends INCOMPLETE.
 - **A changed habitat threshold rebuilds only the few, not the groups below them** (link#690).
   No cell of `parameters_habitat_thresholds.csv` reaches a barrier or an access code, so the
-  rows the others hold in both schemas still stand. For `default_tuned_parent`, in order, at
+  barrier rows the others hold in both schemas still stand. Their habitat in
+  `fresh_default_tuned` stays at the old thresholds until they are rebuilt too: read none of it
+  as current. For `default_tuned_parent`, in order, at
   one commit and all `--buckets-exact`: `default_minimal_mad` (again, because the pair is
   refused when its two commits differ on the modelling path, which a bundle's files are on),
   `default_tuned` into the schema that holds the groups below, `streams_parent`, then

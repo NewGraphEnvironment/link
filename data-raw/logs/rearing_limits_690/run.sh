@@ -118,6 +118,13 @@ step_verify() {
 
 for s in "$@"; do
   case "$s" in before|init|minimal|tuned|keep|parents|parent|verify) ;; *) echo "unknown step: $s" >&2; exit 2 ;; esac
+  # streams_parent_build.R refuses a folder that holds a record, which would stop
+  # a second chain only after its two long builds.
+  if [ "$s" = parents ]; then
+    for d in streams_parent streams_parent_verify; do
+      [ ! -e "$LNK690_OUT/$d" ] || { echo "REFUSE: $LNK690_OUT/$d is an earlier run's record; give LNK690_OUT a new folder" >&2; exit 1; }
+    done
+  fi
 done
 # Stopping run.sh stops the build: the step runs in the background, where Ctrl-C
 # does not reach it, so its whole tree is held, ended and released. Held first,
