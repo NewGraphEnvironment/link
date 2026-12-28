@@ -32,8 +32,10 @@ that reads wet that starts sooner: a run on the dispatcher and persistent worker
 and one with cloud hosts stops at their prep, once they are already running. A build uploaded on 2026-12-27 gives 20,497
 segments the flow at the segment in place of the flow further down their river. In order:
 (1) Read the comment on `discharge.fwa_v1_segment_monthly`: it names the load. Two other repositories have the same
-reload of this table open, so one of them may have done it. Where one has, take the old annual pick from the side table it
-left, or from a host not yet reloaded, and skip to the next host; with neither, #687's count cannot be made, and #687 says so.
+reload of this table open, so one of them may have done it. Where one has, skip to the next host and take the old annual
+pick from the side table that session left, from a host not yet reloaded, or from the bucket's earlier versions of the
+monthly parts, kept for 30 days after a publish replaces them (to about 2027-01-14 for the load the December builds read).
+With none of these left the count cannot be made: write that in #687's body.
 (2) Where it is older, copy its annual pick (`scenario = 'historical' and month = 0 and pick`, about 4.5 M rows) to a side
 table that names its load, since #687's count needs the old flow and wet replaces its published parts in place.
 (3) Confirm that `wet::wet_catalog()` reads the manifest, then drop the table by hand at a time nothing reads it: a load

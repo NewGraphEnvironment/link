@@ -25,6 +25,7 @@ Start it with `/planning-init <this issue> park review`.
 | The script restores the annual pick alone | `wet_db_load(..., months = 0, pick_only = TRUE)`; its own failure message says a full table needs `wet::wet_db_load(conn, wet::wet_catalog())` |
 | A database holds the full table | local fwapg, 2026-12-27: 29 GB, a comment with no `; subset`, 7,906,976 annual rows of which 4,532,843 are the pick |
 | Which load the December builds read | `log_input` in `fresh_default_mad`, `fresh_default_tuned` and `fresh_default_tuned_parent`: built 2026-10-24 |
+| The bucket keeps a replaced monthly part for 30 days | its lifecycle rules and version list, read 2026-12-28 UTC: 30 parts replaced on 2026-12-15, 13 on 2026-12-27 |
 | wet's blended balance came later | wet's NEWS: live since 2026-12-15 |
 | The `default_minimal_mad` run is owed | #601's archive README, "Owed"; `CLAUDE.md`'s 2026-12-14 status; absent from batch 25 and from #502 |
 | An export after the reload mixes loads | `R/lnk_scenario_export.R`, `.lnk_export_wet_load()`: `mad_m3s` comes from the table as it is now, and `matches` says whether the builds logged that load |
