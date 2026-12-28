@@ -28,8 +28,9 @@ flagged: the 2026-05-11 parity record on sections, a historical file move 24 lef
 
 WET = """#687 (reload wet's published flow) is a host step of this move: the `default_mad` run reads wet, so the reload comes
 before that bundle's pre-run gate. It may also be done alone, ahead of the move, and must be before any build of a bundle
-that reads wet that starts sooner: nothing in a run warns that the load is old. A build uploaded on 2026-12-27 gives
-20,497 segments the flow at the segment in place of the flow further down their river. In order:
+that reads wet that starts sooner: a run on the dispatcher and persistent workers gives no warning that the load is old,
+and one with cloud hosts stops at their prep, once they are already running. A build uploaded on 2026-12-27 gives 20,497
+segments the flow at the segment in place of the flow further down their river. In order:
 (1) Read the comment on `discharge.fwa_v1_segment_monthly`: it names the load. Two other repositories have the same
 reload of this table open, so one of them may have done it.
 (2) Where it is older, copy its annual pick (`scenario = 'historical' and month = 0 and pick`, about 4.5 M rows) to a side

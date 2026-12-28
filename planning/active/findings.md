@@ -66,7 +66,7 @@ Title: `Re-verify research/recompute_cost.md`
 
 The research check flags it on `age`: its `**Verified:**` line reads 2026-10-27, more than 60 days ago (read 2026-12-27; 1,401 words). Stale at the read, against `origin/main` (d0045d3c):
 
-- "The provincial share is not measured here" points at the next province-wide run. Two have run since: their recomputes took 156.2 min summed (`default`, 2026-11-03) and 126.8 min (`default_minimal`, 2026-11-02), against 839 min on 2026-10-23 (`research/study_area_run.md`). Those builds also hold about half the segments (5.55 M against 11.39 M for `default`), so the fall is not the walks' alone.
+- "The provincial share is not measured here" points at the next province-wide run. `research/study_area_run.md` records two since: their recomputes took 156.2 min summed (`default`, 2026-11-03) and 126.8 min (`default_minimal`, 2026-11-02), against 839 min on 2026-10-23. Those builds also hold about half the segments (5.55 M against 11.39 M for `default`), so the fall is not the walks' alone. Later `default` builds of 241 groups were exported on 2026-11-14 and 2026-12-25 (`CLAUDE.md`), and `research/study_area_run.md` has no row for either: read their recompute minutes too, the second above all, since it is the one after 0.93.0.
 - "Measured since #394" lists the upstream observation walk among the walks that keep arrays. Since 0.73.0 (#401) it asks for the distinct species instead (`result = "distinct"`, `R/lnk_pipeline_access.R`).
 - Its row counts (7.24 M rows for the chinook view) come from a build that held a copy of a gradient barrier for each group on a line. Since 0.93.0 (#479) one group holds each position.
 
