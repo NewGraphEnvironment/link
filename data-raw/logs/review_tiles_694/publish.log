@@ -1,10 +1,10 @@
-2026-12-28T15:19:11Z PUBLISH final -> s3://fresh-bc/habitat/review_tiles
-2026-12-28T15:19:12Z made from the review set in s3://fresh-bc/habitat/review_segment
-2026-12-28T15:19:18Z put keys.json and review.pmtiles
-2026-12-28T15:19:19Z put receipt.json
-2026-12-28T15:19:26Z read back 3 files, each as sent
-2026-12-28T15:19:26Z an unsigned request for each is refused (403)
-2026-12-28T15:19:26Z keys.json version cekCE4WTaXhp5BWNa5l15HYbTH0aHaIc
-2026-12-28T15:19:26Z review.pmtiles version H6DBCNf6W94OJgIrrQkhL7TdvW0Yh46B
-2026-12-28T15:19:26Z receipt.json version iPpZw9ZyN7hDFS1Uv0CObGhIbYudPEsS
-2026-12-28T15:19:26Z published
+2026-12-28T15:52:01Z PUBLISH final2 -> s3://fresh-bc/habitat/review_tiles
+2026-12-28T15:52:02Z made from the review set in s3://fresh-bc/habitat/review_segment
+2026-12-28T15:52:09Z put keys.json and review.pmtiles
+2026-12-28T15:52:10Z put receipt.json
+2026-12-28T15:52:17Z read back 3 files, each as sent
+2026-12-28T15:52:17Z an unsigned request for each is refused (403)
+2026-12-28T15:52:17Z keys.json version 3HuiXshYSBW1O3D28yqGPsBew6VyDez3
+2026-12-28T15:52:17Z review.pmtiles version qDTECzd0evkHzafmBQusGDhPyNQVGCHs
+2026-12-28T15:52:17Z receipt.json version C.t1PWTHbUnR3lCmx2eoDjrYtqugsS_c
+2026-12-28T15:52:17Z published

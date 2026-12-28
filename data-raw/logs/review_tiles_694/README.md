@@ -20,7 +20,7 @@ One PMTiles file a map draws the habitat review set from: a line per segment, wi
 
 The two distances are over 1,000 sampled segments. A tile unit at zoom 14 is 0.60 Web Mercator m. On the ground at these latitudes (50 to 56 degrees north) a Web Mercator metre is 0.56 to 0.64 m, so a unit is 0.33 to 0.38 m.
 
-**Built from `04795ae8` and uploaded on 2026-12-28 UTC.** Each file read back as it was sent, and an unsigned request for each is refused (`publish.log`, which gives their S3 versions).
+**Built from `ecd40276` and uploaded on 2026-12-28 UTC.** Each file read back as it was sent, and an unsigned request for each is refused (`publish.log`, which gives their S3 versions).
 
 ### Why one layer with a column per species and stage
 

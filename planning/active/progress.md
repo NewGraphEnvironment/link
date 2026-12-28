@@ -28,6 +28,8 @@
 
 - Round 6 (`review-round6.md`), an enumeration: 299 sentences, 251 hold, 42 are not claims, 6 are false in four findings, none inside a round 5 fix. The sentence on R's parser is cut to what was measured; the contract's example column, a usage line and a test comment are corrected. The contract's bytes are in the receipt, so the tiles are built, proved and published again.
 
+- Built, proved and published again from `ecd40276`: the tiles and `keys.json` have the bytes of the first publish, the receipt is new, 403 unsigned, and the four screens are the same pictures.
+
 ### Resume into a fresh session
 
 ### Resume
