@@ -1,0 +1,15 @@
+2026-12-28T04:47:49Z BUILD s3://fresh-bc/habitat/fwa/v1/manifest.json + s3://fresh-bc/habitat/review_grade/manifest.json
+2026-12-28T04:48:02Z built 1711228 rows on 199189 segments, 60.9 MB in 0.2 min
+2026-12-28T04:48:02Z BT_rear      5148.2 km tuned,   9372.0 km default
+2026-12-28T04:48:02Z BT_spawn     5569.1 km tuned,   5306.0 km default
+2026-12-28T04:48:02Z CH_rear      3464.6 km tuned,   4718.3 km default
+2026-12-28T04:48:02Z CH_spawn     1979.4 km tuned,   2464.6 km default
+2026-12-28T04:48:02Z CO_rear      4370.3 km tuned,   5323.2 km default
+2026-12-28T04:48:02Z CO_spawn     2555.7 km tuned,   3404.7 km default
+2026-12-28T04:48:02Z GR_rear      1039.5 km tuned,   1210.5 km default
+2026-12-28T04:48:02Z GR_spawn      623.8 km tuned,    800.8 km default
+2026-12-28T04:48:02Z SK_rear       842.0 km tuned,    859.3 km default
+2026-12-28T04:48:02Z SK_spawn      443.5 km tuned,    500.5 km default
+2026-12-28T04:48:02Z ST_rear      3646.1 km tuned,   5813.7 km default
+2026-12-28T04:48:02Z ST_spawn     2094.6 km tuned,   2597.9 km default
+2026-12-28T04:48:02Z recipe_id 797825c164aaa2aa3120f98511143457948ab3b643350e8f4cb9b1e81e202eec

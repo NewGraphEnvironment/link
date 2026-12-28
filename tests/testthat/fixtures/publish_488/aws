@@ -3,7 +3,8 @@
 # STUB_DIR holds store/<key>, versions.json, log.jsonl (one line per call, with
 # its start and end) and inflight/ (a file per put in progress). STUB_SLEEP
 # seconds per put; STUB_FAIL_KEY and STUB_NONE_KEY (substrings) make a put
-# fail, or answer with a None VersionId.
+# fail, or answer with a None VersionId. STUB_VERSIONING is the bucket's
+# versioning status (Enabled).
 import fcntl, hashlib, json, os, shutil, sys, time
 
 D = os.environ["STUB_DIR"]
@@ -75,7 +76,7 @@ elif op == "head-object":
         print("An error occurred (404) when calling the HeadObject operation: Not Found", file=sys.stderr)
         rc = 254
 elif op == "get-bucket-versioning":
-    print("Enabled")
+    print(os.environ.get("STUB_VERSIONING", "Enabled"))
 elif op in ("list-objects-v2", "list-object-versions"):
     pre = opt("--prefix")
     v = versions()
