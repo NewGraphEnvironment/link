@@ -754,7 +754,21 @@ The bucket is versioned but cannot be listed (<code>?versions</code> is AccessDe
 <li>
 <strong>No desktop GeoPackage.</strong> A GDAL or QGIS with the Parquet driver reads the file, and <code>ogr2ogr -f GPKG review.gpkg segments.parquet</code> makes one.</li>
 <li>Proof and evidence: <code>data-raw/logs/review_segment_332/</code>.</li>
-</ul><p><strong>Private under <code>habitat/</code> (2026-12-28).</strong> The review sets, <code>habitat/review_grade/</code> and <code>habitat/review_segment/</code>, are working sets that stay private, so a public read grant on <code>habitat/</code> must leave them out.</p>
+</ul><p><strong>The review tiles: the review set as one file a map draws from (#694).</strong> <code><a href="reference/lnk_review_tiles_build.html">lnk_review_tiles_build()</a></code> makes them from a review set alone, with no database, and <code>data-raw/habitat_review_tiles_publish.R</code> builds and publishes them at <code>s3://fresh-bc/habitat/review_tiles/</code>, private and replaced by each build: <code>review.pmtiles</code>, <code>keys.json</code> and <code>receipt.json</code>. Contract: <code>inst/extdata/review_tiles_v1.yaml</code>.</p>
+<ul><li>
+<strong>One layer, <code>habitat_review</code>, with one feature per segment</strong> and a column per species and stage (<code>bt_rear_habitat_tuned</code>, <code>bt_rear_grade_class</code>), access once per species (<code>bt_access</code>). A layer per species and stage would make the file 2.4 times the size, and a map would fetch every layer of a tile anyway.</li>
+<li>
+<strong>What is blank in the set is absent in the tiles, never 0.</strong> <code>grade</code> is rounded to 4 decimals, so a 0 is a grade under 0.00005; colour by <code>grade_class</code>.</li>
+<li>
+<strong><code>keys.json</code> holds what a map says beside the lines,</strong> for every key, the ones with no lines (westslope cutthroat) included: status, what is drawn, the difference, and the three limits that go beside the grades. tippecanoe carries no metadata of ours.</li>
+<li>
+<strong>Make them again whenever the review set is replaced:</strong> <code>Rscript data-raw/habitat_review_tiles_publish.R --dir=&lt;dir&gt;</code>, then the same with <code>LNK_PUBLISH=1</code>, from a commit with nothing uncommitted and into a directory outside the checkout. About half a minute. PUBLISH refuses tiles whose receipt names another recipe or other bytes than the review set published then; nothing makes published tiles follow a set replaced later.</li>
+<li>
+<strong>The build reads its own file back</strong> before it writes the receipt, because tippecanoe can stop part way and leave a file that opens: the top zoom must be 14 and hold as many segments as were written.</li>
+<li>
+<strong>Compare decoded measures with duckdb or a JSON parser, not <code><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric()</a></code>:</strong> on some machines R’s own parser is off in the last bit, which reads as tiles that lost digits.</li>
+<li>Proof, a page that opens the file, and evidence: <code>data-raw/logs/review_tiles_694/</code>.</li>
+</ul><p><strong>Private under <code>habitat/</code> (2026-12-28).</strong> The review sets, <code>habitat/review_grade/</code> and <code>habitat/review_segment/</code>, and the tiles made from them, <code>habitat/review_tiles/</code>, are working sets that stay private, so a public read grant on <code>habitat/</code> must leave them out.</p>
 <p><strong>Not yet:</strong> public read (an infrastructure change after the account’s budget and anomaly alerts; it will grant <code>s3:GetObjectVersion</code> beside <code>s3:GetObject</code> on <code>habitat/</code> only, so an anonymous reader can name the versions a manifest lists, owner 2026-11-29); discharge from wet’s <code>discharge.fwa_v1_segment_monthly</code> (#331).</p>
 </div>
 <div class="section level2">

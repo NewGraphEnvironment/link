@@ -182,6 +182,9 @@
 - [`lnk_review_build()`](https://newgraphenvironment.github.io/link/reference/lnk_review_build.md)
   : Write the habitat review set
 
+- [`lnk_review_tiles_build()`](https://newgraphenvironment.github.io/link/reference/lnk_review_tiles_build.md)
+  : Build map tiles of the habitat review set
+
 - [`lnk_rollup_wsg()`](https://newgraphenvironment.github.io/link/reference/lnk_rollup_wsg.md)
   : Roll up per-(WSG, species) length metrics from persisted state
 
