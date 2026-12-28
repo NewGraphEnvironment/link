@@ -20,7 +20,15 @@
 - `review_set_proof.R` (Phase 5) written and dry-run on the published set against itself: 21 of 23 checks pass, the two on what moved fail, as they must.
 - The published review set and grades are copied aside, outside the checkout, before anything replaces them.
 
-**Where this stands (15:55 UTC).** Phase 1 is done but for the review's end; Phase 2's chain is running. Next, in order:
+**Where this stands (2026-12-28, 18:00 UTC). It replaces the 15:55 note below.**
+
+- Phase 2 done: the chain ended at 17:33 UTC, `proof.R` passes for both bundles, the three altered copies fail. Phase 3 done: published and read back 17:40 UTC, manifest md5 `54530b299a3d2f0697f584a53766bd58`. Evidence at `9248dc1e`.
+- Phase 4 done but for its PR: graded, every row equal to the last set's, published and read back. The knowledge repository's branch `review-grades-open-flow-limits` holds the page, the two logs and one review fix, not yet pushed; code-check round 1 of it had 2 findings (a stale header comment, fixed; the page names this branch's files, so **link merges first**, and its PR body says so). Rounds 2 and 3 still owed there.
+- #698 (the tiles) merged at 16:46 UTC as 0.119.0, and main is merged in (`fc744a3f`). The fourth limit and the docs are at `5af9efbb`.
+- The review set is built from a clean worktree at `5af9efbb`, outside the checkout, and `review_set_proof.R` passes 23 of 23. **Not published:** it waits for code-check round 4 (`review-round4.md`) to clear the contract's new sentence, because the receipt names the contract file's sha. If round 4 changes `inst/`, `R/` or a yaml, build it again.
+- Next: read round 4, fix, publish the set, build, prove (`review_tiles_694/proof.R <tiles> <set> <out>`, and `altered.R`) and publish the tiles, commit both proofs and receipts to the evidence folder, one more covering round if anything outside `planning/` changed, the verdict (step 4b, enumeration, `INSIDE=yes`), archive, PRs.
+
+**Where it stood at 15:55 UTC.** Phase 1 is done but for the review's end; Phase 2's chain is running. Next, in order:
 
 0. Round 3 has ended: 85 guard points and 43 sentences walked, 2 findings, both fixed (`run.sh` refuses an earlier run's `streams_parent` folders before it builds; the RUNBOOK says the other groups' habitat stays at the old limits). No path was found from an unproved build to the live export. The verdict waits for the round that covers the docs, evidence and contract commits still to come.
 1. (Done but for the verdict.) Code-check round 3 is an enumeration (`review-round3.md`). Fix what it finds, commit as `Code-check round 3 fixes (#690)`, and once it holds, write the verdict with `/code-check` step 4b: `ENDED=enumeration`, `ROUNDS=3`, `INSIDE=yes`, the set and its size from the round's file. Later commits outside `planning/active/` and `research/` (evidence, CLAUDE.md, NEWS, the contract sentence) stale it, so the last round comes after them.
