@@ -14,6 +14,7 @@ review_rows <- function(config = c("tuned", "default")) {
     downstream_route_measure = c(0, 100.25, 0, 0),
     upstream_route_measure = c(100.25, 250, 80, 80),
     linear_feature_id = c(1L, 1L, 2L, 2L),
+    stream_order = c(3L, 3L, 6L, 6L),
     edge_type = c(1000L, 1000L, 1250L, 1250L),
     length_metre = c(100.25, 149.75, 80, 80),
     accessible = c(TRUE, FALSE, TRUE, TRUE),
@@ -42,7 +43,7 @@ review_keys <- function() {
   k$rule_id <- paste0(k$species_code, "_", k$stage, "_v1")
   k$rule_published <- ifelse(k$grades == "none", NA, "mad>=0.35")
   k$rule_drawn <- "mad>=0.041"
-  k$difference <- NA_character_
+  k$difference <- ifelse(k$drawn == "part", "no upper gradient", NA)
   k$link_config <- "tuned"
   k$link_run_uid <- "U-tuned"
   k

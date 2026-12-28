@@ -49,7 +49,8 @@ The plan was reviewed before the baseline: `review-plan.md`.
 
 ## While building (2026-12-28)
 
-- **`altered.R` writes its copies without the `geo` metadata,** so `proof.R`'s "GDAL opens it" fails on all four for that reason and says nothing about the alteration. Carry the metadata over, or say so in the evidence README.
+- `altered.R` first wrote its copies without the `geo` metadata, so `proof.R`'s "GDAL opens it" failed on all four whatever had been altered. The copies now carry it, and each fails only the checks for its own change.
+- **`accessible` false with `access` 1 (64 rows):** side channels and connections with the watershed codes of a main-stem reach that holds a barrier. The habitat step compares other streams by code alone and blocks them; `access` reads measures and does not. No barrier was lifted (code-check round 2).
 - Trial build, uncommitted tree, cached inputs: 10.4 s, 1,711,228 rows, 199,189 segments, 60,906,880 bytes. Lines at most 3.3e-10 m off `length_metre`; ends at most 1.6e-10 m off their atlas feature.
 - **`default` draws more rearing than the tuned config** in the four groups (km): BT 9,372.0 against 5,148.2, CH 4,718.3 / 3,464.6, CO 5,323.2 / 4,370.3, GR 1,210.5 / 1,039.5, SK 859.3 / 842.0, ST 5,813.7 / 3,646.1.
 - **duckdb 1.5.6 reads a BLOB column named by a file's `geo` metadata as `GEOMETRY(...)`,** with no spatial extension loaded; `SET enable_geoparquet_conversion = false` gives the stored bytes, which a check of the written column types needs.

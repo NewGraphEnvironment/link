@@ -44,6 +44,31 @@ does not keep versions,a set that should not go up,4,0,6,caught
 with no / at its end,a set that should not go up,0,1,8,caught
 is not the file sent,a set that is readable,1,0,2,caught
 was not refused with a 403,a set that is readable,2,0,1,caught
+column blue_line_key,one row per segment and key,11,0,29,caught
+column downstream_route_measure,one row per segment and key,10,0,30,caught
+column upstream_route_measure,one row per segment and key,1,0,39,caught
+column watershed_group_code,one row per segment and key,1,0,39,caught
+column linear_feature_id,one row per segment and key,1,0,39,caught
+column stream_order,one row per segment and key,1,0,39,caught
+column edge_type,one row per segment and key,1,0,39,caught
+column length_metre,one row per segment and key,3,0,37,caught
+column species_code,one row per segment and key,20,0,20,caught
+column stage,one row per segment and key,17,0,23,caught
+column accessible,one row per segment and key,1,0,39,caught
+column access,one row per segment and key,1,0,39,caught
+column habitat_tuned,one row per segment and key,5,0,35,caught
+column habitat_default,one row per segment and key,3,0,37,caught
+column stream_branch,one row per segment and key,1,0,39,caught
+column grade,one row per segment and key,2,0,38,caught
+column grade_class,one row per segment and key,1,0,39,caught
+column no_grade,one row per segment and key,2,0,38,caught
+column rule_id,one row per segment and key,1,0,39,caught
+column status,one row per segment and key,2,0,38,caught
+column drawn,one row per segment and key,1,0,39,caught
+column rule_published,one row per segment and key,1,0,39,caught
+column rule_drawn,one row per segment and key,1,0,39,caught
+column difference,one row per segment and key,1,0,39,caught
+column grades,one row per segment and key,2,0,38,caught
 (none),a config with no one,0,0,4,passes
 (none),a file that is not what was asked,0,0,6,passes
 (none),a key table that disagrees,0,0,11,passes
@@ -54,4 +79,5 @@ was not refused with a 403,a set that is readable,2,0,1,caught
 (none),each line is cut,0,0,12,passes
 (none),grades files that are not,0,0,8,passes
 (none),grades of another build,0,0,6,passes
+(none),one row per segment and key,0,0,40,passes
 (none),parts that are not what,0,0,5,passes

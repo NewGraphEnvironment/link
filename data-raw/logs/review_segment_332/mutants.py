@@ -4,7 +4,8 @@
 The SQL checks are switched off inside the tests themselves (expect_cause());
 these are the checks written in R. Each mutant is a copy of the package in which
 the statement holding a message no longer stops or reports; the test that covers
-it must then fail. Usage, from the repo root, with R_LIBS as for the tests:
+it must then fail. Then one column at a time is written with a wrong value, which
+the test of the rows must catch. Usage, from the repo root, with R_LIBS as for the tests:
 
     python3 data-raw/logs/review_segment_332/mutants.py <scratch dir> <out.csv>
 """
@@ -60,6 +61,11 @@ MUTANTS = [
     ("is not the file sent", "a set that is readable"),
     ("was not refused with a 403", "a set that is readable"),
 ]
+# one wrong value per column the file is written from, by the column's type
+WRONG = {"integer": "%s + 1", "double": "%s + 1", "string": "%s || 'x'", "logical": "NOT (%s)"}
+COLS = re.findall(r"- name: (\w+)\n    type: (\w+)", open("inst/extdata/review_segment_v1.yaml").read())
+COLS = [(n, t) for n, t in COLS if t in WRONG]
+WRITTEN = "  ex <- .lnk_review_exprs(ct)\n"
 TOKENS = [("bad <- c(bad,", "off_ <- c(bad,"), (".lnk_review_refuse(", "list("),
           ("stop(", "list("), ("differs(", "(function(...) NULL)(")]
 R = r"""
@@ -84,7 +90,13 @@ def run(job):
         shutil.copytree(p, os.path.join(d, p))
     for p in ("DESCRIPTION", "NAMESPACE"):
         shutil.copy(p, d)
-    if marker:
+    if marker and marker.startswith("column "):
+        name = marker.split()[1]
+        assert text.count(WRITTEN) == 1
+        wrong = WRONG[dict(COLS)[name]] % "%s"
+        text = text.replace(WRITTEN, WRITTEN + '  ex[["%s"]] <- sprintf("%s", ex[["%s"]])\n' % (name, wrong, name))
+        open(os.path.join(d, SRC), "w").write(text)
+    elif marker:
         assert text.count(marker) == 1, (marker, text.count(marker))
         at = text.index(marker)
         hits = [(text.rfind(a, 0, at), a, b) for a, b in TOKENS]
@@ -110,8 +122,9 @@ def run(job):
 scratch, out = sys.argv[1:3]
 text = open(SRC).read()
 jobs = [(0, m, w, scratch, text) for m, w in MUTANTS]
+jobs += [(0, "column " + n, "one row per segment and key", scratch, text) for n, _ in COLS]
 # the unchanged source passes every test the mutants fail
-jobs += [(0, None, w, scratch, text) for w in sorted({w for _, w in MUTANTS})]
+jobs += [(0, None, w, scratch, text) for w in sorted({w for _, w in MUTANTS} | {"one row per segment and key"})]
 jobs = [(i,) + j[1:] for i, j in enumerate(jobs)]
 with ThreadPoolExecutor(8) as ex:
     rows = list(ex.map(run, jobs))

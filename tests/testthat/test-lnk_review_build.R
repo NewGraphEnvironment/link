@@ -69,7 +69,7 @@ test_that("one row per segment and key, with each config's flag and the grade", 
   expect_false(a$habitat_default)
   expect_identical(a$grade, 0.9)
   expect_identical(a$status, "tuned")
-  # the same segment's spawning reads the other flag, and has no grade file
+  # spawning has no grade file
   b <- at(10L, 0, "BT", "spawn")
   expect_true(b$habitat_tuned)
   expect_true(is.na(b$grade) && is.na(b$no_grade) && is.na(b$stream_branch))
@@ -78,6 +78,35 @@ test_that("one row per segment and key, with each config's flag and the grade", 
   c1 <- at(20L, 0, "CO", "rear")
   expect_identical(c1$no_grade, "withheld")
   expect_false(c1$habitat_tuned)
+  # every column taken from a part, written out from review_rows(): rear reads
+  # rearing and spawn spawning, on rows where the two differ
+  want <- list(
+    downstream_route_measure = c(0, 0, 100.25, 100.25, 0, 0, 0, 0),
+    upstream_route_measure = c(100.25, 100.25, 250, 250, 80, 80, 80, 80),
+    watershed_group_code = rep(c("ADMS", "BULK"), each = 4L),
+    linear_feature_id = rep(c(1L, 2L), each = 4L),
+    stream_order = rep(c(3L, 6L), each = 4L),
+    edge_type = rep(c(1000L, 1250L), each = 4L),
+    length_metre = c(100.25, 100.25, 149.75, 149.75, 80, 80, 80, 80),
+    accessible = c(TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, TRUE, TRUE),
+    access = c(2L, 2L, 0L, 0L, 1L, 1L, 1L, 1L),
+    habitat_tuned = c(TRUE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE),
+    habitat_default = c(TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE))
+  for (n in names(want)) expect_identical(x[[n]], want[[n]], label = n)
+  # every column taken from the key, on that key's rows
+  k <- review_keys()
+  k <- k[match(paste(x$species_code, x$stage), paste(k$species_code, k$stage)), ]
+  for (n in c("rule_id", "status", "drawn", "rule_published", "rule_drawn",
+              "difference", "grades")) {
+    expect_identical(x[[n]], k[[n]], label = n)
+  }
+  # every column taken from a grade row; the keys with no grade file are blank
+  g <- list(
+    stream_branch = rep(c(TRUE, NA), 4L),
+    grade = c(0.5, NA, NA, NA, 0.9, NA, NA, NA),
+    grade_class = c("0.4-0.6", NA, NA, NA, "0.8-1", NA, NA, NA),
+    no_grade = c(NA, NA, "not_accessible", NA, NA, NA, "withheld", NA))
+  for (n in names(g)) expect_identical(x[[n]], g[[n]], label = n)
   # each segment's own line
   expect_equal(x$xmin, 1e6 + x$blue_line_key + 0.1)
   expect_equal(r$summary$km_tuned_BT_rear, 0.18025)
