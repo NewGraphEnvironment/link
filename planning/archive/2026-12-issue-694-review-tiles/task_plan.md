@@ -84,7 +84,7 @@ Changed by the review: the screenshots stay out of this public repository.
 - [x] RUNBOOK §6d, "The review tiles", and the paragraph on what stays private under `habitat/` names `review_tiles/` too
 - [x] `data-raw/logs/review_tiles_694/README.md`: what was measured, the three layouts' figures, the proof
 - [x] CLAUDE.md status block
-- [ ] PR body: `Bump: minor`, and each of the issue's "Done when" lines with its evidence
+- [x] PR body: `Bump: minor`, and each of the issue's "Done when" lines with its evidence
 
 ## Owed at the end (reported, done after merge)
 
@@ -95,8 +95,8 @@ Changed by the review: the screenshots stay out of this public repository.
 
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 - The tiles are at their path with their sources' sha256s in the receipt, and an unsigned request answers 403: `publish.log`.
 - Flags and grades match the review set in each group: `proof.R`, and the altered copy that fails it.
