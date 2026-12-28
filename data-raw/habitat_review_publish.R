@@ -18,13 +18,15 @@
 #
 #   1. The directory must match its receipt, the receipt must say link's tree
 #      was clean, and the bucket must keep versions.
-#   2. The two Parquet files go up, then receipt.json, so a failed upload
-#      leaves no receipt that names files which are not there.
+#   2. The two Parquet files go up, then receipt.json. Over a set already there,
+#      a failed upload leaves the old receipt beside new files, whose sha256 it
+#      does not match: run PUBLISH again.
 #   3. All three are read back by SHA-256, and an unsigned request for each
 #      must be refused (HTTP 403): the set is private.
 #
-# Build from a commit with nothing uncommitted, an untracked file included, and
-# into a directory outside the checkout; PUBLISH refuses the set otherwise.
+# Build from a commit with nothing uncommitted, an untracked file included, or
+# PUBLISH refuses the set. Give a directory outside the checkout: one inside it
+# is itself an untracked file, so the next build would be refused.
 #
 # Database for BUILD: local docker fwapg by default; override with
 # LNK_EXPORT_DB / LNK_EXPORT_HOST / LNK_EXPORT_PORT / LNK_EXPORT_USER /

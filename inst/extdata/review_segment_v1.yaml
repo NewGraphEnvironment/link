@@ -15,7 +15,7 @@
 # A row exists for every segment of the groups a key names, whether the rule
 # draws it or not, so a line repeats once per species and stage. Never sum
 # length_metre over species or stages. link models no atlas line without a local
-# watershed code (mostly side channels; 1,106 of 65,616 km in BULK, MORR, PINE
+# watershed code (mostly side channels; 1,107 of 65,617 km in BULK, MORR, PINE
 # and SETN), so those have no row: a gap there is not "no habitat".
 #
 # What a grade is, and two limits to carry beside it:
@@ -78,7 +78,11 @@ cols:
     notes: rear or spawn.
   - name: accessible
     type: logical
-    notes: No natural barrier to the species below. The same under both configs.
+    notes: >-
+      No natural barrier to the species below, as the model's habitat step read
+      it. Where it is false and access is 1 or 2, access is right: a barrier was
+      lifted afterwards, and the row draws no habitat and has no grade. The same
+      under both configs.
   - name: access
     type: integer
     notes: >-

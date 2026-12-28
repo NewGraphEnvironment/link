@@ -6,8 +6,12 @@
 set -euo pipefail
 step="$1"; dir="$2"
 ev=data-raw/logs/review_segment_332
-# home folders stay out of a committed log
-tidy() { grep -v 'duckdb\|re-downloaded\|Secrets are lost\|This is removed' | sed "s#$HOME#~#g"; }
+# home folders stay out of a committed log, and so does duckdb's start-up notice,
+# matched by its own whole lines so an error that names duckdb is kept
+tidy() {
+  grep -vE '^(duckdb keeps downloaded extensions and secrets in a temporary directory:|This is removed when the R session ends\.|. Extensions are re-downloaded each session\.|. Secrets are lost\.|. /.*/Rtmp[A-Za-z0-9]+/duckdb|. Run duckdb\(shared_home = (TRUE|FALSE)\).*|. See \?duckdb_storage for details and alternatives\.)$' \
+    | sed "s#$HOME#~#g"
+}
 case "$step" in
   build)
     Rscript data-raw/habitat_review_publish.R --dir="$dir" 2>&1 | tidy | tee "$ev/build.log"

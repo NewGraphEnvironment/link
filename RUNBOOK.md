@@ -2037,8 +2037,10 @@ which is its only index). Contract: `inst/extdata/review_segment_v1.yaml`.
   repeats once per key and zstd then stores it about once: 61 MB, against 442
   ordered by species and stage.
 - **The atlas has lines with no segment.** link models no line without a local
-  watershed code (1,106 of 65,616 km in the four groups, mostly side channels),
+  watershed code (1,107 of 65,617 km in the four groups, mostly side channels),
   so a gap on the map is not "no habitat".
+- **`accessible` can be false where `access` is 1** (64 rows of 1,711,228):
+  `access` is right (§3), and those rows draw no habitat and hold no grade.
 - **No desktop GeoPackage.** A GDAL or QGIS with the Parquet driver reads the
   file, and `ogr2ogr -f GPKG review.gpkg segments.parquet` makes one.
 - Proof and evidence: `data-raw/logs/review_segment_332/`.

@@ -9,6 +9,11 @@ scratch <- args[2]
 duck <- DBI::dbConnect(duckdb::duckdb())
 invisible(DBI::dbExecute(duck, "SET enable_geoparquet_conversion = false"))
 at <- "blue_line_key = (SELECT min(blue_line_key) FROM t WHERE grade IS NOT NULL)"
+# the copies keep the file's own geo metadata, so only the change can fail
+geo <- DBI::dbGetQuery(duck, sprintf(
+  "SELECT decode(value) AS v FROM parquet_kv_metadata('%s')
+    WHERE decode(key) = 'geo'", file.path(src, "segments.parquet")))$v
+stopifnot(length(geo) == 1L)
 # what to select in place of the file's rows
 alter <- c(
   flag = "* REPLACE (CASE WHEN %s THEN NOT habitat_default ELSE habitat_default END AS habitat_default)",
@@ -21,9 +26,9 @@ for (n in names(alter)) {
   file.copy(file.path(src, "keys.parquet"), d, overwrite = TRUE)
   invisible(DBI::dbExecute(duck, sprintf(
     "COPY (WITH t AS (SELECT * FROM read_parquet('%s')) SELECT %s FROM t)
-       TO '%s' (FORMAT parquet, COMPRESSION zstd)",
+       TO '%s' (FORMAT parquet, COMPRESSION zstd, KV_METADATA {geo: '%s'})",
     file.path(src, "segments.parquet"), sprintf(alter[[n]], at),
-    file.path(d, "segments.parquet"))))
+    file.path(d, "segments.parquet"), gsub("'", "''", geo, fixed = TRUE))))
 }
 DBI::dbDisconnect(duck, shutdown = TRUE)
 rows <- parallel::mclapply(names(alter), function(n) {

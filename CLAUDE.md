@@ -24,9 +24,9 @@ The settled findings behind the methods (what is known, with provenance and the 
 **Owed:** tell the knowledge repository the path, the columns, the row count and the four species with no key (CM, KO, PK, RB), and file the review-map tiles issue with this file as its source; tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_grade/` and `review_segment/`; fresh 0.62.0 and a current crate into each host's shared library.
 
 **Facts not worth re-deriving:**
-- **Some atlas lines have no segment:** the builds model none without a local watershed code (1,106 of 65,616 km in the four groups, mostly side channels), so a gap on a map of segments is not "no habitat".
+- **Some atlas lines have no segment:** the builds model none without a local watershed code (1,107 of 65,617 km in the four groups, mostly side channels), so a gap on a map of segments is not "no habitat".
 - **duckdb 1.5 reads a GeoParquet column as its own `GEOMETRY` type;** `SET enable_geoparquet_conversion = false` gives the stored WKB.
-- **A new export of either config, or new grades, stops the next build unless both agree** on the run, the hash, the groups and the segments.
+- **A new `default_tuned_parent` export or new grades stop the next build unless the two agree** on the run, the hash and the groups; a new `default` export stops it only where its segments or access differ.
 
 ## Status (2026-12-26) — filled-discharge exports, test schemas named per run, remote drops that report failure (#683)
 
