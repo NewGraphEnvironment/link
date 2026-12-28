@@ -94,3 +94,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-27, the build
+
+- Resumed at d663e7ea: `CLAUDE.md` alone had moved on main (a conventions sync), so the plan stood; the go re-read printed nothing else new
+- `planning/backlog.md` written from `backlog_edits.py`: 7 edits, coverage 21/21, every open move ticks on a copy, `lanes` with no clash, scan clean
+- #502's batch section written from the file and its head edited; #687's two asks edited; the order put on #332 as a comment
+- The research issue filed: #689, placed by the next pass
+- Next: `/code-check branch`, archive, PR

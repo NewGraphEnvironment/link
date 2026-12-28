@@ -53,12 +53,12 @@ No plan gate in this pane: drafted for the coordinator's plan gate, which passes
 
 ## Phase 1: write the pass, file the research issue, open the PR
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5 with `SWEEP_ISSUE=688`: the re-read makes the draft with `planning/active/backlog_edits.py` over origin's file. Apply each line it prints, correct any clause of the `**Verified:**` block that has moved (#332's state above all), then the draft becomes `planning/backlog.md`. Run the coverage check
-- [ ] Step 6: no umbrella is filed, so `UMBRELLAS=0`; the scan reads the file
-- [ ] Step 7: no umbrella and no closure. File the research issue from `findings.md`, after a duplicate search. Run the tick check, `lanes` and the model check
-- [ ] Also in step 7: the umbrella block with `MOVES="17"` rewrites #502's batch section from the file. `findings.md` lists the `UMBRELLA-LOST` lines read at the plan, none of which has to be carried. Then the two hand edits there, #502's head and #687's body, by the rule `findings.md` gives, and the comment on #332. Run the umbrella block again after any later edit to `planning/backlog.md`
-- [ ] Step 8 on this branch, never the default branch
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] `/backlog-sweep` step 5 with `SWEEP_ISSUE=688`: the re-read makes the draft with `planning/active/backlog_edits.py` over origin's file. Apply each line it prints, correct any clause of the `**Verified:**` block that has moved (#332's state above all), then the draft becomes `planning/backlog.md`. Run the coverage check
+- [x] Step 6: no umbrella is filed, so `UMBRELLAS=0`; the scan reads the file
+- [x] Step 7: no umbrella and no closure. File the research issue from `findings.md`, after a duplicate search. Run the tick check, `lanes` and the model check
+- [x] Also in step 7: the umbrella block with `MOVES="17"` rewrites #502's batch section from the file. `findings.md` lists the `UMBRELLA-LOST` lines read at the plan, none of which has to be carried. Then the two hand edits there, #502's head and #687's body, by the rule `findings.md` gives, and the comment on #332. Run the umbrella block again after any later edit to `planning/backlog.md`
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push
 - [ ] `/planning-archive`, then `/gh-pr-push`, with the push re-read between them over the archived `findings.md` (`FROZEN=`); the PR body carrying `Closes #688` outside any code span

@@ -321,6 +321,22 @@ release is v0.66.0, past link's pin of v0.62.0, which no open issue here asks fo
 the research check (1 file flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it
 is) · the pass's own issue, #682 · one umbrella filed, for move 52
 
+**Verified:** 2026-12-27 against 21 open issues · **Produced by:** a read of the one open issue the file did
+not place (#687, no comments) and of the bodies of the placed ones; #687's premise against `origin/main` (d0045d3c,
+link 0.117.1): five bundles read wet's flow (`default_mad`, `default_minimal_mad`, `default_tuned`, `default_tuned_xing`
+and `default_tuned_parent`), `data-raw/discharge_wet_load.R` exits without loading where any load of it is present, and
+wet's loader refuses a table that lacks the new `area_source` column, so no host reloads it unasked and #687 is open;
+the wet release link pins (v0.4.7) reads the new build's manifest; open work in the organization's other repositories on
+the subject (`org:NewGraphEnvironment is:open area_source`): the same reload is open in two of them, against the same
+table, and the knowledge repository's next flow retune waits on a province-wide `default_minimal_mad` build, owed since
+#601 and named by no open issue here until this pass; the outside waits re-read: crate's snapshot contract (move 15),
+fwapg's decision on the default downstream walk (#366) and the habitat review map (move 25), all still open; fresh's
+latest release is v0.67.0, past link's pin of v0.62.0, which no open issue here asks for; every move in move 17's
+`waits on` is ticked, so it waits on the operator's word alone; no open move is claimed and no pull request is open, and
+#332 on the publish track is claimed, its plan written and its build not begun at this read; the research check (2 files
+flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it is, and
+`research/recompute_cost.md` on age, for which one issue is filed) · the pass's own issue, #688 · no umbrella filed
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -358,7 +374,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/594 | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (2 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39, 40, 45, 51 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (3 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39, 40, 45, 51 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
@@ -431,7 +447,7 @@ built and knowledge#120 reads it.
 | 22 | #499 | publish in parallel, and the public read: #488, #334 | 2 | worker pool or the CLI's parallel copy; whether the public read is ready | — | both are `habitat_publish.R`'s publish step; one full publish measures it |
 | 23 | #500 | load an export's input snapshots: #491 | 1 | crate#66's contract; the crate release pinned | — | after batch 21 settles the table layout the loader writes into |
 | 24 | #501 | rainbow trout back in `default`: #497, #402 | 2 | how a rainbow trout record is told from steelhead; the pending rows | — | one record rule, one overlay, one `acc` row, before the provincial runs |
-| 25 | #502 | province-wide builds at the new tokens: #490, #510 | 2 | the run decisions; whether move 11's `acc` row goes first | — | the parent-gradient build needs `default` and `default_minimal` at one `acc` |
+| 25 | #502 | province-wide builds at the new tokens: #490, #510, #687 | 3 | the run decisions; whether move 11's `acc` row goes first; whether the `default_minimal_mad` run rides these runs | — | the parent-gradient build needs `default` and `default_minimal` at one `acc` |
 | 26 | #507 | fresh's internals by argument: #504 | 1 | formals link passes or full signatures; before or after fresh#329 | — | one pin bump to fresh 0.56.0 and one pre-run gate pay for both |
 | 27 | #531 | study-area runs at 0.95.0: #527, #522, #525 | 3 | #522's option; whether a finished run drops its working schemas by default | — | one end-to-end `study_area_run.sh` on a small closure proves all three |
 | 28 | #532 | the PSCIS placement in the persist schema: #529 | 1 | the table's name and key | — | one persisted table and its init |
@@ -826,7 +842,7 @@ provincial builds stale.
 
 - [ ] Carried by move 17, #502
 
-**Touches:** `research/study_area_run.md`, `data-raw/logs/study_area_run/`, `data-raw/logs/host_speeds.tsv`, `data-raw/logs/build_minutes.csv`, `data-raw/logs/host_speeds_history.tsv`, `data-raw/logs/pretest/`, a new `data-raw/logs/hosts_ready_510/`, a new `data-raw/logs/default_run_502/`, a new `data-raw/logs/streams_parent_502/`, `CLAUDE.md`
+**Touches:** `research/study_area_run.md`, `data-raw/logs/study_area_run/`, `data-raw/logs/host_speeds.tsv`, `data-raw/logs/build_minutes.csv`, `data-raw/logs/host_speeds_history.tsv`, `data-raw/logs/pretest/`, a new `data-raw/logs/hosts_ready_510/`, a new `data-raw/logs/default_run_502/`, a new `data-raw/logs/streams_parent_502/`, a new `data-raw/logs/wet_reload_687/`, `research/habitat_discharge.md`, `research/minimal_network.md`, `CLAUDE.md`
 
 #510 (the host steps owed after 0.87.0 and 0.88.0: fresh in each host's library, `lnk_persist_init()` per
 schema at a quiet time, `snapshot_bcfp.sh --force` per host, the variants bases, the next PUBLISH's minutes)
@@ -839,10 +855,37 @@ decisions stated per run; whether move 11's `acc` row goes in first. It waits on
 builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 37 and 38, so the runs wait on them through it. Move 45 (the kokanee spawning step, which stopped 13 groups of the 2026-12-16 run) lands before it too.
 PR #663 (#661, the dams numbered by `cabd_id`) merges before it too: without it a run on more than one host can stop at the host pre-flight, and #510's `snapshot_bcfp.sh --force` on each host comes after its release, since the dams' digest changes once at the first load with it.
 Move 51 (coho in the Nazko, #669, which moves the `acc` token of `default` and the bundles that extend it) lands before it too, so the builds carry it and are not owed again (merged 2026-12-25, PR #679).
-Move 52 merges before this move's pre-run gate or after its runs, if batch 69 edits `R/lnk_discharge.R`, which the gate watches.
+Move 52 merges before this move's pre-run gate or after its runs, if batch 69 edits `R/lnk_discharge.R`, which the gate watches (merged 2026-12-26, PR #685).
+#687 (reload wet's published flow) is a host step of this move: the `default_mad` run reads wet, so the reload comes
+before that bundle's pre-run gate. It may also be done alone, ahead of the move, and must be before any build of a bundle
+that reads wet that starts sooner: nothing in a run warns that the load is old. A build uploaded on 2026-12-27 gives
+20,497 segments the flow at the segment in place of the flow further down their river. In order:
+(1) Read the comment on `discharge.fwa_v1_segment_monthly`: it names the load. Two other repositories have the same
+reload of this table open, so one of them may have done it.
+(2) Where it is older, copy its annual pick (`scenario = 'historical' and month = 0 and pick`, about 4.5 M rows) to a side
+table that names its load, since #687's count needs the old flow and wet replaces its published parts in place.
+(3) Confirm that `wet::wet_catalog()` reads the manifest, then drop the table by hand at a time nothing reads it: a load
+that fails after the drop leaves no table. `data-raw/discharge_wet_load.R` alone does not reload (it exits where any load is
+present, and under `--force` wet's loader refuses the old table for its missing `area_source` column).
+(4) **Load back what the host held.** A comment that ends in `; subset` and a filter means a part, and the script restores
+the annual pick; without it the table holds every month and source, which other work reads, and only
+`wet::wet_db_load(conn, wet::wet_catalog())` restores it.
+The dispatcher goes first, then each persistent worker by hand, since a worker's prep only checks that its load is the
+dispatcher's. A cloud host loads at its prep, and stops if the published build is not the dispatcher's.
+After the reload, export no build that read the old load: an export takes the flow from the table as it is now, so new
+flow would sit beside old habitat flags (the manifest's `wet_load.matches` then reads false). The builds of December 2026
+in `fresh_default_mad`, `fresh_default_tuned` and `fresh_default_tuned_parent` are such builds: they read a load built on
+2026-10-24, before wet's blended water balance (live 2026-12-15) too. So #687's second ask, how many segments change habitat
+class, is answered as the segments whose flow crosses one of the bundle's discharge floors between the copied pick and the
+new one, per species and stage, with both changes to the flow counted together and said so; the plan may choose better.
+The plan also asks at its gate whether the province-wide `default_minimal_mad` run rides these runs: owed since #601 on the
+operator's word, it reads wet too, and the knowledge repository's next flow retune waits on it. If it does not, the plan
+files it as its own issue.
+#332, on the publish track, plans rows in `data-raw/pretest_inputs.csv`, and any change to that file voids a gate record,
+so it merges before this move's gate or after its runs.
 knowledge waits on it: its publish umbrella,
 knowledge#301, which took in knowledge#220 on 2026-11-29.
-Members: #490, #510.
+Members: #490, #510, #687.
 
 ### 26. fresh's internals pinned by argument, at fresh 0.56.0
 
