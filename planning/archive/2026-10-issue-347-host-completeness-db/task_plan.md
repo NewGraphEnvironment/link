@@ -28,7 +28,7 @@ They were saved only because the operator paused the driver (`kill -STOP`) befor
 Measured while planning:
 - "Finished" in the DB is `<schema>.log` row with this `run_uid` and **`date_end` NOT NULL** (the issue says `date_completed`; that column does not exist). `date_end` is set by `.lnk_log_run_finish()` after persist (`R/lnk_pipeline_run.R:322`); a failed run keeps `date_end` NULL.
 - A `SKIP` group (`wsg_run_one.R:56`, no species) writes **no** log row, so the log is still the only place it shows. It holds nothing to consolidate.
-- consolidate reaches each cypher as `ssh cypher@IP docker exec fresh-db psql -U postgres -d fwapg` (`schema_consolidate.R:134,186`); the probe uses the same route.
+- consolidate reaches each worker host as `ssh <user>@<host> docker exec fresh-db psql -U postgres -d fwapg` (`schema_consolidate.R:134,186`); the probe uses the same route.
 - The CSV newline moves `config_hash` for all four bundles (file digest, `R/lnk_log.R:124`). Operator call: hashes are accounting, not a gate, so that is fine. The only check that fails on a second hash is the one-off `data-raw/logs/provincial_246/verify_extra.sql`, not the standing `study_area_verify.sql`.
 
 Operator calls (plan gate): add the newline; **keep any host that may hold unconsolidated work, on abort too**, with accounting loud enough that a kept host cannot go unnoticed.

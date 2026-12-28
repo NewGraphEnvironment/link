@@ -68,6 +68,6 @@ On M1 you must either rebuild or use the tunnel:
 ## Environment
 
 - docker fresh-db compose: `~/Projects/repo/fresh/docker/` (`docker compose up -d db`).
-- bcfp tunnel: `ssh -o BatchMode=yes -L 63333:127.0.0.1:5432 db_newgraph -N -f`
+- bcfp tunnel: `ssh -o BatchMode=yes -L <port>:localhost:5432 <host> -N -f`
   (flaky from M4; M1 reaches it natively). Build is tunnel-free; only parity diff needs it.
 - bcfp this week: model_run_id 123 (`v0.7.15-...`). Snapshot reloaded 2026-05-23.

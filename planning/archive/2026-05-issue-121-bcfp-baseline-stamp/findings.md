@@ -73,7 +73,7 @@ Helper will be inline in `data-raw/run_provincial_parity.R` to match the orchest
 |------|--------------|-------|
 | **M4** | Pre-opened on localhost (manual) | Same precondition as the per-WSG comparisons |
 | **M1** | Must be pre-open on M1 | `ssh m1 "Rscript run_provincial_parity.R ..."` — no tunnel setup in trifecta orchestrator |
-| **Cypher** | Opened by `cypher_run.sh` shell wrapper before `Rscript` invocation | `ssh -L 63333:127.0.0.1:5432 db_newgraph -N` |
+| **Worker host** | Opened by `cypher_run.sh` shell wrapper before `Rscript` invocation | `ssh -L <port>:localhost:5432 <host> -N` |
 
 Stamp helper inherits all three host modes via the same `localhost:63333` contract.
 
