@@ -18,7 +18,7 @@
 # watershed code (mostly side channels; 1,107 of 65,617 km in BULK, MORR, PINE
 # and SETN), so those have no row: a gap there is not "no habitat".
 #
-# What a grade is, and two limits to carry beside it:
+# What a grade is, and three limits to carry beside it:
 # - A grade is expected use per standard electrofishing visit, 0 to 1, against
 #   the rate of 1 its key names (`reference`, in keys.parquet). It is not
 #   habitat quality. Bull trout spawning's is per visit that caught bull trout
@@ -29,6 +29,9 @@
 # - Near-river distances are each segment's own, for the lines and the grades,
 #   not those of the coarser segment the thresholds were tuned on. Those would
 #   let in more habitat (data-raw/logs/tuned_parent_540/README.md).
+# - Rearing drawn on a large river is the whole channel line. The chinook
+#   records there come from the river's margins, and coho and steelhead have not
+#   been studied there yet (link#690).
 #
 # The columns from species_code and from stream_branch to grades carry the
 # knowledge repository's names and values: a change to one is agreed there

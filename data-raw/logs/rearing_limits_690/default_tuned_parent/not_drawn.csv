@@ -1,0 +1,8 @@
+"wsg","species","river","edge_type","why","n","km","q_min","q_max"
+"MORR","co","Morice River",1250,"too steep",1,0.016,89.182,89.182
+"SETN","co","Bridge River",1200,"not accessible",45,9.771,40.332,41.788
+"SETN","co","Bridge River",1250,"not accessible",2,0.197,41.788,41.788
+"SETN","co","Bridge River",1425,"too steep",2,0.152,85.195,85.195
+"SETN","co","Bridge River",1000,"too steep",1,0.013,85.281,85.281
+"SETN","st","Bridge River",1200,"line type or connectivity",4,0.462,85.195,85.264
+"SETN","st","Bridge River",1425,"too steep",2,0.152,85.195,85.195

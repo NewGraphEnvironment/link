@@ -1,0 +1,9 @@
+2026-12-28T17:53:45Z PUBLISH review_set -> s3://fresh-bc/habitat/review_segment
+2026-12-28T17:53:51Z put keys.parquet and segments.parquet
+2026-12-28T17:53:52Z put receipt.json
+2026-12-28T17:54:00Z read back 3 files, each as sent
+2026-12-28T17:54:00Z an unsigned request for each is refused (403)
+2026-12-28T17:54:00Z keys.parquet version R7IA6o8IdhGFJJn3hrXdXRvAtOGODdyK
+2026-12-28T17:54:00Z segments.parquet version hg.raBcsllo4FCythZg9LlGXB1yk3rUX
+2026-12-28T17:54:00Z receipt.json version NK_B7xP6IUEJIq1KZhHva1TJ7K9daPT2
+2026-12-28T17:54:00Z published

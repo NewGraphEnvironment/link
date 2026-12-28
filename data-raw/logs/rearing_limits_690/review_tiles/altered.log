@@ -1,0 +1,4 @@
+FAIL habitat_default is the set's in each group, absent where it is blank: 1711228 values over 12 keys and 4 groups; 1 in GR spawn PINE
+FAIL grade is the set's in each group, absent where it is blank: 227550 values over 12 keys and 4 groups, at most 0.00021 apart; 1 in CH rear SETN
+FAIL no_grade is the set's in each group, absent where it is blank: 674841 values over 12 keys and 4 groups; 1 in CO rear MORR
+15 of 18 checks pass

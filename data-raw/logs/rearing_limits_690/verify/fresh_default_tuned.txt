@@ -1,0 +1,49 @@
+
+=== run under verification ===
+20261228_161529-6b3d0e47|690|4|4|1|v0.7.15-60-gff36d9f|env|2026-12-28 16:20:28.077481+00|2026-12-28 16:53:03.957416+00
+expected_n = 4
+
+=== 1. Provenance per host ===
+m4|4|4|4|4|4|4|4|0|0|2026-12-28 16:26:35.719289+00|2026-12-28 16:53:03.957416+00
+
+=== 1b. Provenance verdict (per host) ===
+m4|OK
+
+=== 1c. Started but never finished (must be empty, or every row superseded) ===
+
+=== 2. The distinct SHAs -- all hosts must agree ===
+5c87555714623f726e6720bc97ac9c80eed0a89a|3ad8dea66737e5de329fa9515d487875cd78a446|9d1ed83bb53a75f66214087568bcbec99b8bf8ce|v0.7.15-60-gff36d9f|2026-12-23T03:42:22+00:00
+
+=== 2b. Inputs every host must agree on (must be one row) ===
+1|OK
+
+=== 2c. Loaded inputs every host must agree on (link#451) ===
+bcfishobs.observations|1|0|0|4|OK
+cabd.dams|0|4|1|0|OK
+fresh.modelled_stream_crossings|1|0|0|4|OK
+whse_fish.pscis_assessment_svw|0|4|1|0|OK
+
+=== 3. Coverage: every WSG of this run has streams rows ===
+BULK|42534
+MORR|28868
+PINE|46777
+SETN|81010
+
+=== 4. Modelled vs recomputed -- the difference, per WSG ===
+BULK|t|t|2026-12-28 16:35:02.006114+00|2026-12-28 16:35:46.005756+00|ok
+MORR|t|t|2026-12-28 16:26:35.719289+00|2026-12-28 16:35:32.879924+00|ok
+PINE|t|t|2026-12-28 16:40:56.4181+00|2026-12-28 16:41:36.426206+00|ok
+SETN|t|t|2026-12-28 16:53:03.957416+00|2026-12-28 16:54:14.004359+00|ok
+
+=== 5. Whole-schema picture: the mixture this run leaves behind ===
+49
+49
+2
+
+=== 6. ASSERTIONS (raise, so this script can actually fail) ===
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  one holder per position (link#386): judged 4 group(s) built at 0.93.0 or later
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  PSCIS placement (link#529): judged 4 group(s) built at 0.96.0 or later
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  PASS: run 20261228_161529-6b3d0e47 -- 4 WSG(s), all modelled, recomputed, settled, segmented and provenanced
+DO
+
+=== verify: OK ===

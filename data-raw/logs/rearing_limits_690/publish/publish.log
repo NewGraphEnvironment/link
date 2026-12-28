@@ -1,0 +1,8 @@
+2026-12-28T17:39:02Z PUBLISH <root> -> s3://fresh-bc/habitat/fwa/v1
+2026-12-28T17:39:10Z checks: 2975 keys listed, 48 of 2370 files new, 490 of 490 per-group parts and 0 of 0 tiles unchanged in 5.3 s
+2026-12-28T17:40:12Z put 48 new files, 161 parts, 0 of 490 per-group parts, 0 of 0 tiles, the dependency map (8 at once) in 61.7 s
+2026-12-28T17:40:13Z versions recorded for 161 parts, 490 per-group parts and 0 tiles in 1.6 s
+2026-12-28T17:40:14Z put manifest.json in 0.7 s
+2026-12-28T17:40:16Z 0 stale keys deleted in 2.3 s
+2026-12-28T17:40:18Z read back in 1.9 s
+2026-12-28T17:40:18Z published 161 parts, 490 per-group parts and 0 tiles; 0 stale keys deleted; 1.2 min in all

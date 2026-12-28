@@ -1,0 +1,14 @@
+"wsg","species","class","river","n","km","q_min","q_max","m_to_one_above"
+"BULK","ch","above the old limit","Bulkley River",337,164.83,112.114,187.592,0
+"SETN","ch","above the old limit","Fraser River",390,65.4,1530.428,1697.16,0
+"SETN","ch","above the old limit","Bridge River",88,25.13,100.172,102.598,0
+"BULK","co","above the old limit","Bulkley River",337,164.83,112.114,187.592,0
+"BULK","co","above the old limit","Morice River",1,0.062,97.547,97.547,0
+"MORR","co","above the old limit","Morice River",356,91.677,66.643,97.543,0
+"SETN","co","above the old limit","Fraser River",390,65.4,1530.428,1697.16,0
+"SETN","co","above the old limit","Bridge River",178,42.469,41.788,102.598,0
+"BULK","st","above the old limit","Bulkley River",337,164.83,112.114,187.592,0
+"BULK","st","above the old limit","Morice River",1,0.062,97.547,97.547,0
+"MORR","st","above the old limit","Morice River",357,91.693,66.643,97.543,0
+"SETN","st","above the old limit","Fraser River",390,65.4,1530.428,1697.16,0
+"SETN","st","above the old limit","Bridge River",164,39.607,85.23,102.598,0
