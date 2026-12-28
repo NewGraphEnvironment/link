@@ -67,6 +67,7 @@ Other export:
 \code{\link{lnk_catalog}()},
 \code{\link{lnk_db_load}()},
 \code{\link{lnk_downstream_load}()},
+\code{\link{lnk_review_build}()},
 \code{\link{lnk_scenario_export}()},
 \code{\link{lnk_scenario_rollup}()},
 \code{\link{lnk_tiles_build}()},

@@ -1,0 +1,23 @@
+[1] 0
+[1] 0
+[1] 0
+PASS rows: 1711228
+PASS no row repeats a segment, species and stage: 1711228
+PASS rows with a grade row: 902391
+PASS every grade row is on its segment, and no other is: 0 lost, 0 made
+PASS rows per no_grade and grade_class are the grade files': 36 classes
+PASS keys.parquet is the grades' key table, byte for byte: 148afb1427ea735931eb10d56b1f80cef6c651e33af9fa106dc5734e05bd4a1f
+PASS each key's rule and status are the key table's, one set per key: 12 keys
+PASS habitat_tuned and the position are the parts', row for row: 0 lost, 0 made
+PASS habitat_tuned km are the parts' sums: 12 keys, at most 7.3e-12 km apart
+PASS habitat_default and the position are the parts', row for row: 0 lost, 0 made
+PASS habitat_default km are the parts' sums: 12 keys, at most 2.5e-11 km apart
+PASS tuned km are link#540's published table: 12 of 12
+PASS a segment has one line in all its rows: 0
+PASS every line is a 2D LineString: 199189
+PASS a line's own length is its length_metre within 1 mm: at most 3.3e-10 m
+PASS each bbox is its line's: 199189
+PASS each segment's feature is on its own stream and group: 199189 segments, 0 without, 0 elsewhere
+PASS each line starts and ends on its feature, at its two measures: at most 1.6e-10 m off the feature, 1.6e-10 m in measure
+PASS GDAL opens it: Geometry: Line String; Feature Count: 1711228; EPSG:3005
+19 of 19 checks pass
