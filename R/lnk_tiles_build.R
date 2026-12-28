@@ -346,7 +346,7 @@
 #' @noRd
 .lnk_tippecanoe_version <- function(bin = "tippecanoe") {
   if (!nzchar(Sys.which(bin))) {
-    stop("lnk_tiles_build() needs tippecanoe (2.17 or later, which writes ",
+    stop("link needs tippecanoe (2.17 or later, which writes ",
          "PMTiles) on the PATH", call. = FALSE)
   }
   out <- suppressWarnings(system2(bin, "--version", stdout = TRUE,

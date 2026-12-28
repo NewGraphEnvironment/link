@@ -44,6 +44,8 @@ review_keys <- function() {
   k$rule_published <- ifelse(k$grades == "none", NA, "mad>=0.35")
   k$rule_drawn <- "mad>=0.041"
   k$difference <- ifelse(k$drawn == "part", "no upper gradient", NA)
+  # more digits than JSON writers keep by default
+  k$reference <- ifelse(k$grades == "graded", 0.1 + 0.2, NA)
   k$link_config <- "tuned"
   k$link_run_uid <- "U-tuned"
   k
@@ -91,7 +93,9 @@ local_review_grades <- function(keys = review_keys(), grades = review_grades(),
     c(entry(p, nrow(x)), list(keys = list(species_code = x$species_code[1],
                                           stage = x$stage[1])))
   })
-  link:::.lnk_parquet_write(keys[names(spec$keys)],
+  # the published key table also holds columns link's build does not read
+  key_cols <- c(spec$keys, reference = "double")
+  link:::.lnk_parquet_write(keys[names(key_cols)],
                             file.path(d, "keys.parquet"))
   m <- list(
     manifest_version = 1L, id = "habitat/review_grade",
@@ -101,7 +105,7 @@ local_review_grades <- function(keys = review_keys(), grades = review_grades(),
     files = list(
       list(table = "grades", parts = unname(parts),
            schema = as.list(spec$grades)),
-      c(list(table = "keys", schema = as.list(spec$keys)),
+      c(list(table = "keys", schema = as.list(key_cols)),
         entry("keys.parquet", nrow(keys)))))
   mp <- file.path(d, "manifest.json")
   jsonlite::write_json(m, mp, auto_unbox = TRUE, digits = NA)

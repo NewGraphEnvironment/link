@@ -2061,9 +2061,43 @@ which is its only index). Contract: `inst/extdata/review_segment_v1.yaml`.
   file, and `ogr2ogr -f GPKG review.gpkg segments.parquet` makes one.
 - Proof and evidence: `data-raw/logs/review_segment_332/`.
 
+**The review tiles: the review set as one file a map draws from (#694).**
+`lnk_review_tiles_build()` makes them from a review set alone, with no database,
+and `data-raw/habitat_review_tiles_publish.R` builds and publishes them at
+`s3://fresh-bc/habitat/review_tiles/`, private and replaced by each build:
+`review.pmtiles`, `keys.json` and `receipt.json`. Contract:
+`inst/extdata/review_tiles_v1.yaml`.
+
+- **One layer, `habitat_review`, with one feature per segment** and a column per
+  species and stage (`bt_rear_habitat_tuned`, `bt_rear_grade_class`), access once
+  per species (`bt_access`). A layer per species and stage would make the
+  file 2.4 times the size, and a map would fetch every layer of a tile anyway.
+- **What is blank in the set is absent in the tiles, never 0.** `grade` is
+  rounded to 4 decimals, so a 0 is a grade under 0.00005; colour by
+  `grade_class`.
+- **`keys.json` holds what a map says beside the lines,** for every key, the ones
+  with no lines (westslope cutthroat) included: status, what is drawn, the
+  difference, and the three limits that go beside the grades. tippecanoe carries
+  no metadata of ours.
+- **Make them again whenever the review set is replaced:**
+  `Rscript data-raw/habitat_review_tiles_publish.R --dir=<dir>`, then the same
+  with `LNK_PUBLISH=1`, from a commit with nothing uncommitted and into a
+  directory outside the checkout. About half a minute. PUBLISH refuses tiles whose
+  receipt names another recipe or other bytes than the review set published then;
+  nothing makes published tiles follow a set replaced later.
+- **The build reads its own file back** before it writes the receipt, because
+  tippecanoe can stop part way and leave a file that opens: the top zoom must be
+  14 and hold as many segments as were written.
+- **Compare decoded measures with duckdb or a JSON parser, not `as.numeric()`:**
+  on some machines R's own parser is off in the last bit, which reads as tiles
+  that lost digits.
+- Proof, a page that opens the file, and evidence:
+  `data-raw/logs/review_tiles_694/`.
+
 **Private under `habitat/` (2026-12-28).** The review sets, `habitat/review_grade/`
-and `habitat/review_segment/`, are working sets that stay private, so a public
-read grant on `habitat/` must leave them out.
+and `habitat/review_segment/`, and the tiles made from them,
+`habitat/review_tiles/`, are working sets that stay private, so a public read
+grant on `habitat/` must leave them out.
 
 **Not yet:** public read (an infrastructure change after the account's
 budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside

@@ -153,12 +153,16 @@
   out
 }
 
-#' One of the grades' files as a local file that matches its manifest entry.
+#' One of a set's files as a local file that matches the entry listing it.
 #'
 #' As `.lnk_part_fetch()`, which wants an md5: a local file is checked in
 #' place, a remote one downloaded, checked, then moved to its cached name.
+#' @param entry A list: `path`, `href`, `bytes` and `sha256`.
+#' @param folder The set's own folder in the cache.
+#' @param listed What lists the file, for the message.
 #' @noRd
-.lnk_review_fetch <- function(entry, cache_dir) {
+.lnk_review_fetch <- function(entry, cache_dir, folder = "review_grade",
+                              listed = "the grades' manifest") {
   check <- function(f) {
     isTRUE(file.exists(f)) &&
       identical(as.numeric(file.size(f)), entry$bytes) &&
@@ -167,7 +171,7 @@
   local <- !startsWith(entry$href, "s3://") &&
     !grepl("^https?://", entry$href)
   dest <- if (local) entry$href else
-    file.path(cache_dir, "review_grade", entry$path)
+    file.path(cache_dir, folder, entry$path)
   if (check(dest)) return(dest)
   if (!local) {
     tmp <- paste0(dest, ".part")
@@ -178,8 +182,8 @@
       return(dest)
     }
   }
-  stop(entry$path, " does not match the size and sha256 in the grades' ",
-       "manifest", call. = FALSE)
+  stop(entry$path, " does not match the size and sha256 in ", listed,
+       call. = FALSE)
 }
 
 #' Hold a grades file to the schema and row count its manifest gives, and to
@@ -928,6 +932,7 @@ lnk_review_build <- function(conn, catalog, grades, dir,
          "the receipt records", call. = FALSE)
   }
   ct <- .lnk_review_contract()
+  .lnk_review_receipt_free(dir, "review_segment")
 
   duck <- DBI::dbConnect(duckdb::duckdb())
   on.exit(DBI::dbDisconnect(duck, shutdown = TRUE), add = TRUE)
@@ -1034,16 +1039,44 @@ lnk_review_build <- function(conn, catalog, grades, dir,
 
 # ---- publishing --------------------------------------------------------------
 
-#' Check a built set against its own receipt before it is sent.
+#' Refuse a directory whose receipt is another output's.
+#'
+#' The review set and its tiles both write `receipt.json`, so one built over
+#' the other would take away the receipt that says what the first files are.
+#' @param where The directory as the caller names it, for the message.
+#' @noRd
+.lnk_review_receipt_free <- function(dir, name, where = dir) {
+  if (!file.exists(file.path(dir, "receipt.json"))) return(invisible(NULL))
+  held <- crate::crt_receipt_read(dir)$output$name
+  if (!identical(held, name)) {
+    stop(where, " holds the receipt of another output (", held,
+         "), which this would replace; give another place", call. = FALSE)
+  }
+  invisible(NULL)
+}
+
+#' What a publish sends, for the review set.
+#' @return A list: `name`, the receipt's `output$name`; `label`, whose receipt
+#'   it is in a message; and `types`, each file's content type, named by file.
+#' @noRd
+.lnk_review_output <- function(ct = .lnk_review_contract()) {
+  f <- unlist(ct$files, use.names = FALSE)
+  list(name = "review_segment", label = "a review set's",
+       types = stats::setNames(rep("application/vnd.apache.parquet",
+                                   length(f)), f))
+}
+
+#' Check a built directory against its own receipt before it is sent.
+#' @param output What is sent, as `.lnk_review_output()` gives it.
 #' @return Each file's sha256, a list named by file; stops when the directory is
 #'   not what its receipt says, or link's tree was not clean.
 #' @noRd
-.lnk_review_publish_check <- function(dir, ct = .lnk_review_contract()) {
+.lnk_review_publish_check <- function(dir, output = .lnk_review_output()) {
   r <- crate::crt_receipt_read(dir)
   parts <- r$result$parts
-  if (!identical(r$output$name, "review_segment") ||
-      !setequal(names(parts), unlist(ct$files))) {
-    stop(dir, " does not hold a review set's receipt", call. = FALSE)
+  if (!identical(r$output$name, output$name) ||
+      !setequal(names(parts), names(output$types))) {
+    stop(dir, " does not hold ", output$label, " receipt", call. = FALSE)
   }
   bad <- names(parts)[!vapply(names(parts), function(f) {
     p <- file.path(dir, f)
@@ -1054,7 +1087,7 @@ lnk_review_build <- function(conn, catalog, grades, dir,
          paste(bad, collapse = ", "), call. = FALSE)
   }
   if (!isFALSE(r$recipe$code$link$dirty)) {
-    stop("the set was built from a link tree with uncommitted changes; build ",
+    stop(dir, " was built from a link tree with uncommitted changes; build ",
          "it again from a clean checkout", call. = FALSE)
   }
   lapply(parts, function(p) p$sha256)
@@ -1067,25 +1100,27 @@ lnk_review_build <- function(conn, catalog, grades, dir,
                                        bucket, key)))
 }
 
-#' Upload a built review set, replacing the one there.
+#' Upload a built review set, or its tiles, replacing the one there.
 #'
-#' The two Parquet files go in one pool of puts and the receipt in a second, so
+#' The receipt's files go in one pool of puts and the receipt in a second, so
 #' a failed put leaves the receipt unsent: `.lnk_publish_run()` makes every
 #' call it is given before it stops. Until the receipt is replaced, the old one
 #' names other bytes than the files beside it, which a reader sees. Then all
-#' three are read back by SHA-256, and an unsigned request for each must be
+#' are read back by SHA-256, and an unsigned request for each must be
 #' refused with a 403.
 #' @param target `s3://<bucket>/<prefix>`.
 #' @param say Called with a line of progress.
-#' @return Invisibly, the three objects' version ids, named by file.
+#' @param output What is sent, as `.lnk_review_output()` gives it.
+#' @return Invisibly, the objects' version ids, named by file.
 #' @noRd
-.lnk_review_publish <- function(dir, target, jobs = 2L, say = message) {
+.lnk_review_publish <- function(dir, target, jobs = 2L, say = message,
+                                output = .lnk_review_output()) {
   if (!grepl("^s3://[a-z0-9.-]+/.*[^/]$", target)) {
     stop("the target must be s3://<bucket>/<prefix>, with no / at its end",
          call. = FALSE)
   }
   at <- .lnk_s3_split(target)
-  files <- names(.lnk_review_publish_check(dir))
+  files <- names(.lnk_review_publish_check(dir, output))
   v <- .lnk_publish_run(list(list(
     label = "get-bucket-versioning",
     args = c("s3api", "get-bucket-versioning", "--bucket", at$bucket,
@@ -1095,6 +1130,14 @@ lnk_review_build <- function(conn, catalog, grades, dir,
          "replaces this one could not be undone", call. = FALSE)
   }
   key <- function(f) paste(at$key, f, sep = "/")
+  if (key("receipt.json") %in%
+        names(.lnk_publish_list(at$bucket, key("receipt.json")))) {
+    live <- tempfile("review_live")
+    on.exit(unlink(live, recursive = TRUE), add = TRUE)
+    .lnk_fetch_file(paste(target, "receipt.json", sep = "/"),
+                    file.path(live, "receipt.json"))
+    .lnk_review_receipt_free(live, output$name, target)
+  }
   put <- function(f, type) {
     p <- file.path(dir, f)
     # each build overwrites these keys, so none may be cached
@@ -1102,7 +1145,7 @@ lnk_review_build <- function(conn, catalog, grades, dir,
                           unname(tools::md5sum(p)),
                           c("--cache-control", "no-cache"))
   }
-  res <- .lnk_publish_run(lapply(files, put, "application/vnd.apache.parquet"),
+  res <- .lnk_publish_run(lapply(files, function(f) put(f, output$types[[f]])),
                           jobs)
   say("put ", paste(files, collapse = " and "))
   res <- c(res, .lnk_publish_run(list(put("receipt.json",
@@ -1127,9 +1170,9 @@ lnk_review_build <- function(conn, catalog, grades, dir,
     as.integer(.lnk_review_unsigned_status(at$bucket, key(f)))
   }, integer(1))
   if (!all(st %in% 403L)) {
-    stop("an unsigned request for the set was not refused with a 403: ",
-         paste(files, st, collapse = ", "), ". The set is private; if one ",
-         "answered 200 it can be read by anyone now", call. = FALSE)
+    stop("an unsigned request was not refused with a 403: ",
+         paste(files, st, collapse = ", "), ". These files are private; if ",
+         "one answered 200 it can be read by anyone now", call. = FALSE)
   }
   say("an unsigned request for each is refused (403)")
   invisible(ver)

@@ -1,0 +1,84 @@
+{
+  "context": {
+    "inputs": {
+      "review_segment": {
+        "keys.parquet": "148afb1427ea735931eb10d56b1f80cef6c651e33af9fa106dc5734e05bd4a1f",
+        "segments.parquet": "f8bbed7285cb3ae4f78955646f73de8f010710ad598d701fe35dff5ba3e467fd"
+      }
+    },
+    "lockfile_sha256": null,
+    "run": {
+      "features_md5": "292939dccdafa7bdc18b4e0c262af38a"
+    },
+    "session": null,
+    "time": "2026-12-28T15:50:46Z",
+    "toolchain": {
+      "GDAL": "3.8.5",
+      "PROJ": "9.5.1",
+      "R": "4.5.2",
+      "duckdb": "1.5.6",
+      "sf": "1.1.2",
+      "tippecanoe": "v2.79.0"
+    }
+  },
+  "output": {
+    "name": "review_tiles",
+    "receipt_version": "1.0.0",
+    "schema": null,
+    "scope": null
+  },
+  "recipe": {
+    "code": {
+      "link": {
+        "commit": "ecd40276820c3be9af3bff621a4274ccf87230c3",
+        "dirty": false,
+        "version": "0.118.0"
+      }
+    },
+    "config": {
+      "files": {
+        "inst/extdata/review_tiles_v1.yaml": "111eda2dfbcfca8555da75c5b17741a753311d0141c96e488433a4f3626d226b"
+      },
+      "settings": {}
+    },
+    "inputs": {
+      "review_segment": {
+        "recipe_id": "797825c164aaa2aa3120f98511143457948ab3b643350e8f4cb9b1e81e202eec"
+      }
+    },
+    "recipe_id": "84b5ea9ce5525f4ce9c1e2fb51b3e01daa63190d80f35deb8d8798ee5b47030e",
+    "seed": null
+  },
+  "result": {
+    "fingerprint": {},
+    "parts": {
+      "keys.json": {
+        "bytes": 7847,
+        "sha256": "3dcbe3dbb3671d79bc965e6f7152ba21bcc4debd5fe7ffa92ceaca738c7d1249"
+      },
+      "review.pmtiles": {
+        "bytes": 65813577,
+        "sha256": "018489f72c9a7668a2ee8553e5f802a18158eeb42bf8fe4ea0838baeeff14fad"
+      }
+    },
+    "summary": {
+      "features": 199189,
+      "segments_BT_rear": 199189,
+      "segments_BT_spawn": 199189,
+      "segments_CH_rear": 152412,
+      "segments_CH_spawn": 152412,
+      "segments_CO_rear": 152412,
+      "segments_CO_spawn": 152412,
+      "segments_GR_rear": 46777,
+      "segments_GR_spawn": 46777,
+      "segments_SK_rear": 152412,
+      "segments_SK_spawn": 152412,
+      "segments_ST_rear": 152412,
+      "segments_ST_spawn": 152412
+    },
+    "tolerance": {
+      "summary": {},
+      "tables": {}
+    }
+  }
+}

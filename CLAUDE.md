@@ -17,11 +17,21 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-28) — map tiles of the habitat review set (#694)
+
+**`lnk_review_tiles_build()` makes one PMTiles file from a review set (#332), with no database:** a line per segment (199,189 in MORR, BULK, PINE and SETN), access per species, and the two configs' habitat per species and stage, with the grade, or why there is none, where the review set has one. A column is absent from a segment where the set is blank. `keys.json` beside it says what each rule is. Published privately at `s3://fresh-bc/habitat/review_tiles/` (65.8 MB), each build replacing it; PUBLISH refuses tiles made from another review set than the published one. Contract `inst/extdata/review_tiles_v1.yaml`; driver `data-raw/habitat_review_tiles_publish.R`. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §6d, "The review tiles". Evidence: `data-raw/logs/review_tiles_694/`.
+
+**Owed:** tell the knowledge repository the path, the layer, the column names and `keys.json`; tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_tiles/` too; after any new review set, build and publish the tiles again.
+
+**Facts not worth re-deriving:**
+- **Only zoom 14 holds every segment:** a line too short to draw at a lower zoom is left out of it.
+- **On some machines R's `as.numeric()` misreads the last bit of a 17-digit number,** as `tippecanoe-decode` prints them; compare them with duckdb.
+
 ## Status (2026-12-28) — the habitat review set: two configs, the grades and the lines in one GeoParquet (#332)
 
 **`lnk_review_build()` joins `default_tuned_parent`'s and `default`'s habitat to the knowledge repository's grades for MORR, BULK, PINE and SETN, and cuts each segment's line from the atlas:** 1,711,228 rows (199,189 segments, 12 keys of species and stage), published privately at `s3://fresh-bc/habitat/review_segment/` as `segments.parquet`, `keys.parquet` and `receipt.json`, each build replacing it. Contract `inst/extdata/review_segment_v1.yaml`; driver `data-raw/habitat_review_publish.R`. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §6d, "The review set". Evidence: `data-raw/logs/review_segment_332/`.
 
-**Owed:** tell the knowledge repository the path, the columns, the row count and the four species with no key (CM, KO, PK, RB), and file the review-map tiles issue with this file as its source; tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_grade/` and `review_segment/`; fresh 0.62.0 and a current crate into each host's shared library.
+**Owed:** tell the knowledge repository the path, the columns, the row count and the four species with no key (CM, KO, PK, RB); tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_grade/` and `review_segment/`; fresh 0.62.0 and a current crate into each host's shared library.
 
 **Facts not worth re-deriving:**
 - **Some atlas lines have no segment:** the builds model none without a local watershed code (1,107 of 65,617 km in the four groups, mostly side channels), so a gap on a map of segments is not "no habitat".
@@ -446,8 +456,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 **Owed:** fresh 0.55.1 into each host's shared library (m1's holds 0.53.0, installed 2026-11-16) and a re-prep; `lnk_persist_init()` once per host on `fresh_default`, `fresh`, `fresh_default_minimal` at a quiet time (an ACCESS EXCLUSIVE rewrite); the pre-run gate before the next provincial run; the variants bases rebuilt with `--step=base`. A fresh issue (its deprecation message fires with every argument explicit) is drafted, not filed.
 
 **Facts not worth re-deriving:**
-- **m1's colima VM can lose its guest network while still "Running"** (2026-11-21 ~20:46 PDT: ssh and 5432 refused, the guest agent still syncing time). `colima stop && colima start` fixes it; `LIMA_HOME=~/.colima/_lima limactl list` sees the VM.
-- **On m1 `~/.Renviron` sets `PGHOST`, and wins over an exported one,** so redirect `PG*` from inside R (`Sys.setenv()`) to test a connection path.
+- **A `PGHOST` set in the user R environment file wins over an exported one,** so redirect `PG*` from inside R (`Sys.setenv()`) to test a connection path.
 - **fresh's reach from `wsg_run_one.R` is 19 files at v0.55.1** (`frs_db_conn.R` joined through `lnk_db_conn()`).
 - **`public.wsg_outlet` is retired** (fresh 0.33.0); closure mode reads only `whse_basemapping.fwa_downstream()`. The parked plan's gate on the table would have skipped everywhere.
 - **Measure before and after a pin from scratch libraries** (`R CMD INSTALL -l <lib> <tag worktree>`, `R_LIBS=<lib>`, `FRESH_GIT_SHA` for the stamp): the shared library stays put for other sessions.
@@ -555,7 +564,6 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - **`config_hash` does not cover `default_minimal`'s files.** The log row's `notes` name the full and minimal run ids that were read.
 - **Rearing on the parent's gradient rises the way it does on the minimal network,** with the full network's segments: BULK CH 2,101 to 2,208 km here, 2,205 in #415's minimal-network proof build.
 - **The near-river distance stays the segment's own.** On the four groups it differs from the parent's on 94 of the 1050/1150 segments (all of them, whatever their access), by up to 542 m, and none crosses 1,000 m. Carrying the parent's would be a fresh change (classify taking a prepared near-river table).
-- **`fresh-db` did not come back after m4 restarted on 2026-11-13.** Docker Desktop had to be opened by hand, and Postgres replayed about 7.9 GB of WAL (about 6 min, from the container log) before it accepted connections. The builds' rows were intact.
 - **`log_input` artifacts join `provenance.source_artifact` on table and object URL.** `fwa_stream_networks_sp` is one object per group, so a join on the table name alone reads every group's stream network as changed (`data-raw/logs/grad_parent_463/after.sh`). `cabd.dams`, PSCIS and `fwa_stream_networks_order_parent` carry no version identity on either side.
 
 ## Status (2026-11-12) — a one-group run reads its downstream groups' barriers from the export (#465)
@@ -617,7 +625,6 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
 - A run branch from `main`; the gate record holds while the merged commits keep `24b2cbb3` an ancestor and nothing on its watched paths changes.
 - `~/Projects/repo/bcfishobs` on m4 holds uncommitted files (not this work's) that fail the pre-flight; the rehearsal pointed `BCFISHOBS_DIR` at a clean clone at the same HEAD.
 - Just before launch, HEAD the two bchamp objects against `data-raw/logs/hosts_ready_439/load_stamps.csv`; refresh if they moved.
-- m1's GitHub token is refused: pak cannot install there. m1 already holds fresh 0.52.0, so `--auto-install` does nothing on it unless the pin moves.
 - #446: the driver's bcfishpass reference pin reads the newest ledger row of any kind.
 
 **Facts not worth re-deriving:**
@@ -1329,10 +1336,6 @@ discharge.**
   - `--step=bundles` writes bundles only; #302's regenerate byte for byte at v0.58.0
     (from #307 to #331, `--base=default` stopped: "variant … equals default").
   - Re-scoring #284 and #302 reproduces their outputs.
-- **The local fwapg DB runs in colima, not Docker Desktop** (`docker context`: `colima`).
-  Its disk was grown 200 → 300 GiB on 2026-10-03 (`colima stop && colima start --disk
-  300`), which stops every container. `fresh-db` comes back (`unless-stopped`); other
-  containers do not.
 - **Size adjustment needs a small-water core.** BT's rearing ratio went 0.33 → 0.71, while
   GR merged to a single class and stayed at its pooled ratio.
 
@@ -1774,7 +1777,7 @@ link is connectivity-system agnostic. Column names are configurable parameters w
 conn <- lnk_db_conn()  # PG* variables, else PG_*_SHARE
 ```
 
-**Local docker fwapg (dev / parity work).** `lnk_db_conn()` with no args reads whatever the environment names (`PG*`, else `PG_*_SHARE`), which may be the bcfp reference DB — the wrong DB for the `fresh.*` persist. For local-docker work pass explicit args: `lnk_db_conn(dbname="fwapg", host="localhost", port=5432L, user="postgres", password="postgres")`. Bring it up from fresh's `docker/` directory with `docker compose up -d db`. The local DB holds the local `fresh.*` persist + `working_<wsg>` schemas + `fresh.streams_vw_bcfp`; the bcfp reference DB holds `bcfishpass.*`, no `fresh.*`.
+**Local docker fwapg (dev / parity work).** `lnk_db_conn()` with no args reads whatever the environment names (`PG*`, else `PG_*_SHARE`), which may be the bcfp reference DB — the wrong DB for the `fresh.*` persist. For local-docker work pass all five arguments, with the values the container was started with. Bring it up from fresh's `docker/` directory with `docker compose up -d db`. The local DB holds the local `fresh.*` persist + `working_<wsg>` schemas + `fresh.streams_vw_bcfp`; the bcfp reference DB holds `bcfishpass.*`, no `fresh.*`.
 
 **Join persisted `fresh.*` on the full PK** `(id_segment, watershed_group_code)` — `id_segment` is NOT globally unique across WSGs in the consolidated persist, so a bare `id_segment` join fans out cartesian (#203). Length lives on `streams`, not `streams_access` / `streams_habitat_<sp>`.
 
