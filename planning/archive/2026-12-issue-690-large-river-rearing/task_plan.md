@@ -88,7 +88,7 @@ Changed by the review: the set's proof needs one check moved, and the last set i
 - [x] `research/habitat_thresholds.md`: the three cells and why they are open. It is over the length the research check allows, so take out as much as goes in. `research/minimal_network.md`: the `default_tuned_parent` km that moved
 - [x] RUNBOOK §6d and §7 where they describe the bundle or how to rebuild the review set: the four-group rebuild order, and that a threshold change needs no new downstream groups
 - [x] CLAUDE.md status block
-- [ ] PR body: `Bump: minor`, km before and after, and the rivers the issue did not name
+- [x] PR body: `Bump: minor`, km before and after, and the rivers the issue did not name
 
 ## Owed at the end (reported, done after merge)
 
@@ -102,7 +102,7 @@ Changed by the review: the set's proof needs one check moved, and the last set i
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 - The limit is the only thing that changed: `proof.R`, with PINE as the control and three altered copies it fails on.
 - The published export equals the database, and no other config's entry moved: `check_export.R`.
