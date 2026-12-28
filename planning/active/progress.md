@@ -20,6 +20,16 @@
 - `review_set_proof.R` (Phase 5) written and dry-run on the published set against itself: 21 of 23 checks pass, the two on what moved fail, as they must.
 - The published review set and grades are copied aside, outside the checkout, before anything replaces them.
 
+**Where this stands (15:55 UTC).** Phase 1 is done but for the review's end; Phase 2's chain is running. Next, in order:
+
+1. Code-check round 3 is an enumeration (`review-round3.md`). Fix what it finds, commit as `Code-check round 3 fixes (#690)`, and once it holds, write the verdict with `/code-check` step 4b: `ENDED=enumeration`, `ROUNDS=3`, `INSIDE=yes`, the set and its size from the round's file. Later commits outside `planning/active/` and `research/` (evidence, CLAUDE.md, NEWS, the contract sentence) stale it, so the last round comes after them.
+2. When the chain ends: copy its steps, verify output, `streams_parent*` and the driver's `study_area_run` logs into `data-raw/logs/`, then `proof.R` for both bundles at once (`--out=` a folder named for each), then the three `--alter=` copies on `default_tuned_parent`, each into a scratch folder.
+3. Phase 3: `publish.sh seed build`, then `publish`, then `readback`, with `LNK690_PROOF` naming the folder that holds the two proof folders. The root was seeded once already; seed again right before the build.
+4. Phase 4 needs `grade_views.sql -v run_uid=<the parent run>` first. The knowledge checkout's `data/publish/` is still to be copied aside.
+5. Phase 5: #694 had published its tiles by 15:30 UTC and was closing; read whether its PR has merged.
+
+RUNBOOK (§6b, §6d, §7) and `research/habitat_thresholds.md` are drafted and committed. Still to write: the evidence README, `research/minimal_network.md`'s moved km, CLAUDE.md's status block, NEWS, the map's fourth limit.
+
 ### Resume
 
 ```
