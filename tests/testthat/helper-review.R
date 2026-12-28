@@ -162,6 +162,8 @@ review_build <- function(habitat, grades, dir, ..., state = NULL) {
     },
     .lnk_review_postgis = function(conn) "3.5.2",
     .lnk_pkg_git_state = function(pkg) state, .package = "link")
-  lnk_review_build(fake_conn(), lnk_catalog(habitat), grades, dir,
+  # not setup.R's fake_conn(), which a helper cannot see under devtools::test()
+  conn <- structure(list(), class = "DBIConnection")
+  lnk_review_build(conn, lnk_catalog(habitat), grades, dir,
                    config = "tuned", config_default = "default", ...)
 }
