@@ -2,7 +2,7 @@
 
 **Question.** `default_tuned` and `default_tuned_parent` stopped chinook, coho and steelhead rearing at a mean annual discharge of 100, 40 and 60 m³/s. No fish record set those limits and the published rules carry none. What does opening them change, and does it change anything else?
 
-**Answer.** It adds 981.4 km of rearing over the three species in the Morice, Bulkley and Seton groups, all of it on stretches above an old limit: the Bulkley River for all three species, the lower Morice River for coho and steelhead, and, which the issue did not name, the Fraser River and the lower Bridge River in Seton. No rearing is lost, and no segment, slope, access code or barrier moves, nor any other species or stage. One steelhead mapping code in SETN follows its rearing. The four groups are rebuilt under both bundles, `default_tuned_parent` is published in place of the last build, and the knowledge repository's grades are the same row for row.
+**Answer.** It adds 981.4 km of rearing over the three species in the Morice, Bulkley and Seton groups, all of it on stretches above an old limit: the Bulkley River for all three species, the lower Morice River for coho and steelhead, and, which the issue did not name, the Fraser River and the Bridge River in Seton. No rearing is lost, and no segment, slope, access code or barrier moves, nor any other species or stage. One steelhead mapping code in SETN follows its rearing. The four groups are rebuilt under both bundles, `default_tuned_parent` is published in place of the last build, and the knowledge repository's grades are the same row for row.
 
 ## Runs
 
@@ -43,7 +43,7 @@ Where the gain lies (`gains.csv`), in km:
 
 Chinook gains nothing on the Morice, which is below its old limit there. Of the km above an old limit, 10.8 are still not drawn, nearly all of them coho on the Bridge that coho cannot reach (`not_drawn.csv`).
 
-**What the added km do not say.** Rearing drawn on a large river is the whole channel line. The chinook records there come from river margins (the knowledge repository's `research/chinook_stream_size.md`), and the coho and steelhead records there have not been studied yet. The Bridge River is this large only by its modelled natural flow: most of its km here lie below Terzaghi Dam, where the flow the fish meet is not the natural one.
+**What the added km do not say.** Rearing drawn on a large river is the whole channel line. The chinook records there come from river margins (the knowledge repository's `research/chinook_stream_size.md`), and the coho and steelhead records there have not been studied yet. The build sizes a river by its modelled natural flow. Most of the Bridge River's km here lie below Terzaghi Dam, where the flow the fish meet is not the natural one.
 
 ## The export and the grades
 
