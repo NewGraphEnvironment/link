@@ -11,7 +11,7 @@ ev=data-raw/logs/review_tiles_694
 # home folders stay out of a committed log, and so do duckdb's start-up notice,
 # matched by its own whole lines, and tippecanoe's progress
 tidy() {
-  LC_ALL=C grep -vE '^(duckdb keeps downloaded extensions and secrets in a temporary directory:|This is removed when the R session ends\.|[^ ]+ Extensions are re-downloaded each session\.|[^ ]+ Secrets are lost\.|[^ ]+ /.*/Rtmp[A-Za-z0-9]+/duckdb|[^ ]+ Run duckdb\(shared_home = (TRUE|FALSE)\).*|[^ ]+ See \?duckdb_storage for details and alternatives\.|)$' \
+  LC_ALL=C grep -vE '^(duckdb keeps downloaded extensions and secrets in a temporary directory:|This is removed when the R session ends\.|[^ ]+ Extensions are re-downloaded each session\.|[^ ]+ Secrets are lost\.|[^ ]+ /.*/Rtmp[A-Za-z0-9]+/duckdb|[^ ]+ Run duckdb\(shared_home = (TRUE|FALSE)\).*|[^ ]+ See \?duckdb_storage for details and alternatives\.)$|^$' \
     | LC_ALL=C sed -e 's/^.*Merging index *//' -e "s#$HOME#~#g"
 }
 case "$step" in

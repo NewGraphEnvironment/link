@@ -16,6 +16,8 @@
 - `page.html`, `screens.R` and `run.sh` written and tried on the trial tiles through a local range server: 4 screens, every segment read equal to the set. RUNBOOK section drafted in place. None reviewed yet: they go into round 2's diff.
 - Then: rounds 2 and 3 at least, build from a clean commit, prove, publish, screens on the published file, evidence README, CLAUDE.md block, one more round over those, verdict, archive, PR.
 
+- Round 2 (`review-round2.md`): round 1's fixes hold. One bug, in `run.sh`'s log filter (an empty alternative the system grep refuses), and one overstated sentence; both fixed. No finding so far was inside a fix. Round 3 next, then the build.
+
 ### Resume into a fresh session
 
 ### Resume

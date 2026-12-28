@@ -10,7 +10,8 @@
 # 1 on any failure.
 #
 # Numbers are parsed by duckdb. R's own as.numeric() is off in the last bit for
-# about one measure in eight here, which reads as tiles that lost digits.
+# about one upstream_route_measure in eight here, and a few of the key's, which
+# reads as tiles that lost digits.
 #
 # To see it fail: altered.R makes a copy of the set with three values changed.
 args <- commandArgs(trailingOnly = TRUE)
