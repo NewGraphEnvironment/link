@@ -90,7 +90,7 @@ test_that("the contract is whole and its columns are the review set's", {
   expect_true(all(cols %in% names(.lnk_review_cols())))
   expect_false("accessible" %in% cols)
   expect_length(ct$limits, 3L)
-  # every key column link reads is written, beside the two it makes
+  # every key column link reads is written, beside the one it makes
   expect_setequal(unlist(ct$keys_json$key),
                   c(names(.lnk_review_tiles_keys), "column_prefix"))
   # the zooms are the other tiles'

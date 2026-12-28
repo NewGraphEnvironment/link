@@ -7,7 +7,8 @@
 #
 # <tiles> is the published directory (s3://fresh-bc/habitat/review_tiles, the
 # default), whose two files are opened through addresses signed for 15 minutes,
-# or an http address that answers range requests. The signed addresses go in the
+# or an http address that answers range requests and allows any origin (a CORS
+# header, as the page is opened from a file). The signed addresses go in the
 # page's fragment and are never printed or written. The PNGs show grades, which
 # are private: give a directory outside the checkout.
 args <- commandArgs(trailingOnly = TRUE)

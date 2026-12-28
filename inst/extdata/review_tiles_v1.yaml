@@ -13,7 +13,7 @@
 #
 # A segment's columns are its segment columns, <species>_access once per
 # species, and <species>_<stage>_<column> per species and stage, in lower case
-# (bt_access, bt_rear_habitat_tuned, ch_spawn_grade_class). Their meaning is the
+# (bt_access, bt_rear_habitat_tuned, ch_rear_grade_class). Their meaning is the
 # review set's, by the same column name. A value blank in the set is absent
 # here (read as null), never 0:
 #   - a species not modelled in a segment's group has none of its columns

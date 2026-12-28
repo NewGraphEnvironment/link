@@ -52,7 +52,7 @@ The screenshots show private grades, so they are not in this repository. `page.h
 ## Reading them
 
 - **Look a segment up at zoom 14.** A line too short to draw at a lower zoom is left out of it.
-- **Compare numbers with duckdb or a JSON parser, not R's `as.numeric()`,** which is off in the last bit for about one `upstream_route_measure` in eight.
+- **Compare numbers with duckdb or a JSON parser, not R's `as.numeric()`,** which on some machines is off in the last bit.
 - **The page pins maplibre-gl 5.24.2,** the last major version with a build a plain script tag can load, and pmtiles 4.5.0.
 
 ## Evidence

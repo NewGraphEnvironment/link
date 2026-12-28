@@ -25,7 +25,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Facts not worth re-deriving:**
 - **Only zoom 14 holds every segment:** a line too short to draw at a lower zoom is left out of it.
-- **R's `as.numeric()` misreads the last bit of some 17-digit numbers** `tippecanoe-decode` prints; compare them with duckdb.
+- **On some machines R's `as.numeric()` misreads the last bit of a 17-digit number,** as `tippecanoe-decode` prints them; compare them with duckdb.
 
 ## Status (2026-12-28) — the habitat review set: two configs, the grades and the lines in one GeoParquet (#332)
 

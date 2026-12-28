@@ -9,9 +9,8 @@
 # here, not read from the contract. Writes verdict.csv and groups.csv, and exits
 # 1 on any failure.
 #
-# Numbers are parsed by duckdb. R's own as.numeric() is off in the last bit for
-# about one upstream_route_measure in eight here, and a few of the key's, which
-# reads as tiles that lost digits.
+# Numbers are parsed by duckdb. On some machines R's own as.numeric() is off in
+# the last bit, which reads as tiles that lost digits.
 #
 # To see it fail: altered.R makes a copy of the set with three values changed.
 args <- commandArgs(trailingOnly = TRUE)

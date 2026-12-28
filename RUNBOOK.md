@@ -2074,8 +2074,8 @@ and `data-raw/habitat_review_tiles_publish.R` builds and publishes them at
   tippecanoe can stop part way and leave a file that opens: the top zoom must be
   14 and hold as many segments as were written.
 - **Compare decoded measures with duckdb or a JSON parser, not `as.numeric()`:**
-  R's own parser is off in the last bit for about one `upstream_route_measure` in
-  eight, and a few of the key's, which reads as tiles that lost digits.
+  on some machines R's own parser is off in the last bit, which reads as tiles
+  that lost digits.
 - Proof, a page that opens the file, and evidence:
   `data-raw/logs/review_tiles_694/`.
 

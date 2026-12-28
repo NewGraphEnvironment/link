@@ -35,7 +35,7 @@ Compressed KB a 1440 x 900 view fetches, wide file against chinook rearing's own
 
 ## Found while building (2026-12-28)
 
-- **R's `as.numeric()` is not correctly rounded at 17 digits.** It misread the last bit of 12,460 of 100,000 upstream measures printed by `tippecanoe-decode`, so a first proof read the tiles as having lost 25,471 upstream measures and 19 keys. duckdb parses all 199,189 as the set's own values. Parse with duckdb or jsonlite when comparing doubles written as text.
+- **R's `as.numeric()` is not correctly rounded at 17 digits on an arm64 Mac,** where it has no long double (the same steps in C on x86-64 misread none; round 6). It misread the last bit of 12,460 of 100,000 upstream measures printed by `tippecanoe-decode`, so a first proof read the tiles as having lost 25,471 upstream measures and 19 keys. duckdb parses all 199,189 as the set's own values. Parse with duckdb or jsonlite when comparing doubles written as text.
 - **At zoom 14 a point sits up to 0.58 m from the set's line, and a vertex up to 0.95 m from the drawn one** (1,000 segments, in Web Mercator metres, where a tile unit is 0.60; on the ground here a unit is 0.33 to 0.38 m): rounding to the unit, and tippecanoe dropping vertices within a unit of the line.
 
 ## Issue context
