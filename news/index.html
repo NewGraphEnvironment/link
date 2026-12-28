@@ -36,6 +36,17 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong><code><a href="../reference/lnk_review_build.html">lnk_review_build()</a></code> writes what two configs draw, with the knowledge repository’s grades, as one GeoParquet</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/332" class="external-link">#332</a>). One row per segment, species and stage (rearing or spawning): the segment’s line cut from the Freshwater Atlas, its habitat under <code>default_tuned_parent</code> and <code>default</code>, its grade or why it has none, and what its rule is. It is the source for the map the tuned habitat definitions are reviewed on.
+<ul><li>Built for MORR, BULK, PINE and SETN (1,711,228 rows on 199,189 segments, 61 MB) and published privately with the key table and a receipt. Columns: <code>inst/extdata/review_segment_v1.yaml</code>.</li>
+<li>It stops, naming each cause, where the grades were made from another build than the export holds, where a segment and its grade do not match one to one, or where the two configs are not one network.</li>
+<li>
+<code>data-raw/habitat_review_publish.R</code> builds and publishes it. No model output, token or <code>config_hash</code> moves.</li>
+<li>Mechanics: RUNBOOK §6d. Evidence: <code>data-raw/logs/review_segment_332/</code>.</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.117.1" id="link-01171">link 0.117.1<a class="anchor" aria-label="anchor" href="#link-01171"></a></h2>
 <ul><li>
 <strong>An export of a bundle that fills discharge no longer stalls on its query plan</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/681" class="external-link">#681</a>; backlog move 52, <a href="https://github.com/NewGraphEnvironment/link/issues/683" class="external-link">#683</a>). <code><a href="../reference/lnk_scenario_export.html">lnk_scenario_export()</a></code> reads each group’s filled discharge once, into a temp table every species joins, where it was looked up again for each species and on some plans for each segment (over 31 min for one group and species). It now takes 1.3 to 5 s a species and group at the server’s own settings, also where the statistics do not hold the group. The exported rows are identical, and a bundle that does not fill (<code>default</code>) is read as before. Evidence: <code>data-raw/logs/export_discharge_681/</code>.</li>

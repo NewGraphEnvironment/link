@@ -2277,12 +2277,12 @@ new version.
   version.
   [`lnk_catalog()`](https://newgraphenvironment.github.io/link/reference/lnk_catalog.md)
   returns the entries as its `tiles` attribute.
-- **Who can read them.** The prefix is private until \#548, so until
-  then a map reads with credentials. The bucket’s
+- **Who can read them.** The prefix is private until public read opens,
+  so until then a map reads with credentials. The bucket’s
   `transition-to-standard-ia` rule will move a tiles file to Standard-IA
   after 30 days, and a map reads one by many range requests, each billed
   a retrieval fee there; a lifecycle exclusion for `tiles/` is asked of
-  the infrastructure repository before \#548 opens it to browsers
+  the infrastructure repository before public read opens it to browsers
   (owner, 2026-12-01).
 - **A trial of a few groups goes to a prefix of its own (#566).** A
   tiles entry names every part of its config as its sources, so tiles of
@@ -2402,12 +2402,64 @@ the key holds is a new version, `rollup/v2/`.
 - **A root exported before `mapping_code_barrier` has none** until every
   config in it is exported again.
 
-**Not yet:** public read (#548, an infrastructure change after the
-account’s budget and anomaly alerts; it will grant `s3:GetObjectVersion`
-beside `s3:GetObject` on `habitat/` only, so an anonymous reader can
-name the versions a manifest lists, owner 2026-11-29); discharge from
-wet’s `discharge.fwa_v1_segment_monthly` (#331); the desktop GeoPackage
-(#332).
+**The review set: what two configs draw, with the grades (#332).**
+[`lnk_review_build()`](https://newgraphenvironment.github.io/link/reference/lnk_review_build.md)
+joins the habitat of `default_tuned_parent` and `default` to the grades
+the knowledge repository made from the same build
+(`habitat/review_grade/`), and cuts each segment’s line, for the four
+groups those grades cover (BULK, MORR, PINE, SETN). It is published on
+its own at `s3://fresh-bc/habitat/review_segment/`, not in the export’s
+root, and each build replaces it: `segments.parquet` (GeoParquet 1.1,
+EPSG:3005), `keys.parquet` (the grades’ key table, byte for byte) and
+`receipt.json` (crate’s receipt, which is its only index). Contract:
+`inst/extdata/review_segment_v1.yaml`.
+
+- **The grades’ keys make the rows:** one for every segment of the
+  groups a key names, drawn or not, so a segment in PINE has four rows
+  and one in the other three groups ten. A species the build models with
+  no key (CM, KO, PK, RB) has no rows; westslope cutthroat has keys and
+  no groups, so its status is in `keys.parquet` alone. Take a key’s
+  status from there.
+- **Rebuild it** after either input is published again, from a commit
+  with nothing uncommitted and into a directory outside the checkout:
+  `Rscript data-raw/habitat_review_publish.R --dir=<dir>`, then the same
+  with `LNK_PUBLISH=1`. About 10 s once the inputs are cached. The
+  receipt goes up last, all three are read back by sha256, and an
+  unsigned request for each must answer 403.
+- **It refuses, naming each cause, and a count where rows are at
+  fault,** grades made from another `run_uid`, `config_hash` or groups
+  than the export’s config; a key whose groups are not the ones the
+  export models its species in; a grade row with no segment, or the
+  reverse; a segment under one config only, or at another position or
+  access; and a line this database’s atlas does not cut to the segment’s
+  length within 1 mm. `length_metre` is held to 1 mm and never compared
+  exactly: it differs by up to 5e-12 m between the grades and the parts.
+- **So exporting `default` again at other cuts stops it,** and so does a
+  new `default_tuned_parent` build until the grades are made from it.
+- **The rows are in segment order, then species and stage,** because
+  each line repeats once per key and zstd then stores it about once: 61
+  MB, against 442 ordered by species and stage.
+- **The atlas has lines with no segment.** link models no line without a
+  local watershed code (1,107 of 65,617 km in the four groups, mostly
+  side channels), so a gap on the map is not “no habitat”.
+- **`accessible` can be false where `access` is 1** (64 rows of
+  1,711,228): `access` is right (§3), and those rows draw no habitat and
+  hold no grade.
+- **No desktop GeoPackage.** A GDAL or QGIS with the Parquet driver
+  reads the file, and `ogr2ogr -f GPKG review.gpkg segments.parquet`
+  makes one.
+- Proof and evidence: `data-raw/logs/review_segment_332/`.
+
+**Private under `habitat/` (2026-12-28).** The review sets,
+`habitat/review_grade/` and `habitat/review_segment/`, are working sets
+that stay private, so a public read grant on `habitat/` must leave them
+out.
+
+**Not yet:** public read (an infrastructure change after the account’s
+budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
+`s3:GetObject` on `habitat/` only, so an anonymous reader can name the
+versions a manifest lists, owner 2026-11-29); discharge from wet’s
+`discharge.fwa_v1_segment_monthly` (#331).
 
 ## 7. Where every rule lives
 
