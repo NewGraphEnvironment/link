@@ -67,21 +67,21 @@ The six keys with groups and no grade file have `stream_branch`, `grade`, `grade
 
 - [x] `data-raw/habitat_review_publish.R`: BUILD by default; `LNK_PUBLISH=1` uploads a built directory and rebuilds nothing. PUBLISH: the directory matches its receipt, link's tree was clean, the bucket's versioning is Enabled; the parquet files in one `.lnk_publish_run()` and the receipt in a second, since a run makes every call it is given before it stops on a failure; then read all three back by sha256, and require an unsigned request to answer HTTP 403 exactly
 - [x] A stub-`aws` test holds the order (receipt last) and that a failed parquet put leaves the receipt unsent
-- [ ] Commit everything, the planning files included (an untracked file reads as a dirty tree), then BUILD from that commit into a directory outside the checkout; log to `data-raw/logs/review_segment_332/`
-- [ ] Prove the build in `proof.R`, reading the written file and never the builder's numbers or its receipt:
+- [x] Commit everything, the planning files included (an untracked file reads as a dirty tree), then BUILD from that commit into a directory outside the checkout; log to `data-raw/logs/review_segment_332/`
+- [x] Prove the build in `proof.R`, reading the written file and never the builder's numbers or its receipt:
   - 1,711,228 rows; 902,391 of them with a grade row; rows per `no_grade` and `grade_class` equal the grade files'
   - tuned km per key equal `data-raw/logs/tuned_parent_540/README.md` at its one decimal, which other code made; both configs' km equal sums over the parts within 1e-6 km
   - every line's length, computed from the file's geometry, is within 1 mm of `length_metre`, and its two ends within 1 mm of its atlas feature's points at the two measures, on the feature's own `blue_line_key`
   - GDAL opens the file: 1,711,228 features, Line String, EPSG:3005. Required here, not skipped
   - a map of a few segments per group beside their atlas features, as an illustration and not a check
-- [ ] PUBLISH, then read back; keep both logs, with a README in the evidence directory
+- [x] PUBLISH, then read back; keep both logs, with a README in the evidence directory
 
 ## Phase 4: what readers and later work need
 
 - [x] RUNBOOK §6d: "The review set", with the path, the refusals, why the order is by segment, and how to rebuild; correct the "Not yet" line that lists a desktop GeoPackage
 - [x] RUNBOOK §6d: a new dated sentence that the review sets under `habitat/` are private, so a public read grant leaves them out. The owner's dated sentence there keeps its words. The issue that section cites for public read, in three places, no longer resolves: say so, or drop the number
 - [x] `NEWS.md` bullet under a development heading, and a short CLAUDE.md status block with what is owed
-- [ ] Correct #332's body: the open points as decided, the path, the columns, and the four modelled species left out
+- [x] Correct #332's body: the open points as decided, the path, the columns, and the four modelled species left out
 
 ## Owed at the end (reported, done after merge)
 
@@ -91,7 +91,7 @@ The six keys with groups and no grade file have `stream_branch`, `grade`, `grade
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

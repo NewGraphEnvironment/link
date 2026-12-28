@@ -34,6 +34,8 @@ The tuned km equal the table in `data-raw/logs/tuned_parent_540/README.md` at it
 
 **Some atlas lines have no row:** 1,107 of 65,617 km in the four groups have no local watershed code, mostly side channels, and link models no segment on them.
 
+**Built from `98640e6f` and uploaded on 2026-12-28 UTC.** Each file read back as it was sent, and an unsigned request for each is refused (`publish.log`, which gives their S3 versions).
+
 ## How it was checked
 
 - **`proof.R` reads the written file against its inputs,** never the builder's numbers or its receipt: 19 checks, in `verdict.csv`. It needs a GDAL with the Parquet driver.
