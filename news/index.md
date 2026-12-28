@@ -5920,12 +5920,12 @@ operational tooling. Closes
 [\#171](https://github.com/NewGraphEnvironment/link/pull/171).
 
 - `data-raw/trifecta_provincial.sh`: M1 reverse-forward tunnel
-  (`ssh -R 63333:127.0.0.1:63333`) — M1 no longer needs its own
-  (passphrase-protected) `db_newgraph` identity to reach bcfp. M4
-  idempotent inline-tunnel block. LPT fallback uses host_speeds-weighted
-  alphabetical split when no `_per_wsg_times.csv` exists (was
-  equal-split, ignored host_speeds). `HOST_SPEEDS` recalibrated to
-  time-multiplier semantics: `m4=1.0,m1=0.79,cy=1.23`
+  (`ssh -R <port>:localhost:<port>`) — M1 no longer needs its own
+  (passphrase-protected) identity for the database host to reach bcfp.
+  M4 idempotent inline-tunnel block. LPT fallback uses
+  host_speeds-weighted alphabetical split when no `_per_wsg_times.csv`
+  exists (was equal-split, ignored host_speeds). `HOST_SPEEDS`
+  recalibrated to time-multiplier semantics: `m4=1.0,m1=0.79,cy=1.23`
   (larger=slower=fewer WSGs assigned). Calibrated from per-WSG medians
   on the 5-host 2026-05-13 dispatch.
 - New `data-raw/province_run.sh` — top-level 10-step wrapper
