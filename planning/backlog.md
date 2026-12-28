@@ -857,17 +857,14 @@ PR #663 (#661, the dams numbered by `cabd_id`) merges before it too: without it 
 Move 51 (coho in the Nazko, #669, which moves the `acc` token of `default` and the bundles that extend it) lands before it too, so the builds carry it and are not owed again (merged 2026-12-25, PR #679).
 Move 52 merges before this move's pre-run gate or after its runs, if batch 69 edits `R/lnk_discharge.R`, which the gate watches (merged 2026-12-26, PR #685).
 #687 (reload wet's published flow) is a host step of this move: the `default_mad` run reads wet, so the reload comes
-before that bundle's pre-run gate. It may also be done alone, ahead of the move, and must be before any build of a bundle
-that reads wet that starts sooner: a run on the dispatcher and persistent workers gives no warning that the load is old,
-and one with cloud hosts stops at their prep, once they are already running. A build uploaded on 2026-12-27 gives 20,497
-segments the flow at the segment in place of the flow further down their river. In order:
-(1) Read the comment on `discharge.fwa_v1_segment_monthly`: it names the load. Two other repositories have the same
-reload of this table open, so one of them may have done it. Where one has, skip to the next host and take the old annual
-pick from the side table that session left, from a host not yet reloaded, or from the bucket's earlier versions of the
-monthly parts, kept for 30 days after a publish replaces them (to about 2027-01-14 for the load the December builds read).
-With none of these left the count cannot be made: write that in #687's body.
-(2) Where it is older, copy its annual pick (`scenario = 'historical' and month = 0 and pick`, about 4.5 M rows) to a side
-table that names its load, since #687's count needs the old flow and wet replaces its published parts in place.
+before that bundle's pre-run gate, or before any build of a bundle that reads wet that starts sooner. It may also be done
+alone, ahead of the move. The plan settles how; what it has to know:
+(1) The comment on `discharge.fwa_v1_segment_monthly` names the load. Read it on each host first: other repositories
+reload this table too, and hosts can hold different loads.
+(2) The builds of December 2026 in `fresh_default_mad`, `fresh_default_tuned` and `fresh_default_tuned_parent` read the
+load built on 2026-10-24. On a host whose comment still names that load, copy its annual pick (`scenario = 'historical'
+and month = 0 and pick`, about 4.5 M rows) to a side table that names it before the drop: the published parts have been
+replaced since, more than once, and #687's count needs the old flow.
 (3) Confirm that `wet::wet_catalog()` reads the manifest, then drop the table by hand at a time nothing reads it: a load
 that fails after the drop leaves no table. `data-raw/discharge_wet_load.R` alone does not reload (it exits where any load is
 present, and under `--force` wet's loader refuses the old table for its missing `area_source` column).
@@ -877,11 +874,10 @@ the annual pick; without it the table holds every month and source, which other 
 The dispatcher goes first, then each persistent worker by hand, since a worker's prep only checks that its load is the
 dispatcher's. A cloud host loads at its prep, and stops if the published build is not the dispatcher's.
 After the reload, export no build that read the old load: an export takes the flow from the table as it is now, so new
-flow would sit beside old habitat flags (the manifest's `wet_load.matches` then reads false). The builds of December 2026
-in `fresh_default_mad`, `fresh_default_tuned` and `fresh_default_tuned_parent` are such builds: they read a load built on
-2026-10-24, before wet's blended water balance (live 2026-12-15) too. So #687's second ask, how many segments change habitat
-class, is answered as the segments whose flow crosses one of the bundle's discharge floors between the copied pick and the
-new one, per species and stage, with both changes to the flow counted together and said so; the plan may choose better.
+flow would sit beside old habitat flags (the manifest's `wet_load.matches` then reads false).
+#687's second ask, how many segments change habitat class, is the plan's to define. The bundles carry upper flow limits and
+near-river minimums as well as floors, and more than this one change lies between the 2026-10-24 load and the new one
+(wet's NEWS lists them).
 The plan also asks at its gate whether the province-wide `default_minimal_mad` run rides these runs: owed since #601 on the
 operator's word, it reads wet too, and the knowledge repository's next flow retune waits on it. If it does not, the plan
 files it as its own issue.

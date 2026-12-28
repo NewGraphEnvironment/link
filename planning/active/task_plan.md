@@ -25,9 +25,9 @@ No plan gate in this pane: drafted for the coordinator's plan gate, which passes
 
 - A database can hold wet's full table (every month and source) rather than the annual pick. link's own load script restores the pick alone, so a drop followed by that script would remove rows other work reads.
 - The script does not reload unasked, and with `--force` it stops on the old table until that is dropped by hand.
-- The old flow has to be copied before the drop, since wet replaces its published parts in place and the bucket keeps the earlier ones for 30 days only; without the copy or those, the count the issue asks for cannot be made.
+- The old flow has to be copied before the drop, since the count the issue asks for needs it and wet replaces its published parts in place.
 - After the reload, an export of a build that read the old load would put new flow beside old habitat flags.
-- The December builds read a load from 2026-10-24, before wet's blended water balance as well. Comparing old with new mixes two changes unless the count separates them.
+- The December builds read a load from 2026-10-24, and wet has changed its flow more than once since, so comparing old with new holds more than this change.
 
 **Ranked top three:** #332 on the publish track (already claimed; the review map, and so move 25, waits on it); #418 on the speed track (a rehearsal before move 17's province-wide runs); move 17 itself, on the operator's word, since four owed builds and now the reload wait on it. No issue records a failure seen again since it was filed.
 

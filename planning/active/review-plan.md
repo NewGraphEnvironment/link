@@ -10,7 +10,7 @@ One Plan review (read-only), run before the baseline; each finding probed agains
 3. **Gap, folded.** An export after the reload takes the new flow for a build made on the old one. Confirmed in `.lnk_export_wet_load()`.
 4. **Ordering, folded.** The dispatcher reloads first, workers by hand, cloud hosts at prep. Confirmed in both prep scripts.
 5. **Assumption, folded.** The research issue's third point no longer claims the file's co-location notes are stale: they are about crossings and dams.
-6. **Acceptance, folded.** #687's count now has a method: segments whose flow crosses a floor, both flow changes together. A mechanism, so decided here and left open to the plan.
+6. **Acceptance, folded.** #687's count now has a method: segments whose flow crosses a floor, both flow changes together. A mechanism, so decided here and left open to the plan. (Cut from the batch at code-check round 4: the bundles have upper limits too, so move 17's plan defines the count.)
 7. **Gap, folded.** The hand edits skip when the new text is already in the body.
 8. **Scope, folded.** Batch 25's sentence on move 52 says it merged. A seventh edit.
 9. **Gap, folded in part.** `research/minimal_network.md` joins the Touches line. `RUNBOOK.md` does not: its 53.5 minutes is a dated measurement that a new one does not make wrong.

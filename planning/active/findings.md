@@ -25,7 +25,8 @@ Start it with `/planning-init <this issue> park review`.
 | The script restores the annual pick alone | `wet_db_load(..., months = 0, pick_only = TRUE)`; its own failure message says a full table needs `wet::wet_db_load(conn, wet::wet_catalog())` |
 | A database holds the full table | local fwapg, 2026-12-27: 29 GB, a comment with no `; subset`, 7,906,976 annual rows of which 4,532,843 are the pick |
 | Which load the December builds read | `log_input` in `fresh_default_mad`, `fresh_default_tuned` and `fresh_default_tuned_parent`: built 2026-10-24 |
-| The bucket keeps a replaced monthly part for 30 days | its lifecycle rules and version list, read 2026-12-28 UTC: 30 parts replaced on 2026-12-15, 13 on 2026-12-27 |
+| The bucket keeps a replaced monthly part for 30 days | its lifecycle rules and version list, read 2026-12-28 UTC. For the Fraser's two parts the earliest version left is wet's 2026-11-14 build, not the 2026-10-24 one, so the bucket is no exact copy of the load the December builds read (code-check round 4) |
+| A database still holds that load whole | the comment on the local table, read 2026-12-28 UTC: built 2026-10-24, no `; subset` |
 | wet's blended balance came later | wet's NEWS: live since 2026-12-15 |
 | The `default_minimal_mad` run is owed | #601's archive README, "Owed"; `CLAUDE.md`'s 2026-12-14 status; absent from batch 25 and from #502 |
 | An export after the reload mixes loads | `R/lnk_scenario_export.R`, `.lnk_export_wet_load()`: `mad_m3s` comes from the table as it is now, and `matches` says whether the builds logged that load |
@@ -54,7 +55,7 @@ Then its head, by hand:
 - old: `- [ ] Drop and reload the table before the next build with `discharge_source: wet``
   new: `- [ ] Drop and reload the table before the next build with `discharge_source: wet`: batch 25 of backlog move 17 (#502), before the `default_mad` run's gate, or before any such build that starts sooner. Load back what the host held: `data-raw/discharge_wet_load.R` restores the annual pick alone, and a table whose comment has no `; subset` holds every month and source, which `wet::wet_db_load(conn, wet::wet_catalog())` restores`
 - old: `so most that cross a discharge floor go below it`
-  new: `so most that cross a discharge floor go below it. The builds of December 2026 read a load built on 2026-10-24, before the blended water balance (live 2026-12-15) too, so old against new mixes two changes: count both together and say so. Copy the old annual pick to a side table before the drop, since wet replaces its published parts in place`
+  new: `so most that cross a discharge floor go below it. The builds of December 2026 read a load built on 2026-10-24, and wet has changed its flow more than once since, so old against new holds more than this change, and the count says so. Copy the old annual pick to a side table before the drop, since wet replaces its published parts in place`
 
 **#332**, a comment and no body edit, since another session holds it, and only while it is open: `Backlog pass #688: this branch's rows in data-raw/pretest_inputs.csv void a pre-run gate record, so it merges before move 17's gate (#502) or after its runs. Nothing else to do here.`
 
