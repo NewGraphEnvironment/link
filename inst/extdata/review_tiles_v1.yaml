@@ -1,0 +1,121 @@
+# link's habitat review tiles, contract v1 (link#694): the habitat review set
+# (review_segment_v1.yaml) as map tiles.
+#
+# Three files in one directory (published privately under
+# habitat/review_tiles/), which each build replaces whole:
+#   review.pmtiles   one layer, one feature per segment, drawn or not: the
+#                    segment's line with the columns below
+#   keys.json        what a map says beside the lines, once per species and
+#                    stage: the rule, its status and what is drawn of it (the
+#                    fields under `keys_json` below)
+#   receipt.json     what made them: crate's receipt. context.inputs holds the
+#                    sha256 of each file of the review set they were made from
+#
+# A segment's columns are its segment columns, <species>_access once per
+# species, and <species>_<stage>_<column> per species and stage, in lower case
+# (bt_access, bt_rear_habitat_tuned, ch_rear_grade_class). Their meaning is the
+# review set's, by the same column name. A value blank in the set is absent
+# here (read as null), never 0:
+#   - a species not modelled in a segment's group has none of its columns
+#   - a segment with no grade has no grade and no grade_class, and no_grade
+#     says why, where the key has a grade file
+#   - a key whose `grades` is none has no grade, grade_class, no_grade or
+#     stream_branch anywhere
+# Flags (habitat_tuned, habitat_default, stream_branch) are 0 or 1; access is
+# 0, 1 or 2. grade is rounded to 4 decimals, so a grade of 0 is one under
+# 0.00005 and not "no grade". Colour by grade_class, which was made from the
+# grade before it was rounded. The set's `accessible` is left out: where it and
+# access disagree, access is right.
+#
+# A change to the files, the layer, the columns, their meaning, the bands or
+# the zooms is a new contract version.
+version: 1
+files:
+  tiles: review.pmtiles
+  keys: keys.json
+layer: habitat_review
+segment_cols:
+  - blue_line_key
+  - downstream_route_measure
+  - upstream_route_measure
+  - watershed_group_code
+  - stream_order
+  - edge_type
+# once per species: <species>_<column>
+species_cols:
+  - access
+# once per species and stage: <species>_<stage>_<column>
+key_cols:
+  - habitat_tuned
+  - habitat_default
+  - grade
+  - grade_class
+  - no_grade
+  - stream_branch
+grade_digits: 4
+# keys.json, in this order. A missing value is null, never left out.
+keys_json:
+  # contract_version              this contract's
+  # layer                         the tiles' layer
+  # review_segment_recipe_id      the recipe of the review set they were made from
+  # config_tuned, config_default  the two configs' names
+  # groups                        the set's watershed groups
+  # limits                        the sentences under `limits` below
+  # keys                          one entry per row of the set's key table
+  top:
+    - contract_version
+    - layer
+    - review_segment_recipe_id
+    - config_tuned
+    - config_default
+    - groups
+    - limits
+    - keys
+  # column_prefix goes before a column's name (bt_rear_ and grade); it is null
+  # where groups is empty, since the build models the species in none of the
+  # groups and the tiles hold no column for it. groups is always a list. The
+  # others are the key table's, unchanged: status is tuned, underpowered, no
+  # response or no stream rule; drawn is published, part or default; grades is
+  # graded, withheld or none; reference is the rate a grade of 1 stands for.
+  key:
+    - rule_id
+    - species_code
+    - stage
+    - column_prefix
+    - status
+    - drawn
+    - rule_published
+    - rule_drawn
+    - difference
+    - grades
+    - reference
+    - groups
+# What a map says beside the grades.
+limits:
+  - >-
+    A grade is expected use per standard electrofishing visit, not habitat
+    quality, and bull trout spawning's grades do not compare with rearing's.
+  - >-
+    Bull trout spawning's grades run higher off the lines drawn than on them.
+  - >-
+    Some streams in the Freshwater Atlas have no segment here, so a gap is not
+    "no habitat": 1,107 of 65,617 km in the Bulkley, Morice, Pine and Seton
+    watershed groups, mostly side channels.
+  - >-
+    Rearing drawn on a large river is the whole channel line: the chinook
+    records there come from the river's margins, and coho and steelhead have
+    not been studied there yet.
+# The lowest zoom a segment can appear at, by its stream order: the first band
+# whose order_min it reaches. One too short to draw at a zoom is left out of it,
+# so only maxzoom holds every segment: look a segment up there.
+bands:
+  - {order_min: 8, minzoom: 5}
+  - {order_min: 7, minzoom: 6}
+  - {order_min: 6, minzoom: 7}
+  - {order_min: 5, minzoom: 8}
+  - {order_min: 4, minzoom: 9}
+  - {order_min: 3, minzoom: 10}
+  - {order_min: 2, minzoom: 11}
+  - {order_min: 1, minzoom: 12}
+minzoom: 5
+maxzoom: 14

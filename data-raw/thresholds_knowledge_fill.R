@@ -23,7 +23,9 @@
 #   cleared.
 #
 # keep_cells lists cells whose published value the owner chose not to take, each with
-# its reason; they keep default's value.
+# its reason; they keep default's value. open_cells lists maxima the owner opened
+# because no fish record set them, each with its reason; they read 9999, the
+# table's open value (link#690).
 #
 # The table is read at a pinned tag, and its md5 must match the one pinned here:
 # a moved tag refuses rather than writing other numbers under the same name.
@@ -44,6 +46,19 @@ keep_cells <- c(
   "BT:spawn_gradient_max" = paste(
     "the 0.25 pick is to be refit in knowledge; default's 0.0549 kept",
     "(owner, link#480 plan gate, 2026-12-04)")
+)
+
+# Discharge maxima opened, as "<species>:<column>" = reason. default's limits
+# came with its table; the published rules carry no maximum.
+open_value <- 9999
+open_cells <- c(
+  "CH:rear_mad_max" = paste(
+    "default's 100 m3/s was set by no fish record, and chinook juveniles were",
+    "caught on larger rivers (owner, link#690, 2026-12-28)"),
+  "CO:rear_mad_max" =
+    "default's 40 m3/s was set by no fish record (owner, link#690, 2026-12-28)",
+  "ST:rear_mad_max" =
+    "default's 60 m3/s was set by no fish record (owner, link#690, 2026-12-28)"
 )
 
 status_known <- c("fitted", "underpowered", "no_response", "no_stream_rule",
@@ -207,6 +222,33 @@ stale <- setdiff(names(keep_cells), kept)
 if (length(stale) > 0L) {
   stop("keep_cells names cells no fitted row fills: ", paste(stale, collapse = ", "),
        call. = FALSE)
+}
+
+# An open_cells entry that a fitted row fills, or that default already leaves
+# open, is stale: refuse rather than overwrite a published value or say nothing.
+filled <- intersect(names(open_cells), paste0(fitted$species_code, ":", fitted$link_parameter))
+if (length(filled) > 0L) {
+  stop("open_cells names cells a fitted row fills: ", paste(filled, collapse = ", "),
+       call. = FALSE)
+}
+open_sp <- sub(":.*$", "", names(open_cells))
+open_col <- sub("^[^:]*:", "", names(open_cells))
+absent <- !(open_sp %in% base$species_code & open_col %in% names(base))
+if (any(absent)) {
+  stop("open_cells names cells not in ", base_csv, ": ",
+       paste(names(open_cells)[absent], collapse = ", "), call. = FALSE)
+}
+limit <- mapply(function(sp, col) as.numeric(base[[col]][base$species_code == sp]),
+                open_sp, open_col)
+already <- is.na(limit) | limit >= open_value
+if (any(already)) {
+  stop("open_cells names cells already open in ", base_csv, ": ",
+       paste(names(open_cells)[already], collapse = ", "), call. = FALSE)
+}
+for (i in seq_along(open_cells)) {
+  set_cell(open_sp[i], open_col[i], open_value)
+  log_rows <- c(log_rows, sprintf("%s opened (%s, was %s): %s", names(open_cells)[i],
+                                  format(open_value), format(limit[[i]]), open_cells[[i]]))
 }
 
 write_thresholds(out, out_csv)

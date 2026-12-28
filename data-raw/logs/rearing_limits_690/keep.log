@@ -1,0 +1,8 @@
+NOTICE:  table "morr" does not exist, skipping
+MORR kept 28868 segments, 28868 of them the persisted build's
+NOTICE:  table "bulk" does not exist, skipping
+BULK kept 42534 segments, 42534 of them the persisted build's
+NOTICE:  table "pine" does not exist, skipping
+PINE kept 46777 segments, 46777 of them the persisted build's
+NOTICE:  table "setn" does not exist, skipping
+SETN kept 81010 segments, 81010 of them the persisted build's

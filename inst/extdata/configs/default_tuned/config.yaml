@@ -11,7 +11,10 @@ description: |
   gradient 0.09, 3 m3/s within 1,000 m), CO rearing (MAD 0.1, gradient
   0.0549, 3 m3/s within 2,000 m), GR rearing (gradient 0.0549) and ST
   rearing (MAD 0.5, gradient 0.0849, 1 m3/s within 250 m), every pair
-  measured by discharge. Every other cell is default's. Every group is on
+  measured by discharge. The upper discharge limits on CH, CO and ST rearing
+  are open (9999), where default stops at 100, 40 and 60 m3/s: no fish record
+  set those limits, and the published rules carry none (link#690). Every other
+  cell is default's. Every group is on
   `mad` (parameters_habitat_method.csv), so the published MAD floors size
   the streams; GR rearing, fitted on width, runs on default's MAD floor,
   and GR spawning keeps default's (width 3 m, not read under `mad`; MAD 0.2).
@@ -63,12 +66,12 @@ pipeline:
 
 provenance:
   parameters_habitat_thresholds.csv:
-    source: link (default's parameters_habitat_thresholds.csv with knowledge's fitted rules filled in by data-raw/thresholds_knowledge_fill.R; link#346, link#480). Table md5 fe144782de25d74d76864992b12c643d
+    source: link (default's parameters_habitat_thresholds.csv with knowledge's fitted rules filled in and three rearing discharge maxima opened by data-raw/thresholds_knowledge_fill.R; link#346, link#480, link#690). Table md5 fe144782de25d74d76864992b12c643d
     derived_from: NewGraphEnvironment/knowledge@v0.7.0 data/thresholds.csv
     upstream_sha: 80dfad0ee2e44b05ddcdaa2261fad68ebd9df56e
     upstream_version: knowledge@v0.7.0
-    synced: '2026-12-06'
-    checksum: sha256:699ef96df864f07e38d8bb13dc686a1067d174ce340f27ae89f8c24cf5adcc24
+    synced: '2026-12-28'
+    checksum: sha256:cd949fdc2b8bff46f0118bd621c0e1bc73956e62257ee7ec3263d300285381ea
     shape_checksum: sha256:b837e5dabbce8e69488a1523214bf111827682e4edf87526557231c377fa538e
   parameters_habitat_method.csv:
     source: link (hand-authored; link#480). Every group of default's presence table on `mad`

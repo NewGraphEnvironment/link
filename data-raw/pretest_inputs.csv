@@ -104,6 +104,7 @@ link,^R/lnk_tiles_build\.R$,none,"the habitat tiles, built from published parts 
 link,^R/lnk_tiles_diff\.R$,none,"the habitat change tiles, built from published parts (#593); not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
 link,^R/lnk_scenario_rollup\.R$,none,"the roll-up table, summed from published parts (#631); not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
 link,^R/lnk_review_build\.R$,none,"the habitat review set, built from published parts and grades (#332); not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
+link,^R/lnk_review_tiles\.R$,none,"the habitat review set's map tiles, built from the published set (#694); not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
 link,^R/lnk_streams_parent\.R$,none,"the post-hoc parent join, run by data-raw/streams_parent_build.R; a parent build reads the table through R/lnk_gradient_parent.R, never this file (test-pretest.R checks it is not reached)"
 link,^R/lnk_wsg_deps\.R$,none,"the line rule of the recompute scheduler and the habitat export (#374, #465): not reached from wsg_run_one.R's entry points (test-pretest.R checks)"
 link,^inst/extdata/configs/{config}/(rules\.yaml|dimensions\.csv|parameters_habitat_thresholds\.csv|parameters_habitat_method\.csv)$,segments,"habitat rules and thresholds, including the near-river pair"
@@ -216,6 +217,7 @@ link,^inst/extdata/tiles_habitat_v2\.yaml$,none,"the habitat tiles' contract (ln
 link,^inst/extdata/tiles_habitat_diff_v1\.yaml$,none,"the habitat change tiles' contract (lnk_tiles_diff_build, #593); no run reads it"
 link,^inst/extdata/rollup_habitat_v1\.yaml$,none,"the roll-up table's contract (lnk_scenario_rollup, #631); no run reads it"
 link,^inst/extdata/review_segment_v1\.yaml$,none,"the habitat review set's contract (lnk_review_build, #332); no run reads it"
+link,^inst/extdata/review_tiles_v1\.yaml$,none,"the habitat review tiles' contract (lnk_review_tiles_build, #694); no run reads it"
 link,^inst/extdata/epsg_3005\.projjson$,none,"the habitat review set's CRS as text (lnk_review_build, #332); no run reads it"
 fresh,^inst/extdata/falls\.csv$,gradient,the falls link reads as natural barriers (lnk_pipeline_prepare)
 fresh,^inst/extdata/falls\.csv$,dams,the falls link reads as natural barriers (lnk_pipeline_prepare)

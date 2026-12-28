@@ -5,7 +5,7 @@ The `default` bundle with the habitat thresholds knowledge tunes against fish ob
 | File / key | Role |
 |------|------|
 | `config.yaml` | Manifest. `extends: default`; persist schema `fresh_default_tuned`; wet's discharge with main stems filled; declares its own thresholds, method table, dimensions and rules |
-| `parameters_habitat_thresholds.csv` | `default`'s, with knowledge's fitted rules filled in by `data-raw/thresholds_knowledge_fill.R` |
+| `parameters_habitat_thresholds.csv` | `default`'s, with knowledge's fitted rules filled in and three rearing maxima opened by `data-raw/thresholds_knowledge_fill.R` |
 | `parameters_habitat_method.csv` | Every watershed group of the presence table on `mad` |
 | `dimensions.csv` | `default`'s, with chinook's rear near-river scope `both` (on every rear stream rule) in place of `wetland_flow` |
 | `rules.yaml` | Built from this bundle's dimensions and thresholds by `data-raw/build_rules.R` |
@@ -14,7 +14,7 @@ Everything else (`parameters_fresh.csv`, `overrides/`, `break_order`, cluster se
 
 ## Where the numbers come from
 
-knowledge publishes a table of tuned rules, one row per rule component, with a status (`data/thresholds.csv`). This bundle reads it at tag `v0.7.0` (md5 `fe144782de25d74d76864992b12c643d`, recorded in `config.yaml`'s provenance). Only rules with status `fitted` fill; every other cell is `default`'s:
+knowledge publishes a table of tuned rules, one row per rule component, with a status (`data/thresholds.csv`). This bundle reads it at tag `v0.7.0` (md5 `fe144782de25d74d76864992b12c643d`, recorded in `config.yaml`'s provenance). Only rules with status `fitted` fill. Three more cells are opened (below); every other cell is `default`'s:
 
 | Species, stage | Filled | Kept at `default`'s |
 |---|---|---|
@@ -26,7 +26,9 @@ knowledge publishes a table of tuned rules, one row per rule component, with a s
 | GR spawning | | width 3 m (not read: every group is on `mad`), MAD floor 0.2 m³/s (knowledge's spawning fit is `no_response`) |
 | ST rearing | MAD floor 0.5 m³/s, gradient 0.0849, near-river pair 1 m³/s within 250 m | |
 
-Every near-river pair is measured by discharge. Every other species and stage (WCT, whose fit is underpowered; RB and KO, not modelled in the run knowledge tuned on; every spawning stage but BT's) keeps `default`'s values. The MAD maxima are `default`'s (rearing CH 100, CO and WCT 40, ST 60 m³/s; WCT spawning 59.15).
+Every near-river pair is measured by discharge. Every other species and stage (WCT, whose fit is underpowered; RB and KO, not modelled in the run knowledge tuned on; every spawning stage but BT's) keeps `default`'s values.
+
+The rearing MAD maxima of CH, CO and ST are open (9999), where `default` stops at 100, 40 and 60 m³/s. No fish record set those limits and the published rules carry none, and on MAD they left the Bulkley River, and for coho and steelhead the lower Morice River, out of rearing (link#690). They are listed, each with its reason, in `open_cells` in `data-raw/thresholds_knowledge_fill.R`; it refuses an entry the published table comes to fill or `default` comes to open. Rearing drawn on a large river is the whole channel line. WCT keeps `default`'s maxima (rearing 40, spawning 59.15 m³/s); every other MAD maximum is open or blank in `default` too.
 
 Two differences between where the numbers were tuned and where this bundle runs them: knowledge tuned on the minimal network's segments; this bundle classifies the full network. Both read wet's mean annual discharge (its annual pick), but knowledge's flow read gives a segment with no flow of its own its parent line's and keeps a 0 m³/s as a value; this bundle fills main stems along the network and reads 0 as none. The research doc, [`research/habitat_thresholds.md`](../../../../research/habitat_thresholds.md), has the per-row evidence.
 

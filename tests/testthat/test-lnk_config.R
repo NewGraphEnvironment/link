@@ -539,10 +539,11 @@ test_that("a child's break_order: ~ is refused, not read as the default sources"
   expect_identical(lnk_config(ok)$pipeline$break_order, "falls")
 })
 
-test_that("default_tuned differs from default only in knowledge's fitted cells", {
+test_that("default_tuned differs from default only in knowledge's fitted cells and three opened maxima", {
   # Every cell knowledge's published table (v0.7.0) fits and the owner took
-  # (link#480); every other cell is default's. A cell outside this list
-  # changing is an untracked calibration: refill with
+  # (link#480), and the three rearing discharge maxima the owner opened
+  # because no fish record set them (link#690); every other cell is default's.
+  # A cell outside this list changing is an untracked calibration: refill with
   # data-raw/thresholds_knowledge_fill.R.
   rd <- function(cfg) {
     utils::read.csv(cfg$files$parameters_habitat_thresholds$path,
@@ -570,13 +571,16 @@ BT,spawn_river_discharge_min,,1
 BT,spawn_river_distance_max,,500
 BT,spawn_river_measure,,discharge
 CH,rear_gradient_max,0.0549,0.09
+CH,rear_mad_max,100,9999
 CH,rear_mad_min,0.5,0.75
 CH,rear_river_channel_width_min,15,
 CH,rear_river_measure,model,discharge
+CO,rear_mad_max,40,9999
 CO,rear_mad_min,0.03,0.1
 CO,rear_river_discharge_min,,3
 CO,rear_river_distance_max,,2000
 CO,rear_river_measure,,discharge
+ST,rear_mad_max,60,9999
 ST,rear_mad_min,0.02,0.5
 ST,rear_river_discharge_min,,1
 ST,rear_river_distance_max,,250
@@ -584,6 +588,23 @@ ST,rear_river_measure,,discharge", colClasses = "character", na.strings = "")
   want <- want[order(want$species_code, want$column), ]
   rownames(want) <- NULL
   expect_identical(diffs, want)
+})
+
+test_that("the opened rearing maxima reach default_tuned's family and no other bundle (#690)", {
+  # The bundles that keep the limits, and WCT everywhere, are outside #690.
+  sp <- c("CH", "CO", "ST", "WCT")
+  limits <- function(b) {
+    th <- utils::read.csv(lnk_config(b)$files$parameters_habitat_thresholds$path,
+                          stringsAsFactors = FALSE)
+    th$rear_mad_max[match(sp, th$species_code)]
+  }
+  for (b in c("default_tuned", "default_tuned_parent", "default_tuned_xing")) {
+    expect_equal(limits(b), c(9999, 9999, 9999, 40), info = b)
+  }
+  for (b in c("default", "default_mad", "default_parent", "default_minimal",
+              "default_minimal_mad", "bcfishpass")) {
+    expect_equal(limits(b), c(100, 40, 60, 40), info = b)
+  }
 })
 
 test_that("default's MAD ranges for BT, GR, KO and RB: width minima converted (#307), GR spawning's kept from 4 m (#583)", {

@@ -1349,6 +1349,16 @@ What follows from it:
   build the parents were joined on, and run the few with `--buckets-exact`. A group with no
   parent rows cannot be modelled under a parent bundle, so in a closure run each downstream
   group fails in turn, the few still build, and the run ends INCOMPLETE.
+- **A changed habitat threshold rebuilds only the few, not the groups below them** (link#690).
+  No cell of `parameters_habitat_thresholds.csv` reaches a barrier or an access code, so the
+  barrier rows the others hold in both schemas still stand. Their habitat in
+  `fresh_default_tuned` stays at the old thresholds until they are rebuilt too: read none of it
+  as current. For `default_tuned_parent`, in order, at
+  one commit and all `--buckets-exact`: `default_minimal_mad` (again, because the pair is
+  refused when its two commits differ on the modelling path, which a bundle's files are on),
+  `default_tuned` into the schema that holds the groups below, `streams_parent`, then
+  `default_tuned_parent` into its seeded schema. `data-raw/logs/rearing_limits_690/run.sh` is
+  that chain, and `proof.R` beside it shows that nothing but the threshold's own habitat moved.
 
 On BULK, SETN, MORK and COTR a `default_parent` build holds `default`'s segments and access
 exactly, and every habitat difference sits on a segment whose gradient changed or in a
@@ -1356,7 +1366,8 @@ connected cluster holding one. Rearing rises (CH +3.9 %, ST +3.3 % over the four
 the way it does on the minimal network itself; spawning moves within 0.33 %
 (`data-raw/logs/grad_parent_463/README.md`). A `default_tuned_parent` build passes the same
 checks against `default_tuned` on MORR, BULK, PINE and SETN: over the four groups rearing
-rises by up to 2.7 % (CO) (`data-raw/logs/tuned_parent_540/README.md`).
+rises by up to 2.7 % (CO) (`data-raw/logs/tuned_parent_540/README.md`; 2.5 % since both
+were rebuilt with the CH, CO and ST rearing maxima open, #690).
 
 Only gradient is carried. Discharge needs no column: neither network crosses an FWA
 segment boundary, and discharge is per FWA segment, so a full segment and its parent read
@@ -2025,6 +2036,11 @@ which is its only index). Contract: `inst/extdata/review_segment_v1.yaml`.
   `LNK_PUBLISH=1`. About 10 s once the inputs are cached. The receipt goes up
   last, all three are read back by sha256, and an unsigned request for each must
   answer 403.
+- **After a new build of `default_tuned_parent`**, in order (link#690): export it, have
+  the knowledge repository grade it, build this set, then its tiles. The grading script
+  refuses a schema whose logs hold two runs, which a rebuilt schema's do; give it the
+  schema of views `data-raw/logs/rearing_limits_690/grade_views.sql` makes of the new run
+  instead of deleting log rows. Between the export and the grades this set cannot be built.
 - **It refuses, naming each cause, and a count where rows are at fault,** grades made from another
   `run_uid`, `config_hash` or groups than the export's config; a key whose groups
   are not the ones the export models its species in; a grade row with no segment,
@@ -2046,9 +2062,43 @@ which is its only index). Contract: `inst/extdata/review_segment_v1.yaml`.
   file, and `ogr2ogr -f GPKG review.gpkg segments.parquet` makes one.
 - Proof and evidence: `data-raw/logs/review_segment_332/`.
 
+**The review tiles: the review set as one file a map draws from (#694).**
+`lnk_review_tiles_build()` makes them from a review set alone, with no database,
+and `data-raw/habitat_review_tiles_publish.R` builds and publishes them at
+`s3://fresh-bc/habitat/review_tiles/`, private and replaced by each build:
+`review.pmtiles`, `keys.json` and `receipt.json`. Contract:
+`inst/extdata/review_tiles_v1.yaml`.
+
+- **One layer, `habitat_review`, with one feature per segment** and a column per
+  species and stage (`bt_rear_habitat_tuned`, `bt_rear_grade_class`), access once
+  per species (`bt_access`). A layer per species and stage would make the
+  file 2.4 times the size, and a map would fetch every layer of a tile anyway.
+- **What is blank in the set is absent in the tiles, never 0.** `grade` is
+  rounded to 4 decimals, so a 0 is a grade under 0.00005; colour by
+  `grade_class`.
+- **`keys.json` holds what a map says beside the lines,** for every key, the ones
+  with no lines (westslope cutthroat) included: status, what is drawn, the
+  difference, and the four limits that go beside the grades. tippecanoe carries
+  no metadata of ours.
+- **Make them again whenever the review set is replaced:**
+  `Rscript data-raw/habitat_review_tiles_publish.R --dir=<dir>`, then the same
+  with `LNK_PUBLISH=1`, from a commit with nothing uncommitted and into a
+  directory outside the checkout. About half a minute. PUBLISH refuses tiles whose
+  receipt names another recipe or other bytes than the review set published then;
+  nothing makes published tiles follow a set replaced later.
+- **The build reads its own file back** before it writes the receipt, because
+  tippecanoe can stop part way and leave a file that opens: the top zoom must be
+  14 and hold as many segments as were written.
+- **Compare decoded measures with duckdb or a JSON parser, not `as.numeric()`:**
+  on some machines R's own parser is off in the last bit, which reads as tiles
+  that lost digits.
+- Proof, a page that opens the file, and evidence:
+  `data-raw/logs/review_tiles_694/`.
+
 **Private under `habitat/` (2026-12-28).** The review sets, `habitat/review_grade/`
-and `habitat/review_segment/`, are working sets that stay private, so a public
-read grant on `habitat/` must leave them out.
+and `habitat/review_segment/`, and the tiles made from them,
+`habitat/review_tiles/`, are working sets that stay private, so a public read
+grant on `habitat/` must leave them out.
 
 **Not yet:** public read (an infrastructure change after the account's
 budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
@@ -2334,7 +2384,9 @@ so a threshold change moved the parity reference too.
 - **bcfishpass's copy is frozen.** It is fresh's file byte-for-byte (bcfishpass
   `parameters/example_newgraph` + fresh's edge-type columns). csv-sync ignores
   it (`source` is fresh, not bcfishpass). Never tune here: `default_tuned`'s values come from knowledge's published table through
-  `data-raw/thresholds_knowledge_fill.R` since #480, and its tests pin them.
+  `data-raw/thresholds_knowledge_fill.R` since #480, and its tests pin them. That script
+  also opens the maxima the owner chose to open (`open_cells`: CH, CO and ST
+  `rear_mad_max`, #690), which no fish record set and the published table does not carry.
 - **A bundle that declares none falls back to fresh's copy**, with a message, and
   its `config_hash` then covers that file as `fresh:parameters_habitat_thresholds.csv`.
 - **Not every column is live on link's path.** Rules inherit gradient and channel

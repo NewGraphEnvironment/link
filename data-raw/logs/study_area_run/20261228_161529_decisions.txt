@@ -1,0 +1,4 @@
+  focal MORR,BULK,PINE,SETN: 4 kept
+    BT,CH,CO,PK,RB,SK,ST: 1 group (MORR)
+    BT,CH,CM,CO,KO,PK,RB,SK,ST: 2 groups (BULK,SETN)
+    BT,GR,RB: 1 group (PINE)

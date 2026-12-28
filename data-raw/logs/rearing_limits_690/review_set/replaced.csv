@@ -1,0 +1,13 @@
+"species_code","stage","gained","lost","words","drawn_was","drawn_now","difference_now"
+"BT","rear",0,0,0,"published","published",NA
+"BT","spawn",0,0,0,"part","part","sizes streams by a mean annual flow of at least 0.041 m3/s, not by the published channel width of at least 2 m; stops at a gradient of 5.49 %, not the published 25 %"
+"CH","rear",255.359593392828,0,152412,"part","published",NA
+"CH","spawn",0,0,0,"default","default","draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ"
+"CO","rear",364.437759492987,0,152412,"part","published",NA
+"CO","spawn",0,0,0,"default","default","draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ"
+"GR","rear",0,0,0,"default","default","sizes streams by a mean annual flow of at least 0.021 m3/s, not by the published channel width of at least 1.5 m; draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ"
+"GR","spawn",0,0,0,"default","default","draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ"
+"SK","rear",0,0,0,"default","default","draws rearing in lakes, as link's default does, and none in streams"
+"SK","spawn",0,0,0,"default","default","draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ"
+"ST","rear",361.590766525392,0,152412,"part","published",NA
+"ST","spawn",0,0,0,"default","default","draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ"

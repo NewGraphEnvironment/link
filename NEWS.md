@@ -1,3 +1,20 @@
+# link 0.120.0
+
+- **`default_tuned` draws chinook, coho and steelhead rearing on large rivers** ([#690](https://github.com/NewGraphEnvironment/link/issues/690), [#699](https://github.com/NewGraphEnvironment/link/pull/699)). Its rearing rules stopped at a mean annual discharge of 100, 40 and 60 m³/s, limits taken over from `default` that no fish record set and the knowledge repository's published rules do not carry. They are open now, in `default_tuned` and in `default_tuned_parent` and `default_tuned_xing`, which inherit them.
+  - On MORR, BULK, PINE and SETN rearing rises by 255 km for chinook, 364 km for coho and 362 km for steelhead: on the Bulkley River for all three, the lower Morice River for coho and steelhead, and the Fraser and Bridge rivers in the Seton group for all three. None is lost, and no segment, access code, barrier, spawning or other species moves; one steelhead mapping code follows its rearing.
+  - The four groups are rebuilt and published: the habitat export and the review set with its map tiles. The knowledge repository's grades, made again, are the same.
+  - The map tiles' `keys.json` says, beside its other limits, that rearing drawn on a large river is the whole channel line.
+  - `config_hash` moves for the three bundles. No output token, and no other bundle, moves.
+  - Evidence: `data-raw/logs/rearing_limits_690/`.
+
+# link 0.119.0
+
+- **`lnk_review_tiles_build()` makes map tiles of the habitat review set** ([#694](https://github.com/NewGraphEnvironment/link/issues/694), [#698](https://github.com/NewGraphEnvironment/link/pull/698)). One PMTiles file, a line per segment, with each species and stage's habitat under `default_tuned_parent` and under `default`, access, and the grade or why there is none. `keys.json` beside it says what each rule is and the limits a map shows with the grades. It needs no database.
+  - Built for MORR, BULK, PINE and SETN (199,189 segments, zooms 5 to 14, 65.8 MB) and published privately with a receipt. Columns: `inst/extdata/review_tiles_v1.yaml`. Look a segment up at zoom 14: a line too short to draw at a lower zoom is left out of it.
+  - The tiles do not follow the review set. After a new one, `data-raw/habitat_review_tiles_publish.R` builds and publishes them again, and it refuses tiles made from another review set than the published one.
+  - `lnk_review_build()` and its publish refuse to replace another output's `receipt.json`. No model output, token or `config_hash` moves.
+  - Mechanics: RUNBOOK §6d. Evidence: `data-raw/logs/review_tiles_694/`.
+
 # link 0.118.0
 
 - **`lnk_review_build()` writes what two configs draw, with the knowledge repository's grades, as one GeoParquet** ([#332](https://github.com/NewGraphEnvironment/link/issues/332)). One row per segment, species and stage (rearing or spawning): the segment's line cut from the Freshwater Atlas, its habitat under `default_tuned_parent` and `default`, its grade or why it has none, and what its rule is. It is the source for the map the tuned habitat definitions are reviewed on.
