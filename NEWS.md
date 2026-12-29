@@ -1,3 +1,7 @@
+# link (development version)
+
+- The weekly CSV sync opens a pull request for review when a file loses more than a few rows.
+
 # link 0.121.0
 
 - **The habitat review set and its map tiles cover the Elk River, with westslope cutthroat's tuned rearing rule drawn beside `default`** ([#700](https://github.com/NewGraphEnvironment/link/issues/700), [#701](https://github.com/NewGraphEnvironment/link/pull/701)). None of the four groups the map had models westslope cutthroat.
