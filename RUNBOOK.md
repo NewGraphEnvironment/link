@@ -3899,8 +3899,8 @@ only at the end.
 - **Landed.** A dispatcher group: its newest `log` row is the run's and closed
   (`date_end` is written last). A remote group: its host's row in
   `<TS>_consolidate_state.tsv` is `ok` (written after the copy; `in_flight`
-  before, because a consolidate deletes and copies table by table, not in one
-  transaction). A SKIP, or a group outside the run, has landed. A group on two
+  before, when nothing of the group has been swapped in yet and the copy may
+  still fail). A SKIP, or a group outside the run, has landed. A group on two
   hosts lands when both have landed it. **Readiness fails closed:** an early
   recompute that reads too little cannot be undone (the habitat gate only
   clears flags), so a failed poll, an unreadable file or a row of another run
@@ -4061,8 +4061,8 @@ target the operator gave), consolidate its `groups` with
 "<its target>"`), then run its `burn_command` (a worker has none). **Only `groups`, never `groups_partial` or
 `groups_unknown`, and only where `groups_measured` is `yes`**: `groups` is
 then the finished work still on the host. `unsettled` means wait until
-nothing runs there and re-measure. `schema_consolidate` deletes its bucket on the dispatcher before it
-copies, so consolidating a group the host holds only in part loses the
+nothing runs there and re-measure. `schema_consolidate` replaces its bucket's rows on the dispatcher with
+what the host holds, so consolidating a group the host holds only in part loses the
 dispatcher's copy of its persist rows (its log rows survive, link#354).
 Where both sides have a `log` table, consolidate refuses a source outright
 (`stage = "dest_log_newer"`, nothing deleted) when a group has a log row on

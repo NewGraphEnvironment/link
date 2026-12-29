@@ -4,8 +4,8 @@
 # lists what --all would drop and kill, and stops with a non-zero status.
 #
 # What --all cleans, on this machine and each named host:
-#   1. Kills stray ssh tunnels and leftover modelling processes (refuses while a
-#      run is live there)
+#   1. Kills stray ssh tunnels here, and every Rscript process on a named cypher.
+#      A run's own processes are never killed: while one is there, this refuses
 #   2. Drops all `working_<wsg>` schemas (orphans from killed runs)
 #   3. Drops all `fresh_<bundle>` schemas (bundle outputs like `fresh_default`,
 #      `fresh_default_extrabreaks`, and any other schema named fresh_*)
@@ -39,7 +39,8 @@
 #   --hosts=A,B            ssh targets, each running the database in the
 #                          fresh-db container (m1 is --hosts=m1).
 #   --cy-workspaces=A,B,C  cypher workspaces; each address comes from tofu state.
-#   --skip-m1, --skip-cy   accepted and do nothing: skipping is the default.
+#   --skip-m1, --skip-cy   accepted and do nothing: skipping is the default. One
+#                          given with the host it skips is refused.
 #
 # Every host, this machine included, is asked for a live run before anything is
 # killed or dropped anywhere, and one live run, or one host that cannot be
@@ -69,6 +70,8 @@ SAW_TABLES=0
 EXTRA_HOSTS=""
 SAW_HOSTS=0
 CY_SAW=0
+SKIP_M1=0
+SKIP_CY=0
 # An option that takes a list: the whole value is matched before anything splits
 # it, and it is given once. Whatever a split or a second copy would drop (an
 # empty value, a line after the first, an earlier list) would otherwise be left
@@ -103,6 +106,7 @@ for arg in "$@"; do
       SAW_SCHEMAS=1 ;;
     --all)             ALL=1 ;;
     --skip-m1|--skip-cy)
+      if [ "$arg" = "--skip-m1" ]; then SKIP_M1=1; else SKIP_CY=1; fi
       echo "NOTE: $arg does nothing: a host is reached only when --hosts= or --cy-workspaces= names it." ;;
     *) echo "FATAL: unknown arg: $arg" >&2; exit 1 ;;
   esac
@@ -110,6 +114,12 @@ done
 
 if [ "$ALL" = "1" ] && { [ "$SAW_TABLES" = "1" ] || [ "$SAW_SCHEMAS" = "1" ]; }; then
   echo "FATAL: --all drops every schema this script knows; give it without --schemas= or --tables=." >&2
+  exit 1
+fi
+
+if { [ "$SKIP_CY" = "1" ] && [ "$CY_SAW" = "1" ]; } \
+   || { [ "$SKIP_M1" = "1" ] && [[ ",$EXTRA_HOSTS," =~ [,@]m1, ]]; }; then
+  echo "FATAL: a host is both named and skipped; drop one of the two flags. Nothing was dropped." >&2
   exit 1
 fi
 
@@ -123,7 +133,8 @@ ALL_WHERE="(schema_name LIKE 'working%' OR schema_name LIKE 'fresh_%' OR schema_
 LOCAL_PSQL=(psql -h localhost -p 5432 -U postgres -d fwapg -X -v ON_ERROR_STOP=1)
 # What a run's processes are called, on whichever host. An ERE.
 LIVE_RE="study_area_run|cypher_run|wsg_run_one|run_provincial|schema_consolidate"
-KILL_RE="cypher_run|ssh.*cypher@|ssh.*-R.*m1|schema_consolidate"
+# Stray tunnels. Nothing of a run's own: step 0 refuses while one of those is there.
+KILL_RE="ssh.*cypher@|ssh.*-R.*m1"
 
 # --- No scope: say what --all would do, and stop ---
 # Reads this machine's database and process table; reaches no other host.
@@ -137,14 +148,16 @@ if [ "$ALL" = "0" ] && [ "$SAW_TABLES" = "0" ] && [ "$SAW_SCHEMAS" = "0" ]; then
   else
     echo "    drop fresh, every fresh_* and every working* schema (the database could not be read to name them)"
   fi
+  pids=$(ps -ef | grep -E "$LIVE_RE" | grep -v grep | awk '{print $2}' | paste -sd' ' -) || pids=""
+  echo "    refuse, and do none of this, while a run is live: a process matching $LIVE_RE (now: ${pids:-none})"
   pids=$(ps -ef | grep -E "$KILL_RE" | grep -v grep | awk '{print $2}' | paste -sd' ' -) || pids=""
   echo "    kill the processes matching $KILL_RE (now: ${pids:-none})"
   echo "    reload the snapshot (snapshot_bcfp.sh --force)"
   for h in ${XH_ARR[@]+"${XH_ARR[@]}"}; do
-    echo "  on $h (named; not asked what it holds): the same schemas, its run_provincial processes, the reload"
+    echo "  on $h (named; not asked what it holds): the same refusal, the same schemas, the reload"
   done
   for WS in ${WS_ARR[@]+"${WS_ARR[@]}"}; do
-    echo "  on the cypher in workspace $WS (named; not asked what it holds): the same schemas, every Rscript process, the reload"
+    echo "  on the cypher in workspace $WS (named; not asked what it holds): the same refusal, the same schemas, every Rscript process, the reload"
   done
   echo "  No other host is reached unless named: --hosts=m1, --cy-workspaces=job1,job2."
   echo "FATAL: give a scope: --all, --schemas=<schema>,... or --tables=<schema.table>,..." >&2
@@ -197,7 +210,7 @@ LIVE_CMD="p=\$(ps -ef) || exit 3; printf '%s\\n' \"\$p\" | grep -E '$LIVE_RE' | 
 live_judge() {   # label, status of LIVE_CMD there
   case "$2" in
     0) return 0 ;;
-    4) echo "FATAL: a run is live on $1 (a process matching $LIVE_RE); state_clean.sh will not drop or kill under it. Nothing was dropped." >&2 ;;
+    4) echo "FATAL: a run is live on $1 (a process matching $LIVE_RE); state_clean.sh will not drop or kill under it. Nothing was dropped. Stop the run with Ctrl-C; where it has died and left the process, kill that process there by its id." >&2 ;;
     *) echo "FATAL: could not ask $1 whether a run is live (status $2); nothing was dropped" >&2 ;;
   esac
   exit 1
@@ -218,9 +231,6 @@ else
   ps -ef | grep -E "$KILL_RE" \
     | grep -v grep | awk '{print $2}' | xargs -r kill -9 2>/dev/null || true
   sleep 2
-  for h in ${XH_ARR[@]+"${XH_ARR[@]}"}; do
-    ssh "$h" 'pkill -9 -f "Rscript.*run_provincial" 2>/dev/null' < /dev/null 2>&1 || true
-  done
   for WS in ${WS_ARR[@]+"${WS_ARR[@]}"}; do
     ssh "cypher@${CY_IPS[$WS]}" 'pkill -9 -f Rscript 2>/dev/null; pkill -9 -f "ssh.*db_newgraph" 2>/dev/null' < /dev/null 2>&1 || true
   done

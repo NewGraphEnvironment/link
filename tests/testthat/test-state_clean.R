@@ -269,6 +269,13 @@ test_that("with no scope it lists what --all would do, and stops", {
   r <- sc_run(I(c("--hosts=hosta", "--cy-workspaces=job1")))
   expect_match(r$out, "on hosta (named; not asked", fixed = TRUE)
   expect_match(r$out, "workspace job1 (named; not asked", fixed = TRUE)
+  # what it would refuse over is not listed as something it would kill
+  r <- sc_run(I(character()), ps_out = "501 777 1 0 9:00AM ?? Rscript run_provincial.R")
+  expect_match(r$out, "refuse, and do none of this, while a run is live: [^\n]*now: 777")
+  expect_match(r$out, "kill the processes matching [^\n]*now: none")
+  for (x in c("cypher_run", "schema_consolidate", "run_provincial")) {
+    expect_no_match(r$out, paste0("kill the processes matching [^\n]*", x))
+  }
   # a database that is down is said, and still nothing runs
   r <- sc_run(I(character()), psql_rc = 2L)
   expect_gt(r$status, 0L)
@@ -280,7 +287,7 @@ test_that("--all kills, drops, reloads and verifies this machine and the named h
   r <- sc_run("--all --hosts=hosta")
   expect_identical(r$status, 0L)
   expect_true(any(grepl(kills, r$calls)))
-  expect_true(any(grepl("^ssh hosta pkill .*run_provincial", r$calls)))
+  expect_false(any(grepl("^ssh hosta pkill", r$calls)))
   expect_identical(sum(grepl("schema_name LIKE 'fresh_%'.*gexec", r$calls)), 2L)
   expect_match(r$out, "hosta: dropped", fixed = TRUE)
   expect_match(r$out, "hosta: reloaded", fixed = TRUE)
@@ -302,6 +309,15 @@ test_that("a host is reached only when named, in every scope", {
   expect_identical(r$status, 0L)
   expect_match(r$out, "--skip-m1 does nothing")
   expect_match(r$out, "--skip-cy does nothing")
+  # a host both named and skipped is not a drop
+  for (a in c("--schemas=fresh_x --cy-workspaces=job1 --skip-cy",
+              "--tables=fresh.t --skip-cy --cy-workspaces=job1",
+              "--all --hosts=hosta,m1 --skip-m1", "--all --skip-m1 --hosts=me@m1")) {
+    r <- sc_run(a)
+    expect_gt(r$status, 0L, label = a)
+    expect_match(r$out, "both named and skipped", info = a)
+    expect_length(r$calls, 0L)
+  }
   # one host named twice would be dropped and reloaded twice at once
   r <- sc_run("--all --hosts=hosta,hosta")
   expect_gt(r$status, 0L)
