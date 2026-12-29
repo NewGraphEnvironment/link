@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.125.0
 
 - **`snapshot_bcfp.sh` uses the connection it is given, and names it before it writes.** With `SNAPSHOT_BCFP_CONN=caller` it loads the database the caller's `PG*` variables name and reads no settings file. `study_area_run.sh --refresh-primitives`, `state_clean.sh` and `cypher_prep.sh` set it, so the tables land in the database they go on to use. Without it a host's settings file decides, as before.
   - The password goes to `psql`, `ogr2ogr` and `bcdata` in `PGPASSWORD`, and the address they are given has none. An address that is not `postgresql://user:password@host[:port]/db` is refused. A `/`, `@`, `#`, `?` or space in a user name has to be percent-encoded, and a database name that holds one, or a `%`, cannot be used. A `PGPASSWORD` in a settings file is used as written: one that was percent-encoded has to be written plain. A settings file now decides over an inherited `DATABASE_URL` whichever form it uses.
