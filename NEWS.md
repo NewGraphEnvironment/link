@@ -2,6 +2,31 @@
 
 - The weekly CSV sync opens a pull request for review when a file loses more than a few rows.
 
+# link 0.125.0
+
+- **`snapshot_bcfp.sh` uses the connection it is given, and names it before it writes.** With `SNAPSHOT_BCFP_CONN=caller` it loads the database the caller's `PG*` variables name and reads no settings file. `study_area_run.sh --refresh-primitives`, `state_clean.sh` and `cypher_prep.sh` set it, so the tables land in the database they go on to use. Without it a host's settings file decides, as before.
+  - The password goes to `psql`, `ogr2ogr` and `bcdata` in `PGPASSWORD`, and the address they are given has none. An address that is not `postgresql://user:password@host[:port]/db` is refused. A `/`, `@`, `#`, `?` or space in a user name has to be percent-encoded, and a database name that holds one, or a `%`, cannot be used. A `PGPASSWORD` in a settings file is used as written: one that was percent-encoded has to be written plain. A settings file now decides over an inherited `DATABASE_URL` whichever form it uses.
+  - `data-raw/fwapg_load_capture.sh` does the same for fwapg's `load.sh`, and its trace still names every object fetched.
+  - `study_area_run.sh` no longer reads `LNK_PREFLIGHT_DO_URL` or `LNK_PREFLIGHT_DO_TOKEN`.
+
+# link 0.124.0
+
+- **`snapshot_bcfp.sh` reloads after an interrupted load instead of skipping.** It skips only where the ledger names the upstream build and every table it would load is there, with a record of its load where one is kept.
+  - Where the database is down, or no settings name one, it writes a warning, loads nothing and exits 111. A load whose ledger row could not be written exits 110, and `cypher_prep.sh`, the driver's `--refresh-primitives` and `state_clean.sh` go on past that status alone.
+  - `--with-bcfp-views` holds each comparison view to the row count in its own file, warns where one is short, and marks one that is whole. A host whose views were loaded by an earlier version loads them once more.
+  - `scripts/update_hosts.sh` judges a tarball install by the marker the host prints at its end, as it does the other route.
+  - `data-raw/study_area_run.sh` stops before the prep where `cypher_up.sh` failed and made no machine. One whose first boot reported an error still gets its prep.
+
+# link 0.123.0
+
+- **`state_clean.sh` needs a scope; `lnk_pipeline_run()` refuses a schema that holds results as its working schema.**
+  - `data-raw/state_clean.sh` with no scope lists what a full clean would drop, and stops. A full clean is `--all`. Another host is reached only when `--hosts=` or `--cy-workspaces=` names it, and each one named is asked for a live run before anything is dropped anywhere. `--schemas=` takes lower-case names, kills nothing, and reloads the snapshot where it dropped `fresh`. `--skip-m1` and `--skip-cy` are accepted and do nothing, and each is refused beside a host it skips.
+  - `lnk_pipeline_run()` stops where `schema` is `fresh`, any `fresh_*`, the config's own schema, or one that holds a run-log table.
+  - `schema_consolidate()` loads a source's rows beside the ones they replace and swaps them in as one transaction, so a copy that fails leaves the old rows. A source that still holds its groups can be collected again.
+  - `data-raw/study_area_run.sh` holds `--cy-workspaces=` to a pattern and refuses `default`; `--preflight-only` refuses `--refresh-primitives`. The dump it takes of the results schema goes to a private folder, and a run that ends well replaces the last one's.
+  - `data-raw/recompute_parity.sh` puts back the rows it measured over when a pass fails, a signal ends it or its output closes, and refuses to start over a copy an earlier run left.
+  - `data-raw/compare_adms.R`, a one-off no longer used, is removed. No output, token or `config_hash` moves.
+
 # link 0.122.0
 
 - PUBLISH needs `--target`; the verify checks that the four snapshot inputs were recorded.

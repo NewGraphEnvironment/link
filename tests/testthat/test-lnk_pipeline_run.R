@@ -87,7 +87,8 @@ test_that("lnk_pipeline_run rejects schema with characters outside the SQL ident
 # ---------------------------------------------------------------------------
 
 test_that("lnk_pipeline_run errors before persist when active_species is empty", {
-  local_mocked_bindings(lnk_vocabulary_resolve = function(...) mock_tokens(),
+  local_mocked_bindings(.lnk_schema_log_tables = function(...) character(0),
+                        lnk_vocabulary_resolve = function(...) mock_tokens(),
                         .lnk_persist_clear_unmodelled = function(...) invisible(character(0)))
   m_setup <- function(...) invisible(NULL)
   m_load <- function(...) invisible(NULL)
@@ -178,7 +179,8 @@ test_that("lnk_pipeline_run errors before persist when active_species is empty",
 })
 
 test_that("lnk_pipeline_run composes phases in expected order", {
-  local_mocked_bindings(lnk_vocabulary_resolve = function(...) mock_tokens(),
+  local_mocked_bindings(.lnk_schema_log_tables = function(...) character(0),
+                        lnk_vocabulary_resolve = function(...) mock_tokens(),
                         .lnk_persist_clear_unmodelled = function(...) invisible(character(0)))
   calls <- character()
   m_setup <- function(conn, schema, overwrite) {
@@ -315,7 +317,8 @@ test_that("lnk_pipeline_run composes phases in expected order", {
 })
 
 test_that("a group with only paused species is built with no habitat (#432)", {
-  local_mocked_bindings(lnk_vocabulary_resolve = function(...) mock_tokens())
+  local_mocked_bindings(.lnk_schema_log_tables = function(...) character(0),
+                        lnk_vocabulary_resolve = function(...) mock_tokens())
   calls <- character()
   persisted <- list()
   cleared <- list()
@@ -363,7 +366,8 @@ test_that("a group with only paused species is built with no habitat (#432)", {
 })
 
 test_that("habitat_gate = FALSE skips the gate; it must be one TRUE or FALSE", {
-  local_mocked_bindings(lnk_vocabulary_resolve = function(...) mock_tokens(),
+  local_mocked_bindings(.lnk_schema_log_tables = function(...) character(0),
+                        lnk_vocabulary_resolve = function(...) mock_tokens(),
                         .lnk_persist_clear_unmodelled = function(...) invisible(character(0)))
   gated <- 0L
   m_noop <- function(...) invisible(NULL)
@@ -392,7 +396,8 @@ test_that("habitat_gate = FALSE skips the gate; it must be one TRUE or FALSE", {
 })
 
 test_that("lnk_pipeline_run passes NULL conn_tunnel when dams = FALSE", {
-  local_mocked_bindings(lnk_vocabulary_resolve = function(...) mock_tokens(),
+  local_mocked_bindings(.lnk_schema_log_tables = function(...) character(0),
+                        lnk_vocabulary_resolve = function(...) mock_tokens(),
                         .lnk_persist_clear_unmodelled = function(...) invisible(character(0)))
   prepare_args <- list()
   m_noop <- function(...) invisible(NULL)
@@ -438,7 +443,8 @@ test_that("lnk_pipeline_run passes NULL conn_tunnel when dams = FALSE", {
 })
 
 test_that("lnk_pipeline_run drops working schema when cleanup_working = TRUE", {
-  local_mocked_bindings(lnk_vocabulary_resolve = function(...) mock_tokens(),
+  local_mocked_bindings(.lnk_schema_log_tables = function(...) character(0),
+                        lnk_vocabulary_resolve = function(...) mock_tokens(),
                         .lnk_persist_clear_unmodelled = function(...) invisible(character(0)))
   drop_schema_seen <- FALSE
   m_noop <- function(...) invisible(NULL)
@@ -487,7 +493,8 @@ test_that("lnk_pipeline_run drops working schema when cleanup_working = TRUE", {
 # ---------------------------------------------------------------------------
 
 test_that("lnk_pipeline_run builds access for both mapping_code values, gates lnk_mapping_code", {
-  local_mocked_bindings(lnk_vocabulary_resolve = function(...) mock_tokens(),
+  local_mocked_bindings(.lnk_schema_log_tables = function(...) character(0),
+                        lnk_vocabulary_resolve = function(...) mock_tokens(),
                         .lnk_persist_clear_unmodelled = function(...) invisible(character(0)))
   run_once <- function(mapping_code) {
     seen <- list(access = FALSE, mapping = FALSE)
@@ -554,6 +561,7 @@ test_that("a config with no vocabulary token is refused before anything runs", {
   started <- FALSE
   set_up <- FALSE
   with_mocked_bindings(
+    .lnk_schema_log_tables = function(...) character(0),
     .lnk_log_run_start = function(...) started <<- TRUE,
     lnk_pipeline_setup = function(...) set_up <<- TRUE,
     {
@@ -572,7 +580,8 @@ test_that("a config with no vocabulary token is refused before anything runs", {
 # ---------------------------------------------------------------------------
 
 run_failing <- function(cleanup_working, fail_in = "classify", log = FALSE) {
-  local_mocked_bindings(lnk_vocabulary_resolve = function(...) mock_tokens(),
+  local_mocked_bindings(.lnk_schema_log_tables = function(...) character(0),
+                        lnk_vocabulary_resolve = function(...) mock_tokens(),
                         .lnk_persist_clear_unmodelled = function(...) invisible(character(0)),
                         .env = parent.frame())
   sql <- character(0)
@@ -616,4 +625,54 @@ test_that("an error before setup drops no schema this call did not build (#159)"
   r <- run_failing(TRUE, fail_in = "setup")
   expect_match(r$err, "phase failed")
   expect_false(any(grepl("DROP SCHEMA", r$sql)))
+})
+
+# ---------------------------------------------------------------------------
+# A schema that holds results is never the working schema
+# ---------------------------------------------------------------------------
+
+test_that("a schema that holds results is refused before anything is written", {
+  sql <- character(0)
+  held <- character(0)
+  local_mocked_bindings(
+    .lnk_schema_log_tables = function(conn, schema) held,
+    lnk_vocabulary_resolve = function(...) stop("past the check"))
+  local_mocked_bindings(dbExecute = function(conn, s, ...) { sql <<- c(sql, s); 1L },
+                        .package = "DBI")
+  cfg <- mock_cfg()
+  cfg$pipeline$schema <- "zz_results"
+  run <- function(schema) {
+    lnk_pipeline_run(conn = mock_conn(), aoi = "ADMS", cfg = cfg,
+                     loaded = mock_loaded(), schema = schema)
+  }
+  # by name
+  for (s in c("fresh", "fresh_default", "fresh_")) {
+    expect_error(run(s), paste0("\"", s, "\" cannot be the working schema: `fresh`"))
+  }
+  # the schema the config persists to, whatever it is called
+  expect_error(run("zz_results"), "the config's own results schema")
+  # by contents
+  held <- c("log", "log_input")
+  expect_error(run("zz_other"), "it holds results (log, log_input)", fixed = TRUE)
+  expect_identical(sql, character(0))
+  # working schemas as they are named, a name that only starts like `fresh`,
+  # and the default pass the check
+  held <- character(0)
+  for (s in c("w", "w_bulk", "working_adms", "freshet")) {
+    expect_error(run(s), "past the check", info = s)
+  }
+  expect_error(lnk_pipeline_run(conn = mock_conn(), aoi = "ADMS", cfg = cfg,
+                                loaded = mock_loaded()), "past the check")
+})
+
+test_that("a schema's log tables are read from the catalog (live)", {
+  conn <- skip_if_no_db()
+  s <- local_test_schema(conn, "holds_results")
+  DBI::dbExecute(conn, sprintf("CREATE TABLE %s.streams (x int)", s))
+  expect_identical(.lnk_schema_log_tables(conn, s), character(0))
+  DBI::dbExecute(conn, "SET client_min_messages TO warning")
+  .lnk_log_create_tables(conn, s)
+  expect_setequal(.lnk_schema_log_tables(conn, s), names(.lnk_log_specs()))
+  expect_error(.lnk_working_schema_check(conn, s, mock_cfg()), "it holds results")
+  expect_identical(.lnk_schema_log_tables(conn, paste0(s, "_absent")), character(0))
 })

@@ -79,6 +79,9 @@
 # in the background through spin and prep, after the dispatcher's persist is
 # initialised; no leg is dispatched until it has succeeded (link#369). A
 # pg_dump running beside the dispatcher would stall its groups' log-table DDL.
+# It goes to a private folder, ${XDG_STATE_HOME:-~/.local/state}/link/backup; a
+# run that ends well puts its dump in place of the last good run's, and one that
+# does not keeps both, since its own is what undoes it.
 #
 # Pre-flight gates (link#246) — two blocks, because they answer two
 # different questions:
@@ -124,7 +127,8 @@
 #                           driver owns (~/Projects/repo/link_worker) by
 #                           load_all; never burned (RUNBOOK §8d, "Persistent
 #                           workers").
-#   --preflight-only        run the local gates and exit (no spend)
+#   --preflight-only        run the local gates and exit (no spend; not with
+#                           --refresh-primitives, which writes)
 #   --keep-working          keep each group's working_<wsg> after it models
 #                           (LNK_KEEP_WORKING=1 on both legs); by default
 #                           wsg_run_one.R drops it once the group's log row
@@ -448,6 +452,14 @@ else
     echo "FATAL: --wsgs= is for --recompute-only; a run's groups come from --focal" >&2; exit 1; }
 fi
 
+# --preflight-only writes nothing but its own logs; the refresh drops and
+# reloads the input tables.
+if [ "$PREFLIGHT_ONLY" = "1" ] && [ "$REFRESH_PRIMITIVES" = "1" ]; then
+  echo "FATAL: --preflight-only writes only its own logs, so it takes no --refresh-primitives." >&2
+  echo "  To refresh first: bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force" >&2
+  exit 1
+fi
+
 # --config and --schema are interpolated into the cypher ssh command strings
 # inside '...', like --run-label: refuse anything that could close the quote
 # (link#246 code-check).
@@ -463,6 +475,13 @@ done
 case "$CY_WS" in
   *$'\n'*) echo "FATAL: --cy-workspaces= holds a newline" >&2; exit 1 ;;
 esac
+# Each name is pasted into commands and file names, and a cypher under it is
+# made and destroyed. `default` is not the driver's to name: a machine that is
+# kept up lives in that workspace.
+if [ -n "$CY_WS" ] && ! [[ "$CY_WS" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*(,[A-Za-z0-9][A-Za-z0-9_-]*)*$ ]]; then
+  echo "FATAL: --cy-workspaces= takes comma-separated names of A-Z a-z 0-9 _ - (not starting with - or _; got '$CY_WS')" >&2
+  exit 1
+fi
 IFS=',' read -ra CY_WS_ARR <<< "$CY_WS"
 [ -n "$CY_WS" ] || CY_WS_ARR=()
 N_CY=${#CY_WS_ARR[@]}
@@ -498,6 +517,10 @@ done
 for ws in ${CY_WS_ARR[@]+"${CY_WS_ARR[@]}"}; do
   if [[ "$ws" =~ ^(worker[0-9]+|dispatcher)$ ]]; then
     echo "FATAL: --cy-workspaces= may not name '$ws', which keys a worker or the dispatcher" >&2
+    exit 1
+  fi
+  if [ "$ws" = "default" ]; then
+    echo "FATAL: --cy-workspaces= may not name 'default': this driver makes and destroys what it names" >&2
     exit 1
   fi
 done
@@ -1425,18 +1448,10 @@ q(status = if (res$ok) 0L else 1L)' "$CONFIG" 2>&1 | sed 's/^/    /'; exit "${PI
     # `tofu plan` is NOT a valid probe: against a workspace with no
     # resources it returns "Plan: N to add" without ever contacting DO.
     # BSD sed on this PATH, so POSIX classes only — no \s, no \+.
-    local tok code do_url
-    # Test seam. Restricted to https so a stray value cannot send a live
-    # bearer token to an arbitrary host over plaintext.
-    do_url="${LNK_PREFLIGHT_DO_URL:-https://api.digitalocean.com/v2/account}"
-    case "$do_url" in
-      https://*) ;;
-      *) echo "  ✗ LNK_PREFLIGHT_DO_URL must be https (got '$do_url')"; fail=1; do_url="" ;;
-    esac
-    tok="${LNK_PREFLIGHT_DO_TOKEN:-$(sed -nE \
+    local tok code
+    tok=$(sed -nE \
       's/^[[:space:]]*do_token[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' \
-      "$CYPHER_TF/terraform.tfvars" 2>/dev/null | head -1)}"
-    [ -n "$do_url" ] || tok=""
+      "$CYPHER_TF/terraform.tfvars" 2>/dev/null | head -1) || tok=""
     if [ -z "$tok" ]; then
       echo "  ✗ could not read do_token from $CYPHER_TF/terraform.tfvars"
       fail=1
@@ -1444,7 +1459,7 @@ q(status = if (res$ok) 0L else 1L)' "$CONFIG" 2>&1 | sed 's/^/    /'; exit "${PI
       # --config - keeps the token out of argv, which `ps` exposes.
       code=$(printf 'header = "Authorization: Bearer %s"\n' "$tok" \
         | curl -sS --config - --max-time 20 -o /dev/null -w '%{http_code}' \
-               "$do_url" 2>/dev/null) || code="000"
+               https://api.digitalocean.com/v2/account 2>/dev/null) || code="000"
       case "$code" in
         200) echo "  ✓ tofu do_token valid (HTTP 200 /v2/account)" ;;
         401) echo "  ✗ tofu do_token expired/revoked (HTTP 401) — mint a new PAT and update $CYPHER_TF/terraform.tfvars"; fail=1 ;;
@@ -1475,9 +1490,8 @@ q(status = if (res$ok) 0L else 1L)' "$CONFIG" 2>&1 | sed 's/^/    /'; exit "${PI
 
 # preflight_workers: before any spend. Each worker answers over ssh (judged on
 # what it prints), and its database is neither the dispatcher's nor another
-# worker's: consolidate DELETEs a bucket on the dispatcher and then copies it
-# from the source, so a source that is the dispatcher's own database would copy
-# back nothing, and a leg there would model into the dispatcher's persist.
+# worker's: consolidate deletes a bucket from the source once it is copied, so it
+# refuses a source that is the dispatcher's own database, and a leg there would model into the dispatcher's persist.
 preflight_workers() {
   local fail=0 ws id seen="" mine
   mine=$(host_db_id local) || { echo "  ✗ could not read the dispatcher's database identity"; return 1; }
@@ -1739,11 +1753,18 @@ preflight_hosts() {
 if [ "$REFRESH_PRIMITIVES" = "1" ]; then
   echo "=== --refresh-primitives: snapshot_bcfp.sh --with-bcfp-views --force ==="
   phase_begin refresh
-  ( cd "$REPO_ROOT" && PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost \
-      PGPORT=5432 PGDATABASE=fwapg \
+  SNAP_RC=0
+  # caller: into the database this run reads, whatever a settings file here names
+  ( cd "$REPO_ROOT" && SNAPSHOT_BCFP_CONN=caller \
+      PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg \
       bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force ) \
-    > "$LOG_DIR/${TS}_snapshot.log" 2>&1 \
-    || { echo "FATAL: snapshot_bcfp.sh failed; see $LOG_DIR/${TS}_snapshot.log"; exit 1; }
+    > "$LOG_DIR/${TS}_snapshot.log" 2>&1 || SNAP_RC=$?
+  # 110: loaded whole, its ledger row not written (snapshot_bcfp.sh, "Exit status").
+  if [ "$SNAP_RC" = "110" ]; then
+    echo "  WARN: the snapshot loaded, but its ledger row could not be written"
+  elif [ "$SNAP_RC" != "0" ]; then
+    echo "FATAL: snapshot_bcfp.sh failed (exit $SNAP_RC); see $LOG_DIR/${TS}_snapshot.log"; exit 1
+  fi
   echo "  ✓ primitives refreshed (see $LOG_DIR/${TS}_snapshot.log)"
   phase_end refresh "" "" ok
 else
@@ -2056,6 +2077,9 @@ if [ "$N_HOSTS" -gt 0 ]; then
   # The outcome goes to a file, read before dispatch: the rc of a background
   # job is not something a later bare `wait` must be trusted to keep.
   BACKUP_RC_FILE="$LOG_DIR/${TS}_backup.rc"
+  # A private folder; a run that ends well leaves one dump there
+  # (run_backup_keep, study_area_finish.sh).
+  BACKUP_DUMP=$(run_backup_path)
   rm -f "$BACKUP_RC_FILE"
   phase_begin backup
   ( brc=0
@@ -2063,13 +2087,13 @@ if [ "$N_HOSTS" -gt 0 ]; then
       Rscript -e "
 suppressPackageStartupMessages(pkgload::load_all(quiet = TRUE))
 source('data-raw/schema_consolidate.R')
-schema_consolidate_backup('$SCHEMA', '/tmp/${SCHEMA}_pre_run_${TS}.dump')
-" ) > "$LOG_DIR/${TS}_backup.log" 2>&1 || brc=$?
+schema_consolidate_backup(commandArgs(TRUE)[1], commandArgs(TRUE)[2])
+" "$SCHEMA" "$BACKUP_DUMP" ) > "$LOG_DIR/${TS}_backup.log" 2>&1 || brc=$?
     echo "$brc" > "$BACKUP_RC_FILE"
     phase_end backup "" "" "$([ "$brc" = "0" ] && echo ok || echo failed)" quiet
     exit "$brc" ) >> "$LOG_DIR/${TS}_backup.log" 2>&1 &
   BACKUP_PID=$!
-  echo "  backup -> /tmp/${SCHEMA}_pre_run_${TS}.dump (see $LOG_DIR/${TS}_backup.log)"
+  echo "  backup -> $BACKUP_DUMP (see $LOG_DIR/${TS}_backup.log)"
 fi
 
 # --- prep workers (link#376), in the background beside the cyphers' spin ---
@@ -2101,17 +2125,13 @@ if [ "$N_CY" -gt 0 ]; then
   echo "=== spin cyphers: ${CY_WS_ARR[*]} ==="
   # Up BEFORE the spin, not after every droplet_ip resolved: a FATAL on one
   # workspace below used to exit with CYPHERS_UP=0, so the trap burned nothing
-  # and the droplets that DID spin were left billing (link#347). Nothing is
-  # held yet, so the trap burns every workspace; cypher_down on one that never
-  # spun is a no-op.
+  # and the droplets that DID spin were left billing (link#347). The
+  # trap burns every workspace but one cyphers_up holds, a machine that may have
+  # been there before this run; cypher_down on one that never spun is a no-op.
   CYPHERS_UP=1
   # Each host's prep phase runs from the spin to its own prep's end (link#375).
   for WS in "${CY_WS_ARR[@]}"; do phase_begin prep "$WS"; done
-  ( cd "$CYPHER_DIR"
-    for WS in "${CY_WS_ARR[@]}"; do
-      ./cypher_up.sh --workspace "$WS" > "$LOG_DIR/${TS}_up_$WS.log" 2>&1 &
-    done
-    wait )
+  cyphers_up || { echo "FATAL: a cypher was not made; no cypher was prepped and no leg started"; exit 1; }
   for WS in "${CY_WS_ARR[@]}"; do
     IP=$(cd "$CYPHER_TF" && TF_WORKSPACE="$WS" tofu output -raw droplet_ip 2>/dev/null) \
       || { echo "FATAL: tofu droplet_ip failed for $WS"; exit 1; }

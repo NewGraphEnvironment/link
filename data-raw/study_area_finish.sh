@@ -146,8 +146,9 @@ run_expected_from_file() {
 #                     and run_expected_from_hosts reads to drop its signals;
 #   CONS_FAILED       the workspaces, space-separated;
 #   CONS_EXCLUDED     their consolidated buckets, which run_finish keeps out of
-#                     the recompute whatever the dispatcher's log says: a failure
-#                     after the DELETE can leave log rows copied and streams not.
+#                     the recompute whatever the dispatcher's log says: its
+#                     rows there, log rows included, are what the failed copy
+#                     found: an earlier run's, or another host's of this one.
 # A source is a workspace with a non-empty HOST_BUCKET_DONE (the driver skips the
 # others), matched to its row by host (its ssh target, HOST_SSH). Returns 1, naming what is
 # missing, when the file is absent or a source has no row: then nothing says
@@ -186,7 +187,7 @@ consolidate_outcomes() {
 
 # consolidate_state_write <path> [state]: one row per group consolidate is
 # asked to take (wsg, workspace, state, run_uid, state_utc), so a
-# --recompute-only knows which groups may sit half-copied on the dispatcher
+# --recompute-only knows which groups may not be on the dispatcher
 # (link#358). Written `in_flight` BEFORE a copy and rewritten once it has an
 # outcome, with `ok`, or `failed:<stage>` for a source in HOST_CONS_FAIL. If a
 # consolidate dies with no outcome, its `in_flight` rows stay, so the record
@@ -342,8 +343,8 @@ run_expected_from_log() {
 # row, is still named (link#358). A run from before #358 has no such file and
 # falls back to the log alone. Without --wsgs=, RO_EXCLUDED holds every group
 # the run's <TS>_consolidate_state.tsv names in a state other than `ok`: its
-# host's consolidate failed or never finished, possibly after the DELETE, so
-# the dispatcher may hold part of a bucket under a closed log row, and nothing
+# host's consolidate failed, which leaves the dispatcher's rows as they were, or
+# never finished, which may be before or after they were replaced, and nothing
 # here can tell whether the kept host was settled since. They are expected
 # (named), but kept out of the recompute until --wsgs= names them, which is
 # the operator's word that they were. Returns 1, saying why, when the log
@@ -356,6 +357,7 @@ run_expected_recompute_only() {
   local wsgs="${1:-}" logged file from_file="" rc=0 left state
   RO_EXCLUDED=""
   RO_RUN_ALL=""
+  RO_RUN_KNOWN=1
   logged=$(run_expected_from_log) || { echo "FATAL: could not read $SCHEMA.log"; return 1; }
   file="$LOG_DIR/${RUN_UID%-*}_run_wsgs.tsv"
   from_file=$(run_expected_from_file "$file") || rc=$?
@@ -367,6 +369,9 @@ run_expected_recompute_only() {
     echo "  WARN: ignoring $file (above); --wsgs= gives the groups"
     from_file=""
   fi
+  # Without the run's own list, a group that failed on a cloud host is known to
+  # nothing here: it has no log row either.
+  [ "$rc" = "0" ] || RO_RUN_KNOWN=0
   if [ -n "$wsgs" ]; then
     RO_EXPECT=$(.hosts_union "$wsgs")
     echo "  expected WSGs: $(.hosts_n "$RO_EXPECT"), from --wsgs="
@@ -501,10 +506,10 @@ run_finish() {
   # run it sits AFTER the burn so a failure cannot leak spend, and BEFORE the
   # recompute so the recompute covers only what this run built.
   #
-  # Necessary because schema_consolidate DELETEs the destination bucket from
-  # every persist table (its step 3.5) and then COPYs (step 4). A source that
-  # produced nothing therefore removes the destination's prior rows for those
-  # WSGs and still returns ok = TRUE (COV_LOST). The log tables keep their
+  # Necessary because schema_consolidate puts what the source sent in place of
+  # the destination's whole bucket. It refuses a source that sent no rows at
+  # all, but one that sent some groups and not others takes the prior rows of
+  # those others with it and returns ok = TRUE (COV_LOST). The log tables keep their
   # rows (#354), so rows are read from streams and finishing from the log.
   #
   # A gap no longer exits here (link#348): it would take every other group's
@@ -845,6 +850,46 @@ run_calibrate_hint() {
   echo "    Rscript data-raw/build_minutes_append.R --schema=$SCHEMA --run-uid=$RUN_UID"
 }
 
+# run_backup_path: where this run's dump of the persist schema goes, named for
+# the run (RUN_UID's own stamp), so a --recompute-only that finishes it finds
+# it. The folder is consolidate_backup_dir()'s in schema_consolidate.R, which
+# makes it private; a test holds the two equal.
+run_backup_path() {
+  printf '%s/link/backup/%s_pre_run_%s.dump\n' \
+    "${XDG_STATE_HOME:-$HOME/.local/state}" "$SCHEMA" "${RUN_UID%-*}"
+}
+
+# run_backup_keep: a run that ended well needs one dump, the schema as it was
+# before it, so its own takes the place of the last good run's. Called only
+# where the run is complete: a run that is not leaves its dump beside the last
+# one, because that is what undoes it. So does a --recompute-only given part of
+# the run's groups, or one that cannot tell (no run_wsgs.tsv here): it ended well,
+# and says nothing of the rest. A dump newer than
+# this run's is a later run's, and stays. Never the run's failure.
+run_backup_keep() {
+  local new kept f left
+  new=$(run_backup_path)
+  kept="${new%/*}/${SCHEMA}_pre_run.dump"
+  if [ -f "$new" ]; then
+    left=$(.hosts_minus "${RO_RUN_ALL:-}" "${RO_EXPECT:-}")
+    if [ -n "$left" ]; then
+      echo "  NOTE: this pass left out $(.hosts_n "$left") of the run's groups, so the run's dump stays at $new"
+    elif [ "${RO_RUN_KNOWN:-1}" = "0" ]; then
+      echo "  NOTE: no $LOG_DIR/${RUN_UID%-*}_run_wsgs.tsv says which groups the run had, so its dump stays at $new"
+    elif [ "$kept" -nt "$new" ]; then
+      echo "  NOTE: a later run's dump is in place ($kept); this run's stays at $new"
+    elif mv -f "$new" "$kept"; then
+      echo "  the schema before this run: $kept"
+    else
+      echo "  WARN: could not move $new to $kept; both are kept"
+    fi
+  fi
+  for f in "${new%/*}/${SCHEMA}"_pre_run_[0-9]*.dump; do
+    [ ! -f "$f" ] || [ "$f" = "$new" ] || echo "  NOTE: a run that did not end well left $f"
+  done
+  return 0
+}
+
 # run_export_hint: the commands that republish the habitat export from this
 # run (link#465), so a one-group run elsewhere reads the barriers this run
 # persisted. Printed, never run: PUBLISH writes to the bucket, which is the
@@ -1130,5 +1175,6 @@ run_finish_report() {
     fi
     exit 1
   fi
+  run_backup_keep
   echo "=== study_area_run done ==="
 }

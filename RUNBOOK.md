@@ -26,11 +26,12 @@ cd ~/Projects/repo/fresh/docker && docker compose up -d db
 cd ~/Projects/repo/link && Rscript -e 'pak::local_install(upgrade = FALSE, ask = FALSE)'
 
 # 3. Snapshot bcfp inputs into local fwapg (tunnel-free, public sources, ~5-8 min)
+SNAPSHOT_BCFP_CONN=caller \
 PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg \
   bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force
 #   loads whse_fish.pscis_*, cabd.dams, fresh.modelled_stream_crossings,
-#   bcfishobs.observations (+ bcfp crossings_vw). streams_vw silently fails
-#   (1.6 GB, see §6) — use the tunnel for bcfp streams parity instead.
+#   bcfishobs.observations (+ bcfp crossings_vw and streams_vw). streams_vw is
+#   1.6 GB; a WARNING in the log says where it came short (see §6).
 
 # 4. bcfp comparison tunnel (parity diffs ONLY — the build itself is tunnel-free)
 #    Forward the reference DB to :63333 however your environment reaches it.
@@ -919,16 +920,16 @@ of a: the record goes first. The rules that would fail a record are the operator
   --with-bcfp-views --force` (PG* env → local docker fwapg) refreshes both
   link's inputs AND `fresh.*_vw_bcfp` for comparison. Tunnel-free (public
   sources: BCDC, CABD, bchamp objectstore, s3://newgraph).
-- **`snapshot_bcfp.sh --with-bcfp-views` silently ships no streams.** The
-  `bcfishpass.streams_vw.fgb.zip` on s3 is ~1.6 GB and won't stream through
-  `ogr2ogr /vsizip//vsicurl` — the gzip read dies mid-file (`decompression
-  failed z_err=-1`). Worse: **ogr2ogr exits 0** on this premature termination,
-  so the snapshot's `set -euo pipefail` doesn't catch it and the script reports
-  success with only `crossings_vw_bcfp` loaded (the small view streams fine).
-  The parity-critical streams comparison data is just missing. Fix when touched:
-  download the zip with `curl` first, `unzip`, then `ogr2ogr` from the local
-  `.fgb`; and verify a row count post-load rather than trusting the exit code.
-  Until then, `streams_vw_bcfp` parity needs the ~1.6 GB download or the tunnel.
+- **`snapshot_bcfp.sh --with-bcfp-views` can end with a short streams view, and
+  says so.** The `bcfishpass.streams_vw.fgb.zip` on s3 is ~1.6 GB, read through
+  `ogr2ogr /vsizip//vsicurl`; in 2026-05 that read died mid-file (`decompression
+  failed z_err=-1`) and **ogr2ogr exited 0**. So each view's rows are held to the
+  feature count in its own file's header, a short one is a `WARNING: ... is not
+  whole` in the log, and the next run with `--with-bcfp-views` loads it again. A view with
+  no rows fails the snapshot. Where it stays short,
+  download the zip with `curl`, `unzip` it, `ogr2ogr` from the local `.fgb`, and
+  mark it whole, or the next run loads it again: `COMMENT ON TABLE
+  fresh.streams_vw_bcfp IS 'snapshot_bcfp.sh: loaded whole'`.
 - **Don't persist from a half-built working schema.** `lnk_persist_write`
   DELETE-WHERE-WSGs the persist tables before INSERT — running it against an
   incomplete working schema wipes good province-wide data for that WSG.
@@ -1100,8 +1101,11 @@ EXCEPT SELECT watershed_group_code FROM <persist>.log;
   carries the identity home from a cypher before it is burned.
   `lnk_artifact_read()` lists every expected artifact, `missing` where
   nothing is recorded and `table_absent` where the record outlived its table
-  (a `fresh` dropped by `state_clean.sh`). Only `snapshot_bcfp.sh --force`
-  clears it: without `--force` a current ledger row exits before `--clear`.
+  (a `fresh` dropped by `state_clean.sh`). The next `snapshot_bcfp.sh` loads
+  it again, without `--force`: it skips only where the newest ledger row is
+  current and every table it would load is there (the primitives by their
+  `loader` record, the three PSCIS tables that have none by their rows, the
+  comparison views by the mark a whole load leaves).
   `log_input` never copies identity for a table the run cannot see.
   - **Restoring a schema alone (e.g. `schema_consolidate.R`'s
     `pg_dump --schema=fresh` backup) restores the table but not its record.**
@@ -1451,9 +1455,8 @@ recompute — so the verify script's model-vs-recompute check would pass on
 benchmark noise.
 
 **A second or resumed consolidate keeps these rows.** `log_recompute` is
-populated *after* consolidate, and consolidate leaves the log tables out of its
-bucket DELETE: their rows are replaced by primary key, in one transaction per
-table (link#354). Before #354 a re-consolidate over the same bucket wiped them.
+populated *after* consolidate, and consolidate replaces the log tables' rows by
+primary key, never by group (link#354). Before #354 a re-consolidate over the same bucket wiped them.
 
 **The recompute also settles habitat (link#349).** Between `lnk_access(merge = TRUE)` and the
 mapping-code rebuild, `wsg_recompute_one.R` runs `lnk_habitat_gate()` on the group's persisted
@@ -2580,8 +2583,7 @@ next dispatch.**
   - **`lnk_aggregate()` splits them too (#478):** per crossing and species it writes
     `rearing_km` (connectors out), the stream / lake / wetland split and
     `rearing_lake_connection_km`, with the same predicates. The older one-off scripts with
-    their own SQL (`data-raw/compare_adms.R`, `data-raw/exp_gradient_extra_breaks.R`) still sum
-    the flag.
+    their own SQL (`data-raw/exp_gradient_extra_breaks.R`) still sum the flag.
   - SK / KO lake rearing is mostly 1450, so their compare `rearing` km drop sharply: SK
     55–95 % on seven measured WSGs (ADMS 159.1 of 229.9 km), KO 62 % on NATR. For SK the
     drop is the same on the bcfishpass side; KO has no bcfishpass reference.
@@ -3406,10 +3408,9 @@ message says which source judged each table.
 **Rollout.** Every host is unstamped until it snapshots with this code. The
 cyphers snapshot during prep. The dispatcher only does under
 `--refresh-primitives`, so the first dispatcher preflight after this lands
-fails until
-`bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force` has run. `--force`
-matters: the ledger skip guard (link#276) exits before anything is loaded or
-recorded.
+fails until `bash data-raw/snapshot_bcfp.sh --with-bcfp-views` has run. It
+loads without `--force` where a primitive has no `loader` record, whatever the
+ledger says.
 
 **An object primitive is judged by whether its source changed (link#273).** For
 a table whose load recorded an ETag (the observations and the modelled
@@ -3447,11 +3448,13 @@ what stops `=== READY (install stage only; ...)` satisfying a full-prep check.
 
 ### Two post-conditions, and why they are not optional
 
-`schema_consolidate` DELETEs the destination bucket from every persist table
-(its step 3.5) and *then* COPYs (step 4). A host that produced nothing
-therefore does not merely fail to add rows — it **removes** the rows already
-there for those WSGs and returns `ok = TRUE`. (The log tables are left out of
-that DELETE, so a group's log history survives it; link#354.) So:
+`schema_consolidate` stages what a host sends, then puts it in place of the
+destination's whole bucket in one transaction (step 4.6). A host that sent no
+rows at all is refused, and a copy that fails leaves the old rows. But a host
+that sent some groups and not others does not merely fail to add the others — it
+**removes** the rows already there for them and returns `ok = TRUE`. (The log
+tables are replaced by key, not by group, so a group's log history survives it;
+link#354.) So:
 
 - before consolidate, every host must account for its whole bucket, read from
   its **database**: `<schema>.log` rows for the run_uid with `date_end` set,
@@ -3550,15 +3553,15 @@ the run_uid.
 
 **A consolidate that refuses one source does not stop the run** (link#358).
 `schema_consolidate` loops past a source it refuses (`dest_log_newer`, which one
-group can trigger, and the other checks made before anything is deleted) or
-fails on mid-copy, so the other sources' groups are on the dispatcher. The
+group can trigger, and the other checks made before anything is copied) or
+fails on, in the copy or in the replace, so the other sources' groups are on the dispatcher. The
 driver writes one outcome per source to `<TS>_consolidate.tsv`, and when every
 source has one, carries on: the failed host keeps its finished groups (a source
 is deleted from only after all of it copied), so `host_release` keeps it, with
 `consolidate failed at stage <stage>` as the reason in `kept_hosts.tsv`. Its
 bucket adds no finish signal and is classed **not consolidated**, out of the
-recompute whatever the dispatcher's log says, because a failure after the
-DELETE can leave log rows copied and `streams` not. The other hosts' groups are
+recompute whatever the dispatcher's log says: a failed copy leaves the
+dispatcher's rows, log rows included, as it found them. The other hosts' groups are
 recomputed and compared, and the run exits non-zero. Only when the outcomes are
 missing for some source (R died) does the driver exit right after consolidate,
 as before, with the `--recompute-only` recovery printed.
@@ -3856,9 +3859,9 @@ the same way and burns none.
     `COPY`'s ROW EXCLUSIVE; the `ALTER` also behind `pg_dump`'s ACCESS SHARE),
     and `lnk_persist_init()` issued them for every group. Existing indexes and
     columns are now read from the catalog first and not re-issued.
-  - `schema_consolidate()` judges a copy on the bucket's rows, not whole
+  - `schema_consolidate()` judges a copy on the rows it staged, not on the
     tables, which move with the dispatcher's own per-group replace.
-  - It refuses a source before anything is deleted when the destination lacks
+  - It refuses a source before anything is copied when the destination lacks
     one of link's core persist tables (`streams`, `barriers`, …; a missing
     habitat table is still only a note: `dest_missing_tables`): into an uninitialised
     schema it would copy only the log tables, report success and delete the
@@ -3872,10 +3875,14 @@ the same way and burns none.
     prepared at one commit), and a destination initialised before it refuses a
     newer source; run `lnk_persist_init()` on a persist schema that takes a
     consolidate outside a driver run.
-  - A dispatcher group can still read a cypher group mid-copy, some tables
-    copied and some not. The recompute settles access, mapping code and the
-    gated flags whatever it read; the downstream guard's warnings and
-    `log.wsg_upstream` now depend on timing.
+  - A dispatcher group reads a cypher group either as it was or as it is now,
+    never some tables of each within one statement: the replace is one
+    transaction. Which of the two it reads depends on timing, and so do the
+    downstream guard's warnings and `log.wsg_upstream`; the recompute settles
+    access, mapping code and the gated flags whatever it read.
+  - That transaction holds its locks from its first table to its last, so a
+    dispatcher statement that needs a stronger one waits for it. The log tables,
+    which every group writes, are replaced last.
 - **The backup is taken once, before any leg writes.** It used to be taken
   inside the one consolidate, after the dispatcher had rebuilt its groups, so
   #354 could restore only log rows from it. Now the driver initialises the
@@ -3888,6 +3895,12 @@ the same way and burns none.
   history (#354) and a rollback of the whole schema to before the run: the
   recompute rebuilds access and mapping code, not the persisted groups.
   Dispatcher-only runs take none, as before.
+  The dump goes to a private folder, `${XDG_STATE_HOME:-~/.local/state}/link/backup/`,
+  as `<schema>_pre_run_<run stamp>.dump`. A run that ends well renames its own to
+  `<schema>_pre_run.dump`, over the last good run's (`run_backup_keep`); one
+  that does not keeps both, because its own is what undoes it, and a
+  `--recompute-only` over all of its groups that then finishes it does the
+  rename, where this checkout holds the run's `run_wsgs.tsv` to tell that by.
 
 ### A group is recomputed once what it reads has landed (link#374)
 
@@ -3917,9 +3930,9 @@ only at the end.
   FWA's unassigned `999…` codes are left out on both sides.
 - **Landed.** A dispatcher group: its newest `log` row is the run's and closed
   (`date_end` is written last). A remote group: its host's row in
-  `<TS>_consolidate_state.tsv` is `ok` (written after the copy; `in_flight`
-  before, because a consolidate deletes and copies table by table, not in one
-  transaction). A SKIP, or a group outside the run, has landed. A group on two
+  `<TS>_consolidate_state.tsv` is `ok`, written once the consolidate has ended.
+  There is no row before it starts, and while it runs `in_flight`, which may be
+  before or after the group's rows were swapped in. A SKIP, or a group outside the run, has landed. A group on two
   hosts lands when both have landed it. **Readiness fails closed:** an early
   recompute that reads too little cannot be undone (the habitat gate only
   clears flags), so a failed poll, an unreadable file or a row of another run
@@ -4080,8 +4093,8 @@ target the operator gave), consolidate its `groups` with
 "<its target>"`), then run its `burn_command` (a worker has none). **Only `groups`, never `groups_partial` or
 `groups_unknown`, and only where `groups_measured` is `yes`**: `groups` is
 then the finished work still on the host. `unsettled` means wait until
-nothing runs there and re-measure. `schema_consolidate` deletes its bucket on the dispatcher before it
-copies, so consolidating a group the host holds only in part loses the
+nothing runs there and re-measure. `schema_consolidate` replaces its bucket's rows on the dispatcher with
+what the host holds, so consolidating a group the host holds only in part loses the
 dispatcher's copy of its persist rows (its log rows survive, link#354).
 Where both sides have a `log` table, consolidate refuses a source outright
 (`stage = "dest_log_newer"`, nothing deleted) when a group has a log row on
@@ -4127,8 +4140,8 @@ one `--focal=` list per worker after the dispatcher's and before the cyphers'
   database), given once. Before any spend it must answer over ssh and hold its
   own database: `pg_control_system().system_identifier` differs from the
   dispatcher's and every other worker's. A worker on the dispatcher's own
-  database would model into the dispatcher's persist, and consolidate would
-  delete a bucket there and copy it back from the same, now empty, table. Once
+  database would model into the dispatcher's persist, and consolidate
+  refuses such a source. Once
   the buckets resolve, its schema must hold no `streams` or
   `streams_mapping_code` rows for a group of its bucket. The driver only reads
   them: they may be that machine's own builds, so remove them deliberately or
@@ -4176,7 +4189,8 @@ one `--focal=` list per worker after the dispatcher's and before the cyphers'
   `install-fresh` stage), and the snapshot by `bash -lc 'cd
   ~/Projects/repo/link_worker/data-raw && export PGUSER=postgres
   PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg
-  LNK_LOAD=loadall && bash snapshot_bcfp.sh --with-bcfp-views --force'` over
+  SNAPSHOT_BCFP_CONN=caller LNK_LOAD=loadall && bash snapshot_bcfp.sh
+  --with-bcfp-views --force'` over
   ssh. A login shell, because a non-interactive ssh command on macOS gets PATH
   `/usr/local/bin:/usr/bin:/bin`, without `psql`, `ogr2ogr` or `bcdata`. The leg
   itself needs only `Rscript`, `git` and `docker`, which resolve there. Evidence:

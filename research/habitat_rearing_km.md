@@ -59,7 +59,7 @@ Lake 1400 is at most 1.4 km of rearing (NATR RB), so leaving it in moves only NA
 
 ## One meaning of `rearing_km`
 
-**Decision (operator, 2026-10-08): one meaning in link's group rollups.** `lnk_rollup_wsg()`'s default `rearing_km` leaves lake connection lines out and `rearing_lake_connection_km` carries them, so the validator's cost reads the split too. `data-raw/parity_crosssection.R` and `data-raw/wsg_vignette_data.R` apply `.lnk_sql_lake_connection()` to `fresh.streams_vw_bcfp`. `lnk_aggregate()` splits the same way since its rebuild on `fresh::frs_aggregate()` (#478): its `rearing_km` leaves connection lines out and `rearing_lake_connection_km` carries them (the earlier note that its per-crossing default still summed the flag is retired). The older one-off scripts with their own SQL (`data-raw/compare_adms.R`, `data-raw/exp_gradient_extra_breaks.R`) still sum the flag.
+**Decision (operator, 2026-10-08): one meaning in link's group rollups.** `lnk_rollup_wsg()`'s default `rearing_km` leaves lake connection lines out and `rearing_lake_connection_km` carries them, so the validator's cost reads the split too. `data-raw/parity_crosssection.R` and `data-raw/wsg_vignette_data.R` apply `.lnk_sql_lake_connection()` to `fresh.streams_vw_bcfp`. `lnk_aggregate()` splits the same way since its rebuild on `fresh::frs_aggregate()` (#478): its `rearing_km` leaves connection lines out and `rearing_lake_connection_km` carries them (the earlier note that its per-crossing default still summed the flag is retired). The older one-off script with its own SQL (`data-raw/exp_gradient_extra_breaks.R`) still sums the flag.
 
 **Capture still reads the flag.** bcfishobs A / B records inside a lake or reservoir polygon (local fwapg, 2026-10-08):
 
