@@ -41,12 +41,16 @@
 #                          fresh-db container (m1 is --hosts=m1).
 #   --cy-workspaces=A,B,C  cypher workspaces; each address comes from tofu state.
 #   --skip-m1, --skip-cy   accepted and do nothing: skipping is the default. One
-#                          given with --cy-workspaces= or a cypher@ host, or
-#                          with --hosts= naming m1, is refused.
+#                          is refused beside a host it skips: --skip-cy beside
+#                          --cy-workspaces= or a cypher@ host, --skip-m1 beside
+#                          --hosts= naming m1.
 #
 # Every host, this machine included, is asked for a live run before anything is
 # killed or dropped anywhere, and one live run, or one host that cannot be
-# asked, stops the whole call.
+# asked, stops the whole call. A run is seen whole only on its dispatcher: between
+# two tables of a consolidate, or while their rows are swapped in, nothing of it
+# runs on the host it copies from. So call this from the dispatcher, or when no run
+# is on.
 #
 # Each host's drop, and each host's reload in step 5, is checked: a failure is
 # named by host and ends the run (exit 1). A remote one is judged by the status
@@ -139,7 +143,8 @@ LOCAL_PSQL=(psql -h localhost -p 5432 -U postgres -d fwapg -X -v ON_ERROR_STOP=1
 LIVE_RE="study_area_run|cypher_run|wsg_run_one|run_provincial|schema_consolidate"
 LIVE_RE="$LIVE_RE|cypher_prep|CYPHER_PREP_|WORKER_PREP_|snapshot_bcfp|COPY .SELECT .* TO STDOUT"
 # A cypher is there for a run and nothing else, so any R on it is a run's.
-LIVE_RE_CY="$LIVE_RE|Rscript"
+# (Rscript becomes `.../bin/exec/R --no-echo ... --file=`, which does not say so.)
+LIVE_RE_CY="$LIVE_RE|Rscript|/exec/R( |$)"
 # Stray tunnels. Nothing of a run's own: step 0 refuses while one of those is there.
 KILL_RE="ssh.*cypher@|ssh.*-R.*m1"
 
@@ -164,7 +169,7 @@ if [ "$ALL" = "0" ] && [ "$SAW_TABLES" = "0" ] && [ "$SAW_SCHEMAS" = "0" ]; then
     echo "  on $h (named; not asked what it holds): the same refusal, the same schemas, the reload"
   done
   for WS in ${WS_ARR[@]+"${WS_ARR[@]}"}; do
-    echo "  on the cypher in workspace $WS (named; not asked what it holds): the same refusal and for any Rscript process, the same schemas, a kill of its database tunnels, the reload"
+    echo "  on the cypher in workspace $WS (named; not asked what it holds): the same refusal and for any R process, the same schemas, a kill of its database tunnels, the reload"
   done
   echo "  No other host is reached unless named: --hosts=m1, --cy-workspaces=job1,job2."
   echo "FATAL: give a scope: --all, --schemas=<schema>,... or --tables=<schema.table>,..." >&2
@@ -219,7 +224,7 @@ live_cmd() {   # an ERE
 live_judge() {   # label, status of live_cmd's command there
   case "$2" in
     0) return 0 ;;
-    4) echo "FATAL: a run is live on $1 (a process matching $LIVE_RE, or on a cypher any Rscript); state_clean.sh will not drop or kill under it. Nothing was dropped. Stop the run with Ctrl-C; where it has died and left the process, kill that process there by its id." >&2 ;;
+    4) echo "FATAL: a run is live on $1 (a process matching $LIVE_RE, or on a cypher any R); state_clean.sh will not drop or kill under it. Nothing was dropped. Stop the run with Ctrl-C; where it has died and left the process, kill that process there by its id." >&2 ;;
     *) echo "FATAL: could not ask $1 whether a run is live (status $2); nothing was dropped" >&2 ;;
   esac
   exit 1
@@ -233,8 +238,8 @@ for i in ${RH_SSH[@]+"${!RH_SSH[@]}"}; do
   live_judge "${RH_LABELS[$i]}" "$rc"
 done
 
-# --- Step 1: kill in-flight processes ---
-echo "--- step 1: kill in-flight dispatch ---"
+# --- Step 1: kill stray tunnels ---
+echo "--- step 1: kill stray tunnels ---"
 if [ "$ALL" = "0" ]; then
   echo "  SKIPPED ($([ "$SAW_TABLES" = "1" ] && echo "--tables=" || echo "--schemas=") kills nothing)"
 else

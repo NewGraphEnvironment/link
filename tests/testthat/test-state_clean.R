@@ -384,7 +384,7 @@ test_that("a host in its prep, loading, or being copied from has a live run", {
   for (x in c("bash /tmp/cypher_prep.sh", "sh -c CYPHER_PREP_BRANCH=b bash /tmp/x",
               "sh -c WORKER_PREP_BRANCH=b bash -s", "bash data-raw/snapshot_bcfp.sh",
               "docker exec -i fresh-db psql -c COPY (SELECT a FROM s.t WHERE w IN (1)) TO STDOUT",
-              "Rscript -e pak::pkg_install(x)")) {
+              "/usr/lib/R/bin/exec/R --no-echo --no-restore --file=/tmp/x.R")) {
     l <- paste("501 9 1 0 9:00AM ??", x)
     for (a in c("--all --cy-workspaces=job1", "--tables=fresh.t --hosts=cypher@192.0.2.9")) {
       r <- sc_run(a, ps_remote = l)

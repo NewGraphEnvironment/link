@@ -1,5 +1,5 @@
-# data-raw/recompute_parity.sh: the rows it measures over are put back whichever
-# way it ends. The script runs from a copy in a temporary tree with `psql` and
+# data-raw/recompute_parity.sh: the rows it measures over are put back when a
+# pass fails, a signal ends it or its output closes. The script runs from a copy in a temporary tree with `psql` and
 # `Rscript` as stubs on PATH, so nothing reaches a database. The stub psql
 # records the SQL it is given; the stub Rscript stands in for a pass's jobs.
 # data-raw/ is .Rbuildignore'd: absent under R CMD check, these skip.
@@ -23,7 +23,7 @@ parity_world <- function(env = parent.frame()) {
   # One line per transaction, by what it does.
   exe("psql",
       'case "$*" in',
-      '  *to_regnamespace*) cat "$D/leftover" 2>/dev/null; exit 0 ;;',
+      '  *to_regnamespace*) cat "$D/leftover" "$D/copy_there" 2>/dev/null; exit 0 ;;',
       '  *information_schema.tables*) echo streams_habitat_bt; exit 0 ;;',
       '  *pg_terminate_backend*) echo "end sessions" >> "$D/calls"; exit 0 ;;',
       '  *pg_stat_activity*) echo 0; exit 0 ;;',
@@ -36,11 +36,12 @@ parity_world <- function(env = parent.frame()) {
       "esac",
       'in=$(cat)',
       'case "$in" in',
-      '  *"CREATE SCHEMA"*) echo "copy" >> "$D/calls"; printf "%s\\n" "$in" > "$D/copy.sql" ;;',
+      '  *"CREATE SCHEMA"*) echo "copy" >> "$D/calls"; printf "%s\\n" "$in" > "$D/copy.sql"; echo zz > "$D/copy_there" ;;',
       '  *"DELETE FROM"*) echo "restore" >> "$D/calls"; printf "%s\\n" "$in" > "$D/restore.sql"',
       '    [ ! -f "$D/restore_fails" ] || exit 3',
       # the copy goes in the transaction that puts its rows back
-      '    case "$in" in *"DROP SCHEMA"*"COMMIT;"*) echo "drop copy" >> "$D/calls" ;; esac ;;',
+      '    case "$in" in *"DROP SCHEMA"*"COMMIT;"*) [ ! -f "$D/slow_drop" ] || { echo last >> "$D/calls"; sleep 2; }',
+      '      rm -f "$D/copy_there"; echo "drop copy" >> "$D/calls" ;; esac ;;',
       "esac")
   exe("Rscript",
       'case "$1" in',
@@ -58,19 +59,20 @@ parity_world <- function(env = parent.frame()) {
 # reader_gone: both outputs go to a reader that has ended before the signal, as
 # `... 2>&1 | tee log` leaves them after Ctrl-C.
 parity_run <- function(d, before = character(), during = NULL, reader_gone = FALSE,
-                       bash = hosts_bash()) {
+                       bash = hosts_bash(), at = "job start") {
   for (f in setdiff(before, list.files(d))) file.create(file.path(d, f))
   sh <- file.path(d, "run.sh")
   cmd <- sprintf("%s %s AAAA bcfishpass 2", shQuote(bash),
                  shQuote(file.path(d, "repo", "data-raw", "recompute_parity.sh")))
-  writeLines(if (is.null(during)) cmd else c(
+  # job control, or a command started with & ignores INT and QUIT
+  writeLines(if (is.null(during)) cmd else c("set -m",
     if (reader_gone) c(sprintf("mkfifo %1$s; cat %1$s > /dev/null & r=$!",
                                shQuote(file.path(d, "out"))),
                        sprintf("%s > %s 2>&1 &", cmd, shQuote(file.path(d, "out"))))
     else paste(cmd, "&"),
     "p=$!",
-    sprintf("for i in $(seq 1 100); do grep -qs 'job start' %s && break; sleep 0.1; done",
-            shQuote(file.path(d, "calls"))),
+    sprintf("for i in $(seq 1 100); do grep -qsx '%s' %s && break; sleep 0.1; done",
+            at, shQuote(file.path(d, "calls"))),
     if (reader_gone) "kill $r; wait $r 2>/dev/null",
     sprintf("kill -%s $p", during), "wait $p"), sh)
   t0 <- Sys.time()
@@ -110,11 +112,10 @@ test_that("a pass that fails still puts the rows back", {
 })
 
 test_that("a signal during a pass stops its jobs, then puts the rows back", {
-  # INT is left out: a job started with & from a script ignores it.
-  for (sig in c("TERM", "HUP")) {
+  for (sig in c("TERM", "HUP", "INT", "QUIT")) {
     d <- parity_world()
     r <- parity_run(d, before = "slow", during = sig)
-    expect_identical(r$status, c(TERM = 143L, HUP = 129L)[[sig]], info = r$out)
+    expect_identical(r$status, c(TERM = 143L, HUP = 129L, INT = 130L, QUIT = 131L)[[sig]], info = r$out)
     # the job never got to its end, and nothing is put back before its session is over
     expect_identical(r$calls, c("copy", "job start", "end sessions", "restore", "drop copy"),
                      info = sig)
@@ -136,7 +137,7 @@ parity_shells <- function() {
 
 test_that("however it ends, with or without a reader, in either bash, the rows go back", {
   # signal 0 sends nothing: with the reader gone, the script's own next line ends it
-  for (b in parity_shells()) for (sig in c("HUP", "TERM", "PIPE", "0")) for (gone in c(FALSE, TRUE)) {
+  for (b in parity_shells()) for (sig in c("HUP", "TERM", "INT", "QUIT", "PIPE", "0")) for (gone in c(FALSE, TRUE)) {
     if (sig == "0" && !gone) next   # a clean run, below
     for (fails in if (sig == "0") c(TRUE, FALSE) else FALSE) {
       d <- parity_world()
@@ -149,6 +150,17 @@ test_that("however it ends, with or without a reader, in either bash, the rows g
       expect_gt(r$status, 0L, label = what)
       expect_lt(r$secs, 20, label = what)
     }
+  }
+})
+
+test_that("a signal during the last restore finds the rows back, and says so", {
+  for (b in parity_shells()) for (sig in c("TERM", "INT", "HUP", "QUIT", "PIPE")) {
+    r <- parity_run(parity_world(), before = "slow_drop", during = sig, bash = b, at = "last")
+    expect_match(r$out, "restored; fresh is as it was", info = paste(b, sig))
+    expect_no_match(r$out, "FATAL", info = paste(b, sig))
+    expect_identical(tail(r$calls, 1L), "end sessions", info = paste(b, sig))
+    expect_identical(sum(r$calls == "drop copy"), 1L)
+    expect_gt(r$status, 0L)
   }
 })
 

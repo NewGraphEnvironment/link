@@ -3873,7 +3873,7 @@ the same way and burns none.
   `<schema>_pre_run.dump`, over the last good run's (`run_backup_keep`); one
   that does not keeps both, because its own is what undoes it, and a
   `--recompute-only` over all of its groups that then finishes it does the
-  rename.
+  rename, where this checkout holds the run's `run_wsgs.tsv` to tell that by.
 
 ### A group is recomputed once what it reads has landed (link#374)
 

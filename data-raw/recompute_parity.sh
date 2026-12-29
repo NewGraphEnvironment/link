@@ -150,6 +150,8 @@ COMMIT;
 SQL
 }
 
+copy_there() { "${PSQL[@]}" -At -c "SELECT to_regnamespace('$BAK')"; }
+
 # proc_tree <pid>: it and everything under it.
 proc_tree() {
   local c
@@ -190,12 +192,14 @@ on_exit() {
   # message whose reader is gone (Ctrl-C on `... 2>&1 | tee log` ends tee too).
   set +e
   trap - EXIT
-  trap '' INT TERM HUP PIPE
+  trap '' INT TERM HUP QUIT PIPE
   echo "--- ended early: stopping the pass and restoring pre-state" >&2
   # bash 3.2 keeps what a dead reader did not take and puts it in front of the
   # next $(...), which pool_stop reads process ids and a count from.
   echo > /dev/null 2>&1
-  if pool_stop && restore drop; then
+  # The copy goes in the transaction that puts its rows back. So where it is gone,
+  # what this interrupted was the last restore, and that one finished.
+  if pool_stop && there=$(copy_there) && { [ -z "$there" ] || restore drop; }; then
     echo "  restored; $SCHEMA is as it was" >&2
   else
     echo "FATAL: could not put the rows back. They are in $BAK; $SCHEMA holds a pass's" >&2
@@ -249,6 +253,7 @@ trap on_exit EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
+trap 'exit 131' QUIT
 # ignored first: bash writes what it still holds as it exits, which would raise it
 # again and end the shell before on_exit
 trap "trap '' PIPE; exit 141" PIPE
@@ -281,7 +286,7 @@ for t in $HAB_TABLES; do
 done
 echo "--- restoring pre-state"
 restore drop
-trap - EXIT INT TERM HUP PIPE
+trap - EXIT INT TERM HUP QUIT PIPE
 
 echo
 echo "=== timing ==="

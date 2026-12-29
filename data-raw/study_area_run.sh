@@ -2126,7 +2126,7 @@ if [ "$N_CY" -gt 0 ]; then
   CYPHERS_UP=1
   # Each host's prep phase runs from the spin to its own prep's end (link#375).
   for WS in "${CY_WS_ARR[@]}"; do phase_begin prep "$WS"; done
-  cyphers_up || { echo "FATAL: a cypher was not made; nothing was prepped"; exit 1; }
+  cyphers_up || { echo "FATAL: a cypher was not made; no cypher was prepped and no leg started"; exit 1; }
   for WS in "${CY_WS_ARR[@]}"; do
     IP=$(cd "$CYPHER_TF" && TF_WORKSPACE="$WS" tofu output -raw droplet_ip 2>/dev/null) \
       || { echo "FATAL: tofu droplet_ip failed for $WS"; exit 1; }

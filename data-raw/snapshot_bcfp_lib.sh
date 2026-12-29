@@ -58,16 +58,18 @@ artifact_record() {
 
 # snap_down <psql's words>: 0 when a failed connection says the server is stopped
 # or starting. psql tries each address a name has, `localhost` two of them, and
-# gives each a line of its own, with any hint indented below it. A server that
-# listens on one address refuses the other's connection whatever it answers on its
-# own, so every line must say so.
+# gives each a line of its own. A server that listens on one address refuses the
+# other's connection whatever it answers on its own, so each of those lines must say
+# so. What else psql prints is not an address's answer: its own hints, indented; the
+# labelled lines a server adds below its message; and a warning about the password
+# file.
 snap_down() {
   local down='starting up|shutting down|recovery mode|not yet accepting connections'
   down="$down|Connection refused|timeout expired|timed out|No route to host|Host is down"
   down="$down|Network is unreachable|No such file or directory|Connection reset"
   down="$down|server closed the connection"
   printf '%s\n' "$1" | LC_ALL=C awk -v down="$down" '
-    /^[[:space:]]/ || /^$/ { next }
+    /^[[:space:]]/ || /^$/ || /^(DETAIL|HINT|QUERY|CONTEXT|LOCATION|WARNING):/ { next }
     { n++; if ($0 !~ down) other = 1 }
     END { exit !(n && !other) }'
 }
