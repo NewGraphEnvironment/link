@@ -21,8 +21,8 @@
   - the limit on cutthroat spawning named 11 km and left out about 290 km of small streams. **Check the 290 and 11 against `wct_spawning.csv` after the build**
   - and from the other repository's review: cutthroat rearing has no grade because its curve predicts no better than no rule, not because six groups are few
 - Code-check round 2, one finding, fixed: the bundle's README said it could go once the rule is `fitted`, but the 40 m³/s maximum would come back unless `WCT` is also opened in the fill script. Not inside a round 1 fix. The reviewer measured the spawning split again: 287 km of small streams and 10.8 km of the Elk River on the 2026-11-03 build
-- The other repository's branch: round 2 clean
-- Next: round 3 on both branches, the verdict, then `run.sh` from a detached worktree at the reviewed commit
+- The other repository's branch: rounds 2 and 3 clean, so its review is done (`a6166ceb`)
+- Next: round 3 on this branch (its reviewer is out), the verdict, then `run.sh` from a detached worktree at the reviewed commit
 
 ### Resume
 

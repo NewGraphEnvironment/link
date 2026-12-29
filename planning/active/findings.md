@@ -36,6 +36,13 @@
 - Published `default` in ELKR for westslope cutthroat, connection lines included: accessible 3,760.3 km, rearing 2,049.3, spawning 1,596.0. On the 2026-11-03 build, 631 km of accessible stream passes the tuned limits and is not drawn by `default`.
 - **The grading code already takes a group with nothing accessible:** grayling in ELKR on the published network gives 31,315 rows, all `not_accessible`. What stopped was the comparison with the published grades.
 
+## To carry into the later phases, 2026-12-29 UTC
+
+- Phase 5: #694's `proof.R` holds no totals or groups, so it proves the five-group tiles as it is; its `run.sh` writes into #694's folder, so copy it with this folder as `ev`. #690's `review_set_proof.R` cached grade files by path, where a later set would meet the old bytes; this folder's copy caches by sha256
+- Not run yet: `proof.R`'s three `--compare=review` altered copies, `check_export.R`, `review_set_proof.R`. `proof.R --compare=parent` and its `--alter=spawn` ran on BULK and SETN only
+- Phase 4: the knowledge repository's `research/review_grades.md` and its `CLAUDE.md` passage on grading a few groups say four groups, four rules drawn whole, "needs five groups with fish and without, and there are four", and that cutthroat is modelled in none of them. All four change with the new set. Cutthroat rearing stays withheld, so neither its NEWS nor its pull request says the rule is graded
+- Phase 6: `CLAUDE.md`'s #690 status says large rivers have not been studied for coho and steelhead; the knowledge repository's `research/large_rivers.md` has studied them since
+
 ## Issue context
 
 **If we do it:** the habitat review map shows westslope cutthroat's tuned rearing rule beside link's `default`, as it does for the other tuned species. **If we never do:** the one tuned rule with nowhere to look at it stays that way, since none of the four review groups (Morice, Bulkley, Pine, Seton) holds the species and link's tuned bundle does not draw the rule.

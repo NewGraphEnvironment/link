@@ -90,7 +90,7 @@ On a branch there with its own pull request; the merge stays with the owner. Cha
 - [ ] RUNBOOK §6b (the token table's "every bundle but two"; the review bundle: what it changes, what it shares, how to rebuild it), §6d (the review set's config and groups, WCT, the order after a new build), §7's thresholds row
 - [ ] `research/minimal_network.md` or `research/habitat_thresholds.md`: what the tuned WCT rule draws in the Elk against `default`. The second is at the research check's length limit, so take out as much as goes in
 - [ ] `inst/extdata/configs/default_tuned/README.md`: point to the review bundle where it says WCT keeps `default`'s values
-- [ ] CLAUDE.md status block; PR body `Bump: minor`
+- [ ] CLAUDE.md status block, and the #690 block's line on large rivers (`findings.md`, "To carry into the later phases"); NEWS bullet; PR body `Bump: minor`
 
 ## Owed at the end (reported, done after merge)
 
