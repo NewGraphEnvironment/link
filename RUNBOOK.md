@@ -29,8 +29,8 @@ cd ~/Projects/repo/link && Rscript -e 'pak::local_install(upgrade = FALSE, ask =
 PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg \
   bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force
 #   loads whse_fish.pscis_*, cabd.dams, fresh.modelled_stream_crossings,
-#   bcfishobs.observations (+ bcfp crossings_vw). streams_vw silently fails
-#   (1.6 GB, see §6) — use the tunnel for bcfp streams parity instead.
+#   bcfishobs.observations (+ bcfp crossings_vw and streams_vw). streams_vw is
+#   1.6 GB; a WARNING in the log says where it came short (see §6).
 
 # 4. bcfp comparison tunnel (parity diffs ONLY — the build itself is tunnel-free)
 #    Forward the reference DB to :63333 however your environment reaches it.
@@ -919,16 +919,15 @@ of a: the record goes first. The rules that would fail a record are the operator
   --with-bcfp-views --force` (PG* env → local docker fwapg) refreshes both
   link's inputs AND `fresh.*_vw_bcfp` for comparison. Tunnel-free (public
   sources: BCDC, CABD, bchamp objectstore, s3://newgraph).
-- **`snapshot_bcfp.sh --with-bcfp-views` silently ships no streams.** The
-  `bcfishpass.streams_vw.fgb.zip` on s3 is ~1.6 GB and won't stream through
-  `ogr2ogr /vsizip//vsicurl` — the gzip read dies mid-file (`decompression
-  failed z_err=-1`). Worse: **ogr2ogr exits 0** on this premature termination,
-  so the snapshot's `set -euo pipefail` doesn't catch it and the script reports
-  success with only `crossings_vw_bcfp` loaded (the small view streams fine).
-  The parity-critical streams comparison data is just missing. Fix when touched:
-  download the zip with `curl` first, `unzip`, then `ogr2ogr` from the local
-  `.fgb`; and verify a row count post-load rather than trusting the exit code.
-  Until then, `streams_vw_bcfp` parity needs the ~1.6 GB download or the tunnel.
+- **`snapshot_bcfp.sh --with-bcfp-views` can end with a short streams view, and
+  says so.** The `bcfishpass.streams_vw.fgb.zip` on s3 is ~1.6 GB, read through
+  `ogr2ogr /vsizip//vsicurl`; in 2026-05 that read died mid-file (`decompression
+  failed z_err=-1`) and **ogr2ogr exited 0**. So each view's rows are held to the
+  feature count in its own file's header, a short one is a `WARNING: ... is not
+  whole` in the log, and the next run with `--with-bcfp-views` loads it again. Where it stays short,
+  download the zip with `curl`, `unzip` it, `ogr2ogr` from the local `.fgb`, and
+  mark it whole, or the next run loads it again: `COMMENT ON TABLE
+  fresh.streams_vw_bcfp IS 'snapshot_bcfp.sh: loaded whole'`.
 - **Don't persist from a half-built working schema.** `lnk_persist_write`
   DELETE-WHERE-WSGs the persist tables before INSERT — running it against an
   incomplete working schema wipes good province-wide data for that WSG.
@@ -1100,8 +1099,11 @@ EXCEPT SELECT watershed_group_code FROM <persist>.log;
   carries the identity home from a cypher before it is burned.
   `lnk_artifact_read()` lists every expected artifact, `missing` where
   nothing is recorded and `table_absent` where the record outlived its table
-  (a `fresh` dropped by `state_clean.sh`). Only `snapshot_bcfp.sh --force`
-  clears it: without `--force` a current ledger row exits before `--clear`.
+  (a `fresh` dropped by `state_clean.sh`). The next `snapshot_bcfp.sh` loads
+  it again, without `--force`: it skips only where the newest ledger row is
+  current and every table it would load is there (the primitives by their
+  `loader` record, the three PSCIS tables that have none by their rows, the
+  comparison views by the mark a whole load leaves).
   `log_input` never copies identity for a table the run cannot see.
   - **Restoring a schema alone (e.g. `schema_consolidate.R`'s
     `pg_dump --schema=fresh` backup) restores the table but not its record.**
@@ -3396,10 +3398,9 @@ message says which source judged each table.
 **Rollout.** Every host is unstamped until it snapshots with this code. The
 cyphers snapshot during prep. The dispatcher only does under
 `--refresh-primitives`, so the first dispatcher preflight after this lands
-fails until
-`bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force` has run. `--force`
-matters: the ledger skip guard (link#276) exits before anything is loaded or
-recorded.
+fails until `bash data-raw/snapshot_bcfp.sh --with-bcfp-views` has run. It
+loads without `--force` where a primitive has no `loader` record, whatever the
+ledger says.
 
 **An object primitive is judged by whether its source changed (link#273).** For
 a table whose load recorded an ETag (the observations and the modelled

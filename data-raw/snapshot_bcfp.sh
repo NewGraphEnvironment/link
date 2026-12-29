@@ -32,7 +32,7 @@
 # Prereqs:
 #   - Local Postgres with PostGIS. Connection via PG* env vars or ~/.pgpass.
 #   - Python `bcdata` CLI (`uv tool install bcdata==0.16.0.post1`).
-#   - GDAL `ogr2ogr` with Parquet driver (macOS: Homebrew GDAL;
+#   - GDAL `ogr2ogr` and `ogrinfo`, with Parquet driver (macOS: Homebrew GDAL;
 #     Ubuntu/cypher: conda-forge GDAL via micromamba).
 #   - `curl`, `unzip`.
 #   - `aws` CLI (only for --with-bcfp-views).
@@ -51,6 +51,17 @@
 #   bash data-raw/snapshot_bcfp.sh --with-bcfp-views   # + comparison views
 #
 # Runtime: ~5 min for primitives; +2-3 min with --with-bcfp-views.
+#
+# Exit status:
+#   0    loaded, or already current (the skip-if-current guard)
+#   110  loaded whole, but the ledger row (step 6) could not be written: a caller
+#        that needs the tables warns and goes on
+#   111  nothing loaded or dropped: the database could not be reached, or no
+#        settings name one. Printed as a warning, since on a Mac whose database is
+#        stopped the weekly run has nothing to do; a caller that needs the tables
+#        stops on it
+#   any other: the load failed, and tables may be missing until the next one
+# 110 and 111 are clear of what the tools here exit with under `set -e`.
 
 # Note: `set -x` (xtrace) is intentionally OFF. The script sources
 # `~/.config/snapshot-bcfp.env` which may carry DB credentials, and the
@@ -59,6 +70,9 @@
 # into those logs. Keep -e -u -o pipefail; rely on explicit echos for
 # diagnostics.
 set -euo pipefail
+
+STAMP_FAILED=110
+NOT_LOADED=111
 
 # Anchor cwd at the repo root so the default ledger path
 # `data-raw/logs/bcfp_baselines.csv` resolves correctly regardless of
@@ -88,7 +102,7 @@ done
 # Fail-fast prereq checks
 # -----------------------------------------
 MISSING=""
-for cmd in bcdata ogr2ogr psql curl unzip; do
+for cmd in bcdata ogr2ogr ogrinfo psql curl unzip; do
   command -v "$cmd" >/dev/null 2>&1 || MISSING="$MISSING $cmd"
 done
 if [ "$WITH_BCFP_VIEWS" = "1" ]; then
@@ -118,15 +132,46 @@ else
   echo "snapshot_bcfp: no Parquet driver in use; the observations go through pyarrow (uv)."
 fi
 
-# Skip-if-current guard runs FIRST -- before any DB-credential resolution.
-# Reads `data-raw/logs/bcfp_baselines.csv` + the s3 log.json via httr; no
-# Postgres needed. If this host's most-recent ledger row already matches
-# the upstream bcfp build identifier, exit 0. Per-host scoped via
-# lnk_baseline_current; each host populates its own local fwapg.
-# A host with a stale/missing env file can skip cleanly when this week's
-# ledger already matches, instead of aborting on PG* unbound-variable.
-# Default behaviour on R failure (e.g. R not on PATH): proceed with the
-# snapshot (rely on later DB-credential resolution to fail loud).
+# Source per-host env file if present. data-raw/scheduler/README.md
+# documents the format -- DATABASE_URL or PG* vars. Keeps secrets out
+# of the launchd plist / cron template that ships in the repo.
+SETTINGS="${HOME}/.config/snapshot-bcfp.env"
+# shellcheck disable=SC1090
+[ -f "$SETTINGS" ] && source "$SETTINGS"
+
+# Resolve DATABASE_URL from PG* env if not already set.
+if [ -z "${DATABASE_URL:-}" ]; then
+  if [ -z "${PGUSER:-}" ] || [ -z "${PGPASSWORD:-}" ] || [ -z "${PGDATABASE:-}" ]; then
+    if [ -f "$SETTINGS" ]; then
+      echo "FATAL: $SETTINGS gives neither DATABASE_URL nor all of PGUSER, PGPASSWORD and PGDATABASE" >&2
+      exit 1
+    fi
+    echo "WARNING: nothing loaded: $SETTINGS is missing, and the environment gives neither DATABASE_URL nor all of PGUSER, PGPASSWORD and PGDATABASE." >&2
+    exit "$NOT_LOADED"
+  fi
+  DATABASE_URL="postgresql://${PGUSER}:${PGPASSWORD}@${PGHOST:-localhost}:${PGPORT:-5432}/${PGDATABASE}"
+fi
+PSQL="psql $DATABASE_URL -v ON_ERROR_STOP=1"
+
+# Is the database there? Down is a state a Mac is left in on purpose, so it is
+# said as a warning; a server that answers and refuses, and anything else, is a
+# fault (snap_down).
+if ! DB_SAYS=$(LC_ALL=C PGCONNECT_TIMEOUT="${PGCONNECT_TIMEOUT:-10}" $PSQL -At -c "SELECT 1" 2>&1 >/dev/null); then
+  if snap_down "$DB_SAYS"; then
+    echo "WARNING: nothing loaded: the database could not be reached: $DB_SAYS" >&2
+    exit "$NOT_LOADED"
+  fi
+  echo "FATAL: the database refused the connection, or the address is wrong: $DB_SAYS" >&2
+  exit 1
+fi
+
+# Skip-if-current guard. Two questions, and both must say yes: does this host's
+# newest ledger row (`data-raw/logs/bcfp_baselines.csv`) name the upstream build
+# in the s3 log.json, and are the tables that row speaks for here, whole? The
+# ledger alone is not enough: a forced reload that dies half way leaves the row
+# of the load before it. Per-host scoped via lnk_baseline_current; each host
+# populates its own local fwapg. On an R failure (e.g. R not on PATH) it proceeds
+# with the snapshot.
 # The guard and the stamp read link from this checkout when it is one (as
 # artifact_record.R does), so they apply the rule the branch carries rather
 # than whatever link is installed (link#276). The guard asks for a row that
@@ -144,25 +189,21 @@ VIEWS_R=FALSE
 CURRENT=$(Rscript -e "$LINK_LOAD_R
 cat(lnk_baseline_current(lnk_bucket_log(), views = $VIEWS_R))" 2>/dev/null || echo "FALSE")
 if [ "$CURRENT" = "TRUE" ] && [ "$FORCE" = "0" ]; then
-  echo "snapshot_bcfp: this host's newest snapshot row already holds this upstream build (version and date); skipping."
-  echo "  (--force to re-pull anyway — useful when upstream parquet drift differs from bcfp git SHA)"
-  exit 0
+  # Any other answer than "all there" loads: also a check that could not be made.
+  ABSENT=$(DATABASE_URL="$DATABASE_URL" Rscript data-raw/artifact_record.R --check) \
+    || ABSENT="${ABSENT:-the load records could not be read}"
+  ABSENT="$ABSENT$(snap_absent "$WITH_BCFP_VIEWS")" || ABSENT="$ABSENT the other tables could not be read"
+  if [ -z "$ABSENT" ]; then
+    echo "snapshot_bcfp: this host's newest snapshot row already holds this upstream build (version and date), and its tables are here; skipping."
+    echo "  (--force to re-pull anyway — useful when upstream parquet drift differs from bcfp git SHA)"
+    exit 0
+  fi
+  echo "snapshot_bcfp: the newest snapshot row holds this upstream build, but its tables do not; loading:"
+  printf '%s\n' "$ABSENT" | sed '/^$/d; s/^/  /'
 fi
 if [ "$FORCE" = "1" ]; then
   echo "snapshot_bcfp: --force given; bypassing ledger skip-if-current guard."
 fi
-
-# Source per-host env file if present. data-raw/scheduler/README.md
-# documents the format -- DATABASE_URL or PG* vars. Keeps secrets out
-# of the launchd plist / cron template that ships in the repo.
-# shellcheck disable=SC1091
-[ -f "${HOME}/.config/snapshot-bcfp.env" ] && source "${HOME}/.config/snapshot-bcfp.env"
-
-# Resolve DATABASE_URL from PG* env if not already set.
-if [ -z "${DATABASE_URL:-}" ]; then
-  DATABASE_URL="postgresql://${PGUSER:?}:${PGPASSWORD:?}@${PGHOST:-localhost}:${PGPORT:-5432}/${PGDATABASE:?}"
-fi
-PSQL="psql $DATABASE_URL -v ON_ERROR_STOP=1"
 
 # One scratch dir and ONE EXIT trap for the whole script (a second `trap ...
 # EXIT` would replace the first).
@@ -351,15 +392,8 @@ DATABASE_URL="$DATABASE_URL" Rscript data-raw/artifact_record.R --probe \
 # -----------------------------------------
 if [ "$WITH_BCFP_VIEWS" = "1" ]; then
   for view in bcfishpass.crossings_vw bcfishpass.streams_vw; do
-    target="fresh.${view#bcfishpass.}_bcfp"
-
-    ogr2ogr -f PostgreSQL \
-      "PG:$DATABASE_URL" \
-      -overwrite \
-      --config PG_USE_COPY YES \
-      -nln "$target" \
-      "/vsizip//vsicurl/https://newgraph.s3.us-west-2.amazonaws.com/${view}.fgb.zip" \
-      "${view}"
+    view_load "/vsizip//vsicurl/https://newgraph.s3.us-west-2.amazonaws.com/${view}.fgb.zip" \
+      "$view" "fresh.${view#bcfishpass.}_bcfp" || exit 1
   done
 fi
 
@@ -383,8 +417,8 @@ cat(sprintf('Stamped %s with bcfp build %s (head_sha=%s)\\n',
             log\$model_version,
             substr(log\$head_sha, 1, 7)))
 " || {
-  echo "WARNING: baseline stamp failed (link package may not be installed). Snapshot completed."
-  exit 0
+  echo "WARNING: the tables are loaded, but the baseline stamp failed (link package may not be installed)." >&2
+  exit "$STAMP_FAILED"
 }
 
 echo "snapshot_bcfp.sh: complete."

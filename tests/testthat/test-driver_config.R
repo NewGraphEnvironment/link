@@ -300,6 +300,36 @@ test_that("barriers_seed.R refuses before any database (link#480)", {
   expect_match(r$out, "their barrier rows differ", fixed = TRUE)
 })
 
+test_that("the driver's refresh goes on past an unwritten ledger row only", {
+  # The refresh block, cut from the driver by its own lines and run beside a stub
+  # loader: whole, the driver would go on to a real run.
+  sh <- readLines(driver_path("study_area_run.sh"))
+  from <- grep('^if \\[ "\\$REFRESH_PRIMITIVES" = "1" \\]; then$', sh)
+  expect_length(from, 1L)
+  to <- from - 1L + grep("^fi$", sh[from:length(sh)])[1]
+  run <- function(rc) {
+    d <- withr::local_tempdir()
+    dir.create(file.path(d, "data-raw"))
+    writeLines(sprintf("exit %d", rc), file.path(d, "data-raw", "snapshot_bcfp.sh"))
+    writeLines(c("set -euo pipefail", "phase_begin() { :; }; phase_end() { :; }; phase_skip() { :; }",
+                 sprintf("REPO_ROOT=%s; LOG_DIR=%s; TS=T0; REFRESH_PRIMITIVES=1", shQuote(d), shQuote(d)),
+                 sh[from:to], "echo went on"), file.path(d, "block.sh"))
+    out <- suppressWarnings(system2("bash", shQuote(file.path(d, "block.sh")),
+                                    stdout = TRUE, stderr = TRUE))
+    list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L)
+  }
+  expect_match(run(0L)$out, "primitives refreshed .*\nwent on$")
+  r <- run(110L)
+  expect_match(r$out, "WARN: .*ledger row could not be written")
+  expect_match(r$out, "went on$")
+  for (rc in c(1L, 111L)) {
+    r <- run(rc)
+    expect_identical(r$status, 1L)
+    expect_match(r$out, "FATAL: snapshot_bcfp.sh failed")
+    expect_no_match(r$out, "went on")
+  }
+})
+
 # A schema name goes into SQL and into a shell line, so each driver that takes
 # one holds it to a bare lower-case name before it does anything with it.
 test_that("each driver that takes a schema name refuses one that is not bare", {

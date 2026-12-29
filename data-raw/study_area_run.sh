@@ -1761,11 +1761,17 @@ preflight_hosts() {
 if [ "$REFRESH_PRIMITIVES" = "1" ]; then
   echo "=== --refresh-primitives: snapshot_bcfp.sh --with-bcfp-views --force ==="
   phase_begin refresh
+  SNAP_RC=0
   ( cd "$REPO_ROOT" && PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost \
       PGPORT=5432 PGDATABASE=fwapg \
       bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force ) \
-    > "$LOG_DIR/${TS}_snapshot.log" 2>&1 \
-    || { echo "FATAL: snapshot_bcfp.sh failed; see $LOG_DIR/${TS}_snapshot.log"; exit 1; }
+    > "$LOG_DIR/${TS}_snapshot.log" 2>&1 || SNAP_RC=$?
+  # 110: loaded whole, its ledger row not written (snapshot_bcfp.sh, "Exit status").
+  if [ "$SNAP_RC" = "110" ]; then
+    echo "  WARN: the snapshot loaded, but its ledger row could not be written"
+  elif [ "$SNAP_RC" != "0" ]; then
+    echo "FATAL: snapshot_bcfp.sh failed (exit $SNAP_RC); see $LOG_DIR/${TS}_snapshot.log"; exit 1
+  fi
   echo "  ✓ primitives refreshed (see $LOG_DIR/${TS}_snapshot.log)"
   phase_end refresh "" "" ok
 else
@@ -2126,17 +2132,13 @@ if [ "$N_CY" -gt 0 ]; then
   echo "=== spin cyphers: ${CY_WS_ARR[*]} ==="
   # Up BEFORE the spin, not after every droplet_ip resolved: a FATAL on one
   # workspace below used to exit with CYPHERS_UP=0, so the trap burned nothing
-  # and the droplets that DID spin were left billing (link#347). Nothing is
-  # held yet, so the trap burns every workspace; cypher_down on one that never
-  # spun is a no-op.
+  # and the droplets that DID spin were left billing (link#347). The
+  # trap burns every workspace but one cyphers_up holds, a machine that may have
+  # been there before this run; cypher_down on one that never spun is a no-op.
   CYPHERS_UP=1
   # Each host's prep phase runs from the spin to its own prep's end (link#375).
   for WS in "${CY_WS_ARR[@]}"; do phase_begin prep "$WS"; done
-  ( cd "$CYPHER_DIR"
-    for WS in "${CY_WS_ARR[@]}"; do
-      ./cypher_up.sh --workspace "$WS" > "$LOG_DIR/${TS}_up_$WS.log" 2>&1 &
-    done
-    wait )
+  cyphers_up || { echo "FATAL: a cypher was not made; no cypher was prepped and no leg started"; exit 1; }
   for WS in "${CY_WS_ARR[@]}"; do
     IP=$(cd "$CYPHER_TF" && TF_WORKSPACE="$WS" tofu output -raw droplet_ip 2>/dev/null) \
       || { echo "FATAL: tofu droplet_ip failed for $WS"; exit 1; }

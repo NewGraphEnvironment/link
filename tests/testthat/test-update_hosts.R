@@ -123,3 +123,15 @@ test_that("an ssh that exits 0 without the completion marker fails the run", {
   expect_false(r$status == 0L)
   expect_match(r$out, "FATAL: install of fresh on m4 failed (no completion marker", fixed = TRUE)
 })
+
+test_that("a tarball install that printed no completion marker is a failure", {
+  # ssh to some hosts exits 0 whatever ran there
+  w <- uh_world("    NewGraphEnvironment/fresh@v9.9.9")
+  r <- uh_run(w, c("--tarball", "fresh", "m4"), alias = "m1")
+  expect_identical(r$status, 0L, info = r$out)
+  expect_match(paste(r$calls, collapse = "\n"), "ssh .*R CMD INSTALL")
+  file.create(file.path(w$dir, "no_marker"))
+  r <- uh_run(w, c("--tarball", "fresh", "m4"), alias = "m1")
+  expect_gt(r$status, 0L)
+  expect_match(r$out, "FATAL: install of fresh on m4 failed (no completion marker", fixed = TRUE)
+})

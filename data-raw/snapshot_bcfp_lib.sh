@@ -19,6 +19,24 @@
 
 SNAPSHOT_BCFP_WFS="${SNAPSHOT_BCFP_WFS:-https://openmaps.gov.bc.ca/geo/pub/wfs}"
 
+# snap_down <psql's words>: 0 when a failed connection says the server is stopped
+# or starting. psql tries each address a name has, `localhost` two of them, and
+# gives each a line of its own. A server that listens on one address refuses the
+# other's connection whatever it answers on its own, so each of those lines must say
+# so. What else psql prints is not an address's answer: its own hints, indented; the
+# labelled lines a server adds below its message; and a warning about the password
+# file.
+snap_down() {
+  local down='starting up|shutting down|recovery mode|not yet accepting connections'
+  down="$down|Connection refused|timeout expired|timed out|No route to host|Host is down"
+  down="$down|Network is unreachable|No such file or directory|Connection reset"
+  down="$down|server closed the connection"
+  printf '%s\n' "$1" | LC_ALL=C awk -v down="$down" '
+    /^[[:space:]]/ || /^$/ || /^(DETAIL|HINT|QUERY|CONTEXT|LOCATION|WARNING):/ { next }
+    { n++; if ($0 !~ down) other = 1 }
+    END { exit !(n && !other) }'
+}
+
 # Rows in a table, or -1 when it does not exist. Asked in two queries, because a
 # count over a table a crashed load never created would fail the whole statement.
 snap_rows() {   # $1 = schema.table
@@ -149,6 +167,47 @@ bc2pg_load() {   # $1 = schema.table (the catalogue's dataset name, lower case)
   fi
   echo "FATAL: bc2pg $tbl: $attempts attempts, last: $last; WFS fallback: ${SNAP_WHY:-load failed}" >&2
   return 1
+}
+
+# What a comparison view's table carries once it is loaded whole.
+SNAP_VIEW_WHOLE="snapshot_bcfp.sh: loaded whole"
+
+# One comparison view, marked whole only when it holds the rows its file says it
+# has. ogr2ogr's exit status does not say so: it commits rows as it goes, and has
+# exited 0 on a download that broke off (RUNBOOK section 6). A short table is a
+# warning and stays unmarked, so the next run given --with-bcfp-views loads it
+# again: nothing is modelled on it. The load drops the table and with it any earlier mark.
+view_load() {   # $1 = source, $2 = layer, $3 = schema.table
+  local want got
+  ogr2ogr -f PostgreSQL "PG:$DATABASE_URL" -overwrite \
+    --config PG_USE_COPY YES \
+    -nln "$3" "$1" "$2" || return 1
+  want=$(ogrinfo -ro -so "$1" "$2" 2>/dev/null | sed -n 's/^Feature Count: \([0-9][0-9]*\)$/\1/p') || want=""
+  got=$(snap_rows "$3") || return 1
+  if [ -n "$want" ] && [ "$got" -gt 0 ] && [ "$got" = "$want" ]; then
+    $PSQL -q -c "COMMENT ON TABLE $3 IS '$SNAP_VIEW_WHOLE'"
+  else
+    echo "WARNING: $3 is not whole: $got rows, and its file has ${want:-an unreadable count}; the next run with --with-bcfp-views loads it again" >&2
+  fi
+}
+
+# The tables a snapshot loads that provenance.source_artifact never records, one
+# line each where one is not here whole; nothing when all are. artifact_record.R
+# --check answers for the others. PSCIS loads before anything is recorded, so an
+# interrupted load of it shows there, and what is left to ask is whether the table
+# is there with rows.
+snap_absent() {   # $1 = 1 when the comparison views are loaded too
+  local t n
+  for t in whse_fish.pscis_design_proposal_svw whse_fish.pscis_habitat_confirmation_svw \
+           whse_fish.pscis_remediation_svw; do
+    n=$(snap_rows "$t") || return 1
+    [ "$n" -gt 0 ] || printf '\n%s: not loaded' "$t"
+  done
+  [ "$1" = "1" ] || return 0
+  for t in fresh.crossings_vw_bcfp fresh.streams_vw_bcfp; do
+    n=$($PSQL -At -c "SELECT obj_description(to_regclass('$t'), 'pg_class')") || return 1
+    [ "$n" = "$SNAP_VIEW_WHOLE" ] || printf '\n%s: not loaded whole' "$t"
+  done
 }
 
 # Does this GDAL read Parquet? grep without -q reads all of ogr2ogr's output:
