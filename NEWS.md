@@ -1,12 +1,15 @@
 # link (development version)
 
-- Manifest keys are validated before download, and paths with spaces work in the host stamp.
-  - A key must be a relative path with no `..`, no backslash and no empty part, for every reader of a published export and for `data-raw/habitat_publish.R`.
-  - The scripts that model, recompute or seed groups by hand hold a schema name to lower-case letters, digits and underscores.
 - PUBLISH needs `--target`; the verify checks that the four snapshot inputs were recorded.
   - PUBLISH writes the new manifest only over the one it compared with, and stops with nothing written if that one changed before the first upload. It needs an `aws` command line that knows `put-object --if-match`.
   - A publish on `LNK_PUBLISH_REPLACE=1` prints what it replaces, and the manifest lists it (`publish_replaced`). `--first` says that a target may hold no manifest yet. BUILD prints the database it reads.
   - `data-raw/study_area_verify.sql` also asks that every stream of the run has an access row. `study_area_run.sh` records `--preflight-note` in `log_pretest`.
+
+# link 0.121.1
+
+- Manifest keys are validated before download, and paths with spaces work in the host stamp.
+  - A key must be a relative path with no `..`, no backslash and no empty part, for every reader of a published export and for `data-raw/habitat_publish.R`.
+  - The scripts that model, recompute or seed groups by hand hold a schema name to lower-case letters, digits and underscores.
 
 # link 0.121.0
 
