@@ -35,9 +35,10 @@
 #             that no test of nearness could fail
 #   lost      WCT rearing lost
 #   gained    a gained segment that neither passes the tuned limits (the
-#             parent's gradient, the discharge kept from the build) nor lies in
-#             a lake the lake rule reads; or one the old limits passed too, or a
-#             lake line, that no chain of touching rearing segments (within 1 m)
+#             parent's gradient, the discharge kept from the build) nor meets a
+#             rearing rule that takes no limits (the lake rule and the wetland
+#             rule, as fresh compiles them); or one the old limits passed too,
+#             or drawn by such a rule, that no chain of touching rearing segments (within 1 m)
 #             joins to a segment only the new limits admit
 #   mapping   a mapping code differing where WCT rearing did not, or in its
 #             barrier token
@@ -243,19 +244,21 @@ for (sp in species) {
   run("ANALYZE h_%s", sp)
 }
 if (review) {
+  # The rules that rear a line whatever its slope and flow, asked of fresh.
+  rear <- yaml::read_yaml("inst/extdata/configs/default_tuned/rules.yaml")$WCT$rear
+  free <- Filter(Negate(getFromNamespace(".frs_rule_inherits", "fresh")), rear)
+  stopifnot(identical(sort(vapply(free, function(x) x$waterbody_type, "")), c("L", "W")))
+  free_sql <- paste(vapply(free, getFromNamespace(".frs_rule_to_sql", "fresh"), ""), collapse = " OR ")
   kept <- paste(sprintf("SELECT '%s'::text AS wsg, id_segment, mad_m3s FROM zz700_kept.%s", WSGS, tolower(WSGS)),
                 collapse = " UNION ALL ")
   run("CREATE TEMP TABLE w AS
        SELECT s.*, k.mad_m3s AS q, k.id_segment IS NOT NULL AS has_kept, h.a_rearing, h.b_rearing,
-              l.waterbody_key IS NOT NULL AS in_lake,
+              coalesce(%6$s, false) AS free_rule,
               coalesce(s.gb <= %1$s AND k.mad_m3s >= %3$s, false) AS pass_new,
               coalesce(s.gb <= %2$s AND k.mad_m3s BETWEEN %3$s AND %4$s, false) AS pass_old
          FROM s JOIN h_wct h USING (wsg, id_a)
          LEFT JOIN (%5$s) k ON k.wsg = s.wsg AND k.id_segment = s.id_b
-         LEFT JOIN (SELECT waterbody_key FROM whse_basemapping.fwa_lakes_poly WHERE area_ha >= 10
-                    UNION SELECT waterbody_key FROM whse_basemapping.fwa_manmade_waterbodies_poly WHERE area_ha >= 10) l
-                ON l.waterbody_key = s.waterbody_key
-        WHERE s.wsg = 'ELKR'", G_NEW, G_OLD, Q_MIN, Q_OLD, kept)
+        WHERE s.wsg = 'ELKR'", G_NEW, G_OLD, Q_MIN, Q_OLD, kept, free_sql)
   k <- q("SELECT count(*) AS n, count(*) FILTER (WHERE NOT has_kept) AS none, count(q) AS valued,
                  count(DISTINCT id_a) AS ids FROM w")
   check("segments: each ELKR segment's discharge was kept", k$n > 0 && k$none == 0 && k$ids == k$n && k$valued > 0,
@@ -263,7 +266,7 @@ if (review) {
 }
 if (alter == "gain") {
   run("UPDATE w SET b_rearing = false WHERE id_a = (SELECT id_a FROM w WHERE b_rearing AND NOT a_rearing ORDER BY id_a LIMIT 1)")
-  run("UPDATE w SET b_rearing = true WHERE id_a = (SELECT id_a FROM w WHERE NOT pass_new AND NOT in_lake AND NOT b_rearing ORDER BY id_a LIMIT 1)")
+  run("UPDATE w SET b_rearing = true WHERE id_a = (SELECT id_a FROM w WHERE NOT pass_new AND NOT free_rule AND NOT b_rearing ORDER BY id_a LIMIT 1)")
   run("UPDATE h_wct h SET b_rearing = w.b_rearing FROM w WHERE h.wsg = w.wsg AND h.id_a = w.id_a")
 }
 if (alter == "spawn") {
@@ -301,17 +304,17 @@ if (review) {
   check("lost: no WCT rearing was lost", wr$km_lost == 0, sprintf("%.3f km", wr$km_lost))
 
   # Rearing segments that touch form one cluster; a gain the old limits passed
-  # too, or a lake line, must share one with a segment only the new limits admit.
-  run("CREATE TEMP TABLE c AS SELECT id_a, a_rearing, pass_new, pass_old, in_lake, len, q, gb, gnis_name, geom,
+  # too, or a lake or wetland line, must share one with a segment only the new limits admit.
+  run("CREATE TEMP TABLE c AS SELECT id_a, a_rearing, pass_new, pass_old, free_rule, len, q, gb, gnis_name, geom,
               pass_new AND NOT pass_old AND NOT a_rearing AS admitted,
               ST_ClusterDBSCAN(geom, eps := 1, minpoints := 1) OVER () AS cid FROM w WHERE b_rearing")
   g <- q("WITH k AS (SELECT cid, bool_or(admitted) AS holds FROM c GROUP BY 1)
           SELECT count(*) AS n, sum(len) / 1000 AS km,
                  count(*) FILTER (WHERE admitted) AS n_admitted, sum(len) FILTER (WHERE admitted) / 1000 AS km_admitted,
-                 count(*) FILTER (WHERE NOT pass_new AND NOT in_lake) AS n_fails,
+                 count(*) FILTER (WHERE NOT pass_new AND NOT free_rule) AS n_fails,
                  count(*) FILTER (WHERE NOT admitted AND NOT holds) AS n_alone
             FROM c JOIN k USING (cid) WHERE NOT a_rearing")
-  check("gained: every gain passes the tuned limits or is a lake line", g$n > 0 && g$n_fails == 0,
+  check("gained: every gain passes the tuned limits or a rule that takes none", g$n > 0 && g$n_fails == 0,
         sprintf("%.0f segments, %.1f km gained; %.0f do not", g$n, g$km, g$n_fails))
   check("gained: every other gain touches, through rearing, one only the new limits admit", g$n_admitted > 0 && g$n_alone == 0,
         sprintf("%.0f segments (%.1f km) admitted by the new limits, %.0f joined to one, %.0f alone",

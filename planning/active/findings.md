@@ -48,6 +48,12 @@
 - On the standing builds of BULK, MORR, PINE and SETN, connecting rearing moves whole clusters whose gradient did not change, in every group and species but one (steelhead in MORR, 29 segments on one stream). So neither "touches a changed segment" nor "the whole cluster moved" can judge a rearing difference between a parent-gradient build and its control; `proof.R` counts them by kind instead
 - **`bcfishobs.observations` was republished at its source during the build** (after the `tuned` run's check, 05:10 UTC, and before 06:23). Every build here reads version 1797917929634, the one the published `default` read, under `--preflight-note`. Do not reload that table before the review set is published; once `default` is exported from newer records, the two sides are no longer cut alike and the five groups are rebuilt
 
+## Measured on the builds, 2026-12-29 UTC
+
+- **The proof's first run failed one check, and the check was wrong:** six gained segments, short stream lines in wetlands of 2.3 to 6.4 ha, pass no tuned limit. The wetland rule rears such lines whatever their slope and flow (the control build draws 124 of them under the minimum flow, on slopes up to 16 %), and the check named only the lake rule. It now asks fresh which rules take no limits
+- WCT in ELKR, rearing km: `default` 2,049.3, `default_tuned_parent` 1,884.7, the tuned rule 2,514.9 (both `default` and the rule 1,935.6; `default` alone 113.7; the rule alone 579.3). The rule gains 630.2 km over the control and loses none: 74.3 km on rivers above 40 m³/s, 556 km on slopes over 8.49 % and on lines those join, of it 4.8 km above 20 %
+- WCT spawning km: `default` 1,596.0, both tuned bundles 1,348.1. `default` alone draws 269.4, all but 6.3 of it on streams under the minimum flow; the tuned side alone 21.5
+
 ## Issue context
 
 **If we do it:** the habitat review map shows westslope cutthroat's tuned rearing rule beside link's `default`, as it does for the other tuned species. **If we never do:** the one tuned rule with nowhere to look at it stays that way, since none of the four review groups (Morice, Bulkley, Pine, Seton) holds the species and link's tuned bundle does not draw the rule.

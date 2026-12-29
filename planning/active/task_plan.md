@@ -38,7 +38,7 @@ Changed by the review: a precondition on the minimal schema, what the copy step 
 
 - [x] Before anything: the live export's `default` is still run `20261225_090537-5117538f`, and this database's observations, modelled crossings, dams and PSCIS loads are the versions it names. **If `default` has been exported again from other inputs, stop:** the two sides would no longer be cut alike; report it. Also: the discharge table's comment still says built 2026-10-24; `fresh_default_tuned.streams_parent` still holds the four groups, and `fresh_default_minimal_mad` still holds the four groups' builds: the newest run of each group in both schemas is the one the table names (true on 2026-12-28). The `review` step refuses without them. **Do not drop `fresh_default_minimal_mad`, `fresh_default_tuned` or `fresh_default_tuned_parent` before this issue is done;** the first is on #690's list of what may be dropped. Also: at least 100 GB free; no other session building any of these groups
 - [x] If the input check refuses on age alone, or because a source has a newer version, run with `--preflight-note` naming this comparison, never a reload
-- [ ] `run.sh`, from a clean detached worktree at the Phase 1 commit, detached from the session, one step at a time, each launched with a written `--pretest-note` (not a provincial run):
+- [x] `run.sh`, from a clean detached worktree at the Phase 1 commit, detached from the session, one step at a time, each launched with a written `--pretest-note` (not a provincial run):
   - `init`: the four schemas, `fresh_default_tuned_review` new
   - `tuned`: `default_tuned`, closure of ELKR and the 11 groups it reads; the driver adds DUNC, KETL and SLOC (about 75 min)
   - `cuts`: ELKR's segments and access in `fresh_default_tuned` against the published `default` parts, by stream and measures. It stops here on a difference, before the other builds
@@ -49,13 +49,13 @@ Changed by the review: a precondition on the minimal schema, what the copy step 
   - `review`: `default_tuned_review`, the five, exact list, `--keep-working` (about 48 min)
   - `keep`: the five working `streams` tables to `zz700_kept`, which alone hold the discharge used
   - `verify`: `study_area_verify.sql` for each run with `-v schema=`, `-v run_uid=` and `-v expected_n=` (15, 1, 1, 5), and no downstream check overridden in `parent` or `review`
-- [ ] `proof.R`, in about a minute, by stream and measures, never by a segment or run id. It stops on:
+- [x] `proof.R`, in about a minute, by stream and measures, never by a segment or run id. It stops on:
   - the four groups: any difference in `streams`, `streams_access`, any habitat flag, mapping code, barrier or override between `fresh_default_tuned_review` and `fresh_default_tuned_parent`
   - ELKR, the same comparison: anything but WCT rearing and WCT's mapping code differing, or WCT rearing lost
-  - ELKR, a gained segment that does not itself pass the tuned limits (the parent's gradient, the kept discharge) or fall under the lake rule; and, where the old limits passed it too, one that no chain of touching rearing segments (within 1 m) joins to a newly admitted segment. Do not reuse #690's check, a cluster within 10 km: in ELKR every segment that fails the rule lies within 6 km of one it admits, so that check cannot fail
+  - ELKR, a gained segment that does not itself pass the tuned limits (the parent's gradient, the kept discharge) or fall under a rule that takes no limits (lake or wetland); and, where the old limits passed it too, one that no chain of touching rearing segments (within 1 m) joins to a newly admitted segment. Do not reuse #690's check, a cluster within 10 km: in ELKR every segment that fails the rule lies within 6 km of one it admits, so that check cannot fail
   - ELKR, `default_tuned_parent` against `default_tuned`: segments and access equal, each gradient the parent's, no accessible flag differing, and no spawning flag on an unchanged gradient (sockeye and kokanee aside). Rearing that moved is counted by kind: #540's 10 km reach cannot fail here (review round 1)
-- [ ] It writes km per species and group, and for WCT in ELKR: km drawn by `default`, by `default_tuned_parent` and by the tuned rule, and the added km by slope and by river size
-- [ ] Show the proof can fail: a WCT gain moved to a segment that fails the tuned rule, a bull trout flag flipped in ELKR, one flag flipped in PINE, and bull trout spawning flipped on an unchanged gradient (parent) each fail their own check
+- [x] It writes km per species and group, and for WCT in ELKR: km drawn by `default`, by `default_tuned_parent` and by the tuned rule, and the added km by slope and by river size
+- [x] Show the proof can fail: a WCT gain moved to a segment that fails the tuned rule, a bull trout flag flipped in ELKR, one flag flipped in PINE, and bull trout spawning flipped on an unchanged gradient (parent) each fail their own check
 
 ## Phase 3: Export
 
