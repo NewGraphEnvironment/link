@@ -25,7 +25,9 @@
 - Code-check round 3, one finding, inside round 1's fix: the sentence on cutthroat spawning was wrong again. The known-habitat list draws the Elk River's largest stretch on both sides, and its small streams are about 265 km, not 290. The figures are cut from both contracts, not reworded a third time; `wct_spawning.csv` gives them after the build. The "85 km" beside it is cut for the same reason
 - So only an enumeration ends the review: every sentence the branch wrote or changed that states a cause, a quantity or a consequence, each read from what the build draws or the code does
 - Code-check round 4, the enumeration: 46 sentences, 26 copies elsewhere and 39 checks, none wrong and none that a correct build would fail. Its one finding is copies Phase 6 did not name, added there. The review ends on it
-- Next: `run.sh` from a detached worktree at the reviewed commit
+- Build chain started 2026-12-29 05:10 UTC, from a detached worktree at `ca2a9ba1`, all steps in order. The inputs were read again first: the live export is unmoved, and the observations, modelled crossings, dams, PSCIS and flow table are the versions noted in `findings.md`. A first start at 05:05 stopped in its pre-flight, before any group: fresh had been installed without its commit; the library #690's builds used has it
+- `tiles.sh` and `tiles_screens.R` (Phase 5) written while it runs; they and what follows need a review round before the pull request
+- Next: the proofs, once the chain ends. `STAGE=known` waits too: another load on the database has stalled builds before
 
 ### Resume
 
