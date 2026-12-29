@@ -38,6 +38,7 @@
 
 ## To carry into the later phases, 2026-12-29 UTC
 
+- KETL, one of the 15 groups, also reads OKAN's barrier rows, which stand in `fresh_default_tuned`: do not drop them before `tuned` and `verify` finish
 - Phase 5: #694's `proof.R` holds no totals or groups, so it proves the five-group tiles as it is; its `run.sh` writes into #694's folder, so copy it with this folder as `ev`. #690's `review_set_proof.R` cached grade files by path, where a later set would meet the old bytes; this folder's copy caches by sha256
 - Not run yet: `proof.R`'s three `--compare=review` altered copies, `check_export.R`, `review_set_proof.R`. `proof.R --compare=parent` and its `--alter=spawn` ran on BULK and SETN only
 - Phase 4: the knowledge repository's `research/review_grades.md` and its `CLAUDE.md` passage on grading a few groups say four groups, four rules drawn whole, "needs five groups with fish and without, and there are four", and that cutthroat is modelled in none of them. All four change with the new set. Cutthroat rearing stays withheld, so neither its NEWS nor its pull request says the rule is graded
