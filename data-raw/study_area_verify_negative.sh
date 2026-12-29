@@ -18,6 +18,13 @@
 #   5.  fresh_sha NULLed              -> expect FAIL
 #   6.  one group's observations version gone -> expect FAIL (link#451)
 #   6a. one host read another observations version -> expect FAIL (link#451)
+#   6u. one group's dams load time gone         -> expect FAIL
+#   6v.  ... its dams row gone                   -> expect FAIL
+#   6w. one group's assessments load time gone  -> expect FAIL
+#   6z.  ... an older build with neither beside it -> expect PASS
+#   6x. one stream's access row gone            -> expect FAIL
+#   6y. no streams_access table                 -> expect FAIL
+#       (6u to 6y, 6z aside, also look for their own check's message)
 #   6d. one habitat row un-settled    -> expect FAIL (link#349)
 #   6e. newest recompute lifted a settled segment -> expect FAIL (link#349)
 #   6f. an open log row a later finished row supersedes -> expect PASS (link#348 path)
@@ -152,11 +159,18 @@ for t in $("${PSQL[@]}" -c "SELECT table_name FROM information_schema.tables
         ORDER BY a.watershed_group_code LIMIT 1" 2>/dev/null || true)
   if [ -n "$w" ]; then GATE_SP="$sp"; GATE_WSG="$w"; break; fi
 done
+# The access row of every stream copied above, whether or not a gate species was
+# found: the verify asks for one per stream. With a gate species, its column too.
+"${PSQL[@]}" >/dev/null <<SQL
+CREATE TABLE ${SCRATCH}.streams_access AS
+  SELECT id_segment, watershed_group_code${GATE_SP:+, access_${GATE_SP}}
+    FROM ${SRC_SCHEMA}.streams_access
+   WHERE watershed_group_code IN (SELECT watershed_group_code FROM ${SCRATCH}.streams);
+ANALYZE ${SCRATCH}.streams;
+ANALYZE ${SCRATCH}.streams_access;
+SQL
 if [ -n "$GATE_SP" ]; then
   "${PSQL[@]}" >/dev/null <<SQL
-CREATE TABLE ${SCRATCH}.streams_access AS
-  SELECT id_segment, watershed_group_code, access_${GATE_SP}
-    FROM ${SRC_SCHEMA}.streams_access WHERE watershed_group_code = '${GATE_WSG}';
 CREATE TABLE ${SCRATCH}.streams_habitat_${GATE_SP} AS
   SELECT h.id_segment, h.watershed_group_code,
          (h.accessible AND a.access_${GATE_SP} IS DISTINCT FROM 0) AS accessible
@@ -184,6 +198,22 @@ run_verify() {   # $@ = extra psql -v flags; returns the exit code
 show_verify() { sed 's/^/       | /' "$VERIFY_LOG" | tail -12; }
 
 fails=0
+
+# A case that must fail on ONE check: the exit status alone would also accept
+# any other check firing, so the error has to be that check's own.
+expect_own_fail() {   # <case and what was done> <text of the check's message>
+  if run_verify -v expected_n="$N_WSG"; then
+    echo "  ✗ $1 -> PASSED, but should have FAILED."
+    show_verify
+    fails=$((fails + 1))
+  elif grep "ERROR:" "$VERIFY_LOG" | grep -qF -- "$2"; then
+    echo "  ✓ $1 -> FAIL, on its own message (as expected)"
+  else
+    echo "  ✗ $1 -> FAILED, but not on the check it tests ($2)."
+    show_verify
+    fails=$((fails + 1))
+  fi
+}
 
 # --- 1. healthy: must PASS ---------------------------------------------------
 # Runs FIRST and is not optional. If this fails, the two cases below prove
@@ -396,6 +426,85 @@ else
       AND t.table_name = 'bcfishobs.observations'" >/dev/null
 fi
 
+# --- 6u/6v/6w. the dams' and the assessments' load time: must FAIL ----------
+# One group's newest finished build, whose rows hold both now, so each case
+# takes away one thing. An
+# empty field and a missing row are two states the writer leaves, so both are
+# tested, on the dams; the assessments go through the same statement.
+INPUT_RUN=$("${PSQL[@]}" -c "SELECT l.run_id
+            FROM (SELECT DISTINCT ON (watershed_group_code) run_id FROM ${SCRATCH}.log
+                   WHERE date_end IS NOT NULL
+                   ORDER BY watershed_group_code, date_start DESC) l
+            JOIN ${SCRATCH}.log_input i USING (run_id)
+           WHERE i.artifact_loaded_at IS NOT NULL
+             AND i.table_name IN ('cabd.dams', 'whse_fish.pscis_assessment_svw')
+           GROUP BY l.run_id HAVING count(*) = 2 ORDER BY l.run_id LIMIT 1")
+if [ -z "$INPUT_RUN" ]; then
+  echo "  ⊘ 6u-6w. SKIPPED: no finished group of $RUN_UID has a load time for both"
+  echo "       the dams and the assessments, so there is none to remove. Absence"
+  echo "       reported as absence -- this is NOT a pass."
+  fails=$((fails + 1))
+else
+  input_restore() {   # <table>: the group's row as the run wrote it
+    "${PSQL[@]}" >/dev/null -c "DELETE FROM ${SCRATCH}.log_input WHERE run_id = '${INPUT_RUN}' AND table_name = '$1';
+       INSERT INTO ${SCRATCH}.log_input SELECT * FROM ${SRC_SCHEMA}.log_input
+        WHERE run_id = '${INPUT_RUN}' AND table_name = '$1'"
+  }
+  "${PSQL[@]}" -c "UPDATE ${SCRATCH}.log_input SET artifact_loaded_at = NULL
+     WHERE run_id = '${INPUT_RUN}' AND table_name = 'cabd.dams'" >/dev/null
+  expect_own_fail "6u. dams load time gone" "no recorded load time for cabd.dams"
+  "${PSQL[@]}" -c "DELETE FROM ${SCRATCH}.log_input
+     WHERE run_id = '${INPUT_RUN}' AND table_name = 'cabd.dams'" >/dev/null
+  expect_own_fail "6v. dams row gone" "no recorded load time for cabd.dams"
+  input_restore cabd.dams
+  "${PSQL[@]}" -c "UPDATE ${SCRATCH}.log_input SET artifact_loaded_at = NULL
+     WHERE run_id = '${INPUT_RUN}' AND table_name = 'whse_fish.pscis_assessment_svw'" >/dev/null
+  expect_own_fail "6w. assessments load time gone" "no recorded load time for whse_fish.pscis_assessment_svw"
+  input_restore whse_fish.pscis_assessment_svw
+  # The remedy the message gives: a later finished build of the group, with its
+  # load times, beside the first, which has none. The one that started last is
+  # what counts, even where the first ended after it.
+  # (The observations check judges every finished row, so the first keeps its own.)
+  "${PSQL[@]}" >/dev/null <<SQL
+CREATE TABLE ${SCRATCH}.neg6z AS SELECT * FROM ${SCRATCH}.log WHERE run_id = '${INPUT_RUN}';
+UPDATE ${SCRATCH}.neg6z SET run_id = run_id || '-neg6z', date_start = date_start - interval '1 second',
+       date_end = date_end + interval '1 second';
+INSERT INTO ${SCRATCH}.log SELECT * FROM ${SCRATCH}.neg6z;
+DROP TABLE ${SCRATCH}.neg6z;
+CREATE TABLE ${SCRATCH}.neg6z AS SELECT * FROM ${SCRATCH}.log_input WHERE run_id = '${INPUT_RUN}';
+UPDATE ${SCRATCH}.neg6z SET run_id = run_id || '-neg6z',
+       artifact_loaded_at = CASE WHEN table_name = 'bcfishobs.observations' THEN artifact_loaded_at END;
+INSERT INTO ${SCRATCH}.log_input SELECT * FROM ${SCRATCH}.neg6z;
+DROP TABLE ${SCRATCH}.neg6z;
+SQL
+  if run_verify -v expected_n="$N_WSG"; then
+    echo "  ✓ 6z. re-modelled with load times -> PASS (as expected)"
+  else
+    echo "  ✗ 6z. re-modelled with load times -> FAILED, but should have passed."
+    show_verify
+    fails=$((fails + 1))
+  fi
+  "${PSQL[@]}" >/dev/null -c "DELETE FROM ${SCRATCH}.log WHERE run_id LIKE '%-neg6z';
+     DELETE FROM ${SCRATCH}.log_input WHERE run_id LIKE '%-neg6z'"
+fi
+
+# --- 6x/6y. a stream with no access row: must FAIL ---------------------------
+# 6x holds one row aside and puts it back; 6y renames the table away and back.
+"${PSQL[@]}" >/dev/null <<SQL
+CREATE TABLE ${SCRATCH}.access_held AS
+  SELECT * FROM ${SCRATCH}.streams_access ORDER BY watershed_group_code, id_segment LIMIT 1;
+DELETE FROM ${SCRATCH}.streams_access a USING ${SCRATCH}.access_held h
+ WHERE a.id_segment = h.id_segment AND a.watershed_group_code = h.watershed_group_code;
+SQL
+expect_own_fail "6x. one access row gone" "1 stream(s) have no access row"
+"${PSQL[@]}" >/dev/null <<SQL
+INSERT INTO ${SCRATCH}.streams_access SELECT * FROM ${SCRATCH}.access_held;
+DROP TABLE ${SCRATCH}.access_held;
+ALTER TABLE ${SCRATCH}.streams_access RENAME TO streams_access_away;
+SQL
+expect_own_fail "6y. no streams_access" "streams_access does not exist"
+"${PSQL[@]}" >/dev/null -c "ALTER TABLE ${SCRATCH}.streams_access_away RENAME TO streams_access"
+
 # --- 6b. fresh_dirty TRUE: must FAIL -----------------------------------------
 # A different mutation from the NULL cases above, and the one the first draft
 # of link#264 shipped with no arm at all: fresh_sha present but describing a
@@ -457,7 +566,8 @@ else
   "${PSQL[@]}" -c "UPDATE ${SCRATCH}.streams_habitat_${GATE_SP} h SET accessible = TRUE
      WHERE (h.id_segment, h.watershed_group_code) IN (
        SELECT a.id_segment, a.watershed_group_code FROM ${SCRATCH}.streams_access a
-        WHERE a.access_${GATE_SP} = 0 ORDER BY a.id_segment LIMIT 1)" >/dev/null
+        WHERE a.access_${GATE_SP} = 0 AND a.watershed_group_code = '${GATE_WSG}'
+        ORDER BY a.id_segment LIMIT 1)" >/dev/null
   if run_verify -v expected_n="$N_WSG"; then
     echo "  ✗ 6d. ${GATE_SP} row un-settled -> PASSED, but should have FAILED."
     echo "       The habitat-settled assertion is not firing."

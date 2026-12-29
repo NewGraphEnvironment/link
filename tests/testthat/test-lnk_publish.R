@@ -231,54 +231,6 @@ test_that("the pool starts where parallel's own port is taken by a loopback list
 
 # ---- PUBLISH end to end, on the stub (link#488) ------------------------------
 
-publish_script <- function() {
-  p <- normalizePath(testthat::test_path("..", "..", "data-raw", "habitat_publish.R"),
-                     mustWork = FALSE)
-  skip_if_not(file.exists(p), "data-raw/habitat_publish.R absent")
-  p
-}
-
-# A tree of n_parts parts and n_gp per-group parts, all copies of one part
-# file under other keys, with the manifest's entries to match.
-publish_tree <- function(env = parent.frame(), n_parts = 6L, n_gp = 4L) {
-  root <- local_export_tree(env = env)
-  mp <- file.path(root, "manifest.json")
-  m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
-  p0 <- m$parts[[1]]
-  copy_to <- function(key) {
-    dir.create(dirname(file.path(root, key)), recursive = TRUE, showWarnings = FALSE)
-    file.copy(file.path(root, p0$key), file.path(root, key))
-  }
-  sp <- c("CH", "CO", "SK", "ST", "RB", "WCT", "GR", "KO")
-  for (i in seq_len(n_parts - 1L)) {
-    p <- p0
-    p$species <- sp[i]
-    p$key <- sprintf("segment/config=cfgx/species=%s/part-100.parquet", sp[i])
-    copy_to(p$key)
-    m$parts[[length(m$parts) + 1L]] <- p
-  }
-  m$group_parts <- lapply(seq_len(n_gp), function(i) {
-    k <- sprintf("barriers/config=cfgx/watershed_group_code=G%d/part.parquet", i)
-    copy_to(k)
-    list(key = k, config = "cfgx", watershed_group_code = sprintf("G%d", i),
-         bytes = p0$bytes, md5 = p0$md5)
-  })
-  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
-                       null = "null", na = "null")
-  root
-}
-
-run_publish <- function(root, jobs = "2") {
-  script <- publish_script()
-  out <- withr::with_envvar(
-    c(LNK_PUBLISH = "1", LNK_PUBLISH_ALLOW = "a test tree", LNK_PUBLISH_JOBS = jobs),
-    withr::with_dir(dirname(dirname(script)), suppressWarnings(system2(
-      file.path(R.home("bin"), "Rscript"),
-      c(script, paste0("--root=", root), "--target=s3://stub-bkt/habitat/fwa/v1"),
-      stdout = TRUE, stderr = TRUE))))
-  list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L)
-}
-
 test_that("PUBLISH puts every part on the pool and the manifest only after them all", {
   publish_script()
   d <- stub_aws(sleep = "0.3")
@@ -293,8 +245,13 @@ test_that("PUBLISH puts every part on the pool and the manifest only after them 
   expect_identical(nrow(rest), 10L)
   expect_gt(man$start, max(rest$end))
   expect_identical(max(rest$inflight), 2L)
-  # no head-object per key: one for the live manifest, none for parts
-  expect_identical(sum(lg$op == "head-object"), 1L)
+  # no head-object per key: two for the live manifest (the one judged, and the
+  # one read again before the first put), none for parts
+  expect_identical(sum(lg$op == "head-object"), 2L)
+  expect_lt(max(lg$start[lg$op == "head-object"]), min(puts$start))
+  # with no manifest there, it goes up only if there is still none
+  expect_identical(man$if_none_match, "*")
+  expect_match(r$out, "no manifest.json is published at s3://stub-bkt/habitat/fwa/v1")
   # the manifest names each part's version as the stub answered its put
   versions <- jsonlite::fromJSON(file.path(d, "versions.json"))
   pub <- jsonlite::fromJSON(file.path(d, "store", "habitat/fwa/v1/manifest.json"),
@@ -374,24 +331,6 @@ test_that("tiles from a dirty tree, or from other parts, are refused", {
   expect_match(.lnk_publish_refusals(m, tempdir()),
                "under another tiles contract")
 })
-
-# publish_tree() plus a stand-in tiles file for cfgx, built from its parts
-publish_tree_tiles <- function(env = parent.frame()) {
-  root <- publish_tree(env = env)
-  mp <- file.path(root, "manifest.json")
-  m <- jsonlite::fromJSON(mp, simplifyVector = FALSE)
-  key <- "tiles/v2/config=cfgx.pmtiles"
-  dir.create(file.path(root, "tiles", "v2"), recursive = TRUE)
-  writeLines("pmtiles stand-in", file.path(root, key))
-  m$tiles <- list(list(
-    config = "cfgx", key = key, bytes = file.size(file.path(root, key)),
-    md5 = unname(tools::md5sum(file.path(root, key))),
-    sources = lapply(m$parts, function(p) list(key = p$key, md5 = p$md5)),
-    build = list(link_dirty = FALSE)))
-  jsonlite::write_json(m, mp, auto_unbox = TRUE, pretty = TRUE, digits = NA,
-                       null = "null", na = "null")
-  root
-}
 
 test_that("PUBLISH puts tiles before the manifest and keeps them from the stale delete", {
   publish_script()
@@ -679,7 +618,9 @@ test_that("PUBLISH puts the roll-up table, names its version, and refuses to dro
   r <- run_publish(root)
   expect_equal(r$status, 0L, info = r$out)
   expect_false(file.exists(file.path(d, "store", key)))
-  expect_no_match(r$out, "roll-up")
+  # named as what is replaced, and in no summary line
+  expect_match(r$out, "replaces: the roll-up table")
+  expect_no_match(gsub("[^\n]*replaces:[^\n]*", "", r$out), "roll-up")
 })
 
 test_that("PUBLISH will not drop a later contract version's roll-up table, even past REPLACE", {
