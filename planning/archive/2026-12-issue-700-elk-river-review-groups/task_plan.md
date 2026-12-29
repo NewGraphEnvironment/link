@@ -75,7 +75,7 @@ On a branch there with its own pull request; the merge stays with the owner. Cha
 - [x] `STAGE=known` with no `SCHEMA` set, then 0326 with `LINK_REPO` naming a checkout that holds the build's commit, then `STAGE=published` and `STAGE=export` (after Phase 3's upload). The new schema holds one run, so no views are needed; if a group had to be modelled again, make them as `rearing_limits_690/grade_views.sql` does
 - [x] Against the last set: all 902,391 rows of the four groups the same; ELKR adds rows for bull trout rearing and spawning, grayling rearing (all `not_accessible`) and WCT rearing (all `withheld`); the other twelve keys' words the same but for groups, config and run, WCT rearing's aside
 - [x] `PUBLISH=TRUE`, then `STAGE=readback`
-- [ ] `research/review_grades.md` and the logs in the pull request
+- [x] `research/review_grades.md` and the logs in the pull request
 
 ## Phase 5: The review set and its tiles
 
@@ -97,16 +97,16 @@ On a branch there with its own pull request; the merge stays with the owner. Cha
 ## Owed at the end (reported, done after merge)
 
 - [ ] Tell the knowledge repository's review-map umbrella the new config, run, groups and WCT's row, and that steps 1 to 4 are done
-- [ ] Tell the review map's own repository: `keys.json` names another tuned config, WCT has columns now, and two limits are new
+- [ ] Tell the review map's own repository: `keys.json` names another tuned config, WCT has columns now, and three limits are new
 - [ ] The pre-run gate before the next provincial run (`inst/extdata/` changed)
 - [ ] Drop `zz700_kept`, the build worktree and the export copy, on the owner's word
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 - The bundle moves WCT rearing and nothing else: `proof.R`, with the four published groups as the control and three altered copies it fails on.
 - Both sides are cut alike: the `cuts` step, and `lnk_review_build()`, which refuses otherwise.
