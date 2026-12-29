@@ -1,5 +1,11 @@
 # link (unreleased)
 
+- **`snapshot_bcfp.sh` reloads after an interrupted load instead of skipping.** It skips only where the ledger names the upstream build and every table it would load is recorded and there.
+  - Where the database is down, or no settings name one, it writes a warning, loads nothing and exits 111. A load whose ledger row could not be written exits 110, and `cypher_prep.sh`, the driver's `--refresh-primitives` and `state_clean.sh` go on past that status alone.
+  - `--with-bcfp-views` holds each comparison view to the row count in its own file, warns where one is short, and marks one that is whole. A host whose views were loaded by an earlier version loads them once more.
+  - `scripts/update_hosts.sh` judges a tarball install by the marker the host prints at its end, as it does the other route.
+  - `data-raw/study_area_run.sh` stops before the prep where `cypher_up.sh` failed and made no machine. One whose first boot reported an error still gets its prep.
+
 - **`state_clean.sh` needs a scope; `lnk_pipeline_run()` refuses a schema that holds results as its working schema.**
   - `data-raw/state_clean.sh` with no scope lists what a full clean would drop, and stops. A full clean is `--all`. Another host is reached only when `--hosts=` or `--cy-workspaces=` names it, and each one named is asked for a live run before anything is dropped anywhere. `--schemas=` takes lower-case names, kills nothing, and reloads the snapshot where it dropped `fresh`. `--skip-m1` and `--skip-cy` are accepted and do nothing.
   - `lnk_pipeline_run()` stops where `schema` is `fresh`, any `fresh_*`, the config's own schema, or one that holds a run-log table.

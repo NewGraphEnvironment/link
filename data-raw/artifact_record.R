@@ -1,12 +1,17 @@
 #!/usr/bin/env Rscript
 # artifact_record.R — snapshot_bcfp.sh's writer for provenance.source_artifact
-# (link#265). Two modes:
+# (link#265). Its modes:
 #
 #   Rscript data-raw/artifact_record.R --clear
 #       Before any load: delete this host's `loader` rows for the snapshot
 #       primitives. A snapshot that dies half way then leaves those tables
 #       UNSTAMPED, which the vintage gate fails on, instead of leaving a row
 #       that names a version the database no longer holds.
+#
+#   Rscript data-raw/artifact_record.R --check
+#       Before a load is skipped: one line on stdout for each snapshot primitive
+#       this host has no `loader` row for, or whose table is gone, and exit 3; no
+#       output and exit 0 when every one is recorded and there. Writes nothing.
 #
 #   Rscript data-raw/artifact_record.R --probe
 #       After the loads: HEAD the FWA primitives' artifacts and record what is
@@ -41,7 +46,7 @@
 args <- commandArgs(trailingOnly = TRUE)
 fwa_mode <- identical(args[1], "--fwa-trace")
 if (!(length(args) == 1L || (fwa_mode && length(args) %in% c(4L, 5L)))) {
-  stop("usage: artifact_record.R --clear | --probe | <manifest.tsv> | ",
+  stop("usage: artifact_record.R --clear | --check | --probe | <manifest.tsv> | ",
        "--fwa-trace <trace> <start> <end> [<fwapg commit>]", call. = FALSE)
 }
 
@@ -54,9 +59,12 @@ if (from_source) {
 } else {
   suppressPackageStartupMessages(library(link))
 }
-cat(sprintf("artifact_record: link %s (%s)\n",
-            utils::packageVersion("link"),
-            if (from_source) "source tree" else "installed"))
+# --check's stdout is its answer
+if (!identical(args[1], "--check")) {
+  cat(sprintf("artifact_record: link %s (%s)\n",
+              utils::packageVersion("link"),
+              if (from_source) "source tree" else "installed"))
+}
 
 url <- Sys.getenv("DATABASE_URL", "")
 m <- regmatches(url, regexec(
@@ -91,6 +99,21 @@ if (identical(args[1], "--clear")) {
               n, link:::.lnk_host()))
   DBI::dbDisconnect(conn)
   quit(status = 0L)
+}
+
+if (identical(args[1], "--check")) {
+  a <- lnk_artifact_read(conn)
+  DBI::dbDisconnect(conn)
+  a <- a[a$table_name %in% snapshot_tables, , drop = FALSE]
+  whole <- a$table_name[a$status == "recorded" & a$recorded_by %in% "loader"]
+  for (t in setdiff(snapshot_tables, whole)) {
+    cat(sprintf("%s: %s\n", t, if (any(a$status[a$table_name == t] == "table_absent")) {
+      "recorded, but the table is gone"
+    } else {
+      "no record of a whole load"
+    }))
+  }
+  quit(status = if (all(snapshot_tables %in% whole)) 0L else 3L)
 }
 
 if (identical(args[1], "--probe")) {

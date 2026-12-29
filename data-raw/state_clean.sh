@@ -266,12 +266,16 @@ JOB_PIDS=(); JOB_LABELS=(); JOB_LOGS=()
 job_log() { printf '%s/%s_%02d_%s.log' "$LOG_DIR" "$1" "${#JOB_PIDS[@]}" "${2//[^A-Za-z0-9]/_}"; }
 job_add() { JOB_PIDS+=("$1"); JOB_LABELS+=("$2"); JOB_LOGS+=("$3"); }
 # jobs_wait <what> <done word>: wait for each, name each, and return 1 when any
-# failed.
+# failed. 110 is the loader's alone (snapshot_bcfp.sh, "Exit status"): loaded
+# whole, its ledger row not written.
 jobs_wait() {
-  local i fail=0
+  local i rc fail=0
   for i in "${!JOB_PIDS[@]}"; do
-    if wait "${JOB_PIDS[$i]}"; then
+    rc=0; wait "${JOB_PIDS[$i]}" || rc=$?
+    if [ "$rc" = "0" ]; then
       echo "  ✓ ${JOB_LABELS[$i]}: $2"
+    elif [ "$1" = "reload" ] && [ "$rc" = "110" ]; then
+      echo "  ✓ ${JOB_LABELS[$i]}: $2 (WARN: its ledger row could not be written)"
     else
       echo "  ✗ ${JOB_LABELS[$i]}: $1 FAILED — see ${JOB_LOGS[$i]}" >&2
       fail=1

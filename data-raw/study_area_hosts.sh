@@ -487,6 +487,54 @@ hosts_preflight_droplets() {
   return $rc
 }
 
+# .cypher_id <ws>: the id of the machine in a workspace's state, or nothing.
+.cypher_id() {
+  local id
+  id=$(cd "$CYPHER_TF" && TF_WORKSPACE="$1" tofu output -raw droplet_id 2>/dev/null) || id=""
+  # with no output, tofu prints a warning there and exits 0
+  [[ "$id" =~ ^[0-9]+$ ]] && echo "$id"
+  return 0
+}
+
+# cyphers_up: spin every workspace in CY_WS_ARR side by side, and return 1 when
+# one was not made. cypher_up.sh's own failure does not say so: it also fails when
+# the first boot of a machine that is there reports an error, and such a machine
+# still gets its prep, whose checks judge the machine itself. What says so is that
+# it failed AND the workspace's state holds no id it did not hold before. An id it
+# held before is a machine this run did not make, so that workspace is held: the
+# trap lists it and does not destroy it.
+cyphers_up() {
+  local ws id rc=0 up
+  local -A was=()
+  for ws in "${CY_WS_ARR[@]}"; do
+    was[$ws]=$(.cypher_id "$ws")
+    rm -f "$LOG_DIR/${TS}_up_$ws.rc"
+  done
+  ( cd "$CYPHER_DIR" || exit 1
+    for ws in "${CY_WS_ARR[@]}"; do
+      ( up=0
+        ./cypher_up.sh --workspace "$ws" > "$LOG_DIR/${TS}_up_$ws.log" 2>&1 || up=$?
+        echo "$up" > "$LOG_DIR/${TS}_up_$ws.rc" ) &
+    done
+    wait ) || true
+  for ws in "${CY_WS_ARR[@]}"; do
+    up=$(cat "$LOG_DIR/${TS}_up_$ws.rc" 2>/dev/null) || up="no status"
+    [ "$up" != "0" ] || continue
+    id=$(.cypher_id "$ws")
+    if [ -n "$id" ] && [ "$id" != "${was[$ws]}" ]; then
+      echo "  WARN: cypher_up.sh exited $up for $ws, but it made the machine; prep will judge it (see $LOG_DIR/${TS}_up_$ws.log)"
+      continue
+    fi
+    echo "  ✗ cypher_up.sh exited $up for $ws and made no machine (see $LOG_DIR/${TS}_up_$ws.log)"
+    if [ -n "$id" ]; then
+      HOST_HOLD[$ws]=1
+      HOST_WHY[$ws]="its spin failed, and the machine in its state was there before this run"
+    fi
+    rc=1
+  done
+  return "$rc"
+}
+
 # Why a host is kept, for the TSV and the banner; empty when the only reason
 # is --keep-cyphers. A cause is never hidden behind the flag.
 .hosts_keep_cause() {

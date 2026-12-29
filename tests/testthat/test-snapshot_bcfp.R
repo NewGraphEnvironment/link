@@ -1,0 +1,231 @@
+# data-raw/snapshot_bcfp.sh: when it skips, when it loads, and what it exits
+# with. The script drops and reloads real tables, so it runs only from a copy in
+# a temporary tree where every command it reaches is a stub, and the copy's own
+# PATH line, which puts the installed tools first, is made to put the stubs
+# first; the run does not start unless each one resolves to its stub. The
+# address it is given answers nothing either. data-raw/ is .Rbuildignore'd:
+# absent under R CMD check, these skip.
+#
+# LNK_TEST_SNAPSHOT_DIR points the tests at an altered copy of data-raw/
+# (proving they fail).
+
+snap_dir <- function() {
+  d <- Sys.getenv("LNK_TEST_SNAPSHOT_DIR", testthat::test_path("..", "..", "data-raw"))
+  testthat::skip_if_not(file.exists(file.path(d, "snapshot_bcfp.sh")),
+                        "data-raw/snapshot_bcfp.sh absent")
+  normalizePath(d)
+}
+
+snap_stub <- function(bin, name, ...) {
+  writeLines(c("#!/bin/bash", ...), file.path(bin, name))
+  Sys.chmod(file.path(bin, name), "755")
+}
+
+# ledger: is this host's row the upstream build. check: what artifact_record.R
+# --check prints ("" = all there). views, pscis: is each whole. db: what the
+# connection test does ("up", or the words psql fails with). fail: the table whose
+# ogr2ogr load fails. features: the count in a view's file (the stub loads 7 rows).
+# stamp_rc: the ledger write's status. settings: lines of the
+# per-host settings file, NULL for none.
+snap_run <- function(args = character(), ledger = TRUE, check = "", views = TRUE, pscis = TRUE,
+                     db = "up", fail = "", stamp_rc = 0L, features = "7", settings = NULL,
+                     env = c(PGUSER = "u", PGPASSWORD = "p", PGHOST = "127.0.0.1",
+                             PGPORT = "1", PGDATABASE = "d")) {
+  src <- snap_dir()
+  d <- normalizePath(withr::local_tempdir())
+  bin <- file.path(d, "bin")
+  for (x in c("bin", "repo/data-raw", "home/.config", "tmp")) {
+    dir.create(file.path(d, x), recursive = TRUE)
+  }
+  rec <- shQuote(file.path(d, "calls"))
+  sh <- readLines(file.path(src, "snapshot_bcfp.sh"))
+  at <- grep("^export PATH=", sh)
+  stopifnot(length(at) == 1L)
+  sh[at] <- sprintf("export PATH=%s:/usr/bin:/bin", shQuote(bin))
+  writeLines(sh, file.path(d, "repo", "data-raw", "snapshot_bcfp.sh"))
+  file.copy(file.path(src, "snapshot_bcfp_lib.sh"), file.path(d, "repo", "data-raw"))
+  if (!is.null(settings)) {
+    writeLines(settings, file.path(d, "home", ".config", "snapshot-bcfp.env"))
+  }
+  yes <- function(x) if (x) "true" else "false"
+  snap_stub(bin, "psql", sprintf('echo "psql $*" >> %s', rec),
+            'case "$*" in',
+            '  *"SELECT 1") ',
+            if (db == "up") "echo 1 ;;" else sprintf("echo %s >&2; exit 2 ;;", shQuote(db)),
+            '  *"to_regclass("*"IS NOT NULL"*)',
+            # a table that was not here is, once loaded
+            sprintf('    case "$*" in *pscis_design*) %s || grep -q "^load .*design" %s && echo t || echo f ;; *) echo t ;; esac ;;',
+                    yes(pscis), rec),
+            '  *obj_description*)',
+            sprintf('    case "$*" in *streams_vw*) %s && echo "snapshot_bcfp.sh: loaded whole" ;; *) echo "snapshot_bcfp.sh: loaded whole" ;; esac; true ;;',
+                    yes(views)),
+            '  *"count(*)"*) echo 7 ;;',
+            '  *"attnum IN (1, 2)"*) echo ogc_fid,geom ;;',
+            '  *" -c "*) ;;',
+            "  *) cat > /dev/null ;;",
+            "esac")
+  snap_stub(bin, "Rscript", sprintf('echo "Rscript $(echo "$*" | tr "\\n" " " | cut -c1-60)" >> %s', rec),
+            'case "$*" in',
+            sprintf('  *--check) printf %%s %s; exit %d ;;', shQuote(check), if (nzchar(check)) 3L else 0L),
+            sprintf("  *lnk_baseline_current*) printf %s ;;", if (ledger) "TRUE" else "FALSE"),
+            sprintf('  *lnk_baseline_append*) echo stamp >> %s; exit %d ;;', rec, stamp_rc),
+            "esac")
+  snap_stub(bin, "ogr2ogr",
+            'case "$*" in *--formats*) echo "  Parquet -vector-"; exit 0 ;; esac',
+            'while [ $# -gt 0 ]; do [ "$1" = -nln ] && t="$2"; shift; done',
+            sprintf('echo "load $t" >> %s', rec),
+            sprintf('[ "$t" != %s ]', shQuote(fail)))
+  snap_stub(bin, "ogrinfo", sprintf("echo 'Feature Count: %s'", features))
+  snap_stub(bin, "bcdata", sprintf('echo "load $2" >> %s', rec))
+  snap_stub(bin, "curl", 'case "$*" in *-sI*) printf "HTTP/1.1 200 OK\\nx-amz-version-id: 1\\n" ;; esac')
+  for (n in c("unzip", "aws", "uv", "sleep")) snap_stub(bin, n, "exit 0")
+  tools <- c("psql", "Rscript", "ogr2ogr", "ogrinfo", "bcdata", "curl", "unzip", "aws", "uv", "sleep")
+  bash <- "/bin/bash"
+  if (!file.exists(bash)) bash <- Sys.which("bash")
+  found <- system2(bash, c("-c", shQuote(paste0(sh[at], "; type -P ", paste(tools, collapse = " ")))),
+                   stdout = TRUE)
+  stopifnot(identical(normalizePath(found), file.path(bin, tools)))
+  clear <- c(DATABASE_URL = NA, PGUSER = NA, PGPASSWORD = NA, PGHOST = NA, PGPORT = NA,
+             PGDATABASE = NA, PGSERVICE = NA, SNAPSHOT_BCFP_NO_PARQUET = NA,
+             SNAPSHOT_BCFP_CONN = NA, HOME = file.path(d, "home"), TMPDIR = file.path(d, "tmp"))
+  clear[names(env)] <- env
+  out <- withr::with_envvar(clear, suppressWarnings(system2(
+    bash, c(shQuote(file.path(d, "repo", "data-raw", "snapshot_bcfp.sh")), args),
+    stdout = TRUE, stderr = TRUE, stdin = "/dev/null")))
+  calls <- if (file.exists(file.path(d, "calls"))) readLines(file.path(d, "calls")) else character()
+  list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L, calls = calls,
+       loads = sub("^load ", "", grep("^load ", calls, value = TRUE)))
+}
+snap_primitives <- c("whse_fish.pscis_assessment_svw", "whse_fish.pscis_design_proposal_svw",
+                     "whse_fish.pscis_habitat_confirmation_svw", "whse_fish.pscis_remediation_svw",
+                     "cabd.dams_load", "fresh.modelled_stream_crossings", "bcfishobs.observations")
+snap_views <- c("fresh.crossings_vw_bcfp", "fresh.streams_vw_bcfp")
+
+test_that("it skips only where the ledger's build and every table are here", {
+  r <- snap_run()
+  expect_identical(r$status, 0L)
+  expect_match(r$out, "its tables are here; skipping")
+  expect_length(r$loads, 0L)
+  # nothing is dropped, cleared or stamped on the way to that answer
+  expect_false(any(grepl("DROP|CREATE|--clear|stamp", r$calls)))
+
+  # an interrupted load cleared the records at its start; a dropped table
+  # outlives its record: the check says each, and either loads
+  for (why in c("cabd.dams: no record of a whole load",
+                "fresh.modelled_stream_crossings: recorded, but the table is gone")) {
+    r <- snap_run(check = why)
+    expect_identical(r$status, 0L, info = r$out)
+    expect_match(r$out, paste0("its tables do not; loading:\n  ", why), fixed = TRUE)
+    expect_identical(r$loads, snap_primitives)
+    expect_true("stamp" %in% r$calls)
+  }
+  # one of the tables no record covers
+  r <- snap_run(pscis = FALSE)
+  expect_match(r$out, "whse_fish.pscis_design_proposal_svw: not loaded", fixed = TRUE)
+  expect_identical(r$loads, snap_primitives)
+  # another build upstream
+  r <- snap_run(ledger = FALSE)
+  expect_identical(r$loads, snap_primitives)
+})
+
+test_that("a comparison view that never finished is loaded again, when the views are asked for", {
+  r <- snap_run("--with-bcfp-views")
+  expect_match(r$out, "skipping")
+  r <- snap_run("--with-bcfp-views", views = FALSE)
+  expect_match(r$out, "fresh.streams_vw_bcfp: not loaded whole", fixed = TRUE)
+  expect_identical(r$loads, c(snap_primitives, snap_views))
+  # each is marked whole after its own load, never before
+  marks <- grep("COMMENT ON TABLE", r$calls)
+  expect_length(marks, 2L)
+  expect_true(all(marks > match(paste("load", snap_views), r$calls)))
+  r <- snap_run(views = FALSE)
+  expect_match(r$out, "skipping")
+  # an ogr2ogr that exits 0 on a download that broke off: short of its file's own
+  # count, or a count that cannot be read, and neither is marked
+  for (n in c("8", "?")) {
+    r <- snap_run(c("--with-bcfp-views", "--force"), features = n)
+    expect_identical(r$status, 0L)
+    expect_match(r$out, "WARNING: fresh.streams_vw_bcfp is not whole: 7 rows")
+    expect_false(any(grepl("COMMENT ON TABLE", r$calls)))
+  }
+  # one that dies part way is not marked, and the run fails
+  r <- snap_run(c("--with-bcfp-views", "--force"), fail = "fresh.streams_vw_bcfp")
+  expect_gt(r$status, 0L)
+  expect_false(r$status %in% c(110L, 111L))
+  expect_match(grep("COMMENT ON TABLE", r$calls, value = TRUE), "crossings_vw_bcfp")
+})
+
+test_that("--force loads whatever is here", {
+  r <- snap_run("--force")
+  expect_identical(r$status, 0L)
+  expect_match(r$out, "--force given")
+  expect_identical(r$loads, snap_primitives)
+  expect_true(any(grepl("--clear", r$calls)))
+})
+
+test_that("a stamp that fails has a status of its own, and a load that fails another", {
+  r <- snap_run("--force", stamp_rc = 1L)
+  expect_identical(r$status, 110L)
+  expect_match(r$out, "WARNING: the tables are loaded, but the baseline stamp failed")
+  expect_identical(r$loads, snap_primitives)
+  r <- snap_run("--force", fail = "fresh.modelled_stream_crossings")
+  expect_gt(r$status, 0L)
+  expect_false(r$status %in% c(110L, 111L))
+})
+
+test_that("a database that is down is a warning, and nothing is loaded", {
+  down <- c("connection to server failed: Connection refused",
+            "connection to server failed: FATAL:  the database system is starting up",
+            "timeout expired")
+  for (args in list(character(), "--force")) {
+    for (x in down) {
+      r <- snap_run(args, db = x)
+      expect_identical(r$status, 111L, info = x)
+      expect_match(r$out, "^WARNING: nothing loaded: the database could not be reached: ")
+      expect_length(r$calls, 1L)
+    }
+  }
+  # a server that answers and refuses is a fault, not a stopped database
+  r <- snap_run(db = 'connection failed: FATAL:  password authentication failed for user "u"')
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "FATAL: the database refused the connection")
+  expect_length(r$calls, 1L)
+})
+
+test_that("with no settings it warns and loads nothing; settings that name no database are a fault", {
+  r <- snap_run(env = character())
+  expect_identical(r$status, 111L)
+  expect_match(r$out, "WARNING: nothing loaded: .*snapshot-bcfp.env is missing")
+  expect_length(r$calls, 0L)
+  r <- snap_run(env = character(), settings = "PGUSER=u")
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "FATAL: .*snapshot-bcfp.env gives neither")
+  expect_length(r$calls, 0L)
+  # the settings file alone is what a scheduled run has
+  r <- snap_run(env = character(), settings = c("PGUSER=u", "PGPASSWORD=p", "PGDATABASE=d"))
+  expect_identical(r$status, 0L)
+  expect_match(r$out, "skipping")
+})
+
+test_that("artifact_record.R --check names what is not loaded, and writes nothing (live)", {
+  conn <- skip_if_no_db()
+  info <- DBI::dbGetInfo(conn)
+  skip_if(!info$host %in% c("localhost", "127.0.0.1"), "not the local docker fwapg")
+  script <- file.path(snap_dir(), "artifact_record.R")
+  check <- function(host) {
+    out <- withr::with_dir(testthat::test_path("..", ".."), suppressWarnings(system2(
+      file.path(R.home("bin"), "Rscript"), c(shQuote(script), "--check"), stdout = TRUE,
+      stderr = FALSE,
+      env = c("DATABASE_URL=postgresql://postgres:postgres@localhost:5432/fwapg",
+              paste0("LNK_HOST_ALIAS=", host)))))
+    list(out = as.character(out), status = attr(out, "status") %||% 0L)
+  }
+  n <- function() DBI::dbGetQuery(conn, "SELECT count(*)::int n FROM provenance.source_artifact")$n
+  skip_if_not(isTRUE(DBI::dbGetQuery(conn, "SELECT to_regclass('provenance.source_artifact') IS NOT NULL t")$t),
+              "no provenance table")
+  before <- n()
+  r <- check("zz_no_such_host")
+  expect_identical(r$status, 3L)
+  expect_setequal(r$out, paste0(link:::.lnk_vintage_primitives(), ": no record of a whole load"))
+  expect_identical(n(), before)
+})

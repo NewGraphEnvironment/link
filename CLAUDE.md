@@ -21,7 +21,11 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **`state_clean.sh` drops only what a scope names** (`--all`, `--schemas=`, `--tables=`), on this machine and on the hosts `--hosts=` and `--cy-workspaces=` name; with no scope it lists what `--all` would drop and stops. `lnk_pipeline_run()` refuses a working schema that holds results. `schema_consolidate()` stages a source's rows and swaps them in as one transaction. `recompute_parity.sh` puts the rows back however it ends. The run's dump goes to a private folder, one kept per schema. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §8d.
 
+**A load, an install and a spin are judged by what they left.** `snapshot_bcfp.sh` skips only where its tables are recorded and there; it exits 110 when loaded but not stamped, 111 when nothing was loaded because the database is down or no settings name one. `update_hosts.sh` reads a completion marker on both routes. The driver stops before the prep where a spin made no machine.
+
 **Facts not worth re-deriving:**
+- **An `ogr2ogr` load commits rows as it goes,** so a table that is there with rows is no proof of a whole load; the comparison views carry a comment written after it.
+- **A loader's own exit status must avoid its tools':** under `set -e` a script ends with whatever `psql` (3), `curl` (up to about 100) or Python (120) returned.
 - **Ending an R client does not end the statement it started,** so a script that must undo a pass ends its database sessions too, by the `PGAPPNAME` it gave them.
 - **A test of `schema_consolidate()` needs no second database:** a stub `ssh` that reads the destination's schema name as the source's runs the script's own SQL between two schemas.
 

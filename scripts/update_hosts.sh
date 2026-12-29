@@ -234,8 +234,9 @@ install_remote() {
     rm -f \"\$TMP_INSTALL\"
     rm -rf '${pkg}-${sha}' '${pkg}-${sha}.tar.gz'${pin}
     Rscript -e 'cat(\"${pkg}=\", as.character(packageVersion(\"${pkg}\")), \"\\n\", sep=\"\")'
+    echo __UH_OK__
   "
-  on_host "$host" "$cmd"
+  on_host_checked "$host" "$cmd" "install of $pkg"
 }
 
 # Resolve each package's sha ONCE, before any host is touched. Resolving

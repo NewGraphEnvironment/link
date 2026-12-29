@@ -374,3 +374,17 @@ test_that("--schemas= reloads the snapshot where it dropped fresh, and only then
   expect_match(r$out, "fresh was not dropped, so no reload is needed", fixed = TRUE)
   expect_no_match(r$out, "untouched")
 })
+
+test_that("a reload that only failed to stamp the ledger is a reload, with a warning", {
+  r <- sc_run("--all --hosts=hosta", snap_local_rc = 110L, snap_remote_rc = 110L)
+  expect_identical(r$status, 0L)
+  expect_match(r$out, "local: reloaded (WARN: its ledger row", fixed = TRUE)
+  expect_match(r$out, "hosta: reloaded (WARN: its ledger row", fixed = TRUE)
+  # nothing loaded is a failure here, and a drop has no such status
+  r <- sc_run("--schemas=fresh", snap_local_rc = 111L)
+  expect_gt(r$status, 0L)
+  expect_match(r$out, "local: reload FAILED", fixed = TRUE)
+  r <- sc_run("--tables=fresh.t", psql_rc = 110L)
+  expect_gt(r$status, 0L)
+  expect_match(r$out, "local: drop FAILED", fixed = TRUE)
+})

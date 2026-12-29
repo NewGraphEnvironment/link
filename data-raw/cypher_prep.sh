@@ -263,8 +263,13 @@ export PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABA
 # (study_area_run.sh's cypher prep). Bug class documented in CLAUDE.md
 # "Shell Scripts → pipefail with ssh+tee"; sibling fix in an internal issue.
 TMP_SNAP_LOG=$(mktemp)
-if ! bash snapshot_bcfp.sh > "$TMP_SNAP_LOG" 2>&1; then
-  echo "FATAL: snapshot_bcfp.sh failed; full log:" >&2
+SNAP_RC=0
+bash snapshot_bcfp.sh > "$TMP_SNAP_LOG" 2>&1 || SNAP_RC=$?
+# 110: loaded whole, its ledger row not written (snapshot_bcfp.sh, "Exit status").
+if [ "$SNAP_RC" = "110" ]; then
+  echo "WARN: the snapshot loaded, but its ledger row could not be written"
+elif [ "$SNAP_RC" != "0" ]; then
+  echo "FATAL: snapshot_bcfp.sh failed (exit $SNAP_RC); full log:" >&2
   cat "$TMP_SNAP_LOG" >&2
   rm -f "$TMP_SNAP_LOG"
   exit 1
