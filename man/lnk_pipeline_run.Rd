@@ -33,7 +33,10 @@ localhost fwapg).}
 
 \item{schema}{Working schema name. Default
 \code{paste0("working_", tolower(aoi))}. Per-WSG staging tables live
-here; dropped on exit when \code{cleanup_working = TRUE}.}
+here; dropped on exit when \code{cleanup_working = TRUE}. A schema that holds
+results is refused before anything is written, because this one is dropped
+and made again: \code{fresh}, any \verb{fresh_*}, the config's own
+\code{cfg$pipeline$schema}, and any schema holding a run-log table.}
 
 \item{dams}{Logical. When \code{TRUE} (default), pass \code{conn} as
 \code{conn_tunnel} to \code{\link[=lnk_pipeline_prepare]{lnk_pipeline_prepare()}} so the CABD dams step
