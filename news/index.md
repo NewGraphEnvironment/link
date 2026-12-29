@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.123.0
 
 - **`state_clean.sh` needs a scope;
   [`lnk_pipeline_run()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_run.md)
