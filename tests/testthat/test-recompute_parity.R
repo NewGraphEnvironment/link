@@ -1,0 +1,128 @@
+# data-raw/recompute_parity.sh: the rows it measures over are put back whichever
+# way it ends. The script runs from a copy in a temporary tree with `psql` and
+# `Rscript` as stubs on PATH, so nothing reaches a database. The stub psql
+# records the SQL it is given; the stub Rscript stands in for a pass's jobs.
+# data-raw/ is .Rbuildignore'd: absent under R CMD check, these skip.
+#
+# LNK_TEST_PARITY points the tests at a mutant copy (proving they fail).
+
+parity_world <- function(env = parent.frame()) {
+  dr <- testthat::test_path("..", "..", "data-raw")
+  src <- Sys.getenv("LNK_TEST_PARITY", file.path(dr, "recompute_parity.sh"))
+  testthat::skip_if_not(file.exists(src), "data-raw/recompute_parity.sh absent")
+  testthat::skip_if_not(nzchar(hosts_bash()), "no bash >= 5.1 found")
+  d <- normalizePath(withr::local_tempdir(.local_envir = env))
+  for (x in c("bin", "repo/data-raw")) dir.create(file.path(d, x), recursive = TRUE)
+  file.copy(src, file.path(d, "repo", "data-raw", "recompute_parity.sh"))
+  file.copy(file.path(dr, "study_area_run.sh"), file.path(d, "repo", "data-raw"))
+  exe <- function(name, ...) {
+    p <- file.path(d, "bin", name)
+    writeLines(c("#!/bin/bash", sprintf("D=%s", shQuote(d)), ...), p)
+    Sys.chmod(p, "755")
+  }
+  # One line per transaction, by what it does.
+  exe("psql",
+      'case "$*" in',
+      '  *to_regnamespace*) cat "$D/leftover" 2>/dev/null; exit 0 ;;',
+      '  *information_schema.tables*) echo streams_habitat_bt; exit 0 ;;',
+      '  *pg_terminate_backend*) echo "end sessions" >> "$D/calls"; exit 0 ;;',
+      '  *pg_stat_activity*) echo 0; exit 0 ;;',
+      '  *"count(DISTINCT"*) echo 1; exit 0 ;;',
+      '  *recompute_checksum*) echo tbl,wsg,md5',
+      '    for t in streams_access streams_habitat_bt streams_mapping_code; do echo "$t,AAAA,x"; done; exit 0 ;;',
+      '  *"DROP SCHEMA"*) echo "drop copy" >> "$D/calls"; exit 0 ;;',
+      "esac",
+      'in=$(cat)',
+      'case "$in" in',
+      '  *"CREATE SCHEMA"*) echo "copy" >> "$D/calls"; printf "%s\\n" "$in" > "$D/copy.sql" ;;',
+      '  *"DELETE FROM"*) echo "restore" >> "$D/calls"; printf "%s\\n" "$in" > "$D/restore.sql"',
+      '    [ ! -f "$D/restore_fails" ] || exit 3 ;;',
+      "esac")
+  exe("Rscript",
+      'case "$1" in',
+      "  *wsg_recompute_one.R)",
+      '    echo "job start" >> "$D/calls"',
+      '    if [ -f "$D/slow" ]; then sleep 20; fi',
+      '    echo "job end" >> "$D/calls"',
+      '    [ ! -f "$D/job_fails" ] || exit 1 ;;',
+      "  *fanout_judge.R)",
+      '    ! grep -q "	[1-9]" "$2" ;;',
+      "esac")
+  d
+}
+
+parity_run <- function(d, before = character(), during = NULL) {
+  for (f in before) file.create(file.path(d, f))
+  sh <- file.path(d, "run.sh")
+  cmd <- sprintf("%s %s AAAA bcfishpass 2", shQuote(hosts_bash()),
+                 shQuote(file.path(d, "repo", "data-raw", "recompute_parity.sh")))
+  writeLines(if (is.null(during)) cmd else c(
+    paste(cmd, "&"), "p=$!",
+    sprintf("for i in $(seq 1 100); do grep -qs 'job start' %s && break; sleep 0.1; done",
+            shQuote(file.path(d, "calls"))),
+    sprintf("kill -%s $p", during), "wait $p"), sh)
+  t0 <- Sys.time()
+  out <- withr::with_envvar(
+    c(PATH = paste(file.path(d, "bin"), Sys.getenv("PATH"), sep = ":"), LNK_SCHEMA = NA),
+    suppressWarnings(system2(hosts_bash(), sh, stdout = TRUE, stderr = TRUE)))
+  calls <- file.path(d, "calls")
+  list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L,
+       calls = if (file.exists(calls)) readLines(calls) else character(),
+       secs = as.numeric(difftime(Sys.time(), t0, units = "secs")))
+}
+
+test_that("a clean run puts the rows back and drops its copy once", {
+  d <- parity_world()
+  r <- parity_run(d)
+  expect_identical(r$status, 0L, info = r$out)
+  expect_match(r$out, "recompute parity PASSED", fixed = TRUE)
+  expect_identical(r$calls, c("copy", rep(c("job start", "job end"), 2), "restore",
+                              "job start", "job end", "restore", "drop copy"))
+  # the copy is one transaction, so one that is there is whole
+  sql <- readLines(file.path(d, "copy.sql"))
+  expect_identical(sql[c(1L, length(sql))], c("BEGIN;", "COMMIT;"))
+  expect_no_match(paste(sql, collapse = "\n"), "DROP SCHEMA")
+  for (t in c("streams_access", "streams_mapping_code", "streams_habitat_bt")) {
+    expect_match(paste(sql, collapse = "\n"), paste0("zz_lnk_parity_bak.", t), fixed = TRUE)
+  }
+})
+
+test_that("a pass that fails still puts the rows back", {
+  d <- parity_world()
+  r <- parity_run(d, before = "job_fails")
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "FATAL: pass A did not complete")
+  expect_identical(r$calls, c("copy", "job start", "job end", "end sessions",
+                              "restore", "drop copy"))
+  expect_match(r$out, "restored; fresh is as it was")
+})
+
+test_that("a signal during a pass stops its jobs, then puts the rows back", {
+  # INT is left out: a job started with & from a script ignores it.
+  for (sig in c("TERM", "HUP")) {
+    d <- parity_world()
+    r <- parity_run(d, before = "slow", during = sig)
+    expect_identical(r$status, c(TERM = 143L, HUP = 129L)[[sig]], info = r$out)
+    # the job never got to its end, and nothing is put back before its session is over
+    expect_identical(r$calls, c("copy", "job start", "end sessions", "restore", "drop copy"),
+                     info = sig)
+    expect_lt(r$secs, 18)
+  }
+})
+
+test_that("a restore that fails keeps the copy and says where it is", {
+  d <- parity_world()
+  r <- parity_run(d, before = c("job_fails", "restore_fails"))
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "could not put the rows back. They are in zz_lnk_parity_bak", fixed = TRUE)
+  expect_false("drop copy" %in% r$calls)
+})
+
+test_that("a copy left by an earlier run is refused, and nothing is touched", {
+  d <- parity_world()
+  writeLines("zz_lnk_parity_bak", file.path(d, "leftover"))
+  r <- parity_run(d)
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "FATAL: the schema zz_lnk_parity_bak is there", fixed = TRUE)
+  expect_length(r$calls, 0L)
+})

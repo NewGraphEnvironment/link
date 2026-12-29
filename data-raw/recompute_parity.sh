@@ -30,6 +30,12 @@
 #
 # The pool functions are EXTRACTED from study_area_run.sh rather than copied,
 # so this cannot drift from what actually runs.
+#
+# The passes write into the schema they measure, so its rows are copied to a
+# schema of their own first and put back whichever way the script ends: a pass
+# that fails, a signal, or the last line. A start that finds such a copy stops:
+# it is the only record of what an earlier run, killed before it could put the
+# rows back, had found.
 
 set -euo pipefail
 
@@ -75,6 +81,14 @@ BAK="zz_lnk_parity_bak"
 N_WSG=$(csv_lines "$WSGS" | wc -l | tr -d ' ')
 [ "$N_WSG" -gt 0 ] || { echo "FATAL: no WSGs given" >&2; exit 1; }
 
+found=$("${PSQL[@]}" -At -c "SELECT to_regnamespace('$BAK')")
+if [ -n "$found" ]; then
+  echo "FATAL: the schema $BAK is there. Either another parity run is going on, or an" >&2
+  echo "  earlier one was killed before it could put back the rows it holds. Put them" >&2
+  echo "  back from it, or drop it if they are not wanted, and start again." >&2
+  exit 1
+fi
+
 echo "=== recompute parity $TS ==="
 echo "  schema:   $SCHEMA"
 echo "  WSGs:     $WSGS ($N_WSG)"
@@ -93,9 +107,10 @@ HAB_TABLES="$("${PSQL[@]}" -At -c "SELECT table_name FROM information_schema.tab
     AND table_name ~ '^streams_habitat_[a-z]+\$' ORDER BY 1")"
 [ -n "$HAB_TABLES" ] || { echo "FATAL: no streams_habitat_<sp> tables in $SCHEMA" >&2; exit 1; }
 
+# One transaction: a copy that is there is a whole one.
 snapshot() {
   "${PSQL[@]}" -q -v ON_ERROR_STOP=1 <<SQL
-DROP SCHEMA IF EXISTS $BAK CASCADE;
+BEGIN;
 CREATE SCHEMA $BAK;
 CREATE TABLE $BAK.streams_access AS
   SELECT * FROM $SCHEMA.streams_access
@@ -107,6 +122,7 @@ $(for t in $HAB_TABLES; do
     printf 'CREATE TABLE %s.%s AS SELECT * FROM %s.%s WHERE watershed_group_code IN (%s);\n' \
       "$BAK" "$t" "$SCHEMA" "$t" "$IN_LIST"
   done)
+COMMIT;
 SQL
 }
 
@@ -128,13 +144,64 @@ COMMIT;
 SQL
 }
 
+# proc_tree <pid>: it and everything under it.
+proc_tree() {
+  local c
+  echo "$1"
+  for c in $(pgrep -P "$1" 2>/dev/null || true); do proc_tree "$c"; done
+}
+
+# The database sessions of this run's passes, by the name libpq gives them.
+# Ending a client does not end the statement it started, which could still write
+# after the rows were put back.
+export PGAPPNAME="lnk_parity_$$"
+pool_sessions() {   # $1 = what to select of each
+  PGAPPNAME= "${PSQL[@]}" -At -v ON_ERROR_STOP=1 -c "SELECT $1 FROM pg_stat_activity
+    WHERE application_name = '$PGAPPNAME' AND pid <> pg_backend_pid()"
+}
+
+# pool_stop: end the jobs a pass left running and their sessions, and wait until
+# there are none. Returns 1 when that cannot be shown.
+pool_stop() {
+  local pid pids="" n i
+  for pid in $(jobs -p); do pids="$pids $(proc_tree "$pid" | tr '\n' ' ')"; done
+  # shellcheck disable=SC2086
+  [ -z "$pids" ] || kill $pids 2>/dev/null || true
+  wait 2>/dev/null || true
+  pool_sessions "pg_terminate_backend(pid)" > /dev/null || return 1
+  for i in $(seq 1 30); do
+    n=$(pool_sessions "count(*)") || return 1
+    [ "$n" != "0" ] || return 0
+    sleep 1
+  done
+  return 1
+}
+
+# Armed once the copy is whole, disarmed once the last restore is done.
+on_exit() {
+  local rc=$?
+  trap - EXIT
+  trap '' INT TERM HUP
+  echo "--- ended early: stopping the pass and restoring pre-state" >&2
+  if pool_stop && restore; then
+    "${PSQL[@]}" -q -c "DROP SCHEMA IF EXISTS $BAK CASCADE;" || true
+    echo "  restored; $SCHEMA is as it was" >&2
+  else
+    echo "FATAL: could not put the rows back. They are in $BAK; $SCHEMA holds a pass's" >&2
+  fi
+  [ "$rc" != "0" ] || rc=1
+  exit "$rc"
+}
+
 digest() {   # $1 = output csv
   "${PSQL[@]}" --csv -q -v schema="$SCHEMA" \
     -f "$REPO_ROOT/data-raw/recompute_checksum.sql" \
     | grep -E "^(tbl|[a-z_]+,($(csv_lines "$WSGS" | paste -sd'|' -)),)" > "$1"
 }
 
-run_pass() {   # $1 = label  $2 = wsg csv  $3 = width  -> prints elapsed seconds
+# In this shell, not a $(...): the pool's jobs are then this shell's own, which
+# is what lets on_exit stop them.
+run_pass() {   # $1 = label  $2 = wsg csv  $3 = width  -> sets PASS_SEC
   local label="$1" width="$3" t0 t1
   RC_DIR="$OUT_DIR/${TS}_${label}.d"
   ALL_WSGS="$2"
@@ -157,7 +224,7 @@ run_pass() {   # $1 = label  $2 = wsg csv  $3 = width  -> prints elapsed seconds
     echo "FATAL: pass $label did not complete; see $RC_DIR" >&2
     exit 1
   fi
-  echo $((t1 - t0))
+  PASS_SEC=$((t1 - t0))
 }
 
 # Barrier views once, up front — the whole point of the hoist.
@@ -167,13 +234,17 @@ export LNK_SCHEMA="$SCHEMA"
 
 echo "--- snapshotting pre-state"
 snapshot
+trap on_exit EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 echo "--- pass A: serial (-j1), from snapshot"
-SEC_A=$(run_pass A "$WSGS" 1)
+run_pass A "$WSGS" 1; SEC_A=$PASS_SEC
 digest "$OUT_DIR/${TS}_A.csv"
 
 echo "--- pass B: serial (-j1) again, ON TOP OF A  [idempotence]"
-SEC_B=$(run_pass B "$WSGS" 1)
+run_pass B "$WSGS" 1; SEC_B=$PASS_SEC
 digest "$OUT_DIR/${TS}_B.csv"
 
 echo "--- restoring pre-state"
@@ -182,7 +253,7 @@ restore
 SHUF=$(csv_lines "$WSGS" | awk 'BEGIN{srand(7)}{print rand()"\t"$0}' \
        | sort -k1,1 | cut -f2 | paste -sd, -)
 echo "--- pass C: parallel (-j$WIDTH), shuffled ($SHUF), from snapshot"
-SEC_C=$(run_pass C "$SHUF" "$WIDTH")
+run_pass C "$SHUF" "$WIDTH"; SEC_C=$PASS_SEC
 digest "$OUT_DIR/${TS}_C.csv"
 
 # Leave the schema as it was found. The passes run with LNK_LOG=0, and the
@@ -249,6 +320,7 @@ else
   echo "  ok   digest covers $N_ROWS table-WSG row(s) (2 x $N_WSG + $N_HAB habitat)"
 fi
 
+trap - EXIT INT TERM HUP
 "${PSQL[@]}" -q -c "DROP SCHEMA IF EXISTS $BAK CASCADE;"
 
 echo

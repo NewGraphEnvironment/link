@@ -585,8 +585,8 @@ burn_cyphers() {
 #
 # `groups` is MEASURED where the host answers: what is still on it, for every
 # group it was asked to run, finished, or logged done. That matters for
-# recovery: schema_consolidate DELETEs the bucket on the dispatcher before it
-# copies, so consolidating a group the host holds only in part destroys the
+# recovery: schema_consolidate puts what a host sends in place of the whole
+# bucket on the dispatcher, so consolidating a group the host holds only in part destroys the
 # dispatcher's copy of its persist rows (its log rows survive). One it no
 # longer holds at all has no log row there, so consolidate refuses it when the
 # dispatcher has a log row for it; one with only pre-log rows on the

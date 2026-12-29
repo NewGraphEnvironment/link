@@ -104,6 +104,41 @@ test_that("the study-area driver's refusal comes before its focal-count check", 
   expect_no_match(r$out, "need exactly", fixed = TRUE)
 })
 
+test_that("--cy-workspaces= takes names the driver may make and destroy", {
+  ws <- function(x) {
+    run_sh_driver("study_area_run.sh",
+                  c("--config=bcfishpass", shQuote(paste0("--cy-workspaces=", x))))
+  }
+  for (bad in c("default", "job1,default", "-x", "job1,,job2", "job1,", "a b", "a;b", "a/b", "_a")) {
+    r <- ws(bad)
+    expect_gt(r$status, 0L, label = bad)
+    expect_match(r$out, "FATAL: --cy-workspaces=", info = bad)
+    # refused before the count of --focal lists, which comes before any write
+    expect_no_match(r$out, "need exactly", info = bad)
+  }
+  # a scheduled run's names and an operator's pass, and stop at the next check
+  for (ok in c("sched-20261216-w1", "job1", "job1,job2", "default2", "sched-20261216-w1,sched-20261216-w2")) {
+    r <- ws(ok)
+    expect_no_match(r$out, "--cy-workspaces=", fixed = TRUE, info = ok)
+    expect_match(r$out, "need exactly", info = ok)
+  }
+})
+
+test_that("--preflight-only refuses --refresh-primitives before anything is written", {
+  r <- run_sh_driver("study_area_run.sh", c("--config=bcfishpass", "--preflight-only",
+                                            "--refresh-primitives"))
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "it takes no --refresh-primitives", fixed = TRUE)
+  expect_no_match(r$out, "=== study_area_run", fixed = TRUE)
+  # in a real run the refresh stays before the checks that read its tables' age
+  drv <- readLines(driver_path("study_area_run.sh"))
+  refresh <- grep('^if \\[ "\\$REFRESH_PRIMITIVES" = "1" \\]; then$', drv)
+  check <- grep("^preflight_local \\|\\|", drv)
+  expect_length(refresh, 1L)
+  expect_length(check, 1L)
+  expect_lt(refresh, check)
+})
+
 test_that("a standalone run needs a label, and a dispatched run does not", {
   e <- new.env()
   sys.source(driver_path("run_label_check.R"), envir = e)

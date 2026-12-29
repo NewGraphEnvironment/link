@@ -30,60 +30,33 @@ test_that("log tables are split from persist tables, in discovery order", {
                    character(0))
 })
 
-test_that("consolidate_history_sql replaces by primary key, never by group", {
+test_that("the swap replaces a bucket's persist rows, and log rows by key only", {
   e <- source_consolidate()
-  sql <- e$consolidate_history_sql("s", "log_input",
-    c("run_id", "watershed_group_code", "table_name", "row_count"),
-    c("run_id", "table_name"), "/tmp/x.tsv")
-  cl <- "run_id, watershed_group_code, table_name, row_count"
-  expect_identical(sql, c(
-    paste0("CREATE TEMP TABLE consolidate_in ON COMMIT DROP AS SELECT ", cl,
-           " FROM s.log_input WITH NO DATA;"),
-    paste0("\\copy consolidate_in (", cl, ") FROM '/tmp/x.tsv'"),
-    paste0("DELETE FROM s.log_input d USING consolidate_in s",
-           " WHERE (d.run_id, d.table_name) = (s.run_id, s.table_name);"),
-    paste0("INSERT INTO s.log_input (", cl, ") SELECT ", cl,
-           " FROM consolidate_in;")))
-  delete <- grep("^DELETE", sql, value = TRUE)
-  expect_no_match(delete, "watershed_group_code")
-})
-
-test_that("consolidate_history_sql refuses an unshared key or a quoted path", {
-  e <- source_consolidate()
+  sql <- e$consolidate_swap_sql("s", "stg", list(
+    log_input = c("run_id", "watershed_group_code", "table_name", "row_count"),
+    log = c("run_id", "watershed_group_code"),
+    streams = c("id_segment", "watershed_group_code")), c("ADMS", "BULK"))
+  # the log tables last: a dispatcher beside this waits on their locks
+  expect_identical(names(sql), c("streams", "log_input", "log"))
+  expect_identical(sql$streams, list(
+    delete = "DELETE FROM s.streams WHERE watershed_group_code IN ('ADMS', 'BULK')",
+    insert = paste("INSERT INTO s.streams (id_segment, watershed_group_code)",
+                   "SELECT id_segment, watershed_group_code FROM stg.streams")))
+  expect_identical(sql$log_input$delete, paste(
+    "DELETE FROM s.log_input d USING stg.log_input s",
+    "WHERE (d.run_id, d.table_name) = (s.run_id, s.table_name)"))
+  # a log table's group is never what its rows are deleted by
+  expect_no_match(c(sql$log$delete, sql$log_input$delete), "watershed_group_code")
   expect_error(
-    e$consolidate_history_sql("s", "log", c("watershed_group_code", "host"),
-                              "run_id", "/tmp/x.tsv"),
+    e$consolidate_swap_sql("s", "stg", list(log = c("watershed_group_code", "host")), "ADMS"),
     "primary key column\\(s\\) run_id of s.log are not shared")
-  expect_error(
-    e$consolidate_history_sql("s", "log", "run_id", "run_id", "/tmp/it's.tsv"),
-    "single quote")
 })
 
-test_that("the bucket DELETE reaches persist tables only", {
+test_that("a table is loaded into the staging schema, by name", {
   e <- source_consolidate()
-  sql <- e$consolidate_dest_delete_sql("s",
-    c("log", "log_input", "log_recompute", "streams", "streams_habitat_bt"),
-    c("ADMS", "BULK"))
-  expect_identical(sql, c(
-    "DELETE FROM s.streams WHERE watershed_group_code IN ('ADMS', 'BULK')",
-    "DELETE FROM s.streams_habitat_bt WHERE watershed_group_code IN ('ADMS', 'BULK')"))
-  expect_identical(e$consolidate_dest_delete_sql("s", "log", "ADMS"),
-                   character(0))
-})
-
-test_that("stage 2 loads a log table in one transaction, a persist table by COPY", {
-  e <- source_consolidate()
-  sqlf <- withr::local_tempfile(fileext = ".sql")
-  cmd <- e$consolidate_stage2_cmd("s", "log", c("run_id", "host"), "/tmp/x.tsv",
-                                  sqlf)
-  expect_match(cmd, "psql -X -v ON_ERROR_STOP=1 -1 -f ", fixed = TRUE)
-  expect_match(paste(readLines(sqlf), collapse = "\n"),
-               "WHERE (d.run_id) = (s.run_id);", fixed = TRUE)
-  sqlf2 <- withr::local_tempfile(fileext = ".sql")
-  cmd <- e$consolidate_stage2_cmd("s", "streams", c("id_segment", "geom"),
-                                  "/tmp/x.tsv", sqlf2)
-  expect_match(cmd, "psql -X -v ON_ERROR_STOP=1 -c \"COPY s.streams (id_segment, geom) FROM STDIN\" < ", fixed = TRUE)
-  expect_false(file.exists(sqlf2))
+  cmd <- e$consolidate_stage_cmd("stg", "streams", c("id_segment", "geom"), "/tmp/x.tsv")
+  expect_match(cmd, "psql -X -v ON_ERROR_STOP=1 -c \"COPY stg.streams (id_segment, geom) FROM STDIN\" < ",
+               fixed = TRUE)
 })
 
 test_that("a group whose destination log is newer refuses the source", {
@@ -99,139 +72,153 @@ test_that("a group whose destination log is newer refuses the source", {
     e$consolidate_newer_on_dest(dest[0, ], src), character(0))
 })
 
-test_that("the staged script keeps a group's earlier builds (live)", {
+# -- The whole copy, from a source to here ---------------------------------
+# Both sides are schemas of this test's own on the local database. The stub ssh
+# runs the remote command here with the destination's name read as the source's,
+# so the script's own SQL runs unchanged.
+
+# `conn` is the test's own: skip_if_no_db() closes it when its caller ends.
+consol_world <- function(conn, env = parent.frame()) {
   e <- source_consolidate()
-  conn <- skip_if_no_db()
-  psql <- Sys.which("psql")
-  skip_if(!nzchar(psql), "psql not on PATH")
+  skip_if(!nzchar(Sys.which("psql")), "psql not on PATH")
   info <- DBI::dbGetInfo(conn)
   skip_if(!identical(as.character(info$port), "5432") ||
             !info$host %in% c("localhost", "127.0.0.1"),
           "not the local docker fwapg the script writes to")
-
-  dst <- paste0("lnk_test_consol_dst_", Sys.getpid())
-  src <- paste0("lnk_test_consol_src_", Sys.getpid())
   DBI::dbExecute(conn, "SET client_min_messages TO warning")
+  dst <- local_test_schema(conn, "consol_dst", env = env)
+  src <- local_test_schema(conn, "consol_src", env = env)
+  run <- function(...) DBI::dbExecute(conn, sprintf(...))
   for (sc in c(dst, src)) {
-    DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", sc))
     link:::.lnk_log_create_tables(conn, sc)
+    for (t in c("streams", "streams_habitat_bt")) {
+      run("CREATE TABLE %s.%s (id_segment int, watershed_group_code text, build text)", sc, t)
+    }
   }
-  withr::defer(for (sc in c(dst, src)) {
-    DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", sc))
-  })
-
-  # Destination: ADMS built twice before (A, then B still open), BULK once.
-  DBI::dbExecute(conn, sprintf(
-    "INSERT INTO %s.log (run_id, watershed_group_code, date_start, date_end)
-     VALUES ('A', 'ADMS', '2026-08-01', '2026-08-01'),
-            ('B', 'ADMS', '2026-10-01', NULL),
-            ('D', 'BULK', '2026-10-01', '2026-10-01')", dst))
-  DBI::dbExecute(conn, sprintf(
-    "INSERT INTO %s.log_input (run_id, watershed_group_code, table_name, row_count)
-     VALUES ('A', 'ADMS', 'streams', 1), ('B', 'ADMS', 'streams', 2)", dst))
-  # Source: B again, now closed, and a new build C of ADMS.
-  DBI::dbExecute(conn, sprintf(
-    "INSERT INTO %s.log (run_id, watershed_group_code, date_start, date_end)
-     VALUES ('B', 'ADMS', '2026-10-01', '2026-10-02'),
-            ('C', 'ADMS', '2026-10-17', '2026-10-17')", src))
-  DBI::dbExecute(conn, sprintf(
-    "INSERT INTO %s.log_input (run_id, watershed_group_code, table_name, row_count)
-     VALUES ('B', 'ADMS', 'streams', 20), ('C', 'ADMS', 'streams', 3),
-            ('C', 'ADMS', 'falls', 4)", src))
-
-  env <- c(PGHOST = info$host, PGPORT = "5432", PGDATABASE = info$dbname,
-           PGUSER = "postgres", PGPASSWORD = "postgres")
-  # system2() warns on a non-zero exit; the status is read off the result.
-  run_psql <- function(args, stderr = TRUE) {
-    withr::with_envvar(env, suppressWarnings(
-      system2(psql, args, stdout = TRUE, stderr = stderr)))
+  # the key is the destination's, so a source can hold rows it will refuse
+  run("ALTER TABLE %s.streams ADD PRIMARY KEY (id_segment, watershed_group_code)", dst)
+  # here: ADMS as an earlier run built it (B still open), and BULK, which no
+  # source sends
+  run("INSERT INTO %s.streams VALUES (1,'ADMS','old'), (2,'ADMS','old'), (1,'BULK','old')", dst)
+  run("INSERT INTO %s.streams_habitat_bt VALUES (1,'ADMS','old'), (1,'BULK','old')", dst)
+  run("INSERT INTO %s.log (run_id, watershed_group_code, date_start, date_end)
+       VALUES ('A','ADMS','2026-08-01','2026-08-01'), ('B','ADMS','2026-10-01',NULL),
+              ('D','BULK','2026-10-01','2026-10-01')", dst)
+  run("INSERT INTO %s.log_input (run_id, watershed_group_code, table_name, row_count)
+       VALUES ('A','ADMS','streams',1), ('B','ADMS','streams',2)", dst)
+  # there: ADMS built again (C), B now closed, and GONE, which is not asked for
+  run("INSERT INTO %s.streams VALUES (1,'ADMS','new'), (2,'ADMS','new'), (3,'ADMS','new'),
+                                     (1,'GONE','new')", src)
+  run("INSERT INTO %s.streams_habitat_bt VALUES (3,'ADMS','new')", src)
+  run("INSERT INTO %s.log (run_id, watershed_group_code, date_start, date_end)
+       VALUES ('B','ADMS','2026-10-01','2026-10-02'), ('C','ADMS','2026-10-17','2026-10-17')", src)
+  run("INSERT INTO %s.log_input (run_id, watershed_group_code, table_name, row_count)
+       VALUES ('B','ADMS','streams',20), ('C','ADMS','streams',3)", src)
+  d <- withr::local_tempdir(.local_envir = env)
+  rows <- function(sc) {
+    q <- function(sql) do.call(paste, DBI::dbGetQuery(conn, sprintf(sql, sc)))
+    list(streams = q("SELECT watershed_group_code, id_segment, build FROM %s.streams ORDER BY 1, 2"),
+         habitat = q("SELECT watershed_group_code, id_segment, build FROM %s.streams_habitat_bt ORDER BY 1, 2"),
+         log = q("SELECT run_id, date_end::date FROM %s.log ORDER BY 1"),
+         log_input = q("SELECT run_id, row_count FROM %s.log_input ORDER BY 1"))
   }
-  cols_log <- c("run_id", "watershed_group_code", "date_start", "date_end")
-  cols_in <- c("run_id", "watershed_group_code", "table_name", "row_count")
-  stage <- function(table, cols, pk, bad = FALSE) {
-    tsv <- withr::local_tempfile(fileext = ".tsv")
-    # stderr dropped: a NOTICE on it would land in the data file.
-    out <- run_psql(c("-X", "-c", shQuote(sprintf(
-      "COPY (SELECT %s FROM %s.%s WHERE watershed_group_code IN ('ADMS')) TO STDOUT",
-      paste(cols, collapse = ", "), src, table))), stderr = FALSE)
-    writeLines(c(out, if (bad) "not\ta\trow"), tsv)
-    sqlf <- withr::local_tempfile(fileext = ".sql")
-    writeLines(e$consolidate_history_sql(dst, table, cols, pk, tsv), sqlf)
-    res <- run_psql(c("-X", "-1", "-v", "ON_ERROR_STOP=1", "-f", shQuote(sqlf)))
-    attr(res, "status") %||% 0L
+  # fail_on: a remote command matching it exits 1 with nothing sent
+  consolidate <- function(fail_on = NULL, ...) {
+    writeLines(c("#!/bin/sh", 'for a in "$@"; do last="$a"; done',
+                 if (!is.null(fail_on)) sprintf(
+                   'case "$last" in *%s*) echo __LNK_RC__=1 >&2; exit 0 ;; esac', shQuote(fail_on)),
+                 sprintf('sh -c "$(printf "%%s" "$last" | sed "s/%s/%s/g")"', dst, src)),
+               file.path(d, "ssh"))
+    Sys.chmod(file.path(d, "ssh"), "755")
+    withr::local_path(d)
+    out <- NULL
+    printed <- utils::capture.output(out <- e$schema_consolidate(
+      dst, list(list(host = "h", via = "psql", bucket = "ADMS")),
+      backup = FALSE, dest_conn = conn, verify = FALSE, ...))
+    c(out$sources$h, list(printed = paste(printed, collapse = "\n")))
   }
-  # Without -1 the script fails closed: ON COMMIT DROP under autocommit drops
-  # the temp table before \copy, so nothing is deleted or added.
-  tsv0 <- withr::local_tempfile(fileext = ".tsv")
-  writeLines("Z\tADMS\t2026-01-01\t\\N", tsv0)
-  sql0 <- withr::local_tempfile(fileext = ".sql")
-  writeLines(e$consolidate_history_sql(dst, "log", cols_log, "run_id", tsv0),
-             sql0)
-  res0 <- run_psql(c("-X", "-v", "ON_ERROR_STOP=1", "-f", shQuote(sql0)))
-  expect_false(is.null(attr(res0, "status")))
-  expect_identical(
-    DBI::dbGetQuery(conn, sprintf("SELECT count(*)::int n FROM %s.log", dst))$n,
-    3L)
+  staging <- function() e$consolidate_staging_leftovers(conn, dst)
+  list(e = e, conn = conn, dst = dst, src = src, run = run, rows = rows,
+       consolidate = consolidate, staging = staging)
+}
 
-  # A malformed file fails the whole transaction: nothing is deleted.
-  expect_false(identical(stage("log", cols_log, "run_id", bad = TRUE), 0L))
-  expect_identical(
-    DBI::dbGetQuery(conn, sprintf("SELECT count(*)::int n FROM %s.log", dst))$n,
-    3L)
-
-  expect_identical(stage("log", cols_log, "run_id"), 0L)
-  expect_identical(stage("log_input", cols_in, c("run_id", "table_name")), 0L)
-
-  log <- DBI::dbGetQuery(conn, sprintf(
-    "SELECT run_id, watershed_group_code, date_end::date::text AS date_end
-       FROM %s.log ORDER BY run_id", dst))
-  # A survives (history), B is replaced (its date_end set), C is added, and
-  # BULK, outside the bucket, is untouched.
-  expect_identical(log$run_id, c("A", "B", "C", "D"))
-  expect_identical(log$date_end[log$run_id == "B"], "2026-10-02")
-  inp <- DBI::dbGetQuery(conn, sprintf(
-    "SELECT run_id, table_name, row_count::int AS n FROM %s.log_input
-      ORDER BY run_id, table_name", dst))
-  expect_identical(paste(inp$run_id, inp$table_name, inp$n),
-                   c("A streams 1", "B streams 20", "C falls 4", "C streams 3"))
-
-  # Copying the same rows again changes nothing (a consolidate re-run).
-  expect_identical(stage("log", cols_log, "run_id"), 0L)
-  expect_identical(
-    DBI::dbGetQuery(conn, sprintf("SELECT count(*)::int n FROM %s.log", dst))$n,
-    4L)
+test_that("a copied bucket replaces the old rows and keeps the log's history (live)", {
+  w <- consol_world(skip_if_no_db())
+  r <- w$consolidate()
+  expect_true(r$ok, info = r$printed)
+  got <- w$rows(w$dst)
+  expect_identical(got$streams, c("ADMS 1 new", "ADMS 2 new", "ADMS 3 new", "BULK 1 old"))
+  expect_identical(got$habitat, c("ADMS 3 new", "BULK 1 old"))
+  # A survives, B is replaced (its end set), C is added, BULK's D is untouched
+  expect_identical(got$log, c("A 2026-08-01", "B 2026-10-02", "C 2026-10-17", "D 2026-10-01"))
+  expect_identical(got$log_input, c("A 1", "B 20", "C 3"))
+  # the source gives up what was asked for and nothing else
+  expect_identical(w$rows(w$src)$streams, "GONE 1 new")
+  expect_length(w$staging(), 0L)
 })
 
-# -- Beside a dispatcher that is writing (link#369) ------------------------
-
-test_that("the copy check counts the bucket's rows only", {
-  e <- source_consolidate()
-  sql <- e$consolidate_bucket_count_sql("s", c("streams", "log"), c("ADMS", "BULK"))
-  expect_identical(sql, paste0(
-    "SELECT ((SELECT count(*) FROM s.streams WHERE watershed_group_code IN ('ADMS', 'BULK'))",
-    " + (SELECT count(*) FROM s.log WHERE watershed_group_code IN ('ADMS', 'BULK')))::bigint AS n"))
+test_that("collecting the same groups again passes and changes nothing (live)", {
+  w <- consol_world(skip_if_no_db())
+  expect_true(w$consolidate(keep_source = TRUE)$ok)
+  once <- w$rows(w$dst)
+  r <- w$consolidate(keep_source = TRUE)
+  expect_true(r$ok, info = r$printed)
+  expect_identical(w$rows(w$dst), once)
 })
 
-test_that("the bucket count ignores another group's delete (live)", {
-  e <- source_consolidate()
-  conn <- skip_if_no_db()
-  sc <- paste0("lnk_test_consol_cnt_", Sys.getpid())
-  DBI::dbExecute(conn, "SET client_min_messages TO warning")
-  DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", sc))
-  withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", sc)))
-  DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", sc))
-  DBI::dbExecute(conn, sprintf("CREATE TABLE %s.t (watershed_group_code text)", sc))
-  DBI::dbExecute(conn, sprintf(
-    paste("INSERT INTO %s.t SELECT 'ADMS' FROM generate_series(1, 3)",
-          "UNION ALL SELECT 'OKAN' FROM generate_series(1, 50)"), sc))
-  sql <- e$consolidate_bucket_count_sql(sc, "t", "ADMS")
-  pre <- as.numeric(DBI::dbGetQuery(conn, sql)$n)
-  # The dispatcher replaces its own group meanwhile: a whole-table count
-  # would drop by 50 and fail a good copy of ADMS.
-  DBI::dbExecute(conn, sprintf("DELETE FROM %s.t WHERE watershed_group_code = 'OKAN'", sc))
-  DBI::dbExecute(conn, sprintf("INSERT INTO %s.t VALUES ('ADMS')", sc))
-  expect_identical(pre, 3)
-  expect_gt(as.numeric(DBI::dbGetQuery(conn, sql)$n), pre)
+test_that("a copy that fails leaves the old rows, here and there (live)", {
+  w <- consol_world(skip_if_no_db())
+  here <- w$rows(w$dst)
+  there <- w$rows(w$src)
+  # one table of four, and not the first
+  r <- w$consolidate(fail_on = paste0(w$dst, ".streams_habitat_bt WHERE"))
+  expect_false(r$ok)
+  expect_identical(r$stage, "source_copy")
+  expect_identical(r$errored, "streams_habitat_bt")
+  expect_identical(w$rows(w$dst), here)
+  expect_identical(w$rows(w$src), there)
+  expect_length(w$staging(), 0L)
+
+  # rows the destination refuses: every table is rolled back, not only that one
+  w$run("INSERT INTO %s.streams VALUES (3,'ADMS','twice')", w$src)
+  there <- w$rows(w$src)
+  r <- w$consolidate()
+  expect_false(r$ok)
+  expect_identical(r$stage, "swap")
+  expect_match(r$printed, "rolled back")
+  expect_identical(w$rows(w$dst), here)
+  expect_identical(w$rows(w$src), there)
+  expect_length(w$staging(), 0L)
+})
+
+test_that("a source with no rows for its bucket clears nothing (live)", {
+  w <- consol_world(skip_if_no_db())
+  w$run("DELETE FROM %s.streams WHERE watershed_group_code = 'ADMS'", w$src)
+  w$run("DELETE FROM %s.streams_habitat_bt", w$src)
+  here <- w$rows(w$dst)
+  # its log says the group was built, and its log rows would be new here
+  r <- w$consolidate()
+  expect_false(r$ok)
+  expect_identical(r$stage, "copy_empty")
+  expect_identical(w$rows(w$dst), here)
+})
+
+test_that("a staging schema an earlier call left is dropped, and said (live)", {
+  w <- consol_world(skip_if_no_db())
+  other <- paste0(w$dst, "_other")
+  left <- w$e$consolidate_staging_create(w$conn, w$dst, function(...) NULL)
+  # another schema's: its consolidate may be running now
+  theirs <- sprintf("zz_consolidate_260101000000_%d", Sys.getpid())
+  withr::defer(w$run("DROP SCHEMA IF EXISTS %s CASCADE", theirs), priority = "first")
+  w$run("CREATE SCHEMA %s", theirs)
+  w$run("COMMENT ON SCHEMA %s IS '%s'", theirs, w$e$consolidate_staging_comment(other))
+  expect_identical(w$staging(), left)
+  Sys.sleep(1.1)   # a name is to the second
+  r <- w$consolidate()
+  expect_true(r$ok, info = r$printed)
+  expect_match(r$printed, paste("dropping", left), fixed = TRUE)
+  expect_length(w$staging(), 0L)
+  expect_identical(w$e$consolidate_staging_leftovers(w$conn, other), theirs)
 })
 
 test_that("a destination missing link's persist tables refuses the source", {
@@ -266,6 +253,16 @@ test_that("a backup that fails stops, and one that works names its file (live)",
   DBI::dbExecute(conn, sprintf("CREATE TABLE %s.t AS SELECT 1 AS x", sc))
   p <- file.path(d, "b.dump")
   expect_identical(suppressMessages(e$schema_consolidate_backup(sc, p)), p)
+  expect_gt(file.size(p), 0)
+  # neither leaves a part-written dump, and the failed one no dump at all
+  expect_identical(list.files(d), "b.dump")
+
+  # the default is a folder no other account can read, whatever it was before
+  withr::local_envvar(XDG_STATE_HOME = file.path(d, "state"))
+  dir.create(e$consolidate_backup_dir(), recursive = TRUE, mode = "0755")
+  p <- suppressMessages(e$schema_consolidate_backup(sc))
+  expect_identical(dirname(p), file.path(d, "state", "link", "backup"))
+  expect_identical(format(file.mode(dirname(p))), "700")
   expect_gt(file.size(p), 0)
 })
 
@@ -351,11 +348,19 @@ test_that("a load is counted from psql's COPY tag, never assumed", {
   expect_identical(e$consolidate_copy_count("ERROR: x"), NA_integer_)
 })
 
-test_that("a persist table's load is checked against what was sent", {
+test_that("every table's load is checked against what was sent", {
   e <- source_consolidate()
   body <- paste(deparse(body(e$schema_consolidate)), collapse = "\n")
   expect_match(body, "consolidate_copy_count(dest_out)", fixed = TRUE)
   expect_match(body, "copy_count", fixed = TRUE)
+  # and what lands is held to what was staged
+  conn <- skip_if_no_db()
+  s <- local_test_schema(conn, "consol_swap")
+  DBI::dbExecute(conn, sprintf("CREATE TABLE %s.t AS SELECT 1 AS x", s))
+  sql <- list(t = list(delete = sprintf("DELETE FROM %s.t", s),
+                       insert = sprintf("INSERT INTO %s.t SELECT 2", s)))
+  expect_error(e$consolidate_swap(conn, sql, c(t = 2L)), "took 1 rows of 2 staged")
+  expect_identical(DBI::dbGetQuery(conn, sprintf("SELECT x FROM %s.t", s))$x, 1L)
 })
 
 test_that("consolidate takes link's tables only, never a schema's primitives", {
@@ -406,9 +411,9 @@ test_that("a source's lift_rule refuses a destination evidence table without it 
   expect_true(e$consolidate_evidence_unmigrated(dest_cols = new, src_cols = old))
   expect_false(e$consolidate_evidence_unmigrated(dest_cols = old, src_cols = old))
   expect_false(e$consolidate_evidence_unmigrated(dest_cols = list(), src_cols = new))
-  # the refusal sits before any delete in the script
+  # the refusal sits before anything is copied
   txt <- readLines(consolidate_script())
   expect_lt(grep("consolidate_evidence_unmigrated(dest_cols, src_cols)", txt,
                  fixed = TRUE),
-            grep("3.5. Bucket-aware destination cleanup", txt, fixed = TRUE))
+            grep("staged <- integer()", txt, fixed = TRUE))
 })

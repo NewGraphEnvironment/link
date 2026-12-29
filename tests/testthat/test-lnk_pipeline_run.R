@@ -667,7 +667,6 @@ test_that("a schema that holds results is refused before anything is written", {
 
 test_that("a schema's log tables are read from the catalog (live)", {
   conn <- skip_if_no_db()
-  withr::defer(DBI::dbDisconnect(conn))
   s <- local_test_schema(conn, "holds_results")
   DBI::dbExecute(conn, sprintf("CREATE TABLE %s.streams (x int)", s))
   expect_identical(.lnk_schema_log_tables(conn, s), character(0))
