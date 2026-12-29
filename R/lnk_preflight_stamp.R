@@ -80,9 +80,13 @@ lnk_preflight_stamp <- function(cfg = lnk_config("bcfishpass"), repo = ".") {
 # Returns NA for both fields when `repo` is not a git checkout, which the
 # parity judge treats as a failure rather than as agreement.
 .lnk_repo_git_state <- function(repo) {
+  # git reads -C "" as the current directory, which nobody named
+  if (length(repo) != 1L || is.na(repo) || !nzchar(repo)) {
+    return(list(sha = NA_character_, dirty = NA))
+  }
   run <- function(args) {
     out <- tryCatch(
-      suppressWarnings(system2("git", c("-C", repo, args),
+      suppressWarnings(system2("git", c("-C", shQuote(path.expand(repo)), args),
                                stdout = TRUE, stderr = FALSE)),
       error = function(e) NULL)
     if (is.null(out)) return(NULL)

@@ -54,6 +54,10 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC_SCHEMA="${2:-fresh}"
+[[ "$SRC_SCHEMA" =~ ^[a-z_][a-z0-9_]*$ ]] || {
+  echo "FATAL: '$SRC_SCHEMA' is not a bare schema name (lower-case letters, digits, underscore)." >&2
+  exit 1
+}
 SCRATCH="zz_lnk_verify_negative"
 
 export PGPASSWORD=postgres
