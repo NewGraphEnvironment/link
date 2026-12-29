@@ -1772,10 +1772,9 @@ post-consolidate recompute — so the verify script’s model-vs-recompute
 check would pass on benchmark noise.
 
 **A second or resumed consolidate keeps these rows.** `log_recompute` is
-populated *after* consolidate, and consolidate leaves the log tables out
-of its bucket DELETE: their rows are replaced by primary key, in one
-transaction per table (link#354). Before \#354 a re-consolidate over the
-same bucket wiped them.
+populated *after* consolidate, and consolidate replaces the log tables’
+rows by primary key, never by group (link#354). Before \#354 a
+re-consolidate over the same bucket wiped them.
 
 **The recompute also settles habitat (link#349).** Between
 `lnk_access(merge = TRUE)` and the mapping-code rebuild,
@@ -3134,8 +3133,8 @@ dispatch.**
     splits them too (#478):** per crossing and species it writes
     `rearing_km` (connectors out), the stream / lake / wetland split and
     `rearing_lake_connection_km`, with the same predicates. The older
-    one-off scripts with their own SQL (`data-raw/compare_adms.R`,
-    `data-raw/exp_gradient_extra_breaks.R`) still sum the flag.
+    one-off scripts with their own SQL
+    (`data-raw/exp_gradient_extra_breaks.R`) still sum the flag.
   - SK / KO lake rearing is mostly 1450, so their compare `rearing` km
     drop sharply: SK 55–95 % on seven measured WSGs (ADMS 159.1 of 229.9
     km), KO 62 % on NATR. For SK the drop is the same on the bcfishpass
@@ -4175,12 +4174,13 @@ a skipped load read as FATAL. The `-x` anchor is what stops
 
 ### Two post-conditions, and why they are not optional
 
-`schema_consolidate` DELETEs the destination bucket from every persist
-table (its step 3.5) and *then* COPYs (step 4). A host that produced
-nothing therefore does not merely fail to add rows — it **removes** the
-rows already there for those WSGs and returns `ok = TRUE`. (The log
-tables are left out of that DELETE, so a group’s log history survives
-it; link#354.) So:
+`schema_consolidate` stages what a host sends, then puts it in place of
+the destination’s whole bucket in one transaction (step 4.6). A host
+that sent no rows at all is refused, and a copy that fails leaves the
+old rows. But a host that sent some groups and not others does not
+merely fail to add the others — it **removes** the rows already there
+for them and returns `ok = TRUE`. (The log tables are replaced by key,
+not by group, so a group’s log history survives it; link#354.) So:
 
 - before consolidate, every host must account for its whole bucket, read
   from its **database**: `<schema>.log` rows for the run_uid with
@@ -4286,19 +4286,19 @@ the report, which defers to `kept_hosts.tsv`: settle it there first
 **A consolidate that refuses one source does not stop the run**
 (link#358). `schema_consolidate` loops past a source it refuses
 (`dest_log_newer`, which one group can trigger, and the other checks
-made before anything is deleted) or fails on mid-copy, so the other
-sources’ groups are on the dispatcher. The driver writes one outcome per
-source to `<TS>_consolidate.tsv`, and when every source has one, carries
-on: the failed host keeps its finished groups (a source is deleted from
-only after all of it copied), so `host_release` keeps it, with
-`consolidate failed at stage <stage>` as the reason in `kept_hosts.tsv`.
-Its bucket adds no finish signal and is classed **not consolidated**,
-out of the recompute whatever the dispatcher’s log says, because a
-failure after the DELETE can leave log rows copied and `streams` not.
-The other hosts’ groups are recomputed and compared, and the run exits
-non-zero. Only when the outcomes are missing for some source (R died)
-does the driver exit right after consolidate, as before, with the
-`--recompute-only` recovery printed.
+made before anything is copied) or fails on, in the copy or in the
+replace, so the other sources’ groups are on the dispatcher. The driver
+writes one outcome per source to `<TS>_consolidate.tsv`, and when every
+source has one, carries on: the failed host keeps its finished groups (a
+source is deleted from only after all of it copied), so `host_release`
+keeps it, with `consolidate failed at stage <stage>` as the reason in
+`kept_hosts.tsv`. Its bucket adds no finish signal and is classed **not
+consolidated**, out of the recompute whatever the dispatcher’s log says:
+a failed copy leaves the dispatcher’s rows, log rows included, as it
+found them. The other hosts’ groups are recomputed and compared, and the
+run exits non-zero. Only when the outcomes are missing for some source
+(R died) does the driver exit right after consolidate, as before, with
+the `--recompute-only` recovery printed.
 
 Before the copy the driver writes `<TS>_consolidate_state.tsv` (`wsg`,
 `workspace`, `state`, `run_uid`) with every source’s bucket `in_flight`,
@@ -4631,9 +4631,9 @@ releases it and burns it while the other legs keep modelling.
     [`lnk_persist_init()`](https://newgraphenvironment.github.io/link/reference/lnk_persist_init.md)
     issued them for every group. Existing indexes and columns are now
     read from the catalog first and not re-issued.
-  - `schema_consolidate()` judges a copy on the bucket’s rows, not whole
-    tables, which move with the dispatcher’s own per-group replace.
-  - It refuses a source before anything is deleted when the destination
+  - `schema_consolidate()` judges a copy on the rows it staged, not on
+    the tables, which move with the dispatcher’s own per-group replace.
+  - It refuses a source before anything is copied when the destination
     lacks one of link’s core persist tables (`streams`, `barriers`, …; a
     missing habitat table is still only a note: `dest_missing_tables`):
     into an uninitialised schema it would copy only the log tables,
@@ -4650,10 +4650,15 @@ releases it and burns it while the other legs keep modelling.
     refuses a newer source; run
     [`lnk_persist_init()`](https://newgraphenvironment.github.io/link/reference/lnk_persist_init.md)
     on a persist schema that takes a consolidate outside a driver run.
-  - A dispatcher group can still read a cypher group mid-copy, some
-    tables copied and some not. The recompute settles access, mapping
-    code and the gated flags whatever it read; the downstream guard’s
-    warnings and `log.wsg_upstream` now depend on timing.
+  - A dispatcher group reads a cypher group either as it was or as it is
+    now, never some tables of each within one statement: the replace is
+    one transaction. Which of the two it reads depends on timing, and so
+    do the downstream guard’s warnings and `log.wsg_upstream`; the
+    recompute settles access, mapping code and the gated flags whatever
+    it read.
+  - That transaction holds its locks from its first table to its last,
+    so a dispatcher statement that needs a stronger one waits for it.
+    The log tables, which every group writes, are replaced last.
 - **The backup is taken once, before any leg writes.** It used to be
   taken inside the one consolidate, after the dispatcher had rebuilt its
   groups, so \#354 could restore only log rows from it. Now the driver
@@ -4666,7 +4671,15 @@ releases it and burns it while the other legs keep modelling.
   `fresh_default`‘s 241 groups, 2026-10-24). Its use is the earlier
   builds’ log history (#354) and a rollback of the whole schema to
   before the run: the recompute rebuilds access and mapping code, not
-  the persisted groups. Dispatcher-only runs take none, as before.
+  the persisted groups. Dispatcher-only runs take none, as before. The
+  dump goes to a private folder,
+  `${XDG_STATE_HOME:-~/.local/state}/link/backup/`, as
+  `<schema>_pre_run_<run stamp>.dump`. A run that ends well renames its
+  own to `<schema>_pre_run.dump`, over the last good run’s
+  (`run_backup_keep`); one that does not keeps both, because its own is
+  what undoes it, and a `--recompute-only` over all of its groups that
+  then finishes it does the rename, where this checkout holds the run’s
+  `run_wsgs.tsv` to tell that by.
 
 ### A group is recomputed once what it reads has landed (link#374)
 
@@ -4698,13 +4711,14 @@ on it only at the end.
   both sides.
 - **Landed.** A dispatcher group: its newest `log` row is the run’s and
   closed (`date_end` is written last). A remote group: its host’s row in
-  `<TS>_consolidate_state.tsv` is `ok` (written after the copy;
-  `in_flight` before, because a consolidate deletes and copies table by
-  table, not in one transaction). A SKIP, or a group outside the run,
-  has landed. A group on two hosts lands when both have landed it.
-  **Readiness fails closed:** an early recompute that reads too little
-  cannot be undone (the habitat gate only clears flags), so a failed
-  poll, an unreadable file or a row of another run starts nothing.
+  `<TS>_consolidate_state.tsv` is `ok`, written once the consolidate has
+  ended. There is no row before it starts, and while it runs
+  `in_flight`, which may be before or after the group’s rows were
+  swapped in. A SKIP, or a group outside the run, has landed. A group on
+  two hosts lands when both have landed it. **Readiness fails closed:**
+  an early recompute that reads too little cannot be undone (the habitat
+  gate only clears flags), so a failed poll, an unreadable file or a row
+  of another run starts nothing.
 - **Before the legs:** the persist init (every run now, not only with
   remote hosts), the log tables and the barrier views, before the backup
   (its `pg_dump` would make the view build wait). A view rebuild later
@@ -4891,11 +4905,11 @@ To recover a kept host: run its `ip_command` (a worker’s is the
 worker has none). **Only `groups`, never `groups_partial` or
 `groups_unknown`, and only where `groups_measured` is `yes`**: `groups`
 is then the finished work still on the host. `unsettled` means wait
-until nothing runs there and re-measure. `schema_consolidate` deletes
-its bucket on the dispatcher before it copies, so consolidating a group
-the host holds only in part loses the dispatcher’s copy of its persist
-rows (its log rows survive, link#354). Where both sides have a `log`
-table, consolidate refuses a source outright
+until nothing runs there and re-measure. `schema_consolidate` replaces
+its bucket’s rows on the dispatcher with what the host holds, so
+consolidating a group the host holds only in part loses the dispatcher’s
+copy of its persist rows (its log rows survive, link#354). Where both
+sides have a `log` table, consolidate refuses a source outright
 (`stage = "dest_log_newer"`, nothing deleted) when a group has a log row
 on the dispatcher and the source’s newest is older or absent: the
 persist tables carry no run id, so that newest row is what says which
@@ -4944,12 +4958,11 @@ records: the target is the operator’s infrastructure, and
   over ssh and hold its own database:
   `pg_control_system().system_identifier` differs from the dispatcher’s
   and every other worker’s. A worker on the dispatcher’s own database
-  would model into the dispatcher’s persist, and consolidate would
-  delete a bucket there and copy it back from the same, now empty,
-  table. Once the buckets resolve, its schema must hold no `streams` or
-  `streams_mapping_code` rows for a group of its bucket. The driver only
-  reads them: they may be that machine’s own builds, so remove them
-  deliberately or give the run another `--schema=`.
+  would model into the dispatcher’s persist, and consolidate refuses
+  such a source. Once the buckets resolve, its schema must hold no
+  `streams` or `streams_mapping_code` rows for a group of its bucket.
+  The driver only reads them: they may be that machine’s own builds, so
+  remove them deliberately or give the run another `--schema=`.
   `--preflight-only --workers=` runs the reach and identity checks.
 - **Prep** is `data-raw/worker_prep.sh`, piped over ssh, so no older
   copy is left on a machine that stays up. It owns one clone,

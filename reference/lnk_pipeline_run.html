@@ -38,7 +38,7 @@ streams_habitat_&amp;lt;sp&amp;gt; per species, barriers)."><meta property="og:i
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Run the link pipeline end-to-end for one watershed group</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.122.0/R/lnk_pipeline_run.R" class="external-link"><code>R/lnk_pipeline_run.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/R/lnk_pipeline_run.R" class="external-link"><code>R/lnk_pipeline_run.R</code></a></small>
       <div class="d-none name"><code>lnk_pipeline_run.Rd</code></div>
     </div>
 
@@ -93,7 +93,10 @@ localhost fwapg).</p></dd>
 <dt id="arg-schema">schema<a class="anchor" aria-label="anchor" href="#arg-schema"></a></dt>
 <dd><p>Working schema name. Default
 <code>paste0("working_", tolower(aoi))</code>. Per-WSG staging tables live
-here; dropped on exit when <code>cleanup_working = TRUE</code>.</p></dd>
+here; dropped on exit when <code>cleanup_working = TRUE</code>. A schema that holds
+results is refused before anything is written, because this one is dropped
+and made again: <code>fresh</code>, any <code>fresh_*</code>, the config's own
+<code>cfg$pipeline$schema</code>, and any schema holding a run-log table.</p></dd>
 
 
 <dt id="arg-dams">dams<a class="anchor" aria-label="anchor" href="#arg-dams"></a></dt>

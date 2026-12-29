@@ -51,7 +51,10 @@ lnk_pipeline_run(
 
   Working schema name. Default `paste0("working_", tolower(aoi))`.
   Per-WSG staging tables live here; dropped on exit when
-  `cleanup_working = TRUE`.
+  `cleanup_working = TRUE`. A schema that holds results is refused
+  before anything is written, because this one is dropped and made
+  again: `fresh`, any `fresh_*`, the config's own `cfg$pipeline$schema`,
+  and any schema holding a run-log table.
 
 - dams:
 

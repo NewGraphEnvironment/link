@@ -1,5 +1,36 @@
 # Changelog
 
+## link (development version)
+
+- **`state_clean.sh` needs a scope;
+  [`lnk_pipeline_run()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_run.md)
+  refuses a schema that holds results as its working schema.**
+  - `data-raw/state_clean.sh` with no scope lists what a full clean
+    would drop, and stops. A full clean is `--all`. Another host is
+    reached only when `--hosts=` or `--cy-workspaces=` names it, and
+    each one named is asked for a live run before anything is dropped
+    anywhere. `--schemas=` takes lower-case names, kills nothing, and
+    reloads the snapshot where it dropped `fresh`. `--skip-m1` and
+    `--skip-cy` are accepted and do nothing, and each is refused beside
+    a host it skips.
+  - [`lnk_pipeline_run()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_run.md)
+    stops where `schema` is `fresh`, any `fresh_*`, the config’s own
+    schema, or one that holds a run-log table.
+  - `schema_consolidate()` loads a source’s rows beside the ones they
+    replace and swaps them in as one transaction, so a copy that fails
+    leaves the old rows. A source that still holds its groups can be
+    collected again.
+  - `data-raw/study_area_run.sh` holds `--cy-workspaces=` to a pattern
+    and refuses `default`; `--preflight-only` refuses
+    `--refresh-primitives`. The dump it takes of the results schema goes
+    to a private folder, and a run that ends well replaces the last
+    one’s.
+  - `data-raw/recompute_parity.sh` puts back the rows it measured over
+    when a pass fails, a signal ends it or its output closes, and
+    refuses to start over a copy an earlier run left.
+  - `data-raw/compare_adms.R`, a one-off no longer used, is removed. No
+    output, token or `config_hash` moves.
+
 ## link 0.122.0
 
 - PUBLISH needs `--target`; the verify checks that the four snapshot
