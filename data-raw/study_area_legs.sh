@@ -81,7 +81,7 @@ EOF
   HOST_CONS_STATE[$ws]=in_flight
   CONS_FAILED="${CONS_FAILED:+$CONS_FAILED }$ws"
   CONS_EXCLUDED=$(.hosts_union "${CONS_EXCLUDED:-}" "${HOST_BUCKET_DONE[$ws]:-}")
-  HOST_WHY[$ws]="consolidate ended with no outcome ($2); its groups may be half-copied on the dispatcher"
+  HOST_WHY[$ws]="consolidate ended with no outcome ($2); its groups may or may not be on the dispatcher"
   echo "  ✗ $(.hosts_label "$ws"): $2 — KEEPING it; its groups stay in_flight and out of the recompute: ${HOST_BUCKET_DONE[$ws]:-none}"
 }
 

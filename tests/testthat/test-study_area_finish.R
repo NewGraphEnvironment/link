@@ -552,9 +552,10 @@ test_that("--recompute-only falls back to the log for a run with no run_wsgs.tsv
 
   writeLines(c("wsg\thost\tskip\trun_uid",
                sprintf("GGGG\tjob1\tno\t%s", finish_uid)), ro_file(w))
-  r <- run_finish_sh(w, sc, "run_expected_recompute_only AAAA,BBBB; echo \"EXP=$RO_EXPECT\"")
+  r <- run_finish_sh(w, sc, "run_expected_recompute_only AAAA,BBBB; echo \"EXP=$RO_EXPECT\"; echo \"KNOWN=$RO_RUN_KNOWN\"")
   expect_equal(r$status, 0L, info = r$out)
   expect_identical(printed(r, "EXP"), "AAAA,BBBB")
+  expect_match(r$out, "KNOWN=1")
   # Left out: the log's other groups and the file's GGGG.
   expect_match(r$out, "leave(s)? out 5 group", info = r$out)
   expect_match(r$out, "CCCC,EEEE,GGGG,HHHH,IIII", fixed = TRUE)
@@ -565,9 +566,10 @@ test_that("--recompute-only falls back to the log for a run with no run_wsgs.tsv
   r <- run_finish_sh(w, sc, "run_expected_recompute_only ''")
   expect_equal(r$status, 1L, info = r$out)
   expect_match(r$out, "FATAL", fixed = TRUE)
-  r <- run_finish_sh(w, sc, "run_expected_recompute_only AAAA; echo \"EXP=$RO_EXPECT\"")
+  r <- run_finish_sh(w, sc, "run_expected_recompute_only AAAA; echo \"EXP=$RO_EXPECT\"; echo \"KNOWN=$RO_RUN_KNOWN\"")
   expect_equal(r$status, 0L, info = r$out)
   expect_identical(printed(r, "EXP"), "AAAA")
+  expect_match(r$out, "KNOWN=0")
 })
 
 # --- a consolidate that refuses one source (link#358) -----------------------
@@ -1418,4 +1420,100 @@ test_that("the summary names the groups recomputed unchecked by what each recomp
                fixed = TRUE)
   expect_match(r$out, "of the groups the line rule added (link#546): AAAA", fixed = TRUE)
   expect_no_match(r$out, "BBBB")
+})
+
+# -- The run's dump of the persist schema ----------------------------------
+
+test_that("a run that ends well keeps its own dump, one that does not keeps both", {
+  skip_if_no_finish_lib()
+  conn <- skip_if_no_db()
+  sc <- finish_fixture(conn)
+  w <- finish_world()
+  withr::local_envvar(XDG_STATE_HOME = file.path(w, "state"))
+  d <- file.path(w, "state", "link", "backup")
+  dir.create(d, recursive = TRUE)
+  kept <- file.path(d, paste0(sc, "_pre_run.dump"))
+  mine <- file.path(d, paste0(sc, "_pre_run_20261018_000000.dump"))
+  writeLines("last good run", kept)
+  writeLines("this run", mine)
+  Sys.setFileTime(kept, Sys.time() - 3600)
+
+  # CCCC has no rows from this run, so the run is not complete
+  r <- run_finish_sh(w, sc, "run_finish AAAA,CCCC ''")
+  expect_gt(r$status, 0L)
+  expect_identical(readLines(kept), "last good run")
+  expect_identical(readLines(mine), "this run")
+
+  r <- run_finish_sh(w, sc, "run_finish AAAA,BBBB ''")
+  expect_identical(r$status, 0L, info = r$out)
+  expect_identical(readLines(kept), "this run")
+  expect_false(file.exists(mine))
+  # what callers read as the end is still the last line
+  expect_match(r$out, "=== study_area_run done ===$")
+})
+
+test_that("a pass over part of a run's groups leaves the run's dump", {
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  withr::local_envvar(XDG_STATE_HOME = file.path(w, "state"))
+  d <- file.path(w, "state", "link", "backup")
+  dir.create(d, recursive = TRUE)
+  kept <- file.path(d, "fresh_x_pre_run.dump")
+  mine <- file.path(d, "fresh_x_pre_run_20261018_000000.dump")
+  writeLines("last good run", kept)
+  writeLines("failed run", mine)
+  Sys.setFileTime(kept, Sys.time() - 3600)
+  r <- run_finish_sh(w, "fresh_x", "RO_RUN_ALL=AAAA,BBBB,CCCC; RO_EXPECT=AAAA,BBBB; run_backup_keep")
+  expect_match(r$out, "left out 1 of the run's groups, so the run's dump stays at", fixed = TRUE)
+  expect_identical(readLines(kept), "last good run")
+  expect_identical(readLines(mine), "failed run")
+  # with no list of the run's groups here, all of them cannot be told from some
+  r <- run_finish_sh(w, "fresh_x", "RO_RUN_ALL=AAAA,BBBB; RO_EXPECT=AAAA,BBBB; RO_RUN_KNOWN=0; run_backup_keep")
+  expect_match(r$out, "says which groups the run had, so its dump stays at")
+  expect_identical(readLines(kept), "last good run")
+  # over all of them it is the run's own end
+  r <- run_finish_sh(w, "fresh_x", "RO_RUN_ALL=AAAA,BBBB; RO_EXPECT=AAAA,BBBB; run_backup_keep")
+  expect_identical(readLines(kept), "failed run")
+  expect_false(file.exists(mine))
+})
+
+test_that("the rotation leaves a later run's dump and names a failed run's", {
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  withr::local_envvar(XDG_STATE_HOME = file.path(w, "state"))
+  d <- file.path(w, "state", "link", "backup")
+  # no dump, no folder: nothing to do, and nothing made
+  r <- run_finish_sh(w, "fresh_x", "run_backup_keep")
+  expect_identical(r$status, 0L)
+  expect_identical(r$out, "")
+  expect_false(dir.exists(d))
+
+  dir.create(d, recursive = TRUE)
+  kept <- file.path(d, "fresh_x_pre_run.dump")
+  mine <- file.path(d, "fresh_x_pre_run_20261018_000000.dump")
+  failed <- file.path(d, "fresh_x_pre_run_20261001_000000.dump")
+  other <- file.path(d, "fresh_x_y_pre_run_20261001_000000.dump")
+  for (f in c(kept, mine, failed, other)) writeLines(basename(f), f)
+  Sys.setFileTime(mine, Sys.time() - 3600)
+  r <- run_finish_sh(w, "fresh_x", "run_backup_keep")
+  expect_match(r$out, "a later run's dump is in place")
+  expect_match(r$out, paste("did not end well left", failed), fixed = TRUE)
+  expect_no_match(r$out, basename(other), fixed = TRUE)
+  expect_setequal(list.files(d), basename(c(kept, mine, failed, other)))
+})
+
+test_that("the driver's dump path is in the folder the backup makes private", {
+  skip_if_no_finish_lib()
+  script <- testthat::test_path("..", "..", "data-raw", "schema_consolidate.R")
+  e <- new.env(parent = globalenv())
+  sys.source(script, envir = e)
+  w <- finish_world()
+  for (x in c(file.path(w, "state"), "")) {
+    withr::local_envvar(XDG_STATE_HOME = x)
+    r <- run_finish_sh(w, "fresh_x", "run_backup_path")
+    expect_identical(dirname(r$out), e$consolidate_backup_dir())
+  }
+  drv <- readLines(finish_driver())
+  expect_length(grep("  BACKUP_DUMP=$(run_backup_path)", drv, fixed = TRUE), 1L)
+  expect_length(grep('" "$SCHEMA" "$BACKUP_DUMP" )', drv, fixed = TRUE), 1L)
 })

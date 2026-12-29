@@ -80,7 +80,10 @@
 #' @param loaded Named list from [lnk_load_overrides()].
 #' @param schema Working schema name. Default
 #'   `paste0("working_", tolower(aoi))`. Per-WSG staging tables live
-#'   here; dropped on exit when `cleanup_working = TRUE`.
+#'   here; dropped on exit when `cleanup_working = TRUE`. A schema that holds
+#'   results is refused before anything is written, because this one is dropped
+#'   and made again: `fresh`, any `fresh_*`, the config's own
+#'   `cfg$pipeline$schema`, and any schema holding a run-log table.
 #' @param dams Logical. When `TRUE` (default), pass `conn` as
 #'   `conn_tunnel` to [lnk_pipeline_prepare()] so the CABD dams step
 #'   runs from local `cabd.dams`. Pass `FALSE` to skip dams entirely.
@@ -178,6 +181,7 @@ lnk_pipeline_run <- function(conn, aoi, cfg, loaded,
     is.logical(habitat_gate), length(habitat_gate) == 1L, !is.na(habitat_gate),
     is.logical(log), length(log) == 1L
   )
+  .lnk_working_schema_check(conn, schema, cfg)
 
   # The output's name (#414), before anything writes: a config whose cuts,
   # access rules, gradient or flow the vocabulary has no live token for is
@@ -444,4 +448,38 @@ lnk_pipeline_run <- function(conn, aoi, cfg, loaded,
   }
 
   invisible(conn)
+}
+
+# Refuse a working schema that holds results: the run drops `schema` whole.
+# Judged by name first, then by contents. The config's schema is not enough to
+# go by: `default` names `fresh`, and its results are in `fresh_default`. The
+# log tables are what every persist schema has (.lnk_log_create_tables()) and no
+# working schema does.
+.lnk_working_schema_check <- function(conn, schema, cfg) {
+  refuse <- function(why) {
+    stop("schema = \"", schema, "\" cannot be the working schema: ", why,
+         ", and the working schema is dropped and made again. ",
+         "Leave `schema` at its default, or name one that holds no results.",
+         call. = FALSE)
+  }
+  if (grepl("^fresh(_|$)", schema)) {
+    refuse("`fresh` and `fresh_*` hold results")
+  }
+  if (identical(schema, cfg$pipeline$schema)) {
+    refuse("it is the config's own results schema")
+  }
+  found <- .lnk_schema_log_tables(conn, schema)
+  if (length(found) > 0L) {
+    refuse(paste0("it holds results (", paste(found, collapse = ", "), ")"))
+  }
+  invisible(TRUE)
+}
+
+# The run-log tables a schema holds, by name. `schema` is one lnk_pipeline_run()
+# has checked is a bare identifier.
+.lnk_schema_log_tables <- function(conn, schema) {
+  DBI::dbGetQuery(conn, sprintf(
+    "SELECT tablename FROM pg_catalog.pg_tables
+      WHERE schemaname = '%s' AND tablename IN (%s) ORDER BY tablename",
+    schema, paste0("'", names(.lnk_log_specs()), "'", collapse = ", ")))$tablename
 }

@@ -79,6 +79,9 @@
 # in the background through spin and prep, after the dispatcher's persist is
 # initialised; no leg is dispatched until it has succeeded (link#369). A
 # pg_dump running beside the dispatcher would stall its groups' log-table DDL.
+# It goes to a private folder, ${XDG_STATE_HOME:-~/.local/state}/link/backup; a
+# run that ends well puts its dump in place of the last good run's, and one that
+# does not keeps both, since its own is what undoes it.
 #
 # Pre-flight gates (link#246) — two blocks, because they answer two
 # different questions:
@@ -124,7 +127,8 @@
 #                           driver owns (~/Projects/repo/link_worker) by
 #                           load_all; never burned (RUNBOOK §8d, "Persistent
 #                           workers").
-#   --preflight-only        run the local gates and exit (no spend)
+#   --preflight-only        run the local gates and exit (no spend; not with
+#                           --refresh-primitives, which writes)
 #   --keep-working          keep each group's working_<wsg> after it models
 #                           (LNK_KEEP_WORKING=1 on both legs); by default
 #                           wsg_run_one.R drops it once the group's log row
@@ -448,6 +452,14 @@ else
     echo "FATAL: --wsgs= is for --recompute-only; a run's groups come from --focal" >&2; exit 1; }
 fi
 
+# --preflight-only writes nothing but its own logs; the refresh drops and
+# reloads the input tables.
+if [ "$PREFLIGHT_ONLY" = "1" ] && [ "$REFRESH_PRIMITIVES" = "1" ]; then
+  echo "FATAL: --preflight-only writes only its own logs, so it takes no --refresh-primitives." >&2
+  echo "  To refresh first: bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force" >&2
+  exit 1
+fi
+
 # --config and --schema are interpolated into the cypher ssh command strings
 # inside '...', like --run-label: refuse anything that could close the quote
 # (link#246 code-check).
@@ -463,6 +475,13 @@ done
 case "$CY_WS" in
   *$'\n'*) echo "FATAL: --cy-workspaces= holds a newline" >&2; exit 1 ;;
 esac
+# Each name is pasted into commands and file names, and a cypher under it is
+# made and destroyed. `default` is not the driver's to name: a machine that is
+# kept up lives in that workspace.
+if [ -n "$CY_WS" ] && ! [[ "$CY_WS" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*(,[A-Za-z0-9][A-Za-z0-9_-]*)*$ ]]; then
+  echo "FATAL: --cy-workspaces= takes comma-separated names of A-Z a-z 0-9 _ - (not starting with - or _; got '$CY_WS')" >&2
+  exit 1
+fi
 IFS=',' read -ra CY_WS_ARR <<< "$CY_WS"
 [ -n "$CY_WS" ] || CY_WS_ARR=()
 N_CY=${#CY_WS_ARR[@]}
@@ -498,6 +517,10 @@ done
 for ws in ${CY_WS_ARR[@]+"${CY_WS_ARR[@]}"}; do
   if [[ "$ws" =~ ^(worker[0-9]+|dispatcher)$ ]]; then
     echo "FATAL: --cy-workspaces= may not name '$ws', which keys a worker or the dispatcher" >&2
+    exit 1
+  fi
+  if [ "$ws" = "default" ]; then
+    echo "FATAL: --cy-workspaces= may not name 'default': this driver makes and destroys what it names" >&2
     exit 1
   fi
 done
@@ -1475,9 +1498,8 @@ q(status = if (res$ok) 0L else 1L)' "$CONFIG" 2>&1 | sed 's/^/    /'; exit "${PI
 
 # preflight_workers: before any spend. Each worker answers over ssh (judged on
 # what it prints), and its database is neither the dispatcher's nor another
-# worker's: consolidate DELETEs a bucket on the dispatcher and then copies it
-# from the source, so a source that is the dispatcher's own database would copy
-# back nothing, and a leg there would model into the dispatcher's persist.
+# worker's: consolidate deletes a bucket from the source once it is copied, so it
+# refuses a source that is the dispatcher's own database, and a leg there would model into the dispatcher's persist.
 preflight_workers() {
   local fail=0 ws id seen="" mine
   mine=$(host_db_id local) || { echo "  ✗ could not read the dispatcher's database identity"; return 1; }
@@ -2056,6 +2078,9 @@ if [ "$N_HOSTS" -gt 0 ]; then
   # The outcome goes to a file, read before dispatch: the rc of a background
   # job is not something a later bare `wait` must be trusted to keep.
   BACKUP_RC_FILE="$LOG_DIR/${TS}_backup.rc"
+  # A private folder; a run that ends well leaves one dump there
+  # (run_backup_keep, study_area_finish.sh).
+  BACKUP_DUMP=$(run_backup_path)
   rm -f "$BACKUP_RC_FILE"
   phase_begin backup
   ( brc=0
@@ -2063,13 +2088,13 @@ if [ "$N_HOSTS" -gt 0 ]; then
       Rscript -e "
 suppressPackageStartupMessages(pkgload::load_all(quiet = TRUE))
 source('data-raw/schema_consolidate.R')
-schema_consolidate_backup('$SCHEMA', '/tmp/${SCHEMA}_pre_run_${TS}.dump')
-" ) > "$LOG_DIR/${TS}_backup.log" 2>&1 || brc=$?
+schema_consolidate_backup(commandArgs(TRUE)[1], commandArgs(TRUE)[2])
+" "$SCHEMA" "$BACKUP_DUMP" ) > "$LOG_DIR/${TS}_backup.log" 2>&1 || brc=$?
     echo "$brc" > "$BACKUP_RC_FILE"
     phase_end backup "" "" "$([ "$brc" = "0" ] && echo ok || echo failed)" quiet
     exit "$brc" ) >> "$LOG_DIR/${TS}_backup.log" 2>&1 &
   BACKUP_PID=$!
-  echo "  backup -> /tmp/${SCHEMA}_pre_run_${TS}.dump (see $LOG_DIR/${TS}_backup.log)"
+  echo "  backup -> $BACKUP_DUMP (see $LOG_DIR/${TS}_backup.log)"
 fi
 
 # --- prep workers (link#376), in the background beside the cyphers' spin ---
