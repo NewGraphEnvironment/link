@@ -1,0 +1,71 @@
+
+=== run under verification ===
+20261229_051003-66232425|700|15|15|1|v0.7.15-60-gff36d9f|env|2026-12-29 05:15:00.709393+00|2026-12-29 06:19:04.673175+00
+expected_n = 15
+
+=== 1. Provenance per host ===
+m4|15|15|15|15|15|15|15|0|0|2026-12-29 05:18:56.811153+00|2026-12-29 06:19:04.673175+00
+
+=== 1b. Provenance verdict (per host) ===
+m4|OK
+
+=== 1c. Started but never finished (must be empty, or every row superseded) ===
+
+=== 2. The distinct SHAs -- all hosts must agree ===
+ca2a9ba1bb4236270efd08d84d52961eba2bafd5|3ad8dea66737e5de329fa9515d487875cd78a446|9d1ed83bb53a75f66214087568bcbec99b8bf8ce|v0.7.15-60-gff36d9f|2026-12-23T03:42:22+00:00
+
+=== 2b. Inputs every host must agree on (must be one row) ===
+1|OK
+
+=== 2c. Loaded inputs every host must agree on (link#451) ===
+bcfishobs.observations|1|0|0|15|OK
+cabd.dams|0|15|1|0|OK
+fresh.modelled_stream_crossings|1|0|0|15|OK
+whse_fish.pscis_assessment_svw|0|15|1|0|OK
+
+=== 3. Coverage: every WSG of this run has streams rows ===
+BULL|21302
+CANO|11156
+CLRH|29997
+COLR|34945
+DUNC|26427
+ELKR|38402
+KETL|45330
+KHOR|33149
+KOTL|39403
+KOTR|37702
+LARL|35120
+REVL|27289
+SLOC|21471
+SMAR|34938
+UARL|30731
+
+=== 4. Modelled vs recomputed -- the difference, per WSG ===
+BULL|t|t|2026-12-29 05:32:09.842439+00|2026-12-29 06:08:07.483605+00|ok
+CANO|t|t|2026-12-29 05:53:36.944464+00|2026-12-29 06:08:51.807386+00|ok
+CLRH|t|t|2026-12-29 05:40:36.78173+00|2026-12-29 06:08:18.046131+00|ok
+COLR|t|t|2026-12-29 06:07:20.693553+00|2026-12-29 06:08:18.52577+00|ok
+DUNC|t|t|2026-12-29 06:11:14.816512+00|2026-12-29 06:16:53.780274+00|ok
+ELKR|t|t|2026-12-29 05:46:14.802764+00|2026-12-29 06:08:27.374473+00|ok
+KETL|t|t|2026-12-29 06:16:16.063038+00|2026-12-29 06:16:46.041419+00|ok
+KHOR|t|t|2026-12-29 06:02:59.490651+00|2026-12-29 06:08:19.128636+00|ok
+KOTL|t|t|2026-12-29 05:24:16.826737+00|2026-12-29 06:19:36.232525+00|ok
+KOTR|t|t|2026-12-29 05:57:49.738272+00|2026-12-29 06:08:20.285359+00|ok
+LARL|t|t|2026-12-29 05:18:56.811153+00|2026-12-29 06:16:46.462484+00|ok
+REVL|t|t|2026-12-29 05:35:59.135977+00|2026-12-29 06:08:34.26835+00|ok
+SLOC|t|t|2026-12-29 06:19:04.673175+00|2026-12-29 06:22:12.86147+00|ok
+SMAR|t|t|2026-12-29 05:51:21.840657+00|2026-12-29 06:08:21.760323+00|ok
+UARL|t|t|2026-12-29 05:28:34.338092+00|2026-12-29 06:08:17.454339+00|ok
+
+=== 5. Whole-schema picture: the mixture this run leaves behind ===
+57
+57
+3
+
+=== 6. ASSERTIONS (raise, so this script can actually fail) ===
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  one holder per position (link#386): judged 15 group(s) built at 0.93.0 or later
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  PSCIS placement (link#529): judged 15 group(s) built at 0.96.0 or later
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  PASS: run 20261229_051003-66232425 -- 15 WSG(s), all modelled, recomputed, settled, segmented and provenanced
+DO
+
+=== verify: OK ===

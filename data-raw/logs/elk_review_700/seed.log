@@ -1,0 +1,8 @@
+ELKR: loaded BULL, CANO, CLRH, COLR, KHOR, KOTL, KOTR, LARL, REVL, SMAR, UARL
+seeded 11 of 11 group(s) into fresh_default_tuned_parent
+ELKR: loaded BULL, CANO, CLRH, COLR, KHOR, KOTL, KOTR, LARL, REVL, SMAR, UARL
+seeded 11 of 11 group(s) into fresh_default_tuned_review
+barriers: 1029175 rows in 27 groups copied, 0 differ
+barrier_overrides: 4509 rows in 25 groups copied, 0 differ
+log_downstream_load: 54 rows in 27 groups copied, 0 differ
+the four groups' parent rows: 199189 fe936f03572e7a2943a7d0791eac07d0 before, 199189 fe936f03572e7a2943a7d0791eac07d0 after

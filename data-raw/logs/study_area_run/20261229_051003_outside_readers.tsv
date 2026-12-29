@@ -1,0 +1,4 @@
+wsg	class	reason	reads
+FRCN	refused	config_differs;path_changed:15	CANO,CLRH,COLR,KHOR,LARL,REVL,UARL
+OKAN	refused	config_differs;path_changed:15	CANO,CLRH,COLR,KETL,KHOR,LARL,REVL,UARL
+SIML	refused	config_differs;path_changed:15	CANO,CLRH,COLR,KHOR,LARL,REVL,UARL

@@ -1,0 +1,3 @@
+"wsg","species","total_segs","match_pct","n_diffs","top_pattern","top_pattern_count"
+"ELKR","BT",36553,90.22,3574,"SPAWN;DAM;INTERMITTENT | ACCESS;DAM;INTERMITTENT",403
+"ELKR","WCT",36553,92.33,2802,"REAR;DAM | ACCESS;DAM",365

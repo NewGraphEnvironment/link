@@ -59,39 +59,40 @@ Changed by the review: a precondition on the minimal schema, what the copy step 
 
 ## Phase 3: Export
 
-- [ ] `publish.sh seed build check`: copy the live export, export the five groups of `default_tuned_review` into it, then: its parts equal the database both ways; its rows for the four groups equal the live `default_tuned_parent` parts but for the config's name; the entries of `default` and `default_tuned_parent` are the live ones, `version_id` aside
-- [ ] `publish.sh publish`, refused if the live manifest moved since the copy, then `readback`. If the harness refuses the upload, report it, hand over the one command and stop there. Do not go round it
+- [x] `publish.sh seed build check`: copy the live export, export the five groups of `default_tuned_review` into it, then: its parts equal the database both ways; its rows for the four groups equal the live `default_tuned_parent` parts but for the config's name; the entries of `default` and `default_tuned_parent` are the live ones, `version_id` aside
+- [x] `publish.sh publish`, refused if the live manifest moved since the copy, then `readback`. If the harness refuses the upload, report it, hand over the one command and stop there. Do not go round it
 
 ## Phase 4: Grade it, in the knowledge repository
 
 On a branch there with its own pull request; the merge stays with the owner. Changed by the review: which checkout.
 
-- [ ] Work in the checkout that made the last set, the one whose `data/publish/review_grade/manifest.json` names run `20261228_165453-72817119`: git ignores the curves, the published grade tables and the last set, and a new worktree has none. If it is gone, restore the curves and tables as 0326's header says (`PULL=TRUE scripts/0336-archive.R`, then with `GRADES=TRUE`) and download the last set from the bucket before anything is published over it
+- [x] Work in the checkout that made the last set, the one whose `data/publish/review_grade/manifest.json` names run `20261228_165453-72817119`: git ignores the curves, the published grade tables and the last set, and a new worktree has none. If it is gone, restore the curves and tables as 0326's header says (`PULL=TRUE scripts/0336-archive.R`, then with `GRADES=TRUE`) and download the last set from the bucket before anything is published over it
 
 - [x] Tests first, then the key table (`R/review_grade.R`): an underpowered key may draw its published rule or `default`, and reads `published` or `default`; anything else is still refused. WCT rearing then reads underpowered, published, grades withheld. WCT spawning reads as `default`
 - [x] Tests first, then `STAGE=published` in `data-raw/review_grade_check.R`: a key and group with no accessible stretch in both the new set and the published one passes and is logged as such; accessible in one and not in the other still fails. Move the decision into `R/` so it can be tested
 - [x] `scripts/0326-review-grade.R`: the defaults for config, schema and groups, and its header; `scripts/README.md`
-- [ ] `/code-check` and commit before the run: each recorded pass names the code it was made with. Copy `data/publish/` aside first, since a run empties it
-- [ ] `STAGE=known` with no `SCHEMA` set, then 0326 with `LINK_REPO` naming a checkout that holds the build's commit, then `STAGE=published` and `STAGE=export` (after Phase 3's upload). The new schema holds one run, so no views are needed; if a group had to be modelled again, make them as `rearing_limits_690/grade_views.sql` does
-- [ ] Against the last set: all 902,391 rows of the four groups the same; ELKR adds rows for bull trout rearing and spawning, grayling rearing (all `not_accessible`) and WCT rearing (all `withheld`); the other twelve keys' words the same but for groups, config and run, WCT rearing's aside
-- [ ] `PUBLISH=TRUE`, then `STAGE=readback`. `research/review_grades.md` and the logs in the pull request
+- [x] `/code-check` and commit before the run: each recorded pass names the code it was made with. Copy `data/publish/` aside first, since a run empties it
+- [x] `STAGE=known` with no `SCHEMA` set, then 0326 with `LINK_REPO` naming a checkout that holds the build's commit, then `STAGE=published` and `STAGE=export` (after Phase 3's upload). The new schema holds one run, so no views are needed; if a group had to be modelled again, make them as `rearing_limits_690/grade_views.sql` does
+- [x] Against the last set: all 902,391 rows of the four groups the same; ELKR adds rows for bull trout rearing and spawning, grayling rearing (all `not_accessible`) and WCT rearing (all `withheld`); the other twelve keys' words the same but for groups, config and run, WCT rearing's aside
+- [x] `PUBLISH=TRUE`, then `STAGE=readback`
+- [ ] `research/review_grades.md` and the logs in the pull request
 
 ## Phase 5: The review set and its tiles
 
-- [ ] Merge main in, commit, tree clean. Download the published `segments.parquet` first, since publishing replaces it
-- [ ] Build the set into a directory outside the checkout; prove it with a copy of `rearing_limits_690/review_set_proof.R`. ELKR has 38,402 segments in the live `default` export, so expect 1,941,640 rows (six keys there) and 1,055,999 with a grade row (four). That proof fixes 12 keys in four places, six species, four groups and both totals (one again in the GDAL check), and compares the whole set with the last: all move, and the last comparison is held to the four groups. The four groups' rows equal the last set's in every column; WCT rearing's two flags give the km of Phase 2
-- [ ] Publish it; read back by sha256, and refused unsigned
-- [ ] Build, prove and publish the tiles with #694's command and a copy of its proof. `keys.json` names five groups, gives `WCT_rear_v1` and `WCT_spawn_v1` a column prefix, and says underpowered and withheld for WCT rearing. The receipt names this set
-- [ ] Look at it: the check page (`data-raw/logs/review_tiles_694/page.html`) opened on the Elk for WCT rearing and spawning, bull trout rearing and grayling rearing. Both sides of WCT rearing must be told apart, and the Elk River's largest stretch looked at for WCT spawning
+- [x] Merge main in, commit, tree clean. Download the published `segments.parquet` first, since publishing replaces it
+- [x] Build the set into a directory outside the checkout; prove it with a copy of `rearing_limits_690/review_set_proof.R`. ELKR has 38,402 segments in the live `default` export, so expect 1,941,640 rows (six keys there) and 1,055,999 with a grade row (four). That proof fixes 12 keys in four places, six species, four groups and both totals (one again in the GDAL check), and compares the whole set with the last: all move, and the last comparison is held to the four groups. The four groups' rows equal the last set's in every column; WCT rearing's two flags give the km of Phase 2
+- [x] Publish it; read back by sha256, and refused unsigned
+- [x] Build, prove and publish the tiles with #694's command and a copy of its proof. `keys.json` names five groups, gives `WCT_rear_v1` and `WCT_spawn_v1` a column prefix, and says underpowered and withheld for WCT rearing. The receipt names this set
+- [x] Look at it: the check page (`data-raw/logs/review_tiles_694/page.html`) opened on the Elk for WCT rearing and spawning, bull trout rearing and grayling rearing. Both sides of WCT rearing must be told apart, and the Elk River's largest stretch looked at for WCT spawning
 
 ## Phase 6: Docs
 
-- [ ] `data-raw/logs/elk_review_700/README.md`: the question, the answer with km, the runs, the limits
-- [ ] RUNBOOK §6b (the token table's "every bundle but two"; the review bundle: what it changes, what it shares, how to rebuild it), §6d (the review set's config and groups, WCT, the order after a new build), §7's thresholds row
-- [ ] Copies the review found outside that list (round 4): RUNBOOK's "the four limits" of `keys.json` (seven now), the km with no segment and the row count of the set, and §7's list of thin bundles, which lacks this one; CLAUDE.md's #694 and #332 blocks (`default_tuned_parent`, four groups, 12 keys, their counts)
-- [ ] `research/minimal_network.md` or `research/habitat_thresholds.md`: what the tuned WCT rule draws in the Elk against `default`. The second is at the research check's length limit, so take out as much as goes in
-- [ ] `inst/extdata/configs/default_tuned/README.md`: point to the review bundle where it says WCT keeps `default`'s values
-- [ ] CLAUDE.md status block, and the #690 block's line on large rivers (`findings.md`, "To carry into the later phases"); NEWS bullet; PR body `Bump: minor`
+- [x] `data-raw/logs/elk_review_700/README.md`: the question, the answer with km, the runs, the limits
+- [x] RUNBOOK §6b (the token table's "every bundle but two"; the review bundle: what it changes, what it shares, how to rebuild it), §6d (the review set's config and groups, WCT, the order after a new build), §7's thresholds row
+- [x] Copies the review found outside that list (round 4): RUNBOOK's "the four limits" of `keys.json` (seven now), the km with no segment and the row count of the set, and §7's list of thin bundles, which lacks this one; CLAUDE.md's #694 and #332 blocks (`default_tuned_parent`, four groups, 12 keys, their counts)
+- [x] `research/minimal_network.md` or `research/habitat_thresholds.md`: what the tuned WCT rule draws in the Elk against `default`. The second is at the research check's length limit, so take out as much as goes in
+- [x] `inst/extdata/configs/default_tuned/README.md`: point to the review bundle where it says WCT keeps `default`'s values
+- [x] CLAUDE.md status block, and the #690 block's line on large rivers (`findings.md`, "To carry into the later phases"); NEWS bullet; PR body `Bump: minor`
 
 ## Owed at the end (reported, done after merge)
 

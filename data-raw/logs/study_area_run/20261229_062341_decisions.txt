@@ -1,0 +1,2 @@
+  focal ELKR: 1 kept
+    BT,GR,KO,RB,WCT: 1 group (ELKR)

@@ -33,6 +33,10 @@
 - `minimal` was refused at 06:23 by the input check: the fish observations have a newer version at their source. The plan's answer is `--preflight-note`, never a reload. The live export's manifest was read again and is unchanged, and the loaded observations are the version `tuned` read. Restarted 06:23:41 at the same commit, `ca2a9ba1`, for `minimal parents seed parent review keep verify`
 - Next, once that chain ends: the proofs and their altered copies, then the export
 
+- Chain done 07:34 UTC; all four runs pass `study_area_verify.sql`. Proofs: 18 of 18 and 13 of 13 after one check was corrected (`findings.md`, "Measured on the builds"), each altered copy failing its own
+- Published, each read back: the export (07:48), the grades (07:50), the review set (07:52), the tiles (07:54). The five screens were looked at: both sides of cutthroat rearing are told apart, spawning is drawn along the lower Elk River, grayling is empty
+- Phase 6 written. Next: review round 5 over everything since `ec5020db`, the suite, the knowledge repository's write-up and pull request, then the archive and this pull request
+
 ### Resume
 
 ```

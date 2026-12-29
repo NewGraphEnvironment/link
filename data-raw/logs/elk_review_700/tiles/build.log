@@ -1,0 +1,5 @@
+2026-12-29T07:52:31Z BUILD from s3://fresh-bc/habitat/review_segment
+237591 features, 55702316 bytes of geometry and attributes, 6992909 bytes of string pool, 0 bytes of vertices, 0 bytes of nodes
+2026-12-29T07:53:15Z built 237591 features, 78.1 MB in 0.7 min
+2026-12-29T07:53:15Z review set recipe_id baf745389085a1ea3349943f1245bcbab9e49d106239063e90e3f3a9ab8465ed
+2026-12-29T07:53:15Z recipe_id 97fd593add73a3d5fa720067e360b2319f7a4775f11b7e31ed36a2b5a4ab1a33

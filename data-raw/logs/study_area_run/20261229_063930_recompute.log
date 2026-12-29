@@ -1,0 +1,10 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] ELKR prologue 0.96 s
+NOTICE:  table "zz_lnk_access_prior_elkr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_elkr" does not exist, skipping
+
+[wsg_recompute_one] ELKR downstream check pass in 1.1 s
+[wsg_recompute_one] ELKR habitat gate: 12901 segments (3561.299 km) settled
+[wsg_recompute_one] ELKR recomputed in 0.66 min (persist=fresh_default_tuned_parent)

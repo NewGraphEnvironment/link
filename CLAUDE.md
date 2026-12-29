@@ -17,6 +17,17 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-29) — the Elk River in the habitat review groups, with cutthroat's tuned rearing rule drawn (#700)
+
+**`default_tuned_review` (`extends: default_tuned_parent`, schema `fresh_default_tuned_review`) draws westslope cutthroat (WCT) rearing by its published rule, and the review set and its tiles read it in place of `default_tuned_parent`.** The rule is underpowered (six groups), so no other bundle takes it and its grades are withheld. The set covers BULK, ELKR, MORR, PINE and SETN (run `20261229_065028-3e7a75b1`): 1,941,640 rows, 237,591 segments, 14 keys. In ELKR the rule draws 2,514.9 km of WCT rearing against `default`'s 2,049.3; against `default_tuned_parent` nothing but WCT rearing and its mapping code moves (+630.2 km). Published: the export (beside the other configs), the knowledge repository's grades, the set and its tiles, whose `keys.json` carries seven limits. No token and no other bundle's `config_hash` moves. Mechanics: RUNBOOK §6b, §6d. Evidence: `data-raw/logs/elk_review_700/`.
+
+**Owed:** tell the knowledge repository's review-map umbrella and the map's own repository the new config, run, group and WCT's columns; the pre-run gate before the next provincial run (`inst/extdata/` changed); drop `zz700_kept`, the build worktree and the export copy, on the owner's word.
+
+**Facts not worth re-deriving:**
+- **WCT spawning differs between the two sides without a tuned rule:** both use `default`'s limits, one by flow and one by width, so 263 of the 269 km `default` alone draws are streams under the minimum flow.
+- **The lake and wetland rearing rules take no slope or flow limit,** so a gain can fail the tuned limits and be right.
+- **The input check compares the source's version at each launch,** so a chain of runs can pass it and be refused at a later step; a `--preflight-note` keeps every step on one version.
+
 ## Status (2026-12-28) — no upper flow limit on chinook, coho and steelhead rearing in the tuned bundles (#690)
 
 **`default_tuned`'s `rear_mad_max` for CH, CO and ST is open (9999, from 100, 40 and 60 m³/s), and `default_tuned_parent` and `default_tuned_xing` inherit it.** No fish record set the limits and knowledge's published rules carry none (owner). `thresholds_knowledge_fill.R` opens them from a named list (`open_cells`); `default` keeps its own. MORR, BULK, PINE and SETN are rebuilt under both `default_tuned` and `default_tuned_parent` at `5c875557`: rearing gains 255 km (CH), 364 (CO) and 362 (ST), all on the Bulkley, Morice, Fraser and Bridge rivers above an old limit; none is lost, and no segment, access, barrier, other species or stage moves. Published again: the export (run `20261228_165453-72817119`), knowledge's grades (the same row for row), the review set and its tiles, which now carry a fourth limit to read. No token moves; `config_hash` moves for the three bundles. Mechanics: RUNBOOK §6b (what a changed threshold rebuilds), §6d (the order after a new build), §7. Evidence: `data-raw/logs/rearing_limits_690/`.
@@ -24,12 +35,12 @@ The settled findings behind the methods (what is known, with provenance and the 
 **Owed:** tell the knowledge repository's review-map umbrella the new run; the pre-run gate before the next provincial run (`inst/extdata/` changed); the crossing-rule trial maps and the BULK and MORR change tiles still show the old limits, rebuilt only on the owner's word; drop `zz690_before`, `zz690_kept`, `zz690_grade`, `fresh_default_minimal_mad` and the build worktree, on the owner's word.
 
 **Facts not worth re-deriving:**
-- **The other 45 groups in `fresh_default_tuned` still hold habitat at the old limits:** only their barrier rows are current, so read or export no other group's rearing from that schema.
-- **Whether coho and steelhead use large rivers has not been studied yet** (the knowledge repository has it in hand); rearing drawn there is the whole channel line.
+- **38 groups in `fresh_default_tuned` still hold habitat at the old limits** (all but these four and the 15 #700 built): only their barrier rows are current, so read or export no other group's rearing from that schema.
+- **Young chinook and coho are caught above the old limits; for steelhead the electrofishing records cannot say,** and two reports describe rearing in the Bulkley and Morice main stems (the knowledge repository's `research/large_rivers.md`). Rearing drawn there is the whole channel line, and the catches are from its margins.
 
 ## Status (2026-12-28) — map tiles of the habitat review set (#694)
 
-**`lnk_review_tiles_build()` makes one PMTiles file from a review set (#332), with no database:** a line per segment (199,189 in MORR, BULK, PINE and SETN), access per species, and the two configs' habitat per species and stage, with the grade, or why there is none, where the review set has one. A column is absent from a segment where the set is blank. `keys.json` beside it says what each rule is. Published privately at `s3://fresh-bc/habitat/review_tiles/` (65.8 MB), each build replacing it; PUBLISH refuses tiles made from another review set than the published one. Contract `inst/extdata/review_tiles_v1.yaml`; driver `data-raw/habitat_review_tiles_publish.R`. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §6d, "The review tiles". Evidence: `data-raw/logs/review_tiles_694/`.
+**`lnk_review_tiles_build()` makes one PMTiles file from a review set (#332), with no database:** a line per segment (237,591 in BULK, ELKR, MORR, PINE and SETN since #700), access per species, and the two configs' habitat per species and stage, with the grade, or why there is none, where the review set has one. A column is absent from a segment where the set is blank. `keys.json` beside it says what each rule is. Published privately at `s3://fresh-bc/habitat/review_tiles/` (78.1 MB), each build replacing it; PUBLISH refuses tiles made from another review set than the published one. Contract `inst/extdata/review_tiles_v1.yaml`; driver `data-raw/habitat_review_tiles_publish.R`. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §6d, "The review tiles". Evidence: `data-raw/logs/review_tiles_694/`.
 
 **Owed:** tell the knowledge repository the path, the layer, the column names and `keys.json`; tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_tiles/` too; after any new review set, build and publish the tiles again.
 
@@ -39,14 +50,14 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-12-28) — the habitat review set: two configs, the grades and the lines in one GeoParquet (#332)
 
-**`lnk_review_build()` joins `default_tuned_parent`'s and `default`'s habitat to the knowledge repository's grades for MORR, BULK, PINE and SETN, and cuts each segment's line from the atlas:** 1,711,228 rows (199,189 segments, 12 keys of species and stage), published privately at `s3://fresh-bc/habitat/review_segment/` as `segments.parquet`, `keys.parquet` and `receipt.json`, each build replacing it. Contract `inst/extdata/review_segment_v1.yaml`; driver `data-raw/habitat_review_publish.R`. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §6d, "The review set". Evidence: `data-raw/logs/review_segment_332/`.
+**`lnk_review_build()` joins `default_tuned_review`'s and `default`'s habitat to the knowledge repository's grades for BULK, ELKR, MORR, PINE and SETN (#700; the first four and `default_tuned_parent` until then), and cuts each segment's line from the atlas:** 1,941,640 rows (237,591 segments, 14 keys of species and stage), published privately at `s3://fresh-bc/habitat/review_segment/` as `segments.parquet`, `keys.parquet` and `receipt.json`, each build replacing it. Contract `inst/extdata/review_segment_v1.yaml`; driver `data-raw/habitat_review_publish.R`. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §6d, "The review set". Evidence: `data-raw/logs/review_segment_332/`.
 
 **Owed:** tell the knowledge repository the path, the columns, the row count and the four species with no key (CM, KO, PK, RB); tell the infrastructure repository that a public read grant on `habitat/` must leave out `review_grade/` and `review_segment/`; fresh 0.62.0 and a current crate into each host's shared library.
 
 **Facts not worth re-deriving:**
-- **Some atlas lines have no segment:** the builds model none without a local watershed code (1,107 of 65,617 km in the four groups, mostly side channels), so a gap on a map of segments is not "no habitat".
+- **Some atlas lines have no segment:** the builds model none without a local watershed code (1,276 of 78,273 km in the five groups, mostly side channels), so a gap on a map of segments is not "no habitat".
 - **duckdb 1.5 reads a GeoParquet column as its own `GEOMETRY` type;** `SET enable_geoparquet_conversion = false` gives the stored WKB.
-- **A new `default_tuned_parent` export or new grades stop the next build unless the two agree** on the run, the hash and the groups; a new `default` export stops it only where its segments or access differ.
+- **A new `default_tuned_review` export or new grades stop the next build unless the two agree** on the run, the hash and the groups; a new `default` export stops it only where its segments or access differ.
 
 ## Status (2026-12-26) — filled-discharge exports, test schemas named per run, remote drops that report failure (#683)
 

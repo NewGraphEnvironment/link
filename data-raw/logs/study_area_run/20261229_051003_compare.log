@@ -1,0 +1,15 @@
+[study_area_compare] 23 rows across 12/12 WSGs -> ~/Projects/repo/link-700-build/data-raw/logs/study_area_run/20261229_051003_compare.csv
+# A tibble: 23 × 7
+   wsg   species total_segs match_pct n_diffs top_pattern      top_pattern_count
+ * <chr> <chr>        <int>     <dbl>   <int> <chr>                        <int>
+ 1 BULL  BT           19966      71.7    5656 "ACCESS;MODELLE…              1371
+ 2 BULL  WCT          19966      88.3    2343 "REAR;DAM | ACC…               269
+ 3 CANO  BT           10873      94.2     629 "REAR;DAM | ACC…               145
+ 4 CLRH  BT           29234      94.5    1604 "SPAWN;DAM;INTE…               334
+ 5 CLRH  WCT          29234      94.1    1718 "REAR;DAM | ACC…              1025
+ 6 COLR  BT           34219      91.8    2792 "SPAWN;DAM | AC…               418
+ 7 COLR  WCT          34219      92.5    2552 "REAR;DAM | ACC…               733
+ 8 ELKR  BT           36553      90.4    3494 "SPAWN;DAM;INTE…               419
+ 9 ELKR  WCT          36553      92.9    2603 "REAR;DAM | ACC…               347
+10 KHOR  BT           32437      86.7    4328 "SPAWN;DAM | AC…              1213
+# ℹ 13 more rows

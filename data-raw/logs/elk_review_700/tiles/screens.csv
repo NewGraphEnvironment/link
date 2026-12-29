@@ -1,0 +1,6 @@
+"screen","rule_id","near","zoom","segments_read","equal_to_the_set","drawn_by_tuned","drawn_by_default","with_a_grade"
+"tuned rule beside default","WCT_rear_v1","Fernie","9.6",2478,2478,2349,2258,0
+"spawning, no tuned rule","WCT_spawn_v1","Fernie","9.6",2478,2478,1996,2047,0
+"spawning, largest stretch","WCT_spawn_v1","Elko","11",2486,2486,563,706,0
+"graded","BT_rear_v1","Fernie","9.6",2478,2478,1888,2253,2353
+"nothing accessible","GR_rear_v1","Fernie","9.6",2478,2478,0,0,0

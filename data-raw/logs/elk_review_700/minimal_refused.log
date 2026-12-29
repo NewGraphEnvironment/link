@@ -1,0 +1,24 @@
+=== pre-flight (local; pre-spend) ===
+  ✓ dispatcher fresh provides what the pipeline calls
+  ✓ output tokens: cut-min-2 acc-v11 grad-seg q-wet-fill 
+  ✓ fwapg_sha 9d1ed83bb53a (exported to all hosts)
+  ✓ fresh_sha 3ad8dea66737 (clean)
+  WARN: pre-run gate not cleared (fresh_default_minimal_mad does not cover the groups default_minimal_mad models, and its gate borrowed no history to hold it to) — proceeding on --pretest-note
+  ✓ bcfp reference pinned at v0.7.15-60-gff36d9f, built 2026-12-23T03:42:22Z (exported to all hosts)
+    ok   discharge (wet) loaded: discharge.fwa_v1_segment_monthly
+         wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50)
+  ✓ discharge (wet) loaded on the dispatcher
+    [preflight] primitive vintage (window 7 d) - FAILED
+      judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, statistics: 0, none: 0
+      stale: bcfishobs.observations (the source changed since this host loaded it)
+      fix: bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force
+  ✗ dispatcher primitives stale/absent — re-run with --refresh-primitives,
+    or: bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force
+FATAL: pre-flight failed; aborting before spend
+  [phase] prep failed 2026-12-29T06:22:55Z -> 2026-12-29T06:23:05Z (0.2 min)
+  phases (~/Projects/repo/link-700-build/data-raw/logs/study_area_run/20261229_062256_phases.tsv):
+    phase       host       start_utc            end_utc              minutes groups status
+    refresh                                                                         skipped
+    prep                   2026-12-29T06:22:55Z 2026-12-29T06:23:05Z     0.2        failed
+  critical path: 0.2 min (first start to last end)
+  ✓ redacted host addresses in 1 log file(s)

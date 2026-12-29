@@ -1160,7 +1160,7 @@ to its `log` row (`token_cut`, `token_acc`, `token_grad`, `token_flow`).
 |---|---|---|---|
 | cut | `cut-` | break sources in order, `observation_breaks` (when observations cut), gradient classes, and which of the definite-barrier, control and habitat-classification files the bundle declares | canonical string |
 | acc | `acc-` | the modelled species, each species' `access_gradient_max` and `observation_*` lifts, the presence table, `pipeline: observation_upstream` (resolved; #401), the gradient class each access label maps to (`.lnk_classes_bcfp`, held in code), and the presence groups (the bundle's `presence_groups.csv` since #292, else `lnk_presence()`'s default) | sha256 of the parsed values |
-| grad | `grad-` | how segment gradient is measured | `gradient=segment` (`grad-seg`, every bundle but two); `gradient=parent;parent_cut=cut-min-2` (`grad-parent-2`, `default_parent` and `default_tuned_parent`, below; `grad-parent` until 0.93.0); `gradient=fwa_segment` (`grad-fwa`, which no build writes: a consumer's name for reading the Freshwater Atlas segment's gradient) |
+| grad | `grad-` | how segment gradient is measured | `gradient=segment` (`grad-seg`, every bundle but three); `gradient=parent;parent_cut=cut-min-2` (`grad-parent-2`, `default_parent`, `default_tuned_parent` and `default_tuned_review`, below; `grad-parent` until 0.93.0); `gradient=fwa_segment` (`grad-fwa`, which no build writes: a consumer's name for reading the Freshwater Atlas segment's gradient) |
 | flow | `q-` | `discharge_source` and `discharge_fill` | canonical string |
 
 **How a cut token is keyed.** `cut-<source set>[-<qualifier>...]`: the source set says
@@ -1307,7 +1307,7 @@ thresholds: `schema_full: fresh_default_tuned` and `minimal_config: default_mini
 parents cannot come from `default_minimal`, because the grad spec refuses a minimal config
 whose flow differs, and `default_tuned` reads wet's discharge with the fill. It resolves to
 `default_tuned`'s tokens but `grad-parent-2`. What follows holds for both bundles, each with
-its own full and minimal schemas.
+its own full and minimal schemas. `default_tuned_review` inherits the second's.
 
 Two judgements guard it. **Before the log row opens** (`.lnk_gradient_parent_judge()`), it
 refuses unless the persist schema is neither `schema_full` nor the minimal schema, the
@@ -1359,6 +1359,19 @@ What follows from it:
   `default_tuned` into the schema that holds the groups below, `streams_parent`, then
   `default_tuned_parent` into its seeded schema. `data-raw/logs/rearing_limits_690/run.sh` is
   that chain, and `proof.R` beside it shows that nothing but the threshold's own habitat moved.
+- **`default_tuned_review` is for the habitat review map alone** (link#700): `default_tuned_parent`
+  (`extends:`) with WCT's published rearing rule drawn, gradient 0.25 and no upper flow. The rule
+  rests on six groups, so no other bundle takes it. It shares every token, segment, access code and
+  barrier with `default_tuned_parent`, so only `config_hash` tells the two apart, and it reads the
+  same `fresh_default_tuned`, `streams_parent` and seeded barrier rows. Build it last, for all five
+  groups at once: the grades and the review set need one run.
+  `data-raw/logs/elk_review_700/run.sh` adds a group from nothing (the group and what its walk reads
+  under `default_tuned`, its minimal build, its parents, the seeding, both parent bundles). Before
+  the long builds its `cuts.R` holds the group's segments and access to the published `default`'s,
+  because the review set refuses two configs cut unlike.
+- **A rearing gain outside a rule's limits is not yet a fault:** the lake and wetland rules take no
+  slope or flow limit (`fresh:::.frs_rule_inherits()`), so a short low-flow line in a wetland rears
+  once a stretch the new limits admit connects it.
 
 On BULK, SETN, MORK and COTR a `default_parent` build holds `default`'s segments and access
 exactly, and every habitat difference sits on a segment whose gradient changed or in a
@@ -2016,27 +2029,28 @@ change to what the key holds is a new version, `rollup/v2/`.
   in it is exported again.
 
 **The review set: what two configs draw, with the grades (#332).**
-`lnk_review_build()` joins the habitat of `default_tuned_parent` and `default`
+`lnk_review_build()` joins the habitat of `default_tuned_review` and `default`
 to the grades the knowledge repository made from the same build
-(`habitat/review_grade/`), and cuts each segment's line, for the four groups
-those grades cover (BULK, MORR, PINE, SETN). It is published on its own at
+(`habitat/review_grade/`), and cuts each segment's line, for the five groups
+those grades cover (BULK, ELKR, MORR, PINE, SETN; ELKR since link#700). It is published on its own at
 `s3://fresh-bc/habitat/review_segment/`, not in the export's root, and each
 build replaces it: `segments.parquet` (GeoParquet 1.1, EPSG:3005), `keys.parquet`
 (the grades' key table, byte for byte) and `receipt.json` (crate's receipt,
 which is its only index). Contract: `inst/extdata/review_segment_v1.yaml`.
 
 - **The grades' keys make the rows:** one for every segment of the groups a key
-  names, drawn or not, so a segment in PINE has four rows and one in the other
-  three groups ten. A species the build models with no
-  key (CM, KO, PK, RB) has no rows; westslope cutthroat has keys and no groups,
-  so its status is in `keys.parquet` alone. Take a key's status from there.
+  names, drawn or not, so a segment in PINE has four rows, one in ELKR six and
+  one in the other three groups ten. A species the build models with no
+  key (CM, KO, PK, RB) has no rows. A key with no groups would have none either,
+  so take a key's status from `keys.parquet`. Westslope cutthroat is in ELKR
+  alone: its rearing is `underpowered`, drawn whole, and its grades withheld.
 - **Rebuild it** after either input is published again, from a commit with
   nothing uncommitted and into a directory outside the checkout:
   `Rscript data-raw/habitat_review_publish.R --dir=<dir>`, then the same with
   `LNK_PUBLISH=1`. About 10 s once the inputs are cached. The receipt goes up
   last, all three are read back by sha256, and an unsigned request for each must
   answer 403.
-- **After a new build of `default_tuned_parent`**, in order (link#690): export it, have
+- **After a new build of `default_tuned_review`**, in order (link#690): export it, have
   the knowledge repository grade it, build this set, then its tiles. The grading script
   refuses a schema whose logs hold two runs, which a rebuilt schema's do; give it the
   schema of views `data-raw/logs/rearing_limits_690/grade_views.sql` makes of the new run
@@ -2049,18 +2063,19 @@ which is its only index). Contract: `inst/extdata/review_segment_v1.yaml`.
   within 1 mm. `length_metre` is held to 1 mm and never compared exactly: it
   differs by up to 5e-12 m between the grades and the parts.
 - **So exporting `default` again at other cuts stops it,** and so does a new
-  `default_tuned_parent` build until the grades are made from it.
+  `default_tuned_review` build until the grades are made from it.
 - **The rows are in segment order, then species and stage,** because each line
-  repeats once per key and zstd then stores it about once: 61 MB, against 442
-  ordered by species and stage.
+  repeats once per key and zstd then stores it about once: 61 MB for the first
+  four groups, against 442 ordered by species and stage.
 - **The atlas has lines with no segment.** link models no line without a local
-  watershed code (1,107 of 65,617 km in the four groups, mostly side channels),
+  watershed code (1,276 of 78,273 km in the five groups, mostly side channels),
   so a gap on the map is not "no habitat".
-- **`accessible` can be false where `access` is 1** (64 rows of 1,711,228):
+- **`accessible` can be false where `access` is 1** (66 rows of 1,941,640):
   `access` is right (§3), and those rows draw no habitat and hold no grade.
 - **No desktop GeoPackage.** A GDAL or QGIS with the Parquet driver reads the
   file, and `ogr2ogr -f GPKG review.gpkg segments.parquet` makes one.
-- Proof and evidence: `data-raw/logs/review_segment_332/`.
+- Proof and evidence: `data-raw/logs/review_segment_332/`; with ELKR in it,
+  `data-raw/logs/elk_review_700/`.
 
 **The review tiles: the review set as one file a map draws from (#694).**
 `lnk_review_tiles_build()` makes them from a review set alone, with no database,
@@ -2076,9 +2091,9 @@ and `data-raw/habitat_review_tiles_publish.R` builds and publishes them at
 - **What is blank in the set is absent in the tiles, never 0.** `grade` is
   rounded to 4 decimals, so a 0 is a grade under 0.00005; colour by
   `grade_class`.
-- **`keys.json` holds what a map says beside the lines,** for every key, the ones
-  with no lines (westslope cutthroat) included: status, what is drawn, the
-  difference, and the four limits that go beside the grades. tippecanoe carries
+- **`keys.json` holds what a map says beside the lines,** for every key, any
+  with no lines included: status, what is drawn, the
+  difference, and the seven limits that go beside the grades. tippecanoe carries
   no metadata of ours.
 - **Make them again whenever the review set is replaced:**
   `Rscript data-raw/habitat_review_tiles_publish.R --dir=<dir>`, then the same
@@ -2387,6 +2402,7 @@ so a threshold change moved the parity reference too.
   `data-raw/thresholds_knowledge_fill.R` since #480, and its tests pin them. That script
   also opens the maxima the owner chose to open (`open_cells`: CH, CO and ST
   `rear_mad_max`, #690), which no fish record set and the published table does not carry.
+  `default_tuned_review`'s copy is the script's `--underpowered=WCT_rear` output (#700).
 - **A bundle that declares none falls back to fresh's copy**, with a message, and
   its `config_hash` then covers that file as `fresh:parameters_habitat_thresholds.csv`.
 - **Not every column is live on link's path.** Rules inherit gradient and channel
@@ -2652,6 +2668,8 @@ next dispatch.**
     minimal parent's gradient (`fresh_default_tuned_parent`), so set beside
     `default_tuned` it measures the parent gradient alone: the same segments and access
     (§6b, "Its token, and the build that reads it").
+  - **`default_tuned_review`** (#700) is `default_tuned_parent` with WCT's rearing rule
+    drawn (`fresh_default_tuned_review`), for the review map alone (§6b).
   - **Every host that runs a wet config needs wet's table**, `cw` groups included,
     because prepare joins discharge for every group; prepare stops with the load
     command when it is missing. `lnk_preflight_discharge(conn, cfg)` checks a database.

@@ -1,0 +1,2 @@
+wsg	newest_run_id_full	newest_full_end	newest_run_id_minimal	newest_minimal_end	newest_schema_minimal	n_segments	n_no_row	n_rows	run_id_full	run_id_minimal	schema_minimal	n_no_segment	n_length_off	why
+ELKR	m4-20261229T054041.710-687a1b	2026-12-29 05:46:14.802764	m4-20261229T062813.627-632efa	2026-12-29 06:32:42.29853	fresh_default_minimal_mad	38402	0	38402	m4-20261229T054041.710-687a1b	m4-20261229T062813.627-632efa	fresh_default_minimal_mad	0	0	

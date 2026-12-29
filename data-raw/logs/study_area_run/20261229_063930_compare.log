@@ -1,0 +1,6 @@
+[study_area_compare] 2 rows across 1/1 WSGs -> ~/Projects/repo/link-700-build/data-raw/logs/study_area_run/20261229_063930_compare.csv
+# A tibble: 2 × 7
+  wsg   species total_segs match_pct n_diffs top_pattern       top_pattern_count
+* <chr> <chr>        <int>     <dbl>   <int> <chr>                         <int>
+1 ELKR  BT           36553      90.2    3574 SPAWN;DAM;INTERM…               403
+2 ELKR  WCT          36553      92.3    2802 REAR;DAM | ACCES…               365

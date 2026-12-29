@@ -1,0 +1,45 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] ELKR prologue 1.02 s
+NOTICE:  table "zz_lnk_access_prior_elkr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_elkr" does not exist, skipping
+
+ELKR BLOCKED (link#386) — 11 modelled group(s) touching a line on ELKR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: BULL, CANO, CLRH, COLR, KHOR, KOTL, KOTR, LARL, REVL, SMAR, UARL.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+Also:
+ELKR BLOCKED (link#227) — 7 blocking dam(s) on ELKR's downstream flow path have not been modelled yet.
+
+link computes accessibility by reading ALREADY-PERSISTED downstream barriers.
+Running ELKR now would mark segments accessible that are in fact dammed off, and exit 0.
+
+  persist schema : fresh_default_minimal_mad
+  unmodelled blocking dams downstream of ELKR:
+    BULL  ce26c6fb-d226-4411-aa78-9c2851b929b9   (unnamed) (psc 1)
+    KOTL  1d905323-2558-493d-8481-8679dfe79b01   Brilliant Dam (psc 1)
+    KOTL  8745c255-2288-417c-96ef-6dbadf302ee5   Corra Linn Dam (psc 1)
+    KOTL  e9304187-0916-472d-88b4-de53d5c4076a   South Slocan Dam (psc 1)
+    KOTL  664978eb-9916-47cd-9e9b-c1094d55b5cd   South Slocan Generating Station (psc 1)
+    KOTL  7cf09664-f257-41e3-9db3-728e3b939b4e   Upper Bonnington Dam (psc 1)
+    LARL  1200000002                             Grand Coulee Dam (psc 1)
+  model these first, DS-first: LARL, KOTL, BULL
+
+Fix — pick one:
+  1. Model the downstream WSGs first:
+       for w in LARL KOTL BULL; do LNK_SCHEMA=<schema> LNK_RUN_LABEL=<label> Rscript data-raw/wsg_run_one.R $w <config>; done
+  2. Model ELKR now and settle access after they land:
+       LNK_SCHEMA=<schema> LNK_RUN_LABEL=<label> Rscript data-raw/wsg_recompute_one.R ELKR <config>
+  3. Override, if those dams are known passable / remediated / irrelevant.
+     Recorded in the run log and surfaced by lnk_log_read():
+       LNK_GUARD_DOWNSTREAM_NOTE="..." LNK_SCHEMA=<schema> LNK_RUN_LABEL=<label> Rscript data-raw/wsg_run_one.R ELKR <config>
+
+[guard] OVERRIDE accepted, recorded in the run log: link#700: only this network's cuts and slopes are read, and neither depends on other groups; its access codes miss downstream barriers
+[wsg_recompute_one] ELKR downstream check override in 1.1 s
+[wsg_recompute_one] ELKR habitat gate: 705 segments (514.620 km) settled
+[wsg_recompute_one] ELKR recomputed in 0.38 min (persist=fresh_default_minimal_mad)
