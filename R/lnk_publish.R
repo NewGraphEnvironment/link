@@ -133,6 +133,29 @@
   }
   list(reason = trimws(allow), refusals = I(refusals))
 }
+
+#' Whether two manifests list the same build.
+#'
+#' PUBLISH writes into a manifest what is true of one publish and not of the
+#' build: each entry's `version_id`, `publish_allowed` and `publish_replaced`.
+#' With those left out, a root and the manifest an earlier publish of it put up
+#' are the same, however many of its publishes stopped in between.
+#' @param a,b Manifests, as read by `jsonlite::fromJSON(simplifyVector =
+#'   FALSE)`.
+#' @return `TRUE` or `FALSE`.
+#' @noRd
+.lnk_manifest_same_build <- function(a, b) {
+  bare <- function(x) {
+    if (!is.list(x)) return(x)
+    if (!is.null(names(x))) {
+      x <- x[!names(x) %in% c("version_id", "publish_allowed",
+                              "publish_replaced")]
+    }
+    lapply(x, bare)
+  }
+  identical(bare(a), bare(b))
+}
+
 #' One `aws` call, in this process or a pool worker (link#488).
 #'
 #' Uses base R only, because a PSOCK worker is a fresh R session with no link

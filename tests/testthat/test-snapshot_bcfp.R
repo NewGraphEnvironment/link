@@ -258,7 +258,7 @@ test_that("artifact_record.R --check names what is not loaded, and writes nothin
   skip_if_not(isTRUE(DBI::dbGetQuery(conn, "SELECT to_regclass('provenance.source_artifact') IS NOT NULL t")$t),
               "no provenance table")
   before <- n()
-  r <- check("zz_no_such_host")
+  r <- check("no-such-host")
   expect_identical(r$status, 3L)
   expect_setequal(r$out, paste0(link:::.lnk_vintage_primitives(), ": no record of a whole load"))
   expect_identical(n(), before)

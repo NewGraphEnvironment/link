@@ -190,7 +190,8 @@
 #                           every host. Free text; never assumed unique.
 #   --preflight-note="why"  downgrade ONLY vintage + parity to warnings,
 #                           and only with a written reason. There is no
-#                           global bypass on purpose.
+#                           global bypass on purpose. Recorded as
+#                           --pretest-note is, after its own name.
 #   --pretest-note="why"    run with no passing pre-run gate record
 #                           (link#372), with a written reason; the reason is
 #                           written to <schema>.log_pretest as an `override`
@@ -1950,16 +1951,20 @@ for WS in ${HOST_ARR[@]+"${HOST_ARR[@]}"}; do RUN_ALL="$RUN_ALL,${HOST_BUCKET[$W
 LINE_RUN="$RUN_ALL"
 lines_check "$RUN_ALL" "$LINE_ADDED"
 
-# --- record a run made without the pre-run gate (link#372) -----------------
+# --- record what this run was let past, and why (link#372) -----------------
 # After --preflight-only has exited, which promises no writes. The row's
 # verdict is `override`, which pretest_record_check() never reads as a gate.
-if [ -n "$PRETEST_NOTE" ]; then
+# --pretest-note's row holds the note alone; --preflight-note's begins with the
+# option's name, so the two can be told apart.
+record_override() {   # <option> <note>
   PGPASSWORD=postgres psql -h localhost -p 5432 -U postgres -d fwapg -X -q -v ON_ERROR_STOP=1 \
-    -v schema="$SCHEMA" -v config="$CONFIG" -v sha="$RUN_SHA" -v note="$PRETEST_NOTE" -v uid="$RUN_UID" \
+    -v schema="$SCHEMA" -v config="$CONFIG" -v sha="$RUN_SHA" -v note="$2" -v uid="$RUN_UID" \
     -f "$REPO_ROOT/data-raw/pretest_override.sql" \
-    || { echo "FATAL: could not record --pretest-note in $SCHEMA.log_pretest"; exit 1; }
-  echo "  recorded --pretest-note in $SCHEMA.log_pretest (run_uid $RUN_UID)"
-fi
+    || { echo "FATAL: could not record $1 in $SCHEMA.log_pretest"; exit 1; }
+  echo "  recorded $1 in $SCHEMA.log_pretest (run_uid $RUN_UID)"
+}
+[ -z "$PRETEST_NOTE" ] || record_override --pretest-note "$PRETEST_NOTE"
+[ -z "$PREFLIGHT_NOTE" ] || record_override --preflight-note "--preflight-note: $PREFLIGHT_NOTE"
 
 # Recorded before any spend (link#358): a run that stops before its tail must
 # still say which groups it was running. A group that fails on a cypher, or

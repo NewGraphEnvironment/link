@@ -250,13 +250,12 @@ export LNK_SCHEMA="$SCHEMA"
 echo "--- snapshotting pre-state"
 snapshot
 trap on_exit EXIT
-trap 'exit 129' HUP
-trap 'exit 130' INT
-trap 'exit 143' TERM
-trap 'exit 131' QUIT
-# ignored first: bash writes what it still holds as it exits, which would raise it
-# again and end the shell before on_exit
-trap "trap '' PIPE; exit 141" PIPE
+# One body for every signal. The others are ignored first: a closed terminal reaches
+# this shell and what it runs together, and bash then writes that its child was
+# killed to an output nobody reads, which would end it before on_exit.
+for s in HUP:129 INT:130 QUIT:131 PIPE:141 TERM:143; do
+  trap "trap '' HUP INT QUIT PIPE TERM; exit ${s#*:}" "${s%:*}"
+done
 
 echo "--- pass A: serial (-j1), from snapshot"
 run_pass A "$WSGS" 1; SEC_A=$PASS_SEC

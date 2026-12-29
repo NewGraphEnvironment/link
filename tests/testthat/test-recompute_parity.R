@@ -1,7 +1,8 @@
 # data-raw/recompute_parity.sh: the rows it measures over are put back when a
-# pass fails, a signal ends it or its output closes. The script runs from a copy in a temporary tree with `psql` and
-# `Rscript` as stubs on PATH, so nothing reaches a database. The stub psql
-# records the SQL it is given; the stub Rscript stands in for a pass's jobs.
+# pass fails, a signal ends it or its output closes. The script runs from a copy
+# in a temporary tree with `psql` and `Rscript` as stubs on PATH, so nothing
+# reaches a database. The stub psql records the SQL it is given; the stub Rscript
+# stands in for a pass's jobs.
 # data-raw/ is .Rbuildignore'd: absent under R CMD check, these skip.
 #
 # LNK_TEST_PARITY points the tests at a mutant copy (proving they fail).
@@ -29,6 +30,7 @@ parity_world <- function(env = parent.frame()) {
       '  *pg_stat_activity*) echo 0; exit 0 ;;',
       '  *"count(DISTINCT"*) echo 1; exit 0 ;;',
       '  *recompute_checksum*) echo tbl,wsg,md5',
+      '    [ ! -f "$D/slow_digest" ] || { rm "$D/slow_digest"; echo digest >> "$D/calls"; sleep 2; }',
       '    n=$(grep -c "^job end" "$D/calls"); d=$(cat "$D/differs" 2>/dev/null)',
       '    [ "$n" = "${d:-x}" ] && m=y || m=x',
       '    for t in streams_access streams_habitat_bt streams_mapping_code; do echo "$t,AAAA,$m"; done; exit 0 ;;',
@@ -39,6 +41,7 @@ parity_world <- function(env = parent.frame()) {
       '  *"CREATE SCHEMA"*) echo "copy" >> "$D/calls"; printf "%s\\n" "$in" > "$D/copy.sql"; echo zz > "$D/copy_there" ;;',
       '  *"DELETE FROM"*) echo "restore" >> "$D/calls"; printf "%s\\n" "$in" > "$D/restore.sql"',
       '    [ ! -f "$D/restore_fails" ] || exit 3',
+      '    [ ! -f "$D/slow_restore" ] || { rm "$D/slow_restore"; sleep 2; }',
       # the copy goes in the transaction that puts its rows back
       '    case "$in" in *"DROP SCHEMA"*"COMMIT;"*) [ ! -f "$D/slow_drop" ] || { echo last >> "$D/calls"; sleep 2; }',
       '      rm -f "$D/copy_there"; echo "drop copy" >> "$D/calls" ;; esac ;;',
@@ -59,7 +62,7 @@ parity_world <- function(env = parent.frame()) {
 # reader_gone: both outputs go to a reader that has ended before the signal, as
 # `... 2>&1 | tee log` leaves them after Ctrl-C.
 parity_run <- function(d, before = character(), during = NULL, reader_gone = FALSE,
-                       bash = hosts_bash(), at = "job start") {
+                       bash = hosts_bash(), at = "job start", group = FALSE) {
   for (f in setdiff(before, list.files(d))) file.create(file.path(d, f))
   sh <- file.path(d, "run.sh")
   cmd <- sprintf("%s %s AAAA bcfishpass 2", shQuote(bash),
@@ -74,7 +77,8 @@ parity_run <- function(d, before = character(), during = NULL, reader_gone = FAL
     sprintf("for i in $(seq 1 100); do grep -qsx '%s' %s && break; sleep 0.1; done",
             at, shQuote(file.path(d, "calls"))),
     if (reader_gone) "kill $r; wait $r 2>/dev/null",
-    sprintf("kill -%s $p", during), "wait $p"), sh)
+    # the group: the script and what it is running, as a closed terminal does
+    sprintf("kill -%s %s", during, if (group) "-- -$p" else "$p"), "wait $p"), sh)
   t0 <- Sys.time()
   out <- withr::with_envvar(
     c(PATH = paste(file.path(d, "bin"), Sys.getenv("PATH"), sep = ":"), LNK_SCHEMA = NA),
@@ -161,6 +165,19 @@ test_that("a signal during the last restore finds the rows back, and says so", {
     expect_identical(tail(r$calls, 1L), "end sessions", info = paste(b, sig))
     expect_identical(sum(r$calls == "drop copy"), 1L)
     expect_gt(r$status, 0L)
+  }
+})
+
+test_that("a terminal that closes on the script and its reader leaves the rows back", {
+  at <- c(slow = "job start", slow_digest = "digest", slow_restore = "restore", slow_drop = "last")
+  for (b in parity_shells()) for (sig in c("HUP", "INT", "QUIT", "TERM", "PIPE")) for (s in names(at)) {
+    d <- parity_world()
+    r <- parity_run(d, before = s, during = sig, reader_gone = TRUE, bash = b, at = at[[s]], group = TRUE)
+    what <- paste(b, sig, s)
+    expect_false(file.exists(file.path(d, "copy_there")), label = what)
+    expect_identical(sum(r$calls == "drop copy"), 1L, info = what)
+    expect_true("end sessions" %in% r$calls, label = what)
+    expect_gt(r$status, 0L, label = what)
   }
 })
 

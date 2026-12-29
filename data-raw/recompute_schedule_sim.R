@@ -88,7 +88,7 @@ stamp <- function(pat) {
   x <- regmatches(x, regexpr("^\\[[0-9]{2}:[0-9]{2}:[0-9]{2}\\]", x))
   as.POSIXct(paste("2000-01-01", gsub("[][]", "", x)), tz = "UTC")
 }
-# The line a source's bucket size is on: before the copy until 0.121.1, after it
+# The line a source's bucket size is on: before the copy until 0.122.0, after it
 # since, so the copy is timed from the line that opens it, which both have.
 bucket_line <- "(DELETE|replace the) bucket \\("
 copy_min <- as.numeric(difftime(stamp("DELETE bucket from source"),
