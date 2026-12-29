@@ -1,5 +1,10 @@
 # link (development version)
 
+- **`snapshot_bcfp.sh` uses the connection it is given, and names it before it writes.** With `SNAPSHOT_BCFP_CONN=caller` it loads the database the caller's `PG*` variables name and reads no settings file. `study_area_run.sh --refresh-primitives`, `state_clean.sh` and `cypher_prep.sh` set it, so the tables land in the database they go on to use. Without it a host's settings file decides, as before.
+  - The password goes to `psql`, `ogr2ogr` and `bcdata` in `PGPASSWORD`, and the address they are given has none. An address that is not `postgresql://user:password@host[:port]/db` is refused.
+  - `data-raw/fwapg_load_capture.sh` does the same for fwapg's `load.sh`, and its trace still names every object fetched.
+  - `study_area_run.sh` no longer reads `LNK_PREFLIGHT_DO_URL` or `LNK_PREFLIGHT_DO_TOKEN`.
+
 - **`snapshot_bcfp.sh` reloads after an interrupted load instead of skipping.** It skips only where the ledger names the upstream build and every table it would load is recorded and there.
   - Where the database is down, or no settings name one, it writes a warning, loads nothing and exits 111. A load whose ledger row could not be written exits 110, and `cypher_prep.sh`, the driver's `--refresh-primitives` and `state_clean.sh` go on past that status alone.
   - `--with-bcfp-views` holds each comparison view to the row count in its own file, warns where one is short, and marks one that is whole. A host whose views were loaded by an earlier version loads them once more.

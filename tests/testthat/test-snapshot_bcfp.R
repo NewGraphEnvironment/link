@@ -38,6 +38,12 @@ snap_run <- function(args = character(), ledger = TRUE, check = "", views = TRUE
     dir.create(file.path(d, x), recursive = TRUE)
   }
   rec <- shQuote(file.path(d, "calls"))
+  # every argument each tool was given, and the password it found in its environment
+  seen <- function(name) c(
+    sprintf('echo "%s $*" >> %s', name, shQuote(file.path(d, "args"))),
+    sprintf('echo "%s ${PGPASSWORD:-}" >> %s', name, shQuote(file.path(d, "passwords"))),
+    sprintf('case "$*" in *artifact_record*) echo "record ${ARTIFACT_PGPASSWORD:-} $DATABASE_URL" >> %s ;; esac',
+            shQuote(file.path(d, "passwords"))))
   sh <- readLines(file.path(src, "snapshot_bcfp.sh"))
   at <- grep("^export PATH=", sh)
   stopifnot(length(at) == 1L)
@@ -48,7 +54,7 @@ snap_run <- function(args = character(), ledger = TRUE, check = "", views = TRUE
     writeLines(settings, file.path(d, "home", ".config", "snapshot-bcfp.env"))
   }
   yes <- function(x) if (x) "true" else "false"
-  snap_stub(bin, "psql", sprintf('echo "psql $*" >> %s', rec),
+  snap_stub(bin, "psql", seen("psql"), sprintf('echo "psql $*" >> %s', rec),
             'case "$*" in',
             '  *"SELECT 1") ',
             if (db == "up") "echo 1 ;;" else sprintf("echo %s >&2; exit 2 ;;", shQuote(db)),
@@ -64,19 +70,19 @@ snap_run <- function(args = character(), ledger = TRUE, check = "", views = TRUE
             '  *" -c "*) ;;',
             "  *) cat > /dev/null ;;",
             "esac")
-  snap_stub(bin, "Rscript", sprintf('echo "Rscript $(echo "$*" | tr "\\n" " " | cut -c1-60)" >> %s', rec),
+  snap_stub(bin, "Rscript", seen("Rscript"), sprintf('echo "Rscript $(echo "$*" | tr "\\n" " " | cut -c1-60)" >> %s', rec),
             'case "$*" in',
             sprintf('  *--check) printf %%s %s; exit %d ;;', shQuote(check), if (nzchar(check)) 3L else 0L),
             sprintf("  *lnk_baseline_current*) printf %s ;;", if (ledger) "TRUE" else "FALSE"),
             sprintf('  *lnk_baseline_append*) echo stamp >> %s; exit %d ;;', rec, stamp_rc),
             "esac")
-  snap_stub(bin, "ogr2ogr",
+  snap_stub(bin, "ogr2ogr", seen("ogr2ogr"),
             'case "$*" in *--formats*) echo "  Parquet -vector-"; exit 0 ;; esac',
             'while [ $# -gt 0 ]; do [ "$1" = -nln ] && t="$2"; shift; done',
             sprintf('echo "load $t" >> %s', rec),
             sprintf('[ "$t" != %s ]', shQuote(fail)))
   snap_stub(bin, "ogrinfo", sprintf("echo 'Feature Count: %s'", features))
-  snap_stub(bin, "bcdata", sprintf('echo "load $2" >> %s', rec))
+  snap_stub(bin, "bcdata", seen("bcdata"), sprintf('echo "load $2" >> %s', rec))
   snap_stub(bin, "curl", 'case "$*" in *-sI*) printf "HTTP/1.1 200 OK\\nx-amz-version-id: 1\\n" ;; esac')
   for (n in c("unzip", "aws", "uv", "sleep")) snap_stub(bin, n, "exit 0")
   tools <- c("psql", "Rscript", "ogr2ogr", "ogrinfo", "bcdata", "curl", "unzip", "aws", "uv", "sleep")
@@ -93,7 +99,9 @@ snap_run <- function(args = character(), ledger = TRUE, check = "", views = TRUE
     bash, c(shQuote(file.path(d, "repo", "data-raw", "snapshot_bcfp.sh")), args),
     stdout = TRUE, stderr = TRUE, stdin = "/dev/null")))
   calls <- if (file.exists(file.path(d, "calls"))) readLines(file.path(d, "calls")) else character()
+  lines <- function(f) if (file.exists(file.path(d, f))) readLines(file.path(d, f)) else character()
   list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L, calls = calls,
+       args = lines("args"), passwords = lines("passwords"),
        loads = sub("^load ", "", grep("^load ", calls, value = TRUE)))
 }
 snap_primitives <- c("whse_fish.pscis_assessment_svw", "whse_fish.pscis_design_proposal_svw",
@@ -181,7 +189,7 @@ test_that("a database that is down is a warning, and nothing is loaded", {
     for (x in down) {
       r <- snap_run(args, db = x)
       expect_identical(r$status, 111L, info = x)
-      expect_match(r$out, "^WARNING: nothing loaded: the database could not be reached: ")
+      expect_match(r$out, "\nWARNING: nothing loaded: the database could not be reached: ")
       expect_length(r$calls, 1L)
     }
   }
@@ -212,12 +220,12 @@ test_that("artifact_record.R --check names what is not loaded, and writes nothin
   info <- DBI::dbGetInfo(conn)
   skip_if(!info$host %in% c("localhost", "127.0.0.1"), "not the local docker fwapg")
   script <- file.path(snap_dir(), "artifact_record.R")
-  check <- function(host) {
+  check <- function(host, password = "postgres") {
     out <- withr::with_dir(testthat::test_path("..", ".."), suppressWarnings(system2(
       file.path(R.home("bin"), "Rscript"), c(shQuote(script), "--check"), stdout = TRUE,
       stderr = FALSE,
-      env = c("DATABASE_URL=postgresql://postgres:postgres@localhost:5432/fwapg",
-              paste0("LNK_HOST_ALIAS=", host)))))
+      env = c("DATABASE_URL=postgresql://postgres@localhost:5432/fwapg",
+              paste0("ARTIFACT_PGPASSWORD=", password), paste0("LNK_HOST_ALIAS=", host)))))
     list(out = as.character(out), status = attr(out, "status") %||% 0L)
   }
   n <- function() DBI::dbGetQuery(conn, "SELECT count(*)::int n FROM provenance.source_artifact")$n
@@ -228,4 +236,69 @@ test_that("artifact_record.R --check names what is not loaded, and writes nothin
   expect_identical(r$status, 3L)
   expect_setequal(r$out, paste0(link:::.lnk_vintage_primitives(), ": no record of a whole load"))
   expect_identical(n(), before)
+  # the password is the one it was handed: another is refused
+  r <- check("zz_no_such_host", "not-the-password")
+  expect_identical(r$status, 1L)
+  expect_length(r$out, 0L)
+})
+
+test_that("the password reaches every tool, and no command line and no log line", {
+  pw <- "p@ss/w%41rd \\n:x"
+  pg <- c(PGUSER = "u", PGPASSWORD = pw, PGHOST = "127.0.0.1", PGPORT = "1", PGDATABASE = "d")
+  url <- "DATABASE_URL='postgresql://u:p%40ss%2Fw%2541rd%20%5Cn%3Ax@127.0.0.1:1/d'"   # gitleaks:allow
+  runs <- list(snap_run(c("--force", "--with-bcfp-views"), env = pg),
+               snap_run(c("--force", "--with-bcfp-views"), env = character(), settings = url))
+  for (r in runs) {
+    expect_identical(r$status, 0L, info = r$out)
+    expect_identical(r$loads, c(snap_primitives, snap_views))
+    for (part in c("p@ss", "p%40ss", "w%41rd", "w%2541rd")) {
+      expect_false(any(grepl(part, c(r$args, r$out), fixed = TRUE)), label = part)
+    }
+    expect_match(r$out, "snapshot_bcfp: the database is postgresql://u@127.0.0.1:1/d\n", fixed = TRUE)
+    # (the look at GDAL's formats comes before any database is named)
+    expect_setequal(setdiff(r$passwords, "ogr2ogr "), c(paste(c("psql", "Rscript", "ogr2ogr", "bcdata"), pw),
+                                   paste("record", pw, "postgresql://u@127.0.0.1:1/d")))
+  }
+  # it is named before anything is dropped
+  r <- snap_run("--force", env = pg, db = "connection refused")
+  expect_match(r$out, "^snapshot_bcfp: the database is ")
+})
+
+test_that("a caller's database is the one loaded, whatever a settings file names", {
+  there <- "DATABASE_URL=postgresql://su:sp@settings.invalid:9/sd"
+  pg <- c(PGUSER = "u", PGPASSWORD = "p", PGHOST = "127.0.0.1", PGPORT = "1", PGDATABASE = "d",
+          DATABASE_URL = "postgresql://iu:ip@inherited.invalid:8/id")
+  address <- function(r) unique(sub(".*(postgresql://[^ ]*).*", "\\1", grep("^psql ", r$args, value = TRUE)))
+  r <- snap_run("--force", settings = there, env = c(pg, SNAPSHOT_BCFP_CONN = "caller"))
+  expect_identical(r$status, 0L, info = r$out)
+  expect_identical(address(r), "postgresql://u@127.0.0.1:1/d")
+  expect_false(any(grepl("invalid", c(r$args, r$out, r$passwords))))
+  # not asked to, the settings file decides, as a scheduled run has it
+  r <- snap_run("--force", settings = there, env = pg)
+  expect_identical(address(r), "postgresql://su@settings.invalid:9/sd")
+  # a caller that names none is a fault, and nothing else is fallen back on
+  r <- snap_run("--force", settings = there, env = c(SNAPSHOT_BCFP_CONN = "caller"))
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "FATAL: SNAPSHOT_BCFP_CONN=caller needs")
+  expect_length(r$calls, 0L)
+  r <- snap_run("--force", env = c(pg, SNAPSHOT_BCFP_CONN = "Caller"))
+  expect_identical(r$status, 1L)
+  expect_length(r$calls, 0L)
+  # an address that cannot be split is not printed
+  r <- snap_run("--force", env = c(DATABASE_URL = "postgresql://u:hid/den@h/d"))   # gitleaks:allow
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "FATAL: the database's address is not")
+  expect_no_match(r$out, "den")
+  expect_length(r$calls, 0L)
+})
+
+test_that("every script that reloads the snapshot names its own database", {
+  d <- snap_dir()
+  for (f in c("study_area_run.sh", "state_clean.sh", "cypher_prep.sh")) {
+    sh <- grep("^ *#", readLines(file.path(d, f)), value = TRUE, invert = TRUE)
+    expect_length(grep("SNAPSHOT_BCFP_CONN=caller", sh), 1L)
+    # and before it runs the loader (the driver names it in a message too)
+    expect_lt(grep("SNAPSHOT_BCFP_CONN=caller", sh),
+              max(grep("bash (data-raw/)?snapshot_bcfp.sh", sh)))
+  }
 })

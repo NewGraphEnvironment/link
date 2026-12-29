@@ -36,8 +36,10 @@
 # snapshot that cannot record what it loaded has failed.
 #
 # Connection comes from DATABASE_URL in the ENVIRONMENT (never argv, which
-# `ps` shows), as postgres[ql]://user:pass@host[:port]/dbname. RPostgres does
-# not expand a URI given as dbname, so it is parsed here.
+# `ps` shows), as postgres[ql]://user[:pass]@host[:port]/dbname. RPostgres does
+# not expand a URI given as dbname, so it is parsed here. An address with no
+# password takes it from ARTIFACT_PGPASSWORD. The usual PGPASSWORD would not do,
+# since ~/.Renviron can set it over the caller's.
 #
 # Loads the source tree with pkgload when run from a link checkout, so the
 # writer matches the checkout snapshot_bcfp.sh came from; otherwise the
@@ -76,7 +78,7 @@ if (length(m) == 0L) {
 conn <- DBI::dbConnect(
   RPostgres::Postgres(),
   user = utils::URLdecode(m[3]),
-  password = utils::URLdecode(m[5]),
+  password = if (nzchar(m[5])) utils::URLdecode(m[5]) else Sys.getenv("ARTIFACT_PGPASSWORD"),
   host = m[6],
   port = if (nzchar(m[8])) as.integer(m[8]) else 5432L,
   dbname = utils::URLdecode(m[9]))

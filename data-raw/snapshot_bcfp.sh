@@ -45,6 +45,7 @@
 # Required env (or pgpass):
 #   PGUSER, PGPASSWORD, PGHOST, PGPORT, PGDATABASE
 #   OR a single DATABASE_URL (postgres://user:pass@host:port/dbname)
+#   SNAPSHOT_BCFP_CONN=caller to use the PG* given and no settings file
 #
 # Usage:
 #   bash data-raw/snapshot_bcfp.sh                     # primitives only
@@ -132,16 +133,29 @@ else
   echo "snapshot_bcfp: no Parquet driver in use; the observations go through pyarrow (uv)."
 fi
 
-# Source per-host env file if present. data-raw/scheduler/README.md
-# documents the format -- DATABASE_URL or PG* vars. Keeps secrets out
-# of the launchd plist / cron template that ships in the repo.
+# Which database. SNAPSHOT_BCFP_CONN=caller: the one the caller's PG* variables
+# name, whatever this host's settings file or an inherited DATABASE_URL says. A
+# script that goes on to use the tables sets it, so that they are loaded where it
+# will look. Otherwise the per-host settings file decides, where there is one
+# (data-raw/scheduler/README.md documents it: DATABASE_URL or PG* vars), which
+# keeps secrets out of the launchd plist / cron template that ships in the repo.
 SETTINGS="${HOME}/.config/snapshot-bcfp.env"
-# shellcheck disable=SC1090
-[ -f "$SETTINGS" ] && source "$SETTINGS"
+case "${SNAPSHOT_BCFP_CONN:-}" in
+  "")
+    # shellcheck disable=SC1090
+    if [ -f "$SETTINGS" ]; then source "$SETTINGS"; fi ;;
+  caller) DATABASE_URL="" ;;
+  *) echo "FATAL: SNAPSHOT_BCFP_CONN is 'caller' or not set" >&2; exit 1 ;;
+esac
 
-# Resolve DATABASE_URL from PG* env if not already set.
+# One address with no password in it, and the password in PGPASSWORD, where psql,
+# ogr2ogr and bcdata each read it.
 if [ -z "${DATABASE_URL:-}" ]; then
   if [ -z "${PGUSER:-}" ] || [ -z "${PGPASSWORD:-}" ] || [ -z "${PGDATABASE:-}" ]; then
+    if [ "${SNAPSHOT_BCFP_CONN:-}" = "caller" ]; then
+      echo "FATAL: SNAPSHOT_BCFP_CONN=caller needs PGUSER, PGPASSWORD and PGDATABASE" >&2
+      exit 1
+    fi
     if [ -f "$SETTINGS" ]; then
       echo "FATAL: $SETTINGS gives neither DATABASE_URL nor all of PGUSER, PGPASSWORD and PGDATABASE" >&2
       exit 1
@@ -149,8 +163,18 @@ if [ -z "${DATABASE_URL:-}" ]; then
     echo "WARNING: nothing loaded: $SETTINGS is missing, and no DATABASE_URL or PG* names a database." >&2
     exit "$NOT_LOADED"
   fi
-  DATABASE_URL="postgresql://${PGUSER}:${PGPASSWORD}@${PGHOST:-localhost}:${PGPORT:-5432}/${PGDATABASE}"
+  DATABASE_URL="postgresql://${PGUSER}@${PGHOST:-localhost}:${PGPORT:-5432}/${PGDATABASE}"
 fi
+# The address is not printed: one of another form may hold a password.
+snap_address "$DATABASE_URL" || {
+  echo "FATAL: the database's address is not postgresql://user:password@host[:port]/db (a user, host or database name, or a password in it, percent-encoded where it needs to be)" >&2
+  exit 1
+}
+DATABASE_URL="$SNAP_ADDRESS"
+[ -z "$SNAP_PASSWORD" ] || PGPASSWORD="$SNAP_PASSWORD"
+unset SNAP_PASSWORD
+[ -z "${PGPASSWORD:-}" ] || export PGPASSWORD
+echo "snapshot_bcfp: the database is $DATABASE_URL"
 PSQL="psql $DATABASE_URL -v ON_ERROR_STOP=1"
 
 # Is the database there? Down is a state a Mac is left in on purpose, so it is
@@ -190,7 +214,7 @@ CURRENT=$(Rscript -e "$LINK_LOAD_R
 cat(lnk_baseline_current(lnk_bucket_log(), views = $VIEWS_R))" 2>/dev/null || echo "FALSE")
 if [ "$CURRENT" = "TRUE" ] && [ "$FORCE" = "0" ]; then
   # Any other answer than "all there" loads: also a check that could not be made.
-  ABSENT=$(DATABASE_URL="$DATABASE_URL" Rscript data-raw/artifact_record.R --check) \
+  ABSENT=$(artifact_record --check) \
     || ABSENT="${ABSENT:-the load records could not be read}"
   ABSENT="$ABSENT$(snap_absent "$WITH_BCFP_VIEWS")" || ABSENT="$ABSENT the other tables could not be read"
   if [ -z "$ABSENT" ]; then
@@ -243,7 +267,7 @@ artifact_row() {
 }
 
 # Clear this host's loader rows before loading anything.
-DATABASE_URL="$DATABASE_URL" Rscript data-raw/artifact_record.R --clear
+artifact_record --clear
 
 # Ensure required schemas exist.
 $PSQL -c "CREATE SCHEMA IF NOT EXISTS whse_fish;"
@@ -377,14 +401,14 @@ artifact_row bcfishobs.observations "$OBS_URL" \
 # -----------------------------------------
 # Record what steps 1-4 loaded (link#265). Fatal on failure.
 # -----------------------------------------
-if ! DATABASE_URL="$DATABASE_URL" Rscript data-raw/artifact_record.R "$MANIFEST"; then
+if ! artifact_record "$MANIFEST"; then
   echo "FATAL: source-artifact record failed; primitives loaded but unrecorded" >&2
   exit 1
 fi
 # The FWA primitives come from fwapg's load.sh, which records nothing; a probe
 # records which versions are current now (recorded_by = 'probe'). Soft: the
 # snapshot did not load these tables, so a failure here is not its failure.
-DATABASE_URL="$DATABASE_URL" Rscript data-raw/artifact_record.R --probe \
+artifact_record --probe \
   || echo "WARNING: FWA artifact probe failed; FWA identity left as it was" >&2
 
 # -----------------------------------------

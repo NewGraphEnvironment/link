@@ -1447,18 +1447,10 @@ q(status = if (res$ok) 0L else 1L)' "$CONFIG" 2>&1 | sed 's/^/    /'; exit "${PI
     # `tofu plan` is NOT a valid probe: against a workspace with no
     # resources it returns "Plan: N to add" without ever contacting DO.
     # BSD sed on this PATH, so POSIX classes only — no \s, no \+.
-    local tok code do_url
-    # Test seam. Restricted to https so a stray value cannot send a live
-    # bearer token to an arbitrary host over plaintext.
-    do_url="${LNK_PREFLIGHT_DO_URL:-https://api.digitalocean.com/v2/account}"
-    case "$do_url" in
-      https://*) ;;
-      *) echo "  ✗ LNK_PREFLIGHT_DO_URL must be https (got '$do_url')"; fail=1; do_url="" ;;
-    esac
-    tok="${LNK_PREFLIGHT_DO_TOKEN:-$(sed -nE \
+    local tok code
+    tok=$(sed -nE \
       's/^[[:space:]]*do_token[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' \
-      "$CYPHER_TF/terraform.tfvars" 2>/dev/null | head -1)}"
-    [ -n "$do_url" ] || tok=""
+      "$CYPHER_TF/terraform.tfvars" 2>/dev/null | head -1) || tok=""
     if [ -z "$tok" ]; then
       echo "  ✗ could not read do_token from $CYPHER_TF/terraform.tfvars"
       fail=1
@@ -1466,7 +1458,7 @@ q(status = if (res$ok) 0L else 1L)' "$CONFIG" 2>&1 | sed 's/^/    /'; exit "${PI
       # --config - keeps the token out of argv, which `ps` exposes.
       code=$(printf 'header = "Authorization: Bearer %s"\n' "$tok" \
         | curl -sS --config - --max-time 20 -o /dev/null -w '%{http_code}' \
-               "$do_url" 2>/dev/null) || code="000"
+               https://api.digitalocean.com/v2/account 2>/dev/null) || code="000"
       case "$code" in
         200) echo "  ✓ tofu do_token valid (HTTP 200 /v2/account)" ;;
         401) echo "  ✗ tofu do_token expired/revoked (HTTP 401) — mint a new PAT and update $CYPHER_TF/terraform.tfvars"; fail=1 ;;
@@ -1761,8 +1753,9 @@ if [ "$REFRESH_PRIMITIVES" = "1" ]; then
   echo "=== --refresh-primitives: snapshot_bcfp.sh --with-bcfp-views --force ==="
   phase_begin refresh
   SNAP_RC=0
-  ( cd "$REPO_ROOT" && PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost \
-      PGPORT=5432 PGDATABASE=fwapg \
+  # caller: into the database this run reads, whatever a settings file here names
+  ( cd "$REPO_ROOT" && SNAPSHOT_BCFP_CONN=caller \
+      PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg \
       bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force ) \
     > "$LOG_DIR/${TS}_snapshot.log" 2>&1 || SNAP_RC=$?
   # 110: loaded whole, its ledger row not written (snapshot_bcfp.sh, "Exit status").

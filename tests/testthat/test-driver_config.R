@@ -310,14 +310,18 @@ test_that("the driver's refresh goes on past an unwritten ledger row only", {
   run <- function(rc) {
     d <- withr::local_tempdir()
     dir.create(file.path(d, "data-raw"))
-    writeLines(sprintf("exit %d", rc), file.path(d, "data-raw", "snapshot_bcfp.sh"))
+    writeLines(c('echo "conn ${SNAPSHOT_BCFP_CONN:-none} $PGHOST/$PGDATABASE"', sprintf("exit %d", rc)),
+               file.path(d, "data-raw", "snapshot_bcfp.sh"))
     writeLines(c("set -euo pipefail", "phase_begin() { :; }; phase_end() { :; }; phase_skip() { :; }",
                  sprintf("REPO_ROOT=%s; LOG_DIR=%s; TS=T0; REFRESH_PRIMITIVES=1", shQuote(d), shQuote(d)),
                  sh[from:to], "echo went on"), file.path(d, "block.sh"))
     out <- suppressWarnings(system2("bash", shQuote(file.path(d, "block.sh")),
                                     stdout = TRUE, stderr = TRUE))
-    list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L)
+    list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L,
+         log = readLines(file.path(d, "T0_snapshot.log")))
   }
+  # into the database the run reads, whatever this host's settings name
+  expect_identical(run(0L)$log, "conn caller localhost/fwapg")
   expect_match(run(0L)$out, "primitives refreshed .*\nwent on$")
   r <- run(110L)
   expect_match(r$out, "WARN: .*ledger row could not be written")

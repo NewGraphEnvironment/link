@@ -333,7 +333,8 @@ fi
 
 echo "--- step 5: snapshot_bcfp.sh --force on each host ---"
 
-PG_LOCAL='PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg'
+# caller: reload the database the drop above was in, whatever a settings file names
+PG_LOCAL='SNAPSHOT_BCFP_CONN=caller PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg'
 reload_remote() {   # label, ssh target
   local log; log=$(job_log snap "$1")
   remote_run "$2" "export $PG_LOCAL && cd ~/Projects/repo/link && bash data-raw/snapshot_bcfp.sh --force" "$log" &

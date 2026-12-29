@@ -4,7 +4,8 @@
 # function with stubs on PATH. Runs under macOS /bin/bash 3.2 and bash 5: no
 # mapfile, no ${var,,}, no arrays.
 #
-# Reads: PSQL (the psql command line, word-split on use), DATABASE_URL.
+# Reads: PSQL (the psql command line, word-split on use), DATABASE_URL (an address
+# with no password in it; PGPASSWORD carries that).
 # Tunables (environment):
 #   SNAPSHOT_BCFP_BC2PG_ATTEMPTS  bc2pg attempts per table before the WFS fallback (3)
 #   SNAPSHOT_BCFP_BC2PG_BACKOFF   seconds x attempt number between attempts (30)
@@ -18,6 +19,32 @@
 # against the WFS's own numberMatched when that can be read.
 
 SNAPSHOT_BCFP_WFS="${SNAPSHOT_BCFP_WFS:-https://openmaps.gov.bc.ca/geo/pub/wfs}"
+
+# snap_address <address>: split postgresql://user:password@host[:port]/db into
+# SNAP_ADDRESS, the same without the password, and SNAP_PASSWORD, decoded and
+# empty when it holds none. A command line is there for every user of the machine
+# to read, and tools print the address they were given, so the address must be one
+# that can be shown. Returns 1 for any other form, which artifact_record.R would
+# not take either: what cannot be split might still hold the password.
+snap_address() {
+  local re='^(postgres(ql)?://[^]:@/?#[:space:][]+)(:([^]:@/?#[:space:][]*))?(@[^]:@/?#[:space:][]+(:[0-9]+)?/[^]:@/?#[:space:][]+([?][^@#[:space:]]*)?)$' p
+  SNAP_ADDRESS=""; SNAP_PASSWORD=""
+  [[ "$1" =~ $re ]] || return 1
+  SNAP_ADDRESS="${BASH_REMATCH[1]}${BASH_REMATCH[5]}"
+  p="${BASH_REMATCH[4]}"
+  case "$SNAP_ADDRESS" in *[?\&]password=*) SNAP_ADDRESS=""; return 1 ;; esac
+  [ -n "$p" ] || return 0   # bash 3.2's printf -v unsets the variable for nothing
+  # %XX to the byte it stands for; a backslash of its own first, since %b reads it
+  p=$(printf '%s' "$p" | sed 's/\\/\\\\/g; s/%\([0-9A-Fa-f][0-9A-Fa-f]\)/\\x\1/g'; echo x)
+  printf -v SNAP_PASSWORD '%b' "${p%x}"
+}
+
+# artifact_record <its arguments>: the password in a variable of its own, because
+# R's startup file may set PGPASSWORD over the one given here.
+artifact_record() {
+  DATABASE_URL="$DATABASE_URL" ARTIFACT_PGPASSWORD="${PGPASSWORD:-}" \
+    Rscript data-raw/artifact_record.R "$@"
+}
 
 # Rows in a table, or -1 when it does not exist. Asked in two queries, because a
 # count over a table a crashed load never created would fail the whole statement.

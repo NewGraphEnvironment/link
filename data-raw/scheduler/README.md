@@ -85,6 +85,10 @@ Wed 5 AM PDT (12:00 UTC)      → THIS: snapshot_bcfp.sh on each host
 
 The script calls `link::lnk_baseline_current()` early. If this host's most-recent ledger row in `data-raw/logs/bcfp_baselines.csv` already stamps the upstream `bcfp_model_version` from `s3://fresh-bc/bcfishpass/log.json`, and every table it would load is recorded as loaded and is there, the script logs "skipping" and exits 0 without re-snapshotting. Avoids redundant data loads when launchd / cron fires twice per cycle (e.g. wake-from-sleep catch-up runs on macOS). Where the ledger is current and a table is missing (an earlier load was interrupted, or something dropped it), it names the table and loads.
 
+## A run that names its own database
+
+A script that reloads the snapshot as one of its steps (`study_area_run.sh --refresh-primitives`, `state_clean.sh`, `cypher_prep.sh`) sets `SNAPSHOT_BCFP_CONN=caller`, and the settings file is then not read: the tables go to the database that script uses. Set it with `PG*` on a run by hand to do the same.
+
 ## A host whose database is down, or that has no settings
 
 The script writes `WARNING: nothing loaded: ...` to the log, drops nothing and exits 111. The next run tries again. A server that answers and refuses (a wrong password, no such database) is a failure, not a warning. The exit statuses are listed at the top of `data-raw/snapshot_bcfp.sh`.
