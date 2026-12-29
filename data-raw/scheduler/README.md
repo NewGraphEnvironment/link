@@ -87,7 +87,7 @@ The script calls `link::lnk_baseline_current()` early. If this host's most-recen
 
 ## A host whose database is down, or that has no settings
 
-The script writes `WARNING: nothing loaded: ...` to the log, drops nothing and exits 111. The next run tries again. A server that answers and refuses (a wrong password, no such database) is a failure, not a warning. The exit statuses are listed at the top of `data-raw/snapshot_bcfp.sh`.
+The script writes `WARNING: nothing loaded: ...` to standard error (`launchd.err` beside `launchd.log` on macOS, `cron.log` on Linux), drops nothing and exits 111. The next run tries again. A server that answers and refuses (a wrong password, no such database) is a failure, not a warning. The exit statuses are listed at the top of `data-raw/snapshot_bcfp.sh`.
 
 ## Uninstall
 

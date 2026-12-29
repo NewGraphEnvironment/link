@@ -2,8 +2,7 @@
 # with. The script drops and reloads real tables, so it runs only from a copy in
 # a temporary tree where every command it reaches is a stub, and the copy's own
 # PATH line, which puts the installed tools first, is made to put the stubs
-# first; the run does not start unless each one resolves to its stub. The
-# address it is given answers nothing either. data-raw/ is .Rbuildignore'd:
+# first; the run does not start unless each one resolves to its stub. data-raw/ is .Rbuildignore'd:
 # absent under R CMD check, these skip.
 #
 # LNK_TEST_SNAPSHOT_DIR points the tests at an altered copy of data-raw/
@@ -183,6 +182,11 @@ test_that("a database that is down is a warning, and nothing is loaded", {
             two("Connection refused", "Connection refused"),
             two("Connection refused", "FATAL:  the database system is starting up"),
             two("Connection refused", "server closed the connection unexpectedly\n\tThis probably means the server terminated"),
+            # what a server adds to its own message, and what psql says of the password file
+            two("Connection refused", "FATAL:  the database system is not yet accepting connections\nDETAIL:  Consistent recovery state has not been yet reached."),
+            two("Connection refused", "FATAL:  the database system is starting up\nHINT:  x\nCONTEXT:  x\nQUERY:  x\nLOCATION:  x"),
+            paste0("WARNING: password file \"/h/.pgpass\" has group or world access; permissions should be u=rw (0600) or less\n",
+                   two("Connection refused", "Connection refused")),
             "connection to server failed: FATAL:  the database system is starting up",
             "could not connect: No such file or directory",
             "timeout expired")
@@ -203,6 +207,8 @@ test_that("a database that is down is a warning, and nothing is loaded", {
               two("Connection refused", "server does not support SSL, but SSL was required"),
               two("Connection refused", "received invalid response to SSL negotiation: H"),
               two("FATAL:  no such database", "Connection refused"), "",
+              two("Connection refused", "FATAL:  no pg_hba.conf entry\nDETAIL:  the server is starting up"),
+              "WARNING: password file \"/h/.pgpass\" is not a plain file",
               'invalid integer value "x" for connection option "port"',
               'could not translate host name "h" to address')) {
     r <- snap_run(db = x)
