@@ -22,7 +22,9 @@
   - and from the other repository's review: cutthroat rearing has no grade because its curve predicts no better than no rule, not because six groups are few
 - Code-check round 2, one finding, fixed: the bundle's README said it could go once the rule is `fitted`, but the 40 m³/s maximum would come back unless `WCT` is also opened in the fill script. Not inside a round 1 fix. The reviewer measured the spawning split again: 287 km of small streams and 10.8 km of the Elk River on the 2026-11-03 build
 - The other repository's branch: rounds 2 and 3 clean, so its review is done (`a6166ceb`)
-- Next: round 3 on this branch (its reviewer is out), the verdict, then `run.sh` from a detached worktree at the reviewed commit
+- Code-check round 3, one finding, inside round 1's fix: the sentence on cutthroat spawning was wrong again. The known-habitat list draws the Elk River's largest stretch on both sides, and its small streams are about 265 km, not 290. The figures are cut from both contracts, not reworded a third time; `wct_spawning.csv` gives them after the build. The "85 km" beside it is cut for the same reason
+- So only an enumeration ends the review: every sentence the branch wrote or changed that states a cause, a quantity or a consequence, each read from what the build draws or the code does
+- Next: that enumeration, the verdict, then `run.sh` from a detached worktree at the reviewed commit
 
 ### Resume
 

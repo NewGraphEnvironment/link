@@ -114,9 +114,8 @@ limits:
     but little is drawn above 20 %, which the model treats as a barrier to them.
   - >-
     Westslope cutthroat spawning has no tuned rule. Both sides use the default
-    limits, one by a stream's flow and the other by its width. So the tuned side
-    leaves out about 290 km of small streams that default draws, and the largest
-    11 km of the Elk River. That is not tuning.
+    limits, one by a stream's flow and the other by its width, so the tuned side
+    leaves out small streams that default draws. That is not tuning.
   - >-
     No Arctic grayling is drawn in the Elk River watershed group: the model
     reads every stream there as above a natural barrier to them.

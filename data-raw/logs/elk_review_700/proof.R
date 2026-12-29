@@ -331,7 +331,8 @@ if (review) {
                 AND round(d.downstream_route_measure::numeric, 3) = round(w.dm::numeric, 3)")
   # Spawning has no tuned rule: what each side draws alone, by why the other does
   # not. `default` sizes by width (2 m), the bundle by flow, and only the bundle
-  # reads the parent's slope. The contracts' sentence on it quotes these km.
+  # reads the parent's slope. Known habitat is drawn on both sides, so it is in
+  # neither row whatever its flow.
   write(q("SELECT CASE WHEN d.spawning THEN 'default only' ELSE 'review only' END AS side,
                   CASE WHEN NOT d.spawning THEN 'review only'
                        WHEN w.q IS NULL THEN 'no flow value' WHEN w.q < %1$s THEN 'flow under the minimum'

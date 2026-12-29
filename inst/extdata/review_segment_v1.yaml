@@ -34,8 +34,8 @@
 #   (above 100 and 40 m3/s). The electrofishing records neither support nor
 #   oppose steelhead rearing above 60 m3/s; two reports describe it in the
 #   Bulkley and Morice main stems (NewGraphEnvironment/knowledge
-#   research/large_rivers.md). Westslope cutthroat, open since link#700 on the
-#   85 km of the Elk River above 40 m3/s, was not part of that count.
+#   research/large_rivers.md). Westslope cutthroat, open above 40 m3/s since
+#   link#700, was not part of that count.
 # - Westslope cutthroat rearing is drawn on the tuned side from a rule that
 #   rests on six watershed groups, too few to trust: its status is
 #   underpowered, and no other link config adopts it (link#700). Its grades
@@ -45,8 +45,8 @@
 #   treats a stretch steeper than 20 % as a barrier to the species.
 # - Westslope cutthroat spawning has no tuned rule. Both sides use the default
 #   limits, one read by flow and the other by width, so the tuned side leaves
-#   out about 290 km of streams under 0.164 m3/s that default draws, and the
-#   11 km of the Elk River above 59 m3/s.
+#   out small streams that default draws. Both draw known habitat whatever the
+#   limits say.
 # - No Arctic grayling is drawn in ELKR under either config: the model reads
 #   every stream there as above a natural barrier to them.
 #
