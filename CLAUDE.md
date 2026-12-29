@@ -21,7 +21,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **`state_clean.sh` drops only what a scope names** (`--all`, `--schemas=`, `--tables=`), on this machine and on the hosts `--hosts=` and `--cy-workspaces=` name; with no scope it lists what `--all` would drop and stops. `lnk_pipeline_run()` refuses a working schema that holds results. `schema_consolidate()` stages a source's rows and swaps them in as one transaction. `recompute_parity.sh` puts the rows back however it ends. The run's dump goes to a private folder, one kept per schema. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §8d.
 
-**A load, an install and a spin are judged by what they left.** `snapshot_bcfp.sh` skips only where its tables are recorded and there; it exits 110 when loaded but not stamped, 111 when nothing was loaded because the database is down or no settings name one. `update_hosts.sh` reads a completion marker on both routes. The driver stops before the prep where a spin made no machine.
+**A load, an install and a spin are judged by what they left.** `snapshot_bcfp.sh` skips only where its tables are there, the primitives by their `loader` record; it exits 110 when loaded but not stamped, 111 when nothing was loaded because the database is down or no settings name one. `update_hosts.sh` reads a completion marker on both routes. The driver stops before the prep where a spin made no machine, and holds one it cannot show it made.
 
 **One address without a password, and the password in `PGPASSWORD`.** `snap_address()` (`data-raw/snapshot_bcfp_lib.sh`) splits it; `artifact_record.R` takes the password from `ARTIFACT_PGPASSWORD`. A script that reloads the snapshot sets `SNAPSHOT_BCFP_CONN=caller`.
 

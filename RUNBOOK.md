@@ -925,7 +925,7 @@ of a: the record goes first. The rules that would fail a record are the operator
   `ogr2ogr /vsizip//vsicurl`; in 2026-05 that read died mid-file (`decompression
   failed z_err=-1`) and **ogr2ogr exited 0**. So each view's rows are held to the
   feature count in its own file's header, a short one is a `WARNING: ... is not
-  whole` in the log, and the next run loads it again. Where it stays short,
+  whole` in the log, and the next run with `--with-bcfp-views` loads it again. Where it stays short,
   download the zip with `curl`, `unzip` it and `ogr2ogr` from the local `.fgb`.
 - **Don't persist from a half-built working schema.** `lnk_persist_write`
   DELETE-WHERE-WSGs the persist tables before INSERT — running it against an
@@ -1100,7 +1100,9 @@ EXCEPT SELECT watershed_group_code FROM <persist>.log;
   nothing is recorded and `table_absent` where the record outlived its table
   (a `fresh` dropped by `state_clean.sh`). The next `snapshot_bcfp.sh` loads
   it again, without `--force`: it skips only where the newest ledger row is
-  current and every table it would load is recorded and there.
+  current and every table it would load is there (the primitives by their
+  `loader` record, the three PSCIS tables that have none by their rows, the
+  comparison views by the mark a whole load leaves).
   `log_input` never copies identity for a table the run cannot see.
   - **Restoring a schema alone (e.g. `schema_consolidate.R`'s
     `pg_dump --schema=fresh` backup) restores the table but not its record.**
@@ -3377,10 +3379,9 @@ message says which source judged each table.
 **Rollout.** Every host is unstamped until it snapshots with this code. The
 cyphers snapshot during prep. The dispatcher only does under
 `--refresh-primitives`, so the first dispatcher preflight after this lands
-fails until
-`bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force` has run. `--force`
-matters: the ledger skip guard (link#276) exits before anything is loaded or
-recorded.
+fails until `bash data-raw/snapshot_bcfp.sh --with-bcfp-views` has run. It
+loads without `--force` where a primitive has no `loader` record, whatever the
+ledger says.
 
 **An object primitive is judged by whether its source changed (link#273).** For
 a table whose load recorded an ETag (the observations and the modelled
@@ -3869,7 +3870,8 @@ the same way and burns none.
   as `<schema>_pre_run_<run stamp>.dump`. A run that ends well renames its own to
   `<schema>_pre_run.dump`, over the last good run's (`run_backup_keep`); one
   that does not keeps both, because its own is what undoes it, and a
-  `--recompute-only` that then finishes it does the rename.
+  `--recompute-only` over all of its groups that then finishes it does the
+  rename.
 
 ### A group is recomputed once what it reads has landed (link#374)
 
@@ -3899,9 +3901,9 @@ only at the end.
   FWA's unassigned `999…` codes are left out on both sides.
 - **Landed.** A dispatcher group: its newest `log` row is the run's and closed
   (`date_end` is written last). A remote group: its host's row in
-  `<TS>_consolidate_state.tsv` is `ok` (written after the copy; `in_flight`
-  before, when nothing of the group has been swapped in yet and the copy may
-  still fail). A SKIP, or a group outside the run, has landed. A group on two
+  `<TS>_consolidate_state.tsv` is `ok`, written once the consolidate has ended.
+  Until then it reads `in_flight`, which may be before or after the group's rows
+  were swapped in. A SKIP, or a group outside the run, has landed. A group on two
   hosts lands when both have landed it. **Readiness fails closed:** an early
   recompute that reads too little cannot be undone (the habitat gate only
   clears flags), so a failed poll, an unreadable file or a row of another run

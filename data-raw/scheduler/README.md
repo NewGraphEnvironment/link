@@ -83,7 +83,7 @@ Wed 5 AM PDT (12:00 UTC)      → THIS: snapshot_bcfp.sh on each host
 
 ## Skip-if-current behaviour
 
-The script calls `link::lnk_baseline_current()` early. If this host's most-recent ledger row in `data-raw/logs/bcfp_baselines.csv` already stamps the upstream `bcfp_model_version` from `s3://fresh-bc/bcfishpass/log.json`, and every table it would load is recorded as loaded and is there, the script logs "skipping" and exits 0 without re-snapshotting. Avoids redundant data loads when launchd / cron fires twice per cycle (e.g. wake-from-sleep catch-up runs on macOS). Where the ledger is current and a table is missing (an earlier load was interrupted, or something dropped it), it names the table and loads.
+The script calls `link::lnk_baseline_current()` early. If this host's most-recent ledger row in `data-raw/logs/bcfp_baselines.csv` already stamps the upstream `bcfp_model_version` from `s3://fresh-bc/bcfishpass/log.json`, and every table it would load is there (the model's primitives recorded as loaded, the other PSCIS tables with rows), the script logs "skipping" and exits 0 without re-snapshotting. Avoids redundant data loads when launchd / cron fires twice per cycle (e.g. wake-from-sleep catch-up runs on macOS). Where the ledger is current and a table is missing (an earlier load was interrupted, or something dropped it), it names the table and loads.
 
 ## A run that names its own database
 

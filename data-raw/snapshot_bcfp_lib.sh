@@ -184,8 +184,8 @@ SNAP_VIEW_WHOLE="snapshot_bcfp.sh: loaded whole"
 # One comparison view, marked whole only when it holds the rows its file says it
 # has. ogr2ogr's exit status does not say so: it commits rows as it goes, and has
 # exited 0 on a download that broke off (RUNBOOK section 6). A short table is a
-# warning and stays unmarked, so the next run loads it again: nothing is modelled
-# on it. The load drops the table and with it any earlier mark.
+# warning and stays unmarked, so the next run given --with-bcfp-views loads it
+# again: nothing is modelled on it. The load drops the table and with it any earlier mark.
 view_load() {   # $1 = source, $2 = layer, $3 = schema.table
   local want got
   ogr2ogr -f PostgreSQL "PG:$DATABASE_URL" -overwrite \
@@ -196,7 +196,7 @@ view_load() {   # $1 = source, $2 = layer, $3 = schema.table
   if [ -n "$want" ] && [ "$got" -gt 0 ] && [ "$got" = "$want" ]; then
     $PSQL -q -c "COMMENT ON TABLE $3 IS '$SNAP_VIEW_WHOLE'"
   else
-    echo "WARNING: $3 is not whole: $got rows, and its file has ${want:-an unreadable count}; the next run loads it again" >&2
+    echo "WARNING: $3 is not whole: $got rows, and its file has ${want:-an unreadable count}; the next run with --with-bcfp-views loads it again" >&2
   fi
 }
 

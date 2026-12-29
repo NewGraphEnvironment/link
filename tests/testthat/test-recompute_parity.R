@@ -42,7 +42,7 @@ parity_world <- function(env = parent.frame()) {
       'case "$1" in',
       "  *wsg_recompute_one.R)",
       '    echo "job start" >> "$D/calls"',
-      '    if [ -f "$D/slow" ]; then sleep 20; fi',
+      '    if [ -f "$D/slow" ]; then s=$(cat "$D/slow"); sleep "${s:-20}"; fi',
       '    echo "job end" >> "$D/calls"',
       '    [ ! -f "$D/job_fails" ] || exit 1 ;;',
       "  *fanout_judge.R)",
@@ -54,7 +54,7 @@ parity_world <- function(env = parent.frame()) {
 # reader_gone: both outputs go to a reader that has ended before the signal, as
 # `... 2>&1 | tee log` leaves them after Ctrl-C.
 parity_run <- function(d, before = character(), during = NULL, reader_gone = FALSE) {
-  for (f in before) file.create(file.path(d, f))
+  for (f in setdiff(before, list.files(d))) file.create(file.path(d, f))
   sh <- file.path(d, "run.sh")
   cmd <- sprintf("%s %s AAAA bcfishpass 2", shQuote(hosts_bash()),
                  shQuote(file.path(d, "repo", "data-raw", "recompute_parity.sh")))
@@ -122,6 +122,29 @@ test_that("a signal puts the rows back when nothing reads the output any more", 
   r <- parity_run(d, before = "slow", during = "TERM", reader_gone = TRUE)
   expect_identical(r$calls, c("copy", "job start", "end sessions", "restore", "drop copy"))
   expect_gt(r$status, 0L)
+})
+
+test_that("however it ends, with or without a reader, the rows go back", {
+  # signal 0 sends nothing: with the reader gone, the script's own next line ends it
+  for (sig in c("HUP", "TERM", "PIPE", "0")) {
+    for (gone in c(FALSE, TRUE)) {
+      if (sig == "0" && !gone) next   # a clean run, above
+      d <- parity_world()
+      writeLines("1", file.path(d, "slow"))
+      if (sig == "0") file.create(file.path(d, "job_fails"))
+      r <- parity_run(d, during = sig, reader_gone = gone)
+      what <- paste(sig, gone)
+      expect_identical(tail(r$calls, 3L), c("end sessions", "restore", "drop copy"), info = what)
+      expect_identical(sum(r$calls == "restore"), 1L, info = what)
+      expect_gt(r$status, 0L, label = what)
+    }
+  }
+  # the same with a job that ends well, so that what ends the script is its output
+  d <- parity_world()
+  writeLines("1", file.path(d, "slow"))
+  r <- parity_run(d, during = "0", reader_gone = TRUE)
+  expect_identical(tail(r$calls, 2L), c("restore", "drop copy"))
+  expect_true("end sessions" %in% r$calls)
 })
 
 test_that("a restore that fails keeps the copy and says where it is", {

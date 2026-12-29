@@ -241,7 +241,9 @@ trap on_exit EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
-trap 'exit 141' PIPE
+# ignored first: bash writes what it still holds as it exits, which would raise it
+# again and end the shell before on_exit
+trap "trap '' PIPE; exit 141" PIPE
 
 echo "--- pass A: serial (-j1), from snapshot"
 run_pass A "$WSGS" 1; SEC_A=$PASS_SEC

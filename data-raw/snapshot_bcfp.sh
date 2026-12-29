@@ -56,7 +56,7 @@
 # Exit status:
 #   0    loaded, or already current (the skip-if-current guard)
 #   110  loaded whole, but the ledger row (step 6) could not be written: a caller
-#        that needs the tables warns and goes on; the next run loads again
+#        that needs the tables warns and goes on
 #   111  nothing loaded or dropped: the database could not be reached, or no
 #        settings name one. Printed as a warning, since on a Mac whose database is
 #        stopped the weekly run has nothing to do; a caller that needs the tables
@@ -160,7 +160,7 @@ if [ -z "${DATABASE_URL:-}" ]; then
       echo "FATAL: $SETTINGS gives neither DATABASE_URL nor all of PGUSER, PGPASSWORD and PGDATABASE" >&2
       exit 1
     fi
-    echo "WARNING: nothing loaded: $SETTINGS is missing, and no DATABASE_URL or PG* names a database." >&2
+    echo "WARNING: nothing loaded: $SETTINGS is missing, and the environment gives neither DATABASE_URL nor all of PGUSER, PGPASSWORD and PGDATABASE." >&2
     exit "$NOT_LOADED"
   fi
   DATABASE_URL="postgresql://${PGUSER}@${PGHOST:-localhost}:${PGPORT:-5432}/${PGDATABASE}"
@@ -178,15 +178,24 @@ echo "snapshot_bcfp: the database is $DATABASE_URL"
 PSQL="psql $DATABASE_URL -v ON_ERROR_STOP=1"
 
 # Is the database there? Down is a state a Mac is left in on purpose, so it is
-# said as a warning; a server that answers and refuses (a wrong password, no such
-# database) is a fault.
-if ! DB_SAYS=$(PGCONNECT_TIMEOUT="${PGCONNECT_TIMEOUT:-10}" $PSQL -At -c "SELECT 1" 2>&1 >/dev/null); then
+# said as a warning. Only what a stopped or starting server looks like from here is
+# read as down; a server that answers and refuses, and anything else, is a fault.
+if ! DB_SAYS=$(LC_ALL=C PGCONNECT_TIMEOUT="${PGCONNECT_TIMEOUT:-10}" $PSQL -At -c "SELECT 1" 2>&1 >/dev/null); then
+  DOWN=0
   case "$DB_SAYS" in
-    *"starting up"*|*"shutting down"*|*"recovery mode"*) ;;
-    *FATAL:*) echo "FATAL: the database refused the connection: $DB_SAYS" >&2; exit 1 ;;
+    *"starting up"*|*"shutting down"*|*"recovery mode"*|*"not yet accepting connections"*) DOWN=1 ;;
+    # an answer from either of localhost's two addresses, whatever the other said
+    *FATAL:*|*"no password supplied"*) ;;
+    *"Connection refused"*|*"timeout expired"*|*"timed out"*|*"No route to host"*|*"Host is down"*|\
+    *"Network is unreachable"*|*"No such file or directory"*|*"Connection reset"*|\
+    *"server closed the connection"*) DOWN=1 ;;
   esac
-  echo "WARNING: nothing loaded: the database could not be reached: $DB_SAYS" >&2
-  exit "$NOT_LOADED"
+  if [ "$DOWN" = "1" ]; then
+    echo "WARNING: nothing loaded: the database could not be reached: $DB_SAYS" >&2
+    exit "$NOT_LOADED"
+  fi
+  echo "FATAL: the database refused the connection, or the address is wrong: $DB_SAYS" >&2
+  exit 1
 fi
 
 # Skip-if-current guard. Two questions, and both must say yes: does this host's

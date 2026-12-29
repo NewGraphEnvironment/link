@@ -4,7 +4,8 @@
 # lists what --all would drop and kill, and stops with a non-zero status.
 #
 # What --all cleans, on this machine and each named host:
-#   1. Kills stray ssh tunnels here, and every Rscript process on a named cypher.
+#   1. Kills stray ssh tunnels here, and on a named cypher every Rscript process
+#      and its tunnels to the database it reads.
 #      A run's own processes are never killed: while one is there, this refuses
 #   2. Drops all `working_<wsg>` schemas (orphans from killed runs)
 #   3. Drops all `fresh_<bundle>` schemas (bundle outputs like `fresh_default`,
@@ -157,7 +158,7 @@ if [ "$ALL" = "0" ] && [ "$SAW_TABLES" = "0" ] && [ "$SAW_SCHEMAS" = "0" ]; then
     echo "  on $h (named; not asked what it holds): the same refusal, the same schemas, the reload"
   done
   for WS in ${WS_ARR[@]+"${WS_ARR[@]}"}; do
-    echo "  on the cypher in workspace $WS (named; not asked what it holds): the same refusal, the same schemas, every Rscript process, the reload"
+    echo "  on the cypher in workspace $WS (named; not asked what it holds): the same refusal, the same schemas, a kill of every Rscript process and database tunnel there, the reload"
   done
   echo "  No other host is reached unless named: --hosts=m1, --cy-workspaces=job1,job2."
   echo "FATAL: give a scope: --all, --schemas=<schema>,... or --tables=<schema.table>,..." >&2
