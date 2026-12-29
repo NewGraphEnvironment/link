@@ -925,7 +925,9 @@ of a: the record goes first. The rules that would fail a record are the operator
   failed z_err=-1`) and **ogr2ogr exited 0**. So each view's rows are held to the
   feature count in its own file's header, a short one is a `WARNING: ... is not
   whole` in the log, and the next run with `--with-bcfp-views` loads it again. Where it stays short,
-  download the zip with `curl`, `unzip` it and `ogr2ogr` from the local `.fgb`.
+  download the zip with `curl`, `unzip` it, `ogr2ogr` from the local `.fgb`, and
+  mark it whole, or the next run loads it again: `COMMENT ON TABLE
+  fresh.streams_vw_bcfp IS 'snapshot_bcfp.sh: loaded whole'`.
 - **Don't persist from a half-built working schema.** `lnk_persist_write`
   DELETE-WHERE-WSGs the persist tables before INSERT — running it against an
   incomplete working schema wipes good province-wide data for that WSG.
