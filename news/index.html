@@ -32,9 +32,18 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.121.1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>PUBLISH needs <code>--target</code>; the verify checks that the four snapshot inputs were recorded.
+<ul><li>PUBLISH writes the new manifest only over the one it compared with, and stops with nothing written if that one changed before the first upload. It needs an <code>aws</code> command line that knows <code>put-object --if-match</code>.</li>
+<li>A publish on <code>LNK_PUBLISH_REPLACE=1</code> prints what it replaces, and the manifest lists it (<code>publish_replaced</code>). <code>--first</code> says that a target may hold no manifest yet. BUILD prints the database it reads.</li>
+<li>
+<code>data-raw/study_area_verify.sql</code> also asks that every stream of the run has an access row. <code>study_area_run.sh</code> records <code>--preflight-note</code> in <code>log_pretest</code>.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.121.1" id="link-01211">link 0.121.1<a class="anchor" aria-label="anchor" href="#link-01211"></a></h2>
 <ul><li>Manifest keys are validated before download, and paths with spaces work in the host stamp.
