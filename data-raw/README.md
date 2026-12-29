@@ -20,7 +20,7 @@ One-time setup so `lnk_pipeline_crossings()` (link#138) and parity comparisons c
 
 ### Prereqs
 
-- Local Postgres with PostGIS. `PGUSER`/`PGPASSWORD`/`PGHOST`/`PGPORT`/`PGDATABASE` env vars or `~/.pgpass` (or a single `DATABASE_URL`).
+- Local Postgres with PostGIS. `PGUSER`/`PGPASSWORD`/`PGHOST`/`PGPORT`/`PGDATABASE` env vars (or a single `DATABASE_URL`). A host's settings file (`data-raw/scheduler/README.md`) decides over these, unless `SNAPSHOT_BCFP_CONN=caller` is set. The script prints which database it uses before it writes, without the password.
 - Python `bcdata` CLI: `uv tool install bcdata==0.16.0.post1`.
 - GDAL `ogr2ogr` with GeoJSON + Parquet drivers.
 - `curl`, `unzip`.

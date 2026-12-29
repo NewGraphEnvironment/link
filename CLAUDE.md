@@ -23,7 +23,12 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **A load, an install and a spin are judged by what they left.** `snapshot_bcfp.sh` skips only where its tables are there, the primitives by their `loader` record; it exits 110 when loaded but not stamped, 111 when nothing was loaded because the database is down or no settings name one. `update_hosts.sh` reads a completion marker on both routes. The driver stops before the prep where a spin made no machine, and holds a machine that may have been there before the run.
 
+**One address without a password, and the password in `PGPASSWORD`.** `snap_address()` (`data-raw/snapshot_bcfp_lib.sh`) splits it; `artifact_record.R` takes the password from `ARTIFACT_PGPASSWORD`. A script that reloads the snapshot sets `SNAPSHOT_BCFP_CONN=caller`.
+
 **Facts not worth re-deriving:**
+- **R's startup file sets `PGPASSWORD` over the caller's,** so a password meant for an R script goes in a variable of its own.
+- **`bcdata` logs the whole address it was given** once a load completes, and connects through libpq, which reads `PGPASSWORD`.
+- **bash 3.2's `printf -v x '%b' ""` leaves `x` unset,** which `set -u` then stops on.
 - **An `ogr2ogr` load commits rows as it goes,** so a table that is there with rows is no proof of a whole load; the comparison views carry a comment written after it.
 - **A loader's own exit status must avoid its tools':** under `set -e` a script ends with whatever `psql` (3), `curl` (up to about 100) or Python (120) returned.
 - **Ending an R client does not end the statement it started,** so a script that must undo a pass ends its database sessions too, by the `PGAPPNAME` it gave them.

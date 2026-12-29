@@ -254,6 +254,7 @@ fi
 
 cd data-raw
 export PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg
+export SNAPSHOT_BCFP_CONN=caller   # load that one, whatever a settings file here names
 
 # snapshot_bcfp.sh — capture full log to tempfile so a failure dumps the
 # whole log to stderr (operator-debuggable on the cypher itself) instead

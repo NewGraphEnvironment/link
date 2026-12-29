@@ -277,7 +277,7 @@ cabd_live <- function(env = parent.frame()) {
   s <- paste0("zz_lnk_test_cabd494_", Sys.getpid())
   DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", s))
   withr::defer(DBI::dbExecute(conn, sprintf("DROP SCHEMA %s CASCADE", s)), envir = env)
-  list(conn = conn, schema = s, url = "postgresql://postgres:postgres@localhost:5432/fwapg")
+  list(conn = conn, schema = s, url = "postgresql://postgres@localhost:5432/fwapg")
 }
 
 cabd_live_run <- function(lv, cmd, path = NULL) {
@@ -286,7 +286,8 @@ cabd_live_run <- function(lv, cmd, path = NULL) {
   writeLines(c("set -euo pipefail", sprintf("DATABASE_URL=%s", lv$url),
                'PSQL="psql $DATABASE_URL -v ON_ERROR_STOP=1"',
                sprintf(". %s", shQuote(sb_lib())), cmd), script)
-  envs <- if (is.null(path)) character() else c(PATH = paste(path, Sys.getenv("PATH"), sep = ":"))
+  envs <- c(PGPASSWORD = "postgres",
+            if (!is.null(path)) c(PATH = paste(path, Sys.getenv("PATH"), sep = ":")))
   out <- withr::with_envvar(envs, suppressWarnings(
     system2("bash", script, stdout = TRUE, stderr = TRUE)))
   list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L)
@@ -395,4 +396,39 @@ test_that("cabd_load refuses, leaving the table, when a view depends on it", {
   expect_false(r$status == 0L)
   expect_match(r$out, "other objects depend on it", fixed = TRUE)
   expect_identical(DBI::dbGetQuery(lv$conn, sprintf("SELECT count(*)::int AS n FROM %s", tbl))$n, 3L)
+})
+
+test_that("an address is split from its password, or refused", {
+  split <- function(x, bash) {
+    script <- withr::local_tempfile(fileext = ".sh")
+    writeLines(c("set -euo pipefail", sprintf(". %s", shQuote(sb_lib())),
+                 sprintf("if snap_address %s; then printf '%%s\\n%%s\\n' \"$SNAP_ADDRESS\" \"$SNAP_PASSWORD\"; else echo \"no [$SNAP_ADDRESS$SNAP_PASSWORD]\"; fi",
+                         shQuote(x))), script)
+    system2(bash, script, stdout = TRUE, stderr = TRUE)
+  }
+  for (b in unique(c(if (file.exists("/bin/bash")) "/bin/bash", unname(Sys.which("bash"))))) {
+    expect_identical(split("postgresql://u:pw@h:5432/d", b), c("postgresql://u@h:5432/d", "pw"))
+    expect_identical(split("postgres://u:p%40s%2Fs%25@h/d?sslmode=require", b),   # gitleaks:allow
+                     c("postgres://u@h/d?sslmode=require", "p@s/s%"))
+    # a backslash is the password's own, whatever follows it
+    expect_identical(split("postgresql://u:a\\n%5Cx41@h/d", b),   # gitleaks:allow
+                     c("postgresql://u@h/d", "a\\n\\x41"))
+    expect_identical(split("postgresql://u@h/d", b), c("postgresql://u@h/d", ""))
+    # what psql takes unencoded in one, and an option holding an @
+    expect_identical(split("postgresql://u:a:b#c?d[e]&f=g@h:1/d?application_name=x@y", b),   # gitleaks:allow
+                     c("postgresql://u@h:1/d?application_name=x%40y", "a:b#c?d[e]&f=g"))
+    # a user name goes through encoded; a database name cannot, since bcdata reads
+    # the code itself for the name
+    expect_identical(split("postgresql://a%40b:pw@h/d", b), c("postgresql://a%40b@h/d", "pw"))
+    for (x in c("postgresql://u:pw@h/d%40e", "postgresql://u:pw@h/d@e", "postgresql://u:pw@h/d#e", "postgresql://u:pw@h/d/e",
+                "postgresql://u#v:pw@h/d", "postgresql://u?v:pw@h/d")) {
+      expect_identical(split(x, b), "no []", info = paste(b, x))
+    }
+    # forms that may still hold a password, or that are no address at all
+    for (x in c("postgresql://u:p/w@h/d", "postgresql://u:p@w@h/d", "postgresql://u@h/d?pass%77ord=pw", "postgresql://u@h/d?sslpassword=pw",   # gitleaks:allow
+                "postgresql://u@h/d?password=pw", "postgresql://u@h/d?a=b&password=pw",
+                "host=h user=u password=pw dbname=d", "mysql://u:pw@h/d", "")) {
+      expect_identical(split(x, b), "no []", info = paste(b, x))
+    }
+  }
 })

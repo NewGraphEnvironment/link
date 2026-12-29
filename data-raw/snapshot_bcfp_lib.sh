@@ -4,7 +4,8 @@
 # function with stubs on PATH. Runs under macOS /bin/bash 3.2 and bash 5: no
 # mapfile, no ${var,,}, no arrays.
 #
-# Reads: PSQL (the psql command line, word-split on use), DATABASE_URL.
+# Reads: PSQL (the psql command line, word-split on use), DATABASE_URL (an address
+# with no password in it; PGPASSWORD carries that).
 # Tunables (environment):
 #   SNAPSHOT_BCFP_BC2PG_ATTEMPTS  bc2pg attempts per table before the WFS fallback (3)
 #   SNAPSHOT_BCFP_BC2PG_BACKOFF   seconds x attempt number between attempts (30)
@@ -18,6 +19,46 @@
 # against the WFS's own numberMatched when that can be read.
 
 SNAPSHOT_BCFP_WFS="${SNAPSHOT_BCFP_WFS:-https://openmaps.gov.bc.ca/geo/pub/wfs}"
+
+# snap_address <address>: split postgresql://user:password@host[:port]/db into
+# SNAP_ADDRESS, the same without the password, and SNAP_PASSWORD, decoded and
+# empty when it holds none. A command line is there for every user of the machine
+# to read, and tools print the address they were given, so the address must be one
+# that can be shown. The password runs to the first @, as psql reads it, and may
+# hold anything but a / or a space unencoded (a % is read as the start of a code). A
+# user name must have / @ # ? or a space encoded. A database name can hold none of
+# them, nor a %: bcdata does not decode one there, and would ask for another
+# database than psql. An @ among the options goes on encoded, since with the password
+# gone bcdata would take what follows it for the host. Returns 1 for any other form, and for
+# one with a password among its options: what is left might still hold it.
+snap_address() {
+  local re='^(postgres(ql)?://[^:@/?#[:space:]]+)(:([^@/[:space:]]*))?(@[^:@/?#[:space:]]+(:[0-9]+)?/[^@/?#%[:space:]]+)([?][^[:space:]]*)?$'
+  local p opts
+  SNAP_ADDRESS=""; SNAP_PASSWORD=""
+  [[ "$1" =~ $re ]] || return 1
+  p="${BASH_REMATCH[4]}"
+  snap_decode "${BASH_REMATCH[7]}" opts
+  case "$opts" in *[?\&]password=*|*[?\&]sslpassword=*) return 1 ;; esac
+  SNAP_ADDRESS="${BASH_REMATCH[1]}${BASH_REMATCH[5]}${BASH_REMATCH[7]//@/%40}"
+  snap_decode "$p" SNAP_PASSWORD
+}
+
+# snap_decode <text> <variable>: the text into the variable, each %XX as the byte
+# it stands for.
+snap_decode() {
+  local t
+  [ -n "$1" ] || { eval "$2=''"; return 0; }   # bash 3.2's printf -v unsets it for nothing
+  # a backslash of its own first, since %b reads it
+  t=$(printf '%s' "$1" | sed 's/\\/\\\\/g; s/%\([0-9A-Fa-f][0-9A-Fa-f]\)/\\x\1/g'; echo x)
+  printf -v "$2" '%b' "${t%x}"
+}
+
+# artifact_record <its arguments>: the password in a variable of its own, because
+# R's startup file may set PGPASSWORD over the one given here.
+artifact_record() {
+  DATABASE_URL="$DATABASE_URL" ARTIFACT_PGPASSWORD="${PGPASSWORD:-}" \
+    Rscript data-raw/artifact_record.R "$@"
+}
 
 # snap_down <psql's words>: 0 when a failed connection says the server is stopped
 # or starting. psql tries each address a name has, `localhost` two of them, and

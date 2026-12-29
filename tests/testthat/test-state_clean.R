@@ -78,9 +78,9 @@ sc_run <- function(args, ps_out = "", ps_remote = "", schemas = character(), psq
     stopifnot(file.copy(from, file.path(local, f)))
   }
   exe(file.path(local, "snapshot_bcfp.sh"),
-      sprintf('echo "snapshot local $*" >> "%s"', rec), sprintf("exit %d", snap_local_rc))
+      sprintf('echo "snapshot local $*" >> "%s"; echo "conn ${SNAPSHOT_BCFP_CONN:-none} $PGHOST/$PGDATABASE" >> "%s"', rec, rec), sprintf("exit %d", snap_local_rc))
   exe(file.path(remote, "snapshot_bcfp.sh"),
-      sprintf('echo "snapshot remote $*" >> "%s"', rec), sprintf("exit %d", snap_remote_rc))
+      sprintf('echo "snapshot remote $*" >> "%s"; echo "conn ${SNAPSHOT_BCFP_CONN:-none} $PGHOST/$PGDATABASE" >> "%s"', rec, rec), sprintf("exit %d", snap_remote_rc))
 
   withr::local_envvar(PATH = paste(bin, Sys.getenv("PATH"), sep = ":"),
                       HOME = file.path(d, "home"), TMPDIR = file.path(d, "tmp"))
@@ -294,6 +294,8 @@ test_that("--all kills, drops, reloads and verifies this machine and the named h
   expect_match(r$out, "hosta: reloaded", fixed = TRUE)
   expect_match(r$out, "\n  hosta +msc=")
   expect_match(r$out, "state_clean.sh complete")
+  # each reload is of the database the drop was in, on both
+  expect_identical(grep("^conn", r$calls, value = TRUE), rep("conn caller localhost/fwapg", 2L))
   # nobody else: every ssh is to the host named, and no cloud address is asked for
   expect_match(grep("^ssh", r$calls, value = TRUE), "^ssh hosta ")
   expect_false(any(grepl("^tofu", r$calls)))

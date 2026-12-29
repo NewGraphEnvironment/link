@@ -1,3 +1,10 @@
+# link (development version)
+
+- **`snapshot_bcfp.sh` uses the connection it is given, and names it before it writes.** With `SNAPSHOT_BCFP_CONN=caller` it loads the database the caller's `PG*` variables name and reads no settings file. `study_area_run.sh --refresh-primitives`, `state_clean.sh` and `cypher_prep.sh` set it, so the tables land in the database they go on to use. Without it a host's settings file decides, as before.
+  - The password goes to `psql`, `ogr2ogr` and `bcdata` in `PGPASSWORD`, and the address they are given has none. An address that is not `postgresql://user:password@host[:port]/db` is refused. A `/`, `@`, `#`, `?` or space in a user name has to be percent-encoded, and a database name that holds one, or a `%`, cannot be used. A `PGPASSWORD` in a settings file is used as written: one that was percent-encoded has to be written plain. A settings file now decides over an inherited `DATABASE_URL` whichever form it uses.
+  - `data-raw/fwapg_load_capture.sh` does the same for fwapg's `load.sh`, and its trace still names every object fetched.
+  - `study_area_run.sh` no longer reads `LNK_PREFLIGHT_DO_URL` or `LNK_PREFLIGHT_DO_TOKEN`.
+
 # link 0.124.0
 
 - **`snapshot_bcfp.sh` reloads after an interrupted load instead of skipping.** It skips only where the ledger names the upstream build and every table it would load is there, with a record of its load where one is kept.

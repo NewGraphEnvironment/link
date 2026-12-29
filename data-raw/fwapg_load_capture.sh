@@ -49,15 +49,37 @@ if [ -n "$commit" ]; then
   [ -z "$dirty" ] || commit="${commit}-dirty"
 fi
 
+# The trace is a log that is kept, and it expands every variable. So the password
+# goes to load.sh in PGPASSWORD and not in the address it traces. One load.sh
+# writes for itself is masked too, in the forms trace_mask() knows, before a byte
+# reaches the file; one that holds a quote may not be masked whole. Every line
+# stays, and so does every address of an object fetched.
+# shellcheck source=data-raw/snapshot_bcfp_lib.sh
+. data-raw/snapshot_bcfp_lib.sh
+snap_address "$DATABASE_URL" || {
+  echo "FATAL: DATABASE_URL is not postgresql://user:password@host[:port]/db" >&2; exit 2; }
+DATABASE_URL="$SNAP_ADDRESS"
+[ -z "$SNAP_PASSWORD" ] || export PGPASSWORD="$SNAP_PASSWORD"
+SED_LINE=-l   # each line as it comes: BSD's flag, then GNU's
+if sed --version > /dev/null 2>&1; then SED_LINE=-u; fi
+Q="'"
+trace_mask() {
+  LC_ALL=C sed "$SED_LINE" -E \
+    -e "s#(postgres(ql)?://[^/:@[:space:]$Q\"]*):[^[:space:]$Q\"]*@#\\1:***@#g" \
+    -e "s#(://[^/:@[:space:]$Q\"]*):[^/@[:space:]$Q\"]*@#\\1:***@#g" \
+    -e "s#(password|PASSWORD)=[\$]?($Q\\\\$Q$Q[^$Q]*$Q\\\\$Q$Q|$Q[^$Q]*$Q|\"[^\"]*\"|[^[:space:]$Q\"]+)#\\1=***#g"
+}
+
 if [ -z "$TRACE" ]; then
   mkdir -p data-raw/logs/fwapg_load
   TRACE="$PWD/data-raw/logs/fwapg_load/$(date -u +%Y%m%dT%H%M%SZ)_load_trace.log"
   START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   echo "fwapg_load_capture: running $FW/load.sh (fwapg ${commit:-unknown}); trace -> $TRACE"
   rc=0
+  # DATABASE_URL has no password in it, and PGPASSWORD is exported above.
   # A pipeline, not a process substitution: the shell waits for tee, so the trace is
   # whole before it is read. stdout goes to fd 3 (the terminal), stderr into tee.
-  { (cd "$FW" && DATABASE_URL="$DATABASE_URL" ./load.sh) 2>&1 1>&3 | tee "$TRACE" >&2; } 3>&1 || rc=$?
+  { (cd "$FW" && DATABASE_URL="$DATABASE_URL" ./load.sh) 2>&1 1>&3 | trace_mask | tee "$TRACE" >&2; } 3>&1 || rc=$?
   END=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   [ "$rc" = 0 ] || { echo "FATAL: load.sh exited $rc; nothing recorded (trace kept: $TRACE)" >&2; exit "$rc"; }
 else
@@ -67,5 +89,5 @@ else
   END="${END:-$m}"
 fi
 
-DATABASE_URL="$DATABASE_URL" Rscript data-raw/artifact_record.R --fwa-trace "$TRACE" "$START" "$END" "$commit"
+artifact_record --fwa-trace "$TRACE" "$START" "$END" "$commit"
 echo "fwapg_load_capture: recorded from $TRACE"
