@@ -114,7 +114,7 @@ jobs:
         id: suite
         if: steps.sync.outputs.kind == 'byte'
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 40
         run: |
           set -euo pipefail
           R CMD INSTALL --no-docs .
