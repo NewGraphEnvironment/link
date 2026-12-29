@@ -20,6 +20,7 @@ From one clean commit, `ca2a9ba1`, on fresh 0.62.0, on one host, one step at a t
 - **One input had a newer version at its source.** The fish observations were published again while `tuned` ran, and the input check refused the next step (`minimal_refused.log`). The rest ran under a written `--preflight-note`, on the version `default` and `tuned` had read. Nothing was loaded again.
 - `steps.tsv` holds two refused starts, that one and a first `tuned` that stopped in the pre-flight. Neither built anything.
 - `study_area_verify.sql` passes for each run (`verify/`). In the minimal run the downstream check is overridden by design: only its cuts and slopes are read.
+- Three groups outside the `tuned` run read barriers it rebuilt: FRCN, OKAN and SIML. The driver named them and did not recompute them, because they were built at another version (`20261229_051003_outside_readers.tsv`), so their access in `fresh_default_tuned` is from before this run.
 - The runs were launched with a written `--pretest-note` in place of the pre-run gate: they are not provincial. The driver's logs: `data-raw/logs/study_area_run/20261229_051003_*`, `_062341_*`, `_063930_*`, `_065028_*`.
 
 ## What the rule draws
