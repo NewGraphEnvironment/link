@@ -432,6 +432,14 @@ test_that("it counts rows and fingerprints first lines as the sync does", {
     got
   }
   expect_identical(same(file.path(dir, want$file))$rows, want$rows)
+  # A byte below the first line that is not UTF-8, or a NUL, does not reach it.
+  odd <- withr::local_tempfile()
+  for (byte in c(0xe9, 0x00)) {
+    sv_write(c(charToRaw("id,note\n1,"), as.raw(byte), charToRaw("\n")), odd)
+    expect_identical(sv_call(code, odd)$shape, sync$shape_fingerprint(sv_read(odd)))
+    expect_identical(sync$shape_fingerprint(sv_read(odd)),
+                     sync$shape_fingerprint(charToRaw("id,note\n")))
+  }
   same(file.path(sv_root(), sv_bundles[[1]], sv_targets(sv_bundles[[1]])))
 })
 

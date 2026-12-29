@@ -2349,7 +2349,7 @@ bundle, loaded by path, and compares the four output token specs:
 | Kind | When | Workflow |
 |---|---|---|
 | `byte` | bytes moved, shape and every token spec held, no copy lost more than 5 rows, and link's test suite passes on the new files | PR, merged by the workflow |
-| `review` | a token spec moved (a presence cell), the bundle no longer loads (an overlay row whose key upstream dropped), a copy has no rows or more than 5 fewer than main's, the test suite failed or did not finish, or the bucket changed between the workflow's two jobs | `token-review` PR, not merged, red run; the body names the axis and the new spec for `vocabulary.csv`, the file and its row counts, or the tests |
+| `review` | a token spec moved (a presence cell), the bundle no longer loads (an overlay row whose key upstream dropped), a copy has no rows or more than 5 fewer than main's, or is not UTF-8 text, the test suite failed or did not finish, or the bucket changed between the workflow's two jobs | `token-review` PR, not merged, red run; the body names the axis and the new spec for `vocabulary.csv`, the file and its row counts, or the tests |
 | `shape` | a header moved, or a canonical schema refused the file | `schema-drift` PR, not merged, red run |
 
 The worst kind wins. A `review` PR for a moved token needs the new vocabulary row and the

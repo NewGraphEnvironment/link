@@ -53,6 +53,11 @@
        held = new == 0L || old - new > .lnk_sync_rows_max_lost)
 }
 
+# Are these bytes UTF-8 text? A NUL or a byte from another encoding is not.
+.lnk_sync_is_text <- function(bytes) {
+  !any(bytes == as.raw(0L)) && validUTF8(rawToChar(bytes))
+}
+
 # Token specs of the bundle at `dir`, loaded by path (never by name, which
 # would read the installed package). NULL specs with the error message when
 # the bundle does not load. A warning while loading counts as not loading:

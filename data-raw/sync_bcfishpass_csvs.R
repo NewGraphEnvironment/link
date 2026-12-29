@@ -39,8 +39,8 @@
 #   review -- an output token's spec moved (a presence cell, say), a
 #             bundle no longer loads after the write (an overlay row whose
 #             key upstream dropped), or a copy has no rows or more than 5
-#             fewer than the one it replaces; PR with token-review label,
-#             not merged. The PR body names the axis and the new spec for
+#             fewer than the one it replaces, or is not UTF-8 text; PR with
+#             token-review label, not merged. The PR body names the axis and the new spec for
 #             the vocabulary row (inst/extdata/vocabulary.csv), or the file
 #             and both row counts. The workflow turns a `byte` week into
 #             this kind when the test suite fails on the new files
@@ -99,10 +99,11 @@ shape_fingerprint <- function(content_bytes) {
   if (identical(utils::head(content_bytes, 3L), as.raw(c(0xef, 0xbb, 0xbf)))) {
     content_bytes <- content_bytes[-(1:3)]
   }
-  text <- rawToChar(content_bytes)
-  first_line <- sub("\n.*$", "", text)
+  # Only the first line is read as text, so a byte further down cannot stop it.
+  end <- match(as.raw(0x0a), content_bytes, nomatch = length(content_bytes) + 1L)
+  first_line <- rawToChar(content_bytes[seq_len(end - 1L)])
   if (!nzchar(first_line)) return(NA_character_)
-  normalized <- sub("\\s+$", "", first_line)
+  normalized <- sub("\\s+$", "", first_line, useBytes = TRUE)
   paste0("sha256:", digest::digest(normalized,
                                     algo = "sha256",
                                     serialize = FALSE))
@@ -238,6 +239,11 @@ for (bundle in BUNDLES) {
       review <- c(review, sprintf(
         "`%s` %s: %d rows, where the copy on main has %d; check upstream before taking it",
         basename(bundle), rel, rows$new, rows$old))
+    }
+    if (!link:::.lnk_sync_is_text(bytes)) {
+      review <- c(review, sprintf(
+        "`%s` %s: holds a byte that is not UTF-8 text; check upstream before taking it",
+        basename(bundle), rel))
     }
     changes[[paste(bundle, rel)]] <- list(
       bundle = bundle, rel = rel, bytes = bytes,

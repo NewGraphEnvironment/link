@@ -231,3 +231,16 @@ test_that("a copy with no rows makes no overlay row or exclusion redundant", {
       base, file.path(d, "overrides/observation_exclusions_link.csv")), character(0))
   }
 })
+
+test_that("a copy that is not UTF-8 text is told from one that is", {
+  text <- link:::.lnk_sync_is_text
+  expect_true(text(charToRaw("id,note\n1,\u00e9\n")))
+  expect_true(text(raw(0)))
+  expect_false(text(c(charToRaw("id,note\n1,"), as.raw(0xe9), charToRaw("\n"))))
+  expect_false(text(c(charToRaw("id,note\n1,"), as.raw(0x00), charToRaw("\n"))))
+  for (b in c("bcfishpass", "default")) {
+    for (f in list.files(file.path(bundle_dir(b), "overrides"), "[.]csv$", full.names = TRUE)) {
+      expect_true(text(readBin(f, "raw", file.size(f))), info = f)
+    }
+  }
+})

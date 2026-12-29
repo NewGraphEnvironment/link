@@ -67,7 +67,8 @@ def shape(data):
 def rows(data):
     """Data rows as CSV records, as .lnk_sync_rows() in R/lnk_csv_sync.R."""
     csv.field_size_limit(sys.maxsize)
-    text = data.decode("utf-8-sig", errors="replace")
+    # Python before 3.11 refuses a NUL in a CSV.
+    text = data.decode("utf-8-sig", errors="replace").replace("\0", "")
     records = [r for r in csv.reader(io.StringIO(text, newline="")) if r]
     return max(len(records) - 1, 0)
 

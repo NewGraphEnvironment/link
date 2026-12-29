@@ -15,8 +15,8 @@
 #            fresh / crate is required before merging -- see link#64.
 #   review -- an output token's spec moved (a presence cell, say), a
 #            bundle no longer loads after the write, a copy has no rows or
-#            more than 5 fewer than before, link's test suite fails on the
-#            new files, or the bucket changed between the two jobs. Auto-PR
+#            more than 5 fewer than before or is not UTF-8 text, link's test
+#            suite fails on the new files, or the bucket changed between the two jobs. Auto-PR
 #            opens with `token-review` label, NOT auto-merged, red run. The
 #            PR body says which: the vocabulary row to add (link#429), the
 #            file and its row counts, or the tests that failed.
