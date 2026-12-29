@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.123.0
 
 - **`state_clean.sh` needs a scope; `lnk_pipeline_run()` refuses a schema that holds results as its working schema.**
   - `data-raw/state_clean.sh` with no scope lists what a full clean would drop, and stops. A full clean is `--all`. Another host is reached only when `--hosts=` or `--cy-workspaces=` names it, and each one named is asked for a live run before anything is dropped anywhere. `--schemas=` takes lower-case names, kills nothing, and reloads the snapshot where it dropped `fresh`. `--skip-m1` and `--skip-cy` are accepted and do nothing, and each is refused beside a host it skips.
