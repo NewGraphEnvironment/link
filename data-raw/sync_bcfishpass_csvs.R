@@ -25,9 +25,12 @@
 # Usage:
 #   Rscript data-raw/sync_bcfishpass_csvs.R [--dry-run]
 #
-# In CI: invoked by .github/workflows/sync-bcfishpass-csvs.yml. Writes
-# a markdown summary of changed files to /tmp/sync_summary.md for the
-# auto-PR body and a drift kind to /tmp/sync_drift_kind.
+# In CI: invoked by the `compare` job of
+# .github/workflows/sync-bcfishpass-csvs.yml. Writes a markdown summary of
+# changed files to /tmp/sync_summary.md for the auto-PR body, a drift kind
+# to /tmp/sync_drift_kind, and the path of each file it wrote to
+# /tmp/sync_files: the job hands exactly those to the `commit` job, which
+# checks them (data-raw/sync_bcfishpass_csvs_verify.py) and commits them.
 #
 # Drift kinds (the worst present wins: shape, review, byte, none):
 #   none   -- exit clean
@@ -57,9 +60,8 @@
 # crate, yaml, digest). No GH_TOKEN needed -- s3://fresh-bc is public
 # read.
 
-# The source tree, never a stale installed copy (code-check-r). In CI the
-# workflow installs link from this checkout and has no pkgload, so the
-# installed package is the source tree there.
+# The source tree, never a stale installed copy (code-check-r). Without
+# pkgload, the installed package has to be this checkout's.
 if (requireNamespace("pkgload", quietly = TRUE)) {
   pkgload::load_all(".", quiet = TRUE)
 } else {
@@ -74,6 +76,7 @@ BUNDLES <- c("inst/extdata/configs/bcfishpass",
              "inst/extdata/configs/default")
 SUMMARY_PATH <- "/tmp/sync_summary.md"
 DRIFT_KIND_PATH <- "/tmp/sync_drift_kind"
+FILES_PATH <- "/tmp/sync_files"
 BASELINE_LEDGER <- "data-raw/logs/bcfp_baselines.csv"
 
 stopifnot(all(file.exists(file.path(BUNDLES, "config.yaml"))))
@@ -351,6 +354,12 @@ lnk_baseline_append(
   path = BASELINE_LEDGER
 )
 cat(sprintf("Appended row to %s\n", BASELINE_LEDGER))
+
+# The ledger and both config.yaml files are always listed, a copy only when
+# this run wrote it.
+writeLines(c(BASELINE_LEDGER, file.path(BUNDLES, "config.yaml"),
+             vapply(changes, function(ch) file.path(ch$bundle, ch$rel), "")),
+           FILES_PATH)
 
 # --- Markdown summary for PR body ------------------------------------------
 

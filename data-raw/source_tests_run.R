@@ -45,7 +45,7 @@ if (!is.null(skips) && nrow(skips)) {
   known <- paste("No database connection", "On CI$", "tippecanoe not installed",
                  "no local fwapg", "LNK_FWAPG_CURRENT is not set",
                  "no fresh checkout beside link", "collation not installed",
-                 "GDAL has no Parquet driver",
+                 "GDAL has no Parquet driver", "python3 not installed",
                  sep = "|")
   unknown <- !grepl(known, tab$reason)
   if (any(unknown)) {

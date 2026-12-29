@@ -2348,13 +2348,21 @@ bundle, loaded by path, and compares the four output token specs:
 
 | Kind | When | Workflow |
 |---|---|---|
-| `byte` | bytes moved, shape and every token spec held | PR, merged by the workflow |
-| `review` | a token spec moved (a presence cell), or the bundle no longer loads (an overlay row whose key upstream dropped) | `token-review` PR, not merged, red run; the body names the axis and the new spec for `vocabulary.csv` |
+| `byte` | bytes moved, shape and every token spec held, no copy lost more than 5 rows, and link's test suite passes on the new files | PR, merged by the workflow |
+| `review` | a token spec moved (a presence cell), the bundle no longer loads (an overlay row whose key upstream dropped), a copy has no rows or more than 5 fewer than main's, the test suite failed or did not finish, or the bucket changed between the workflow's two jobs | `token-review` PR, not merged, red run; the body names the axis and the new spec for `vocabulary.csv`, the file and its row counts, or the tests |
 | `shape` | a header moved, or a canonical schema refused the file | `schema-drift` PR, not merged, red run |
 
-The worst kind wins. A `review` PR needs the new vocabulary row and the old one
-retired, both naming `next`, before it merges (§6b, "Output vocabulary"). The dry run
-(`--dry-run`) does all of this but the writes.
+The worst kind wins. A `review` PR for a moved token needs the new vocabulary row and the
+old one retired, both naming `next`, before it merges (§6b, "Output vocabulary"). The dry run
+(`--dry-run`) does all of this but the writes; the test suite is the workflow's.
+
+The workflow has two jobs. `compare` installs link, runs the sync, then the suite
+(`data-raw/source_tests_run.R`), with a read-only token. `commit` holds the write token and
+installs nothing: `data-raw/sync_bcfishpass_csvs_verify.py` reads the handed files, fetches
+the copies again, and refuses (red, no PR) a set that contradicts itself, such as a copy its
+checksum line does not describe. It commits only the copies, the two `config.yaml` files and
+`data-raw/logs/bcfp_baselines.csv`. A run dispatched from another branch opens its PR into
+that branch and does not merge it.
 
 ### Who owns which `parameters_fresh` column
 
