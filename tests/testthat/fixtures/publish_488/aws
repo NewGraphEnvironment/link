@@ -4,7 +4,11 @@
 # its start and end) and inflight/ (a file per put in progress). STUB_SLEEP
 # seconds per put; STUB_FAIL_KEY and STUB_NONE_KEY (substrings) make a put
 # fail, or answer with a None VersionId. STUB_VERSIONING is the bucket's
-# versioning status (Enabled).
+# versioning status (Enabled). STUB_OLD_AWS=1 is an aws whose put-object has no
+# --if-match. STUB_SWAP_ON=<op> with STUB_SWAP_KEY and STUB_SWAP_FILE replaces
+# that key once, just before the first call of that op (a second publisher);
+# an empty STUB_SWAP_FILE deletes it. STUB_LOST_REPLY (a substring) makes a put
+# land and then answer 412, as a retry of a put whose reply was lost does.
 import fcntl, hashlib, json, os, shutil, sys, time
 
 D = os.environ["STUB_DIR"]
@@ -31,12 +35,39 @@ def versions():
     return json.load(open(p)) if os.path.exists(p) else {}
 
 
+def swap(op):
+    if os.environ.get("STUB_SWAP_ON") != op:
+        return
+    try:
+        os.close(os.open(os.path.join(D, "swapped"), os.O_CREAT | os.O_EXCL))
+    except FileExistsError:
+        return
+    dest = os.path.join(store, os.environ["STUB_SWAP_KEY"])
+    src = os.environ.get("STUB_SWAP_FILE")
+    if src:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copyfile(src, dest)
+    else:
+        os.remove(dest)
+
+
 t0 = time.time()
 op = a[1] if a[0] == "s3api" else a[0] + " " + a[1]
+# asks whether an option is known, and sends nothing: an op of its own, so the
+# tests' put-object rows are puts
+if "--generate-cli-skeleton" in a:
+    op = "skeleton " + op
+swap(op)
 key = opt("--key")
 rec = {"op": op, "key": key, "start": t0}
 rc = 0
-if op == "put-object":
+if op == "skeleton put-object":
+    if os.environ.get("STUB_OLD_AWS") == "1" and "--if-match" in a:
+        print("\nUnknown options: --if-match, x", file=sys.stderr)
+        rc = 252
+    else:
+        print("{}")
+elif op == "put-object":
     body = opt("--body")
     rec["type"] = opt("--content-type")
     infl = os.path.join(D, "inflight")
@@ -46,11 +77,20 @@ if op == "put-object":
     rec["inflight"] = len(os.listdir(infl))
     time.sleep(float(os.environ.get("STUB_SLEEP", "0")))
     dest = os.path.join(store, key)
+    want = opt("--if-match")
+    lost = os.environ.get("STUB_LOST_REPLY")
+    rec["if_match"] = want
+    rec["if_none_match"] = opt("--if-none-match")
+    if lost and lost in key:
+        shutil.copyfile(body, dest)
     fail = os.environ.get("STUB_FAIL_KEY")
     if fail and fail in key:
         print("An error occurred (InternalError) when calling the PutObject operation", file=sys.stderr)
         rc = 254
-    elif opt("--if-none-match") == "*" and os.path.exists(dest):
+    elif want and not os.path.exists(dest):
+        print("An error occurred (NoSuchKey) when calling the PutObject operation: (404)", file=sys.stderr)
+        rc = 254
+    elif (opt("--if-none-match") == "*" and os.path.exists(dest)) or (want and md5(dest) != want):
         print("An error occurred (PreconditionFailed) when calling the PutObject operation: (412)", file=sys.stderr)
         rc = 254
     else:
