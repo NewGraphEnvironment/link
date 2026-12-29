@@ -20,7 +20,9 @@
   - `proof.R --compare=parent` could not fail on a habitat flag in ELKR (some changed segment lies within 10 km of every segment). Now it stops on any accessible flag, and on spawning that differs on an unchanged gradient (sockeye and kokanee aside), and counts rearing by kind without judging it. Tried on BULK and SETN's standing builds: 13 of 13 pass; `--alter=spawn` fails its check. A test on touching segments was measured and dropped: it refuses correct builds (96 coho segments in BULK)
   - the limit on cutthroat spawning named 11 km and left out about 290 km of small streams. **Check the 290 and 11 against `wct_spawning.csv` after the build**
   - and from the other repository's review: cutthroat rearing has no grade because its curve predicts no better than no rule, not because six groups are few
-- Next: rounds 2 and 3 on both branches, the verdict, then `run.sh` from a detached worktree at the reviewed commit
+- Code-check round 2, one finding, fixed: the bundle's README said it could go once the rule is `fitted`, but the 40 m³/s maximum would come back unless `WCT` is also opened in the fill script. Not inside a round 1 fix. The reviewer measured the spawning split again: 287 km of small streams and 10.8 km of the Elk River on the 2026-11-03 build
+- The other repository's branch: round 2 clean
+- Next: round 3 on both branches, the verdict, then `run.sh` from a detached worktree at the reviewed commit
 
 ### Resume
 

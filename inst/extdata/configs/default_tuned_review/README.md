@@ -30,4 +30,4 @@ Rscript data-raw/thresholds_knowledge_fill.R --underpowered=WCT_rear \
   --out=inst/extdata/configs/default_tuned_review/parameters_habitat_thresholds.csv
 ```
 
-Then update the checksums in `config.yaml` (`lnk_config_verify(lnk_config("default_tuned_review"))` reports the drift until you do). The script refuses once the key is no longer underpowered. If it is then `fitted`, `default_tuned` takes it and this bundle has nothing left to add.
+Then update the checksums in `config.yaml` (`lnk_config_verify(lnk_config("default_tuned_review"))` reports the drift until you do). The script refuses once the key is no longer underpowered. If it is then `fitted`, `default_tuned` takes the gradient and the minimum, but not the open maximum: add `WCT` to `open_cells` in that script too, or the 40 m³/s limit comes back. With both done this bundle has nothing left to add.
