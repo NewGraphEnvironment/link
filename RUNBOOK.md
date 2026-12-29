@@ -29,8 +29,8 @@ cd ~/Projects/repo/link && Rscript -e 'pak::local_install(upgrade = FALSE, ask =
 PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg \
   bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force
 #   loads whse_fish.pscis_*, cabd.dams, fresh.modelled_stream_crossings,
-#   bcfishobs.observations (+ bcfp crossings_vw). streams_vw silently fails
-#   (1.6 GB, see §6) — use the tunnel for bcfp streams parity instead.
+#   bcfishobs.observations (+ bcfp crossings_vw and streams_vw). streams_vw is
+#   1.6 GB; a WARNING in the log says where it came short (see §6).
 
 # 4. bcfp comparison tunnel (parity diffs ONLY — the build itself is tunnel-free)
 #    Forward the reference DB to :63333 however your environment reaches it.
