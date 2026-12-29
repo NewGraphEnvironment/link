@@ -26,12 +26,13 @@ SNAPSHOT_BCFP_WFS="${SNAPSHOT_BCFP_WFS:-https://openmaps.gov.bc.ca/geo/pub/wfs}"
 # to read, and tools print the address they were given, so the address must be one
 # that can be shown. The password runs to the first @, as psql reads it, and may
 # hold anything but a / or a space unencoded (a % is read as the start of a code). A
-# user or database name holds none of / @ # ? or a space: bcdata cannot be given
-# one that does. An @ among the options goes on encoded, since with the password
+# user name must have / @ # ? or a space encoded. A database name can hold none of
+# them, nor a %: bcdata does not decode one there, and would ask for another
+# database than psql. An @ among the options goes on encoded, since with the password
 # gone bcdata would take what follows it for the host. Returns 1 for any other form, and for
 # one with a password among its options: what is left might still hold it.
 snap_address() {
-  local re='^(postgres(ql)?://[^:@/?#[:space:]]+)(:([^@/[:space:]]*))?(@[^:@/?#[:space:]]+(:[0-9]+)?/[^@/?#[:space:]]+)([?][^[:space:]]*)?$'
+  local re='^(postgres(ql)?://[^:@/?#[:space:]]+)(:([^@/[:space:]]*))?(@[^:@/?#[:space:]]+(:[0-9]+)?/[^@/?#%[:space:]]+)([?][^[:space:]]*)?$'
   local p opts
   SNAP_ADDRESS=""; SNAP_PASSWORD=""
   [[ "$1" =~ $re ]] || return 1

@@ -417,8 +417,10 @@ test_that("an address is split from its password, or refused", {
     # what psql takes unencoded in one, and an option holding an @
     expect_identical(split("postgresql://u:a:b#c?d[e]&f=g@h:1/d?application_name=x@y", b),   # gitleaks:allow
                      c("postgresql://u@h:1/d?application_name=x%40y", "a:b#c?d[e]&f=g"))
-    # a name bcdata would read as something else
-    for (x in c("postgresql://u:pw@h/d@e", "postgresql://u:pw@h/d#e", "postgresql://u:pw@h/d/e",
+    # a user name goes through encoded; a database name cannot, since bcdata reads
+    # the code itself for the name
+    expect_identical(split("postgresql://a%40b:pw@h/d", b), c("postgresql://a%40b@h/d", "pw"))
+    for (x in c("postgresql://u:pw@h/d%40e", "postgresql://u:pw@h/d@e", "postgresql://u:pw@h/d#e", "postgresql://u:pw@h/d/e",
                 "postgresql://u#v:pw@h/d", "postgresql://u?v:pw@h/d")) {
       expect_identical(split(x, b), "no []", info = paste(b, x))
     }

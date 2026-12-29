@@ -263,7 +263,7 @@ test_that("artifact_record.R --check names what is not loaded, and writes nothin
   expect_setequal(r$out, paste0(link:::.lnk_vintage_primitives(), ": no record of a whole load"))
   expect_identical(n(), before)
   # the password is the one it was handed: another is refused
-  r <- check("zz_no_such_host", "not-the-password")
+  r <- check("no-such-host", "not-the-password")
   expect_identical(r$status, 1L)
   expect_length(r$out, 0L)
 })
