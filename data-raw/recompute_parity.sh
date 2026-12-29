@@ -32,8 +32,9 @@
 # so this cannot drift from what actually runs.
 #
 # The passes write into the schema they measure, so its rows are copied to a
-# schema of their own first and put back whichever way the script ends: a pass
-# that fails, a signal, or the last line. A start that finds such a copy stops:
+# schema of their own first and put back however the script ends short of a kill
+# it cannot catch: a pass that fails, a signal, a reader that has gone, or the last
+# line. A start that finds such a copy stops:
 # it is the only record of what an earlier run, killed before it could put the
 # rows back, had found.
 
@@ -126,7 +127,7 @@ COMMIT;
 SQL
 }
 
-restore() {
+restore() {   # $1 = drop: the copy goes with the rows it held, or neither does
   # DELETE + INSERT rather than a table swap: the persist tables carry
   # constraints and indexes the snapshot copies do not, and the point is to
   # restore the ROWS, not to replace the objects.
@@ -140,6 +141,7 @@ $(for t in $HAB_TABLES; do
     printf 'DELETE FROM %s.%s WHERE watershed_group_code IN (%s);\nINSERT INTO %s.%s SELECT * FROM %s.%s;\n' \
       "$SCHEMA" "$t" "$IN_LIST" "$SCHEMA" "$t" "$BAK" "$t"
   done)
+$([ "${1:-}" != "drop" ] || echo "DROP SCHEMA $BAK CASCADE;")
 COMMIT;
 SQL
 }
@@ -186,8 +188,10 @@ on_exit() {
   trap - EXIT
   trap '' INT TERM HUP PIPE
   echo "--- ended early: stopping the pass and restoring pre-state" >&2
-  if pool_stop && restore; then
-    "${PSQL[@]}" -q -c "DROP SCHEMA IF EXISTS $BAK CASCADE;" || true
+  # bash 3.2 keeps what a dead reader did not take and puts it in front of the
+  # next $(...), which pool_stop reads process ids and a count from.
+  echo > /dev/null 2>&1
+  if pool_stop && restore drop; then
     echo "  restored; $SCHEMA is as it was" >&2
   else
     echo "FATAL: could not put the rows back. They are in $BAK; $SCHEMA holds a pass's" >&2
@@ -264,9 +268,16 @@ digest "$OUT_DIR/${TS}_C.csv"
 
 # Leave the schema as it was found. The passes run with LNK_LOG=0, and the
 # recompute's habitat gate is one-way (link#349): without this a benchmark on
-# an unsettled schema would settle its habitat with no log row saying so.
+# an unsettled schema would settle its habitat with no log row saying so. What
+# the checks below need of the copy is read first, since it goes with the restore.
+N_HAB=0
+for t in $HAB_TABLES; do
+  n=$("${PSQL[@]}" -At -c "SELECT count(DISTINCT watershed_group_code) FROM $BAK.$t")
+  N_HAB=$((N_HAB + n))
+done
 echo "--- restoring pre-state"
-restore
+restore drop
+trap - EXIT INT TERM HUP PIPE
 
 echo
 echo "=== timing ==="
@@ -283,14 +294,14 @@ if command diff -q "$OUT_DIR/${TS}_A.csv" "$OUT_DIR/${TS}_B.csv" >/dev/null; the
 else
   echo "  FAIL A != B  — the recompute is NOT idempotent; nothing to do with"
   echo "                parallelism. diff:"
-  command diff "$OUT_DIR/${TS}_A.csv" "$OUT_DIR/${TS}_B.csv" | head -20
+  command diff "$OUT_DIR/${TS}_A.csv" "$OUT_DIR/${TS}_B.csv" | head -20 || true   # diff's own status is 1 here
   FAILED=1
 fi
 if command diff -q "$OUT_DIR/${TS}_A.csv" "$OUT_DIR/${TS}_C.csv" >/dev/null; then
   echo "  ok   A == C  (parallel, shuffled == serial, byte-identical)"
 else
   echo "  FAIL A != C  — parallelism changed the output. diff:"
-  command diff "$OUT_DIR/${TS}_A.csv" "$OUT_DIR/${TS}_C.csv" | head -20
+  command diff "$OUT_DIR/${TS}_A.csv" "$OUT_DIR/${TS}_C.csv" | head -20 || true
   FAILED=1
 fi
 
@@ -310,11 +321,6 @@ fi
 # rows only for the species a group models. Their share of the expected count
 # is read from the pre-state snapshot, not from the digest it checks.
 N_ROWS=$(($(wc -l < "$OUT_DIR/${TS}_A.csv") - 1))
-N_HAB=0
-for t in $HAB_TABLES; do
-  n=$("${PSQL[@]}" -At -c "SELECT count(DISTINCT watershed_group_code) FROM $BAK.$t")
-  N_HAB=$((N_HAB + n))
-done
 N_EXPECT=$((2 * N_WSG + N_HAB))
 if [ "$N_ROWS" -ne "$N_EXPECT" ]; then
   echo "  FAIL digest covers $N_ROWS row(s), expected $N_EXPECT (2 tables x $N_WSG WSGs + $N_HAB habitat)"
@@ -325,9 +331,6 @@ if [ "$N_ROWS" -ne "$N_EXPECT" ]; then
 else
   echo "  ok   digest covers $N_ROWS table-WSG row(s) (2 x $N_WSG + $N_HAB habitat)"
 fi
-
-trap - EXIT INT TERM HUP PIPE
-"${PSQL[@]}" -q -c "DROP SCHEMA IF EXISTS $BAK CASCADE;"
 
 echo
 [ "$FAILED" -eq 0 ] && echo "=== recompute parity PASSED ===" \

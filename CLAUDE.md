@@ -19,7 +19,7 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 ## Status (2026-12-29) — the cleaning scripts name what they drop
 
-**`state_clean.sh` drops only what a scope names** (`--all`, `--schemas=`, `--tables=`), on this machine and on the hosts `--hosts=` and `--cy-workspaces=` name; with no scope it lists what `--all` would drop and stops. `lnk_pipeline_run()` refuses a working schema that holds results. `schema_consolidate()` stages a source's rows and swaps them in as one transaction. `recompute_parity.sh` puts the rows back however it ends. The run's dump goes to a private folder, one kept per schema. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §8d.
+**`state_clean.sh` drops only what a scope names** (`--all`, `--schemas=`, `--tables=`), on this machine and on the hosts `--hosts=` and `--cy-workspaces=` name; with no scope it lists what `--all` would drop and stops. `lnk_pipeline_run()` refuses a working schema that holds results. `schema_consolidate()` stages a source's rows and swaps them in as one transaction. `recompute_parity.sh` puts the rows back when a pass fails, a signal ends it or its output closes; only a kill it cannot catch leaves the copy. The run's dump goes to a private folder, one kept per schema. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §8d.
 
 **Facts not worth re-deriving:**
 - **Ending an R client does not end the statement it started,** so a script that must undo a pass ends its database sessions too, by the `PGAPPNAME` it gave them.

@@ -552,9 +552,10 @@ test_that("--recompute-only falls back to the log for a run with no run_wsgs.tsv
 
   writeLines(c("wsg\thost\tskip\trun_uid",
                sprintf("GGGG\tjob1\tno\t%s", finish_uid)), ro_file(w))
-  r <- run_finish_sh(w, sc, "run_expected_recompute_only AAAA,BBBB; echo \"EXP=$RO_EXPECT\"")
+  r <- run_finish_sh(w, sc, "run_expected_recompute_only AAAA,BBBB; echo \"EXP=$RO_EXPECT\"; echo \"KNOWN=$RO_RUN_KNOWN\"")
   expect_equal(r$status, 0L, info = r$out)
   expect_identical(printed(r, "EXP"), "AAAA,BBBB")
+  expect_match(r$out, "KNOWN=1")
   # Left out: the log's other groups and the file's GGGG.
   expect_match(r$out, "leave(s)? out 5 group", info = r$out)
   expect_match(r$out, "CCCC,EEEE,GGGG,HHHH,IIII", fixed = TRUE)
@@ -565,9 +566,10 @@ test_that("--recompute-only falls back to the log for a run with no run_wsgs.tsv
   r <- run_finish_sh(w, sc, "run_expected_recompute_only ''")
   expect_equal(r$status, 1L, info = r$out)
   expect_match(r$out, "FATAL", fixed = TRUE)
-  r <- run_finish_sh(w, sc, "run_expected_recompute_only AAAA; echo \"EXP=$RO_EXPECT\"")
+  r <- run_finish_sh(w, sc, "run_expected_recompute_only AAAA; echo \"EXP=$RO_EXPECT\"; echo \"KNOWN=$RO_RUN_KNOWN\"")
   expect_equal(r$status, 0L, info = r$out)
   expect_identical(printed(r, "EXP"), "AAAA")
+  expect_match(r$out, "KNOWN=0")
 })
 
 # --- a consolidate that refuses one source (link#358) -----------------------
@@ -1463,6 +1465,10 @@ test_that("a pass over part of a run's groups leaves the run's dump", {
   expect_match(r$out, "left out 1 of the run's groups, so the run's dump stays at", fixed = TRUE)
   expect_identical(readLines(kept), "last good run")
   expect_identical(readLines(mine), "failed run")
+  # with no list of the run's groups here, all of them cannot be told from some
+  r <- run_finish_sh(w, "fresh_x", "RO_RUN_ALL=AAAA,BBBB; RO_EXPECT=AAAA,BBBB; RO_RUN_KNOWN=0; run_backup_keep")
+  expect_match(r$out, "says which groups the run had, so its dump stays at")
+  expect_identical(readLines(kept), "last good run")
   # over all of them it is the run's own end
   r <- run_finish_sh(w, "fresh_x", "RO_RUN_ALL=AAAA,BBBB; RO_EXPECT=AAAA,BBBB; run_backup_keep")
   expect_identical(readLines(kept), "failed run")

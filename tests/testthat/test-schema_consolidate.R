@@ -36,7 +36,7 @@ test_that("the swap replaces a bucket's persist rows, and log rows by key only",
     log_input = c("run_id", "watershed_group_code", "table_name", "row_count"),
     log = c("run_id", "watershed_group_code"),
     streams = c("id_segment", "watershed_group_code")), c("ADMS", "BULK"))
-  # the log tables last: a dispatcher beside this waits on their locks
+  # the log tables last: every group a dispatcher models beside this writes them
   expect_identical(names(sql), c("streams", "log_input", "log"))
   expect_identical(sql$streams, list(
     delete = "DELETE FROM s.streams WHERE watershed_group_code IN ('ADMS', 'BULK')",

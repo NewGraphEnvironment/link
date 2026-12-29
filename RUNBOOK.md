@@ -3532,7 +3532,7 @@ is deleted from only after all of it copied), so `host_release` keeps it, with
 `consolidate failed at stage <stage>` as the reason in `kept_hosts.tsv`. Its
 bucket adds no finish signal and is classed **not consolidated**, out of the
 recompute whatever the dispatcher's log says: a failed copy leaves the
-dispatcher's rows, log rows included, as an earlier run wrote them. The other hosts' groups are
+dispatcher's rows, log rows included, as it found them. The other hosts' groups are
 recomputed and compared, and the run exits non-zero. Only when the outcomes are
 missing for some source (R died) does the driver exit right after consolidate,
 as before, with the `--recompute-only` recovery printed.
@@ -3902,8 +3902,8 @@ only at the end.
 - **Landed.** A dispatcher group: its newest `log` row is the run's and closed
   (`date_end` is written last). A remote group: its host's row in
   `<TS>_consolidate_state.tsv` is `ok`, written once the consolidate has ended.
-  Until then it reads `in_flight`, which may be before or after the group's rows
-  were swapped in. A SKIP, or a group outside the run, has landed. A group on two
+  There is no row before it starts, and while it runs `in_flight`, which may be
+  before or after the group's rows were swapped in. A SKIP, or a group outside the run, has landed. A group on two
   hosts lands when both have landed it. **Readiness fails closed:** an early
   recompute that reads too little cannot be undone (the habitat gate only
   clears flags), so a failed poll, an unreadable file or a row of another run
@@ -4111,8 +4111,8 @@ one `--focal=` list per worker after the dispatcher's and before the cyphers'
   database), given once. Before any spend it must answer over ssh and hold its
   own database: `pg_control_system().system_identifier` differs from the
   dispatcher's and every other worker's. A worker on the dispatcher's own
-  database would model into the dispatcher's persist, and consolidate would
-  delete a bucket there and copy it back from the same, now empty, table. Once
+  database would model into the dispatcher's persist, and consolidate
+  refuses such a source. Once
   the buckets resolve, its schema must hold no `streams` or
   `streams_mapping_code` rows for a group of its bucket. The driver only reads
   them: they may be that machine's own builds, so remove them deliberately or
