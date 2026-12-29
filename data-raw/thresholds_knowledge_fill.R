@@ -27,11 +27,19 @@
 # because no fish record set them, each with its reason; they read 9999, the
 # table's open value (link#690).
 #
+# --underpowered=<SPECIES>_<stage> fills one `underpowered` key as well, as if it
+# were fitted, and opens its stage's discharge maximum, since the published rule
+# has none (link#700). It is for a bundle that only shows the rule beside
+# `default`, the habitat review map's default_tuned_review; default_tuned adopts
+# no underpowered rule, so its file is refused as the output.
+#
 # The table is read at a pinned tag, and its md5 must match the one pinned here:
 # a moved tag refuses rather than writing other numbers under the same name.
 #
 # Usage:
 #   Rscript data-raw/thresholds_knowledge_fill.R
+#   Rscript data-raw/thresholds_knowledge_fill.R --underpowered=WCT_rear \
+#     --out=inst/extdata/configs/default_tuned_review/parameters_habitat_thresholds.csv
 #   Rscript data-raw/thresholds_knowledge_fill.R --table=<path or URL> \
 #     --base=<default csv> --out=<csv> [--md5=<md5>|--md5=none]
 
@@ -71,14 +79,20 @@ arg <- function(name, default) {
   if (length(hit) == 0L) return(default)
   sub(paste0("^--", name, "="), "", hit[length(hit)])
 }
-unknown <- args[!grepl("^--(table|base|out|md5)=", args)]
+unknown <- args[!grepl("^--(table|base|out|md5|underpowered)=", args)]
 if (length(unknown) > 0L) {
   stop("unknown argument(s): ", paste(unknown, collapse = " "), call. = FALSE)
 }
 
 table_src <- arg("table", table_url)
 base_csv <- arg("base", "inst/extdata/configs/default/parameters_habitat_thresholds.csv")
-out_csv <- arg("out", "inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv")
+tuned_csv <- "inst/extdata/configs/default_tuned/parameters_habitat_thresholds.csv"
+out_csv <- arg("out", tuned_csv)
+under <- arg("underpowered", NULL)
+if (!is.null(under) && basename(dirname(normalizePath(out_csv, mustWork = FALSE))) == "default_tuned") {
+  stop("default_tuned adopts no underpowered rule; give --out= another bundle's file with ",
+       "--underpowered", call. = FALSE)
+}
 md5_want <- arg("md5", if (identical(table_src, table_url)) table_md5 else "none")
 
 # The table, read from a local copy so its md5 is the bytes parsed.
@@ -134,31 +148,43 @@ if (length(bad_config) > 0L) {
        "; only `default`'s parameter names are read here", call. = FALSE)
 }
 
-fitted <- tbl[tbl$status == "fitted", , drop = FALSE]
-if (any(!nzchar(fitted$config))) {
-  stop("a fitted row names no config", call. = FALSE)
+fill <- tbl[tbl$status == "fitted", , drop = FALSE]
+if (!is.null(under)) {
+  key <- paste0(tbl$species_code, "_", tbl$stage) == under
+  if (!any(key) || !all(tbl$status[key] == "underpowered")) {
+    stop("--underpowered names `", under, "`, which is not an underpowered key of the table",
+         call. = FALSE)
+  }
+  fill <- rbind(fill, tbl[key, , drop = FALSE])
+  opened <- paste0(tbl$species_code[key][1], ":", tbl$stage[key][1], "_mad_max")
+  open_cells[[opened]] <- paste(
+    "the published rule has no upper discharge limit; drawn for review, not adopted",
+    "(link#700, 2026-12-28)")
 }
-bad_comp <- setdiff(unique(fitted$component), component_known)
+if (any(!nzchar(fill$config))) {
+  stop("a row to fill names no config", call. = FALSE)
+}
+bad_comp <- setdiff(unique(fill$component), component_known)
 if (length(bad_comp) > 0L) {
   stop("unknown component: ", paste(bad_comp, collapse = ", "), call. = FALSE)
 }
-bad_param <- setdiff(fitted$link_parameter, names(base))
+bad_param <- setdiff(fill$link_parameter, names(base))
 if (length(bad_param) > 0L) {
   stop("link_parameter not a column of ", base_csv, ": ",
        paste(unique(bad_param), collapse = ", "), call. = FALSE)
 }
-bad_stage <- setdiff(unique(fitted$stage), c("spawn", "rear"))
+bad_stage <- setdiff(unique(fill$stage), c("spawn", "rear"))
 if (length(bad_stage) > 0L) {
   stop("unknown stage: ", paste(bad_stage, collapse = ", "), call. = FALSE)
 }
-bad_sp <- setdiff(unique(fitted$species_code), base$species_code)
+bad_sp <- setdiff(unique(fill$species_code), base$species_code)
 if (length(bad_sp) > 0L) {
   stop("species not in ", base_csv, ": ", paste(bad_sp, collapse = ", "), call. = FALSE)
 }
-pfx_ok <- startsWith(fitted$link_parameter, paste0(fitted$stage, "_"))
+pfx_ok <- startsWith(fill$link_parameter, paste0(fill$stage, "_"))
 if (!all(pfx_ok)) {
   stop("link_parameter of another stage: ",
-       paste(fitted$link_parameter[!pfx_ok], collapse = ", "), call. = FALSE)
+       paste(fill$link_parameter[!pfx_ok], collapse = ", "), call. = FALSE)
 }
 
 out <- base
@@ -172,9 +198,9 @@ set_cell <- function(sp, col, val) {
 log_rows <- character()
 kept <- character()
 
-for (sp in unique(fitted$species_code)) {
-  for (st in unique(fitted$stage[fitted$species_code == sp])) {
-    rule <- fitted[fitted$species_code == sp & fitted$stage == st, , drop = FALSE]
+for (sp in unique(fill$species_code)) {
+  for (st in unique(fill$stage[fill$species_code == sp])) {
+    rule <- fill[fill$species_code == sp & fill$stage == st, , drop = FALSE]
     river <- paste0(st, c("_river_measure", "_river_discharge_min",
                           "_river_channel_width_min", "_river_stream_order_min",
                           "_river_distance_max"))
@@ -226,7 +252,7 @@ if (length(stale) > 0L) {
 
 # An open_cells entry that a fitted row fills, or that default already leaves
 # open, is stale: refuse rather than overwrite a published value or say nothing.
-filled <- intersect(names(open_cells), paste0(fitted$species_code, ":", fitted$link_parameter))
+filled <- intersect(names(open_cells), paste0(fill$species_code, ":", fill$link_parameter))
 if (length(filled) > 0L) {
   stop("open_cells names cells a fitted row fills: ", paste(filled, collapse = ", "),
        call. = FALSE)

@@ -9,7 +9,7 @@
 #   Rscript data-raw/habitat_review_publish.R --dir=<dir> \
 #     [--grades=s3://fresh-bc/habitat/review_grade/manifest.json] \
 #     [--habitat=s3://fresh-bc/habitat/fwa/v1/manifest.json] \
-#     [--config=default_tuned_parent] [--config-default=default]
+#     [--config=default_tuned_review] [--config-default=default]
 #
 # PUBLISH (LNK_PUBLISH=1): upload a built directory. Nothing is rebuilt.
 #
@@ -80,7 +80,7 @@ conn <- lnk_db_conn(
   password = Sys.getenv("LNK_EXPORT_PASSWORD", "postgres"))
 t0 <- Sys.time()
 set <- lnk_review_build(conn, lnk_catalog(habitat), grades, dir,
-                        config = opt("config", "default_tuned_parent"),
+                        config = opt("config", "default_tuned_review"),
                         config_default = opt("config-default", "default"))
 DBI::dbDisconnect(conn)
 stamp(sprintf("built %.0f rows on %.0f segments, %.1f MB in %.1f min",

@@ -7,6 +7,12 @@
 - Created branch `700-add-the-elk-river-to-the-habitat-review` off origin/main
 - Scaffolded PWF baseline from issue #700 with the drafted phases
 
+## Session 2026-12-29 (UTC)
+
+- Resumed from the park; main had moved in `CLAUDE.md`'s synced conventions alone, merged. Decision 1 answered (a) in the issue and recorded
+- Phase 1: the review bundle, the fill script's `--underpowered`, both contracts, the defaults, and the build, proof and export scripts. The knowledge repository's large-river count has merged (its `research/large_rivers.md`), so the limit says what it found
+- `cuts.R` was run against the live export: it finds run `20261225_090537-5117538f` and 38,402 ELKR segments, and stops because nothing is built yet. `proof.R` was tried on standing builds with BULK in ELKR's place: the parent comparison passes its 12 checks, and the review comparison, given bull trout's rearing as a stand-in gain, fails the checks it should
+
 ### Resume
 
 ```

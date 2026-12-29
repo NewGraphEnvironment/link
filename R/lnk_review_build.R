@@ -880,7 +880,9 @@
 #' @param dir Directory to write into, made if absent. A set already there is
 #'   replaced; its receipt goes first, so a build that fails part way leaves
 #'   none.
-#' @param config The config the grades were made from.
+#' @param config The config the grades were made from. `default_tuned_review` is
+#'   the review map's own: `default_tuned_parent` with the tuned rule for
+#'   westslope cutthroat rearing drawn, which no other bundle adopts.
 #' @param config_default The config to show beside it.
 #' @param cache_dir Where downloaded files are kept (see [lnk_db_load()]).
 #' @return Invisibly, a list: `dir`, `recipe_id` and `receipt_sha256` of the
@@ -907,7 +909,7 @@
 #' plot(ch["grade"])
 #' }
 lnk_review_build <- function(conn, catalog, grades, dir,
-                             config = "default_tuned_parent",
+                             config = "default_tuned_review",
                              config_default = "default",
                              cache_dir = tools::R_user_dir("link", "cache")) {
   text1 <- function(x) {

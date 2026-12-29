@@ -439,6 +439,45 @@ test_that("default_tuned_parent is default_tuned but for its gradient and schema
   expect_false(any(v$byte_drift | v$shape_drift | v$missing))
 })
 
+# -- default_tuned_review: default_tuned_parent with WCT's tuned rule (#700) ---
+
+test_that("default_tuned_review is default_tuned_parent but for its schema and two WCT cells", {
+  cfg <- lnk_config("default_tuned_review")
+  par <- lnk_config("default_tuned_parent")
+  expect_identical(cfg$extends, "default_tuned_parent")
+  expect_identical(cfg$chain, c(cfg$dir, par$chain))
+  expect_identical(cfg$pipeline$schema, "fresh_default_tuned_review")
+  expect_setequal(names(cfg$pipeline), names(par$pipeline))
+  keys <- setdiff(names(par$pipeline), "schema")
+  expect_identical(cfg$pipeline[keys], par$pipeline[keys])
+  own <- "parameters_habitat_thresholds"
+  expect_identical(cfg$files[[own]]$path,
+                   file.path(cfg$dir, "parameters_habitat_thresholds.csv"))
+  expect_setequal(names(cfg$files), names(par$files))
+  others <- setdiff(names(par$files), own)
+  expect_identical(cfg$files[others], par$files[others])
+  expect_identical(cfg$rules, par$rules)
+  expect_identical(cfg$dimensions, par$dimensions)
+  expect_identical(cfg$species, par$species)
+  v <- lnk_config_verify(cfg)
+  expect_false(any(v$byte_drift | v$shape_drift | v$missing))
+
+  # Read as text, so a cell written another way counts as moved.
+  rd <- function(x) {
+    utils::read.csv(x$files[[own]]$path, check.names = FALSE,
+                    colClasses = "character", na.strings = character())
+  }
+  want <- rd(par)
+  wct <- want$species_code == "WCT"
+  # Its published minimum is the one the tuned bundles already carry.
+  expect_identical(want$rear_mad_min[wct], "0.03")
+  expect_identical(want$rear_gradient_max[wct], "0.0849")
+  expect_identical(want$rear_mad_max[wct], "40")
+  want$rear_gradient_max[wct] <- "0.25"
+  want$rear_mad_max[wct] <- "9999"
+  expect_identical(rd(cfg), want)
+})
+
 # -- default_minimal_mad: the minimal network on mad, wet filled (#598) --------
 
 test_that("default_minimal_mad is default_minimal on mad, on wet's filled discharge", {
@@ -591,7 +630,8 @@ ST,rear_river_measure,,discharge", colClasses = "character", na.strings = "")
 })
 
 test_that("the opened rearing maxima reach default_tuned's family and no other bundle (#690)", {
-  # The bundles that keep the limits, and WCT everywhere, are outside #690.
+  # The bundles that keep the limits are outside #690. WCT keeps its own in
+  # every bundle but the review map's (#700).
   sp <- c("CH", "CO", "ST", "WCT")
   limits <- function(b) {
     th <- utils::read.csv(lnk_config(b)$files$parameters_habitat_thresholds$path,
@@ -601,6 +641,7 @@ test_that("the opened rearing maxima reach default_tuned's family and no other b
   for (b in c("default_tuned", "default_tuned_parent", "default_tuned_xing")) {
     expect_equal(limits(b), c(9999, 9999, 9999, 40), info = b)
   }
+  expect_equal(limits("default_tuned_review"), rep(9999, 4))
   for (b in c("default", "default_mad", "default_parent", "default_minimal",
               "default_minimal_mad", "bcfishpass")) {
     expect_equal(limits(b), c(100, 40, 60, 40), info = b)
@@ -845,8 +886,8 @@ test_that("no shipped bundle pauses a species since kokanee's return (#516)", {
   rules_sp <- c("BT", "CH", "CM", "CO", "PK", "SK", "ST", "WCT", "KO", "RB", "GR")
   # KO is modelled again since #516 (RB since #501)
   for (b in c("default", "default_tuned", "default_tuned_xing", "default_minimal",
-              "default_parent", "default_tuned_parent", "default_mad",
-              "default_minimal_mad",
+              "default_parent", "default_tuned_parent", "default_tuned_review",
+              "default_mad", "default_minimal_mad",
               "default_extrabreaks", "default_rearbreaks")) {
     expect_identical(lnk_config(b)$species, rules_sp, info = b)
     expect_identical(lnk_config(b)$species_paused, character(0), info = b)
@@ -979,7 +1020,7 @@ test_that("the bcfishpass bundle takes bcfishpass's join and trigger lists", {
   # default's children inherit the rule (default_minimal and
   # default_minimal_mad are held to their parents' pipeline elsewhere).
   for (b in c("default_tuned", "default_parent", "default_tuned_parent",
-              "default_mad")) {
+              "default_tuned_review", "default_mad")) {
     expect_identical(lnk_config(b)$pipeline$habitat_range_mode,
                      "contain_round", info = b)
   }

@@ -1,0 +1,34 @@
+name: default_tuned_review
+description: |
+  For the habitat review map only (link#700): `default_tuned_parent` with the
+  knowledge repository's tuned rule for westslope cutthroat rearing drawn, so
+  the map can set it beside `default`. That rule rests on six watershed
+  groups, too few to trust (status `underpowered` in the published table), so
+  `default_tuned` and `default_tuned_parent` keep `default`'s values for it.
+  Drawing it here does not adopt it: use one of those two for anything but the
+  map. Two cells differ from theirs, both on WCT rearing: the gradient maximum
+  is the published 0.25 (theirs 0.0849), and the discharge maximum is open
+  (9999; theirs 40), since the published rule has none. The published discharge
+  minimum, 0.03 m3/s, is theirs already.
+  A threshold reaches no segment, access code or barrier, so it reads the same
+  full network, minimal network and parent table as `default_tuned_parent`,
+  and every other species comes out equal to that bundle's build.
+
+extends: default_tuned_parent
+
+files:
+  parameters_habitat_thresholds:
+    path: parameters_habitat_thresholds.csv
+
+pipeline:
+  schema: fresh_default_tuned_review
+
+provenance:
+  parameters_habitat_thresholds.csv:
+    source: link (default_tuned's parameters_habitat_thresholds.csv with knowledge's underpowered WCT rearing rule filled in and its discharge maximum opened, by data-raw/thresholds_knowledge_fill.R --underpowered=WCT_rear; link#700). Table md5 fe144782de25d74d76864992b12c643d
+    derived_from: NewGraphEnvironment/knowledge@v0.7.0 data/thresholds.csv
+    upstream_sha: 80dfad0ee2e44b05ddcdaa2261fad68ebd9df56e
+    upstream_version: knowledge@v0.7.0
+    synced: '2026-12-29'
+    checksum: sha256:f9e257a2517936e3637b5ff7c50b6b090855770a7894769d1f2c16d974b2df98
+    shape_checksum: sha256:b837e5dabbce8e69488a1523214bf111827682e4edf87526557231c377fa538e

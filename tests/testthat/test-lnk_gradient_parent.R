@@ -69,6 +69,15 @@ test_that("a parent setting whose minimal config is not a cut-min sibling refuse
                    "fresh_default_minimal")
 })
 
+test_that("default_tuned_review reads default_tuned_parent's networks and table (#700)", {
+  # Its four published groups are held equal to default_tuned_parent's builds,
+  # so both must read the one parent table.
+  p <- link:::.lnk_gradient_parent(lnk_config("default_tuned_review"))
+  expect_identical(p$schema_full, "fresh_default_tuned")
+  expect_identical(p$minimal_cfg$name, "default_minimal_mad")
+  expect_identical(p$schema_minimal, "fresh_default_minimal_mad")
+})
+
 # Live fixture: a full network of three segments on one line, a minimal one of
 # two, their log rows and the parent join between them.
 gp_fixture <- function(conn) {

@@ -22,6 +22,13 @@
 - **Bull trout spawning and grayling rearing are not drawn as published either.** Bull trout's 25 % slope is held at 5.49 % (owner, #480, 2026-12-04, until it is refitted), and both are sized by flow where the published rules use width. The key table says so in words. Only the slope is one cell; the first is the open decision.
 - **The knowledge repository's large-river count** (its pull request 552) was open, with conflicts, on 2026-12-28. Its page says young chinook and coho were caught above the old limits, steelhead on none of 177 visits, and that two reports describe young steelhead in the Bulkley and Morice main stems.
 
+## Measured at the resume, 2026-12-29 UTC
+
+- All of ELKR above 40 m³/s is the Elk River itself: 85 km, up to 73 m³/s, 10.8 km of it above 59.15. No ELKR segment has grayling access other than 0.
+- Lines with no local watershed code, counted again on the atlas: 1,276.2 of 78,273.3 km over the five groups.
+- The closure of ELKR and the 11 groups it reads resolves to those 12 groups, so the driver's own addition makes the 15.
+- **The knowledge repository's count on large rivers** (its #549, merged 2026-12-29): young chinook caught on 61 of 172 visits above 100 m³/s, coho on 95 of 224 above 40, steelhead on none of 177 above 60, which its page reads as not settling it; two reports describe young steelhead in the Bulkley and Morice main stems. Westslope cutthroat was not part of it.
+
 ## Issue context
 
 **If we do it:** the habitat review map shows westslope cutthroat's tuned rearing rule beside link's `default`, as it does for the other tuned species. **If we never do:** the one tuned rule with nowhere to look at it stays that way, since none of the four review groups (Morice, Bulkley, Pine, Seton) holds the species and link's tuned bundle does not draw the rule.
