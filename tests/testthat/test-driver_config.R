@@ -5,7 +5,9 @@
 # the source-tests job in .github/workflows/R-CMD-check.yaml does so in CI.
 # LNK_TEST_DRIVER_DIR points the tests at a mutant copy of data-raw/ (proving
 # they fail). Mutate only the shell drivers that way: a mutant R driver that
-# accepts a config connects to the local fwapg and models for real.
+# accepts a config connects to the local fwapg and models for real. A shell
+# driver without a refusal goes on too, so a test of one that stands before a
+# write runs a copy whose writer is a stub.
 
 driver_path <- function(name) {
   d <- Sys.getenv("LNK_TEST_DRIVER_DIR",
@@ -125,13 +127,33 @@ test_that("--cy-workspaces= takes names the driver may make and destroy", {
 })
 
 test_that("--preflight-only refuses --refresh-primitives before anything is written", {
+  drv <- readLines(driver_path("study_area_run.sh"))
+  # From a copy of the scripts whose loader is a stub: a driver without this
+  # refusal goes on to run the loader, which reloads the local database.
+  d <- withr::local_tempdir()
+  dir.create(file.path(d, "data-raw"))
+  file.copy(list.files(dirname(driver_path("study_area_run.sh")), "[.]sh$", full.names = TRUE),
+            file.path(d, "data-raw"))
+  loaded <- file.path(d, "loaded")
+  writeLines(c(sprintf("touch %s", shQuote(loaded)), "exit 1"),
+             file.path(d, "data-raw", "snapshot_bcfp.sh"))
+  # what the driver asks R before the refresh: the config's schema and discharge
+  dir.create(file.path(d, "bin"))
+  writeLines(c("#!/bin/sh", 'case "$*" in *discharge_source*) printf fwapg ;; *) printf fresh ;; esac'),
+             file.path(d, "bin", "Rscript"))
+  Sys.chmod(file.path(d, "bin", "Rscript"), "755")
+  withr::local_path(file.path(d, "bin"))
+  system2("git", c("-C", shQuote(d), "init", "-q", "-b", "main"))
+  system2("git", c("-C", shQuote(d), "-c", "user.name=t", "-c", "user.email=t@t", "commit",
+                   "-q", "--allow-empty", "--no-verify", "-m", "x"))
+  withr::local_envvar(LNK_TEST_DRIVER_DIR = file.path(d, "data-raw"))
   r <- run_sh_driver("study_area_run.sh", c("--config=bcfishpass", "--preflight-only",
                                             "--refresh-primitives"))
+  expect_false(file.exists(loaded))
   expect_identical(r$status, 1L)
   expect_match(r$out, "it takes no --refresh-primitives", fixed = TRUE)
   expect_no_match(r$out, "=== study_area_run", fixed = TRUE)
   # in a real run the refresh stays before the checks that read its tables' age
-  drv <- readLines(driver_path("study_area_run.sh"))
   refresh <- grep('^if \\[ "\\$REFRESH_PRIMITIVES" = "1" \\]; then$', drv)
   check <- grep("^preflight_local \\|\\|", drv)
   expect_length(refresh, 1L)
