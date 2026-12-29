@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.122.0
 
 - PUBLISH needs `--target`; the verify checks that the four snapshot inputs were recorded.
   - PUBLISH writes the new manifest only over the one it compared with, and stops with nothing written if that one changed before the first upload. It needs an `aws` command line that knows `put-object --if-match`.
