@@ -43,6 +43,10 @@ if [ "$CONFIG" != "bcfishpass" ] && [ -z "${LNK_SCHEMA:-}" ]; then
   echo "FATAL: LNK_SCHEMA is required with config $CONFIG: it resolves to the same persist schema as bcfishpass." >&2
   exit 1
 fi
+[[ "$SCHEMA" =~ ^[a-z_][a-z0-9_]*$ ]] || {
+  echo "FATAL: '$SCHEMA' is not a bare schema name (lower-case letters, digits, underscore)." >&2
+  exit 1
+}
 OUT_DIR="$REPO_ROOT/data-raw/logs/recompute_parity"
 TS="$(date -u +%Y%m%d_%H%M%S)"
 mkdir -p "$OUT_DIR"

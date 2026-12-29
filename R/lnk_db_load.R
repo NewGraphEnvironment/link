@@ -171,6 +171,28 @@ lnk_db_load <- function(conn, catalog, configs = NULL,
   invisible(loaded)
 }
 
+#' A manifest key, checked before it becomes a path.
+#'
+#' A manifest names each file by a key relative to its own folder, and the key
+#' is joined to a folder here. One that is absolute, or holds a `..` part, a
+#' backslash or an empty part, could name a file outside that folder. What
+#' could climb out is refused, and nothing else: keys hold `=`, `-`, `.`, `_`
+#' and `~` (change tiles).
+#' @param key One key.
+#' @return `key`, unchanged.
+#' @noRd
+.lnk_key_check <- function(key) {
+  ok <- is.character(key) && length(key) == 1L && !is.na(key) &&
+    nzchar(key) && !grepl("\\", key, fixed = TRUE) && !endsWith(key, "/") &&
+    !any(strsplit(key, "/", fixed = TRUE)[[1]] %in% c("", ".."))
+  if (!ok) {
+    stop("not a usable manifest key: ", paste(format(key), collapse = ", "),
+         ". A manifest names each file by a relative path with no '..', no ",
+         "backslash and no empty part", call. = FALSE)
+  }
+  key
+}
+
 #' A part as a verified local file.
 #'
 #' A local href is checked in place. A remote one is downloaded to
@@ -179,6 +201,7 @@ lnk_db_load <- function(conn, catalog, configs = NULL,
 #' longer matches (the build moved) is fetched again.
 #' @noRd
 .lnk_part_fetch <- function(part, cache_dir) {
+  key <- .lnk_key_check(part$key[[1]])
   href <- part$href[[1]]
   check <- function(f) {
     isTRUE(file.exists(f)) &&
@@ -192,7 +215,7 @@ lnk_db_load <- function(conn, catalog, configs = NULL,
     }
     return(href)
   }
-  dest <- file.path(cache_dir, part$key[[1]])
+  dest <- file.path(cache_dir, key)
   if (check(dest)) return(dest)
   tmp <- paste0(dest, ".part")
   on.exit(unlink(tmp), add = TRUE)

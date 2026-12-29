@@ -125,7 +125,7 @@ verify_tree <- function(root, rollup = TRUE) {
            if (rollup) m$rollup,
            if (!is.null(m$dependencies)) list(m$dependencies))
   bad <- Filter(Negate(is.null), lapply(ent, function(e) {
-    f <- file.path(root, e$key)
+    f <- file.path(root, .lnk_key_check(e$key))
     if (!file.exists(f)) return(paste(e$key, "missing"))
     if (!identical(as.numeric(file.size(f)), as.numeric(e$bytes))) {
       return(paste(e$key, "size differs"))
