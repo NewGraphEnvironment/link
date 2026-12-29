@@ -29,14 +29,18 @@ parity_world <- function(env = parent.frame()) {
       '  *pg_stat_activity*) echo 0; exit 0 ;;',
       '  *"count(DISTINCT"*) echo 1; exit 0 ;;',
       '  *recompute_checksum*) echo tbl,wsg,md5',
-      '    for t in streams_access streams_habitat_bt streams_mapping_code; do echo "$t,AAAA,x"; done; exit 0 ;;',
-      '  *"DROP SCHEMA"*) echo "drop copy" >> "$D/calls"; exit 0 ;;',
+      '    n=$(grep -c "^job end" "$D/calls"); d=$(cat "$D/differs" 2>/dev/null)',
+      '    [ "$n" = "${d:-x}" ] && m=y || m=x',
+      '    for t in streams_access streams_habitat_bt streams_mapping_code; do echo "$t,AAAA,$m"; done; exit 0 ;;',
+      '  *"DROP SCHEMA"*) echo "drop alone" >> "$D/calls"; exit 0 ;;',
       "esac",
       'in=$(cat)',
       'case "$in" in',
       '  *"CREATE SCHEMA"*) echo "copy" >> "$D/calls"; printf "%s\\n" "$in" > "$D/copy.sql" ;;',
       '  *"DELETE FROM"*) echo "restore" >> "$D/calls"; printf "%s\\n" "$in" > "$D/restore.sql"',
-      '    [ ! -f "$D/restore_fails" ] || exit 3 ;;',
+      '    [ ! -f "$D/restore_fails" ] || exit 3',
+      # the copy goes in the transaction that puts its rows back
+      '    case "$in" in *"DROP SCHEMA"*"COMMIT;"*) echo "drop copy" >> "$D/calls" ;; esac ;;',
       "esac")
   exe("Rscript",
       'case "$1" in',
@@ -53,10 +57,11 @@ parity_world <- function(env = parent.frame()) {
 
 # reader_gone: both outputs go to a reader that has ended before the signal, as
 # `... 2>&1 | tee log` leaves them after Ctrl-C.
-parity_run <- function(d, before = character(), during = NULL, reader_gone = FALSE) {
+parity_run <- function(d, before = character(), during = NULL, reader_gone = FALSE,
+                       bash = hosts_bash()) {
   for (f in setdiff(before, list.files(d))) file.create(file.path(d, f))
   sh <- file.path(d, "run.sh")
-  cmd <- sprintf("%s %s AAAA bcfishpass 2", shQuote(hosts_bash()),
+  cmd <- sprintf("%s %s AAAA bcfishpass 2", shQuote(bash),
                  shQuote(file.path(d, "repo", "data-raw", "recompute_parity.sh")))
   writeLines(if (is.null(during)) cmd else c(
     if (reader_gone) c(sprintf("mkfifo %1$s; cat %1$s > /dev/null & r=$!",
@@ -124,27 +129,47 @@ test_that("a signal puts the rows back when nothing reads the output any more", 
   expect_gt(r$status, 0L)
 })
 
-test_that("however it ends, with or without a reader, the rows go back", {
+# The shell on a Mac's PATH is 3.2, and nothing in the script asks for a newer one.
+parity_shells <- function() {
+  unique(c(hosts_bash(), if (file.exists("/bin/bash")) "/bin/bash"))
+}
+
+test_that("however it ends, with or without a reader, in either bash, the rows go back", {
   # signal 0 sends nothing: with the reader gone, the script's own next line ends it
-  for (sig in c("HUP", "TERM", "PIPE", "0")) {
-    for (gone in c(FALSE, TRUE)) {
-      if (sig == "0" && !gone) next   # a clean run, above
+  for (b in parity_shells()) for (sig in c("HUP", "TERM", "PIPE", "0")) for (gone in c(FALSE, TRUE)) {
+    if (sig == "0" && !gone) next   # a clean run, below
+    for (fails in if (sig == "0") c(TRUE, FALSE) else FALSE) {
       d <- parity_world()
       writeLines("1", file.path(d, "slow"))
-      if (sig == "0") file.create(file.path(d, "job_fails"))
-      r <- parity_run(d, during = sig, reader_gone = gone)
-      what <- paste(sig, gone)
+      if (fails) file.create(file.path(d, "job_fails"))
+      r <- parity_run(d, during = sig, reader_gone = gone, bash = b)
+      what <- paste(b, sig, gone, fails)
       expect_identical(tail(r$calls, 3L), c("end sessions", "restore", "drop copy"), info = what)
       expect_identical(sum(r$calls == "restore"), 1L, info = what)
       expect_gt(r$status, 0L, label = what)
+      expect_lt(r$secs, 20, label = what)
     }
   }
-  # the same with a job that ends well, so that what ends the script is its output
-  d <- parity_world()
-  writeLines("1", file.path(d, "slow"))
-  r <- parity_run(d, during = "0", reader_gone = TRUE)
-  expect_identical(tail(r$calls, 2L), c("restore", "drop copy"))
-  expect_true("end sessions" %in% r$calls)
+})
+
+test_that("digests that differ are both compared, and the verdict is printed", {
+  for (b in parity_shells()) {
+    d <- parity_world()
+    r <- parity_run(d, bash = b)
+    expect_match(r$out, "recompute parity PASSED", info = b)
+    for (pass in c(B = "2", C = "3")) {
+      d <- parity_world()
+      writeLines(pass, file.path(d, "differs"))
+      r <- parity_run(d, bash = b)
+      expect_identical(r$status, 1L)
+      expect_match(r$out, if (pass == "2") "FAIL A != B" else "FAIL A != C", fixed = TRUE)
+      expect_match(r$out, if (pass == "2") "ok   A == C" else "ok   A == B", fixed = TRUE)
+      expect_match(r$out, "digest covers 3 table-WSG")
+      expect_match(r$out, "recompute parity FAILED")
+      expect_no_match(r$out, "ended early")
+      expect_identical(tail(r$calls, 2L), c("restore", "drop copy"))
+    }
+  }
 })
 
 test_that("a restore that fails keeps the copy and says where it is", {

@@ -177,8 +177,8 @@ consolidate_stage_cmd <- function(staging, table, cols, tsv) {
 #' inserted. A log table's rows are history (link#354): only a row whose primary
 #' key is staged is replaced (the same build copied again, or a log row whose
 #' `date_end` was set later), and every other row stays, whatever its group. The
-#' log tables come last, so their locks, which a dispatcher modelling beside
-#' this waits on, are held for the shortest time.
+#' log tables come last, so what they lock, which every group a dispatcher
+#' models beside this writes to, is held for the shortest time.
 #'
 #' @param schema,staging Destination and staging schemas.
 #' @param shared_cols Named list: each table's shared columns.

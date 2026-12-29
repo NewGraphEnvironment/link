@@ -12,12 +12,18 @@
   - `data-raw/study_area_run.sh` stops before the prep where `cypher_up.sh` failed and made no machine. One whose first boot reported an error still gets its prep.
 
 - **`state_clean.sh` needs a scope; `lnk_pipeline_run()` refuses a schema that holds results as its working schema.**
-  - `data-raw/state_clean.sh` with no scope lists what a full clean would drop, and stops. A full clean is `--all`. Another host is reached only when `--hosts=` or `--cy-workspaces=` names it, and each one named is asked for a live run before anything is dropped anywhere. `--schemas=` takes lower-case names, kills nothing, and reloads the snapshot where it dropped `fresh`. `--skip-m1` and `--skip-cy` are accepted and do nothing, unless the host they skip is also named, which is refused.
+  - `data-raw/state_clean.sh` with no scope lists what a full clean would drop, and stops. A full clean is `--all`. Another host is reached only when `--hosts=` or `--cy-workspaces=` names it, and each one named is asked for a live run before anything is dropped anywhere. `--schemas=` takes lower-case names, kills nothing, and reloads the snapshot where it dropped `fresh`. `--skip-m1` and `--skip-cy` are accepted and do nothing, and are refused beside `--cy-workspaces=`, a `cypher@` host or `m1`.
   - `lnk_pipeline_run()` stops where `schema` is `fresh`, any `fresh_*`, the config's own schema, or one that holds a run-log table.
   - `schema_consolidate()` loads a source's rows beside the ones they replace and swaps them in as one transaction, so a copy that fails leaves the old rows. A source that still holds its groups can be collected again.
   - `data-raw/study_area_run.sh` holds `--cy-workspaces=` to a pattern and refuses `default`; `--preflight-only` refuses `--refresh-primitives`. The dump it takes of the results schema goes to a private folder, and a run that ends well replaces the last one's.
-  - `data-raw/recompute_parity.sh` puts back the rows it measured over however it ends, and refuses to start over a copy an earlier run left.
+  - `data-raw/recompute_parity.sh` puts back the rows it measured over when a pass fails, a signal ends it or its output closes, and refuses to start over a copy an earlier run left.
   - `data-raw/compare_adms.R`, a one-off no longer used, is removed. No output, token or `config_hash` moves.
+
+# link 0.121.1
+
+- Manifest keys are validated before download, and paths with spaces work in the host stamp.
+  - A key must be a relative path with no `..`, no backslash and no empty part, for every reader of a published export and for `data-raw/habitat_publish.R`.
+  - The scripts that model, recompute or seed groups by hand hold a schema name to lower-case letters, digits and underscores.
 
 # link 0.121.0
 

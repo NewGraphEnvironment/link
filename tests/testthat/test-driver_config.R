@@ -333,3 +333,51 @@ test_that("the driver's refresh goes on past an unwritten ledger row only", {
     expect_no_match(r$out, "went on")
   }
 })
+
+# A schema name goes into SQL and into a shell line, so each driver that takes
+# one holds it to a bare lower-case name before it does anything with it.
+test_that("each driver that takes a schema name refuses one that is not bare", {
+  bad <- c("w;x", "W", "1w", "w'x", "w.x")
+  env_of <- function(s) paste0("LNK_SCHEMA=", shQuote(s))
+  for (s in bad) {
+    for (nm in c("wsg_run_one.R", "wsg_recompute_one.R", "barriers_views_build.R")) {
+      r <- run_r_driver(nm, if (nm == "barriers_views_build.R") "default" else c("DEAD", "default"),
+                        env = env_of(s))
+      expect_gt(r$status, 0L, label = paste(nm, s))
+      expect_match(r$out, "not a bare schema name", fixed = TRUE, info = nm)
+    }
+    for (nm in c("recompute_parity.sh", "recompute_sweep.sh")) {
+      r <- run_sh_driver(nm, c("LKEL", "default"), env = env_of(s))
+      expect_gt(r$status, 0L, label = paste(nm, s))
+      expect_match(r$out, "not a bare schema name", fixed = TRUE, info = nm)
+    }
+    r <- run_sh_driver("study_area_verify_negative.sh", shQuote(c("1", s)))
+    expect_gt(r$status, 0L, label = s)
+    expect_match(r$out, "not a bare schema name", fixed = TRUE, info = s)
+  }
+  # each side of the seed's pair; one name each, since it loads link first
+  for (side in c("from", "to")) {
+    a <- c(from = "default:w", to = "default:w_bulk")
+    a[[side]] <- "default:w'x"
+    r <- run_r_driver("barriers_seed.R", shQuote(c(
+      paste0("--", names(a), "=", a), "--groups=AAAA", "--targets=BBBB",
+      "--root=/nonexistent")))
+    expect_gt(r$status, 0L, label = side)
+    expect_match(r$out, paste0("--", side, " 'w'x' is not a bare schema name"),
+                 fixed = TRUE)
+  }
+  # short and underscored names pass it: these stop at a later refusal
+  for (s in c("w", "w_bulk")) {
+    r <- run_r_driver("wsg_run_one.R", c("DEAD", "default"),
+                      env = c(env_of(s), "LNK_RUN_UID=", "LNK_RUN_LABEL="))
+    expect_gt(r$status, 0L)
+    expect_match(r$out, "needs LNK_RUN_LABEL", fixed = TRUE)
+  }
+})
+
+test_that("a host that would read as an ssh option is refused", {
+  r <- run_sh_driver("pretest_history_load.sh",
+                     shQuote(c("--host=-oProxyCommand=x", "--from=a", "--to=b")))
+  expect_identical(r$status, 2L)
+  expect_match(r$out, "bad --host", fixed = TRUE)
+})

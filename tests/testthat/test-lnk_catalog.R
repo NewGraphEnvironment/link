@@ -157,3 +157,43 @@ test_that("a fallback whose bytes differ from the manifest's is refused", {
   expect_length(urls(), 2L)
   expect_false(file.exists(file.path(cache, fx$part$key)))
 })
+
+# A manifest names each file by a key, which becomes a path under the cache.
+test_that("a manifest key is a relative path that stays under its folder", {
+  ok <- c("segment/config=cfg-x.1/species=BT/part-100.parquet",
+          "tiles/diff/v1/cfgy~cfgx.pmtiles", "manifest.json", "a/..b/c..d",
+          "rollup/v1/habitat_km.csv")
+  for (k in ok) expect_identical(.lnk_key_check(k), k)
+  bad <- c("../outside.txt", "a/../../b", "a/..", "..", "/etc/x", "a//b", "a/",
+           "", "a\\b", "..\\b", NA_character_)
+  for (k in bad) {
+    expect_error(.lnk_key_check(k), "not a usable manifest key", info = k)
+  }
+  expect_error(.lnk_key_check(NULL), "not a usable manifest key")
+  expect_error(.lnk_key_check(c("a", "b")), "not a usable manifest key")
+})
+
+test_that("a key that climbs out of the cache is refused before anything is written", {
+  fx <- local_https_part()
+  urls <- mock_https_get(fx$src)
+  top <- withr::local_tempdir()
+  cache <- file.path(top, "cache")
+  dir.create(cache)
+  outside <- file.path(top, "outside.txt")
+  writeLines("mine", outside)
+  for (k in c("../outside.txt", "a/../../outside.txt", outside, "a\\b", "a//b")) {
+    part <- fx$part
+    part$key <- k
+    expect_error(suppressMessages(.lnk_part_fetch(part, cache)),
+                 "not a usable manifest key", info = k)
+  }
+  expect_length(urls(), 0L)
+  expect_identical(readLines(outside), "mine")
+  expect_identical(list.files(top, recursive = TRUE), "outside.txt")
+  # the change tiles' key holds a ~, and is fetched to its place in the cache
+  part <- fx$part
+  part$key <- "tiles/diff/v1/cfgy~cfgx.pmtiles"
+  part$version_id <- NULL
+  expect_identical(.lnk_part_fetch(part, cache), file.path(cache, part$key))
+  expect_true(file.exists(file.path(cache, part$key)))
+})

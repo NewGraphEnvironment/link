@@ -64,6 +64,10 @@ pair <- function(x, what) {
   if (length(p) != 2L || !all(nzchar(p))) {
     stop("--", what, " must be <config>:<schema>", call. = FALSE)
   }
+  if (!grepl("^[a-z_][a-z0-9_]*$", p[2])) {
+    stop("--", what, " '", p[2], "' is not a bare schema name (lower-case ",
+         "letters, digits, underscore)", call. = FALSE)
+  }
   list(config = p[1], schema = p[2])
 }
 

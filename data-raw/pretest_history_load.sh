@@ -29,6 +29,8 @@ for arg in "$@"; do
 done
 [ -n "$HOST" ] && [ -n "$FROM" ] && [ -n "$TO" ] \
   || { echo "REFUSED: --host=, --from= and --to= are required" >&2; exit 2; }
+# ssh reads a leading - as an option
+[[ "$HOST" != -* ]] || { echo "REFUSED: bad --host '$HOST'" >&2; exit 2; }
 for s in "$FROM" "$TO"; do
   [[ "$s" =~ ^[a-z_][a-z0-9_]*$ ]] || { echo "REFUSED: bad schema name '$s'" >&2; exit 2; }
 done
