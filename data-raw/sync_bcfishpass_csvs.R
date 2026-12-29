@@ -33,11 +33,14 @@
 #   none   -- exit clean
 #   byte   -- bytes changed, column shape and every output token stable;
 #             auto-merge byte PR
-#   review -- an output token's spec moved (a presence cell, say), or a
+#   review -- an output token's spec moved (a presence cell, say), a
 #             bundle no longer loads after the write (an overlay row whose
-#             key upstream dropped); PR with token-review label, not merged.
-#             The PR body names the axis and the new spec for the
-#             vocabulary row (inst/extdata/vocabulary.csv)
+#             key upstream dropped), or a copy has no rows or more than 5
+#             fewer than the one it replaces; PR with token-review label,
+#             not merged. The PR body names the axis and the new spec for
+#             the vocabulary row (inst/extdata/vocabulary.csv), or the file
+#             and both row counts. The workflow turns a `byte` week into
+#             this kind when the test suite fails on the new files
 #   shape  -- column rename / add / remove / reshape; halt with
 #             schema-drift label for coordinated review
 #
@@ -224,6 +227,12 @@ for (bundle in BUNDLES) {
     shape_drift <- !is.null(prov[[rel]]$shape_checksum) &&
       !identical(observed_shape, prov[[rel]]$shape_checksum)
     cat(sprintf("  %s: %s DRIFT\n", rel, if (shape_drift) "SHAPE" else "byte"))
+    rows <- link:::.lnk_sync_rows_lost(file.path(bundle, rel), bytes)
+    if (rows$held) {
+      review <- c(review, sprintf(
+        "`%s` %s: %d rows, where the copy on main has %d; check upstream before taking it",
+        basename(bundle), rel, rows$new, rows$old))
+    }
     changes[[paste(bundle, rel)]] <- list(
       bundle = bundle, rel = rel, bytes = bytes,
       old_checksum = prov[[rel]]$checksum, new_checksum = observed_byte,
@@ -331,6 +340,8 @@ for (ch in changes) {
 }
 
 # --- Append baseline ledger row --------------------------------------------
+# The note carries the kind as compared here; a week the workflow holds after
+# this (a failed suite) says so in its pull request.
 
 lnk_baseline_append(
   log,
@@ -346,7 +357,7 @@ cat(sprintf("Appended row to %s\n", BASELINE_LEDGER))
 md_lines <- c(
   sprintf("# CSV sync -- %s%s", today,
           switch(drift_kind, shape = " -- SHAPE DRIFT",
-                 review = " -- TOKEN REVIEW", "")),
+                 review = " -- REVIEW", "")),
   "",
   sprintf("Pinned to bcfp build `%s` (head_sha `%s`, completed `%s`).",
           log$model_version, sha_short, log$date_completed),
@@ -364,10 +375,11 @@ md_lines <- c(
   if (length(review) > 0L) c(
     "## Needs review before merging",
     "",
-    "A run of the bundle below refuses until each item is resolved:",
-    "a moved spec needs a row in `inst/extdata/vocabulary.csv` (and the",
-    "row it replaces retired, both naming `next`, which the release fills);",
-    "a bundle that does not load needs its overlay fixed.",
+    "Resolve each item before merging. A moved spec needs a row in",
+    "`inst/extdata/vocabulary.csv` (and the row it replaces retired, both",
+    "naming `next`, which the release fills), and a bundle that does not",
+    "load needs its overlay fixed: a run refuses until then. A file with",
+    "far fewer rows needs its upstream change read.",
     "",
     paste0("- ", review),
     ""

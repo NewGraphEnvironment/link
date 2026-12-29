@@ -1,0 +1,10 @@
+file,rows
+plain.csv,2
+bom.csv,2
+crlf.csv,2
+no_final_newline.csv,2
+header_only.csv,0
+header_no_newline.csv,0
+quoted_newline.csv,2
+blank_lines.csv,2
+empty.csv,0

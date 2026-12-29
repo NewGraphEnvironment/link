@@ -16,13 +16,40 @@
 
 # The weekly workflow's gate. `shape` (a header moved, or a canonical schema
 # refused it) needs a coordinated change; `review` (an output token's spec
-# moved, or the bundle no longer loads) needs a vocabulary row or an overlay
-# fix; `byte` merges by itself. The worst kind present wins.
+# moved, the bundle no longer loads, or a copy lost more than a few rows) needs
+# a person to read it; `byte` merges by itself. The worst kind present wins.
 .lnk_sync_drift_kind <- function(byte, shape, review) {
   if (isTRUE(shape)) return("shape")
   if (isTRUE(review)) return("review")
   if (isTRUE(byte)) return("byte")
   "none"
+}
+
+# Data rows a copy may lose in one week and still merge by itself.
+# data-raw/sync_bcfishpass_csvs_verify.py applies the same limit.
+.lnk_sync_rows_max_lost <- 5L
+
+# Data rows of the CSV at `path`, as CSV records: a quoted field holding a
+# newline is one row, a blank line none, a 0-byte file 0 rows.
+.lnk_sync_rows <- function(path) {
+  if (file.size(path) == 0) return(0L)
+  # A copy with no final newline is ordinary (six of the fourteen have none).
+  nrow(suppressWarnings(utils::read.csv(path, colClasses = "character",
+                                        stringsAsFactors = FALSE)))
+}
+
+# Rows of the copy at `old_path` and of the bytes that would replace it, and
+# whether the change is held for a person: no rows left, or more than
+# `.lnk_sync_rows_max_lost` fewer. New bytes read.csv() refuses count as no
+# rows, so they are held too.
+.lnk_sync_rows_lost <- function(old_path, new_bytes) {
+  tmp <- tempfile(fileext = ".csv")
+  on.exit(unlink(tmp), add = TRUE)
+  writeBin(new_bytes, tmp)
+  old <- .lnk_sync_rows(old_path)
+  new <- tryCatch(.lnk_sync_rows(tmp), error = function(e) 0L)
+  list(old = old, new = new,
+       held = new == 0L || old - new > .lnk_sync_rows_max_lost)
 }
 
 # Token specs of the bundle at `dir`, loaded by path (never by name, which
