@@ -192,6 +192,25 @@ test_that(".lnk_repo_git_state reports NA for a non-git directory", {
   expect_true(is.na(g$dirty))
 })
 
+test_that(".lnk_repo_git_state reads a checkout whose folder name has a space", {
+  skip_if(!nzchar(Sys.which("git")), "no git")
+  d <- file.path(withr::local_tempdir(), "a folder; echo x")
+  dir.create(d)
+  git <- function(...) {
+    system2("git", c("-C", shQuote(d), "-c", "user.name=t", "-c",
+                     "user.email=t@example.com", ...), stdout = TRUE,
+            stderr = TRUE)
+  }
+  git("init", "-q")
+  git("commit", "-q", "--allow-empty", "--no-verify", "-m", "one")
+  g <- .lnk_repo_git_state(d)
+  expect_identical(g$sha, git("rev-parse", "HEAD"))
+  expect_match(g$sha, "^[0-9a-f]{40}$")
+  expect_false(g$dirty)
+  writeLines("x", file.path(d, "new.txt"))
+  expect_true(.lnk_repo_git_state(d)$dirty)
+})
+
 test_that("a non-git host stamp fails parity rather than passing vacuously", {
   s <- rbind(row("m1"), row("cy-job1", repo_sha = "NA", repo_dirty = "NA"))
   expect_false(lnk_preflight_parity(s, n_expected = 2, quiet = TRUE)$ok)
