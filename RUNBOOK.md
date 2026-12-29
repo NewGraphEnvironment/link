@@ -28,6 +28,7 @@ cd ~/Projects/repo/fresh/docker && docker compose up -d db
 cd ~/Projects/repo/link && Rscript -e 'pak::local_install(upgrade = FALSE, ask = FALSE)'
 
 # 3. Snapshot bcfp inputs into local fwapg (tunnel-free, public sources, ~5-8 min)
+SNAPSHOT_BCFP_CONN=caller \
 PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg \
   bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force
 #   loads whse_fish.pscis_*, cabd.dams, fresh.modelled_stream_crossings,
@@ -5008,7 +5009,7 @@ records: the target is the operator’s infrastructure, and
   because both are shared with the machine’s other sessions. Measured on
   the first worker (2026-10-25): fresh by `--auto-install` (or
   `worker_prep.sh`’s `install-fresh` stage), and the snapshot by
-  `bash -lc 'cd ~/Projects/repo/link_worker/data-raw && export PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg LNK_LOAD=loadall && bash snapshot_bcfp.sh --with-bcfp-views --force'`
+  `bash -lc 'cd ~/Projects/repo/link_worker/data-raw && export PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg SNAPSHOT_BCFP_CONN=caller LNK_LOAD=loadall && bash snapshot_bcfp.sh --with-bcfp-views --force'`
   over ssh. A login shell, because a non-interactive ssh command on
   macOS gets PATH `/usr/local/bin:/usr/bin:/bin`, without `psql`,
   `ogr2ogr` or `bcdata`. The leg itself needs only `Rscript`, `git` and

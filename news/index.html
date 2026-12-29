@@ -32,9 +32,20 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.124.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong><code>snapshot_bcfp.sh</code> uses the connection it is given, and names it before it writes.</strong> With <code>SNAPSHOT_BCFP_CONN=caller</code> it loads the database the caller’s <code>PG*</code> variables name and reads no settings file. <code>study_area_run.sh --refresh-primitives</code>, <code>state_clean.sh</code> and <code>cypher_prep.sh</code> set it, so the tables land in the database they go on to use. Without it a host’s settings file decides, as before.
+<ul><li>The password goes to <code>psql</code>, <code>ogr2ogr</code> and <code>bcdata</code> in <code>PGPASSWORD</code>, and the address they are given has none. An address that is not <code>postgresql://user:password@host[:port]/db</code> is refused. A <code>/</code>, <code>@</code>, <code>#</code>, <code>?</code> or space in a user name has to be percent-encoded, and a database name that holds one, or a <code>%</code>, cannot be used. A <code>PGPASSWORD</code> in a settings file is used as written: one that was percent-encoded has to be written plain. A settings file now decides over an inherited <code>DATABASE_URL</code> whichever form it uses.</li>
+<li>
+<code>data-raw/fwapg_load_capture.sh</code> does the same for fwapg’s <code>load.sh</code>, and its trace still names every object fetched.</li>
+<li>
+<code>study_area_run.sh</code> no longer reads <code>LNK_PREFLIGHT_DO_URL</code> or <code>LNK_PREFLIGHT_DO_TOKEN</code>.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.124.0" id="link-01240">link 0.124.0<a class="anchor" aria-label="anchor" href="#link-01240"></a></h2>
 <ul><li>
