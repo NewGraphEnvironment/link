@@ -1538,7 +1538,8 @@ does not interpolate its variables inside a dollar-quoted string.
 
 `lnk_scenario_export()` → `manifest.json` → `lnk_catalog()` → `lnk_db_load()`,
 on the pattern wet set for discharge (NewGraphEnvironment/wet#7). Driver:
-`data-raw/habitat_publish.R` (BUILD, then `LNK_PUBLISH=1` to upload).
+`data-raw/habitat_publish.R` (BUILD, then `LNK_PUBLISH=1` with `--target=` to
+upload; there is no default target).
 
 ```
 s3://fresh-bc/habitat/fwa/v1/            (private until opened; read with credentials)
@@ -1794,6 +1795,22 @@ or a put answered without a `VersionId` stops PUBLISH before the manifest. The
 stale deletes after the manifest go on the same pool. Each step prints its
 seconds. A test runs the driver against a stub `aws` and holds the order:
 the manifest put starts after every other put has ended.
+
+**What PUBLISH compares with stays what it judged.** The live manifest is read
+once, and its ETag kept. That ETag is read again just before the first put, and
+a manifest that changed, went or appeared stops PUBLISH with nothing written.
+The new manifest then goes up with `--if-match` that ETag (`--if-none-match`
+where there was none), so a publish that finished in between is not written
+over: PUBLISH stops before the deletes. This root's parts are up by then; to
+repair it, publish the other tree again or restore the parts' older versions
+(below). A publish whose parts are still going up has no manifest to see yet,
+so run one at a time. An `aws` that does not know `put-object --if-match` is refused before
+anything is written. With no manifest at the target there is nothing to compare
+with, which the log says; `--first` says it is expected, allows it and does not
+ask for it. `LNK_PUBLISH_REPLACE=1` prints each loss it goes past, and the
+manifest lists them (`publish_replaced`, beside `publish_allowed`). A publish
+that replaced nothing carries no such field; the same root published again, with
+no build in between, keeps the one it wrote.
 
 **Versions (#334).** fresh-bc's versioning is Enabled (bucket-wide; PUBLISH
 asserts it). Each part's, changed per-group part's and the dependency map's
@@ -3215,7 +3232,8 @@ gate at the release commit, not before it.
 `--pretest-note="<why>"` runs without a record, prints an `OVERRIDE:` line,
 and writes an `override` row with the note and the run_uid
 (`data-raw/pretest_override.sql`; not on `--preflight-only`, which writes
-nothing). The check applies to every launch, dispatcher-only included;
+nothing). `--preflight-note` writes one too, its note beginning
+`--preflight-note: `. The check applies to every launch, dispatcher-only included;
 `--recompute-only` runs no pre-flight.
 
 **What it does not cover.**
