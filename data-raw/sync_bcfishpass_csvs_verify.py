@@ -17,7 +17,8 @@ It fetches the copies and log.json again itself, and answers one of two ways:
 - Refuses (exit 1, nothing written) when what it was handed contradicts itself: a path
   that is not a copy, a bundle's config.yaml or the run ledger; a copy whose checksum is
   not the one its config.yaml records; a config.yaml that differs from this checkout's in
-  anything but the four provenance fields of a handed copy; more than one new ledger row.
+  anything but the four provenance fields of a handed copy; a new ledger row that is not
+  this sync's own, or more than one.
 - Otherwise writes the handed files, prints the kind to act on (byte, review or shape)
   and writes the pull request's text to --summary-out. The kind is the worst of the one
   handed over and what it finds: a handed copy that differs from its own fetch, or one
@@ -27,6 +28,7 @@ Which files are copies is read from this checkout's config.yaml, never the hande
 """
 import argparse
 import csv
+import datetime
 import hashlib
 import io
 import json
@@ -145,6 +147,12 @@ def read_handed(folder, allowed):
     return out
 
 
+def run_days():
+    """Today and yesterday in UTC: `compare` may have started before midnight."""
+    now = datetime.datetime.now(datetime.timezone.utc).date()
+    return [(now - datetime.timedelta(days=d)).isoformat() for d in (0, 1)]
+
+
 def config_check(name, base, handed, prov, handed_copies):
     """Refuse a handed config.yaml unless only the handed copies' four fields moved, and
     each says what its copy is. Returns the upstream_sha values it writes."""
@@ -157,7 +165,7 @@ def config_check(name, base, handed, prov, handed_copies):
         expect[entry["checksum"][0]] = re.escape("    checksum: " + sha256(data))
         expect[entry["shape_checksum"][0]] = re.escape("    shape_checksum: " + shape(data))
         expect[entry["upstream_sha"][0]] = "    upstream_sha: [0-9a-f]{7}"
-        expect[entry["synced"][0]] = "    synced: [0-9]{4}-[0-9]{2}-[0-9]{2}"
+        expect[entry["synced"][0]] = "    synced: (%s)" % "|".join(run_days())
     for i, line in enumerate(new):
         if i in expect:
             if not re.fullmatch(expect[i].encode(), line):
@@ -168,13 +176,23 @@ def config_check(name, base, handed, prov, handed_copies):
 
 
 def ledger_check(base, handed):
+    """Refuse a ledger that is not this checkout's rows plus the one row the sync appends.
+    Returns that row's build: (version, completion date, short commit id)."""
     added = handed[len(base):]
     if not handed.startswith(base) or added.count(b"\n") != 1 or not added.endswith(b"\n"):
         refuse(LEDGER + ": not this checkout's rows plus one")
-    width = len(base.split(b"\n", 1)[0].split(b","))
-    record = list(csv.reader([added.decode("utf-8", errors="replace")]))
-    if len(record) != 1 or len(record[0]) != width:
+    try:
+        row = next(csv.reader([added.decode("utf-8")[:-1]], strict=True))
+    except (UnicodeDecodeError, csv.Error, StopIteration) as e:
+        refuse("%s: the new row does not parse (%s)" % (LEDGER, e))
+    head = base.split(b"\n", 1)[0].decode("utf-8").split(",")
+    if len(row) != len(head):
         refuse(LEDGER + ": the new row has another number of columns")
+    row = dict(zip(head, row))
+    note = re.fullmatch(r"auto-append by csv-sync; head_sha=([0-9a-f]{7})(; [A-Z]+)?", row["notes"])
+    if row["run_label"] not in ["csv-sync-" + d.replace("-", "") for d in run_days()] or not note:
+        refuse(LEDGER + ": the new row is not one the sync writes")
+    return row["bcfp_model_version"], row["bcfp_date_completed"], note[1]
 
 
 def main():
@@ -210,24 +228,27 @@ def main():
         refuse("the handed kind %r is not the reported %r" % (kind, args.kind))
 
     # Does what was handed over agree with itself?
-    ledger_check(ledger, handed[LEDGER])
-    shas, got = set(), {}
+    version, completed, sha = ledger_check(ledger, handed[LEDGER])
+    shas, got = {sha}, {}
     for bundle in BUNDLES:
         got[bundle] = {rel: handed[bundle + "/" + rel] for rel in targets[bundle]
                        if bundle + "/" + rel in handed}
         shas |= config_check(bundle + "/config.yaml", configs[bundle],
                              handed[bundle + "/config.yaml"], provs[bundle], got[bundle])
     if len(shas) != 1:
-        refuse("the handed copies name %d upstream commits, not one" % len(shas))
+        refuse("the handed files name %d upstream commits, not one" % len(shas))
+    if kind == "byte" and not any(got.values()):
+        refuse("a byte week with no changed copy")
 
     # Does it agree with the bucket, read again here?
     held = {"review": [], "shape": []}
-    head = json.loads(fetch("log.json", args.fetch_root)).get("head_sha")
+    log = json.loads(fetch("log.json", args.fetch_root))
+    head = log.get("head_sha")
     if not isinstance(head, str) or not re.fullmatch(r"[0-9a-f]{7,40}", head):
         refuse("head_sha in log.json is not a commit id")
-    if shas != {head[:7]}:
-        held["review"].append("the copies are recorded as upstream `%s`, and the bucket now "
-                              "holds `%s`; run the sync again" % (shas.pop(), head[:7]))
+    if (version, completed, sha) != (log.get("model_version"), log.get("date_completed"), head[:7]):
+        held["review"].append("the week is recorded as upstream `%s`, and the bucket's build is "
+                              "now another one, `%s`; run the sync again" % (sha, head[:7]))
     fetched = {key: fetch(key, args.fetch_root)
                for key in sorted({k for t in targets.values() for k in t.values()})}
     for bundle in BUNDLES:

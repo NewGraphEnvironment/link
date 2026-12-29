@@ -6,18 +6,24 @@
 
 sv_bundles <- c("inst/extdata/configs/bcfishpass", "inst/extdata/configs/default")
 sv_ledger <- "data-raw/logs/bcfp_baselines.csv"
-sv_head <- "6e9cf1c928ac01aae7e3aa5789ac9c29957e847b"
+# No real commit, so no line of a shipped config.yaml holds it.
+sv_head <- "0123abc928ac01aae7e3aa5789ac9c29957e847b"
+sv_log <- '{"model_version": "v1", "date_completed": "2026-12-30", "head_sha": "%s"}'
 sv_exclusions <- "overrides/cabd_exclusions.csv"
 sv_sockeye <- "overrides/dfo_known_sockeye_lakes.csv"
 
-sv_root <- function() normalizePath(testthat::test_path("..", ".."))
-
-sv_script <- function() {
-  p <- file.path(sv_root(), "data-raw", "sync_bcfishpass_csvs_verify.py")
-  testthat::skip_if_not(file.exists(p), "data-raw/sync_bcfishpass_csvs_verify.py absent")
+# Every helper reads the source tree through this, so a test skips before it reads.
+sv_root <- function() {
+  p <- normalizePath(testthat::test_path("..", ".."))
+  testthat::skip_if_not(file.exists(file.path(p, "data-raw", "sync_bcfishpass_csvs_verify.py")),
+                        "data-raw/sync_bcfishpass_csvs_verify.py absent")
   testthat::skip_if_not(nzchar(Sys.which("python3")), "python3 not installed")
   p
 }
+
+sv_script <- function() file.path(sv_root(), "data-raw", "sync_bcfishpass_csvs_verify.py")
+sv_today <- function(f = "%Y-%m-%d") format(Sys.time(), f, tz = "UTC")
+sv_rows <- function(rel) link:::.lnk_sync_rows(file.path(sv_root(), sv_bundles[[1]], rel))
 
 # The sync script's own helpers, so the handed files are what it writes.
 sv_sync <- function() {
@@ -51,11 +57,12 @@ sv_week <- function(changed, kind = "byte", env = parent.frame()) {
             handed = file.path(d, "handed"), kind = kind, out = file.path(d, "summary.md"))
   sync <- sv_sync()
   dir.create(w$handed)
-  sv_write(charToRaw(sprintf('{"head_sha": "%s"}', sv_head)), file.path(w$bucket, "log.json"))
+  sv_write(charToRaw(sprintf(sv_log, sv_head)), file.path(w$bucket, "log.json"))
   ledger <- sv_read(file.path(sv_root(), sv_ledger))
   sv_write(ledger, file.path(w$tree, sv_ledger))
-  sv_write(c(ledger, charToRaw("2026-12-30 04:10,runner,csv-sync,n/a,,v1,2026-12-30,note\n")),
-           file.path(w$handed, sv_flat(sv_ledger)))
+  sv_write(c(ledger, charToRaw(sprintf(
+    "2026-12-30 04:10,runner,csv-sync-%s,n/a,,v1,2026-12-30,auto-append by csv-sync; head_sha=%s\n",
+    sv_today("%Y%m%d"), substr(sv_head, 1, 7)))), file.path(w$handed, sv_flat(sv_ledger)))
   for (b in sv_bundles) {
     cfg <- file.path(b, "config.yaml")
     sv_write(sv_read(file.path(sv_root(), cfg)), file.path(w$tree, cfg))
@@ -68,7 +75,7 @@ sv_week <- function(changed, kind = "byte", env = parent.frame()) {
       sv_write(if (is.null(new)) bytes else new, file.path(w$bucket, "csvs", basename(rel)))
       if (is.null(new)) next
       sv_write(new, file.path(w$handed, sv_flat(file.path(b, rel))))
-      sync$update_provenance_in_yaml(handed_cfg, rel, substr(sv_head, 1, 7), "2026-12-30",
+      sync$update_provenance_in_yaml(handed_cfg, rel, substr(sv_head, 1, 7), sv_today(),
                                      sync$sha256_text(new), sync$shape_fingerprint(new))
     }
   }
@@ -103,6 +110,15 @@ sv_grow <- function(rel, n) {
   lines <- readLines(file.path(sv_root(), sv_bundles[[1]], rel), warn = FALSE)
   lines <- if (n < 0) utils::head(lines, n) else c(lines, rep(lines[[2]], n))
   charToRaw(paste0(paste(lines, collapse = "\n"), "\n"))
+}
+
+# Edit the lines of one copy's provenance entry in a handed config.yaml.
+sv_edit_entry <- function(w, path, rel, f) {
+  sv_edit(w, path, function(x) {
+    i <- which(x == sprintf("  %s:", rel)) + 1:6
+    x[i] <- f(x[i])
+    x
+  })
 }
 
 sv_edit <- function(w, path, f) {
@@ -176,19 +192,27 @@ test_that("a copy the bucket changed that was not handed over is held", {
 
 test_that("a build that moved between the two jobs is held", {
   w <- sv_week_one()
-  writeLines('{"head_sha": "ff36d9f0000"}', file.path(w$bucket, "log.json"))
-  expect_held(w, "review", "recorded as upstream `6e9cf1c`, and the bucket now holds `ff36d9f`")
+  writeLines(sprintf(sv_log, "ff36d9f0000"), file.path(w$bucket, "log.json"))
+  expect_held(w, "review", "recorded as upstream `0123abc`, .* now another one, `ff36d9f`")
+  # The same commit built again is another build.
+  w <- sv_week_one()
+  writeLines(sub("2026-12-30", "2026-12-31", sprintf(sv_log, sv_head)),
+             file.path(w$bucket, "log.json"))
+  expect_held(w, "review", "now another one")
 })
 
 test_that("a loss of more than 5 rows is held; 5 is not", {
+  # Counted from the file: the sync's own run of this suite reads the week's new one.
+  n <- sv_rows(sv_sockeye)
+  held <- function(new) sprintf("%d rows, where the copy on main has %d", new, n)
   w <- sv_week(stats::setNames(list(sv_grow(sv_sockeye, -6)), sv_sockeye))
-  expect_held(w, "review", "295 rows, where the copy on main has 301")
+  expect_held(w, "review", held(n - 6L))
   w <- sv_week(stats::setNames(list(sv_grow(sv_sockeye, -5)), sv_sockeye))
   expect_identical(sv_run(w)$kind, "byte")
   first <- charToRaw(paste0(readLines(
     file.path(sv_root(), sv_bundles[[1]], sv_sockeye), n = 1), "\n"))
   w <- sv_week(stats::setNames(list(first), sv_sockeye))
-  expect_held(w, "review", "0 rows, where the copy on main has 301")
+  expect_held(w, "review", held(0L))
 })
 
 test_that("a first line that moved is held as shape, over any other reason", {
@@ -197,7 +221,7 @@ test_that("a first line that moved is held as shape, over any other reason", {
   expect_held(w, "shape", "the first line moved")
   # An empty file has no first line; the sync records its fingerprint as NA.
   w <- sv_week(stats::setNames(list(raw(0)), sv_sockeye), kind = "shape")
-  expect_held(w, "shape", "0 rows, where the copy on main has 301")
+  expect_held(w, "shape", sprintf(": 0 rows, where the copy on main has %d", sv_rows(sv_sockeye)))
 })
 
 test_that("a handed copy that its checksum line does not describe is refused", {
@@ -222,10 +246,21 @@ test_that("a config.yaml that changed anywhere else is refused", {
   # One of the four fields, holding more than its value.
   for (f in c("upstream_sha", "synced")) {
     w <- sv_week_one()
-    sv_edit(w, cfg, function(x) sub(sprintf("^    %s: (6e9cf1c|2026-12-30)$", f),
-                                    sprintf("    %s: \\1 # x", f), x))
+    sv_edit_entry(w, cfg, sv_exclusions, function(x) {
+      sub(sprintf("^    %s: (.*)$", f), sprintf("    %s: \\1 # x", f), x)
+    })
     expect_refused(w, "does not describe the handed copy")
   }
+  # A day that is not this run's.
+  for (day in c("9999-99-99", "2026-01-01")) {
+    w <- sv_week_one()
+    sv_edit_entry(w, cfg, sv_exclusions, function(x) sub("synced: .*", paste("synced:", day), x))
+    expect_refused(w, "does not describe the handed copy")
+  }
+  # Two upstream commits in one week.
+  w <- sv_week_one()
+  sv_edit_entry(w, cfg, sv_exclusions, function(x) sub("upstream_sha: .*", "upstream_sha: 0000000", x))
+  expect_refused(w, "name 2 upstream commits")
 })
 
 test_that("anything but the known files is refused", {
@@ -260,6 +295,27 @@ test_that("a ledger that is not main's rows plus one is refused", {
   w <- sv_week_one()
   sv_edit(w, sv_ledger, function(x) c(x[-length(x)], "a,b"))
   expect_refused(w, "another number of columns")
+  last <- function(from, to) {
+    w <- sv_week_one(env = parent.frame())
+    sv_edit(w, sv_ledger, function(x) c(x[-length(x)], sub(from, to, x[[length(x)]])))
+    w
+  }
+  # A field that opens a quote and never closes it would take in every later row.
+  expect_refused(last(",auto-append", ",\"auto-append"), "does not parse")
+  # A snapshot row says a host has loaded this build.
+  expect_refused(last("csv-sync-", "snapshot-"), "not one the sync writes")
+  expect_refused(last("csv-sync-[0-9]+", "csv-sync-20260101"), "not one the sync writes")
+  expect_refused(last("; head_sha=.*", ""), "not one the sync writes")
+})
+
+test_that("a held week with no changed copy still goes through; a byte one is refused", {
+  # A copy that a new crate schema refuses is `shape` with no byte changed.
+  w <- sv_week(list(), kind = "shape")
+  r <- sv_run(w)
+  expect_identical(r$status, 0L, info = r$err)
+  expect_identical(r$kind, "shape")
+  expect_true(r$wrote)
+  expect_refused(sv_week(list()), "a byte week with no changed copy")
 })
 
 test_that("a kind that is not the reported one, or not a kind, is refused", {
@@ -271,20 +327,21 @@ test_that("a kind that is not the reported one, or not a kind, is refused", {
 
 test_that("a head_sha that is not a commit id is refused", {
   w <- sv_week_one()
-  writeLines('{"head_sha": "6e9cf1c\\n"}', file.path(w$bucket, "log.json"))
+  writeLines(sprintf(sv_log, "0123abc\\n"), file.path(w$bucket, "log.json"))
   expect_refused(w, "is not a commit id")
 })
 
 # Calls one of the script's functions and returns what it prints as JSON.
 sv_call <- function(code, ...) {
   f <- withr::local_tempfile(fileext = ".py")
+  # -I ignores PYTHONDONTWRITEBYTECODE, and an import would leave a cache in data-raw/.
   writeLines(c("import importlib.util, json, sys",
+               "sys.dont_write_bytecode = True",
                "s = importlib.util.spec_from_file_location('v', sys.argv[1])",
                "v = importlib.util.module_from_spec(s); s.loader.exec_module(v)",
                code), f)
   out <- suppressWarnings(system2("python3", c("-I", f, shQuote(sv_script()), shQuote(c(...))),
-                                  stdout = TRUE, stderr = TRUE,
-                                  env = "PYTHONDONTWRITEBYTECODE=1"))
+                                  stdout = TRUE, stderr = TRUE))
   if (!is.null(attr(out, "status"))) return(paste(out, collapse = "\n"))
   jsonlite::fromJSON(out)
 }
