@@ -94,8 +94,11 @@ sha256_text <- function(content_bytes) {
 # Shape fingerprint: sha256 of normalized first line. Catches column
 # rename/add/remove/reshape but not type changes within stable columns.
 # Mirrors `link:::.lnk_shape_fingerprint()` so sync-time and runtime
-# computations agree.
+# computations agree: its readLines() drops a leading byte-order mark.
 shape_fingerprint <- function(content_bytes) {
+  if (identical(utils::head(content_bytes, 3L), as.raw(c(0xef, 0xbb, 0xbf)))) {
+    content_bytes <- content_bytes[-(1:3)]
+  }
   text <- rawToChar(content_bytes)
   first_line <- sub("\n.*$", "", text)
   if (!nzchar(first_line)) return(NA_character_)

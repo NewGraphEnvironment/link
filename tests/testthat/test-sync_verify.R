@@ -426,6 +426,9 @@ test_that("it counts rows and fingerprints first lines as the sync does", {
     shapes <- vapply(files, function(f) sync$shape_fingerprint(sv_read(f)), "",
                      USE.NAMES = FALSE)
     expect_identical(got$shape, ifelse(is.na(shapes), "NA", shapes))
+    # lnk_config_verify() reads the recorded fingerprint against this one.
+    expect_identical(shapes, vapply(files, link:::.lnk_shape_fingerprint, "",
+                                    USE.NAMES = FALSE))
     got
   }
   expect_identical(same(file.path(dir, want$file))$rows, want$rows)
