@@ -920,7 +920,7 @@ run_export_hint() {
   echo "  republish the habitat export from this run (barriers a one-group run reads):"
   echo "    aws s3 sync s3://fresh-bc/habitat/fwa/v1 <root>"
   echo "    Rscript data-raw/habitat_publish.R --root=<root> --configs=$CONFIG:$SCHEMA"
-  echo "    LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R --root=<root>"
+  echo "    LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R --root=<root> --target=s3://fresh-bc/habitat/fwa/v1"
 }
 
 # run_readers_report: the groups outside the run that read a group it rebuilt

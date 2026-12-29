@@ -8,6 +8,13 @@
   - `data-raw/recompute_parity.sh` puts back the rows it measured over when a pass fails, a signal ends it or its output closes, and refuses to start over a copy an earlier run left.
   - `data-raw/compare_adms.R`, a one-off no longer used, is removed. No output, token or `config_hash` moves.
 
+# link 0.122.0
+
+- PUBLISH needs `--target`; the verify checks that the four snapshot inputs were recorded.
+  - PUBLISH writes the new manifest only over the one it compared with, and stops with nothing written if that one changed before the first upload. It needs an `aws` command line that knows `put-object --if-match`.
+  - A publish on `LNK_PUBLISH_REPLACE=1` prints what it replaces, and the manifest lists it (`publish_replaced`). `--first` says that a target may hold no manifest yet. BUILD prints the database it reads.
+  - `data-raw/study_area_verify.sql` also asks that every stream of the run has an access row. `study_area_run.sh` records `--preflight-note` in `log_pretest`.
+
 # link 0.121.1
 
 - Manifest keys are validated before download, and paths with spaces work in the host stamp.

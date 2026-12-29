@@ -1147,7 +1147,9 @@ test_that("the summary prints the export commands after a modelled run (#465)", 
   expect_match(r$out, "aws s3 sync s3://fresh-bc/habitat/fwa/v1 <root>", fixed = TRUE)
   expect_match(r$out, "habitat_publish.R --root=<root> --configs=default:fresh_default",
                fixed = TRUE)
-  expect_match(r$out, "LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R", fixed = TRUE)
+  # the publish names where it goes: PUBLISH has no default target
+  expect_match(r$out, paste("LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R --root=<root>",
+                            "--target=s3://fresh-bc/habitat/fwa/v1"), fixed = TRUE)
   # an incomplete run, or one whose recompute did not run, prints no publish
   model_row <- sprintf("%s\tmodel\tdispatcher\t2026-11-01T01:00:00Z\t2026-11-01T02:00:00Z\t60.0\t3\tok",
                        finish_uid)
