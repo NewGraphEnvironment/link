@@ -61,8 +61,9 @@ sv_week <- function(changed, kind = "byte", env = parent.frame()) {
   ledger <- sv_read(file.path(sv_root(), sv_ledger))
   sv_write(ledger, file.path(w$tree, sv_ledger))
   sv_write(c(ledger, charToRaw(sprintf(
-    "2026-12-30 04:10,runner,csv-sync-%s,n/a,,v1,2026-12-30,auto-append by csv-sync; head_sha=%s\n",
-    sv_today("%Y%m%d"), substr(sv_head, 1, 7)))), file.path(w$handed, sv_flat(sv_ledger)))
+    "2026-12-30 04:10,runner,csv-sync-%s,n/a,,v1,2026-12-30,auto-append by csv-sync; head_sha=%s%s\n",
+    sv_today("%Y%m%d"), substr(sv_head, 1, 7),
+    if (kind == "byte") "" else paste0("; ", toupper(kind))))), file.path(w$handed, sv_flat(sv_ledger)))
   for (b in sv_bundles) {
     cfg <- file.path(b, "config.yaml")
     sv_write(sv_read(file.path(sv_root(), cfg)), file.path(w$tree, cfg))
@@ -300,12 +301,53 @@ test_that("a ledger that is not main's rows plus one is refused", {
     sv_edit(w, sv_ledger, function(x) c(x[-length(x)], sub(from, to, x[[length(x)]])))
     w
   }
-  # A field that opens a quote and never closes it would take in every later row.
-  expect_refused(last(",auto-append", ",\"auto-append"), "does not parse")
   # A snapshot row says a host has loaded this build.
-  expect_refused(last("csv-sync-", "snapshot-"), "not one the sync writes")
-  expect_refused(last("csv-sync-[0-9]+", "csv-sync-20260101"), "not one the sync writes")
-  expect_refused(last("; head_sha=.*", ""), "not one the sync writes")
+  expect_refused(last("csv-sync-", "snapshot-"), "run_label is not one the sync writes")
+  expect_refused(last("csv-sync-[0-9]+", "csv-sync-20260101"), "run_label is not one")
+  expect_refused(last("; head_sha=.*", ""), "notes is not one the sync writes")
+  # A quote anywhere in any field can take in every later row for some reader.
+  n <- length(strsplit(readLines(file.path(sv_root(), sv_ledger), n = 1), ",")[[1]])
+  for (i in seq_len(n)) {
+    for (at in c("start", "middle", "end")) {
+      w <- sv_week_one()
+      sv_edit(w, sv_ledger, function(x) {
+        f <- strsplit(x[[length(x)]], ",")[[1]]
+        k <- c(start = 0L, middle = nchar(f[[i]]) %/% 2L, end = nchar(f[[i]]))[[at]]
+        f[[i]] <- paste0(substr(f[[i]], 1, k), "\"", substring(f[[i]], k + 1L))
+        c(x[-length(x)], paste(f, collapse = ","))
+      })
+      expect_refused(w, "is not one the sync writes")
+    }
+  }
+})
+
+test_that("the kind the ledger row notes must fit the kind handed over", {
+  noted <- function(kind, note) {
+    w <- sv_week_one(kind, env = parent.frame())
+    sv_edit(w, sv_ledger, function(x) {
+      c(x[-length(x)], sub("(head_sha=[0-9a-f]{7}).*", paste0("\\1", note), x[[length(x)]]))
+    })
+    w
+  }
+  for (k in c("; SHAPE", "; REVIEW", "; BYTE", ";")) {
+    expect_refused(noted("byte", k), "notes is not one the sync writes")
+  }
+  expect_refused(noted("shape", ""), "notes is not one the sync writes")
+  expect_refused(noted("review", "; SHAPE"), "notes is not one the sync writes")
+  # Held after the sync, for its tests: the row was written while the week was byte.
+  expect_identical(sv_run(noted("review", ""))$kind, "review")
+})
+
+test_that("the row the sync's own function appends is one the check takes", {
+  w <- sv_week_one()
+  p <- file.path(w$handed, sv_flat(sv_ledger))
+  sv_write(sv_read(file.path(sv_root(), sv_ledger)), p)
+  lnk_baseline_append(jsonlite::fromJSON(sprintf(sv_log, sv_head)),
+                      run_label = paste0("csv-sync-", sv_today("%Y%m%d")),
+                      notes = "auto-append by csv-sync; head_sha=0123abc", path = p)
+  r <- sv_run(w)
+  expect_identical(r$status, 0L, info = r$err)
+  expect_identical(r$kind, "byte")
 })
 
 test_that("a held week with no changed copy still goes through; a byte one is refused", {

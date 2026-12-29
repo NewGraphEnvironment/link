@@ -30,6 +30,7 @@ import argparse
 import csv
 import datetime
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -72,8 +73,7 @@ def rows(data):
 def provenance(lines, name):
     """{file: {field: (line number, value)}} of a config.yaml's `provenance:` block.
 
-    Reads the one layout these files use and refuses anything else, so a line YAML would
-    read another way cannot change which files count as copies.
+    Reads the one layout these files use and refuses anything else.
     """
     if lines.count("provenance:") != 1:
         refuse(name + ": not exactly one provenance block")
@@ -124,7 +124,7 @@ def fetch(key, root):
         try:
             with urllib.request.urlopen(PREFIX + "/" + key, timeout=60) as r:
                 return r.read()
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             if attempt == 3:
                 refuse("fetch of %s failed (%s)" % (key, e))
             time.sleep(5 * attempt)
@@ -175,24 +175,38 @@ def config_check(name, base, handed, prov, handed_copies):
     return {new[prov[rel]["upstream_sha"][0]].decode().split(": ")[1] for rel in handed_copies}
 
 
-def ledger_check(base, handed):
-    """Refuse a ledger that is not this checkout's rows plus the one row the sync appends.
-    Returns that row's build: (version, completion date, short commit id)."""
+def ledger_check(base, handed, kind):
+    """Refuse a ledger that is not this checkout's rows plus the one row the sync appends in
+    a week of this kind. Returns that row's build: (version, completion date, commit id).
+
+    Each column has a pattern, and none lets a quote through, so a row is its fields split at
+    commas to any CSV reader."""
     added = handed[len(base):]
     if not handed.startswith(base) or added.count(b"\n") != 1 or not added.endswith(b"\n"):
         refuse(LEDGER + ": not this checkout's rows plus one")
-    try:
-        row = next(csv.reader([added.decode("utf-8")[:-1]], strict=True))
-    except (UnicodeDecodeError, csv.Error, StopIteration) as e:
-        refuse("%s: the new row does not parse (%s)" % (LEDGER, e))
-    head = base.split(b"\n", 1)[0].decode("utf-8").split(",")
-    if len(row) != len(head):
+    # The sync notes the kind it found; a week held later, for its tests, carries none.
+    noted = {"byte": "", "review": "(?:; REVIEW)?", "shape": "; SHAPE"}[kind]
+    columns = {
+        "run_started_pdt": "[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}",
+        "host": "[A-Za-z0-9_.-]+",
+        "run_label": "csv-sync-(?:%s)" % "|".join(d.replace("-", "") for d in run_days()),
+        "link_schema": "n/a",
+        "bcfp_model_run_id": "[0-9]*",
+        "bcfp_model_version": "[A-Za-z0-9_.-]+",
+        "bcfp_date_completed": "[0-9A-Za-z:.+ -]+",
+        "notes": "auto-append by csv-sync; head_sha=[0-9a-f]{7}" + noted,
+    }
+    if base.split(b"\n", 1)[0].decode("utf-8") != ",".join(columns):
+        refuse(LEDGER + ": this checkout's columns are not the ones this script knows")
+    row = added.decode("utf-8", errors="replace")[:-1].split(",")
+    if len(row) != len(columns):
         refuse(LEDGER + ": the new row has another number of columns")
-    row = dict(zip(head, row))
-    note = re.fullmatch(r"auto-append by csv-sync; head_sha=([0-9a-f]{7})(; [A-Z]+)?", row["notes"])
-    if row["run_label"] not in ["csv-sync-" + d.replace("-", "") for d in run_days()] or not note:
-        refuse(LEDGER + ": the new row is not one the sync writes")
-    return row["bcfp_model_version"], row["bcfp_date_completed"], note[1]
+    row = dict(zip(columns, row))
+    for column, pattern in columns.items():
+        if not re.fullmatch(pattern, row[column]):
+            refuse("%s: the new row's %s is not one the sync writes" % (LEDGER, column))
+    sha = re.search("head_sha=([0-9a-f]{7})", row["notes"])[1]
+    return row["bcfp_model_version"], row["bcfp_date_completed"], sha
 
 
 def main():
@@ -228,7 +242,7 @@ def main():
         refuse("the handed kind %r is not the reported %r" % (kind, args.kind))
 
     # Does what was handed over agree with itself?
-    version, completed, sha = ledger_check(ledger, handed[LEDGER])
+    version, completed, sha = ledger_check(ledger, handed[LEDGER], kind)
     shas, got = {sha}, {}
     for bundle in BUNDLES:
         got[bundle] = {rel: handed[bundle + "/" + rel] for rel in targets[bundle]
