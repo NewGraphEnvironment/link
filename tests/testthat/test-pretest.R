@@ -548,6 +548,26 @@ test_that("pretest_check.R clears a run only on a passing record, and an overrid
   expect_identical(r$status, 1L)
   expect_match(r$out, "no gate record for config default")
 
+  # The driver's own function, on --preflight-note: a second override row, told
+  # apart by the option's name, and no gate either.
+  drv <- file.path(root, "data-raw", "study_area_run.sh")
+  sh <- withr::local_tempfile(fileext = ".sh")
+  calls <- grep("^\\[ -z \"\\$(PRETEST|PREFLIGHT)_NOTE\" \\] \\|\\| record_override", readLines(drv), value = TRUE)
+  expect_length(calls, 2L)
+  writeLines(c("set -euo pipefail",
+               system2("awk", c(shQuote("/^record_override\\(\\)/,/^}/"), shQuote(drv)), stdout = TRUE),
+               sprintf("REPO_ROOT=%s SCHEMA=%s CONFIG=default RUN_SHA=%s RUN_UID=u2", shQuote(root), schema, head_sha),
+               "PRETEST_NOTE= PREFLIGHT_NOTE=\"one host's data is older\"", calls, "echo END"), sh)
+  out <- system2("bash", sh, stdout = TRUE, stderr = TRUE)
+  expect_identical(out[length(out)], "END")
+  n <- DBI::dbGetQuery(conn, sprintf(
+    "SELECT verdict, notes FROM %s.log_pretest WHERE notes LIKE 'run_uid u2:%%'", schema))
+  expect_identical(n$verdict, "override")
+  expect_identical(n$notes, "run_uid u2: --preflight-note: one host's data is older")
+  r <- check()
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "no gate record for config default")
+
   cols <- paste("run_at, config_name, link_sha, link_dirty, fresh_sha, since_sha, until_sha,",
                 "scratch, k, floor_min, per_input, groups, verdict, notes")
   vals <- "$1, 'default', $2, false, $3, $2, $2, 's', 3, 5, 2, 'AAAA:pass', $4, NULL"
