@@ -14,17 +14,10 @@ No plan gate in this pane: parked for the coordinator's plan gate. The owner's d
 - **ELKR is also built under `default_tuned_parent`,** as the control: against it the review build may differ in WCT rearing and what follows from it, nothing else. It is not exported.
 - **Same inputs as the published `default`,** or the two sides could be cut differently and the set refused. No primitive is reloaded, and the discharge table stays its 2026-10-24 load, which the grades also need.
 - **The knowledge repository's grading code changes first, in its own pull request.** Today it refuses a key that is neither fitted nor `default`, and its check against the published grades fails on a group where a graded species reaches nothing, as grayling in ELKR.
-- **If the open decision is answered (b), revise this plan before Phase 1:** the bundle gains a third cell, and the four groups no longer equal their published builds, which is the main control in Phases 2, 3 and 5.
+- **Bull trout spawning's tuned slope limit is not drawn (owner, plan gate, 2026-12-29, decision 1 a):** "leave it as it is. The map keeps saying in words that only part of the rule is drawn." The bundle has two cells, and the four groups equal their published builds.
 - **Publishing is covered by the issue** (its steps 2 to 4), into the same private addresses.
 
 Every R command runs with `R_LIBS` naming a library that holds link's pinned fresh (0.62.0). Its path stays out of committed files and logs.
-
-## Open decisions
-
-1. **Should the review map also draw bull trout spawning's tuned slope limit, while this build is being made?** You decided the map is for seeing each tuned rule beside `default`. For bull trout spawning it does not yet: the tuned rule goes up to a 25 % slope, and the map stops at 5.49 % on both sides, because you kept that limit on 2026-12-04 until the rule is refitted.
-   - (a) Recommended: leave it as it is. The map keeps saying in words that only part of the rule is drawn. The four groups already on the map do not change, as the issue asks, and the slope can be added once the rule is refitted.
-   - (b) draw it now, for review only. Many more steep streams show as bull trout spawning on the tuned side, in all five groups, so the four already on the map change too, which the issue asks not to do. It is still not the whole tuned rule: that sizes streams by width and the map by flow. The map files are private and replaced by each build, so it can be undone by building, grading and publishing again, a few hours. `default_tuned` does not change.
-   If not answered: it stays as it is, as (a).
 
 ## Phase 1: The review bundle, and what the set says
 
