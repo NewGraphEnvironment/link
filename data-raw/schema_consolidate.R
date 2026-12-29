@@ -66,8 +66,9 @@ consolidate_tables_split <- function(wgc_tables,
 #'
 #' A call drops its own staging schema when it ends; one whose R was killed
 #' could not. Matched on the name this script gives them and on the comment
-#' saying which schema they were for, so another schema's consolidate, which
-#' may be running, is never touched.
+#' saying which schema they were for, so another schema's consolidate is never
+#' touched. One into the same schema may be running too: whether a schema's
+#' owner is alive is `consolidate_staging_lock()`'s to say.
 #'
 #' @param conn DBI connection to the destination.
 #' @param schema Character. Destination schema.
@@ -85,7 +86,45 @@ consolidate_staging_comment <- function(schema) {
   paste("schema_consolidate() staging for", schema)
 }
 
+#' Take, or give back, a staging schema's lock.
+#'
+#' A call holds its own staging schema's lock on its connection for as long as
+#' it runs, and the server drops it when that connection ends, however it ends.
+#' So a lock that can be taken is a schema whose owner is gone.
+#'
+#' @param conn DBI connection to the destination.
+#' @param staging Character. A staging schema's name.
+#' @return `TRUE` when this connection now holds it (`_lock`).
+consolidate_staging_lock <- function(conn, staging) {
+  isTRUE(DBI::dbGetQuery(conn, sprintf(
+    "SELECT pg_try_advisory_lock(hashtextextended(%s, 0)) AS got",
+    DBI::dbQuoteLiteral(conn, staging)))$got)
+}
+
+consolidate_staging_unlock <- function(conn, staging) {
+  DBI::dbGetQuery(conn, sprintf(
+    "SELECT pg_advisory_unlock(hashtextextended(%s, 0))",
+    DBI::dbQuoteLiteral(conn, staging)))
+  invisible(NULL)
+}
+
+#' Does a source's database hold this call's staging schema?
+#'
+#' It does only where the source is the destination's own database, and then the
+#' rows swapped in would be the ones step 5 deletes from "the source".
+#'
+#' @param staging,schema The staging schema and the persist schema it is for.
+#' @return The query, on one line: it answers 0 for a database of its own.
+consolidate_self_sql <- function(staging, schema) {
+  sprintf(paste(
+    "SELECT count(*) FROM pg_catalog.pg_namespace WHERE nspname = '%s'",
+    "AND obj_description(oid, 'pg_namespace') = '%s'"),
+    staging, consolidate_staging_comment(schema))
+}
+
 #' Make this call's staging schema, after dropping any an earlier one left.
+#'
+#' Its lock is held from before it can be seen; the caller gives it back.
 #'
 #' @param conn DBI connection to the destination.
 #' @param schema Character. Destination schema.
@@ -93,12 +132,21 @@ consolidate_staging_comment <- function(schema) {
 #' @return The staging schema's name.
 consolidate_staging_create <- function(conn, schema, log = message) {
   for (old in consolidate_staging_leftovers(conn, schema)) {
+    if (!consolidate_staging_lock(conn, old)) {
+      log("leaving ", old, ": the consolidate into ", schema, " that made it ",
+          "is still running")
+      next
+    }
     log("dropping ", old, ", staged rows an earlier consolidate into ", schema,
         " left behind")
     DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", old))
+    consolidate_staging_unlock(conn, old)
   }
   staging <- sprintf("zz_consolidate_%s_%d",
                      format(Sys.time(), "%y%m%d%H%M%S", tz = "UTC"), Sys.getpid())
+  if (!consolidate_staging_lock(conn, staging)) {
+    stop("schema_consolidate: could not lock ", staging, call. = FALSE)
+  }
   # Together, so no staging schema exists that a later call could not match.
   DBI::dbWithTransaction(conn, {
     DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", staging))
@@ -468,9 +516,11 @@ schema_consolidate <- function(schema,
   #      where a backup or the closing counts would see it. Dropped on any exit,
   #      before the connection above closes.
   staging <- consolidate_staging_create(dest_conn, schema, log)
-  on.exit(try(DBI::dbExecute(dest_conn, sprintf(
-    "DROP SCHEMA IF EXISTS %s CASCADE", staging)), silent = TRUE),
-    add = TRUE, after = FALSE)
+  on.exit({
+    try(DBI::dbExecute(dest_conn, sprintf(
+      "DROP SCHEMA IF EXISTS %s CASCADE", staging)), silent = TRUE)
+    try(consolidate_staging_unlock(dest_conn, staging), silent = TRUE)
+  }, add = TRUE, after = FALSE)
 
   results <- list()
   for (i in seq_along(sources)) {
@@ -494,6 +544,30 @@ schema_consolidate <- function(schema,
            "COPY streaming is required.", call. = FALSE)
     }
     wsg_list_sql <- paste0("'", src$bucket, "'", collapse = ", ")
+
+    # 2.5. The source must be another database than the destination's.
+    self_sql <- consolidate_self_sql(staging, schema)
+    self_res <- consolidate_remote(src$host, if (via == "docker") {
+      sprintf("docker exec %s psql -X -U %s -d %s -t -A -c \"%s\"",
+              container, pg_user, pg_db, self_sql)
+    } else {
+      sprintf("PGHOST=localhost PGPORT=5432 PGDATABASE=%s PGUSER=%s PGPASSWORD=postgres psql -X -t -A -c \"%s\"",
+              pg_db, pg_user, self_sql)
+    })
+    self_n <- trimws(self_res$out[nzchar(trimws(self_res$out))])
+    if (self_res$rc != 0L || !identical(self_n, "0")) {
+      self <- self_res$rc == 0L && identical(self_n, "1")
+      log(src$host, " -> ERROR: ", if (self) {
+        "its database is the destination's own"
+      } else {
+        paste0("could not ask whether its database is the destination's own (exit ",
+               self_res$rc, ")")
+      }, " — nothing deleted or copied")
+      results[[src$host]] <- list(
+        ok = FALSE, stage = if (self) "source_is_dest" else "source_identity",
+        rc = if (self) -1L else self_res$rc)
+      next
+    }
 
     # 3. Enumerate persistent tables on BOTH destination AND source,
     # then iterate the intersection. Destination accumulates tables

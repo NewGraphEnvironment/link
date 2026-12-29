@@ -51,15 +51,22 @@ parity_world <- function(env = parent.frame()) {
   d
 }
 
-parity_run <- function(d, before = character(), during = NULL) {
+# reader_gone: both outputs go to a reader that has ended before the signal, as
+# `... 2>&1 | tee log` leaves them after Ctrl-C.
+parity_run <- function(d, before = character(), during = NULL, reader_gone = FALSE) {
   for (f in before) file.create(file.path(d, f))
   sh <- file.path(d, "run.sh")
   cmd <- sprintf("%s %s AAAA bcfishpass 2", shQuote(hosts_bash()),
                  shQuote(file.path(d, "repo", "data-raw", "recompute_parity.sh")))
   writeLines(if (is.null(during)) cmd else c(
-    paste(cmd, "&"), "p=$!",
+    if (reader_gone) c(sprintf("mkfifo %1$s; cat %1$s > /dev/null & r=$!",
+                               shQuote(file.path(d, "out"))),
+                       sprintf("%s > %s 2>&1 &", cmd, shQuote(file.path(d, "out"))))
+    else paste(cmd, "&"),
+    "p=$!",
     sprintf("for i in $(seq 1 100); do grep -qs 'job start' %s && break; sleep 0.1; done",
             shQuote(file.path(d, "calls"))),
+    if (reader_gone) "kill $r; wait $r 2>/dev/null",
     sprintf("kill -%s $p", during), "wait $p"), sh)
   t0 <- Sys.time()
   out <- withr::with_envvar(
@@ -108,6 +115,13 @@ test_that("a signal during a pass stops its jobs, then puts the rows back", {
                      info = sig)
     expect_lt(r$secs, 18)
   }
+})
+
+test_that("a signal puts the rows back when nothing reads the output any more", {
+  d <- parity_world()
+  r <- parity_run(d, before = "slow", during = "TERM", reader_gone = TRUE)
+  expect_identical(r$calls, c("copy", "job start", "end sessions", "restore", "drop copy"))
+  expect_gt(r$status, 0L)
 })
 
 test_that("a restore that fails keeps the copy and says where it is", {

@@ -1497,9 +1497,8 @@ q(status = if (res$ok) 0L else 1L)' "$CONFIG" 2>&1 | sed 's/^/    /'; exit "${PI
 
 # preflight_workers: before any spend. Each worker answers over ssh (judged on
 # what it prints), and its database is neither the dispatcher's nor another
-# worker's: consolidate DELETEs a bucket on the dispatcher and then copies it
-# from the source, so a source that is the dispatcher's own database would copy
-# back nothing, and a leg there would model into the dispatcher's persist.
+# worker's: consolidate deletes a bucket from the source once it is copied, so it
+# refuses a source that is the dispatcher's own database, and a leg there would model into the dispatcher's persist.
 preflight_workers() {
   local fail=0 ws id seen="" mine
   mine=$(host_db_id local) || { echo "  ✗ could not read the dispatcher's database identity"; return 1; }

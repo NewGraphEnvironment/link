@@ -180,8 +180,11 @@ pool_stop() {
 # Armed once the copy is whole, disarmed once the last restore is done.
 on_exit() {
   local rc=$?
+  # Nothing may end this before the rows are back: not a second signal, and not a
+  # message whose reader is gone (Ctrl-C on `... 2>&1 | tee log` ends tee too).
+  set +e
   trap - EXIT
-  trap '' INT TERM HUP
+  trap '' INT TERM HUP PIPE
   echo "--- ended early: stopping the pass and restoring pre-state" >&2
   if pool_stop && restore; then
     "${PSQL[@]}" -q -c "DROP SCHEMA IF EXISTS $BAK CASCADE;" || true
@@ -238,6 +241,7 @@ trap on_exit EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
+trap 'exit 141' PIPE
 
 echo "--- pass A: serial (-j1), from snapshot"
 run_pass A "$WSGS" 1; SEC_A=$PASS_SEC
@@ -320,7 +324,7 @@ else
   echo "  ok   digest covers $N_ROWS table-WSG row(s) (2 x $N_WSG + $N_HAB habitat)"
 fi
 
-trap - EXIT INT TERM HUP
+trap - EXIT INT TERM HUP PIPE
 "${PSQL[@]}" -q -c "DROP SCHEMA IF EXISTS $BAK CASCADE;"
 
 echo

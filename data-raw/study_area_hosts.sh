@@ -658,7 +658,7 @@ hosts_kept_report() {
   echo "  unsettled, wait until nothing runs there (the remote loop, and"
   echo "  schema_consolidate on this machine) and re-measure; where it says"
   echo "  no, find out what is left first. Never groups_partial. schema_consolidate"
-  echo "  DELETEs its bucket on the dispatcher before it copies, so a group the"
+  echo "  replaces its bucket on the dispatcher with what the host holds, so a group the"
   echo "  host holds only in part loses the dispatcher's copy of its persist rows"
   echo "  (one it no longer holds at all is refused, dest_log_newer, where the"
   echo "  dispatcher has a log row for it; with pre-log rows only, it is lost)."

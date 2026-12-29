@@ -122,12 +122,14 @@ consol_world <- function(conn, env = parent.frame()) {
          log = q("SELECT run_id, date_end::date FROM %s.log ORDER BY 1"),
          log_input = q("SELECT run_id, row_count FROM %s.log_input ORDER BY 1"))
   }
-  # fail_on: a remote command matching it exits 1 with nothing sent
-  consolidate <- function(fail_on = NULL, ...) {
+  # fail_on: a remote command matching it exits 1 with nothing sent. itself: the
+  # host's database is the destination's own, schema and all.
+  consolidate <- function(fail_on = NULL, itself = FALSE, ...) {
     writeLines(c("#!/bin/sh", 'for a in "$@"; do last="$a"; done',
                  if (!is.null(fail_on)) sprintf(
                    'case "$last" in *%s*) echo __LNK_RC__=1 >&2; exit 0 ;; esac', shQuote(fail_on)),
-                 sprintf('sh -c "$(printf "%%s" "$last" | sed "s/%s/%s/g")"', dst, src)),
+                 sprintf('sh -c "$(printf "%%s" "$last" | sed "s/%s/%s/g")"', dst,
+                         if (itself) dst else src)),
                file.path(d, "ssh"))
     Sys.chmod(file.path(d, "ssh"), "755")
     withr::local_path(d)
@@ -201,6 +203,42 @@ test_that("a source with no rows for its bucket clears nothing (live)", {
   expect_false(r$ok)
   expect_identical(r$stage, "copy_empty")
   expect_identical(w$rows(w$dst), here)
+})
+
+test_that("a source that is the destination's own database is refused (live)", {
+  w <- consol_world(skip_if_no_db())
+  here <- w$rows(w$dst)
+  r <- w$consolidate(itself = TRUE)
+  expect_false(r$ok)
+  expect_identical(r$stage, "source_is_dest")
+  expect_identical(w$rows(w$dst), here)
+  expect_length(w$staging(), 0L)
+  # and one that cannot be asked
+  r <- w$consolidate(fail_on = "pg_namespace")
+  expect_false(r$ok)
+  expect_identical(r$stage, "source_identity")
+  expect_match(r$printed, "could not ask")
+  expect_identical(w$rows(w$dst), here)
+})
+
+test_that("a staging schema whose consolidate is still running is left (live)", {
+  w <- consol_world(skip_if_no_db())
+  busy <- DBI::dbConnect(RPostgres::Postgres(), host = "localhost", port = 5432L,
+                         dbname = "fwapg", user = "postgres", password = "postgres")
+  withr::defer(if (DBI::dbIsValid(busy)) DBI::dbDisconnect(busy))
+  theirs <- w$e$consolidate_staging_create(busy, w$dst, function(...) NULL)
+  withr::defer(w$run("DROP SCHEMA IF EXISTS %s CASCADE", theirs), priority = "first")
+  Sys.sleep(1.1)   # a name is to the second
+  r <- w$consolidate()
+  expect_true(r$ok, info = r$printed)
+  expect_match(r$printed, paste("leaving", theirs), fixed = TRUE)
+  expect_identical(w$staging(), theirs)
+  # once its connection has ended, however that came about, the next one drops it
+  DBI::dbDisconnect(busy)
+  Sys.sleep(1.1)
+  r <- w$consolidate(keep_source = TRUE)
+  expect_match(r$printed, paste("dropping", theirs), fixed = TRUE)
+  expect_length(w$staging(), 0L)
 })
 
 test_that("a staging schema an earlier call left is dropped, and said (live)", {
