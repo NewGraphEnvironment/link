@@ -591,26 +591,30 @@ BEGIN
       v_run, n_prov;
   END IF;
 
-  -- When the dams and the assessments each finished group read were loaded.
+  -- When the dams and the assessments each group read were loaded: its newest
+  -- finished row of the run, which is what the schema holds, so a group modelled
+  -- again under the run_uid is judged on that build.
   -- They come from an API and carry no version, so the load time is what names
-  -- them. A group has a log_input row per input: with empty fields where its
+  -- them. A build has a log_input row per input: with empty fields where its
   -- host had recorded nothing, and none where the row could not be written.
   -- Both fail. The content checksum is not asked for: loads from before link
   -- recorded one (link#465) have none. A group with no modelled species has no
   -- log row and is not asked.
   FOREACH v_tbl IN ARRAY ARRAY['cabd.dams', 'whse_fish.pscis_assessment_svw'] LOOP
     EXECUTE format(
-      'SELECT count(*), string_agg(DISTINCT l.watershed_group_code, '','')
-         FROM %1$I.log l
-        WHERE l.run_uid = $1 AND l.date_end IS NOT NULL
-          AND NOT EXISTS (SELECT 1 FROM %1$I.log_input i
+      'SELECT count(*), string_agg(l.watershed_group_code, '','' ORDER BY l.watershed_group_code)
+         FROM (SELECT DISTINCT ON (watershed_group_code) watershed_group_code, run_id
+                 FROM %1$I.log
+                WHERE run_uid = $1 AND date_end IS NOT NULL
+                ORDER BY watershed_group_code, date_end DESC) l
+        WHERE NOT EXISTS (SELECT 1 FROM %1$I.log_input i
                            WHERE i.run_id = l.run_id
                              AND i.table_name = $2
                              AND i.artifact_loaded_at IS NOT NULL)',
       v_sch) INTO n_prov, bad USING v_run, v_tbl;
     IF n_prov > 0 THEN
       RAISE EXCEPTION
-        'run %: % finished row(s) have no recorded load time for % in log_input, so when the copy they read was loaded is unknown: %. Re-snapshot the host (snapshot_bcfp.sh records it) and re-model those groups.',
+        'run %: % group(s) have no recorded load time for % in log_input, so when the copy they read was loaded is unknown: %. Re-snapshot the host (snapshot_bcfp.sh records it), re-model each under this run_uid, then --recompute-only (link#348).',
         v_run, n_prov, v_tbl, bad;
     END IF;
   END LOOP;
@@ -684,7 +688,7 @@ BEGIN
   -- export writes that stream's access as empty. A schema with no
   -- streams_access has none for any stream.
   IF to_regclass(format('%I.streams_access', v_sch)) IS NULL THEN
-    RAISE EXCEPTION 'run %: %.streams_access does not exist, so no stream has an access row. Re-run the recompute for every group.',
+    RAISE EXCEPTION 'run %: %.streams_access does not exist, so no stream has an access row. A re-model writes them and a recompute only updates them: re-model every group.',
       v_run, v_sch;
   END IF;
   EXECUTE format(
@@ -701,8 +705,8 @@ BEGIN
     v_sch) INTO n_sp, bad USING v_run;
   IF n_sp > 0 THEN
     RAISE EXCEPTION
-      'run %: % stream(s) have no access row in %.streams_access: %. Re-run the recompute for those groups, LNK_SCHEMA=% LNK_RUN_UID=% LNK_LOAD=loadall Rscript data-raw/wsg_recompute_one.R <WSG> <config>',
-      v_run, n_sp, v_sch, bad, v_sch, v_run;
+      'run %: % stream(s) have no access row in %.streams_access: %. A re-model writes them and a recompute only updates them: re-model each group under this run_uid, then --recompute-only (link#348).',
+      v_run, n_sp, v_sch, bad;
   END IF;
 
   -- Habitat settled on access (link#349). Every streams_habitat_<sp> row of

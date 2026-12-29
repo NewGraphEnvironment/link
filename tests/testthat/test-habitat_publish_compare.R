@@ -74,7 +74,16 @@ test_that("a replace prints what is lost and the published manifest records it",
   # an array in the JSON even where one thing was lost
   expect_type(rec$tiles, "list")
   for (x in c(lost, tiles)) expect_match(r$out, paste("replaces:", x), fixed = TRUE)
-  # the next publish, which replaces nothing, records nothing, REPLACE or not
+  # the same root again is that publish repeated, and keeps its record
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  expect_identical(pub()$publish_replaced, rec)
+  # the next root, which replaces nothing, records nothing, REPLACE or not, even
+  # where its manifest came from the published one
+  edit_manifest(root, function(m) {
+    m$built <- "2026-01-02T00:00:00Z"
+    m
+  })
   r <- run_publish(root)
   expect_equal(r$status, 0L, info = r$out)
   expect_null(pub()$publish_replaced)
@@ -162,6 +171,34 @@ test_that("a manifest put whose reply was lost is read back as this PUBLISH's ow
   r <- run_publish(root)
   expect_equal(r$status, 0L, info = r$out)
   expect_match(r$out, "read back")
+})
+
+test_that("a manifest put with no answer and no read-back is said as unknown, and run again keeps its record", {
+  publish_script()
+  d <- stub_aws()
+  root <- publish_tree()
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  edit_manifest(root, function(m) {
+    m$parts <- m$parts[-1]
+    m
+  })
+  withr::local_envvar(LNK_PUBLISH_REPLACE = "1")
+  unlink(file.path(d, "log.jsonl"))
+  r <- withr::with_envvar(c(STUB_LOST_REPLY = "v1/manifest.json", STUB_LOST_READ = "1"),
+                          run_publish(root))
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "whether manifest.json was put is not known")
+  expect_no_match(r$out, "manifest.json was not put")
+  expect_false(any(stub_log(d)$op == "delete-object"))
+  pub <- function() {
+    jsonlite::fromJSON(file.path(d, "store", man_key), simplifyVector = FALSE)
+  }
+  rec <- pub()$publish_replaced
+  expect_gt(length(rec$configs), 0L)
+  r <- run_publish(root)
+  expect_equal(r$status, 0L, info = r$out)
+  expect_identical(pub()$publish_replaced, rec)
 })
 
 test_that("a manifest put that fails for another reason stops before the deletes", {

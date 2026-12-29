@@ -52,7 +52,8 @@
 #   2. Before anything is written: this root must not lose anything live
 #      (a config, a group:species pair, a group's newer build, a config's
 #      tiles or the roll-up table; LNK_PUBLISH_REPLACE=1 to remove or roll back on purpose,
-#      which prints each loss and records it in the manifest, publish_replaced), and each
+#      which prints each loss and records it in the manifest, publish_replaced; the
+#      same root published again keeps that record), and each
 #      provenance/ and config/ key must be absent or carry the same md5 (its
 #      single-PUT ETag under the bucket's SSE-S3). The current ETags come from
 #      one listing of the prefix (list-objects-v2), not a call per key.
@@ -74,8 +75,9 @@
 #      prefix.
 #   5. manifest.json goes up last, no-cache, and only over the one compared
 #      with (--if-match its ETag, or --if-none-match where there was none). If
-#      another publish got there first, PUBLISH stops before step 6: the parts
-#      are already this root's, and the message says what repairs that.
+#      another publish got there first, PUBLISH stops before step 6: this
+#      root's parts are already up, and the message says what repairs that. A
+#      publish whose own manifest is not up yet is not seen: run one at a time.
 #   6. Keys under segment/, barriers/, barrier_overrides/, tiles/ and rollup/
 #      that the manifest no longer names are deleted (on the pool). Nothing outside
 #      them is ever deleted.
@@ -237,7 +239,11 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # The ETag of the manifest judged here, NA where there is none: what is there
   # at the first put and at the manifest's own put must still be this one.
   judged <- etag(live)
-  replaced <- NULL
+  # This root's own manifest already there is this publish run again (its
+  # deletes failed, say). It loses nothing now, so what it replaced the first
+  # time is kept rather than forgotten.
+  replaced <- if (identical(judged, unname(tools::md5sum(
+    file.path(root, "manifest.json"))))) m$publish_replaced
   if (is.na(judged)) {
     stamp("no manifest.json is published at ", target, ", so there is nothing ",
           "to compare this root with",
@@ -455,30 +461,39 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   step_done(sprintf("versions recorded for %d parts, %d per-group parts and %d tiles%s%s",
                     length(m$parts), length(m$group_parts), length(m$tiles),
                     td_clause(length(m$tiles_diff)), ru_clause("")))
-  # Only over the manifest judged above. The parts are up by now, so a refusal
+  # Only over the manifest judged above. This root's parts are up, so a refusal
   # here prevents the deletes and does not undo the parts.
   md5_man <- unname(tools::md5sum(f_man))
   r <- .lnk_publish_aws(.lnk_publish_put_call(
     bucket, live, f_man, "application/json", md5_man,
     c("--cache-control", "no-cache",
       if (is.na(judged)) c("--if-none-match", "*") else c("--if-match", judged))))
-  # aws sends a put again when its reply is lost, and the second is then
-  # refused by the first: these bytes being there is this put having landed.
-  landed <- r$status == 0L ||
-    identical(tryCatch(etag(live), error = function(e) NA_character_), md5_man)
-  if (!landed) {
+  if (r$status != 0L) {
+    # aws sends a put again when its reply is lost, and the second is then
+    # refused by the first: these bytes being there is this put having landed.
+    # A failed read-back is no answer, and is said as one.
     why <- paste(utils::tail(r$out[nzchar(r$out)], 3L), collapse = " ")
-    if (grepl("PreconditionFailed|ConditionalRequestConflict|NoSuchKey", why)) {
-      stop("the published manifest.json changed while the parts went up, so ",
-           "this one was not written over it (", why, "). Nothing was deleted, ",
-           "but the parts at ", target, " are now this root's under a ",
-           "manifest that is not. To repair it: PUBLISH the other tree again, ",
-           "or restore the parts' older versions; then compare this root with ",
-           "what is there by running its PUBLISH again", call. = FALSE)
+    now <- tryCatch(etag(live), error = function(e) e)
+    if (inherits(now, "error")) {
+      stop("whether manifest.json was put is not known: ", why, "; and ",
+           conditionMessage(now), ". Nothing was deleted, and this root's ",
+           "parts are already at ", target, ". Run this PUBLISH again with ",
+           "this root as it is: it reads what is there first", call. = FALSE)
     }
-    stop("manifest.json was not put: ", why, ". Nothing was deleted, but the ",
-         "parts at ", target, " are already this root's: run this PUBLISH ",
-         "again", call. = FALSE)
+    if (!identical(now, md5_man)) {
+      if (grepl("PreconditionFailed|ConditionalRequestConflict|NoSuchKey", why)) {
+        stop("the published manifest.json changed while the parts went up, so ",
+             "this one was not written over it (", why, "). Nothing was ",
+             "deleted, but this root's parts are already at ", target, ", ",
+             "under a manifest that does not list them. To repair it: PUBLISH ",
+             "the other tree again, or restore the parts' older versions; then ",
+             "compare this root with what is there by running its PUBLISH ",
+             "again", call. = FALSE)
+      }
+      stop("manifest.json was not put: ", why, ". Nothing was deleted, but ",
+           "this root's parts are already at ", target, ": run this PUBLISH ",
+           "again", call. = FALSE)
+    }
   }
   step_done("put manifest.json")
 

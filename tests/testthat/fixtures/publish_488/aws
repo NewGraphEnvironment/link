@@ -8,7 +8,8 @@
 # --if-match. STUB_SWAP_ON=<op> with STUB_SWAP_KEY and STUB_SWAP_FILE replaces
 # that key once, just before the first call of that op (a second publisher);
 # an empty STUB_SWAP_FILE deletes it. STUB_LOST_REPLY (a substring) makes a put
-# land and then answer 412, as a retry of a put whose reply was lost does.
+# land and then answer 412, as a retry of a put whose reply was lost does; with
+# STUB_LOST_READ=1 every head-object after that fails too.
 import fcntl, hashlib, json, os, shutil, sys, time
 
 D = os.environ["STUB_DIR"]
@@ -83,6 +84,7 @@ elif op == "put-object":
     rec["if_none_match"] = opt("--if-none-match")
     if lost and lost in key:
         shutil.copyfile(body, dest)
+        open(os.path.join(D, "lost"), "w").close()
     fail = os.environ.get("STUB_FAIL_KEY")
     if fail and fail in key:
         print("An error occurred (InternalError) when calling the PutObject operation", file=sys.stderr)
@@ -110,7 +112,10 @@ elif op == "put-object":
     os.remove(mine)
 elif op == "head-object":
     p = os.path.join(store, key)
-    if os.path.exists(p):
+    if os.environ.get("STUB_LOST_READ") == "1" and os.path.exists(os.path.join(D, "lost")):
+        print("Could not connect to the endpoint URL", file=sys.stderr)
+        rc = 255
+    elif os.path.exists(p):
         print('"%s"' % md5(p))
     else:
         print("An error occurred (404) when calling the HeadObject operation: Not Found", file=sys.stderr)

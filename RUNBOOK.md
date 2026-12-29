@@ -1801,14 +1801,16 @@ once, and its ETag kept. That ETag is read again just before the first put, and
 a manifest that changed, went or appeared stops PUBLISH with nothing written.
 The new manifest then goes up with `--if-match` that ETag (`--if-none-match`
 where there was none), so a publish that finished in between is not written
-over: PUBLISH stops before the deletes. The parts are this root's by then; to
+over: PUBLISH stops before the deletes. This root's parts are up by then; to
 repair it, publish the other tree again or restore the parts' older versions
-(below). An `aws` that does not know `put-object --if-match` is refused before
+(below). A publish whose parts are still going up has no manifest to see yet,
+so run one at a time. An `aws` that does not know `put-object --if-match` is refused before
 anything is written. With no manifest at the target there is nothing to compare
 with, which the log says; `--first` says it is expected, allows it and does not
 ask for it. `LNK_PUBLISH_REPLACE=1` prints each loss it goes past, and the
-manifest lists them (`publish_replaced`, beside `publish_allowed`); a publish
-that replaced nothing carries no such field.
+manifest lists them (`publish_replaced`, beside `publish_allowed`). A publish
+that replaced nothing carries no such field; the same root published again, with
+no build in between, keeps the one it wrote.
 
 **Versions (#334).** fresh-bc's versioning is Enabled (bucket-wide; PUBLISH
 asserts it). Each part's, changed per-group part's and the dependency map's

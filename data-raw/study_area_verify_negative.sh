@@ -21,9 +21,10 @@
 #   6u. one group's dams load time gone         -> expect FAIL
 #   6v.  ... its dams row gone                   -> expect FAIL
 #   6w. one group's assessments load time gone  -> expect FAIL
+#   6z.  ... an older build with neither beside it -> expect PASS
 #   6x. one stream's access row gone            -> expect FAIL
 #   6y. no streams_access table                 -> expect FAIL
-#       (6u to 6y also look for their own check's message)
+#       (6u to 6y, 6z aside, also look for their own check's message)
 #   6d. one habitat row un-settled    -> expect FAIL (link#349)
 #   6e. newest recompute lifted a settled segment -> expect FAIL (link#349)
 #   6f. an open log row a later finished row supersedes -> expect PASS (link#348 path)
@@ -426,12 +427,16 @@ else
 fi
 
 # --- 6u/6v/6w. the dams' and the assessments' load time: must FAIL ----------
-# One group, whose rows hold both now, so each case takes away one thing. An
+# One group's newest finished build, whose rows hold both now, so each case
+# takes away one thing. An
 # empty field and a missing row are two states the writer leaves, so both are
 # tested, on the dams; the assessments go through the same statement.
-INPUT_RUN=$("${PSQL[@]}" -c "SELECT l.run_id FROM ${SCRATCH}.log l
+INPUT_RUN=$("${PSQL[@]}" -c "SELECT l.run_id
+            FROM (SELECT DISTINCT ON (watershed_group_code) run_id FROM ${SCRATCH}.log
+                   WHERE date_end IS NOT NULL
+                   ORDER BY watershed_group_code, date_end DESC) l
             JOIN ${SCRATCH}.log_input i USING (run_id)
-           WHERE l.date_end IS NOT NULL AND i.artifact_loaded_at IS NOT NULL
+           WHERE i.artifact_loaded_at IS NOT NULL
              AND i.table_name IN ('cabd.dams', 'whse_fish.pscis_assessment_svw')
            GROUP BY l.run_id HAVING count(*) = 2 ORDER BY l.run_id LIMIT 1")
 if [ -z "$INPUT_RUN" ]; then
@@ -456,6 +461,30 @@ else
      WHERE run_id = '${INPUT_RUN}' AND table_name = 'whse_fish.pscis_assessment_svw'" >/dev/null
   expect_own_fail "6w. assessments load time gone" "no recorded load time for whse_fish.pscis_assessment_svw"
   input_restore whse_fish.pscis_assessment_svw
+  # The remedy the message gives: a later finished build of the group, with its
+  # load times, beside the first, which has none. The later one is what counts.
+  # (The observations check judges every finished row, so the first keeps its own.)
+  "${PSQL[@]}" >/dev/null <<SQL
+CREATE TABLE ${SCRATCH}.neg6z AS SELECT * FROM ${SCRATCH}.log WHERE run_id = '${INPUT_RUN}';
+UPDATE ${SCRATCH}.neg6z SET run_id = run_id || '-neg6z', date_start = date_start - interval '1 day',
+       date_end = date_end - interval '1 day';
+INSERT INTO ${SCRATCH}.log SELECT * FROM ${SCRATCH}.neg6z;
+DROP TABLE ${SCRATCH}.neg6z;
+CREATE TABLE ${SCRATCH}.neg6z AS SELECT * FROM ${SCRATCH}.log_input WHERE run_id = '${INPUT_RUN}';
+UPDATE ${SCRATCH}.neg6z SET run_id = run_id || '-neg6z',
+       artifact_loaded_at = CASE WHEN table_name = 'bcfishobs.observations' THEN artifact_loaded_at END;
+INSERT INTO ${SCRATCH}.log_input SELECT * FROM ${SCRATCH}.neg6z;
+DROP TABLE ${SCRATCH}.neg6z;
+SQL
+  if run_verify -v expected_n="$N_WSG"; then
+    echo "  ✓ 6z. re-modelled with load times -> PASS (as expected)"
+  else
+    echo "  ✗ 6z. re-modelled with load times -> FAILED, but should have passed."
+    show_verify
+    fails=$((fails + 1))
+  fi
+  "${PSQL[@]}" >/dev/null -c "DELETE FROM ${SCRATCH}.log WHERE run_id LIKE '%-neg6z';
+     DELETE FROM ${SCRATCH}.log_input WHERE run_id LIKE '%-neg6z'"
 fi
 
 # --- 6x/6y. a stream with no access row: must FAIL ---------------------------
