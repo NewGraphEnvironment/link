@@ -40,6 +40,8 @@
 - Review round 5 (enumeration, 137 members): six findings, all `fragile`, in `review-round5.md`. F1 (the gain check does not read line types, and known habitat is a third source of rearing) is being rebuilt in `proof.R` from every rearing rule fresh compiles for `mad`, plus the known-habitat table, with a new `--alter=edge`. All six are fixed; the proof passes 18 of 18 and its altered copies fail (gain and edge on the gain check and on mapping, elkr and pine on habitat). Next: round 6 over the fix, an enumeration, since F1 is a defect inside an earlier fix; then the verdict (`ROUNDS=6`), archive and pull request
 - The knowledge repository's write-up is committed on its branch (`819c643d`); its suite passes; its review round 4 is running
 
+- Review round 6 (enumeration, 66 members): the gain check covers every source of rearing; two findings, both fixed: `--alter=gain` and `--alter=edge` picked one segment, and three sentences were stale. Next: round 7 over that fix, then the verdict
+
 ### Resume
 
 ```

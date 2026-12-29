@@ -50,7 +50,7 @@
 
 ## Measured on the builds, 2026-12-29 UTC
 
-- **The proof's first run failed one check, and the check was wrong:** six gained segments, short stream lines in wetlands of 2.3 to 6.4 ha, are under the tuned minimum flow. The wetland rule rears such lines whatever their slope and flow (the control build draws 124 of them under the minimum flow, on slopes up to 16 %), and the check named only the lake rule. It now asks fresh which rules take no limits
+- **The proof's first run failed one check, and the check was wrong:** six gained segments, short stream lines in wetlands of 2.3 to 6.4 ha, are under the tuned minimum flow. The wetland rule rears such lines whatever their slope and flow (the control build draws 124 of them under the minimum flow, on slopes up to 16 %), and the check named only the lake rule. It now tests each gain against every rearing rule, as fresh compiles it, and against the known-habitat table
 - WCT in ELKR, rearing km: `default` 2,049.3, `default_tuned_parent` 1,884.7, the tuned rule 2,514.9 (both `default` and the rule 1,935.6; `default` alone 113.7; the rule alone 579.3). The rule gains 630.2 km over the control and loses none: 74.3 km on rivers above 40 m³/s, 556 km on slopes over 8.49 % and on lines those join, of it 4.8 km above 20 %
 - WCT spawning km: `default` 1,596.0, both tuned bundles 1,348.1. `default` alone draws 269.4, all but 6.3 of it on streams under the minimum flow; the tuned side alone 21.5
 
@@ -88,7 +88,7 @@ Steps, as for the four groups in #540 and #690:
 
 Watch for:
 
-- **What the map can say about westslope cutthroat.** The rule rests on six groups, so its grade is withheld and the page says so beside the lines.
+- **What the map can say about westslope cutthroat.** The rule rests on six groups, so it is drawn for looking only. Its grade is withheld because its curve predicts no better than no rule does. The page says both beside the lines.
 - **The 40 m³/s upper flow limit** `default_tuned` still holds on westslope cutthroat rearing comes from no fish record, like the three #690 cleared, and it is not in the tuned rule. Left on, it would cut the largest rivers off the tuned side.
 - The Elk drains to the Kootenay and crosses into the United States, so the groups below it are the Columbia's, none of which the four-group build ran.
 - ELKR is listed as holding grayling, and `default` draws no grayling there. Say it as "none drawn", not as a gap in the build.

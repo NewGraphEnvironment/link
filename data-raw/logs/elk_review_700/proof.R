@@ -46,7 +46,8 @@
 #
 # --alter changes one flag in this script's own copy of the new build, so the
 # checks can be shown to fail: edge moves a WCT gain to a segment within the
-# tuned limits that no rule reads; gain moves one to a segment that fails the
+# tuned limits whose line type or waterbody no rule takes; gain moves one to a
+# stream line, in no waterbody, that fails the
 # tuned rule, elkr flips a bull trout flag in ELKR, pine flips one in PINE; and
 # for parent, spawn flips bull trout spawning on an unchanged gradient.
 #
@@ -281,7 +282,8 @@ if (review) {
 if (alter %in% c("gain", "edge")) {
   run("UPDATE w SET b_rearing = false WHERE id_a = (SELECT id_a FROM w WHERE b_rearing AND NOT a_rearing ORDER BY id_a LIMIT 1)")
   run("UPDATE w SET b_rearing = true WHERE id_a = (SELECT id_a FROM w WHERE NOT pass_new AND NOT known AND NOT b_rearing%s ORDER BY id_a LIMIT 1)",
-      if (alter == "edge") sprintf(" AND gradient BETWEEN 0 AND %s AND q >= %s", G_NEW, Q_MIN) else "")
+      if (alter == "edge") sprintf(" AND gradient BETWEEN 0 AND %s AND q >= %s", G_NEW, Q_MIN)
+      else sprintf(" AND edge_type IN (1000, 1100) AND waterbody_key IS NULL AND (gradient > %s OR q < %s)", G_NEW, Q_MIN))
   run("UPDATE h_wct h SET b_rearing = w.b_rearing FROM w WHERE h.wsg = w.wsg AND h.id_a = w.id_a")
 }
 if (alter == "spawn") {
