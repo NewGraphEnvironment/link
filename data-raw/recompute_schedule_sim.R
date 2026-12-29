@@ -83,13 +83,18 @@ job_min <- stats::setNames(
 # ends, one at a time, for the minutes the run's consolidate log measured.
 cons <- readLines(cons_path)
 stamp <- function(pat) {
-  x <- regmatches(cons, regexpr("^\\[[0-9]{2}:[0-9]{2}:[0-9]{2}\\]", cons))[grepl(pat, cons)]
+  # the lines first: a log holds some with no time
+  x <- cons[grepl(pat, cons)]
+  x <- regmatches(x, regexpr("^\\[[0-9]{2}:[0-9]{2}:[0-9]{2}\\]", x))
   as.POSIXct(paste("2000-01-01", gsub("[][]", "", x)), tz = "UTC")
 }
+# The line a source's bucket size is on: before the copy until 0.121.1, after it
+# since, so the copy is timed from the line that opens it, which both have.
+bucket_line <- "(DELETE|replace the) bucket \\("
 copy_min <- as.numeric(difftime(stamp("DELETE bucket from source"),
-                                stamp("DELETE bucket \\("), units = "mins"))
-bucket_n <- as.integer(sub(".*DELETE bucket \\(([0-9]+) WSGs.*", "\\1",
-                           cons[grepl("DELETE bucket \\(", cons)]))
+                                stamp("COPY \\(bucket-filtered\\)"), units = "mins"))
+bucket_n <- as.integer(sub(".*bucket \\(([0-9]+) WSGs.*", "\\1",
+                           cons[grepl(bucket_line, cons)]))
 cloud_hosts <- sort(unique(hosts$host[hosts$host != "dispatcher"]))
 size <- table(hosts$host)[cloud_hosts]
 if (!setequal(as.integer(size), bucket_n)) {

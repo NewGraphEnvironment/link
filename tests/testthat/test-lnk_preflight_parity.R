@@ -190,6 +190,33 @@ test_that(".lnk_repo_git_state reports NA for a non-git directory", {
   g <- .lnk_repo_git_state(d)
   expect_true(is.na(g$sha))
   expect_true(is.na(g$dirty))
+  # no folder at all is not the current one, a checkout or not
+  for (r in list("", NA_character_, character(0))) {
+    expect_identical(.lnk_repo_git_state(r), list(sha = NA_character_, dirty = NA))
+  }
+})
+
+test_that(".lnk_repo_git_state reads a checkout whose folder name has a space", {
+  skip_if(!nzchar(Sys.which("git")), "no git")
+  d <- file.path(withr::local_tempdir(), "a folder; echo x")
+  dir.create(d)
+  git <- function(...) {
+    system2("git", c("-C", shQuote(d), "-c", "user.name=t", "-c",
+                     "user.email=t@example.com", ...), stdout = TRUE,
+            stderr = TRUE)
+  }
+  git("init", "-q")
+  git("commit", "-q", "--allow-empty", "--no-verify", "-m", "one")
+  g <- .lnk_repo_git_state(d)
+  expect_identical(g$sha, git("rev-parse", "HEAD"))
+  expect_match(g$sha, "^[0-9a-f]{40}$")
+  expect_false(g$dirty)
+  writeLines("x", file.path(d, "new.txt"))
+  expect_true(.lnk_repo_git_state(d)$dirty)
+  # quoted, so the shell no longer expands a ~: R does
+  withr::local_envvar(HOME = dirname(d))
+  skip_if_not(identical(path.expand("~"), dirname(d)), "path.expand() reads HOME elsewhere")
+  expect_identical(.lnk_repo_git_state(file.path("~", basename(d)))$sha, g$sha)
 })
 
 test_that("a non-git host stamp fails parity rather than passing vacuously", {

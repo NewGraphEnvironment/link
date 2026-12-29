@@ -269,7 +269,7 @@ test_that("with no scope it lists what --all would do, and stops", {
   r <- sc_run(I(c("--hosts=hosta", "--cy-workspaces=job1")))
   expect_match(r$out, "on hosta (named; not asked", fixed = TRUE)
   expect_match(r$out, "workspace job1 (named; not asked", fixed = TRUE)
-  expect_match(r$out, "every Rscript process and database tunnel there", fixed = TRUE)
+  expect_match(r$out, "a kill of its database tunnels", fixed = TRUE)
   # what it would refuse over is not listed as something it would kill
   r <- sc_run(I(character()), ps_out = "501 777 1 0 9:00AM ?? Rscript run_provincial.R")
   expect_match(r$out, "refuse, and do none of this, while a run is live: [^\n]*now: 777")
@@ -313,6 +313,7 @@ test_that("a host is reached only when named, in every scope", {
   # a host both named and skipped is not a drop
   for (a in c("--schemas=fresh_x --cy-workspaces=job1 --skip-cy",
               "--tables=fresh.t --skip-cy --cy-workspaces=job1",
+              "--all --skip-cy --hosts=hosta,cypher@192.0.2.1",
               "--all --hosts=hosta,m1 --skip-m1", "--all --skip-m1 --hosts=me@m1")) {
     r <- sc_run(a)
     expect_gt(r$status, 0L, label = a)
@@ -374,6 +375,29 @@ test_that("a live run on any named host stops the call before any kill or drop",
     expect_match(r$out, "could not ask hosta whether a run is live", fixed = TRUE)
     expect_false(any(grepl(paste0(kills, "|DROP|^psql|^docker"), r$calls)))
   }
+})
+
+test_that("a host in its prep, loading, or being copied from has a live run", {
+  # what a run has on a named host before its first group and after its last
+  for (x in c("bash /tmp/cypher_prep.sh", "sh -c CYPHER_PREP_BRANCH=b bash /tmp/x",
+              "sh -c WORKER_PREP_BRANCH=b bash -s", "bash data-raw/snapshot_bcfp.sh",
+              "docker exec -i fresh-db psql -c COPY (SELECT a FROM s.t WHERE w IN (1)) TO STDOUT",
+              "Rscript -e pak::pkg_install(x)")) {
+    l <- paste("501 9 1 0 9:00AM ??", x)
+    for (a in c("--all --cy-workspaces=job1", "--tables=fresh.t --hosts=cypher@192.0.2.9")) {
+      r <- sc_run(a, ps_remote = l)
+      expect_gt(r$status, 0L, label = paste(a, x))
+      expect_match(r$out, "FATAL: a run is live on", info = x)
+      expect_false(any(grepl(paste0(kills, "|DROP|^psql|^docker"), r$calls)), label = x)
+    }
+  }
+  # another machine's R may be anyone's
+  r <- sc_run("--schemas=fresh_x --hosts=hosta", ps_remote = l)
+  expect_identical(r$status, 0L)
+  # and no R is killed anywhere
+  r <- sc_run("--all --hosts=hosta --cy-workspaces=job1")
+  expect_identical(r$status, 0L)
+  expect_false(any(grepl("pkill.*Rscript", r$calls)))
 })
 
 test_that("--schemas= reloads the snapshot where it dropped fresh, and only then", {

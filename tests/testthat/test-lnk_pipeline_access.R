@@ -205,6 +205,39 @@ test_that("remediated_dnstr_ind TRUE when next remediation is PASSABLE/REMEDIATE
   expect_equal(out$remediated_dnstr_ind[out$segmented_stream_id == "s2"], FALSE)
 })
 
+test_that("the crossings lookup quotes its ids as the database does", {
+  sent <- character(0)
+  local_mocked_bindings(
+    dbGetQuery = function(conn, sql, ...) {
+      if (grepl("aggregated_crossings_id", sql)) {
+        sent <<- c(sent, sql)
+        data.frame(id = "O'Hara 1", pscis_status = "PASSABLE",
+                   stringsAsFactors = FALSE)
+      } else {
+        mock_segments_aoi(c("s1", "s2"))
+      }
+    },
+    .package = "DBI"
+  )
+  local_mocked_bindings(
+    frs_network_features = function(conn, segments, features, ...) {
+      mock_frs(list(s1 = c("O'Hara 1"), s2 = c("R2")))
+    },
+    .package = "fresh"
+  )
+  out <- lnk_pipeline_access(
+    conn = DBI::ANSI(),
+    segments = "s.streams",
+    aoi = "ADMS",
+    barrier_sources = list(remediations = "s.barriers_remediations"),
+    crossings_table = "s.crossings",
+    segment_id_col = "segmented_stream_id"
+  )
+  expect_length(sent, 1L)
+  expect_match(sent, "IN ('O''Hara 1','R2')", fixed = TRUE)
+  expect_identical(out$remediated_dnstr_ind, c(TRUE, FALSE))
+})
+
 test_that("remediated_dnstr_ind FALSE for segments with no remediations downstream", {
   local_mocked_bindings(
     dbGetQuery = function(conn, sql, ...) {

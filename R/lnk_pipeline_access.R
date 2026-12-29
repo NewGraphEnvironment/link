@@ -440,7 +440,7 @@ lnk_pipeline_access <- function(
     if (length(needed) == 0L) {
       out$remediated_dnstr_ind <- FALSE
     } else {
-      ids_lit <- paste0("'", needed, "'", collapse = ",")
+      ids_lit <- paste(DBI::dbQuoteLiteral(conn, needed), collapse = ",")
       sql <- sprintf(
         "SELECT aggregated_crossings_id::text AS id, pscis_status FROM %s WHERE aggregated_crossings_id::text IN (%s)",
         crossings_table, ids_lit

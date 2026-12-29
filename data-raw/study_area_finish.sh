@@ -147,7 +147,8 @@ run_expected_from_file() {
 #   CONS_FAILED       the workspaces, space-separated;
 #   CONS_EXCLUDED     their consolidated buckets, which run_finish keeps out of
 #                     the recompute whatever the dispatcher's log says: its
-#                     rows there, log rows included, are an earlier run's.
+#                     rows there, log rows included, are what the failed copy
+#                     found: an earlier run's, or another host's of this one.
 # A source is a workspace with a non-empty HOST_BUCKET_DONE (the driver skips the
 # others), matched to its row by host (its ssh target, HOST_SSH). Returns 1, naming what is
 # missing, when the file is absent or a source has no row: then nothing says
@@ -356,6 +357,7 @@ run_expected_recompute_only() {
   local wsgs="${1:-}" logged file from_file="" rc=0 left state
   RO_EXCLUDED=""
   RO_RUN_ALL=""
+  RO_RUN_KNOWN=1
   logged=$(run_expected_from_log) || { echo "FATAL: could not read $SCHEMA.log"; return 1; }
   file="$LOG_DIR/${RUN_UID%-*}_run_wsgs.tsv"
   from_file=$(run_expected_from_file "$file") || rc=$?
@@ -367,6 +369,9 @@ run_expected_recompute_only() {
     echo "  WARN: ignoring $file (above); --wsgs= gives the groups"
     from_file=""
   fi
+  # Without the run's own list, a group that failed on a cloud host is known to
+  # nothing here: it has no log row either.
+  [ "$rc" = "0" ] || RO_RUN_KNOWN=0
   if [ -n "$wsgs" ]; then
     RO_EXPECT=$(.hosts_union "$wsgs")
     echo "  expected WSGs: $(.hosts_n "$RO_EXPECT"), from --wsgs="
@@ -858,7 +863,8 @@ run_backup_path() {
 # before it, so its own takes the place of the last good run's. Called only
 # where the run is complete: a run that is not leaves its dump beside the last
 # one, because that is what undoes it. So does a --recompute-only given part of
-# the run's groups: it ended well, and says nothing of the rest. A dump newer than
+# the run's groups, or one that cannot tell (no run_wsgs.tsv here): it ended well,
+# and says nothing of the rest. A dump newer than
 # this run's is a later run's, and stays. Never the run's failure.
 run_backup_keep() {
   local new kept f left
@@ -868,6 +874,8 @@ run_backup_keep() {
     left=$(.hosts_minus "${RO_RUN_ALL:-}" "${RO_EXPECT:-}")
     if [ -n "$left" ]; then
       echo "  NOTE: this pass left out $(.hosts_n "$left") of the run's groups, so the run's dump stays at $new"
+    elif [ "${RO_RUN_KNOWN:-1}" = "0" ]; then
+      echo "  NOTE: no $LOG_DIR/${RUN_UID%-*}_run_wsgs.tsv says which groups the run had, so its dump stays at $new"
     elif [ "$kept" -nt "$new" ]; then
       echo "  NOTE: a later run's dump is in place ($kept); this run's stays at $new"
     elif mv -f "$new" "$kept"; then
