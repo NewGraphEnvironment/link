@@ -13,7 +13,7 @@
 "habitat: MORR, BULK, PINE and SETN are equal in every flag","pass","176038 km over 220 flags"
 "habitat: in ELKR nothing but WCT rearing differs","FAIL","bt rearing 1 segments"
 "lost: no WCT rearing was lost","pass","0.000 km"
-"gained: every gain passes the tuned limits or a rule that takes none","pass","2273 segments, 630.2 km gained; 0 do not"
+"gained: a rearing rule admits every gain under the tuned limits, or it is known habitat","pass","2273 segments, 630.2 km gained; 3 by known habitat alone, 0 by neither"
 "gained: every other gain touches, through rearing, one only the new limits admit","pass","1894 segments (530.8 km) admitted by the new limits, 379 joined to one, 0 alone"
 "the published `default` holds the same ELKR segments","pass","38402"
 "mapping: a code differs only where WCT rearing does, never in its barrier token","pass","wct 2069"

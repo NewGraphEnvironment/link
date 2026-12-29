@@ -37,6 +37,9 @@
 - Published, each read back: the export (07:48), the grades (07:50), the review set (07:52), the tiles (07:54). The five screens were looked at: both sides of cutthroat rearing are told apart, spawning is drawn along the lower Elk River, grayling is empty
 - Phase 6 written. Next: review round 5 over everything since `ec5020db`, the suite, the knowledge repository's write-up and pull request, then the archive and this pull request
 
+- Review round 5 (enumeration, 137 members): six findings, all `fragile`, in `review-round5.md`. F1 (the gain check does not read line types, and known habitat is a third source of rearing) is being rebuilt in `proof.R` from every rearing rule fresh compiles for `mad`, plus the known-habitat table, with a new `--alter=edge`. All six are fixed; the proof passes 18 of 18 and its altered copies (gain, edge, elkr, pine) each fail one check. Next: round 6 over the fix, an enumeration, since F1 is a defect inside an earlier fix; then the verdict (`ROUNDS=6`), archive and pull request
+- The knowledge repository's write-up is committed on its branch (`819c643d`); its suite passes; its review round 4 is running
+
 ### Resume
 
 ```

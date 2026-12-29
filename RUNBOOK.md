@@ -1371,7 +1371,7 @@ What follows from it:
   because the review set refuses two configs cut unlike.
 - **A rearing gain outside a rule's limits is not yet a fault:** the lake and wetland rules take no
   slope or flow limit (`fresh:::.frs_rule_inherits()`), so a short low-flow line in a wetland rears
-  once a stretch the new limits admit connects it.
+  once a stretch the new limits admit connects it, and so does known habitat on any line type.
 
 On BULK, SETN, MORK and COTR a `default_parent` build holds `default`'s segments and access
 exactly, and every habitat difference sits on a segment whose gradient changed or in a

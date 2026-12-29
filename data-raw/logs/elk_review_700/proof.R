@@ -3,7 +3,7 @@
 # its tuned rule, and changes nothing else.
 #
 #   R_LIBS=<lib with the pinned fresh> Rscript proof.R --compare=<review|parent> \
-#     --out=<dir> [--alter=<gain|elkr|pine, or spawn>]
+#     --out=<dir> [--alter=<gain|edge|elkr|pine, or spawn>]
 #
 # --compare=review: default_tuned_review against default_tuned_parent, in the
 #   five groups. Four of them (MORR, BULK, PINE, SETN) model no WCT and are
@@ -34,17 +34,19 @@
 #             connection can move it, and the gradient changes so widely here
 #             that no test of nearness could fail
 #   lost      WCT rearing lost
-#   gained    a gained segment that neither passes the tuned limits (the
-#             parent's gradient, the discharge kept from the build) nor meets a
-#             rearing rule that takes no limits (the lake rule and the wetland
-#             rule, as fresh compiles them); or one the old limits passed too,
-#             or drawn by such a rule, that no chain of touching rearing segments (within 1 m)
+#   gained    a gained segment that no rearing rule admits under the tuned
+#             limits (every rule of the bundle, line types and waterbodies
+#             included, compiled by fresh and read on the parent's gradient and
+#             the discharge and width kept from the build) and that is not known
+#             habitat; or one the rules admit under the old limits too, or known
+#             habitat, that no chain of touching rearing segments (within 1 m)
 #             joins to a segment only the new limits admit
 #   mapping   a mapping code differing where WCT rearing did not, or in its
 #             barrier token
 #
 # --alter changes one flag in this script's own copy of the new build, so the
-# checks can be shown to fail: gain moves a WCT gain to a segment that fails the
+# checks can be shown to fail: edge moves a WCT gain to a segment within the
+# tuned limits that no rule reads; gain moves one to a segment that fails the
 # tuned rule, elkr flips a bull trout flag in ELKR, pine flips one in PINE; and
 # for parent, spawn flips bull trout spawning on an unchanged gradient.
 #
@@ -65,7 +67,7 @@ opt <- function(name, default = "") {
 compare <- opt("compare")
 alter <- opt("alter", "none")
 stopifnot(compare %in% c("review", "parent"), nzchar(opt("out")),
-          alter %in% if (compare == "review") c("none", "gain", "elkr", "pine") else c("none", "spawn"))
+          alter %in% if (compare == "review") c("none", "gain", "edge", "elkr", "pine") else c("none", "spawn"))
 review <- compare == "review"
 out <- file.path(opt("out"), compare)
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
@@ -244,29 +246,42 @@ for (sp in species) {
   run("ANALYZE h_%s", sp)
 }
 if (review) {
-  # The rules that rear a line whatever its slope and flow, asked of fresh.
-  rear <- yaml::read_yaml("inst/extdata/configs/default_tuned/rules.yaml")$WCT$rear
-  free <- Filter(Negate(getFromNamespace(".frs_rule_inherits", "fresh")), rear)
-  stopifnot(identical(sort(vapply(free, function(x) x$waterbody_type, "")), c("L", "W")))
-  free_sql <- paste(vapply(free, getFromNamespace(".frs_rule_to_sql", "fresh"), ""), collapse = " OR ")
-  kept <- paste(sprintf("SELECT '%s'::text AS wsg, id_segment, mad_m3s FROM zz700_kept.%s", WSGS, tolower(WSGS)),
+  # What can rear a line: a rule of the bundle, compiled by fresh under each pair
+  # of limits, or the known-habitat table, matched on metre-rounded measures as
+  # `habitat_range_mode: contain_round` does.
+  suppressPackageStartupMessages(pkgload::load_all(quiet = TRUE))
+  cfg <- lnk_config(CB)
+  # `mad`: ELKR is sized by flow, and fresh reads a rule's width test only under `cw`.
+  rear <- getFromNamespace(".frs_stage_rules", "fresh")(list(rules = yaml::read_yaml(cfg$rules)$WCT), "rear", "mad")
+  admits <- function(gradient, mad) {
+    paste(vapply(rear, getFromNamespace(".frs_rule_to_sql", "fresh"), "",
+                 csv_thresholds = list(gradient = c(0, gradient), mad_m3s = c(Q_MIN, mad))), collapse = " OR ")
+  }
+  stopifnot(length(rear) == 5L, identical(cfg$pipeline$habitat_range_mode, "contain_round"))
+  known <- lnk_load_overrides(cfg)$user_habitat_classification
+  known <- known[known$species_code == "WCT" & known$rearing %in% 1, c("blue_line_key", "downstream_route_measure", "upstream_route_measure")]
+  stopifnot(nrow(known) > 0L)
+  dbWriteTable(conn, "known", as.data.frame(lapply(known, as.numeric)), temporary = TRUE)
+  kept <- paste(sprintf("SELECT '%s'::text AS wsg, id_segment, mad_m3s, channel_width FROM zz700_kept.%s", WSGS, tolower(WSGS)),
                 collapse = " UNION ALL ")
   run("CREATE TEMP TABLE w AS
-       SELECT s.*, k.mad_m3s AS q, k.id_segment IS NOT NULL AS has_kept, h.a_rearing, h.b_rearing,
-              coalesce(%6$s, false) AS free_rule,
-              coalesce(s.gb <= %1$s AND k.mad_m3s >= %3$s, false) AS pass_new,
-              coalesce(s.gb <= %2$s AND k.mad_m3s BETWEEN %3$s AND %4$s, false) AS pass_old
-         FROM s JOIN h_wct h USING (wsg, id_a)
-         LEFT JOIN (%5$s) k ON k.wsg = s.wsg AND k.id_segment = s.id_b
-        WHERE s.wsg = 'ELKR'", G_NEW, G_OLD, Q_MIN, Q_OLD, kept, free_sql)
+       SELECT s.*, s.mad_m3s AS q, coalesce(%1$s, false) AS pass_new, coalesce(%2$s, false) AS pass_old,
+              EXISTS (SELECT 1 FROM known n WHERE n.blue_line_key = s.blue_line_key
+                         AND n.downstream_route_measure <= round(s.dm) AND n.upstream_route_measure >= round(s.um)) AS known
+         FROM (SELECT s.*, s.gb AS gradient, k.mad_m3s, k.channel_width, k.id_segment IS NOT NULL AS has_kept,
+                      h.a_rearing, h.b_rearing
+                 FROM s JOIN h_wct h USING (wsg, id_a)
+                 LEFT JOIN (%3$s) k ON k.wsg = s.wsg AND k.id_segment = s.id_b
+                WHERE s.wsg = 'ELKR') s", admits(G_NEW, 9999), admits(G_OLD, Q_OLD), kept)
   k <- q("SELECT count(*) AS n, count(*) FILTER (WHERE NOT has_kept) AS none, count(q) AS valued,
                  count(DISTINCT id_a) AS ids FROM w")
   check("segments: each ELKR segment's discharge was kept", k$n > 0 && k$none == 0 && k$ids == k$n && k$valued > 0,
         sprintf("%.0f segments, %.0f with a discharge", k$n, k$valued))
 }
-if (alter == "gain") {
+if (alter %in% c("gain", "edge")) {
   run("UPDATE w SET b_rearing = false WHERE id_a = (SELECT id_a FROM w WHERE b_rearing AND NOT a_rearing ORDER BY id_a LIMIT 1)")
-  run("UPDATE w SET b_rearing = true WHERE id_a = (SELECT id_a FROM w WHERE NOT pass_new AND NOT free_rule AND NOT b_rearing ORDER BY id_a LIMIT 1)")
+  run("UPDATE w SET b_rearing = true WHERE id_a = (SELECT id_a FROM w WHERE NOT pass_new AND NOT known AND NOT b_rearing%s ORDER BY id_a LIMIT 1)",
+      if (alter == "edge") sprintf(" AND gradient BETWEEN 0 AND %s AND q >= %s", G_NEW, Q_MIN) else "")
   run("UPDATE h_wct h SET b_rearing = w.b_rearing FROM w WHERE h.wsg = w.wsg AND h.id_a = w.id_a")
 }
 if (alter == "spawn") {
@@ -304,18 +319,19 @@ if (review) {
   check("lost: no WCT rearing was lost", wr$km_lost == 0, sprintf("%.3f km", wr$km_lost))
 
   # Rearing segments that touch form one cluster; a gain the old limits passed
-  # too, or a lake or wetland line, must share one with a segment only the new limits admit.
-  run("CREATE TEMP TABLE c AS SELECT id_a, a_rearing, pass_new, pass_old, free_rule, len, q, gb, gnis_name, geom,
+  # too, or known habitat, must share one with a segment only the new limits admit.
+  run("CREATE TEMP TABLE c AS SELECT id_a, a_rearing, pass_new, pass_old, known, len, q, gb, gnis_name, geom,
               pass_new AND NOT pass_old AND NOT a_rearing AS admitted,
               ST_ClusterDBSCAN(geom, eps := 1, minpoints := 1) OVER () AS cid FROM w WHERE b_rearing")
   g <- q("WITH k AS (SELECT cid, bool_or(admitted) AS holds FROM c GROUP BY 1)
           SELECT count(*) AS n, sum(len) / 1000 AS km,
                  count(*) FILTER (WHERE admitted) AS n_admitted, sum(len) FILTER (WHERE admitted) / 1000 AS km_admitted,
-                 count(*) FILTER (WHERE NOT pass_new AND NOT free_rule) AS n_fails,
+                 count(*) FILTER (WHERE NOT pass_new AND NOT known) AS n_fails,
+                 count(*) FILTER (WHERE NOT pass_new AND known) AS n_known,
                  count(*) FILTER (WHERE NOT admitted AND NOT holds) AS n_alone
             FROM c JOIN k USING (cid) WHERE NOT a_rearing")
-  check("gained: every gain passes the tuned limits or a rule that takes none", g$n > 0 && g$n_fails == 0,
-        sprintf("%.0f segments, %.1f km gained; %.0f do not", g$n, g$km, g$n_fails))
+  check("gained: a rearing rule admits every gain under the tuned limits, or it is known habitat", g$n > 0 && g$n_fails == 0,
+        sprintf("%.0f segments, %.1f km gained; %.0f by known habitat alone, %.0f by neither", g$n, g$km, g$n_known, g$n_fails))
   check("gained: every other gain touches, through rearing, one only the new limits admit", g$n_admitted > 0 && g$n_alone == 0,
         sprintf("%.0f segments (%.1f km) admitted by the new limits, %.0f joined to one, %.0f alone",
                 g$n_admitted, g$km_admitted, g$n - g$n_admitted - g$n_alone, g$n_alone))

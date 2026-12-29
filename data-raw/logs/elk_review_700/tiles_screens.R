@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # tiles_screens.R — #700: open the review tiles' check page on the Elk River in a
-# headless Chrome, one screen per key, and hold what the page reads to the review
+# headless Chrome, five screens on four keys, and hold what the page reads to the review
 # set. A copy of data-raw/logs/review_tiles_694/screens.R with other screens; the
 # page is that folder's.
 #

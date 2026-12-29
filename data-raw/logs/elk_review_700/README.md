@@ -35,7 +35,7 @@ WCT in ELKR, in km (`review/wct_km.csv`):
 Where the 630.2 km over `default_tuned_parent` lie (`review/wct_gains.csv`):
 
 - **530.8 km pass the new limits and not the old.** 74.3 of them are the Elk River itself, at 45 to 56 m³/s, above the old limit of 40; `default`, which sizes by width, draws that stretch already. The other 456.5 are slopes over 8.49 %: 150.0 up to 10 %, 253.9 at 10 to 15 %, 47.8 at 15 to 20 % and 4.8 above 20 %.
-- **99.4 km the old limits passed too, or a rule that takes none does,** and are drawn now because they join a stretch the new limits admit.
+- **99.4 km a rule admitted under the old limits too, or are known habitat,** and are drawn now because they join a stretch the new limits admit.
 
 Little is drawn above 20 % though the rule allows 25 %: the access model treats a steeper stretch as a barrier to the species.
 
@@ -49,8 +49,8 @@ Little is drawn above 20 % though the rule allows 25 %: the access model treats 
 
 - **`--compare=review`** (`review/`, 18 checks): `default_tuned_review` against `default_tuned_parent`. MORR, BULK, PINE and SETN are the control and equal in every segment, access code, barrier, flag and mapping code. In ELKR only WCT rearing and its mapping code differ.
 - **`--compare=parent`** (`parent/`, 13 checks): ELKR's `default_tuned_parent` against `default_tuned`, #540's checks for a fifth group. Segments and access are equal, 11,455 segments read another gradient than their own, and spawning differs only on those, sockeye and kokanee aside. Rearing moves by +1.1 km (bull trout), +19.7 (WCT) and −5.8 (rainbow trout).
-- **Four altered copies each fail their own check** (`altered/`): a WCT gain moved to a segment no rule admits, a bull trout flag flipped in ELKR and one in PINE, and bull trout spawning flipped on an unchanged gradient.
-- **The first run failed a check, and the check was wrong** (`altered/first_run.csv`). Six gained segments, short stream lines in wetlands of 2.3 to 6.4 ha, pass no tuned limit. The bundle's wetland rule takes no slope or flow limit: the control build draws 124 such lines under the minimum flow. The check had named the lake rule alone; it now asks fresh which rules take no limits.
+- **Five altered copies each fail their own check** (`altered/`): a WCT gain moved to a segment outside the limits, one moved to a segment within them on a line type no rule reads, a bull trout flag flipped in ELKR and one in PINE, and bull trout spawning flipped on an unchanged gradient.
+- **The first run failed a check, and the check was wrong** (`altered/first_run.csv`). Six gained segments, short stream lines in wetlands of 2.3 to 6.4 ha, are under the tuned minimum flow. The bundle's wetland rule takes no slope or flow limit: the control build draws 124 such lines. The check had named the lake rule alone. It now tests each gain against every rearing rule, as fresh compiles it, and against the known-habitat table. Three gains (1.07 km, on one line of a type no rule reads) are drawn as known habitat, joined by the new rule.
 
 ## The export and the grades
 
@@ -62,9 +62,9 @@ Little is drawn above 20 % though the rule allows 25 %: the access model treats 
 Made after the grades, at `5e98708b`, and published in place of the last ones.
 
 - **The review set** (`review_set/`): 1,941,640 rows on 237,591 segments, 77.0 MB. `review_set_proof.R` passes its 26 checks. The four groups' 1,711,228 rows are the replaced set's in every column.
-- **The tiles** (`tiles/`): 237,591 segments, 78.1 MB. The proof of `data-raw/logs/review_tiles_694/` passes its 18 checks, and fails on a copy of the set with three values changed. `tiles_screens.R` opened the published file on the Elk River for five keys, and every segment it read equals the set's (`tiles/screens.csv`).
+- **The tiles** (`tiles/`): 237,591 segments, 78.1 MB. The proof of `data-raw/logs/review_tiles_694/` passes its 18 checks, and fails on a copy of the set with three values changed. `tiles_screens.R` opened the published file on the Elk River, five screens on four keys, and every segment it read equals the set's (`tiles/screens.csv`).
 - Each file was read back as sent, and an unsigned request for it is refused.
 
 ## Files
 
-`cuts.R`, `run.sh`, `proof.R`, `check_export.R`, `publish.sh`, `review_set_proof.R`, `tiles.sh` and `tiles_screens.R` each say how they are run. `review_set/elk.csv` has the Elk's km under both configs for every species and stage. `parent/habitat_classes.csv` counts, and does not judge, rearing that moved on an unchanged gradient.
+`cuts.R`, `run.sh`, `proof.R`, `check_export.R`, `publish.sh`, `review_set_proof.R`, `tiles.sh` and `tiles_screens.R` each say how they are run. `review_set/elk.csv` has the Elk's km under both configs for every species and stage with a key; the group also models rainbow trout and kokanee, which have none. `parent/habitat_classes.csv` counts, and does not judge, rearing that moved on an unchanged gradient.

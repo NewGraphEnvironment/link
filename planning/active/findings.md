@@ -50,7 +50,7 @@
 
 ## Measured on the builds, 2026-12-29 UTC
 
-- **The proof's first run failed one check, and the check was wrong:** six gained segments, short stream lines in wetlands of 2.3 to 6.4 ha, pass no tuned limit. The wetland rule rears such lines whatever their slope and flow (the control build draws 124 of them under the minimum flow, on slopes up to 16 %), and the check named only the lake rule. It now asks fresh which rules take no limits
+- **The proof's first run failed one check, and the check was wrong:** six gained segments, short stream lines in wetlands of 2.3 to 6.4 ha, are under the tuned minimum flow. The wetland rule rears such lines whatever their slope and flow (the control build draws 124 of them under the minimum flow, on slopes up to 16 %), and the check named only the lake rule. It now asks fresh which rules take no limits
 - WCT in ELKR, rearing km: `default` 2,049.3, `default_tuned_parent` 1,884.7, the tuned rule 2,514.9 (both `default` and the rule 1,935.6; `default` alone 113.7; the rule alone 579.3). The rule gains 630.2 km over the control and loses none: 74.3 km on rivers above 40 m³/s, 556 km on slopes over 8.49 % and on lines those join, of it 4.8 km above 20 %
 - WCT spawning km: `default` 1,596.0, both tuned bundles 1,348.1. `default` alone draws 269.4, all but 6.3 of it on streams under the minimum flow; the tuned side alone 21.5
 
