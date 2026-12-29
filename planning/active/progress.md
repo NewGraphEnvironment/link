@@ -29,6 +29,10 @@
 - `tiles.sh` and `tiles_screens.R` (Phase 5) written while it runs; they and what follows need a review round before the pull request
 - Next: the proofs, once the chain ends. `STAGE=known` waits too: another load on the database has stalled builds before
 
+- Build, 05:10 to 06:22 UTC: `tuned` finished its 15 groups in 73 min (run `20261229_051003-66232425`), and `cuts` passed: ELKR's 38,402 segments are the published `default`'s, with the same access for all five species
+- `minimal` was refused at 06:23 by the input check: the fish observations have a newer version at their source. The plan's answer is `--preflight-note`, never a reload. The live export's manifest was read again and is unchanged, and the loaded observations are the version `tuned` read. Restarted 06:23:41 at the same commit, `ca2a9ba1`, for `minimal parents seed parent review keep verify`
+- Next, once that chain ends: the proofs and their altered copies, then the export
+
 ### Resume
 
 ```

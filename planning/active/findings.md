@@ -43,6 +43,10 @@
 - Not run yet: `proof.R`'s three `--compare=review` altered copies, `check_export.R`, `review_set_proof.R`. `proof.R --compare=parent` and its `--alter=spawn` ran on BULK and SETN only
 - Phase 4: the knowledge repository's `research/review_grades.md` and its `CLAUDE.md` passage on grading a few groups say four groups, four rules drawn whole, "needs five groups with fish and without, and there are four", and that cutthroat is modelled in none of them. All four change with the new set. Cutthroat rearing stays withheld, so neither its NEWS nor its pull request says the rule is graded
 - Phase 6: `CLAUDE.md`'s #690 status says large rivers have not been studied for coho and steelhead; the knowledge repository's `research/large_rivers.md` has studied them since
+- Review: `tiles.sh`, `tiles_screens.R` and Phase 6's changes come after the reviewed commit `ec5020db`, so `/code-check branch` needs a fifth round over them (`review-round5.md`) and then its step 4b block again with five rounds, before the pull request
+- Two contract phrases round 4 called imprecise and left: "fish records come from the river's margins" holds for the electrofishing records only (`review_segment_v1.yaml`, the fourth limit of `review_tiles_v1.yaml`), and `wct_spawning.csv` names a cause only for rows `default` alone draws
+- On the standing builds of BULK, MORR, PINE and SETN, connecting rearing moves whole clusters whose gradient did not change, in every group and species but one (steelhead in MORR, 29 segments on one stream). So neither "touches a changed segment" nor "the whole cluster moved" can judge a rearing difference between a parent-gradient build and its control; `proof.R` counts them by kind instead
+- **`bcfishobs.observations` was republished at its source during the build** (after the `tuned` run's check, 05:10 UTC, and before 06:23). Every build here reads version 1797917929634, the one the published `default` read, under `--preflight-note`. Do not reload that table before the review set is published; once `default` is exported from newer records, the two sides are no longer cut alike and the five groups are rebuilt
 
 ## Issue context
 
