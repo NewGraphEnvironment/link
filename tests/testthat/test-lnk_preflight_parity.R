@@ -209,6 +209,10 @@ test_that(".lnk_repo_git_state reads a checkout whose folder name has a space", 
   expect_false(g$dirty)
   writeLines("x", file.path(d, "new.txt"))
   expect_true(.lnk_repo_git_state(d)$dirty)
+  # quoted, so the shell no longer expands a ~: R does
+  withr::local_envvar(HOME = dirname(d))
+  skip_if_not(identical(path.expand("~"), dirname(d)), "path.expand() reads HOME elsewhere")
+  expect_identical(.lnk_repo_git_state(file.path("~", basename(d)))$sha, g$sha)
 })
 
 test_that("a non-git host stamp fails parity rather than passing vacuously", {

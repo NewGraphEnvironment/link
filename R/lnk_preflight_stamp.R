@@ -82,7 +82,7 @@ lnk_preflight_stamp <- function(cfg = lnk_config("bcfishpass"), repo = ".") {
 .lnk_repo_git_state <- function(repo) {
   run <- function(args) {
     out <- tryCatch(
-      suppressWarnings(system2("git", c("-C", shQuote(repo), args),
+      suppressWarnings(system2("git", c("-C", shQuote(path.expand(repo)), args),
                                stdout = TRUE, stderr = FALSE)),
       error = function(e) NULL)
     if (is.null(out)) return(NULL)

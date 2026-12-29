@@ -249,9 +249,12 @@ test_that("each driver that takes a schema name refuses one that is not bare", {
   bad <- c("w;x", "W", "1w", "w'x", "w.x")
   env_of <- function(s) paste0("LNK_SCHEMA=", shQuote(s))
   for (s in bad) {
-    r <- run_r_driver("wsg_run_one.R", c("DEAD", "default"), env = env_of(s))
-    expect_gt(r$status, 0L, label = s)
-    expect_match(r$out, "not a bare schema name", fixed = TRUE, info = s)
+    for (nm in c("wsg_run_one.R", "wsg_recompute_one.R", "barriers_views_build.R")) {
+      r <- run_r_driver(nm, if (nm == "barriers_views_build.R") "default" else c("DEAD", "default"),
+                        env = env_of(s))
+      expect_gt(r$status, 0L, label = paste(nm, s))
+      expect_match(r$out, "not a bare schema name", fixed = TRUE, info = nm)
+    }
     for (nm in c("recompute_parity.sh", "recompute_sweep.sh")) {
       r <- run_sh_driver(nm, c("LKEL", "default"), env = env_of(s))
       expect_gt(r$status, 0L, label = paste(nm, s))

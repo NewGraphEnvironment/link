@@ -35,6 +35,12 @@ if (!identical(config, "bcfishpass") && !nzchar(Sys.getenv("LNK_SCHEMA"))) {
           "same persist schema as bcfishpass and would overwrite that build in place.")
   quit(status = 2)
 }
+# It goes into SQL: the same names state_clean.sh --tables= takes.
+if (!grepl("^([a-z_][a-z0-9_]*)?$", Sys.getenv("LNK_SCHEMA"))) {
+  message("barriers_views_build.R: LNK_SCHEMA '", Sys.getenv("LNK_SCHEMA"), "' is not a bare schema name ",
+          "(lower-case letters, digits, underscore).")
+  quit(status = 2)
+}
 
 if (identical(Sys.getenv("LNK_LOAD"), "loadall")) {
   suppressPackageStartupMessages(pkgload::load_all(quiet = TRUE))
