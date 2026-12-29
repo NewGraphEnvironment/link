@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.121.1
 
 - Manifest keys are validated before download, and paths with spaces work in the host stamp.
   - A key must be a relative path with no `..`, no backslash and no empty part, for every reader of a published export and for `data-raw/habitat_publish.R`.
