@@ -434,7 +434,7 @@ fi
 INPUT_RUN=$("${PSQL[@]}" -c "SELECT l.run_id
             FROM (SELECT DISTINCT ON (watershed_group_code) run_id FROM ${SCRATCH}.log
                    WHERE date_end IS NOT NULL
-                   ORDER BY watershed_group_code, date_end DESC) l
+                   ORDER BY watershed_group_code, date_start DESC) l
             JOIN ${SCRATCH}.log_input i USING (run_id)
            WHERE i.artifact_loaded_at IS NOT NULL
              AND i.table_name IN ('cabd.dams', 'whse_fish.pscis_assessment_svw')
@@ -462,12 +462,13 @@ else
   expect_own_fail "6w. assessments load time gone" "no recorded load time for whse_fish.pscis_assessment_svw"
   input_restore whse_fish.pscis_assessment_svw
   # The remedy the message gives: a later finished build of the group, with its
-  # load times, beside the first, which has none. The later one is what counts.
+  # load times, beside the first, which has none. The one that started last is
+  # what counts, even where the first ended after it.
   # (The observations check judges every finished row, so the first keeps its own.)
   "${PSQL[@]}" >/dev/null <<SQL
 CREATE TABLE ${SCRATCH}.neg6z AS SELECT * FROM ${SCRATCH}.log WHERE run_id = '${INPUT_RUN}';
-UPDATE ${SCRATCH}.neg6z SET run_id = run_id || '-neg6z', date_start = date_start - interval '1 day',
-       date_end = date_end - interval '1 day';
+UPDATE ${SCRATCH}.neg6z SET run_id = run_id || '-neg6z', date_start = date_start - interval '1 second',
+       date_end = date_end + interval '1 second';
 INSERT INTO ${SCRATCH}.log SELECT * FROM ${SCRATCH}.neg6z;
 DROP TABLE ${SCRATCH}.neg6z;
 CREATE TABLE ${SCRATCH}.neg6z AS SELECT * FROM ${SCRATCH}.log_input WHERE run_id = '${INPUT_RUN}';

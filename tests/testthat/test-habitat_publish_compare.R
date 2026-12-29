@@ -147,9 +147,15 @@ test_that("a manifest that changes while the parts go up stops PUBLISH before th
                         STUB_SWAP_FILE = if (how == "gone") "" else other)
     r <- run_publish(root)
     expect_false(r$status == 0L, info = how)
-    expect_match(r$out, "manifest.json changed while the parts went up", info = how)
     expect_match(r$out, "Nothing was deleted", info = how)
-    expect_match(r$out, "PUBLISH the other tree again, or restore", info = how)
+    if (how == "gone") {
+      # no other tree is there to publish again
+      expect_match(r$out, "manifest.json was removed while the parts went up")
+      expect_no_match(r$out, "the other tree")
+    } else {
+      expect_match(r$out, "manifest.json changed while the parts went up", info = how)
+      expect_match(r$out, "PUBLISH the other tree again, or restore", info = how)
+    }
     lg <- stub_log(d)
     expect_true(any(grepl("/segment/", lg$key[lg$op == "put-object"])), info = how)
     expect_false(any(lg$op == "delete-object"), info = how)
@@ -196,9 +202,33 @@ test_that("a manifest put with no answer and no read-back is said as unknown, an
   }
   rec <- pub()$publish_replaced
   expect_gt(length(rec$configs), 0L)
+  # a repeat that stops at the manifest's put, and one to another target, both
+  # rewrite the root's own copy; the record is read from what is published
+  r <- withr::with_envvar(c(STUB_FAIL_KEY = "v1/manifest.json"), run_publish(root))
+  expect_false(r$status == 0L, info = r$out)
+  expect_match(r$out, "manifest.json was not put .*run this PUBLISH again")
+  r <- run_publish(root, args = "--target=s3://stub-bkt/elsewhere")
+  expect_equal(r$status, 0L, info = r$out)
+  other <- jsonlite::fromJSON(file.path(d, "store", "elsewhere/manifest.json"),
+                              simplifyVector = FALSE)
+  expect_null(other$publish_replaced)
   r <- run_publish(root)
   expect_equal(r$status, 0L, info = r$out)
   expect_identical(pub()$publish_replaced, rec)
+})
+
+test_that("two manifests are the same build whatever one publish wrote into them", {
+  a <- list(built = "t", parts = list(list(key = "p", md5 = "m")), tiles = list())
+  b <- a
+  b$parts[[1]]$version_id <- "v1"
+  b$publish_replaced <- list(configs = list("x"))
+  b$publish_allowed <- list(reason = "r")
+  expect_true(.lnk_manifest_same_build(a, b))
+  b$parts[[1]]$md5 <- "n"
+  expect_false(.lnk_manifest_same_build(a, b))
+  b <- a
+  b$built <- "u"
+  expect_false(.lnk_manifest_same_build(a, b))
 })
 
 test_that("a manifest put that fails for another reason stops before the deletes", {
@@ -207,7 +237,7 @@ test_that("a manifest put that fails for another reason stops before the deletes
   withr::local_envvar(STUB_FAIL_KEY = "v1/manifest.json")
   r <- run_publish(publish_tree())
   expect_false(r$status == 0L, info = r$out)
-  expect_match(r$out, "manifest.json was not put: .*InternalError")
+  expect_match(r$out, "manifest.json was not put .*InternalError")
   expect_no_match(r$out, "changed while the parts went up")
   expect_false(any(stub_log(d)$op == "delete-object"))
 })

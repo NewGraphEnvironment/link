@@ -591,9 +591,10 @@ BEGIN
       v_run, n_prov;
   END IF;
 
-  -- When the dams and the assessments each group read were loaded: its newest
-  -- finished row of the run, which is what the schema holds, so a group modelled
-  -- again under the run_uid is judged on that build.
+  -- When the dams and the assessments each group read were loaded. Asked of the
+  -- group's finished build of the run that started last, the one a consolidate
+  -- keeps and the export reads, so a group modelled again under the run_uid is
+  -- judged on that build.
   -- They come from an API and carry no version, so the load time is what names
   -- them. A build has a log_input row per input: with empty fields where its
   -- host had recorded nothing, and none where the row could not be written.
@@ -606,7 +607,7 @@ BEGIN
          FROM (SELECT DISTINCT ON (watershed_group_code) watershed_group_code, run_id
                  FROM %1$I.log
                 WHERE run_uid = $1 AND date_end IS NOT NULL
-                ORDER BY watershed_group_code, date_end DESC) l
+                ORDER BY watershed_group_code, date_start DESC) l
         WHERE NOT EXISTS (SELECT 1 FROM %1$I.log_input i
                            WHERE i.run_id = l.run_id
                              AND i.table_name = $2

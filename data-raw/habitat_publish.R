@@ -239,11 +239,7 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # The ETag of the manifest judged here, NA where there is none: what is there
   # at the first put and at the manifest's own put must still be this one.
   judged <- etag(live)
-  # This root's own manifest already there is this publish run again (its
-  # deletes failed, say). It loses nothing now, so what it replaced the first
-  # time is kept rather than forgotten.
-  replaced <- if (identical(judged, unname(tools::md5sum(
-    file.path(root, "manifest.json"))))) m$publish_replaced
+  replaced <- NULL
   if (is.na(judged)) {
     stamp("no manifest.json is published at ", target, ", so there is nothing ",
           "to compare this root with",
@@ -303,6 +299,10 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
             "(LNK_PUBLISH_REPLACE=1)")
       for (x in unlist(replaced)) stamp("  replaces: ", x)
       replaced <- lapply(replaced, I)
+    } else if (.lnk_manifest_same_build(live_m, m)) {
+      # this publish run again (its deletes failed, say): it loses nothing now,
+      # so what it replaced the first time is kept rather than forgotten
+      replaced <- live_m$publish_replaced
     }
   }
   etags <- .lnk_publish_list(bucket, paste0(prefix, "/"), "etag")
@@ -480,19 +480,24 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
            "parts are already at ", target, ". Run this PUBLISH again with ",
            "this root as it is: it reads what is there first", call. = FALSE)
     }
+    # What is there now says what happened, whatever the error was called.
     if (!identical(now, md5_man)) {
-      if (grepl("PreconditionFailed|ConditionalRequestConflict|NoSuchKey", why)) {
-        stop("the published manifest.json changed while the parts went up, so ",
-             "this one was not written over it (", why, "). Nothing was ",
-             "deleted, but this root's parts are already at ", target, ", ",
-             "under a manifest that does not list them. To repair it: PUBLISH ",
-             "the other tree again, or restore the parts' older versions; then ",
-             "compare this root with what is there by running its PUBLISH ",
-             "again", call. = FALSE)
+      up <- paste0(" (", why, "). Nothing was deleted, but this root's parts ",
+                   "are already at ", target)
+      if (identical(now, judged)) {
+        stop("manifest.json was not put", up, ": run this PUBLISH again",
+             call. = FALSE)
       }
-      stop("manifest.json was not put: ", why, ". Nothing was deleted, but ",
-           "this root's parts are already at ", target, ": run this PUBLISH ",
-           "again", call. = FALSE)
+      if (is.na(now)) {
+        stop("the published manifest.json was removed while the parts went ",
+             "up, so this one was not put", up, ", with no manifest: run this ",
+             "PUBLISH again", call. = FALSE)
+      }
+      stop("the published manifest.json changed while the parts went up, so ",
+           "this one was not written over it", up, ", under a manifest that ",
+           "does not list them. To repair it: PUBLISH the other tree again, ",
+           "or restore the parts' older versions; then compare this root with ",
+           "what is there by running its PUBLISH again", call. = FALSE)
     }
   }
   step_done("put manifest.json")
