@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">link</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.120.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.121.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,13 +32,13 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.121.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.121.0" id="link-01210">link 0.121.0<a class="anchor" aria-label="anchor" href="#link-01210"></a></h2>
 <ul><li>
-<strong>The habitat review set and its map tiles cover the Elk River, with westslope cutthroat’s tuned rearing rule drawn beside <code>default</code></strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/700" class="external-link">#700</a>). None of the four groups the map had models westslope cutthroat.
+<strong>The habitat review set and its map tiles cover the Elk River, with westslope cutthroat’s tuned rearing rule drawn beside <code>default</code></strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/700" class="external-link">#700</a>, <a href="https://github.com/NewGraphEnvironment/link/pull/701" class="external-link">#701</a>). None of the four groups the map had models westslope cutthroat.
 <ul><li>The rule comes from a new bundle, <code>default_tuned_review</code> (<code>extends: default_tuned_parent</code>), which only the review map reads. It rests on six watershed groups, too few to trust, so no other bundle takes it. Its grades are withheld because its curve predicts no better than no rule does. <code><a href="../reference/lnk_review_build.html">lnk_review_build()</a></code> reads this bundle by default, in place of <code>default_tuned_parent</code>.</li>
 <li>In the Elk River group the rule draws 2,515 km of cutthroat rearing and <code>default</code> 2,049 km, of which 1,936 km are the same. Nothing but that rearing, and the mapping code that follows it, differs from <code>default_tuned_parent</code>, and the four earlier groups’ rows in the set are unchanged.</li>
 <li>Built and published for five groups: the habitat export, the review set (1,941,640 rows on 237,591 segments) and the tiles (78.1 MB). <code>keys.json</code> carries seven limits to show beside the grades, three of them new.</li>
@@ -47,6 +47,7 @@
 <li>No output token, and no other bundle’s <code>config_hash</code>, moves.</li>
 <li>Evidence: <code>data-raw/logs/elk_review_700/</code>.</li>
 </ul></li>
+<li>Connection examples in the notes use placeholders.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.120.0" id="link-01200">link 0.120.0<a class="anchor" aria-label="anchor" href="#link-01200"></a></h2>

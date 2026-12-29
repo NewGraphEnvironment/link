@@ -1,11 +1,12 @@
 # Changelog
 
-## link (development version)
+## link 0.121.0
 
 - **The habitat review set and its map tiles cover the Elk River, with
   westslope cutthroat’s tuned rearing rule drawn beside `default`**
-  ([\#700](https://github.com/NewGraphEnvironment/link/issues/700)).
-  None of the four groups the map had models westslope cutthroat.
+  ([\#700](https://github.com/NewGraphEnvironment/link/issues/700),
+  [\#701](https://github.com/NewGraphEnvironment/link/pull/701)). None
+  of the four groups the map had models westslope cutthroat.
   - The rule comes from a new bundle, `default_tuned_review`
     (`extends: default_tuned_parent`), which only the review map reads.
     It rests on six watershed groups, too few to trust, so no other
@@ -26,6 +27,7 @@
     bundle’s thresholds with a named underpowered rule taken.
   - No output token, and no other bundle’s `config_hash`, moves.
   - Evidence: `data-raw/logs/elk_review_700/`.
+- Connection examples in the notes use placeholders.
 
 ## link 0.120.0
 
