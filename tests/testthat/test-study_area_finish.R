@@ -1448,6 +1448,27 @@ test_that("a run that ends well keeps its own dump, one that does not keeps both
   expect_match(r$out, "=== study_area_run done ===$")
 })
 
+test_that("a pass over part of a run's groups leaves the run's dump", {
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  withr::local_envvar(XDG_STATE_HOME = file.path(w, "state"))
+  d <- file.path(w, "state", "link", "backup")
+  dir.create(d, recursive = TRUE)
+  kept <- file.path(d, "fresh_x_pre_run.dump")
+  mine <- file.path(d, "fresh_x_pre_run_20261018_000000.dump")
+  writeLines("last good run", kept)
+  writeLines("failed run", mine)
+  Sys.setFileTime(kept, Sys.time() - 3600)
+  r <- run_finish_sh(w, "fresh_x", "RO_RUN_ALL=AAAA,BBBB,CCCC; RO_EXPECT=AAAA,BBBB; run_backup_keep")
+  expect_match(r$out, "left out 1 of the run's groups, so the run's dump stays at", fixed = TRUE)
+  expect_identical(readLines(kept), "last good run")
+  expect_identical(readLines(mine), "failed run")
+  # over all of them it is the run's own end
+  r <- run_finish_sh(w, "fresh_x", "RO_RUN_ALL=AAAA,BBBB; RO_EXPECT=AAAA,BBBB; run_backup_keep")
+  expect_identical(readLines(kept), "failed run")
+  expect_false(file.exists(mine))
+})
+
 test_that("the rotation leaves a later run's dump and names a failed run's", {
   skip_if_no_finish_lib()
   w <- finish_world()

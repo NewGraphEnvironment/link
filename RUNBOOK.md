@@ -3870,7 +3870,8 @@ the same way and burns none.
   as `<schema>_pre_run_<run stamp>.dump`. A run that ends well renames its own to
   `<schema>_pre_run.dump`, over the last good run's (`run_backup_keep`); one
   that does not keeps both, because its own is what undoes it, and a
-  `--recompute-only` that then finishes it does the rename.
+  `--recompute-only` over all of its groups that then finishes it does the
+  rename.
 
 ### A group is recomputed once what it reads has landed (link#374)
 
@@ -3900,9 +3901,9 @@ only at the end.
   FWA's unassigned `999…` codes are left out on both sides.
 - **Landed.** A dispatcher group: its newest `log` row is the run's and closed
   (`date_end` is written last). A remote group: its host's row in
-  `<TS>_consolidate_state.tsv` is `ok` (written after the copy; `in_flight`
-  before, when nothing of the group has been swapped in yet and the copy may
-  still fail). A SKIP, or a group outside the run, has landed. A group on two
+  `<TS>_consolidate_state.tsv` is `ok`, written once the consolidate has ended.
+  Until then it reads `in_flight`, which may be before or after the group's rows
+  were swapped in. A SKIP, or a group outside the run, has landed. A group on two
   hosts lands when both have landed it. **Readiness fails closed:** an early
   recompute that reads too little cannot be undone (the habitat gate only
   clears flags), so a failed poll, an unreadable file or a row of another run

@@ -269,6 +269,7 @@ test_that("with no scope it lists what --all would do, and stops", {
   r <- sc_run(I(c("--hosts=hosta", "--cy-workspaces=job1")))
   expect_match(r$out, "on hosta (named; not asked", fixed = TRUE)
   expect_match(r$out, "workspace job1 (named; not asked", fixed = TRUE)
+  expect_match(r$out, "every Rscript process and database tunnel there", fixed = TRUE)
   # what it would refuse over is not listed as something it would kill
   r <- sc_run(I(character()), ps_out = "501 777 1 0 9:00AM ?? Rscript run_provincial.R")
   expect_match(r$out, "refuse, and do none of this, while a run is live: [^\n]*now: 777")
