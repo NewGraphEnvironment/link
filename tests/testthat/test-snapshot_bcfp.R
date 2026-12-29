@@ -176,6 +176,7 @@ test_that("a stamp that fails has a status of its own, and a load that fails ano
 test_that("a database that is down is a warning, and nothing is loaded", {
   down <- c("connection to server failed: Connection refused",
             "connection to server failed: FATAL:  the database system is starting up",
+            "could not connect: No such file or directory",
             "timeout expired")
   for (args in list(character(), "--force")) {
     for (x in down) {
@@ -185,11 +186,19 @@ test_that("a database that is down is a warning, and nothing is loaded", {
       expect_length(r$calls, 1L)
     }
   }
-  # a server that answers and refuses is a fault, not a stopped database
-  r <- snap_run(db = 'connection failed: FATAL:  password authentication failed for user "u"')
-  expect_identical(r$status, 1L)
-  expect_match(r$out, "FATAL: the database refused the connection")
-  expect_length(r$calls, 1L)
+  # a server that answers and refuses is a fault, not a stopped database, and so is
+  # what cannot be read as either
+  for (x in c('connection failed: FATAL:  password authentication failed for user "u"',
+              "connection failed: fe_sendauth: no password supplied",
+              "::1 failed: Connection refused; 127.0.0.1 failed: fe_sendauth: no password supplied",
+              "::1 failed: Connection refused; 127.0.0.1 failed: FATAL:  no such database",
+              'invalid integer value "x" for connection option "port"',
+              'could not translate host name "h" to address')) {
+    r <- snap_run(db = x)
+    expect_identical(r$status, 1L, info = x)
+    expect_match(r$out, "FATAL: the database refused the connection, or the address is wrong")
+    expect_length(r$calls, 1L)
+  }
 })
 
 test_that("with no settings it warns and loads nothing; settings that name no database are a fault", {

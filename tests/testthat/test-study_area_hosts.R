@@ -965,14 +965,23 @@ test_that("a database's identity is read only from one framed answer", {
 test_that("a failed spin stops the run only where it made no machine", {
   skip_if_no_hosts_lib()
   # `was` and `now`: the machine id in the workspace's state before and after.
-  # `up_rc`: what cypher_up.sh exits with.
-  spin <- function(was, now, up_rc) {
+  # `up_rc`: what cypher_up.sh exits with. `unread`: "before" or "after", when the
+  # state cannot be read. `listed`: what `tofu workspace list` prints, NULL for a
+  # list that fails.
+  spin <- function(was, now, up_rc, unread = "", listed = c("* default", "  job1", "  job2")) {
     w <- hosts_world()
     writeLines(c("#!/bin/sh",
-                 sprintf('case "$*" in *droplet_id*) cat "%s/stub/id_$TF_WORKSPACE" 2>/dev/null; exit 0 ;; esac', w),
+                 sprintf('up=$(ls "%s"/stub/spun 2>/dev/null)', w),
+                 'case "$*" in',
+                 '  *droplet_id*)',
+                 sprintf('    [ "$TF_WORKSPACE" = job1 ] && case "%s$up" in before|after?*) exit 1 ;; esac', unread),
+                 sprintf('    cat "%s/stub/id_$TF_WORKSPACE" 2>/dev/null; exit 0 ;;', w),
+                 if (is.null(listed)) '  *"workspace list"*) exit 1 ;;' else
+                   sprintf('  *"workspace list"*) printf "%%s\\n" %s; exit 0 ;;', paste(shQuote(listed), collapse = " ")),
+                 'esac',
                  "exit 0"), file.path(w, "bin", "tofu"))
     if (nzchar(was)) writeLines(was, file.path(w, "stub", "id_job1"))
-    writeLines(c("#!/bin/sh", sprintf('[ "$2" = job1 ] || { echo 9 > "%s/stub/id_$2"; exit 0; }', w),
+    writeLines(c("#!/bin/sh", sprintf('touch "%s/stub/spun"', w), sprintf('[ "$2" = job1 ] || { echo 9 > "%s/stub/id_$2"; exit 0; }', w),
                  if (nzchar(now)) sprintf('echo "%s" > "%s/stub/id_job1"', now, w),
                  sprintf("exit %d", up_rc)), file.path(w, "cypher", "cypher_up.sh"))
     Sys.chmod(file.path(w, "cypher", "cypher_up.sh"), "755")
@@ -994,13 +1003,29 @@ test_that("a failed spin stops the run only where it made no machine", {
   # not made: nothing in the state
   r <- spin("", "", 1L)
   expect_match(r$out, "STOP")
-  expect_match(r$out, "exited 1 for job1 and made no machine")
+  expect_match(r$out, "exited 1 for job1, and no machine it made can be shown")
   expect_match(r$out, "burned: --workspace job1 --workspace job2")
   # not made, over a machine that was there: it is not this run's to destroy
   r <- spin("41", "", 1L)
   expect_match(r$out, "STOP")
   expect_match(r$out, "held=1")
   expect_match(r$out, "burned: --workspace job2 \n|burned: --workspace job2 $")
+  # a state that could not be read before says nothing of whose machine it is
+  for (l in list(c("* default", "  job1"), NULL)) {
+    r <- spin("", "42", 1L, unread = "before", listed = l)
+    expect_match(r$out, "STOP")
+    expect_match(r$out, "held=1")
+    expect_match(r$out, "burned: --workspace job2 \n|burned: --workspace job2 $")
+  }
+  # one that was not there yet held none
+  r <- spin("", "42", 1L, unread = "before", listed = c("* default", "  job10"))
+  expect_match(r$out, "PREP")
+  # unread afterwards: not shown to be made, and there was none before to protect
+  r <- spin("", "42", 1L, unread = "after")
+  expect_match(r$out, "STOP")
+  expect_match(r$out, "held=0")
+  r <- spin("41", "41", 1L, unread = "after")
+  expect_match(r$out, "held=1")
   # the driver spins through it, before it reads any address
   drv <- readLines(testthat::test_path("..", "..", "data-raw", "study_area_run.sh"))
   up <- grep("^  cyphers_up \\|\\| \\{", drv)

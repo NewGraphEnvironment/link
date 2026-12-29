@@ -924,7 +924,7 @@ of a: the record goes first. The rules that would fail a record are the operator
   `ogr2ogr /vsizip//vsicurl`; in 2026-05 that read died mid-file (`decompression
   failed z_err=-1`) and **ogr2ogr exited 0**. So each view's rows are held to the
   feature count in its own file's header, a short one is a `WARNING: ... is not
-  whole` in the log, and the next run loads it again. Where it stays short,
+  whole` in the log, and the next run with `--with-bcfp-views` loads it again. Where it stays short,
   download the zip with `curl`, `unzip` it and `ogr2ogr` from the local `.fgb`.
 - **Don't persist from a half-built working schema.** `lnk_persist_write`
   DELETE-WHERE-WSGs the persist tables before INSERT — running it against an
@@ -1099,7 +1099,9 @@ EXCEPT SELECT watershed_group_code FROM <persist>.log;
   nothing is recorded and `table_absent` where the record outlived its table
   (a `fresh` dropped by `state_clean.sh`). The next `snapshot_bcfp.sh` loads
   it again, without `--force`: it skips only where the newest ledger row is
-  current and every table it would load is recorded and there.
+  current and every table it would load is there (the primitives by their
+  `loader` record, the three PSCIS tables that have none by their rows, the
+  comparison views by the mark a whole load leaves).
   `log_input` never copies identity for a table the run cannot see.
   - **Restoring a schema alone (e.g. `schema_consolidate.R`'s
     `pg_dump --schema=fresh` backup) restores the table but not its record.**
@@ -3376,10 +3378,9 @@ message says which source judged each table.
 **Rollout.** Every host is unstamped until it snapshots with this code. The
 cyphers snapshot during prep. The dispatcher only does under
 `--refresh-primitives`, so the first dispatcher preflight after this lands
-fails until
-`bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force` has run. `--force`
-matters: the ledger skip guard (link#276) exits before anything is loaded or
-recorded.
+fails until `bash data-raw/snapshot_bcfp.sh --with-bcfp-views` has run. It
+loads without `--force` where a primitive has no `loader` record, whatever the
+ledger says.
 
 **An object primitive is judged by whether its source changed (link#273).** For
 a table whose load recorded an ETag (the observations and the modelled

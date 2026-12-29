@@ -487,21 +487,27 @@ hosts_preflight_droplets() {
   return $rc
 }
 
-# .cypher_id <ws>: the id of the machine in a workspace's state, or nothing.
+# .cypher_id <ws>: the id of the machine in a workspace's state, nothing where it
+# holds none, or `unread` where the state could not be read, which is not "none".
 .cypher_id() {
-  local id
-  id=$(cd "$CYPHER_TF" && TF_WORKSPACE="$1" tofu output -raw droplet_id 2>/dev/null) || id=""
+  local id rc=0 list
+  id=$(cd "$CYPHER_TF" && TF_WORKSPACE="$1" tofu output -raw droplet_id 2>/dev/null) || rc=$?
+  if [[ "$id" =~ ^[0-9]+$ ]]; then echo "$id"; return 0; fi
   # with no output, tofu prints a warning there and exits 0
-  [[ "$id" =~ ^[0-9]+$ ]] && echo "$id"
-  return 0
+  [ "$rc" != "0" ] || return 0
+  # a workspace that is not there yet holds none either
+  list=$(cd "$CYPHER_TF" && tofu workspace list 2>/dev/null) || list=""
+  if [ -n "$list" ] && ! printf '%s\n' "$list" | tr -d '* ' | grep -qxF -- "$1"; then return 0; fi
+  echo unread
 }
 
 # cyphers_up: spin every workspace in CY_WS_ARR side by side, and return 1 when
 # one was not made. cypher_up.sh's own failure does not say so: it also fails when
 # the first boot of a machine that is there reports an error, and such a machine
-# still gets its prep, whose checks judge the machine itself. What says so is that
-# it failed AND the workspace's state holds no id it did not hold before. An id it
-# held before is a machine this run did not make, so that workspace is held: the
+# still gets its prep, whose checks judge the machine itself. What says it was made
+# is an id in the workspace's state now, over a state that was read before and held
+# another or none. Where the state held one before, or could not be read then, what
+# is there may be a machine this run did not make, so the workspace is held: the
 # trap lists it and does not destroy it.
 cyphers_up() {
   local ws id rc=0 up
@@ -521,14 +527,14 @@ cyphers_up() {
     up=$(cat "$LOG_DIR/${TS}_up_$ws.rc" 2>/dev/null) || up="no status"
     [ "$up" != "0" ] || continue
     id=$(.cypher_id "$ws")
-    if [ -n "$id" ] && [ "$id" != "${was[$ws]}" ]; then
+    if [[ "$id" =~ ^[0-9]+$ ]] && [ "${was[$ws]}" != "unread" ] && [ "$id" != "${was[$ws]}" ]; then
       echo "  WARN: cypher_up.sh exited $up for $ws, but it made the machine; prep will judge it (see $LOG_DIR/${TS}_up_$ws.log)"
       continue
     fi
-    echo "  ✗ cypher_up.sh exited $up for $ws and made no machine (see $LOG_DIR/${TS}_up_$ws.log)"
-    if [ -n "$id" ]; then
+    echo "  ✗ cypher_up.sh exited $up for $ws, and no machine it made can be shown (see $LOG_DIR/${TS}_up_$ws.log)"
+    if [ -n "$id" ] && [ -n "${was[$ws]}" ]; then
       HOST_HOLD[$ws]=1
-      HOST_WHY[$ws]="its spin failed, and the machine in its state was there before this run"
+      HOST_WHY[$ws]="its spin failed, and a machine in its state may have been there before this run"
     fi
     rc=1
   done
