@@ -40,16 +40,25 @@
 # PUBLISH (LNK_PUBLISH=1): upload a built root. Nothing is rebuilt.
 #
 #   LNK_PUBLISH=1 Rscript data-raw/habitat_publish.R --root=<dir> \
-#     [--target=s3://fresh-bc/habitat/fwa/v1]
+#     --target=s3://<bucket>/<prefix> [--first]
+#
+# --target has no default (the live export is s3://fresh-bc/habitat/fwa/v1).
+# --first says that nothing need be published there yet: it allows a target
+# with no manifest and does not ask for one, so with a manifest there the
+# comparison in step 2 runs as always.
 #
 #   1. The local tree must still match its manifest (every part, file, tiles
 #      file and the roll-up table).
 #   2. Before anything is written: this root must not lose anything live
 #      (a config, a group:species pair, a group's newer build, a config's
-#      tiles or the roll-up table; LNK_PUBLISH_REPLACE=1 to remove or roll back on purpose), and each
+#      tiles or the roll-up table; LNK_PUBLISH_REPLACE=1 to remove or roll back on purpose,
+#      which prints each loss and records it in the manifest, publish_replaced; the
+#      same root published again keeps that record), and each
 #      provenance/ and config/ key must be absent or carry the same md5 (its
 #      single-PUT ETag under the bucket's SSE-S3). The current ETags come from
 #      one listing of the prefix (list-objects-v2), not a call per key.
+#      Then the live manifest's ETag is read again: if it is no longer the one
+#      compared with, PUBLISH stops with nothing written.
 #   3. Every put goes on one pool of LNK_PUBLISH_JOBS aws processes (default
 #      8; link#488, where one at a time took 53 min for a province): parts,
 #      per-group parts whose ETag is not already their md5 (barriers/,
@@ -64,7 +73,11 @@
 #   4. Each part's, tiles file's and the roll-up table's VersionId goes into the manifest: from its
 #      put, or for an unchanged one from one list-object-versions of its
 #      prefix.
-#   5. manifest.json goes up last, no-cache.
+#   5. manifest.json goes up last, no-cache, and only over the one compared
+#      with (--if-match its ETag, or --if-none-match where there was none). If
+#      another publish got there first, PUBLISH stops before step 6: this
+#      root's parts are already up, and the message says what repairs that. A
+#      publish whose own manifest is not up yet is not seen: run one at a time.
 #   6. Keys under segment/, barriers/, barrier_overrides/, tiles/ and rollup/
 #      that the manifest no longer names are deleted (on the pool). Nothing outside
 #      them is ever deleted.
@@ -140,7 +153,13 @@ verify_tree <- function(root, rollup = TRUE) {
 
 if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # ---- PUBLISH ---------------------------------------------------------------
-  target <- sub("/$", "", opt("target", "s3://fresh-bc/habitat/fwa/v1"))
+  target <- opt("target")
+  if (is.null(target)) {
+    stop("--target=s3://<bucket>/<prefix> is required: say where to publish",
+         call. = FALSE)
+  }
+  target <- sub("/$", "", target)
+  first <- "--first" %in% commandArgs(trailingOnly = TRUE)
   if (!grepl("^s3://[a-z0-9.-]+/.+", target)) {
     stop("--target must be s3://<bucket>/<prefix>", call. = FALSE)
   }
@@ -197,6 +216,19 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
          call. = FALSE)
   }
 
+  # The manifest goes up on a condition (below), so an aws that cannot send one
+  # is refused here. A skeleton is printed without a request being made, and an
+  # option aws does not know stops it.
+  r <- .lnk_publish_aws(list(label = "put-object --if-match", args = c(
+    "s3api", "put-object", "--bucket", bucket, "--key", "x", "--if-match", "x",
+    "--generate-cli-skeleton", "output")))
+  if (r$status != 0L) {
+    stop("this aws does not know put-object --if-match, which PUBLISH needs ",
+         "to replace only the manifest it compared with; install a newer aws ",
+         "command line: ", paste(r$out[nzchar(r$out)], collapse = " "),
+         call. = FALSE)
+  }
+
   # Every check before the first write, so a refusal leaves the bucket as it
   # was. (a) The root must not lose anything live (.lnk_manifest_regressions:
   # a config, a pair, a newer build or recompute, a newer export); the root is
@@ -204,11 +236,26 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   # these bytes. Current ETags come from one listing of the prefix, not one
   # head-object per key (link#488).
   live <- paste(prefix, "manifest.json", sep = "/")
-  if (!is.na(etag(live))) {
-    live_cfg <- attr(lnk_catalog(paste0(target, "/manifest.json")), "configs")
-    live_m <- jsonlite::fromJSON(.lnk_fetch_text(paste0(target,
-                                                         "/manifest.json")),
-                                 simplifyVector = FALSE)
+  # The ETag of the manifest judged here, NA where there is none: what is there
+  # at the first put and at the manifest's own put must still be this one.
+  judged <- etag(live)
+  replaced <- NULL
+  if (is.na(judged)) {
+    stamp("no manifest.json is published at ", target, ", so there is nothing ",
+          "to compare this root with",
+          if (first) ": the first publish there (--first)" else
+            " (--first says that is expected)")
+  } else {
+    live_f <- tempfile(fileext = ".json")
+    .lnk_fetch_file(paste0(target, "/manifest.json"), live_f)
+    # a single put's ETag under the bucket's SSE-S3 is its md5
+    if (grepl("^[0-9a-f]{32}$", judged) &&
+          !identical(unname(tools::md5sum(live_f)), judged)) {
+      stop("the published manifest.json changed while it was read. Nothing ",
+           "was written: run PUBLISH again", call. = FALSE)
+    }
+    live_cfg <- attr(lnk_catalog(live_f), "configs")
+    live_m <- jsonlite::fromJSON(live_f, simplifyVector = FALSE)
     live_names <- vapply(live_cfg, function(x) x$config, character(1))
     lost <- .lnk_manifest_regressions(live_m, m, live_names)
     # tiles lines carry their own remedies (#335)
@@ -230,8 +277,8 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
            paste(ru_lost[attr(ru_lost, "later")], collapse = "; "),
            call. = FALSE)
     }
-    if ((length(lost) + length(lost_tiles) + length(ru_lost)) > 0L &&
-        !identical(Sys.getenv("LNK_PUBLISH_REPLACE"), "1")) {
+    any_lost <- (length(lost) + length(lost_tiles) + length(ru_lost)) > 0L
+    if (any_lost && !identical(Sys.getenv("LNK_PUBLISH_REPLACE"), "1")) {
       stop("this root would replace what is published: ",
            if (length(lost)) paste0(paste(lost, collapse = "; "),
                                     ". Seed the root from the bucket (aws s3 ",
@@ -242,6 +289,20 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
            if (length(ru_lost)) paste(ru_lost, collapse = "; "),
            ". LNK_PUBLISH_REPLACE=1 publishes past all of these.",
            call. = FALSE)
+    }
+    if (any_lost) {
+      # what the refusal would have named, for the log and the manifest
+      replaced <- Filter(length, list(configs = as.character(lost),
+                                      tiles = as.character(lost_tiles),
+                                      rollup = as.character(ru_lost)))
+      stamp("PUBLISH past ", length(unlist(replaced)), " loss(es) ",
+            "(LNK_PUBLISH_REPLACE=1)")
+      for (x in unlist(replaced)) stamp("  replaces: ", x)
+      replaced <- lapply(replaced, I)
+    } else if (.lnk_manifest_same_build(live_m, m)) {
+      # this publish run again (its deletes failed, say): it loses nothing now,
+      # so what it replaced the first time is kept rather than forgotten
+      replaced <- live_m$publish_replaced
     }
   }
   etags <- .lnk_publish_list(bucket, paste0(prefix, "/"), "etag")
@@ -292,6 +353,14 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   if (length(m$rollup) > 0L) {
     step_done(paste("checks: the roll-up table is",
                     if (all(ru_same)) "unchanged" else "new or changed"))
+  }
+
+  # The checks above take minutes on a full tree, and a second publish can
+  # finish in them. From here on the bucket changes.
+  if (!identical(etag(live), judged)) {
+    stop("the manifest.json published at ", target, " changed since this root ",
+         "was compared with it. Nothing was written: run PUBLISH again, which ",
+         "compares with the new one", call. = FALSE)
   }
 
   # Every put on one pool (LNK_PUBLISH_JOBS at once), each with --content-md5
@@ -380,6 +449,7 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
     m$dependencies$version_id <- version(m$dependencies$key)
   }
   m$publish_allowed <- allowed
+  m$publish_replaced <- replaced
   f_man <- file.path(root, "manifest.json")
   tmp_man <- tempfile(tmpdir = root, fileext = ".json")
   jsonlite::write_json(m, tmp_man, auto_unbox = TRUE, pretty = TRUE,
@@ -391,10 +461,45 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
   step_done(sprintf("versions recorded for %d parts, %d per-group parts and %d tiles%s%s",
                     length(m$parts), length(m$group_parts), length(m$tiles),
                     td_clause(length(m$tiles_diff)), ru_clause("")))
-  .lnk_publish_run(list(.lnk_publish_put_call(
-    bucket, paste(prefix, "manifest.json", sep = "/"), f_man,
-    "application/json", unname(tools::md5sum(f_man)),
-    c("--cache-control", "no-cache"))))
+  # Only over the manifest judged above. This root's parts are up, so a refusal
+  # here prevents the deletes and does not undo the parts.
+  md5_man <- unname(tools::md5sum(f_man))
+  r <- .lnk_publish_aws(.lnk_publish_put_call(
+    bucket, live, f_man, "application/json", md5_man,
+    c("--cache-control", "no-cache",
+      if (is.na(judged)) c("--if-none-match", "*") else c("--if-match", judged))))
+  if (r$status != 0L) {
+    # aws sends a put again when its reply is lost, and the second is then
+    # refused by the first: these bytes being there is this put having landed.
+    # A failed read-back is no answer, and is said as one.
+    why <- paste(utils::tail(r$out[nzchar(r$out)], 3L), collapse = " ")
+    now <- tryCatch(etag(live), error = function(e) e)
+    if (inherits(now, "error")) {
+      stop("whether manifest.json was put is not known: ", why, "; and ",
+           conditionMessage(now), ". Nothing was deleted, and this root's ",
+           "parts are already at ", target, ". Run this PUBLISH again with ",
+           "this root as it is: it reads what is there first", call. = FALSE)
+    }
+    # What is there now says what happened, whatever the error was called.
+    if (!identical(now, md5_man)) {
+      up <- paste0(" (", why, "). Nothing was deleted, but this root's parts ",
+                   "are already at ", target)
+      if (identical(now, judged)) {
+        stop("manifest.json was not put", up, ": run this PUBLISH again",
+             call. = FALSE)
+      }
+      if (is.na(now)) {
+        stop("the published manifest.json was removed while the parts went ",
+             "up, so this one was not put", up, ", with no manifest: run this ",
+             "PUBLISH again", call. = FALSE)
+      }
+      stop("the published manifest.json changed while the parts went up, so ",
+           "this one was not written over it", up, ", under a manifest that ",
+           "does not list them. To repair it: PUBLISH the other tree again, ",
+           "or restore the parts' older versions; then compare this root with ",
+           "what is there by running its PUBLISH again", call. = FALSE)
+    }
+  }
   step_done("put manifest.json")
 
   named <- paste(prefix, vapply(c(m$parts, m$group_parts, m$tiles,
@@ -499,11 +604,15 @@ if (rollup_only) {
                              vapply(pairs, `[`, character(1), 1L))
 }
 
-conn <- lnk_db_conn(
+db <- list(
   dbname = Sys.getenv("LNK_EXPORT_DB", "fwapg"),
   host = Sys.getenv("LNK_EXPORT_HOST", "localhost"),
   port = as.integer(Sys.getenv("LNK_EXPORT_PORT", "5432")),
-  user = Sys.getenv("LNK_EXPORT_USER", "postgres"),
+  user = Sys.getenv("LNK_EXPORT_USER", "postgres"))
+stamp("BUILD reads database ", db$dbname, " at ", db$host, ":", db$port, " as ",
+      db$user)
+conn <- lnk_db_conn(
+  dbname = db$dbname, host = db$host, port = db$port, user = db$user,
   password = Sys.getenv("LNK_EXPORT_PASSWORD", "postgres"))
 
 t0 <- Sys.time()
