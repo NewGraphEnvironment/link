@@ -1,5 +1,15 @@
 # Changelog
 
+## link (development version)
+
+- Manifest keys are validated before download, and paths with spaces
+  work in the host stamp.
+  - A key must be a relative path with no `..`, no backslash and no
+    empty part, for every reader of a published export and for
+    `data-raw/habitat_publish.R`.
+  - The scripts that model, recompute or seed groups by hand hold a
+    schema name to lower-case letters, digits and underscores.
+
 ## link 0.121.0
 
 - **The habitat review set and its map tiles cover the Elk River, with

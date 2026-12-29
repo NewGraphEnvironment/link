@@ -32,9 +32,16 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.121.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>Manifest keys are validated before download, and paths with spaces work in the host stamp.
+<ul><li>A key must be a relative path with no <code>..</code>, no backslash and no empty part, for every reader of a published export and for <code>data-raw/habitat_publish.R</code>.</li>
+<li>The scripts that model, recompute or seed groups by hand hold a schema name to lower-case letters, digits and underscores.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.121.0" id="link-01210">link 0.121.0<a class="anchor" aria-label="anchor" href="#link-01210"></a></h2>
 <ul><li>
