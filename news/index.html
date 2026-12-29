@@ -32,9 +32,22 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.123.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong><code>snapshot_bcfp.sh</code> reloads after an interrupted load instead of skipping.</strong> It skips only where the ledger names the upstream build and every table it would load is there, with a record of its load where one is kept.
+<ul><li>Where the database is down, or no settings name one, it writes a warning, loads nothing and exits 111. A load whose ledger row could not be written exits 110, and <code>cypher_prep.sh</code>, the driver’s <code>--refresh-primitives</code> and <code>state_clean.sh</code> go on past that status alone.</li>
+<li>
+<code>--with-bcfp-views</code> holds each comparison view to the row count in its own file, warns where one is short, and marks one that is whole. A host whose views were loaded by an earlier version loads them once more.</li>
+<li>
+<code>scripts/update_hosts.sh</code> judges a tarball install by the marker the host prints at its end, as it does the other route.</li>
+<li>
+<code>data-raw/study_area_run.sh</code> stops before the prep where <code>cypher_up.sh</code> failed and made no machine. One whose first boot reported an error still gets its prep.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.123.0" id="link-01230">link 0.123.0<a class="anchor" aria-label="anchor" href="#link-01230"></a></h2>
 <ul><li>
