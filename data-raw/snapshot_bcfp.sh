@@ -168,7 +168,7 @@ if [ -z "${DATABASE_URL:-}" ]; then
 fi
 # The address is not printed: one of another form may hold a password.
 snap_address "$DATABASE_URL" || {
-  echo "FATAL: the database's address is not postgresql://user:password@host[:port]/db (percent-encode a / @ or space in the password, and give it there, not as an option)" >&2
+  echo "FATAL: the database's address is not postgresql://user:password@host[:port]/db (percent-encode a % / @ or space in the password, and give it there, not as an option; a user or database name with / @ # ? or a space cannot be used)" >&2
   exit 1
 }
 DATABASE_URL="$SNAP_ADDRESS"

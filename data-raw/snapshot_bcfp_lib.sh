@@ -25,7 +25,10 @@ SNAPSHOT_BCFP_WFS="${SNAPSHOT_BCFP_WFS:-https://openmaps.gov.bc.ca/geo/pub/wfs}"
 # empty when it holds none. A command line is there for every user of the machine
 # to read, and tools print the address they were given, so the address must be one
 # that can be shown. The password runs to the first @, as psql reads it, and may
-# hold anything but a / or a space unencoded. Returns 1 for any other form, and for
+# hold anything but a / or a space unencoded (a % is read as the start of a code). A
+# user or database name holds none of / @ # ? or a space: bcdata cannot be given
+# one that does. An @ among the options goes on encoded, since with the password
+# gone bcdata would take what follows it for the host. Returns 1 for any other form, and for
 # one with a password among its options: what is left might still hold it.
 snap_address() {
   local re='^(postgres(ql)?://[^:@/?#[:space:]]+)(:([^@/[:space:]]*))?(@[^:@/?#[:space:]]+(:[0-9]+)?/[^@/?#[:space:]]+)([?][^[:space:]]*)?$'
@@ -35,7 +38,7 @@ snap_address() {
   p="${BASH_REMATCH[4]}"
   snap_decode "${BASH_REMATCH[7]}" opts
   case "$opts" in *[?\&]password=*|*[?\&]sslpassword=*) return 1 ;; esac
-  SNAP_ADDRESS="${BASH_REMATCH[1]}${BASH_REMATCH[5]}${BASH_REMATCH[7]}"
+  SNAP_ADDRESS="${BASH_REMATCH[1]}${BASH_REMATCH[5]}${BASH_REMATCH[7]//@/%40}"
   snap_decode "$p" SNAP_PASSWORD
 }
 
