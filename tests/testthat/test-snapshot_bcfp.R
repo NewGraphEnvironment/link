@@ -182,7 +182,15 @@ test_that("a stamp that fails has a status of its own, and a load that fails ano
 })
 
 test_that("a database that is down is a warning, and nothing is loaded", {
+  # as psql prints it for a name with two addresses
+  two <- function(first, second) paste0(
+    "psql: error: connection to server at \"localhost\" (::1), port 1 failed: ", first,
+    "\n\tIs the server running on that host and accepting TCP/IP connections?\n",
+    "connection to server at \"localhost\" (127.0.0.1), port 1 failed: ", second)
   down <- c("connection to server failed: Connection refused",
+            two("Connection refused", "Connection refused"),
+            two("Connection refused", "FATAL:  the database system is starting up"),
+            two("Connection refused", "server closed the connection unexpectedly\n\tThis probably means the server terminated"),
             "connection to server failed: FATAL:  the database system is starting up",
             "could not connect: No such file or directory",
             "timeout expired")
@@ -198,8 +206,11 @@ test_that("a database that is down is a warning, and nothing is loaded", {
   # what cannot be read as either
   for (x in c('connection failed: FATAL:  password authentication failed for user "u"',
               "connection failed: fe_sendauth: no password supplied",
-              "::1 failed: Connection refused; 127.0.0.1 failed: fe_sendauth: no password supplied",
-              "::1 failed: Connection refused; 127.0.0.1 failed: FATAL:  no such database",
+              two("Connection refused", "fe_sendauth: no password supplied"),
+              two("Connection refused", "FATAL:  no such database"),
+              two("Connection refused", "server does not support SSL, but SSL was required"),
+              two("Connection refused", "received invalid response to SSL negotiation: H"),
+              two("FATAL:  no such database", "Connection refused"), "",
               'invalid integer value "x" for connection option "port"',
               'could not translate host name "h" to address')) {
     r <- snap_run(db = x)

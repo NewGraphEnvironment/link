@@ -179,19 +179,10 @@ echo "snapshot_bcfp: the database is $DATABASE_URL"
 PSQL="psql $DATABASE_URL -v ON_ERROR_STOP=1"
 
 # Is the database there? Down is a state a Mac is left in on purpose, so it is
-# said as a warning. Only what a stopped or starting server looks like from here is
-# read as down; a server that answers and refuses, and anything else, is a fault.
+# said as a warning; a server that answers and refuses, and anything else, is a
+# fault (snap_down).
 if ! DB_SAYS=$(LC_ALL=C PGCONNECT_TIMEOUT="${PGCONNECT_TIMEOUT:-10}" $PSQL -At -c "SELECT 1" 2>&1 >/dev/null); then
-  DOWN=0
-  case "$DB_SAYS" in
-    *"starting up"*|*"shutting down"*|*"recovery mode"*|*"not yet accepting connections"*) DOWN=1 ;;
-    # an answer from either of localhost's two addresses, whatever the other said
-    *FATAL:*|*"no password supplied"*) ;;
-    *"Connection refused"*|*"timeout expired"*|*"timed out"*|*"No route to host"*|*"Host is down"*|\
-    *"Network is unreachable"*|*"No such file or directory"*|*"Connection reset"*|\
-    *"server closed the connection"*) DOWN=1 ;;
-  esac
-  if [ "$DOWN" = "1" ]; then
+  if snap_down "$DB_SAYS"; then
     echo "WARNING: nothing loaded: the database could not be reached: $DB_SAYS" >&2
     exit "$NOT_LOADED"
   fi

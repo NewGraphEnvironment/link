@@ -56,6 +56,22 @@ artifact_record() {
     Rscript data-raw/artifact_record.R "$@"
 }
 
+# snap_down <psql's words>: 0 when a failed connection says the server is stopped
+# or starting. psql tries each address a name has, `localhost` two of them, and
+# gives each a line of its own, with any hint indented below it. A server that
+# listens on one address refuses the other's connection whatever it answers on its
+# own, so every line must say so.
+snap_down() {
+  local down='starting up|shutting down|recovery mode|not yet accepting connections'
+  down="$down|Connection refused|timeout expired|timed out|No route to host|Host is down"
+  down="$down|Network is unreachable|No such file or directory|Connection reset"
+  down="$down|server closed the connection"
+  printf '%s\n' "$1" | LC_ALL=C awk -v down="$down" '
+    /^[[:space:]]/ || /^$/ { next }
+    { n++; if ($0 !~ down) other = 1 }
+    END { exit !(n && !other) }'
+}
+
 # Rows in a table, or -1 when it does not exist. Asked in two queries, because a
 # count over a table a crashed load never created would fail the whole statement.
 snap_rows() {   # $1 = schema.table

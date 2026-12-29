@@ -2120,9 +2120,9 @@ if [ "$N_CY" -gt 0 ]; then
   echo "=== spin cyphers: ${CY_WS_ARR[*]} ==="
   # Up BEFORE the spin, not after every droplet_ip resolved: a FATAL on one
   # workspace below used to exit with CYPHERS_UP=0, so the trap burned nothing
-  # and the droplets that DID spin were left billing (link#347). Nothing is
-  # held yet, so the trap burns every workspace; cypher_down on one that never
-  # spun is a no-op.
+  # and the droplets that DID spin were left billing (link#347). The
+  # trap burns every workspace but one cyphers_up holds, a machine that may have
+  # been there before this run; cypher_down on one that never spun is a no-op.
   CYPHERS_UP=1
   # Each host's prep phase runs from the spin to its own prep's end (link#375).
   for WS in "${CY_WS_ARR[@]}"; do phase_begin prep "$WS"; done
