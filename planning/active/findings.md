@@ -1,0 +1,70 @@
+# Findings — Add the Elk River to the habitat review groups, so westslope cutthroat's tuned rule can be seen beside default (#700)
+
+## Measured while planning, 2026-12-28
+
+- **The issue changed during planning** (23:55 UTC): from adding an area to also drawing the tuned WCT rule. The plan is drafted from the new body.
+- **What `default` holds in ELKR** (a province-wide build of 2026-11-03, older than the published one): 38,525 segments, 12,487 km. Bull trout draws 2,126 km. WCT rears on 2,042 km and rears or spawns on 2,050, with 3,760 km accessible. Every segment has grayling access 0, so grayling draws nothing.
+- **The published `default` export holds 38,402 segments in ELKR** (12,487 km; WCT rearing 2,049 km and spawning 1,596, connection lines included), run `20261225_090537-5117538f`. The review set needs both sides cut alike, so this is the count to expect.
+- **What the tuned WCT rule reaches,** on the 2026-11-03 build, each segment's own slope and the discharge table: 2,043 accessible segments (570 km) pass it that `default_tuned`'s limits refuse, before connectivity. At slopes of 20 to 25 %, 828 km are blocked and 11 km open, since WCT's access limit is 20 %. 85.2 km of accessible river is above 40 m³/s and 10.8 km above 59.15, WCT's spawning maximum; `default`, by width, draws spawning on all of the 10.8.
+- **Atlas lines with no local watershed code,** which link models none of: MORR 352.3, BULK 280.1, PINE 386.5, SETN 88.0 km, which is the contracts' 1,107 of 65,617. ELKR adds 169.3 of 12,656.2: 1,276 of 78,273.
+- **Discharge covers ELKR:** 10 modelled lines (0.8 km) have none.
+- **What ELKR's walk reads,** by the line rule: BULL CANO CLRH COLR KHOR KOTL KOTR LARL REVL SMAR UARL. Those read DUNC, KETL and SLOC besides, and the rule closes there. None of the four review groups reads any of the 15. In `fresh_default_tuned`, CANO CLRH COLR KHOR LARL REVL UARL are held at the config hash from before #690 (`eb25da85…`; now `d330ef6d…`), and `barriers_seed.R` refuses another hash. The 15 took 56 min in the last provincial `default` build.
+- **The held groups outside the 15 that read them** are FRCN, OKAN and SIML: named by the driver, at the old hash, so not recomputed.
+- **The parent judge needs no new full build for the review bundle:** it compares tokens, species, fresh commit and the parent table's run ids, never a config hash or a config's name (`.lnk_gradient_parent_judge()`). `barriers_seed.R` leaves the habitat thresholds out when it compares two bundles.
+- **Nothing on the modelling path changed** between `5c875557`, where the four groups were last built, and `282578b9`.
+- **Inputs match:** this database's observations (`1797917929634`), modelled crossings (`1797972699907`), dams (`9c1a9af3…`) and PSCIS (`6e8ddfbf…`) are those of the live `default` entry (run `20261225_090537-5117538f`). The reference database and its files are rebuilt on Tuesdays, so the input check may call them old from 2026-12-29 on.
+- **ELKR's `default` part was built on another machine type.** Snapped barrier positions can differ by up to 4e-9 m between machine types, and cuts are rounded to the metre; the `cuts` step checks it early.
+- **The grading script** (the knowledge repository, `f6167078`):
+  - takes one run of exactly the groups asked for;
+  - stops on a key that is not fitted and does not draw `default` ("neither tuned nor link's default"), so WCT rearing under the review bundle is refused today;
+  - `STAGE=published` stops with "no stretch in common" where nothing is accessible in both sets. The published grayling grades hold 31,315 ELKR segments, none accessible;
+  - WCT rearing's grade record is withheld, so its key reads `withheld` and its rows carry no grade.
+- **Bull trout spawning and grayling rearing are not drawn as published either.** Bull trout's 25 % slope is held at 5.49 % (owner, #480, 2026-12-04, until it is refitted), and both are sized by flow where the published rules use width. The key table says so in words. Only the slope is one cell; the first is the open decision.
+- **The knowledge repository's large-river count** (its pull request 552) was open, with conflicts, on 2026-12-28. Its page says young chinook and coho were caught above the old limits, steelhead on none of 177 visits, and that two reports describe young steelhead in the Bulkley and Morice main stems.
+
+## Issue context
+
+**If we do it:** the habitat review map shows westslope cutthroat's tuned rearing rule beside link's `default`, as it does for the other tuned species. **If we never do:** the one tuned rule with nowhere to look at it stays that way, since none of the four review groups (Morice, Bulkley, Pine, Seton) holds the species and link's tuned bundle does not draw the rule.
+
+## Problem
+
+The review set and its tiles cover MORR, BULK, PINE and SETN. link models westslope cutthroat in none of them, so `keys.json` gives `WCT_rear_v1` and `WCT_spawn_v1` no groups and the map draws nothing. Every other species in the set has at least one group.
+
+An area alone would not show the comparison. `default_tuned` keeps `default`'s westslope cutthroat rearing values, because the tuned rule rests on six watershed groups, so both sides of the map would draw one rule:
+
+| | size | gradient | upper flow |
+|---|---|---|---|
+| tuned (knowledge's `thresholds.csv`, `underpowered`) | MAD at least 0.03 m³/s | at most 25 % | none |
+| `default`, by channel width | at least 1.5 m | at most 8.49 % | none |
+| `default_tuned` today | MAD at least 0.03 m³/s | at most 8.49 % | 40 m³/s |
+
+## Proposed solution
+
+Add the Elk River group, ELKR, as the fifth review group, and draw the tuned westslope cutthroat rearing rule there as the tuned side of the comparison.
+
+**Decided (2026-12-28):** the map is for seeing tuned against `default`, for each species with a tuned rule, in groups that hold it. So the tuned rule is drawn for review with its status beside it (too few groups to trust), whatever `default_tuned` adopts. Drawing it for review does not adopt it: how the review build carries the rule without changing what `default_tuned` promises its other readers is the plan's to settle.
+
+- `default` draws 2,050 km of westslope cutthroat habitat there (rearing or spawning, counted 2026-12-28 on a province-wide build of `default`), beside 2,126 km for bull trout.
+- It is one of the six groups the knowledge repository's westslope cutthroat rearing test could score, so it has electrofishing visits with and without the species.
+
+Steps, as for the four groups in #540 and #690:
+
+1. Build ELKR, with the tuned westslope cutthroat rearing rule, under `default_tuned` and `default_tuned_parent`, with the groups below it the build needs. The four groups took about 5.5 hours with the groups below them.
+2. Add it to the habitat export, with no change to the four groups already there.
+3. The knowledge repository grades it with the published curves and adds it to its key table (bull trout there will be graded).
+4. Make the review set and the tiles again with five groups.
+
+Watch for:
+
+- **What the map can say about westslope cutthroat.** The rule rests on six groups, so its grade is withheld and the page says so beside the lines.
+- **The 40 m³/s upper flow limit** `default_tuned` still holds on westslope cutthroat rearing comes from no fish record, like the three #690 cleared, and it is not in the tuned rule. Left on, it would cut the largest rivers off the tuned side.
+- The Elk drains to the Kootenay and crosses into the United States, so the groups below it are the Columbia's, none of which the four-group build ran.
+- ELKR is listed as holding grayling, and `default` draws no grayling there. Say it as "none drawn", not as a gap in the build.
+- The set's text names four groups in several places (`review_segment_v1.yaml`, `review_tiles_v1.yaml`, the check page).
+
+## Not here
+
+Species with no tuned rule (chum, pink, kokanee, rainbow trout and the rest): there is nothing to compare, decided 2026-12-28.
+
+Relates to #332, #694, #690 and NewGraphEnvironment/knowledge#301
+
