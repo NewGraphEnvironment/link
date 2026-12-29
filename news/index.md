@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.121.1
 
 - Manifest keys are validated before download, and paths with spaces
   work in the host stamp.
