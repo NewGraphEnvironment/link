@@ -42,6 +42,8 @@
 
 - Review round 6 (enumeration, 66 members): the gain check covers every source of rearing; two findings, both fixed: `--alter=gain` and `--alter=edge` picked one segment, and three sentences were stale. Next: round 7 over that fix, then the verdict
 
+- Review round 7 (enumeration, 38 members): one stale sentence in the plan and in the issue's body, both corrected; no code finding. The review ends there. The grades' pull request is NewGraphEnvironment/knowledge#556. Next: `/planning-archive`, then this pull request
+
 ### Resume
 
 ```
