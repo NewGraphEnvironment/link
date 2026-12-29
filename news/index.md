@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.124.0
 
 - **`snapshot_bcfp.sh` reloads after an interrupted load instead of
   skipping.** It skips only where the ledger names the upstream build
