@@ -9,7 +9,7 @@ lnk_review_build(
   catalog,
   grades,
   dir,
-  config = "default_tuned_parent",
+  config = "default_tuned_review",
   config_default = "default",
   cache_dir = tools::R_user_dir("link", "cache")
 )
@@ -27,7 +27,9 @@ stream network. It writes one temporary table and drops it.}
 replaced; its receipt goes first, so a build that fails part way leaves
 none.}
 
-\item{config}{The config the grades were made from.}
+\item{config}{The config the grades were made from. \code{default_tuned_review} is
+the review map's own: \code{default_tuned_parent} with the tuned rule for
+westslope cutthroat rearing drawn, which no other bundle adopts.}
 
 \item{config_default}{The config to show beside it.}
 

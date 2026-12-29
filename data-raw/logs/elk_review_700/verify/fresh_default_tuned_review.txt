@@ -1,0 +1,51 @@
+
+=== run under verification ===
+20261229_065028-3e7a75b1|700|5|5|1|v0.7.15-60-gff36d9f|env|2026-12-29 06:55:07.684838+00|2026-12-29 07:33:23.762964+00
+expected_n = 5
+
+=== 1. Provenance per host ===
+m4|5|5|5|5|5|5|5|0|0|2026-12-29 07:01:20.28536+00|2026-12-29 07:33:23.762964+00
+
+=== 1b. Provenance verdict (per host) ===
+m4|OK
+
+=== 1c. Started but never finished (must be empty, or every row superseded) ===
+
+=== 2. The distinct SHAs -- all hosts must agree ===
+ca2a9ba1bb4236270efd08d84d52961eba2bafd5|3ad8dea66737e5de329fa9515d487875cd78a446|9d1ed83bb53a75f66214087568bcbec99b8bf8ce|v0.7.15-60-gff36d9f|2026-12-23T03:42:22+00:00
+
+=== 2b. Inputs every host must agree on (must be one row) ===
+1|OK
+
+=== 2c. Loaded inputs every host must agree on (link#451) ===
+bcfishobs.observations|1|0|0|5|OK
+cabd.dams|0|5|1|0|OK
+fresh.modelled_stream_crossings|1|0|0|5|OK
+whse_fish.pscis_assessment_svw|0|5|1|0|OK
+
+=== 3. Coverage: every WSG of this run has streams rows ===
+BULK|42534
+ELKR|38402
+MORR|28868
+PINE|46777
+SETN|81010
+
+=== 4. Modelled vs recomputed -- the difference, per WSG ===
+BULK|t|t|2026-12-29 07:09:23.93154+00|2026-12-29 07:10:19.928632+00|ok
+ELKR|t|t|2026-12-29 07:33:23.762964+00|2026-12-29 07:34:04.178825+00|ok
+MORR|t|t|2026-12-29 07:01:20.28536+00|2026-12-29 07:10:07.949695+00|ok
+PINE|t|t|2026-12-29 07:15:16.175251+00|2026-12-29 07:15:50.716693+00|ok
+SETN|t|t|2026-12-29 07:27:36.485732+00|2026-12-29 07:30:09.721578+00|ok
+
+=== 5. Whole-schema picture: the mixture this run leaves behind ===
+5
+5
+1
+
+=== 6. ASSERTIONS (raise, so this script can actually fail) ===
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  one holder per position (link#386): judged 5 group(s) built at 0.93.0 or later
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  PSCIS placement (link#529): judged 5 group(s) built at 0.96.0 or later
+psql:data-raw/study_area_verify.sql:1045: NOTICE:  PASS: run 20261229_065028-3e7a75b1 -- 5 WSG(s), all modelled, recomputed, settled, segmented and provenanced
+DO
+
+=== verify: OK ===

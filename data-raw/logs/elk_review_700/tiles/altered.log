@@ -1,0 +1,8 @@
+  watershed_group_code species_code stage
+1                 MORR           CO  rear
+2                 PINE           GR spawn
+3                 SETN           CH  rear
+FAIL habitat_default is the set's in each group, absent where it is blank: 1941640 values over 14 keys and 5 groups; 1 in GR spawn PINE
+FAIL grade is the set's in each group, absent where it is blank: 260378 values over 14 keys and 5 groups, at most 0.00021 apart; 1 in CH rear SETN
+FAIL no_grade is the set's in each group, absent where it is blank: 795621 values over 14 keys and 5 groups; 1 in CO rear MORR
+15 of 18 checks pass

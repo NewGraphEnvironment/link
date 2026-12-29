@@ -1,0 +1,19 @@
+PASS the tiles hold these columns and no others: 65 columns, 0 not expected, 0 missing
+PASS a segment's pieces in different tiles hold the same values: 323075 pieces of 237591 segments
+PASS every segment of the set is in the tiles, and no other is: 237591 in the set, 237591 in the tiles, 0 lost, 0 made
+PASS upstream_route_measure is the set's, exactly: 0 differ
+PASS watershed_group_code is the set's, exactly: 0 differ
+PASS stream_order is the set's, exactly: 0 differ
+PASS edge_type is the set's, exactly: 0 differ
+PASS habitat_tuned is the set's in each group, absent where it is blank: 1941640 values over 14 keys and 5 groups
+PASS habitat_default is the set's in each group, absent where it is blank: 1941640 values over 14 keys and 5 groups
+PASS stream_branch is the set's in each group, absent where it is blank: 1055999 values over 14 keys and 5 groups
+PASS grade is the set's in each group, absent where it is blank: 260378 values over 14 keys and 5 groups, at most 5e-05 apart
+PASS grade_class is the set's in each group, absent where it is blank: 260378 values over 14 keys and 5 groups
+PASS no_grade is the set's in each group, absent where it is blank: 795621 values over 14 keys and 5 groups
+PASS access is the set's in each group, absent where it is blank: 1941640 values over 14 keys and 5 groups
+PASS a sample's points in the tiles are on the set's lines, within a tile unit each way: 1250 segments, at most 0.63 Web Mercator m off; a unit is 0.60
+PASS and the set's lines are drawn whole, within a unit more: at most 0.96 Web Mercator m from a vertex to the tiles
+PASS keys.json is the key table, every key and value: 14 keys, 0 columns differ
+PASS each key with groups has its columns under its prefix: 14 keys
+18 of 18 checks pass

@@ -50,14 +50,14 @@ fill_table <- function(extra = NULL) {
   )
 }
 
-run_fill <- function(tbl, md5 = "none", base = fill_base()) {
+run_fill <- function(tbl, md5 = "none", base = fill_base(), more = character()) {
   tf <- tempfile(fileext = ".csv")
   utils::write.csv(tbl, tf, row.names = FALSE)
   out <- tempfile(fileext = ".csv")
   res <- suppressWarnings(system2(
     file.path(R.home("bin"), "Rscript"),
     c(shQuote(fill_script()), paste0("--table=", tf), paste0("--base=", base),
-      paste0("--out=", out), paste0("--md5=", md5)),
+      paste0("--out=", out), paste0("--md5=", md5), more),
     stdout = TRUE, stderr = TRUE))
   list(status = attr(res, "status") %||% 0L, text = paste(res, collapse = "\n"),
        out = if (file.exists(out)) utils::read.csv(out, stringsAsFactors = FALSE) else NULL,
@@ -210,4 +210,66 @@ test_that("only the filled and opened cells differ from default's file", {
     "CH:rear_mad_min", "CH:rear_gradient_max", "CH:rear_river_measure",
     "CH:rear_river_channel_width_min",
     "CH:rear_mad_max", "CO:rear_mad_max", "ST:rear_mad_max"))
+})
+
+test_that("--underpowered fills that key alone and opens its discharge maximum (#700)", {
+  plain <- run_fill(fill_table())
+  r <- run_fill(fill_table(), more = "--underpowered=WCT_rear")
+  expect_identical(r$status, 0L, info = r$text)
+  expect_equal(cell(r$out, "WCT", "rear_gradient_max"), 0.25)
+  expect_equal(cell(r$out, "WCT", "rear_mad_min"), 0.03)
+  expect_equal(cell(r$out, "WCT", "rear_mad_max"), 9999)
+  expect_match(r$text, "WCT:rear_mad_max opened", fixed = TRUE)
+  # nothing else moves: WCT's spawning maximum and every other species
+  want <- plain$out
+  i <- want$species_code == "WCT"
+  want$rear_gradient_max[i] <- 0.25
+  want$rear_mad_max[i] <- 9999
+  expect_equal(r$out, want)
+})
+
+test_that("--underpowered refuses a name that is not an underpowered key", {
+  tbl <- fill_table(fill_row("RB", "spawn", "underpowered", "size", "spawn_mad_min", value = "0.1"))
+  for (k in c("CH_rear", "CO_spawn", "RB_rear", "WCT_spawn", "XX_rear", "WCT", "wct_rear",
+              "WCT_rear,RB_spawn")) {
+    r <- run_fill(tbl, more = paste0("--underpowered=", k))
+    expect_false(identical(r$status, 0L), info = k)
+    expect_match(r$text, "--underpowered names", fixed = TRUE, info = k)
+    expect_null(r$out)
+  }
+  # given with no value, it would otherwise read as not given
+  r <- run_fill(tbl, more = "--underpowered=")
+  expect_false(identical(r$status, 0L))
+  expect_match(r$text, "--underpowered names", fixed = TRUE)
+})
+
+test_that("--underpowered refuses the file default_tuned reads", {
+  out <- file.path(dirname(dirname(fill_base())), "default_tuned",
+                   "parameters_habitat_thresholds.csv")
+  before <- tools::md5sum(out)
+  withr::defer(if (!identical(tools::md5sum(out), before)) stop("default_tuned's file was written"))
+  r <- run_fill(fill_table(), more = c("--underpowered=WCT_rear", paste0("--out=", out)))
+  expect_false(identical(r$status, 0L))
+  expect_match(r$text, "default_tuned adopts no underpowered rule", fixed = TRUE)
+  expect_identical(tools::md5sum(out), before)
+})
+
+test_that("the committed bundles' files are what the script writes from the published table", {
+  # The pinned table is read over the network, so this is for a person's machine.
+  testthat::skip_on_ci()
+  testthat::skip_if_offline()
+  root <- dirname(dirname(fill_base()))
+  for (x in list(list(b = "default_tuned", more = character()),
+                 list(b = "default_tuned_review", more = "--underpowered=WCT_rear"))) {
+    out <- tempfile(fileext = ".csv")
+    res <- suppressWarnings(system2(
+      file.path(R.home("bin"), "Rscript"),
+      c(shQuote(fill_script()), paste0("--base=", fill_base()), paste0("--out=", out), x$more),
+      stdout = TRUE, stderr = TRUE))
+    if (any(grepl("could not download", res, fixed = TRUE))) testthat::skip("published table not reachable")
+    expect_null(attr(res, "status"), info = paste(res, collapse = "\n"))
+    expect_identical(unname(tools::md5sum(out)),
+                     unname(tools::md5sum(file.path(root, x$b, "parameters_habitat_thresholds.csv"))),
+                     info = x$b)
+  }
 })

@@ -365,6 +365,12 @@ test_that("default_tuned_parent differs from default_tuned only in its grad toke
   expect_identical(mm[c("acc", "flow")], tuned[c("acc", "flow")])
 })
 
+test_that("default_tuned_review shares default_tuned_parent's tokens (#700)", {
+  # A habitat threshold reaches no token: the config hash tells the two apart.
+  expect_identical(lnk_vocabulary_resolve(lnk_config("default_tuned_review")),
+                   lnk_vocabulary_resolve(lnk_config("default_tuned_parent")))
+})
+
 test_that("grad-parent-2 is live and only the parent bundles resolve to it (#444, #463, #386, #540)", {
   v <- lnk_vocabulary_read()
   row <- v[v$token == "grad-parent-2", ]
@@ -378,7 +384,8 @@ test_that("grad-parent-2 is live and only the parent bundles resolve to it (#444
     tok <- tryCatch(lnk_vocabulary_resolve(lnk_config(cf)), error = function(e) NULL)
     if (is.null(tok)) next
     resolved <- resolved + 1L
-    parents <- c("default_parent", "default_tuned_parent")
+    parents <- c("default_parent", "default_tuned_parent",
+                 "default_tuned_review")
     want <- if (cf %in% parents) "grad-parent-2" else "grad-seg"
     expect_identical(tok[["grad"]], want, info = cf)
   }

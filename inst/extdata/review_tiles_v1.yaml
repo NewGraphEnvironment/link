@@ -99,12 +99,26 @@ limits:
     Bull trout spawning's grades run higher off the lines drawn than on them.
   - >-
     Some streams in the Freshwater Atlas have no segment here, so a gap is not
-    "no habitat": 1,107 of 65,617 km in the Bulkley, Morice, Pine and Seton
-    watershed groups, mostly side channels.
+    "no habitat": 1,276 of 78,273 km in the Bulkley, Elk River, Morice, Pine
+    and Seton watershed groups, mostly side channels.
   - >-
-    Rearing drawn on a large river is the whole channel line: the chinook
-    records there come from the river's margins, and coho and steelhead have
-    not been studied there yet.
+    Rearing drawn on a large river is the whole channel line, and fish records
+    come from the river's margins. Young chinook and coho are caught there. The
+    electrofishing records neither support nor oppose steelhead rearing on
+    rivers above 60 m³/s, though two reports describe it in the Bulkley and
+    Morice rivers. Westslope cutthroat on the Elk River was not checked.
+  - >-
+    Westslope cutthroat rearing is drawn from a tuned rule that rests on six
+    watershed groups, too few to trust. It has no grade, because its curve
+    predicts no better than no rule does. The rule allows slopes up to 25 %,
+    but little is drawn above 20 %, which the model treats as a barrier to them.
+  - >-
+    Westslope cutthroat spawning has no tuned rule. Both sides use the default
+    limits, one by a stream's flow and the other by its width, so the tuned side
+    leaves out small streams that default draws. That is not tuning.
+  - >-
+    No Arctic grayling is drawn in the Elk River watershed group: the model
+    reads every stream there as above a natural barrier to them.
 # The lowest zoom a segment can appear at, by its stream order: the first band
 # whose order_min it reaches. One too short to draw at a zoom is left out of it,
 # so only maxzoom holds every segment: look a segment up there.
