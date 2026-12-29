@@ -190,6 +190,10 @@ test_that(".lnk_repo_git_state reports NA for a non-git directory", {
   g <- .lnk_repo_git_state(d)
   expect_true(is.na(g$sha))
   expect_true(is.na(g$dirty))
+  # no folder at all is not the current one, a checkout or not
+  for (r in list("", NA_character_, character(0))) {
+    expect_identical(.lnk_repo_git_state(r), list(sha = NA_character_, dirty = NA))
+  }
 })
 
 test_that(".lnk_repo_git_state reads a checkout whose folder name has a space", {
