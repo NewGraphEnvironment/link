@@ -2,7 +2,7 @@
 
 mode: branch
 ended: enumeration
-rounds: 4
+rounds: 7
 inside-fix: yes
-reviewed: ec5020db4cc7f0239fbd1697d56c2425dde1b66e
-set: the 111 sentences, copies and checks the branch wrote, changed or made stale (46 + 26 + 39)
+reviewed: a31ed9f09e0fb0fda96380fab41c58926b7f0e08
+set: the 241 sentences, copies, sources of rearing and altered copies the changes since round 4 wrote or touched (137 + 66 + 38)
