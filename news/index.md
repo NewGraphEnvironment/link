@@ -1,5 +1,32 @@
 # Changelog
 
+## link (development version)
+
+- **The habitat review set and its map tiles cover the Elk River, with
+  westslope cutthroat’s tuned rearing rule drawn beside `default`**
+  ([\#700](https://github.com/NewGraphEnvironment/link/issues/700)).
+  None of the four groups the map had models westslope cutthroat.
+  - The rule comes from a new bundle, `default_tuned_review`
+    (`extends: default_tuned_parent`), which only the review map reads.
+    It rests on six watershed groups, too few to trust, so no other
+    bundle takes it. Its grades are withheld because its curve predicts
+    no better than no rule does.
+    [`lnk_review_build()`](https://newgraphenvironment.github.io/link/reference/lnk_review_build.md)
+    reads this bundle by default, in place of `default_tuned_parent`.
+  - In the Elk River group the rule draws 2,515 km of cutthroat rearing
+    and `default` 2,049 km, of which 1,936 km are the same. Nothing but
+    that rearing, and the mapping code that follows it, differs from
+    `default_tuned_parent`, and the four earlier groups’ rows in the set
+    are unchanged.
+  - Built and published for five groups: the habitat export, the review
+    set (1,941,640 rows on 237,591 segments) and the tiles (78.1 MB).
+    `keys.json` carries seven limits to show beside the grades, three of
+    them new.
+  - `data-raw/thresholds_knowledge_fill.R --underpowered=` writes a
+    bundle’s thresholds with a named underpowered rule taken.
+  - No output token, and no other bundle’s `config_hash`, moves.
+  - Evidence: `data-raw/logs/elk_review_700/`.
+
 ## link 0.120.0
 
 - **`default_tuned` draws chinook, coho and steelhead rearing on large

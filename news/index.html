@@ -36,6 +36,19 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong>The habitat review set and its map tiles cover the Elk River, with westslope cutthroat’s tuned rearing rule drawn beside <code>default</code></strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/700" class="external-link">#700</a>). None of the four groups the map had models westslope cutthroat.
+<ul><li>The rule comes from a new bundle, <code>default_tuned_review</code> (<code>extends: default_tuned_parent</code>), which only the review map reads. It rests on six watershed groups, too few to trust, so no other bundle takes it. Its grades are withheld because its curve predicts no better than no rule does. <code><a href="../reference/lnk_review_build.html">lnk_review_build()</a></code> reads this bundle by default, in place of <code>default_tuned_parent</code>.</li>
+<li>In the Elk River group the rule draws 2,515 km of cutthroat rearing and <code>default</code> 2,049 km, of which 1,936 km are the same. Nothing but that rearing, and the mapping code that follows it, differs from <code>default_tuned_parent</code>, and the four earlier groups’ rows in the set are unchanged.</li>
+<li>Built and published for five groups: the habitat export, the review set (1,941,640 rows on 237,591 segments) and the tiles (78.1 MB). <code>keys.json</code> carries seven limits to show beside the grades, three of them new.</li>
+<li>
+<code>data-raw/thresholds_knowledge_fill.R --underpowered=</code> writes a bundle’s thresholds with a named underpowered rule taken.</li>
+<li>No output token, and no other bundle’s <code>config_hash</code>, moves.</li>
+<li>Evidence: <code>data-raw/logs/elk_review_700/</code>.</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.120.0" id="link-01200">link 0.120.0<a class="anchor" aria-label="anchor" href="#link-01200"></a></h2>
 <ul><li>
 <strong><code>default_tuned</code> draws chinook, coho and steelhead rearing on large rivers</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/690" class="external-link">#690</a>, <a href="https://github.com/NewGraphEnvironment/link/pull/699" class="external-link">#699</a>). Its rearing rules stopped at a mean annual discharge of 100, 40 and 60 m³/s, limits taken over from <code>default</code> that no fish record set and the knowledge repository’s published rules do not carry. They are open now, in <code>default_tuned</code> and in <code>default_tuned_parent</code> and <code>default_tuned_xing</code>, which inherit them.

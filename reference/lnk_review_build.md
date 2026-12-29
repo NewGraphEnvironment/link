@@ -16,7 +16,7 @@ lnk_review_build(
   catalog,
   grades,
   dir,
-  config = "default_tuned_parent",
+  config = "default_tuned_review",
   config_default = "default",
   cache_dir = tools::R_user_dir("link", "cache")
 )
@@ -47,7 +47,9 @@ lnk_review_build(
 
 - config:
 
-  The config the grades were made from.
+  The config the grades were made from. `default_tuned_review` is the
+  review map's own: `default_tuned_parent` with the tuned rule for
+  westslope cutthroat rearing drawn, which no other bundle adopts.
 
 - config_default:
 
