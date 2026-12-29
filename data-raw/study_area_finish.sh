@@ -857,14 +857,18 @@ run_backup_path() {
 # run_backup_keep: a run that ended well needs one dump, the schema as it was
 # before it, so its own takes the place of the last good run's. Called only
 # where the run is complete: a run that is not leaves its dump beside the last
-# one, because that is what undoes it. A dump newer than this run's is a later
-# run's, and stays. Never the run's failure.
+# one, because that is what undoes it. So does a --recompute-only given part of
+# the run's groups: it ended well, and says nothing of the rest. A dump newer than
+# this run's is a later run's, and stays. Never the run's failure.
 run_backup_keep() {
-  local new kept f
+  local new kept f left
   new=$(run_backup_path)
   kept="${new%/*}/${SCHEMA}_pre_run.dump"
   if [ -f "$new" ]; then
-    if [ "$kept" -nt "$new" ]; then
+    left=$(.hosts_minus "${RO_RUN_ALL:-}" "${RO_EXPECT:-}")
+    if [ -n "$left" ]; then
+      echo "  NOTE: this pass left out $(.hosts_n "$left") of the run's groups, so the run's dump stays at $new"
+    elif [ "$kept" -nt "$new" ]; then
       echo "  NOTE: a later run's dump is in place ($kept); this run's stays at $new"
     elif mv -f "$new" "$kept"; then
       echo "  the schema before this run: $kept"
