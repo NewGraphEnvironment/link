@@ -53,9 +53,9 @@ Changed by the review: a precondition on the minimal schema, what the copy step 
   - the four groups: any difference in `streams`, `streams_access`, any habitat flag, mapping code, barrier or override between `fresh_default_tuned_review` and `fresh_default_tuned_parent`
   - ELKR, the same comparison: anything but WCT rearing and WCT's mapping code differing, or WCT rearing lost
   - ELKR, a gained segment that does not itself pass the tuned limits (the parent's gradient, the kept discharge) or fall under the lake rule; and, where the old limits passed it too, one that no chain of touching rearing segments (within 1 m) joins to a newly admitted segment. Do not reuse #690's check, a cluster within 10 km: in ELKR every segment that fails the rule lies within 6 km of one it admits, so that check cannot fail
-  - ELKR, `default_tuned_parent` against `default_tuned`: #540's checks (segments and access equal, each gradient the parent's, each habitat difference explained)
+  - ELKR, `default_tuned_parent` against `default_tuned`: segments and access equal, each gradient the parent's, no accessible flag differing, and no spawning flag on an unchanged gradient (sockeye and kokanee aside). Rearing that moved is counted by kind: #540's 10 km reach cannot fail here (review round 1)
 - [ ] It writes km per species and group, and for WCT in ELKR: km drawn by `default`, by `default_tuned_parent` and by the tuned rule, and the added km by slope and by river size
-- [ ] Show the proof can fail: a WCT gain moved to a segment that fails the tuned rule, a bull trout flag flipped in ELKR, and one flag flipped in PINE each fail their own check
+- [ ] Show the proof can fail: a WCT gain moved to a segment that fails the tuned rule, a bull trout flag flipped in ELKR, one flag flipped in PINE, and bull trout spawning flipped on an unchanged gradient (parent) each fail their own check
 
 ## Phase 3: Export
 

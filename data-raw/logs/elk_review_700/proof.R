@@ -3,7 +3,7 @@
 # its tuned rule, and changes nothing else.
 #
 #   R_LIBS=<lib with the pinned fresh> Rscript proof.R --compare=<review|parent> \
-#     --out=<dir> [--alter=<gain|elkr|pine>]
+#     --out=<dir> [--alter=<gain|elkr|pine, or spawn>]
 #
 # --compare=review: default_tuned_review against default_tuned_parent, in the
 #   five groups. Four of them (MORR, BULK, PINE, SETN) model no WCT and are
@@ -27,9 +27,12 @@
 #   gradient  (parent) a gradient that is not its streams_parent row's
 #   access    any streams_access value differing
 #   barriers  a barriers or barrier_overrides row differing
-#   habitat   a flag differing anywhere it may not (above); (parent) one that
-#             differs on a segment whose gradient did not change and that no
-#             cluster of changed segments, linked within 10 km, explains
+#   habitat   (review) a flag differing anywhere it may not (above); (parent) an
+#             accessible flag differing, or a spawning flag on a segment whose
+#             gradient did not change, sockeye and kokanee aside. Rearing that
+#             moves on an unchanged gradient is counted by kind and not judged:
+#             connection can move it, and the gradient changes so widely here
+#             that no test of nearness could fail
 #   lost      WCT rearing lost
 #   gained    a gained segment that neither passes the tuned limits (the
 #             parent's gradient, the discharge kept from the build) nor lies in
@@ -41,12 +44,15 @@
 #
 # --alter changes one flag in this script's own copy of the new build, so the
 # checks can be shown to fail: gain moves a WCT gain to a segment that fails the
-# tuned rule, elkr flips a bull trout flag in ELKR, pine flips one in PINE.
+# tuned rule, elkr flips a bull trout flag in ELKR, pine flips one in PINE; and
+# for parent, spawn flips bull trout spawning on an unchanged gradient.
 #
 # Writes <compare>/: habitat.csv (km per group, species and flag under both
 # builds), builds.csv, ids.csv (the builds and recomputes read), checks.csv,
 # verdict.csv; and for review wct_km.csv (WCT in ELKR under `default` and both
-# bundles) and wct_gains.csv (the km gained by slope and river size).
+# bundles), wct_gains.csv (the km gained by slope and river size) and
+# wct_spawning.csv (what `default` and the review bundle each draw alone, and
+# why); for parent habitat_classes.csv (its differences by kind).
 # Kilometres count every line a flag is on, connection lines in lakes included.
 
 suppressPackageStartupMessages(library(DBI))
@@ -58,7 +64,7 @@ opt <- function(name, default = "") {
 compare <- opt("compare")
 alter <- opt("alter", "none")
 stopifnot(compare %in% c("review", "parent"), nzchar(opt("out")),
-          alter %in% c("none", "gain", "elkr", "pine"), compare == "review" || alter == "none")
+          alter %in% if (compare == "review") c("none", "gain", "elkr", "pine") else c("none", "spawn"))
 review <- compare == "review"
 out <- file.path(opt("out"), compare)
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
@@ -74,7 +80,10 @@ G_NEW <- 0.25
 G_OLD <- 0.0849
 Q_MIN <- 0.03
 Q_OLD <- 40
-REACH_M <- 10000
+# WCT spawning's limits, `default`'s in every bundle.
+S_MIN <- 0.164
+S_MAX <- 59.15
+S_GRAD <- 0.0549
 
 conn <- dbConnect(RPostgres::Postgres(), dbname = "fwapg", host = "localhost", port = 5432L,
                   user = "postgres", password = "postgres", bigint = "numeric")
@@ -257,6 +266,11 @@ if (alter == "gain") {
   run("UPDATE w SET b_rearing = true WHERE id_a = (SELECT id_a FROM w WHERE NOT pass_new AND NOT in_lake AND NOT b_rearing ORDER BY id_a LIMIT 1)")
   run("UPDATE h_wct h SET b_rearing = w.b_rearing FROM w WHERE h.wsg = w.wsg AND h.id_a = w.id_a")
 }
+if (alter == "spawn") {
+  run("UPDATE h_bt h SET b_spawning = NOT b_spawning WHERE (wsg, id_a) = (
+         SELECT s.wsg, s.id_a FROM s JOIN h_bt USING (wsg, id_a)
+          WHERE s.ga IS NOT DISTINCT FROM s.gb AND h_bt.a_accessible ORDER BY s.id_a LIMIT 1)")
+}
 for (x in list(c("elkr", "ELKR"), c("pine", "PINE"))) {
   if (alter == x[1]) run("UPDATE h_bt SET b_rearing = NOT b_rearing WHERE (wsg, id_a) = (SELECT wsg, id_a FROM h_bt WHERE wsg = '%s' ORDER BY id_a LIMIT 1)", x[2])
 }
@@ -315,6 +329,18 @@ if (review) {
                     sum(w.len) FILTER (WHERE NOT d.rearing AND w.b_rearing) / 1000 AS review_only, count(*) AS n
                FROM w JOIN zz700_kept.default_elkr d ON d.species = 'WCT' AND d.blue_line_key = w.blue_line_key
                 AND round(d.downstream_route_measure::numeric, 3) = round(w.dm::numeric, 3)")
+  # Spawning has no tuned rule: what each side draws alone, by why the other does
+  # not. `default` sizes by width (2 m), the bundle by flow, and only the bundle
+  # reads the parent's slope. The contracts' sentence on it quotes these km.
+  write(q("SELECT CASE WHEN d.spawning THEN 'default only' ELSE 'review only' END AS side,
+                  CASE WHEN NOT d.spawning THEN 'review only'
+                       WHEN w.q IS NULL THEN 'no flow value' WHEN w.q < %1$s THEN 'flow under the minimum'
+                       WHEN w.q > %2$s THEN 'flow over the maximum' WHEN w.gb > %3$s THEN 'slope of the parent'
+                       ELSE 'other' END AS why, count(*) AS n, sum(w.len) / 1000 AS km
+             FROM w JOIN h_wct h USING (wsg, id_a)
+             JOIN zz700_kept.default_elkr d ON d.species = 'WCT' AND d.blue_line_key = w.blue_line_key
+              AND round(d.downstream_route_measure::numeric, 3) = round(w.dm::numeric, 3)
+            WHERE d.spawning <> h.b_spawning GROUP BY 1, 2 ORDER BY 1, 2", S_MIN, S_MAX, S_GRAD), "wct_spawning.csv")
   hw <- hab[hab$wsg == "ELKR" & hab$species == "wct", ]
   write(data.frame(flag = c(FLAGS, "rearing: both", "rearing: default only", "rearing: review only"),
                    km_default = c(unlist(dflt[FLAGS]), both$both, both$default_only, NA),
@@ -323,20 +349,44 @@ if (review) {
         "wct_km.csv")
   check("the published `default` holds the same ELKR segments", both$n == k$n, sprintf("%.0f", both$n))
 } else {
+  # What an unchanged gradient fixes, and what it does not. Spawning is each
+  # segment's own size and slope, except sockeye's and kokanee's, which must
+  # join a lake: so on an unchanged gradient any other species' spawning is the
+  # same in both, and so is every species' access. Rearing can move there, since
+  # a cluster is kept or dropped by its link to spawning, which reads slopes up
+  # to 10 km down the stream. Those are counted by kind, not judged: `joined`,
+  # touching (within 1 m, through rearing) a rearing segment whose gradient
+  # changed; `whole`, a cluster that moved whole; `partial`, a cluster of which
+  # some segment rears in both.
   un <- do.call(rbind, lapply(species, function(sp) {
-    any_diff <- paste(sprintf("h.a_%1$s <> h.b_%1$s", FLAGS), collapse = " OR ")
-    q("WITH x AS (SELECT s.ga IS DISTINCT FROM s.gb AS changed, h.a_accessible <> h.b_accessible AS acc, %1$s AS differs,
-                         ST_ClusterDBSCAN(s.geom, eps := %2$d, minpoints := 1) OVER () AS cid
-                    FROM s JOIN h_%3$s h USING (wsg, id_a) WHERE s.ga IS DISTINCT FROM s.gb OR %1$s),
-            k AS (SELECT cid, bool_or(changed) AS holds FROM x GROUP BY 1)
-       SELECT '%3$s' AS species, count(*) FILTER (WHERE differs) AS n, count(*) FILTER (WHERE differs AND changed) AS n_own,
-              count(*) FILTER (WHERE acc OR (differs AND NOT changed AND NOT holds)) AS n_unexplained
-         FROM x JOIN k USING (cid)", any_diff, REACH_M, sp)
+    q("WITH x AS (SELECT s.geom, s.ga IS DISTINCT FROM s.gb AS changed, h.*
+                    FROM s JOIN h_%1$s h USING (wsg, id_a)),
+            m AS (SELECT *, ST_ClusterDBSCAN(geom, eps := 1, minpoints := 1) OVER () AS cid
+                    FROM x WHERE a_rearing OR b_rearing),
+            k AS (SELECT cid, bool_or(changed) AS holds, bool_or(a_rearing AND b_rearing) AS stays FROM m GROUP BY 1),
+            r AS (SELECT count(*) FILTER (WHERE changed) AS n_rearing_own,
+                         count(*) FILTER (WHERE NOT changed AND holds) AS n_rearing_joined,
+                         count(*) FILTER (WHERE NOT changed AND NOT holds AND NOT stays) AS n_rearing_whole,
+                         count(*) FILTER (WHERE NOT changed AND NOT holds AND stays) AS n_rearing_partial
+                    FROM m JOIN k USING (cid) WHERE a_rearing <> b_rearing),
+            f AS (SELECT count(*) FILTER (WHERE a_accessible <> b_accessible) AS n_access,
+                         count(*) FILTER (WHERE a_spawning <> b_spawning) AS n_spawning,
+                         count(*) FILTER (WHERE a_spawning <> b_spawning AND NOT changed) AS n_spawning_unchanged,
+                         count(*) FILTER (WHERE NOT changed AND (a_accessible OR b_accessible)) AS n_unchanged,
+                         count(*) FILTER (WHERE a_lake_rearing <> b_lake_rearing OR
+                                                a_wetland_rearing <> b_wetland_rearing) AS n_lake_wetland FROM x)
+       SELECT '%1$s' AS species, * FROM f CROSS JOIN r", sp)
   }))
   write(un, "habitat_classes.csv")
-  check("habitat: every difference is on, or connected to, a segment whose gradient changed",
-        sum(un$n) > 0 && all(un$n_unexplained == 0),
-        sprintf("%.0f segments and species differ, %.0f on a changed gradient, %.0f unexplained", sum(un$n), sum(un$n_own), sum(un$n_unexplained)))
+  own <- un[!un$species %in% c("sk", "ko"), ]
+  stopifnot(nrow(own) > 0L)
+  check("habitat: no accessible flag differs", all(un$n_access == 0), sprintf("%s %.0f", un$species, un$n_access))
+  check("habitat: spawning differs only where the gradient changed, sockeye and kokanee aside",
+        sum(own$n_spawning) > 0 && sum(own$n_unchanged) > 0 && all(own$n_spawning_unchanged == 0),
+        sprintf("%s %.0f differ, %.0f on an unchanged gradient", own$species, own$n_spawning, own$n_spawning_unchanged))
+  r <- colSums(un[grep("^n_rearing_", names(un))])
+  message("  rearing differences by kind, counted and not judged: ",
+          paste(sub("^n_rearing_", "", names(r)), r, sep = " ", collapse = ", "))
 }
 
 # --- mapping codes --------------------------------------------------------------

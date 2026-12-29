@@ -13,6 +13,15 @@
 - Phase 1: the review bundle, the fill script's `--underpowered`, both contracts, the defaults, and the build, proof and export scripts. The knowledge repository's large-river count has merged (its `research/large_rivers.md`), so the limit says what it found
 - `cuts.R` was run against the live export: it finds run `20261225_090537-5117538f` and 38,402 ELKR segments, and stops because nothing is built yet. `proof.R` was tried on standing builds with BULK in ELKR's place: the parent comparison passes its 12 checks, and the review comparison, given bull trout's rearing as a stand-in gain, fails the checks it should
 
+- Tests: 111 files run one process each, six at once: 9,459 expectations, 0 failed, 11 skipped. No other bundle's hash moves
+- **The knowledge half (Phase 4's code) is written** on that repository's branch `review-grades-elk-river`: an underpowered key may draw its published rule, `STAGE=published` passes a group with nothing accessible in either set, 0326's defaults. Its own `/code-check` runs beside this one; its round files are in that branch's `planning/archive/2026-12-issue-301-review-grades-elk-river/`
+- `review_set_proof.R` (Phase 5) is written and parses, not run. The tiles need no new proof: #694's reads everything from the set. The last published set is saved outside the checkout
+- Code-check round 1, two findings, both fixed:
+  - `proof.R --compare=parent` could not fail on a habitat flag in ELKR (some changed segment lies within 10 km of every segment). Now it stops on any accessible flag, and on spawning that differs on an unchanged gradient (sockeye and kokanee aside), and counts rearing by kind without judging it. Tried on BULK and SETN's standing builds: 13 of 13 pass; `--alter=spawn` fails its check. A test on touching segments was measured and dropped: it refuses correct builds (96 coho segments in BULK)
+  - the limit on cutthroat spawning named 11 km and left out about 290 km of small streams. **Check the 290 and 11 against `wct_spawning.csv` after the build**
+  - and from the other repository's review: cutthroat rearing has no grade because its curve predicts no better than no rule, not because six groups are few
+- Next: rounds 2 and 3 on both branches, the verdict, then `run.sh` from a detached worktree at the reviewed commit
+
 ### Resume
 
 ```

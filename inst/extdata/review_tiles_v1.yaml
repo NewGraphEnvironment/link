@@ -109,13 +109,14 @@ limits:
     Morice rivers. Westslope cutthroat on the Elk River was not checked.
   - >-
     Westslope cutthroat rearing is drawn from a tuned rule that rests on six
-    watershed groups, too few to trust, so it has no grade. The rule allows
-    slopes up to 25 %, but little is drawn above 20 %, which the model treats
-    as a barrier to them.
+    watershed groups, too few to trust. It has no grade, because its curve
+    predicts no better than no rule does. The rule allows slopes up to 25 %,
+    but little is drawn above 20 %, which the model treats as a barrier to them.
   - >-
-    Westslope cutthroat spawning has no tuned rule. The two sides differ because
-    one sizes a stream by its flow and the other by its width, not because of
-    tuning: the tuned side leaves out the largest 11 km of the Elk River.
+    Westslope cutthroat spawning has no tuned rule. Both sides use the default
+    limits, one by a stream's flow and the other by its width. So the tuned side
+    leaves out about 290 km of small streams that default draws, and the largest
+    11 km of the Elk River. That is not tuning.
   - >-
     No Arctic grayling is drawn in the Elk River watershed group: the model
     reads every stream there as above a natural barrier to them.
