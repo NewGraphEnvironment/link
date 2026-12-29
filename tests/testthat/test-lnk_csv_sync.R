@@ -216,3 +216,18 @@ test_that("rows are CSV records, whatever the line ends (#429's copies)", {
                 USE.NAMES = FALSE)
   expect_identical(got, want$rows)
 })
+
+test_that("a copy with no rows makes no overlay row or exclusion redundant", {
+  d <- bundle_dir("default")
+  base <- withr::local_tempfile(fileext = ".csv")
+  # An empty file, blank lines only, and a header alone: the sync goes on to
+  # hold the week for each, so none may stop it here.
+  for (bytes in list(raw(0), charToRaw("\n\n"), charToRaw("watershed_group_code,observation_key\n"))) {
+    writeBin(bytes, base)
+    expect_identical(link:::.lnk_sync_rows(base), 0L)
+    expect_identical(nrow(link:::.lnk_sync_overlay_redundant(
+      base, file.path(d, "overrides/wsg_species_presence_overlay.csv"))), 0L)
+    expect_identical(link:::.lnk_sync_exclusions_redundant(
+      base, file.path(d, "overrides/observation_exclusions_link.csv")), character(0))
+  }
+})

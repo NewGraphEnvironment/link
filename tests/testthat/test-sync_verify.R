@@ -109,6 +109,7 @@ sv_state <- function(w) tools::md5sum(list.files(w$tree, recursive = TRUE, full.
 # A copy as the bucket might next hold it: `n` rows added, or `-n` dropped.
 sv_grow <- function(rel, n) {
   lines <- readLines(file.path(sv_root(), sv_bundles[[1]], rel), warn = FALSE)
+  lines <- lines[nzchar(lines)]  # a blank line is no row
   lines <- if (n < 0) utils::head(lines, n) else c(lines, rep(lines[[2]], n))
   charToRaw(paste0(paste(lines, collapse = "\n"), "\n"))
 }

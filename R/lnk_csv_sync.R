@@ -30,24 +30,25 @@
 .lnk_sync_rows_max_lost <- 5L
 
 # Data rows of the CSV at `path`, as CSV records: a quoted field holding a
-# newline is one row, a blank line none, a 0-byte file 0 rows.
+# newline is one row, a blank line none. A file read.csv() refuses, an empty
+# one among them, holds 0 rows.
 .lnk_sync_rows <- function(path) {
-  if (file.size(path) == 0) return(0L)
-  # A copy with no final newline is ordinary (six of the fourteen have none).
-  nrow(suppressWarnings(utils::read.csv(path, colClasses = "character",
-                                        stringsAsFactors = FALSE)))
+  # A copy with no final newline only warns, and is ordinary.
+  tryCatch(
+    nrow(suppressWarnings(utils::read.csv(path, colClasses = "character",
+                                          stringsAsFactors = FALSE))),
+    error = function(e) 0L)
 }
 
 # Rows of the copy at `old_path` and of the bytes that would replace it, and
 # whether the change is held for a person: no rows left, or more than
-# `.lnk_sync_rows_max_lost` fewer. New bytes read.csv() refuses count as no
-# rows, so they are held too.
+# `.lnk_sync_rows_max_lost` fewer.
 .lnk_sync_rows_lost <- function(old_path, new_bytes) {
   tmp <- tempfile(fileext = ".csv")
   on.exit(unlink(tmp), add = TRUE)
   writeBin(new_bytes, tmp)
   old <- .lnk_sync_rows(old_path)
-  new <- tryCatch(.lnk_sync_rows(tmp), error = function(e) 0L)
+  new <- .lnk_sync_rows(tmp)
   list(old = old, new = new,
        held = new == 0L || old - new > .lnk_sync_rows_max_lost)
 }
@@ -112,12 +113,15 @@
 # Overlay rows whose cell the copy already holds: upstream has adopted the
 # change, so the row can be retired. Returns those overlay rows.
 .lnk_sync_overlay_redundant <- function(base_path, overlay_path) {
-  base <- utils::read.csv(base_path, colClasses = "character",
-                          stringsAsFactors = FALSE)
   ovl <- utils::read.csv(overlay_path, colClasses = "character",
                          stringsAsFactors = FALSE,
                          na.strings = character(0))
-  if (nrow(ovl) == 0L) return(ovl)
+  # A copy with no rows holds nothing, and read.csv() refuses an empty one.
+  if (nrow(ovl) == 0L || .lnk_sync_rows(base_path) == 0L) {
+    return(ovl[0L, , drop = FALSE])
+  }
+  base <- utils::read.csv(base_path, colClasses = "character",
+                          stringsAsFactors = FALSE)
   key_col <- names(ovl)[[1]]
   rows <- match(ovl[[key_col]], base[[key_col]])
   same <- vapply(seq_len(nrow(ovl)), function(i) {
@@ -136,6 +140,7 @@
     utils::read.csv(p, colClasses = "character", stringsAsFactors = FALSE,
                     na.strings = character(0), fileEncoding = "UTF-8-BOM")
   }
+  if (.lnk_sync_rows(base_path) == 0L) return(character(0))
   own <- rd(own_path)$observation_key
   intersect(own, rd(base_path)$observation_key)
 }
