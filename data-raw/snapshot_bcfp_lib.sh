@@ -31,6 +31,17 @@ snap_rows() {   # $1 = schema.table
   $PSQL -At -c "SELECT count(*) FROM $1"
 }
 
+# Refuse a load that left no rows: a source that arrives empty loads with exit 0.
+# Prints a FATAL line and returns 1 for a table with no rows, or none at all.
+snap_nonempty() {   # $1 = schema.table
+  local n
+  n=$(snap_rows "$1") || { echo "FATAL: $1: could not count its rows" >&2; return 1; }
+  case "$n" in
+    -1) echo "FATAL: $1 was not created by its load" >&2; return 1 ;;
+    ""|0) echo "FATAL: $1 loaded with 0 rows" >&2; return 1 ;;
+  esac
+}
+
 # The WFS's own feature count for a layer (numberMatched), or nothing when it
 # cannot be read. A 0 is a reading the service has been seen to give
 # transiently (link#484), so it is returned as nothing too.
@@ -250,7 +261,7 @@ SQL
 # rather than vanishing (ogr2ogr's own drop under -overwrite takes a dependent
 # view with it, silently; measured). Nothing in link creates one. The drop, the
 # rebuild and its key and index are one transaction, so a failure leaves the
-# table as it was.
+# table as it was. A staging table with no rows fails before that transaction.
 cabd_load() {   # $1 = source (URL or file), $2 = layer, $3 = schema.table, $4 = staging schema.table
   local src="$1" layer="$2" tbl="$3" stg="$4" got
   $PSQL -q -c "DROP TABLE IF EXISTS $stg;" >/dev/null || return 1
@@ -258,6 +269,7 @@ cabd_load() {   # $1 = source (URL or file), $2 = layer, $3 = schema.table, $4 =
     --config PG_USE_COPY YES \
     -nln "$stg" -lco GEOMETRY_NAME=geom \
     "$src" "$layer" || return 1
+  snap_nonempty "$stg" || return 1
   $PSQL -q <<SQL || return 1
 BEGIN;
 DROP TABLE IF EXISTS $tbl;

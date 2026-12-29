@@ -29,6 +29,9 @@
 # vintage gate fails on that) rather than naming a version no longer loaded.
 # A failure to record is a failure of the snapshot.
 #
+# A table that loads with no rows fails the snapshot too (snap_nonempty(),
+# snapshot_bcfp_lib.sh; PSCIS by its own row check).
+#
 # Prereqs:
 #   - Local Postgres with PostGIS. Connection via PG* env vars or ~/.pgpass.
 #   - Python `bcdata` CLI (`uv tool install bcdata==0.16.0.post1`).
@@ -265,6 +268,7 @@ ogr2ogr -f PostgreSQL \
   -nln fresh.modelled_stream_crossings \
   "$TMPDIR_MSC/modelled_stream_crossings.gpkg" \
   modelled_stream_crossings
+snap_nonempty fresh.modelled_stream_crossings || exit 1
 artifact_row fresh.modelled_stream_crossings "$MSC_URL" \
   "$A_VERSION" "$A_ETAG" "$A_LASTMOD" "$A_NOTE"
 
@@ -330,6 +334,7 @@ else
   obs_parquet_fallback "$WORKDIR/observations.parquet" bcfishobs.observations || exit 1
   A_NOTE="${A_NOTE:+$A_NOTE; }read with pyarrow (no GDAL Parquet driver)"
 fi
+snap_nonempty bcfishobs.observations || exit 1
 artifact_row bcfishobs.observations "$OBS_URL" \
   "$A_VERSION" "$A_ETAG" "$A_LASTMOD" "$A_NOTE"
 
@@ -360,6 +365,7 @@ if [ "$WITH_BCFP_VIEWS" = "1" ]; then
       -nln "$target" \
       "/vsizip//vsicurl/https://newgraph.s3.us-west-2.amazonaws.com/${view}.fgb.zip" \
       "${view}"
+    snap_nonempty "$target" || exit 1
   done
 fi
 
