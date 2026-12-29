@@ -95,16 +95,18 @@ sha256_text <- function(content_bytes) {
 # rename/add/remove/reshape but not type changes within stable columns.
 # Mirrors `link:::.lnk_shape_fingerprint()` so sync-time and runtime
 # computations agree: its readLines() drops a leading byte-order mark.
+# Works on bytes throughout, since rawToChar() stops at a NUL; one is dropped.
+# shape() in sync_bcfishpass_csvs_verify.py is the same steps.
 shape_fingerprint <- function(content_bytes) {
   if (identical(utils::head(content_bytes, 3L), as.raw(c(0xef, 0xbb, 0xbf)))) {
     content_bytes <- content_bytes[-(1:3)]
   }
-  # Only the first line is read as text, so a byte further down cannot stop it.
   end <- match(as.raw(0x0a), content_bytes, nomatch = length(content_bytes) + 1L)
-  first_line <- rawToChar(content_bytes[seq_len(end - 1L)])
-  if (!nzchar(first_line)) return(NA_character_)
-  normalized <- sub("\\s+$", "", first_line, useBytes = TRUE)
-  paste0("sha256:", digest::digest(normalized,
+  first_line <- content_bytes[seq_len(end - 1L)]
+  first_line <- first_line[first_line != as.raw(0L)]
+  if (length(first_line) == 0L) return(NA_character_)
+  kept <- which(!first_line %in% as.raw(c(0x09, 0x0b, 0x0c, 0x0d, 0x20)))
+  paste0("sha256:", digest::digest(first_line[seq_len(max(kept, 0L))],
                                     algo = "sha256",
                                     serialize = FALSE))
 }

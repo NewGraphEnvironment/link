@@ -60,7 +60,7 @@ def shape(data):
     """The first line's fingerprint, as shape_fingerprint() in sync_bcfishpass_csvs.R."""
     if data.startswith(b"\xef\xbb\xbf"):
         data = data[3:]
-    first = data.split(b"\n", 1)[0]
+    first = data.split(b"\n", 1)[0].replace(b"\0", b"")
     return sha256(first.rstrip(b" \t\r\v\f")) if first else "NA"
 
 

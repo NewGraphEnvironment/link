@@ -432,14 +432,32 @@ test_that("it counts rows and fingerprints first lines as the sync does", {
     got
   }
   expect_identical(same(file.path(dir, want$file))$rows, want$rows)
-  # A byte below the first line that is not UTF-8, or a NUL, does not reach it.
-  odd <- withr::local_tempfile()
-  for (byte in c(0xe9, 0x00)) {
-    sv_write(c(charToRaw("id,note\n1,"), as.raw(byte), charToRaw("\n")), odd)
-    expect_identical(sv_call(code, odd)$shape, sync$shape_fingerprint(sv_read(odd)))
-    expect_identical(sync$shape_fingerprint(sv_read(odd)),
-                     sync$shape_fingerprint(charToRaw("id,note\n")))
+  # Every byte there is, at the start, in the middle and at the end of a first
+  # line, and below it: both read each as one fingerprint, and neither stops.
+  dir <- withr::local_tempdir()
+  at <- expand.grid(byte = 0:255, where = 1:4)
+  files <- file.path(dir, sprintf("%03d_%d.csv", at$byte, at$where))
+  for (i in seq_len(nrow(at))) {
+    x <- as.raw(at$byte[[i]])
+    parts <- list(charToRaw("id"), charToRaw(",note"), charToRaw("\n1,a"), charToRaw("\n"))
+    sv_write(switch(at$where[[i]],
+                    c(x, unlist(parts)),
+                    c(parts[[1]], x, unlist(parts[-1])),
+                    c(unlist(parts[1:2]), x, unlist(parts[3:4])),
+                    c(unlist(parts[1:3]), x, parts[[4]])), files[[i]])
   }
+  # And lines that are nothing but NULs or spaces.
+  for (b in list(as.raw(c(0, 0, 0)), as.raw(c(0, 10, 49)), charToRaw(" \t\r\n1\n"))) {
+    files <- c(files, file.path(dir, paste0("x", length(files), ".csv")))
+    sv_write(b, files[[length(files)]])
+  }
+  shapes <- vapply(files, function(f) sync$shape_fingerprint(sv_read(f)), "", USE.NAMES = FALSE)
+  code_in <- c("import os", "d = sys.argv[2]",
+               "print(json.dumps([v.shape(v.read(os.path.join(d, n))) for n in sorted(os.listdir(d))]))")
+  expect_identical(sv_call(code_in, dir)[order(order(basename(files), method = "radix"))],
+                   ifelse(is.na(shapes), "NA", shapes))
+  # Nothing below the first line moves it.
+  expect_length(unique(shapes[at$where == 4L]), 1L)
   same(file.path(sv_root(), sv_bundles[[1]], sv_targets(sv_bundles[[1]])))
 })
 
