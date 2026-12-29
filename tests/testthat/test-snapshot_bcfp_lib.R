@@ -414,8 +414,11 @@ test_that("an address is split from its password, or refused", {
     expect_identical(split("postgresql://u:a\\n%5Cx41@h/d", b),   # gitleaks:allow
                      c("postgresql://u@h/d", "a\\n\\x41"))
     expect_identical(split("postgresql://u@h/d", b), c("postgresql://u@h/d", ""))
+    # what psql takes unencoded in one, and an option holding an @
+    expect_identical(split("postgresql://u:a:b#c?d[e]&f=g@h:1/d?application_name=x@y", b),   # gitleaks:allow
+                     c("postgresql://u@h:1/d?application_name=x@y", "a:b#c?d[e]&f=g"))
     # forms that may still hold a password, or that are no address at all
-    for (x in c("postgresql://u:p/w@h/d", "postgresql://u:p@w@h/d", "postgresql://u:p#w@h/d",   # gitleaks:allow
+    for (x in c("postgresql://u:p/w@h/d", "postgresql://u:p@w@h/d", "postgresql://u@h/d?pass%77ord=pw", "postgresql://u@h/d?sslpassword=pw",   # gitleaks:allow
                 "postgresql://u@h/d?password=pw", "postgresql://u@h/d?a=b&password=pw",
                 "host=h user=u password=pw dbname=d", "mysql://u:pw@h/d", "")) {
       expect_identical(split(x, b), "no []", info = paste(b, x))

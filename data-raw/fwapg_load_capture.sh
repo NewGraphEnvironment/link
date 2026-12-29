@@ -50,8 +50,9 @@ if [ -n "$commit" ]; then
 fi
 
 # The trace is a log that is kept, and it expands every variable. So the password
-# goes to load.sh in PGPASSWORD and not in the address it traces, and whatever
-# names one all the same is masked before a byte reaches the file. Every line
+# goes to load.sh in PGPASSWORD and not in the address it traces. One load.sh
+# writes for itself is masked too, in the forms trace_mask() knows, before a byte
+# reaches the file; one that holds a quote may not be masked whole. Every line
 # stays, and so does every address of an object fetched.
 # shellcheck source=data-raw/snapshot_bcfp_lib.sh
 . data-raw/snapshot_bcfp_lib.sh

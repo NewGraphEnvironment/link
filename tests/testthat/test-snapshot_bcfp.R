@@ -285,6 +285,10 @@ test_that("a caller's database is the one loaded, whatever a settings file names
   # not asked to, the settings file decides, as a scheduled run has it
   r <- snap_run("--force", settings = there, env = pg)
   expect_identical(address(r), "postgresql://su@settings.invalid:9/sd")
+  # and over an inherited address when it uses the other form
+  r <- snap_run("--force", settings = c("PGUSER=su", "PGPASSWORD=sp", "PGDATABASE=sd", "PGHOST=settings.invalid"),
+                env = pg)
+  expect_identical(address(r), "postgresql://su@settings.invalid:1/sd")
   # a caller that names none is a fault, and nothing else is fallen back on
   r <- snap_run("--force", settings = there, env = c(SNAPSHOT_BCFP_CONN = "caller"))
   expect_identical(r$status, 1L)

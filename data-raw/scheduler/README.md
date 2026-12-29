@@ -25,6 +25,8 @@ Wed 5 AM PDT (12:00 UTC)      → THIS: snapshot_bcfp.sh on each host
    cat > ~/.config/snapshot-bcfp.env <<'EOF'
    # Choose one of:
    #   DATABASE_URL=postgresql://user:pass@localhost:5432/dbname
+   #     (percent-encode a / @ or space in the password here; PGPASSWORD below
+   #     is used as written)
    # OR the PG* variables:
    PGUSER=postgres
    PGPASSWORD=...

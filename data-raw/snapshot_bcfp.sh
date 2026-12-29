@@ -136,14 +136,15 @@ fi
 # Which database. SNAPSHOT_BCFP_CONN=caller: the one the caller's PG* variables
 # name, whatever this host's settings file or an inherited DATABASE_URL says. A
 # script that goes on to use the tables sets it, so that they are loaded where it
-# will look. Otherwise the per-host settings file decides, where there is one
+# will look. Otherwise the per-host settings file decides, where there is one, over
+# an inherited DATABASE_URL and over the PG* it sets
 # (data-raw/scheduler/README.md documents it: DATABASE_URL or PG* vars), which
 # keeps secrets out of the launchd plist / cron template that ships in the repo.
 SETTINGS="${HOME}/.config/snapshot-bcfp.env"
 case "${SNAPSHOT_BCFP_CONN:-}" in
   "")
     # shellcheck disable=SC1090
-    if [ -f "$SETTINGS" ]; then source "$SETTINGS"; fi ;;
+    if [ -f "$SETTINGS" ]; then DATABASE_URL=""; source "$SETTINGS"; fi ;;
   caller) DATABASE_URL="" ;;
   *) echo "FATAL: SNAPSHOT_BCFP_CONN is 'caller' or not set" >&2; exit 1 ;;
 esac
@@ -167,7 +168,7 @@ if [ -z "${DATABASE_URL:-}" ]; then
 fi
 # The address is not printed: one of another form may hold a password.
 snap_address "$DATABASE_URL" || {
-  echo "FATAL: the database's address is not postgresql://user:password@host[:port]/db (a user, host or database name, or a password in it, percent-encoded where it needs to be)" >&2
+  echo "FATAL: the database's address is not postgresql://user:password@host[:port]/db (percent-encode a / @ or space in the password, and give it there, not as an option)" >&2
   exit 1
 }
 DATABASE_URL="$SNAP_ADDRESS"
