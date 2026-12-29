@@ -29,6 +29,13 @@
 - The closure of ELKR and the 11 groups it reads resolves to those 12 groups, so the driver's own addition makes the 15.
 - **The knowledge repository's count on large rivers** (its #549, merged 2026-12-29): young chinook caught on 61 of 172 visits above 100 m³/s, coho on 95 of 224 above 40, steelhead on none of 177 above 60, which its page reads as not settling it; two reports describe young steelhead in the Bulkley and Morice main stems. Westslope cutthroat was not part of it.
 
+## Checked before the build, 2026-12-29 UTC
+
+- **The two sides are built from the same inputs.** This database's fish observations (version `1797917929634`), modelled crossings (`1797972699907`), dams (content md5 `9c1a9af3…`) and PSCIS assessments (`6e8ddfbf…`) are the ones the published `default` (run `20261225_090537-5117538f`) and `default_tuned_parent` (run `20261228_165453-72817119`) name. The flow table is still the load built 2026-10-24.
+- **No other bundle's `config_hash` moves:** the 11 bundles hash the same on this branch and on main at `8accc414`; `default_tuned_review` is new.
+- Published `default` in ELKR for westslope cutthroat, connection lines included: accessible 3,760.3 km, rearing 2,049.3, spawning 1,596.0. On the 2026-11-03 build, 631 km of accessible stream passes the tuned limits and is not drawn by `default`.
+- **The grading code already takes a group with nothing accessible:** grayling in ELKR on the published network gives 31,315 rows, all `not_accessible`. What stopped was the comparison with the published grades.
+
 ## Issue context
 
 **If we do it:** the habitat review map shows westslope cutthroat's tuned rearing rule beside link's `default`, as it does for the other tuned species. **If we never do:** the one tuned rule with nowhere to look at it stays that way, since none of the four review groups (Morice, Bulkley, Pine, Seton) holds the species and link's tuned bundle does not draw the rule.
