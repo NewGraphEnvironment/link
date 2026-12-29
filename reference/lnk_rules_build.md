@@ -88,7 +88,7 @@ lnk_rules_build(
 )
 #> Skipping CT: no thresholds in fresh CSV
 #> Skipping DV: no thresholds in fresh CSV
-#> Wrote /tmp/RtmpqGkcol/file217bb99a79f.yaml (11 species, explicit edge types)
+#> Wrote /tmp/RtmpJb0a8I/file210d6af3044b.yaml (11 species, explicit edge types)
 # Bull trout's rear rules: an edge-type rule or a waterbody polygon each
 vapply(yaml::read_yaml(out)$BT$rear, function(r) {
   if (is.null(r$waterbody_type)) {

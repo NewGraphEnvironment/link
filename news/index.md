@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.122.0
 
 - PUBLISH needs `--target`; the verify checks that the four snapshot
   inputs were recorded.
