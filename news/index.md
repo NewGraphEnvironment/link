@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.125.0
 
 - **`snapshot_bcfp.sh` uses the connection it is given, and names it
   before it writes.** With `SNAPSHOT_BCFP_CONN=caller` it loads the
