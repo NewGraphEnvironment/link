@@ -102,3 +102,4 @@ mandate; the merge stays with me.
 - Filed the umbrella for move 55 (#722) and the research issue (#723, which the next pass places); the scan of the file and both bodies was clean
 - #502: body written from the file, title no longer says "(waiting)". Its `UMBRELLA-LOST` lines were those named in `findings.md`, checked word for word against main's old section
 - Notes added to #720, #707, #715, #718, #719 and #717
+- `/code-check branch`, three rounds. Round 1: two findings in batch 75 (two proof scripts do compare the logged address; nobody was named to carry the line held back). Round 2: one, a copy of the first claim that round 1's fix had missed, in `task_plan.md`. Round 3, an enumeration of 463 pieces of text (361 distinct): one, the report's line on track items that edit move 55's files. All four fixed

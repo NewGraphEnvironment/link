@@ -52,7 +52,7 @@ Move 55 is free to start as soon as this pass merges.
 
 **Open pull requests no move owns:** none is open.
 
-**Orders outside the moves:** #717 before move 17's pre-run gate, if its answer opens the limit in `default`. No single or track item edits a file of move 55.
+**Orders outside the moves:** #717 before move 17's pre-run gate, if its answer opens the limit in `default`. Two track items also edit `RUNBOOK.md`, in other sections than move 55 (§6b and §6d): #418 (§8d), and #717 (§7, if its decision 1 is answered (b) or (c)). Either order works. (Corrected in code-check round 3.)
 
 **Research check:** three files flagged. The 2026-05-11 parity record (sections) is a dated historical record, left as every pass has left it. `research/recompute_cost.md` (age) is #689, in move 54. `research/observation_breaks.md` (age) gets one issue, drafted in `findings.md`; the next pass places it.
 
@@ -70,14 +70,14 @@ Move 55 is free to start as soon as this pass merges.
 - [x] Step 7: file both after a duplicate search, write the umbrella's number over #90001 in the file, and run the tick check, `lanes` and the model check. No closure is posted
 - [x] Also in step 7: step 7's umbrella block with `MOVES="17 55"`. It stops once on move 17's `UMBRELLA-LOST` lines and prints a key; `findings.md` says what they are, so if they are those and no others, run it again with `READ="17:<key>"`. Then the hand edits `findings.md` lists. Run the umbrella block again after any later edit to `planning/backlog.md`
 - [x] Step 8 on this branch, never the default branch
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push
 - [ ] `/planning-archive`, then `/gh-pr-push`, with the push re-read between them over the archived `findings.md` (`FROZEN=`); the PR body carrying `Closes #721` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the tick check and coverage check stand in)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes; the tick check and coverage check stand in)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
