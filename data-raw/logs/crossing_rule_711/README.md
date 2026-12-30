@@ -6,7 +6,7 @@ What changes on the Bulkley (BULK) and Morice (MORR) when an assessed crossing i
 
 ## Measurement
 
-Four builds at one commit (`46236696`) from one load of each input:
+Four builds at one commit (`46236696`) from one load of each input that logs a version:
 
 | config | crossing barriers | groups modelled | run | minutes |
 |---|---|---:|---|---:|
@@ -72,7 +72,7 @@ The export, tiles, table and layer were built at `3ee6dffb`. Between that commit
 - **Three of BULK's crossings are on side channels** (`main_flow` 0), which no build's barriers hold.
 - **`ASSESSED` does not say the assessed crossing is the next one down.** A segment that leaves `ASSESSED` for `MODELLED` was already above that modelled crossing.
 - **The modelled crossings had a newer version at their source** when the builds started. All four ran under a written note on the version loaded 2026-12-29, so that they read one load.
-- **Two inputs log no version:** the discharge table the tuned pair reads and `fwa_stream_networks_order_parent`. Every other input has one version across the four runs. All ran in one chain on one database, with nothing loaded between them.
+- **Two inputs log no version:** the discharge table the tuned pair reads and `fwa_stream_networks_order_parent`. Each of the other 11 has one version per group across the four runs.
 
 ## Files
 
