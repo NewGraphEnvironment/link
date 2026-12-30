@@ -1,0 +1,28 @@
+"what","groups","n_base","n_scenario","base_only","scenario_only"
+"segments","modelled",364606,364606,0,0
+"streams_habitat_bt","modelled",340451,340451,0,0
+"streams_habitat_ch","modelled",364606,364606,0,0
+"streams_habitat_cm","modelled",203834,203834,0,0
+"streams_habitat_co","modelled",364606,364606,0,0
+"streams_habitat_gr","modelled",29967,29967,0,0
+"streams_habitat_ko","modelled",217589,217589,0,0
+"streams_habitat_pk","modelled",307126,307126,0,0
+"streams_habitat_rb","modelled",364606,364606,0,0
+"streams_habitat_sk","modelled",364606,364606,0,0
+"streams_habitat_st","modelled",364606,364606,0,0
+"access, every species","modelled",364606,364606,0,0
+"mark: has_barriers_anthropogenic_dnstr","modelled",364606,364606,4947,4947
+"mark: has_barriers_pscis_dnstr","modelled",364606,364606,48491,48491
+"mark: has_barriers_dams_dnstr","modelled",364606,364606,0,0
+"mark: has_barriers_remediations_dnstr","modelled",364606,364606,4930,4930
+"mark: dam_dnstr_ind","modelled",364606,364606,37,37
+"mark: remediated_dnstr_ind","modelled",364606,364606,16,16
+"mapping code, first token","modelled",364606,364606,0,0
+"mapping code, third token","modelled",364606,364606,0,0
+"mapping code, second token (the barrier)","modelled",364606,364606,7912,7912
+"barriers other than PSCIS crossings","held",645535,645535,0,0
+"barriers, PSCIS crossings","held",1523,366,1158,1
+"barrier lifts","held",1681,1681,0,0
+"barrier_override_evidence","modelled",5444,5444,0,0
+"pscis","modelled",2344,2344,0,0
+"streams_near_river","modelled",67680,67680,0,0

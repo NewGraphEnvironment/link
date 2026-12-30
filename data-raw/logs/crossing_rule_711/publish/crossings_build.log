@@ -1,0 +1,11 @@
+2026-12-30T07:06:09Z BUILD default:zz711_default against default_xing:zz711_default_xing
+2026-12-30T07:06:11Z rows               1735
+2026-12-30T07:06:11Z barrier_province   1145
+2026-12-30T07:06:11Z barrier_rule       275
+2026-12-30T07:06:11Z stops              870
+2026-12-30T07:06:11Z starts             0
+2026-12-30T07:06:11Z rows_BULK          1564
+2026-12-30T07:06:11Z rows_MORR          171
+2026-12-30T07:06:11Z stops_BULK         791
+2026-12-30T07:06:11Z stops_MORR         79
+2026-12-30T07:06:11Z recipe_id 48775111f08f12b2d9eaf7def6735f68b2348b4ecee76e430eb04de8cfed9c4a

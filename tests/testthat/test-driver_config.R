@@ -298,6 +298,44 @@ test_that("barriers_seed.R refuses before any database (link#480)", {
                                           "--root=x"))
   expect_true(r$status != 0L)
   expect_match(r$out, "their barrier rows differ", fixed = TRUE)
+  # Another rule for which crossings are barriers shares both tokens, and its
+  # rows still differ (link#711).
+  for (from in c("default", "default_tuned")) {
+    for (to in c("default_xing", "default_tuned_xing")) {
+      r <- run_r_driver("barriers_seed.R", c(paste0("--from=", from, ":a"),
+                                              paste0("--to=", to, ":b"),
+                                              "--groups=AAAA", "--targets=BBBB",
+                                              "--root=x"))
+      expect_true(r$status != 0L)
+      expect_match(r$out, "barrier rows: parameters_barrier_rules", fixed = TRUE,
+                   info = paste(from, to))
+    }
+  }
+})
+
+test_that("a default_xing build can seed default_tuned_xing (link#711)", {
+  # barriers_seed.R connects as soon as it accepts a pair, so what it compares
+  # is compared here, on its own lists of what may differ.
+  sh <- paste(readLines(driver_path("barriers_seed.R")), collapse = "\n")
+  own <- c("parameters_habitat_thresholds", "parameters_habitat_method")
+  keys <- c("schema", "discharge_source", "discharge_fill", "gradient")
+  lit <- function(x) paste0("c(", paste0('"', x, '"', collapse = ", "), ")")
+  expect_match(sh, lit(own), fixed = TRUE)
+  expect_match(sh, lit(keys), fixed = TRUE)
+  a <- lnk_config("default_xing")
+  b <- lnk_config("default_tuned_xing")
+  tok <- function(x) lnk_vocabulary_resolve(x)[c("cut", "acc")]
+  expect_identical(tok(a), tok(b))
+  expect_identical(a$species, b$species)
+  expect_identical(a$species_paused, b$species_paused)
+  la <- suppressWarnings(lnk_load_overrides(a))
+  lb <- suppressWarnings(lnk_load_overrides(b))
+  k <- setdiff(union(names(la), names(lb)), own)
+  expect_true("parameters_barrier_rules" %in% k)
+  for (x in k) expect_identical(la[[x]], lb[[x]], info = x)
+  pk <- setdiff(union(names(a$pipeline), names(b$pipeline)), keys)
+  expect_gt(length(pk), 0L)
+  for (x in pk) expect_identical(a$pipeline[[x]], b$pipeline[[x]], info = x)
 })
 
 test_that("the driver's refresh goes on past an unwritten ledger row only", {

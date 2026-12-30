@@ -17,6 +17,17 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-30) — the 0.5 m outlet-drop rule under both models, on the Bulkley and Morice (#711)
+
+**`default_xing` (`extends: default`, schema `fresh_default_xing`) is `default` under `default_tuned_xing`'s barrier rules,** the same file byte for byte, so the rule can be shown on either model. BULK and MORR were built under all four configs at `46236696` from one load of each input: 870 of the 1,145 assessed crossings `default` counts as barriers stop being barriers and none starts, the same 870 as on 2026-12-19, and segments, access and habitat do not move. **The crossing layer** (`.lnk_crossing_layer_build()`, contract `inst/extdata/crossing_layer_v1.yaml`, driver `data-raw/habitat_crossings_publish.R`) is one GeoJSON point per assessed crossing two builds placed, with its drop, the province's result and whether each build counts it. Published privately at `s3://fresh-bc/habitat-trial/crossing-rule-2/`: the export with tiles and the roll-up table (`fwa/v1`) and the layer (`crossings/v1`); #630's trial is kept as it was. No token and no other bundle's `config_hash` moves. Mechanics: RUNBOOK §2a, §6d, §7. Write-up: `research/barrier_rules.md`. Evidence: `data-raw/logs/crossing_rule_711/`.
+
+**Owed:** tell the map that reads the trial the new prefix, the four config names, the table and the layer's columns; the pre-run gate before the next provincial run (`R/`, `inst/extdata/` changed); drop the four `zz711_*` schemas, the build and export worktrees and the local export, on the owner's word.
+
+**Facts not worth re-deriving:**
+- **`barriers_seed.R` seeds `default_tuned_xing` from a `default_xing` build** and refuses one of `default` or `default_tuned`, so four configs of two groups cost two closure runs and two two-group runs (191 minutes).
+- **A closure run holds species its focal groups do not model** (GR, in MSKE alone here), so a script that loops over a schema's habitat tables meets one with no rows in the groups it reads.
+- **An assessment link places on no stream is in no build:** 216 inside BULK, 133 of them with a measured drop.
+
 ## Status (2026-12-29) — the cleaning scripts name what they drop
 
 **`state_clean.sh` drops only what a scope names** (`--all`, `--schemas=`, `--tables=`), on this machine and on the hosts `--hosts=` and `--cy-workspaces=` name; with no scope it lists what `--all` would drop and stops. `lnk_pipeline_run()` refuses a working schema that holds results. `schema_consolidate()` stages a source's rows and swaps them in as one transaction. `recompute_parity.sh` puts the rows back when a pass fails, a signal ends it or its output closes; a kill it cannot catch, or a restore that fails, leaves the copy and the next start says so. The run's dump goes to a private folder, one kept per schema. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §8d.
@@ -2929,6 +2940,9 @@ Read a `cancelled` run's annotations before calling it superseded: its job ids f
 ## R workflows live in NewGraphEnvironment/flows
 Change a runner, timeout or step in flows, fast-forward `v1`, then re-run all jobs, since re-run failed reuses the old copy; a workflow marked at its top as its own is changed in its repo.
 
+## A workflow names an action by its commit
+Write `owner/action@<commit> # vX.Y.Z`, a version at least 7 days old; calls to our own `flows` workflows stay on `@v1`.
+
 ## A hung setup step holds the concurrency group for six hours
 A run `in_progress` long past its usual duration, a newer run `pending` behind, no step moving (`gh run view <id> --json jobs`) and no package compiling (`ℹ Building <pkg>`) is a hang: `gh run cancel <id>`; the lasting fix is `timeout-minutes:`.
 
@@ -3153,7 +3167,7 @@ A `warning =` handler is not a filter: it replaces the whole expression.
 `expect_equal(x, 12.529, tolerance = 2e-2)` accepts anything within **two percent**.
 
 ### `cli` reads `{.name}` as a STYLE, not a variable, and a fold can swallow an interpolation
-Three ways a `cli` message misleads: two lose a value, one runs code.
+A `cli` message can lose a value or run code.
 
 ### `[[` on a named ATOMIC vector with an absent key is an error, not `NULL`
 A list returns `NULL` for a missing `[[` key.
@@ -4858,6 +4872,9 @@ Place each site by the river it joins and the nearest town with a compass direct
 
 ### Write each article to stand alone
 Describe each method, bar and comparison on its own terms, never by a sibling article, and carry the sentence the reader needs rather than the sibling's figure or paragraph.
+
+### Organize several articles as hubs and spokes
+When a package has more than one article, answer each question briefly in a hub, link it to the spoke with the full story, and link the spoke back.
 
 ### A number says what it is of, in the sentence that carries it
 Write a difference of two shares in percentage points, and a transformed value as what it means.
