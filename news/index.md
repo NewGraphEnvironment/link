@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.127.0
 
 - **New config `default_xing`: `default` with an outlet drop of 0.5 m or
   more deciding which assessed crossings are barriers.** Its rules file
