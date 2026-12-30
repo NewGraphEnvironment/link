@@ -20,7 +20,8 @@
 #   default_tuned_xing BULK and MORR, exact list
 #   verify             study_area_verify.sql on each run; no downstream check
 #                      overridden but for the groups the line rule added; one
-#                      version of each input across the four
+#                      version across the four of each input that a loader
+#                      recorded: observations, dams, modelled crossings, PSCIS
 # One step at a time: two builds of a group share working_<wsg>.
 # Stops at the first step that fails. Load no input table between the first run
 # and the last.

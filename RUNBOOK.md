@@ -1964,9 +1964,10 @@ the tiles test fails until an edit moves to a new version.
   Each trial takes its own prefix: the crossing-rule scenario beside
   `default` and `default_tuned`, with version 2 tiles, is at
   `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`
-  (`data-raw/logs/crossing_rule_630/`). The scenario under both models, on the
-  network with main rivers put back (#711: `default`, `default_xing`,
-  `default_tuned`, `default_tuned_xing`, with the roll-up table), is at
+  (`data-raw/logs/crossing_rule_630/`). The scenario under both models (#711:
+  `default`, `default_xing`, `default_tuned`, `default_tuned_xing`, with the
+  roll-up table), built since #690 opened the tuned bundles' upper flow limits
+  for chinook, coho and steelhead rearing, is at
   `s3://fresh-bc/habitat-trial/crossing-rule-2/fwa/v1`, and the first is kept.
 - **The crossing layer (#711).** One GeoJSON point per PSCIS crossing two
   builds of the same groups placed: its outlet drop, the province's result, a

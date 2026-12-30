@@ -15,7 +15,7 @@ Four builds at one commit (`46236696`) from one load of each input:
 | `default_xing` | the drop | 13 | `20261230_053042-384635a1` | 70 |
 | `default_tuned_xing` | the drop | 2, and 7 seeded | `20261230_064232-79790ec7` | 20 |
 
-- **Crossings:** `default` counts 1,145 of the 1,735 placed crossings as barriers, 1,039 by the province's result and 106 by a reviewer's correction over it, and **870 stop being barriers and none starts**: BULK 1,051 → 260, MORR 94 → 15. They are the same 870 as on 2026-12-19 (`measure/moved_since.csv` is empty). The province calls 726 of them `BARRIER` and 144 `POTENTIAL`, and 375 have a measured drop of 0.
+- **Crossings:** `default` counts 1,145 of the 1,735 assessed crossings link placed as barriers, 1,039 by the province's result and 106 by a reviewer's correction over it, and **870 stop being barriers and none starts**: BULK 1,051 → 260, MORR 94 → 15. They are the same 870 as on 2026-12-19 (`measure/moved_since.csv` is empty). The province calls 726 of them `BARRIER` and 144 `POTENTIAL`, and 375 have a measured drop of 0.
 - **What stays a barrier:** 155 crossings by their drop and 120 by a reviewer's correction, all 120 in BULK. 105 of those 120 have no measured drop. None stays on the province's result alone (`measure/default/crossings_reason.csv`).
 - **What is equal within each pair:** segments, every habitat table, access, barrier lifts and their evidence, placements, every barrier that is not a PSCIS crossing, and the mapping code's first and third tokens (`measure/*/same.csv`).
 - **What is equal across the pairs:** `default` and `default_tuned` hold the same segments, access, marks, placements and PSCIS barriers, and so do the two scenarios (`measure/across.csv`). So the rule moves the same segments under either model, 10.8 to 14.2 % of each species' accessible km; what differs is how much habitat lies on them.
@@ -72,7 +72,8 @@ The export, tiles, table and layer were built at `3ee6dffb`. Between that commit
 - **Three of BULK's crossings are on side channels** (`main_flow` 0), which no build's barriers hold.
 - **`ASSESSED` does not say the assessed crossing is the next one down.** A segment that leaves `ASSESSED` for `MODELLED` was already above that modelled crossing.
 - **The modelled crossings had a newer version at their source** when the builds started. All four ran under a written note on the version loaded 2026-12-29, so that they read one load.
+- **Two inputs log no version:** the discharge table the tuned pair reads and `fwa_stream_networks_order_parent`. Every other input has one version across the four runs. All ran in one chain on one database, with nothing loaded between them.
 
 ## Files
 
-`run.sh` the chain; `measure.R` one pair, `across.R` the four together, into `measure/`; `check_rollup.R` the table; `readback.sh` the published files; `builds/` each run's groups, phases and minutes; `verify/` the verifier's output and the inputs read; `publish/` the build and publish logs and the checks; `old_trial_before.tsv` and `old_trial_after.tsv` the first trial's listing. The tiles were checked with #630's `crossing_rule_630/check_tiles.R`.
+`run.sh` the chain; `measure.R` one pair, `across.R` the four together, into `measure/`; `check_rollup.R` the table; `readback.sh` the published files; `builds/` each run's groups, phases and minutes; `verify/` the verifier's output and the versions of the four inputs a loader recorded; `publish/` the build and publish logs and the checks; `old_trial_before.tsv` and `old_trial_after.tsv` the first trial's listing. The tiles were checked with #630's `crossing_rule_630/check_tiles.R`.

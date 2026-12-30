@@ -22,6 +22,7 @@
 - Phase 5 done 07:11 UTC: export, four tiles files, table and crossing layer built at `3ee6dffb`, all checks passed (swapped and edited copies fail), published at `s3://fresh-bc/habitat-trial/crossing-rule-2/` and read back (225 of 225 and the layer; 8 of 8 unsigned requests refused); the 2026-12-19 trial's 171 objects unchanged
 - Phase 6: evidence README, `research/barrier_rules.md`, RUNBOOK, `CLAUDE.md`, `NEWS.md` written. Next: the whole test suite, code-check rounds 2 and on, archive, pull request
 - The whole test suite at `50065c41`: 118 files, 11,139 passes, 5 skips, and 17 failures, all in `test-recompute_parity.R`'s hangup cases: the suite had been started under `nohup`, whose ignored hangup signal every child inherits. Run without it the file passes, 368 of 368. Code-check round 2: no code defect; five statements in the prose corrected (what the 1,145 counts, which kept crossings have no drop, where GR came from, the direction of `NONE`, a column named `trial`)
+- Code-check round 3: no code defect; 103 claims enumerated, three findings, all a count named by a wider noun than the set it was made over. One was inside round 2's fix, so the loop ends on an enumeration (round 4)
 
 ### Resume
 
