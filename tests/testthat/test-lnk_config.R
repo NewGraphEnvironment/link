@@ -413,6 +413,40 @@ test_that("default_tuned_xing is default_tuned but for its barrier rules and sch
   expect_identical(lnk_vocabulary_resolve(cfg), lnk_vocabulary_resolve(tuned))
 })
 
+# -- default_xing: default with the same outlet-drop rule (#711) --------------
+
+test_that("default_xing is default but for its barrier rules and schema", {
+  cfg <- lnk_config("default_xing")
+  base <- lnk_config("default")
+  expect_identical(cfg$extends, "default")
+  expect_identical(cfg$chain, c(cfg$dir, base$chain))
+  expect_identical(cfg$pipeline$schema, "fresh_default_xing")
+  expect_setequal(names(cfg$pipeline), names(base$pipeline))
+  keys <- setdiff(names(base$pipeline), "schema")
+  expect_identical(cfg$pipeline[keys], base$pipeline[keys])
+  own <- "parameters_barrier_rules"
+  expect_identical(cfg$files[[own]]$path,
+                   file.path(cfg$dir, "parameters_barrier_rules.csv"))
+  expect_setequal(names(cfg$files), names(base$files))
+  others <- setdiff(names(base$files), own)
+  expect_identical(cfg$files[others], base$files[others])
+  expect_identical(cfg$rules, base$rules)
+  expect_identical(cfg$dimensions, base$dimensions)
+  expect_identical(cfg$species, base$species)
+  v <- lnk_config_verify(cfg)
+  expect_false(any(v$byte_drift | v$shape_drift | v$missing))
+  # A barrier rule reaches no output token.
+  expect_identical(lnk_vocabulary_resolve(cfg), lnk_vocabulary_resolve(base))
+})
+
+test_that("the two outlet-drop scenarios hold one rule set, byte for byte", {
+  f <- vapply(c("default_xing", "default_tuned_xing"), function(b) {
+    lnk_config(b)$files$parameters_barrier_rules$path
+  }, character(1))
+  expect_true(f[[1]] != f[[2]])
+  expect_identical(unname(tools::md5sum(f[[1]])), unname(tools::md5sum(f[[2]])))
+})
+
 # -- default_tuned_parent: default_tuned on its parents' gradient (#540) ------
 
 test_that("default_tuned_parent is default_tuned but for its gradient and schema", {
@@ -642,8 +676,8 @@ test_that("the opened rearing maxima reach default_tuned's family and no other b
     expect_equal(limits(b), c(9999, 9999, 9999, 40), info = b)
   }
   expect_equal(limits("default_tuned_review"), rep(9999, 4))
-  for (b in c("default", "default_mad", "default_parent", "default_minimal",
-              "default_minimal_mad", "bcfishpass")) {
+  for (b in c("default", "default_xing", "default_mad", "default_parent",
+              "default_minimal", "default_minimal_mad", "bcfishpass")) {
     expect_equal(limits(b), c(100, 40, 60, 40), info = b)
   }
 })
@@ -885,8 +919,8 @@ test_that("species_modelled refuses a malformed tracker", {
 test_that("no shipped bundle pauses a species since kokanee's return (#516)", {
   rules_sp <- c("BT", "CH", "CM", "CO", "PK", "SK", "ST", "WCT", "KO", "RB", "GR")
   # KO is modelled again since #516 (RB since #501)
-  for (b in c("default", "default_tuned", "default_tuned_xing", "default_minimal",
-              "default_parent", "default_tuned_parent", "default_tuned_review",
+  for (b in c("default", "default_xing", "default_tuned", "default_tuned_xing",
+              "default_minimal", "default_parent", "default_tuned_parent", "default_tuned_review",
               "default_mad", "default_minimal_mad",
               "default_extrabreaks", "default_rearbreaks")) {
     expect_identical(lnk_config(b)$species, rules_sp, info = b)

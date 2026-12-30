@@ -278,6 +278,11 @@ test_that("each shipped config resolves to its tokens", {
     lnk_vocabulary_resolve(lnk_config("default_tuned_xing")),
     c(cut = "cut-full-top-5", acc = "acc-v11", grad = "grad-seg",
       flow = "q-wet-fill"))
+  # default_xing shares default's, for the same reason (#711).
+  expect_identical(
+    lnk_vocabulary_resolve(lnk_config("default_xing")),
+    c(cut = "cut-full-top-5", acc = "acc-v11", grad = "grad-seg",
+      flow = "q-fwapg"))
   # default_mad shares default_tuned's four tokens (its README says so).
   expect_identical(
     lnk_vocabulary_resolve(lnk_config("default_mad")),

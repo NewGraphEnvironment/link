@@ -18,11 +18,11 @@ Decided in this plan, each a mechanism:
 
 ## Phase 1: the bundle `default_xing`
 
-- [ ] First, a library holding fresh 0.62.0 and crate 0.28.0, each installed from its tag with the commit recorded, used by the tests and the runs. (Review: moved from Phase 3, since `load_all()` refuses a fresh below 0.62.0 and no test runs without it)
-- [ ] Tests first: in `test-lnk_config.R`, `default_xing` is `default` but for its barrier rules and schema (as `default_tuned_xing`'s test), its rules file is byte for byte `default_tuned_xing`'s, and it joins the lists of bundles with no paused species and with the old rearing maxima; in `test-lnk_vocabulary.R` it resolves to `default`'s four tokens
-- [ ] `inst/extdata/configs/default_xing/`: `config.yaml`, `parameters_barrier_rules.csv`, `README.md`; checksums by hand, not `regen_provenance.R`. No vocabulary row is added and no other bundle's `config_hash` moves (compare every bundle's before and after)
-- [ ] `default_tuned_xing`'s README: `barriers_seed.R` now takes its line-rule groups from a `default_xing` build
-- [ ] Seeding: a test compares the loaded overrides and pipeline keys of `default_xing` and `default_tuned_xing` as `barriers_seed.R` does and finds them equal; `test-driver_config.R` runs the script for `default` to each and sees it refuse. (Review: the script connects to the database as soon as a pair is accepted, so the accepting half cannot run it)
+- [x] First, a library holding fresh 0.62.0 and crate 0.28.0, each installed from its tag with the commit recorded, used by the tests and the runs. (Review: moved from Phase 3, since `load_all()` refuses a fresh below 0.62.0 and no test runs without it)
+- [x] Tests first: in `test-lnk_config.R`, `default_xing` is `default` but for its barrier rules and schema (as `default_tuned_xing`'s test), its rules file is byte for byte `default_tuned_xing`'s, and it joins the lists of bundles with no paused species and with the old rearing maxima; in `test-lnk_vocabulary.R` it resolves to `default`'s four tokens
+- [x] `inst/extdata/configs/default_xing/`: `config.yaml`, `parameters_barrier_rules.csv`, `README.md`; checksums by hand, not `regen_provenance.R`. No vocabulary row is added and no other bundle's `config_hash` moves (compare every bundle's before and after)
+- [x] `default_tuned_xing`'s README: `barriers_seed.R` now takes its line-rule groups from a `default_xing` build
+- [x] Seeding: a test compares the loaded overrides and pipeline keys of `default_xing` and `default_tuned_xing` as `barriers_seed.R` does and finds them equal; `test-driver_config.R` runs the script for `default` to each and sees it refuse. (Review: the script connects to the database as soon as a pair is accepted, so the accepting half cannot run it)
 
 ## Phase 2: the crossing layer
 

@@ -5,7 +5,7 @@ The `default_tuned` bundle with one change: which assessed crossings count as hu
 | File / key | Role |
 |------|------|
 | `config.yaml` | Manifest. `extends: default_tuned`; persist schema `fresh_default_tuned_xing` |
-| `parameters_barrier_rules.csv` | Which crossings are human-made barriers, as rules; replaces `default`'s whole |
+| `parameters_barrier_rules.csv` | Which crossings are human-made barriers, as rules; replaces `default`'s whole. `default_xing` holds a byte copy, which a test holds equal: change both together |
 
 Everything else is inherited.
 
@@ -35,4 +35,4 @@ Which crossings count as barriers never changes access, so segments, access, spa
 bash data-raw/study_area_run.sh --config=default_tuned_xing --schema=fresh_default_tuned_xing ...
 ```
 
-Every host that runs it needs wet's discharge table (`data-raw/discharge_wet_load.R`), as `default_tuned` does. `data-raw/barriers_seed.R` refuses to seed it from another bundle's build, because its barrier rules differ, so a run models its line-rule groups itself.
+Every host that runs it needs wet's discharge table (`data-raw/discharge_wet_load.R`), as `default_tuned` does. `data-raw/barriers_seed.R` takes its line-rule groups from a `default_xing` build, which holds the same barrier rules, and refuses one of `default` or `default_tuned`, whose rules differ; with no `default_xing` build a run models those groups itself.

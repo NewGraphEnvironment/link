@@ -8,6 +8,11 @@
 - Plan reviewed before the baseline: 14 findings, 2 of them blockers, all folded or found right (`review-plan.md`)
 - Next: parked 2026-12-29; paste the block under ### Resume into a fresh session
 
+## Session 2026-12-30 (UTC)
+
+- Resumed: nothing moved on main since the park, no open decision, no answer subsection in the issue
+- Phase 1: library with fresh 0.62.0 (`3ad8dea6`) and crate 0.28.0 (`8f6a4695`); `default_xing` added; the 12 other bundles' `config_hash` equal before and after; its own is `sha256:fdee39c5…`; the five test files touched or reading bundles pass (1,556 checks, 0 failed)
+
 ### Resume
 
 ```
