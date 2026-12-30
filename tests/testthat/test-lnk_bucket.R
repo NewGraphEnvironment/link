@@ -105,3 +105,29 @@ test_that("lnk_bucket_log fails loud when log.json is missing required keys", {
     )
   })
 })
+
+test_that("lnk_bucket_log takes only a commit id as head_sha", {
+  log_with <- function(sha_json) {
+    payload <- sprintf(
+      '{"model_version": "vX.Y.Z", "date_completed": "2026-05-06", "head_sha": %s}',
+      sha_json)
+    m <- mockery::mock(structure(
+      list(status_code = 200L, content = charToRaw(payload),
+           url = "https://example.com/bucket/log.json",
+           headers = list(`content-type` = "application/json")),
+      class = "response"))
+    with_mocked_bindings(GET = m, .package = "httr", {
+      lnk_bucket_log(prefix = "https://example.com/bucket")
+    })
+  }
+  full <- "6e9cf1c928ac01aae7e3aa5789ac9c29957e847b"
+  expect_identical(log_with(sprintf('"%s"', full))$head_sha, full)
+  expect_identical(log_with('"6e9cf1c"')$head_sha, "6e9cf1c")
+  bad <- c(newline = '"6e9cf1c\\n"', second_line = '"6e9cf1c\\n  x: y"',
+           not_hex = '"6e9cf1g"', upper = '"6E9CF1C"', number = "1234567",
+           null = "null", two = '["6e9cf1c", "6e9cf1c"]', empty = '""',
+           short = '"6e9cf1"', long = sprintf('"%s0"', full))
+  for (k in names(bad)) {
+    expect_error(log_with(bad[[k]]), "is not a commit id", info = k)
+  }
+})

@@ -15,7 +15,9 @@ prefix.}
 \value{
 A named list with at minimum \code{model_version}, \code{date_completed},
 \code{head_sha}. Function fails loud if any of these required keys are
-missing — the contract with the upstream dump workflow.
+missing — the contract with the upstream dump workflow — or if
+\code{head_sha} is not one git commit id: 7 to 40 lower-case hexadecimal
+characters.
 }
 \description{
 Sugar over \code{\link[=lnk_bucket_get]{lnk_bucket_get()}} for the most common read: parse the

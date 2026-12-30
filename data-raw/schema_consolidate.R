@@ -31,6 +31,11 @@
 # COPY-streaming with `WHERE wsg IN (bucket)` at source eliminates the
 # over-fetch class entirely.
 #
+# The rows a source sends are loaded beside the destination's first, into a
+# staging schema of this call's own (zz_consolidate_<time>_<pid>), and replace
+# them in one transaction once every table has arrived whole. A copy that fails
+# leaves the destination's rows, and the source's, as they were.
+#
 # The log tables are the exception to "replace the bucket" (link#354). The
 # three that carry `watershed_group_code` (`log`, `log_input`,
 # `log_recompute`) are discovered and copied like the rest, but they are
@@ -57,84 +62,174 @@ consolidate_tables_split <- function(wgc_tables,
   list(persist = wgc_tables[!is_history], history = wgc_tables[is_history])
 }
 
-#' psql script that adds a log table's inbound rows without touching history.
+#' The staging schemas an earlier consolidate into `schema` left behind.
 #'
-#' Run with `psql -1 -v ON_ERROR_STOP=1 -f`, so it is one transaction: the
-#' rows are staged in a temp table, the destination rows that share a primary
-#' key with an inbound row are deleted (the same build copied again, e.g. a
-#' consolidate re-run, or a log row whose `date_end` was set later), and the
-#' inbound rows are inserted. Every other row stays, whatever its group
-#' (link#354).
+#' A call drops its own staging schema when it ends; one whose R was killed
+#' could not. Matched on the name this script gives them and on the comment
+#' saying which schema they were for, so another schema's consolidate is never
+#' touched. One into the same schema may be running too: whether a schema's
+#' owner is alive is `consolidate_staging_lock()`'s to say.
 #'
-#' @param schema,table Destination table.
-#' @param cols Character. The shared columns, in the order of `path`'s fields.
-#' @param pk Character. The table's primary key columns; all must be in `cols`.
-#' @param path Path of the COPY text-format file to load.
-#' @return Character vector, one line per statement.
-consolidate_history_sql <- function(schema, table, cols, pk, path) {
-  missing_pk <- setdiff(pk, cols)
-  if (length(missing_pk) > 0L) {
-    stop("consolidate_history_sql: primary key column(s) ",
-         paste(missing_pk, collapse = ", "), " of ", schema, ".", table,
-         " are not shared by source and destination", call. = FALSE)
-  }
-  if (grepl("'", path, fixed = TRUE)) {
-    stop("consolidate_history_sql: path contains a single quote: ", path,
-         call. = FALSE)
-  }
-  col_list <- paste(cols, collapse = ", ")
-  key_d <- paste0("d.", pk, collapse = ", ")
-  key_s <- paste0("s.", pk, collapse = ", ")
-  c(
-    sprintf("CREATE TEMP TABLE consolidate_in ON COMMIT DROP AS SELECT %s FROM %s.%s WITH NO DATA;",
-            col_list, schema, table),
-    sprintf("\\copy consolidate_in (%s) FROM '%s'", col_list, path),
-    sprintf("DELETE FROM %s.%s d USING consolidate_in s WHERE (%s) = (%s);",
-            schema, table, key_d, key_s),
-    sprintf("INSERT INTO %s.%s (%s) SELECT %s FROM consolidate_in;",
-            schema, table, col_list, col_list)
-  )
-}
-
-#' DELETE statements that clear a bucket from the destination's persist tables.
-#'
-#' Log tables are never in the list (link#354): their rows are history.
-#'
+#' @param conn DBI connection to the destination.
 #' @param schema Character. Destination schema.
-#' @param wgc_tables Character. Tables discovered on both sides.
-#' @param bucket Character. The source's watershed groups.
-#' @return Character vector, one DELETE per persist table.
-consolidate_dest_delete_sql <- function(schema, wgc_tables, bucket) {
-  persist <- consolidate_tables_split(wgc_tables)$persist
-  wsg_list_sql <- paste0("'", bucket, "'", collapse = ", ")
-  sprintf("DELETE FROM %s.%s WHERE watershed_group_code IN (%s)",
-          schema, persist, wsg_list_sql)
+#' @return Character vector of schema names.
+consolidate_staging_leftovers <- function(conn, schema) {
+  DBI::dbGetQuery(conn, sprintf(
+    "SELECT nspname FROM pg_catalog.pg_namespace
+      WHERE nspname ~ '^zz_consolidate_[0-9]{12}_[0-9]+$'
+        AND obj_description(oid, 'pg_namespace') = %s
+      ORDER BY nspname",
+    DBI::dbQuoteLiteral(conn, consolidate_staging_comment(schema))))$nspname
 }
 
-#' Shell command that loads one table's COPY file into the destination.
+consolidate_staging_comment <- function(schema) {
+  paste("schema_consolidate() staging for", schema)
+}
+
+#' Take, or give back, a staging schema's lock.
 #'
-#' A persist table is a plain `COPY FROM STDIN`. A log table writes
-#' [consolidate_history_sql()] to `sql_path` and runs it with `psql -1`, one
-#' transaction (link#354). Dropping `-1` fails closed rather than open: under
-#' autocommit `ON COMMIT DROP` removes the temp table before `\copy` runs.
-#' `-X` keeps a `~/.psqlrc` out of both.
+#' A call holds its own staging schema's lock on its connection for as long as
+#' it runs, and the server drops it when that connection ends, however it ends.
+#' So a lock that can be taken is a schema whose owner is gone.
 #'
-#' @param schema,table Destination table.
+#' @param conn DBI connection to the destination.
+#' @param staging Character. A staging schema's name.
+#' @return `TRUE` when this connection now holds it (`_lock`).
+consolidate_staging_lock <- function(conn, staging) {
+  isTRUE(DBI::dbGetQuery(conn, sprintf(
+    "SELECT pg_try_advisory_lock(hashtextextended(%s, 0)) AS got",
+    DBI::dbQuoteLiteral(conn, staging)))$got)
+}
+
+consolidate_staging_unlock <- function(conn, staging) {
+  DBI::dbGetQuery(conn, sprintf(
+    "SELECT pg_advisory_unlock(hashtextextended(%s, 0))",
+    DBI::dbQuoteLiteral(conn, staging)))
+  invisible(NULL)
+}
+
+#' Does a source's database hold this call's staging schema?
+#'
+#' It does only where the source is the destination's own database, and then the
+#' rows swapped in would be the ones step 5 deletes from "the source".
+#'
+#' @param staging,schema The staging schema and the persist schema it is for.
+#' @return The query, on one line: it answers 0 for a database of its own.
+consolidate_self_sql <- function(staging, schema) {
+  sprintf(paste(
+    "SELECT count(*) FROM pg_catalog.pg_namespace WHERE nspname = '%s'",
+    "AND obj_description(oid, 'pg_namespace') = '%s'"),
+    staging, consolidate_staging_comment(schema))
+}
+
+#' Make this call's staging schema, after dropping any an earlier one left.
+#'
+#' Its lock is held from before it can be seen; the caller gives it back.
+#'
+#' @param conn DBI connection to the destination.
+#' @param schema Character. Destination schema.
+#' @param log Function that prints a progress line.
+#' @return The staging schema's name.
+consolidate_staging_create <- function(conn, schema, log = message) {
+  for (old in consolidate_staging_leftovers(conn, schema)) {
+    if (!consolidate_staging_lock(conn, old)) {
+      log("leaving ", old, ": the consolidate into ", schema, " that made it ",
+          "is still running")
+      next
+    }
+    log("dropping ", old, ", staged rows an earlier consolidate into ", schema,
+        " left behind")
+    DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", old))
+    consolidate_staging_unlock(conn, old)
+  }
+  staging <- sprintf("zz_consolidate_%s_%d",
+                     format(Sys.time(), "%y%m%d%H%M%S", tz = "UTC"), Sys.getpid())
+  if (!consolidate_staging_lock(conn, staging)) {
+    stop("schema_consolidate: could not lock ", staging, call. = FALSE)
+  }
+  # Together, so no staging schema exists that a later call could not match.
+  DBI::dbWithTransaction(conn, {
+    DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", staging))
+    DBI::dbExecute(conn, sprintf(
+      "COMMENT ON SCHEMA %s IS %s", staging,
+      DBI::dbQuoteLiteral(conn, consolidate_staging_comment(schema))))
+  })
+  staging
+}
+
+#' Shell command that loads one table's COPY file into its staging table.
+#'
+#' `-X` keeps a `~/.psqlrc` out of it.
+#'
+#' @param staging,table The staging schema and table.
 #' @param cols Character. The shared columns, in the order of `tsv`'s fields.
 #' @param tsv Path of the COPY text-format file.
-#' @param sql_path Path the log-table script is written to.
-#' @param specs The log table specs, named by table.
 #' @return The command, a single string.
-consolidate_stage2_cmd <- function(schema, table, cols, tsv, sql_path,
-                                   specs = link:::.lnk_log_specs()) {
+consolidate_stage_cmd <- function(staging, table, cols, tsv) {
   psql <- "PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg PGUSER=postgres PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1"
-  if (table %in% names(specs)) {
-    writeLines(consolidate_history_sql(schema, table, cols,
-                                       specs[[table]]$pk, tsv), sql_path)
-    return(sprintf("%s -1 -f %s", psql, shQuote(sql_path)))
-  }
-  sprintf("%s -c \"COPY %s.%s (%s) FROM STDIN\" < %s", psql, schema, table,
+  sprintf("%s -c \"COPY %s.%s (%s) FROM STDIN\" < %s", psql, staging, table,
           paste(cols, collapse = ", "), shQuote(tsv))
+}
+
+#' The statements that put a bucket's staged rows in place of the destination's.
+#'
+#' A persist table's rows for the bucket are deleted and the staged ones
+#' inserted. A log table's rows are history (link#354): only a row whose primary
+#' key is staged is replaced (the same build copied again, or a log row whose
+#' `date_end` was set later), and every other row stays, whatever its group. The
+#' log tables come last, so what they lock, which every group a dispatcher
+#' models beside this writes to, is held for the shortest time.
+#'
+#' @param schema,staging Destination and staging schemas.
+#' @param shared_cols Named list: each table's shared columns.
+#' @param bucket Character. The source's watershed groups.
+#' @param specs The log table specs, named by table.
+#' @return A list named by table, each `list(delete = , insert = )`.
+consolidate_swap_sql <- function(schema, staging, shared_cols, bucket,
+                                 specs = link:::.lnk_log_specs()) {
+  wsg_list_sql <- paste0("'", bucket, "'", collapse = ", ")
+  tables <- unlist(consolidate_tables_split(names(shared_cols), specs),
+                   use.names = FALSE)
+  out <- lapply(tables, function(t) {
+    cols <- paste(shared_cols[[t]], collapse = ", ")
+    pk <- specs[[t]]$pk
+    if (!all(pk %in% shared_cols[[t]])) {
+      stop("consolidate_swap_sql: primary key column(s) ",
+           paste(setdiff(pk, shared_cols[[t]]), collapse = ", "), " of ", schema,
+           ".", t, " are not shared by source and destination", call. = FALSE)
+    }
+    list(
+      delete = if (is.null(pk)) {
+        sprintf("DELETE FROM %s.%s WHERE watershed_group_code IN (%s)",
+                schema, t, wsg_list_sql)
+      } else {
+        sprintf("DELETE FROM %s.%s d USING %s.%s s WHERE (%s) = (%s)",
+                schema, t, staging, t, paste0("d.", pk, collapse = ", "),
+                paste0("s.", pk, collapse = ", "))
+      },
+      insert = sprintf("INSERT INTO %s.%s (%s) SELECT %s FROM %s.%s",
+                       schema, t, cols, cols, staging, t))
+  })
+  stats::setNames(out, tables)
+}
+
+#' Run the swap as one transaction, each insert held to the rows staged.
+#'
+#' @param conn DBI connection to the destination.
+#' @param sql What [consolidate_swap_sql()] returns.
+#' @param staged Named integer: rows staged per table.
+#' @return Invisibly `TRUE`; an error rolls every table back.
+consolidate_swap <- function(conn, sql, staged) {
+  DBI::dbWithTransaction(conn, {
+    for (t in names(sql)) {
+      DBI::dbExecute(conn, sql[[t]]$delete)
+      n <- DBI::dbExecute(conn, sql[[t]]$insert)
+      if (!isTRUE(n == staged[[t]])) {
+        stop(t, " took ", n, " rows of ", staged[[t]], " staged", call. = FALSE)
+      }
+    }
+  })
+  invisible(TRUE)
 }
 
 #' Run a command on a source host and judge it by the status it prints.
@@ -196,25 +291,6 @@ consolidate_copy_count <- function(out) {
   as.integer(sub("^COPY ", "", tag))
 }
 
-#' A count of a bucket's rows across tables, as one query.
-#'
-#' The copy is judged on the bucket's own rows, not on whole tables: the
-#' driver consolidates a host while the dispatcher models into the same tables
-#' (link#369), so a whole-table count moves with the dispatcher's own
-#' per-group delete and insert, and a good copy could read as empty.
-#'
-#' @param schema Character. Destination schema.
-#' @param tables Character. Tables to count.
-#' @param bucket Character. The source's watershed groups.
-#' @return A single SQL string returning one column, `n`.
-consolidate_bucket_count_sql <- function(schema, tables, bucket) {
-  wsg_list_sql <- paste0("'", bucket, "'", collapse = ", ")
-  parts <- sprintf(
-    "(SELECT count(*) FROM %s.%s WHERE watershed_group_code IN (%s))",
-    schema, tables, wsg_list_sql)
-  sprintf("SELECT (%s)::bigint AS n", paste(parts, collapse = " + "))
-}
-
 #' link's persist tables among those only the source has.
 #'
 #' A destination missing one of these was not initialised: the dispatcher's
@@ -237,8 +313,8 @@ consolidate_missing_persist <- function(tables) {
 #'
 #' Either way the copy goes wrong: a destination without it would drop which
 #' rule each record counted under, and a destination with it (NOT NULL, in
-#' the key) refuses a source's rows without it, after step 3.5 has deleted the
-#' bucket's persist rows. So both are refused before anything is deleted.
+#' the key) refuses a source's rows without it, once every table has been copied
+#' over. So both are refused before anything is.
 #'
 #' @param dest_cols,src_cols Named lists of column names per table.
 #' @return TRUE when exactly one side carries the column.
@@ -274,27 +350,53 @@ consolidate_link_tables <- function(tables, specs = link:::.lnk_log_specs()) {
            grepl("^streams_habitat_[a-z]+$", tables)]
 }
 
+#' The folder the dumps go to: `link/backup` under the user's state folder.
+#'
+#' run_backup_path() in data-raw/study_area_finish.sh names the same one; a test
+#' holds them equal.
+#'
+#' @return Character path; not made here.
+consolidate_backup_dir <- function() {
+  state <- Sys.getenv("XDG_STATE_HOME")
+  if (!nzchar(state)) state <- file.path(Sys.getenv("HOME"), ".local", "state")
+  file.path(state, "link", "backup")
+}
+
 #' pg_dump the destination schema before anything is copied into it.
 #'
 #' Called once per run by the driver, before the dispatcher's leg writes
 #' (link#369), and by [schema_consolidate()] when `backup = TRUE`. Stops when
 #' pg_dump fails or leaves an empty file: a backup that silently did not
-#' happen is worse than none, because a restore would be attempted from it.
+#' happen is worse than none, because a restore would be attempted from it. So
+#' the dump is written as `<path>.partial` and takes its name once it is whole.
 #'
 #' @param schema Character. Destination schema.
-#' @param path Character. Dump path.
+#' @param path Character. Dump path. The default is in
+#'   [consolidate_backup_dir()], which is made, and closed to other accounts,
+#'   when `path` is in it.
 #' @return `path`, invisibly.
-schema_consolidate_backup <- function(schema, path = sprintf(
-  "/tmp/%s_pre_consolidate_%s.dump", schema, format(Sys.time(), "%Y%m%d%H%M"))) {
+schema_consolidate_backup <- function(schema, path = file.path(
+  consolidate_backup_dir(), sprintf("%s_pre_consolidate_%s.dump", schema,
+                                    format(Sys.time(), "%Y%m%d%H%M")))) {
+  if (identical(dirname(path), consolidate_backup_dir())) {
+    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE, mode = "0700")
+    # An existing folder keeps its own mode, so it is set either way.
+    if (!isTRUE(Sys.chmod(dirname(path), "0700", use_umask = FALSE))) {
+      stop("schema_consolidate_backup: could not make ", dirname(path),
+           " private", call. = FALSE)
+    }
+  }
+  partial <- paste0(path, ".partial")
   message(sprintf("[%s] backup local %s -> %s (provenance.source_artifact is ",
                   format(Sys.time(), "%H:%M:%S"), schema, path),
           "not in it: after restoring, re-run snapshot_bcfp.sh --force so the ",
           "load records match the tables)")
   rc <- system(sprintf(
     "PGHOST=localhost PGPORT=5432 PGDATABASE=fwapg PGUSER=postgres PGPASSWORD=postgres pg_dump --schema=%s -Fc -f %s",
-    schema, shQuote(path)), intern = FALSE)
-  size <- file.size(path)
-  if (rc != 0L || is.na(size) || size == 0) {
+    schema, shQuote(partial)), intern = FALSE)
+  size <- file.size(partial)
+  if (rc != 0L || is.na(size) || size == 0 || !file.rename(partial, path)) {
+    unlink(partial)
     stop("schema_consolidate_backup: pg_dump of ", schema, " failed (exit ",
          rc, ", ", if (is.na(size)) "no file" else paste(size, "bytes"),
          ")", call. = FALSE)
@@ -339,14 +441,12 @@ consolidate_newer_on_dest <- function(dest, src) {
 #'           `"fwapg"`.
 #'     \item `bucket` — REQUIRED character vector of `watershed_group_code`
 #'           values. Drives both the source-side row filter (`COPY (SELECT
-#'           * FROM <t> WHERE wsg IN (bucket)) TO STDOUT`) and the
-#'           destination-side DELETE-WHERE-WSG (clears the bucket on
-#'           destination before the inbound COPY-INSERTs so PK constraints
-#'           don't fire).
+#'           * FROM <t> WHERE wsg IN (bucket)) TO STDOUT`) and which of the
+#'           destination's rows the staged ones replace.
 #'   }
 #' @param backup Logical. If TRUE (default), pg_dump local destination
 #'   before consolidating — rollback safety net. Saved to
-#'   `/tmp/<schema>_pre_consolidate_<TS>.dump`. The driver passes FALSE and
+#'   `<schema>_pre_consolidate_<TS>.dump` in [consolidate_backup_dir()]. The driver passes FALSE and
 #'   takes the run's one backup itself, before its dispatcher leg writes
 #'   ([schema_consolidate_backup()], link#369).
 #' @param dest_conn DBI connection for verification queries. Default
@@ -371,8 +471,8 @@ consolidate_newer_on_dest <- function(dest, src) {
 #'   Pass TRUE to preserve the source for debugging or re-restore. Drop
 #'   is rc-guarded: failed COPY leaves source schema in place for retry.
 #'
-#' @return Invisibly: list of per-source COPY outcomes (ok, stage, rc,
-#'   pre_rows, post_rows).
+#' @return Invisibly: list of per-source COPY outcomes (ok, stage, rc, and for
+#'   a source copied, the rows each table took).
 schema_consolidate <- function(schema,
                                 sources,
                                 backup = TRUE,
@@ -397,7 +497,6 @@ schema_consolidate <- function(schema,
     on.exit(try(DBI::dbDisconnect(dest_conn), silent = TRUE), add = TRUE)
   }
 
-  ts <- format(Sys.time(), "%Y%m%d%H%M")
   log <- function(...) if (verbose) cat(sprintf("[%s] %s\n",
     format(Sys.time(), "%H:%M:%S"), paste0(...)))
 
@@ -411,10 +510,17 @@ schema_consolidate <- function(schema,
   link:::.lnk_log_create_tables(dest_conn, schema)
 
   # 1. Backup destination (rollback safety net).
-  if (backup) {
-    schema_consolidate_backup(schema, sprintf(
-      "/tmp/%s_pre_consolidate_%s.dump", schema, ts))
-  }
+  if (backup) schema_consolidate_backup(schema)
+
+  # 1.5. A staging schema of this call's own, never inside the persist schema,
+  #      where a backup or the closing counts would see it. Dropped on any exit,
+  #      before the connection above closes.
+  staging <- consolidate_staging_create(dest_conn, schema, log)
+  on.exit({
+    try(DBI::dbExecute(dest_conn, sprintf(
+      "DROP SCHEMA IF EXISTS %s CASCADE", staging)), silent = TRUE)
+    try(consolidate_staging_unlock(dest_conn, staging), silent = TRUE)
+  }, add = TRUE, after = FALSE)
 
   results <- list()
   for (i in seq_along(sources)) {
@@ -438,6 +544,30 @@ schema_consolidate <- function(schema,
            "COPY streaming is required.", call. = FALSE)
     }
     wsg_list_sql <- paste0("'", src$bucket, "'", collapse = ", ")
+
+    # 2.5. The source must be another database than the destination's.
+    self_sql <- consolidate_self_sql(staging, schema)
+    self_res <- consolidate_remote(src$host, if (via == "docker") {
+      sprintf("docker exec %s psql -X -U %s -d %s -t -A -c \"%s\"",
+              container, pg_user, pg_db, self_sql)
+    } else {
+      sprintf("PGHOST=localhost PGPORT=5432 PGDATABASE=%s PGUSER=%s PGPASSWORD=postgres psql -X -t -A -c \"%s\"",
+              pg_db, pg_user, self_sql)
+    })
+    self_n <- trimws(self_res$out[nzchar(trimws(self_res$out))])
+    if (self_res$rc != 0L || !identical(self_n, "0")) {
+      self <- self_res$rc == 0L && identical(self_n, "1")
+      log(src$host, " -> ERROR: ", if (self) {
+        "its database is the destination's own"
+      } else {
+        paste0("could not ask whether its database is the destination's own (exit ",
+               self_res$rc, ")")
+      }, " — nothing deleted or copied")
+      results[[src$host]] <- list(
+        ok = FALSE, stage = if (self) "source_is_dest" else "source_identity",
+        rc = if (self) -1L else self_res$rc)
+      next
+    }
 
     # 3. Enumerate persistent tables on BOTH destination AND source,
     # then iterate the intersection. Destination accumulates tables
@@ -609,13 +739,10 @@ schema_consolidate <- function(schema,
       next
     }
 
-    # 3.5. Bucket-aware destination cleanup. DELETE the bucket's WSGs
-    # from every destination PERSIST table BEFORE the COPY-INSERTs so PK
-    # constraints don't fire on the inbound rows. Log tables are left out:
-    # their rows are history, replaced by primary key in step 4 (link#354).
+    # 3.5. What must hold before anything is copied.
     split_tables <- consolidate_tables_split(wgc_tables)
     log_specs <- link:::.lnk_log_specs()
-    # Checked before anything is deleted: never overwrite a group's persist
+    # Never overwrite a group's persist
     # rows with a build older than the one its log already names.
     if ("log" %in% split_tables$history) {
       newest_sql <- sprintf(paste(
@@ -656,9 +783,7 @@ schema_consolidate <- function(schema,
         next
       }
     }
-    # Checked before anything is deleted: a log table whose key is not shared
-    # cannot be replaced by key, and failing at its COPY would leave this
-    # bucket's persist rows already deleted here.
+    # A log table whose key is not shared cannot be replaced by key.
     pk_unshared <- Filter(function(t) !all(log_specs[[t]]$pk %in% shared_cols[[t]]),
                           split_tables$history)
     if (length(pk_unshared) > 0L) {
@@ -668,23 +793,10 @@ schema_consolidate <- function(schema,
                                    rc = -1L, table = pk_unshared[[1]])
       next
     }
-    log(src$host, " -> DELETE bucket (", length(src$bucket),
-        " WSGs) from ", length(split_tables$persist), " tables; ",
-        length(split_tables$history), " log tables keep their history")
-    for (del in consolidate_dest_delete_sql(schema, wgc_tables, src$bucket)) {
-      DBI::dbExecute(dest_conn, del)
-    }
-
-    # 3.6. Snapshot the bucket's rows across the tables, after the DELETE
-    # (its persist rows are gone; its log rows keep their history). The
-    # post-copy check requires a strict increase. Bucket rows only, never
-    # whole tables: the dispatcher may be writing its own groups into the
-    # same tables while this runs (link#369).
-    count_sql <- consolidate_bucket_count_sql(schema, wgc_tables, src$bucket)
-    pre_rows <- as.numeric(DBI::dbGetQuery(dest_conn, count_sql)$n)
 
     # 4. Per-table COPY: bucket-filtered SELECT on source via SSH ->
-    # local temp file -> COPY FROM STDIN on destination.
+    # local temp file -> COPY FROM STDIN into a staging table here. Nothing in
+    # the destination schema is touched until every table has arrived.
     #
     # Two-stage (temp file) instead of one-pipe because the WSG list
     # literal `'A','B','C'` contains single quotes that conflict with
@@ -693,13 +805,10 @@ schema_consolidate <- function(schema,
     # explicitly, no pipefail magic required. Per-table file released
     # between tables; largest case (streams in a 13-WSG bucket) is
     # ~100 MB transient.
-    # 4. Per-table COPY: accumulate copied vs errored sets, do NOT
-    # break on the first per-table failure. Each table's COPY is
-    # independent at the SQL level (separate ssh round-trip, separate
-    # destination COPY transaction). Breaking would leak the partial-
-    # transfer class — caught in link#185 where a fail at table N
-    # silently skipped table N+1..M that DID exist on source.
-    copied_tables <- character()
+    #
+    # Every table is tried, so the log names every one that failed and not
+    # only the first (link#185); any failure leaves the destination as it was.
+    staged <- integer()
     errored_tables <- character()
     first_err_stage <- NA_character_
     first_err_table <- NA_character_
@@ -737,25 +846,21 @@ schema_consolidate <- function(schema,
         unlink(tmpf)
         next
       }
-      # Stage 2: local temp file -> destination COPY FROM STDIN. Same
-      # explicit shared-column list as the source SELECT so the transfer
-      # is by-name (shape-tolerant), not positional. A log table goes
-      # through a one-transaction staged replace by primary key instead, so
-      # its earlier rows for the bucket survive (link#354).
-      sqlf <- tempfile(pattern = sprintf("consolidate_%s_", t),
-                       fileext = ".sql")
-      stage2 <- consolidate_stage2_cmd(schema, t, shared_cols[[t]], tmpf, sqlf,
-                                       log_specs)
-      # A persist table's load is also counted (link#376): the rows the
-      # destination took must be the rows the source sent, one per line of
-      # COPY text, or the table is not copied and its source rows stay. The
-      # bucket total in 4.5 cannot see one table landing short while the
-      # others land.
+      # Stage 2: local temp file -> staging COPY FROM STDIN. Same explicit
+      # shared-column list as the source SELECT so the transfer is by-name
+      # (shape-tolerant), not positional. The load is also counted (link#376):
+      # the rows staged must be the rows the source sent, one per line of COPY
+      # text, or the table has not arrived.
       sent <- as.integer(trimws(system(sprintf("wc -l < %s", shQuote(tmpf)),
                                        intern = TRUE)))
-      dest_out <- suppressWarnings(system(stage2, intern = TRUE))
+      DBI::dbExecute(dest_conn, sprintf("DROP TABLE IF EXISTS %s.%s", staging, t))
+      DBI::dbExecute(dest_conn, sprintf(
+        "CREATE UNLOGGED TABLE %s.%s AS SELECT %s FROM %s.%s WITH NO DATA",
+        staging, t, col_list, schema, t))
+      dest_out <- suppressWarnings(system(
+        consolidate_stage_cmd(staging, t, shared_cols[[t]], tmpf), intern = TRUE))
       rc_dest <- attr(dest_out, "status") %||% 0L
-      unlink(c(tmpf, sqlf))
+      unlink(tmpf)
       if (rc_dest != 0L) {
         log(src$host, " -> WARN: dest_copy failed on table '", t,
             "' (continuing)")
@@ -765,20 +870,18 @@ schema_consolidate <- function(schema,
         }
         next
       }
-      if (!t %in% names(log_specs)) {
-        took <- consolidate_copy_count(dest_out)
-        if (!identical(took, sent)) {
-          log(src$host, " -> WARN: dest_copy on table '", t, "' took ",
-              took, " rows of ", sent, " sent (continuing)")
-          errored_tables <- c(errored_tables, t)
-          if (is.na(first_err_table)) {
-            first_err_stage <- "copy_count"; first_err_table <- t
-          }
-          next
+      took <- consolidate_copy_count(dest_out)
+      if (!identical(took, sent)) {
+        log(src$host, " -> WARN: dest_copy on table '", t, "' took ",
+            took, " rows of ", sent, " sent (continuing)")
+        errored_tables <- c(errored_tables, t)
+        if (is.na(first_err_table)) {
+          first_err_stage <- "copy_count"; first_err_table <- t
         }
+        next
       }
-      copied_tables <- c(copied_tables, t)
-      log(src$host, " -> ", t, " copied in ", sprintf("%.1f",
+      staged[[t]] <- took
+      log(src$host, " -> ", t, " staged in ", sprintf("%.1f",
           as.numeric(difftime(Sys.time(), t_start, units = "secs"))), " s")
     }
     if (length(errored_tables) > 0L) {
@@ -786,33 +889,40 @@ schema_consolidate <- function(schema,
           " of ", length(wgc_tables), " tables failed: ",
           paste(errored_tables, collapse = ", "),
           " (first failure: ", first_err_stage, " on '",
-          first_err_table, "')")
+          first_err_table, "'); the destination's rows are as they were")
       results[[src$host]] <- list(
         ok = FALSE, stage = first_err_stage, rc = -1L,
         table = first_err_table,
-        copied = copied_tables, errored = errored_tables,
+        copied = character(), errored = errored_tables,
         skipped_source_only = skipped_source_only,
         skipped_dest_only = skipped_dest_only)
       next
     }
 
-    # 4.5. Verify COPY pipeline moved data. Exit code 0 on every per-
-    # table COPY + no net new rows in the target schema means the
-    # source's filtered SELECT returned 0 rows (e.g. a host that ran
-    # zero WSGs because its bucket was misconfigured, or a typo) —
-    # flag as failure so the operator notices instead of treating it
-    # as a successful no-op.
-    #
-    # `count(*)` is the authoritative source (NOT
-    # `pg_stat_user_tables.n_live_tup`, which lags the commit
-    # asynchronously), over this bucket's rows (3.6).
-    post_rows <- as.numeric(DBI::dbGetQuery(dest_conn, count_sql)$n)
-    if (post_rows <= pre_rows) {
-      log(src$host, " -> WARN: COPY pipeline rc=0 but row count did not ",
-          "increase (", pre_rows, " -> ", post_rows, ") — flagging as failure")
-      results[[src$host]] <- list(ok = FALSE, stage = "copy_empty",
-                                   rc = 0L,
-                                   pre_rows = pre_rows, post_rows = post_rows)
+    # 4.5. A source that sent no persist rows at all is a failure, not an empty
+    # success (a host that ran zero WSGs because its bucket was misconfigured,
+    # or a typo), and must not clear what is here. Judged on the rows staged:
+    # they are this source's alone, whatever a dispatcher writes meanwhile
+    # (link#369), and a second collect of the same groups stages them again.
+    if (sum(staged[split_tables$persist]) == 0L) {
+      log(src$host, " -> WARN: the source sent no rows for its bucket; ",
+          "flagging as failure, and the destination's rows are as they were")
+      results[[src$host]] <- list(ok = FALSE, stage = "copy_empty", rc = 0L)
+      next
+    }
+
+    # 4.6. Put the staged rows in place of the bucket's, in one transaction.
+    log(src$host, " -> replace the bucket (", length(src$bucket), " WSGs) in ",
+        length(split_tables$persist), " tables; ", length(split_tables$history),
+        " log tables keep their history")
+    swapped <- tryCatch(
+      consolidate_swap(dest_conn, consolidate_swap_sql(
+        schema, staging, shared_cols, src$bucket, log_specs), staged),
+      error = function(e) conditionMessage(e))
+    if (!isTRUE(swapped)) {
+      log(src$host, " -> ERROR: the replace failed and was rolled back; the ",
+          "destination's rows are as they were: ", swapped)
+      results[[src$host]] <- list(ok = FALSE, stage = "swap", rc = -1L)
       next
     }
 
@@ -834,12 +944,9 @@ schema_consolidate <- function(schema,
       # Build a single multi-statement psql -c "..." for tables we
       # successfully COPYed. `;`-separated DELETE statements wrapped in
       # one psql invocation — fewer ssh round-trips than per-table.
-      # Use `copied_tables`, NOT `wgc_tables`: only delete from source
-      # the tables we actually transferred; tables we didn't copy stay
-      # intact on source (e.g. if a table errored, keep its data for
-      # debugging or retry).
+      # Reached only when every table arrived and was swapped in.
       delete_stmts <- paste(
-        vapply(copied_tables, function(t) sprintf(
+        vapply(names(staged), function(t) sprintf(
           "DELETE FROM %s.%s WHERE watershed_group_code IN (%s)",
           schema, t, wsg_list_sql), character(1)),
         collapse = "; ")
@@ -863,8 +970,8 @@ schema_consolidate <- function(schema,
 
     results[[src$host]] <- list(
       ok = TRUE, stage = "complete",
-      pre_rows = pre_rows, post_rows = post_rows,
-      copied = copied_tables, errored = character(),
+      rows = staged,
+      copied = names(staged), errored = character(),
       skipped_source_only = skipped_source_only,
       skipped_dest_only = skipped_dest_only)
   }

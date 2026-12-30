@@ -1,8 +1,8 @@
 Package: link
 Title: Develop, Test and Communicate Intrinsic Habitat and Connectivity
     Models for the BC Freshwater Atlas Stream Network
-Version: 0.122.0
-Date: 2026-12-29
+Version: 0.126.0
+Date: 2026-12-30
 Authors@R: c(
     person("Allan", "Irvine", , "al@newgraphenvironment.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-3495-2128",
@@ -41,9 +41,9 @@ Imports:
     utils,
     yaml
 Remotes:
-    NewGraphEnvironment/crate,
+    NewGraphEnvironment/crate@v0.28.0,
     NewGraphEnvironment/fresh@v0.62.0,
-    NewGraphEnvironment/gq,
+    NewGraphEnvironment/gq@v0.25.2,
     NewGraphEnvironment/wet@v0.4.7
 Suggests:
     bcdata,

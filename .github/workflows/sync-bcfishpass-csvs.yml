@@ -13,10 +13,13 @@
 #            label, NOT auto-merged. Workflow exits non-zero so the
 #            Actions tab shows red. Coordinated review across link /
 #            fresh / crate is required before merging -- see link#64.
-#   review -- an output token's spec moved (a presence cell, say) or a
-#            bundle no longer loads after the write. Auto-PR opens with
-#            `token-review` label, NOT auto-merged, red run. The PR body
-#            names the vocabulary row to add (link#429).
+#   review -- an output token's spec moved (a presence cell, say), a
+#            bundle no longer loads after the write, a copy has no rows or
+#            more than 5 fewer than before or is not UTF-8 text, link's test
+#            suite fails on the new files, or the bucket changed between the two jobs. Auto-PR
+#            opens with `token-review` label, NOT auto-merged, red run. The
+#            PR body says which: the vocabulary row to add (link#429), the
+#            file and its row counts, or the tests that failed.
 #   none  -- no drift, exit clean.
 #
 # Cadence rationale: bcfishpass tunnel rebuilds Tuesdays ~13:25 PDT
@@ -33,10 +36,18 @@
 # NewGraphEnvironment/db_newgraph#4 / PR #5). Eliminates GitHub-API
 # SHA-walking and pins each sync to the exact rebuild SHA.
 #
-# Caveat: PRs created by GITHUB_TOKEN do not trigger downstream
-# workflows. Today none exist, so this is benign. If R-CMD-check is
-# added later, switch to a PAT-backed token or run checks here before
-# merging.
+# Two jobs. `compare` installs link, runs the sync and link's test suite,
+# with a read-only token. `commit` holds the write token and installs
+# nothing: it takes the files `compare` hands over, checks them against its
+# own fetch of the bucket (data-raw/sync_bcfishpass_csvs_verify.py), then
+# commits, opens the PR and merges a `byte` one.
+#
+# PRs created by GITHUB_TOKEN do not trigger other workflows, so
+# R-CMD-check.yaml does not run on them. `compare` runs the same suite as its
+# source-tests job (data-raw/source_tests_run.R) on the new files instead.
+#
+# Run from any branch but main (workflow_dispatch), the PR opens into that
+# branch and is never merged; the run ends red like a held week.
 
 name: sync-bcfishpass-csvs
 
@@ -45,47 +56,146 @@ on:
     - cron: '0 11 * * WED'  # 11:00 UTC Wed = 4 AM PDT, 1h after upstream dump (db_newgraph#7 cadence)
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
-  sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      kind: ${{ steps.hand_over.outputs.kind }}
+    env:
+      GITHUB_PAT: ${{ github.token }}
+      R_KEEP_PKG_SOURCE: yes
     steps:
+      # The whole history: the vocabulary's append-only test reads origin/main.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
+          persist-credentials: false
+
+      - uses: r-lib/actions/setup-pandoc@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
 
       - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           use-public-rspm: true
 
-      # Install link from the local checkout (DESCRIPTION-driven so httr,
-      # jsonlite, crate, yaml, digest, etc. all come along).
+      # DESCRIPTION-driven, so httr, jsonlite, crate, yaml, digest, etc. all
+      # come along, with what the test suite needs.
       - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
-          extra-packages: |
-            local::.
+          extra-packages: any::devtools, any::pkgload
 
       - name: Run sync script
         run: Rscript data-raw/sync_bcfishpass_csvs.R
 
-      - name: Open PR (auto-merge byte drift; halt on shape drift)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Copied out before anything else runs: the files the sync says it wrote,
+      # flat, each named for its path with "/" as "__".
+      - name: Set aside the files the sync wrote
+        id: sync
         run: |
           set -euo pipefail
-          DRIFT_KIND="$(cat /tmp/sync_drift_kind 2>/dev/null || echo none)"
-          echo "Drift kind: $DRIFT_KIND"
+          KIND="$(cat /tmp/sync_drift_kind)"
+          echo "Drift kind: $KIND"
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+          mkdir "$RUNNER_TEMP/handed"
+          [[ "$KIND" != "none" ]] || exit 0
+          while IFS= read -r f; do
+            cp "$f" "$RUNNER_TEMP/handed/${f//\//__}"
+          done < /tmp/sync_files
+          cp /tmp/sync_summary.md "$RUNNER_TEMP/handed/summary.md"
+
+      # link is installed again from the checkout, so the tests that run
+      # library(link) read the new files. A failure or a timeout holds the week
+      # for a person (next step); it never ends the job.
+      - name: Test link on the new files
+        id: suite
+        if: steps.sync.outputs.kind == 'byte'
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          R CMD INSTALL --no-docs .
+          Rscript data-raw/source_tests_run.R 2>&1 | tee /tmp/sync_suite.log
+
+      - name: Settle the kind
+        id: hand_over
+        env:
+          KIND: ${{ steps.sync.outputs.kind }}
+          SUITE: ${{ steps.suite.outcome }}
+        run: |
+          set -euo pipefail
+          if [[ "$KIND" == "byte" && "$SUITE" != "success" ]]; then
+            KIND=review
+            WHY="$(grep '^Error: ' /tmp/sync_suite.log | tail -n 1 || true)"
+            {
+              echo
+              echo "## The test suite did not pass on these files"
+              echo
+              echo "${WHY:-It did not finish: see the log of the run below.}"
+              echo
+              echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            } >> "$RUNNER_TEMP/handed/summary.md"
+          fi
+          echo "$KIND" > "$RUNNER_TEMP/handed/drift_kind"
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.hand_over.outputs.kind != 'none'
+        with:
+          name: sync
+          path: ${{ runner.temp }}/handed
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  commit:
+    needs: compare
+    if: needs.compare.outputs.kind != 'none'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HANDED_KIND: ${{ needs.compare.outputs.kind }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sync
+          path: ${{ runner.temp }}/handed
+
+      - name: Check the files and write them into the checkout
+        id: verify
+        run: |
+          set -euo pipefail
+          KIND="$(python3 -I data-raw/sync_bcfishpass_csvs_verify.py \
+            --handed "$RUNNER_TEMP/handed" --kind "$HANDED_KIND" --summary-out /tmp/sync_summary.md)"
+          echo "Kind to act on: $KIND"
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+
+      - name: Open PR (auto-merge byte drift on main; halt on the rest)
+        env:
+          DRIFT_KIND: ${{ steps.verify.outputs.kind }}
+        run: |
+          set -euo pipefail
+          TITLE="csv-sync: pull bcfishpass overrides"
+          LABEL=()
           case "$DRIFT_KIND" in
-            none)
-              echo "No drift -- exit clean"
-              exit 0
+            byte)
               ;;
-            byte|shape|review)
-              # fallthrough to PR creation
+            shape)
+              TITLE="csv-sync: SHAPE DRIFT -- pull bcfishpass overrides"
+              LABEL=(--label schema-drift)
+              ;;
+            review)
+              TITLE="csv-sync: REVIEW -- pull bcfishpass overrides"
+              LABEL=(--label token-review)
               ;;
             *)
               echo "Unknown drift kind: '$DRIFT_KIND' -- failing loud"
@@ -107,58 +217,39 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add inst/extdata/configs/ data-raw/logs/bcfp_baselines.csv
-          if [[ "$DRIFT_KIND" == "shape" ]]; then
-            git commit -m "csv-sync: SHAPE DRIFT -- pull bcfishpass overrides ${DATESTAMP}"
-          elif [[ "$DRIFT_KIND" == "review" ]]; then
-            git commit -m "csv-sync: TOKEN REVIEW -- pull bcfishpass overrides ${DATESTAMP}"
-          else
-            git commit -m "csv-sync: pull bcfishpass overrides ${DATESTAMP}"
-          fi
+          git commit -m "$TITLE $DATESTAMP"
           git push -u origin "$BRANCH"
 
-          BODY_FILE=/tmp/sync_summary.md
-          if [[ ! -f "$BODY_FILE" ]]; then
-            echo "Auto-generated CSV sync." > "$BODY_FILE"
-          fi
+          # Ensure the label exists; ignore "already exists" errors. GitHub
+          # refuses a description over 100 characters.
+          case "$DRIFT_KIND" in
+            shape)
+              gh label create schema-drift \
+                --color B60205 \
+                --description "Upstream CSV shape changed: coordinated link/fresh/crate review needed before merging" \
+                || true
+              ;;
+            review)
+              gh label create token-review \
+                --color FBCA04 \
+                --description "A synced CSV moves a token, breaks a bundle, lost many rows or fails a test: read the PR body" \
+                || true
+              ;;
+          esac
 
-          if [[ "$DRIFT_KIND" == "shape" ]]; then
-            # Ensure label exists; ignore "already exists" error.
-            gh label create schema-drift \
-              --color B60205 \
-              --description "Upstream CSV shape changed (column rename / add / remove / reshape) -- coordinated link/fresh/crate review needed before merging" \
-              || true
-            PR_URL=$(gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "csv-sync: SHAPE DRIFT -- pull bcfishpass overrides ${DATESTAMP}" \
-              --body-file "$BODY_FILE" \
-              --label schema-drift)
-            echo "Created shape-drift PR (NOT auto-merged): $PR_URL"
-            # Fail loud so the Actions tab shows red and someone notices.
+          PR_URL=$(gh pr create \
+            --base "$GITHUB_REF_NAME" \
+            --head "$BRANCH" \
+            --title "$TITLE $DATESTAMP" \
+            --body-file /tmp/sync_summary.md \
+            "${LABEL[@]}")
+          echo "Created $DRIFT_KIND PR: $PR_URL"
+
+          # Only a byte week on main merges. Anything else fails loud, so the
+          # Actions tab shows red and someone notices.
+          if [[ "$DRIFT_KIND" != "byte" || "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "NOT merged"
             exit 2
-          elif [[ "$DRIFT_KIND" == "review" ]]; then
-            gh label create token-review \
-              --color FBCA04 \
-              --description "A synced bcfishpass CSV moves an output token or breaks a bundle's overlay -- add the vocabulary row or fix the overlay before merging" \
-              || true
-            PR_URL=$(gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "csv-sync: TOKEN REVIEW -- pull bcfishpass overrides ${DATESTAMP}" \
-              --body-file "$BODY_FILE" \
-              --label token-review)
-            echo "Created token-review PR (NOT auto-merged): $PR_URL"
-            exit 2
-          else
-            PR_URL=$(gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "csv-sync: pull bcfishpass overrides ${DATESTAMP}" \
-              --body-file "$BODY_FILE")
-            echo "Created byte-drift PR: $PR_URL"
-            # Plain `--merge` (no `--auto`): main has no branch protection
-            # rules, so `--auto` errors with "Pull request Branch does not
-            # have required protected branch rules". When/if branch protection
-            # is added, swap to `--auto` so the merge queues against checks.
-            gh pr merge "$PR_URL" --merge --delete-branch
           fi
+          # Plain `--merge`, not `--auto`: the tests ran in `compare`.
+          gh pr merge "$PR_URL" --merge --delete-branch

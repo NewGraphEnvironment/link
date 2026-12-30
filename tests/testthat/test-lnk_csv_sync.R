@@ -184,3 +184,58 @@ test_that("a trial write that loads only with a warning is reported", {
   tr <- link:::.lnk_sync_trial(src, stats::setNames(list(new), rel))
   expect_match(tr$error, "warned:")
 })
+
+test_that("a copy is held with no rows left, or more than 5 fewer", {
+  old <- withr::local_tempfile(fileext = ".csv")
+  csv <- function(n, eol = "\n", end = eol) {
+    charToRaw(paste0(paste(c("id,note", sprintf("%d,x", seq_len(n))),
+                           collapse = eol), end))
+  }
+  writeBin(csv(20), old)
+  lost <- function(bytes) link:::.lnk_sync_rows_lost(old, bytes)
+
+  expect_identical(lost(csv(15)), list(old = 20L, new = 15L, held = FALSE))
+  expect_identical(lost(csv(14)), list(old = 20L, new = 14L, held = TRUE))
+  expect_false(lost(csv(500))$held)
+  # No rows left is held however few there were.
+  expect_identical(lost(csv(0)), list(old = 20L, new = 0L, held = TRUE))
+  expect_identical(lost(charToRaw("id,note"))$new, 0L)
+  expect_identical(lost(raw(0)), list(old = 20L, new = 0L, held = TRUE))
+  writeBin(csv(2), old)
+  expect_true(lost(csv(0))$held)
+  expect_false(lost(csv(1))$held)
+})
+
+test_that("rows are CSV records, whatever the line ends (#429's copies)", {
+  # Written as bytes: a byte-order mark, CRLF, no final newline, a quoted
+  # newline and blank lines, each beside the count a reader of rows gives.
+  # sync_bcfishpass_csvs_verify.py is held to the same files.
+  dir <- testthat::test_path("fixtures", "csv_sync_rows")
+  want <- utils::read.csv(file.path(dir, "expected.csv"))
+  got <- vapply(file.path(dir, want$file), link:::.lnk_sync_rows, integer(1),
+                USE.NAMES = FALSE)
+  expect_identical(got, want$rows)
+})
+
+test_that("a copy with no rows makes no overlay row or exclusion redundant", {
+  d <- bundle_dir("default")
+  base <- withr::local_tempfile(fileext = ".csv")
+  # An empty file, blank lines only, and a header alone: the sync goes on to
+  # hold the week for each, so none may stop it here.
+  for (bytes in list(raw(0), charToRaw("\n\n"), charToRaw("watershed_group_code,observation_key\n"))) {
+    writeBin(bytes, base)
+    expect_identical(link:::.lnk_sync_rows(base), 0L)
+    expect_identical(nrow(link:::.lnk_sync_overlay_redundant(
+      base, file.path(d, "overrides/wsg_species_presence_overlay.csv"))), 0L)
+    expect_identical(link:::.lnk_sync_exclusions_redundant(
+      base, file.path(d, "overrides/observation_exclusions_link.csv")), character(0))
+  }
+})
+
+test_that("a copy that is not UTF-8 text is told from one that is", {
+  text <- link:::.lnk_sync_is_text
+  expect_true(text(charToRaw("id,note\n1,\u00e9\n")))
+  expect_true(text(raw(0)))
+  expect_false(text(c(charToRaw("id,note\n1,"), as.raw(0xe9), charToRaw("\n"))))
+  expect_false(text(c(charToRaw("id,note\n1,"), as.raw(0x00), charToRaw("\n"))))
+})

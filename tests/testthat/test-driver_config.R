@@ -5,7 +5,9 @@
 # the source-tests job in .github/workflows/R-CMD-check.yaml does so in CI.
 # LNK_TEST_DRIVER_DIR points the tests at a mutant copy of data-raw/ (proving
 # they fail). Mutate only the shell drivers that way: a mutant R driver that
-# accepts a config connects to the local fwapg and models for real.
+# accepts a config connects to the local fwapg and models for real. A shell
+# driver without a refusal goes on too, so a test of one that stands before a
+# write runs a copy whose writer is a stub.
 
 driver_path <- function(name) {
   d <- Sys.getenv("LNK_TEST_DRIVER_DIR",
@@ -102,6 +104,61 @@ test_that("the study-area driver's refusal comes before its focal-count check", 
   r <- run_sh_driver("study_area_run.sh", "--preflight-only")
   expect_match(r$out, "--config=<bundle> is required", fixed = TRUE)
   expect_no_match(r$out, "need exactly", fixed = TRUE)
+})
+
+test_that("--cy-workspaces= takes names the driver may make and destroy", {
+  ws <- function(x) {
+    run_sh_driver("study_area_run.sh",
+                  c("--config=bcfishpass", shQuote(paste0("--cy-workspaces=", x))))
+  }
+  for (bad in c("default", "job1,default", "-x", "job1,,job2", "job1,", "a b", "a;b", "a/b", "_a")) {
+    r <- ws(bad)
+    expect_gt(r$status, 0L, label = bad)
+    expect_match(r$out, "FATAL: --cy-workspaces=", info = bad)
+    # refused before the count of --focal lists, which comes before any write
+    expect_no_match(r$out, "need exactly", info = bad)
+  }
+  # a scheduled run's names and an operator's pass, and stop at the next check
+  for (ok in c("sched-20261216-w1", "job1", "job1,job2", "default2", "sched-20261216-w1,sched-20261216-w2")) {
+    r <- ws(ok)
+    expect_no_match(r$out, "--cy-workspaces=", fixed = TRUE, info = ok)
+    expect_match(r$out, "need exactly", info = ok)
+  }
+})
+
+test_that("--preflight-only refuses --refresh-primitives before anything is written", {
+  drv <- readLines(driver_path("study_area_run.sh"))
+  # From a copy of the scripts whose loader is a stub: a driver without this
+  # refusal goes on to run the loader, which reloads the local database.
+  d <- withr::local_tempdir()
+  dir.create(file.path(d, "data-raw"))
+  file.copy(list.files(dirname(driver_path("study_area_run.sh")), "[.]sh$", full.names = TRUE),
+            file.path(d, "data-raw"))
+  loaded <- file.path(d, "loaded")
+  writeLines(c(sprintf("touch %s", shQuote(loaded)), "exit 1"),
+             file.path(d, "data-raw", "snapshot_bcfp.sh"))
+  # what the driver asks R before the refresh: the config's schema and discharge
+  dir.create(file.path(d, "bin"))
+  writeLines(c("#!/bin/sh", 'case "$*" in *discharge_source*) printf fwapg ;; *) printf fresh ;; esac'),
+             file.path(d, "bin", "Rscript"))
+  Sys.chmod(file.path(d, "bin", "Rscript"), "755")
+  withr::local_path(file.path(d, "bin"))
+  system2("git", c("-C", shQuote(d), "init", "-q", "-b", "main"))
+  system2("git", c("-C", shQuote(d), "-c", "user.name=t", "-c", "user.email=t@t", "commit",
+                   "-q", "--allow-empty", "--no-verify", "-m", "x"))
+  withr::local_envvar(LNK_TEST_DRIVER_DIR = file.path(d, "data-raw"))
+  r <- run_sh_driver("study_area_run.sh", c("--config=bcfishpass", "--preflight-only",
+                                            "--refresh-primitives"))
+  expect_false(file.exists(loaded))
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "it takes no --refresh-primitives", fixed = TRUE)
+  expect_no_match(r$out, "=== study_area_run", fixed = TRUE)
+  # in a real run the refresh stays before the checks that read its tables' age
+  refresh <- grep('^if \\[ "\\$REFRESH_PRIMITIVES" = "1" \\]; then$', drv)
+  check <- grep("^preflight_local \\|\\|", drv)
+  expect_length(refresh, 1L)
+  expect_length(check, 1L)
+  expect_lt(refresh, check)
 })
 
 test_that("a standalone run needs a label, and a dispatched run does not", {
@@ -241,6 +298,40 @@ test_that("barriers_seed.R refuses before any database (link#480)", {
                                           "--root=x"))
   expect_true(r$status != 0L)
   expect_match(r$out, "their barrier rows differ", fixed = TRUE)
+})
+
+test_that("the driver's refresh goes on past an unwritten ledger row only", {
+  # The refresh block, cut from the driver by its own lines and run beside a stub
+  # loader: whole, the driver would go on to a real run.
+  sh <- readLines(driver_path("study_area_run.sh"))
+  from <- grep('^if \\[ "\\$REFRESH_PRIMITIVES" = "1" \\]; then$', sh)
+  expect_length(from, 1L)
+  to <- from - 1L + grep("^fi$", sh[from:length(sh)])[1]
+  run <- function(rc) {
+    d <- withr::local_tempdir()
+    dir.create(file.path(d, "data-raw"))
+    writeLines(c('echo "conn ${SNAPSHOT_BCFP_CONN:-none} $PGHOST/$PGDATABASE"', sprintf("exit %d", rc)),
+               file.path(d, "data-raw", "snapshot_bcfp.sh"))
+    writeLines(c("set -euo pipefail", "phase_begin() { :; }; phase_end() { :; }; phase_skip() { :; }",
+                 sprintf("REPO_ROOT=%s; LOG_DIR=%s; TS=T0; REFRESH_PRIMITIVES=1", shQuote(d), shQuote(d)),
+                 sh[from:to], "echo went on"), file.path(d, "block.sh"))
+    out <- suppressWarnings(system2("bash", shQuote(file.path(d, "block.sh")),
+                                    stdout = TRUE, stderr = TRUE))
+    list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L,
+         log = readLines(file.path(d, "T0_snapshot.log")))
+  }
+  # into the database the run reads, whatever this host's settings name
+  expect_identical(run(0L)$log, "conn caller localhost/fwapg")
+  expect_match(run(0L)$out, "primitives refreshed .*\nwent on$")
+  r <- run(110L)
+  expect_match(r$out, "WARN: .*ledger row could not be written")
+  expect_match(r$out, "went on$")
+  for (rc in c(1L, 111L)) {
+    r <- run(rc)
+    expect_identical(r$status, 1L)
+    expect_match(r$out, "FATAL: snapshot_bcfp.sh failed")
+    expect_no_match(r$out, "went on")
+  }
 })
 
 # A schema name goes into SQL and into a shell line, so each driver that takes

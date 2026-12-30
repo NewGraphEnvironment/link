@@ -20,7 +20,7 @@ One-time setup so `lnk_pipeline_crossings()` (link#138) and parity comparisons c
 
 ### Prereqs
 
-- Local Postgres with PostGIS. `PGUSER`/`PGPASSWORD`/`PGHOST`/`PGPORT`/`PGDATABASE` env vars or `~/.pgpass` (or a single `DATABASE_URL`).
+- Local Postgres with PostGIS. `PGUSER`/`PGPASSWORD`/`PGHOST`/`PGPORT`/`PGDATABASE` env vars (or a single `DATABASE_URL`). A host's settings file (`data-raw/scheduler/README.md`) decides over these, unless `SNAPSHOT_BCFP_CONN=caller` is set. The script prints which database it uses before it writes, without the password.
 - Python `bcdata` CLI: `uv tool install bcdata==0.16.0.post1`.
 - GDAL `ogr2ogr` with GeoJSON + Parquet drivers.
 - `curl`, `unzip`.
@@ -87,7 +87,7 @@ Run-adjacent helpers (planning, consolidation across hosts).
 
 | Script | Purpose |
 |--------|---------|
-| `schema_consolidate.R` | Per-table, bucket-filtered `COPY` from each source host over ssh into the dispatcher. Deletes each source's bucket from the destination's persist tables before copying; the three log tables it copies (`log`, `log_input`, `log_recompute`) are history, so on the destination their rows are replaced by primary key and never deleted by group, and a source is refused if a group that has a destination log row has an older or no log row on the source (#354). `ok = TRUE` requires every table's COPY to succeed and the row count to rise. |
+| `schema_consolidate.R` | Per-table, bucket-filtered `COPY` from each source host over ssh into the dispatcher. The rows are loaded into a staging schema first and replace the bucket's in the destination's persist tables in one transaction, once every table has arrived, so a failed copy leaves the old rows; the three log tables it copies (`log`, `log_input`, `log_recompute`) are history, so on the destination their rows are replaced by primary key and never deleted by group, and a source is refused if a group that has a destination log row has an older or no log row on the source (#354). `ok = TRUE` requires every table's COPY to succeed and the source to have sent persist rows. |
 
 ## Analysis (post-run)
 
@@ -98,7 +98,6 @@ Read persistent state, emit comparisons / methodology evidence.
 | `streams_parent_build.R` | Builds `<schema>.streams_parent` (each full segment's minimal parent, `lnk_streams_parent()`) for every group two persist schemas both hold, after judging the pair once (`streams_parent.R`, over `pretest.R`): closed clean builds, one code, config, fresh and token set per schema, `cut-min` (or a numbered successor) against `cut-full-*`, the same species, and no modelling-path change between the two `link_sha`s (#444). `--verify` names groups a re-model has left stale. Args: `--schema=`, `--schema-minimal=`, `--out=` (no default), `[--wsgs=]`, `[--verify]`. |
 | `query_mad_width_equivalent.R` | The modelled channel width at which streams in a persist schema reach a mean annual discharge: the reverse of `query_width_mad_equivalent.R` (#364; 3 m³/s → 15 m). Writes `mad_width_*` to `--out` (default `data-raw/logs/wetland_door_364/`). |
 | `query_schema_delta.R` | Compares per-species spawn / rear km between two persistent fresh schemas. Province-wide totals + per-WSG breakdowns + shift breadth. Replaces inline `Rscript -e '…'` SQL — schema-vs-schema deltas are versioned now. Args: `<baseline_schema> <experiment_schema> [species_csv]`. |
-| `compare_adms.R` | One-shot ADMS-only comparison (legacy single-WSG diagnostic). Superseded by `compare_bcfishpass_wsg.R` for parametric reuse. |
 
 ## Data preparation / artifacts
 
@@ -107,7 +106,9 @@ Generate package-shipped data, hex sticker, vignette inputs.
 | Script | Purpose |
 |--------|---------|
 | `build_rules.R` | Regenerates `inst/extdata/configs/<bundle>/rules.yaml` from each bundle's `dimensions.csv` via `lnk_rules_build()`. Run after editing dimensions. |
-| `sync_bcfishpass_csvs.R` | Pulls latest upstream `bcfishpass/data/` CSVs into `inst/extdata/configs/bcfishpass/overrides/`. Daily CI workflow runs this. |
+| `sync_bcfishpass_csvs.R` | Pulls the latest bcfishpass CSVs from `s3://fresh-bc/bcfishpass/csvs/` into the `bcfishpass` and `default` bundles' `overrides/`. The weekly workflow (`sync-bcfishpass-csvs.yml`) runs it. RUNBOOK, "The weekly sync". |
+| `sync_bcfishpass_csvs_verify.py` | Checks the files that run hands to the workflow's `commit` job against the bucket, then writes them. Standard library only; `python3 -I`. |
+| `source_tests_run.R` | Runs the test suite from the checkout and stops on a failure or a skip for a reason not on its list. `R-CMD-check.yaml`'s `source-tests` job and the weekly sync run it. |
 | `regen_provenance.R` | Recomputes `provenance:` checksums in each bundle's `config.yaml` after data file edits. Audited by `audit_configs.R`. |
 | `audit_configs.R` | Drift audit across rules / dimensions / parameters / overrides / provenance for every config bundle. Run before any provincial trifecta to catch staleness. |
 | `testdata.R` | Generates test fixtures committed to `inst/testdata/`. |
@@ -134,7 +135,7 @@ New scripts are `<noun>_<verb>[-detail]` (noun first: `wsg_run_one.R`,
 Verb-first scripts that predate the rule keep their names, forward-only,
 because each is cited by path from `research/`, `planning/archive/`, `R/`,
 `tests/`, `inst/` or `.github/`: `build_minutes_append.R`, `build_rules.R`,
-`build_species_views.R`, `compare_adms.R`, `compare_rollups.R`,
+`build_species_views.R`, `compare_rollups.R`,
 `exp_gradient_extra_breaks.R`, `query_*.R`, `regen_provenance.R`,
 `regress_dams_isolation.R`, `rule_flexibility_*.R`, `snapshot_bcfp.sh` (and its
 lib), `sync_bcfishpass_csvs.R`, `test_sequential_breaking.R`. `make_hexsticker.R`
@@ -146,8 +147,12 @@ Run artifacts land in subdirectories of `data-raw/logs/` keyed by topic:
 
 - `provincial_parity/`, `provincial_default/`, `provincial_default_extrabreaks/` — per-WSG RDS + per-WSG times CSV from the retired `wsgs_run_host.R` (old runs only).
 - `methodology_delta/` — schema-vs-schema delta RDS from `methodology_delta_query.R`.
-- `dumps_<schema>/` — pg_dump custom-format files from `schema_consolidate.R`.
 - `<TS>_*.txt` — orchestrator + per-host run logs.
+
+The dumps of a persist schema (`pg_dump` custom format) go outside the checkout,
+to a private folder: `${XDG_STATE_HOME:-~/.local/state}/link/backup/`.
+`study_area_run.sh` leaves one per schema there, the last good run's
+(`<schema>_pre_run.dump`), and keeps a failed run's beside it.
 
 Reusable helper scripts read from these directories without hardcoded
 filenames where possible (newest-by-mtime wins).

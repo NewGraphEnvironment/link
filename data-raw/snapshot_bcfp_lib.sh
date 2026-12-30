@@ -4,7 +4,8 @@
 # function with stubs on PATH. Runs under macOS /bin/bash 3.2 and bash 5: no
 # mapfile, no ${var,,}, no arrays.
 #
-# Reads: PSQL (the psql command line, word-split on use), DATABASE_URL.
+# Reads: PSQL (the psql command line, word-split on use), DATABASE_URL (an address
+# with no password in it; PGPASSWORD carries that).
 # Tunables (environment):
 #   SNAPSHOT_BCFP_BC2PG_ATTEMPTS  bc2pg attempts per table before the WFS fallback (3)
 #   SNAPSHOT_BCFP_BC2PG_BACKOFF   seconds x attempt number between attempts (30)
@@ -19,6 +20,64 @@
 
 SNAPSHOT_BCFP_WFS="${SNAPSHOT_BCFP_WFS:-https://openmaps.gov.bc.ca/geo/pub/wfs}"
 
+# snap_address <address>: split postgresql://user:password@host[:port]/db into
+# SNAP_ADDRESS, the same without the password, and SNAP_PASSWORD, decoded and
+# empty when it holds none. A command line is there for every user of the machine
+# to read, and tools print the address they were given, so the address must be one
+# that can be shown. The password runs to the first @, as psql reads it, and may
+# hold anything but a / or a space unencoded (a % is read as the start of a code). A
+# user name must have / @ # ? or a space encoded. A database name can hold none of
+# them, nor a %: bcdata does not decode one there, and would ask for another
+# database than psql. An @ among the options goes on encoded, since with the password
+# gone bcdata would take what follows it for the host. Returns 1 for any other form, and for
+# one with a password among its options: what is left might still hold it.
+snap_address() {
+  local re='^(postgres(ql)?://[^:@/?#[:space:]]+)(:([^@/[:space:]]*))?(@[^:@/?#[:space:]]+(:[0-9]+)?/[^@/?#%[:space:]]+)([?][^[:space:]]*)?$'
+  local p opts
+  SNAP_ADDRESS=""; SNAP_PASSWORD=""
+  [[ "$1" =~ $re ]] || return 1
+  p="${BASH_REMATCH[4]}"
+  snap_decode "${BASH_REMATCH[7]}" opts
+  case "$opts" in *[?\&]password=*|*[?\&]sslpassword=*) return 1 ;; esac
+  SNAP_ADDRESS="${BASH_REMATCH[1]}${BASH_REMATCH[5]}${BASH_REMATCH[7]//@/%40}"
+  snap_decode "$p" SNAP_PASSWORD
+}
+
+# snap_decode <text> <variable>: the text into the variable, each %XX as the byte
+# it stands for.
+snap_decode() {
+  local t
+  [ -n "$1" ] || { eval "$2=''"; return 0; }   # bash 3.2's printf -v unsets it for nothing
+  # a backslash of its own first, since %b reads it
+  t=$(printf '%s' "$1" | sed 's/\\/\\\\/g; s/%\([0-9A-Fa-f][0-9A-Fa-f]\)/\\x\1/g'; echo x)
+  printf -v "$2" '%b' "${t%x}"
+}
+
+# artifact_record <its arguments>: the password in a variable of its own, because
+# R's startup file may set PGPASSWORD over the one given here.
+artifact_record() {
+  DATABASE_URL="$DATABASE_URL" ARTIFACT_PGPASSWORD="${PGPASSWORD:-}" \
+    Rscript data-raw/artifact_record.R "$@"
+}
+
+# snap_down <psql's words>: 0 when a failed connection says the server is stopped
+# or starting. psql tries each address a name has, `localhost` two of them, and
+# gives each a line of its own. A server that listens on one address refuses the
+# other's connection whatever it answers on its own, so each of those lines must say
+# so. What else psql prints is not an address's answer: its own hints, indented; the
+# labelled lines a server adds below its message; and a warning about the password
+# file.
+snap_down() {
+  local down='starting up|shutting down|recovery mode|not yet accepting connections'
+  down="$down|Connection refused|timeout expired|timed out|No route to host|Host is down"
+  down="$down|Network is unreachable|No such file or directory|Connection reset"
+  down="$down|server closed the connection"
+  printf '%s\n' "$1" | LC_ALL=C awk -v down="$down" '
+    /^[[:space:]]/ || /^$/ || /^(DETAIL|HINT|QUERY|CONTEXT|LOCATION|WARNING):/ { next }
+    { n++; if ($0 !~ down) other = 1 }
+    END { exit !(n && !other) }'
+}
+
 # Rows in a table, or -1 when it does not exist. Asked in two queries, because a
 # count over a table a crashed load never created would fail the whole statement.
 snap_rows() {   # $1 = schema.table
@@ -29,6 +88,17 @@ snap_rows() {   # $1 = schema.table
     return 0
   fi
   $PSQL -At -c "SELECT count(*) FROM $1"
+}
+
+# Refuse a load that left no rows: a source that arrives empty loads with exit 0.
+# Prints a FATAL line and returns 1 for a table with no rows, or none at all.
+snap_nonempty() {   # $1 = schema.table
+  local n
+  n=$(snap_rows "$1") || { echo "FATAL: $1: could not count its rows" >&2; return 1; }
+  case "$n" in
+    -1) echo "FATAL: $1 was not created by its load" >&2; return 1 ;;
+    ""|0) echo "FATAL: $1 loaded with 0 rows" >&2; return 1 ;;
+  esac
 }
 
 # The WFS's own feature count for a layer (numberMatched), or nothing when it
@@ -151,6 +221,48 @@ bc2pg_load() {   # $1 = schema.table (the catalogue's dataset name, lower case)
   return 1
 }
 
+# What a comparison view's table carries once it is loaded whole.
+SNAP_VIEW_WHOLE="snapshot_bcfp.sh: loaded whole"
+
+# One comparison view, marked whole only when it holds the rows its file says it
+# has. ogr2ogr's exit status does not say so: it commits rows as it goes, and has
+# exited 0 on a download that broke off (RUNBOOK section 6). A short table is a
+# warning and stays unmarked, so the next run given --with-bcfp-views loads it
+# again: nothing is modelled on it. One with no rows is the caller's to refuse
+# (snap_nonempty()). The load drops the table and with it any earlier mark.
+view_load() {   # $1 = source, $2 = layer, $3 = schema.table
+  local want got
+  ogr2ogr -f PostgreSQL "PG:$DATABASE_URL" -overwrite \
+    --config PG_USE_COPY YES \
+    -nln "$3" "$1" "$2" || return 1
+  want=$(ogrinfo -ro -so "$1" "$2" 2>/dev/null | sed -n 's/^Feature Count: \([0-9][0-9]*\)$/\1/p') || want=""
+  got=$(snap_rows "$3") || return 1
+  if [ -n "$want" ] && [ "$got" -gt 0 ] && [ "$got" = "$want" ]; then
+    $PSQL -q -c "COMMENT ON TABLE $3 IS '$SNAP_VIEW_WHOLE'"
+  else
+    echo "WARNING: $3 is not whole: $got rows, and its file has ${want:-an unreadable count}; the next run with --with-bcfp-views loads it again" >&2
+  fi
+}
+
+# The tables a snapshot loads that provenance.source_artifact never records, one
+# line each where one is not here whole; nothing when all are. artifact_record.R
+# --check answers for the others. PSCIS loads before anything is recorded, so an
+# interrupted load of it shows there, and what is left to ask is whether the table
+# is there with rows.
+snap_absent() {   # $1 = 1 when the comparison views are loaded too
+  local t n
+  for t in whse_fish.pscis_design_proposal_svw whse_fish.pscis_habitat_confirmation_svw \
+           whse_fish.pscis_remediation_svw; do
+    n=$(snap_rows "$t") || return 1
+    [ "$n" -gt 0 ] || printf '\n%s: not loaded' "$t"
+  done
+  [ "$1" = "1" ] || return 0
+  for t in fresh.crossings_vw_bcfp fresh.streams_vw_bcfp; do
+    n=$($PSQL -At -c "SELECT obj_description(to_regclass('$t'), 'pg_class')") || return 1
+    [ "$n" = "$SNAP_VIEW_WHOLE" ] || printf '\n%s: not loaded whole' "$t"
+  done
+}
+
 # Does this GDAL read Parquet? grep without -q reads all of ogr2ogr's output:
 # with -q under pipefail, ogr2ogr took SIGPIPE and the check misread a present
 # driver as absent (link#160).
@@ -250,7 +362,7 @@ SQL
 # rather than vanishing (ogr2ogr's own drop under -overwrite takes a dependent
 # view with it, silently; measured). Nothing in link creates one. The drop, the
 # rebuild and its key and index are one transaction, so a failure leaves the
-# table as it was.
+# table as it was. A staging table with no rows fails before that transaction.
 cabd_load() {   # $1 = source (URL or file), $2 = layer, $3 = schema.table, $4 = staging schema.table
   local src="$1" layer="$2" tbl="$3" stg="$4" got
   $PSQL -q -c "DROP TABLE IF EXISTS $stg;" >/dev/null || return 1
@@ -258,6 +370,7 @@ cabd_load() {   # $1 = source (URL or file), $2 = layer, $3 = schema.table, $4 =
     --config PG_USE_COPY YES \
     -nln "$stg" -lco GEOMETRY_NAME=geom \
     "$src" "$layer" || return 1
+  snap_nonempty "$stg" || return 1
   $PSQL -q <<SQL || return 1
 BEGIN;
 DROP TABLE IF EXISTS $tbl;

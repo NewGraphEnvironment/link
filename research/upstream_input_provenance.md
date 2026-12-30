@@ -179,8 +179,9 @@ restatements, which is why agreeing copies are not corroboration.
   upstream PR. That is link#270, and `data-raw/fwapg_load_capture.sh` does
   it. The watershed-group list comes from an OGR query against the remote
   parquet (`load.sh:40-43`), so neither path rebuilds it: the probe takes the
-  groups loaded in the database, and the wrapper reads the trace. The trace
-  holds `DATABASE_URL`, password included, so do not commit it as written.
+  groups loaded in the database, and the wrapper reads the trace. A trace
+  taken by hand holds `DATABASE_URL`, password included, so do not commit one as
+  written; the wrapper gives `load.sh` an address without it.
 - **"`obstacles_sp` is a stale entry … absent from the bucket"** — the symptom was
   right and the cause was not. It is a **naming error**: no `fwa_obstacles_sp`
   exists anywhere in fwapg (repo-wide grep, zero hits), the real table is

@@ -14,7 +14,9 @@
 #'
 #' @return A named list with at minimum `model_version`, `date_completed`,
 #'   `head_sha`. Function fails loud if any of these required keys are
-#'   missing — the contract with the upstream dump workflow.
+#'   missing — the contract with the upstream dump workflow — or if
+#'   `head_sha` is not one git commit id: 7 to 40 lower-case hexadecimal
+#'   characters.
 #'
 #' @examples
 #' \dontrun{
@@ -41,6 +43,15 @@ lnk_bucket_log <- function(prefix = "https://fresh-bc.s3.us-west-2.amazonaws.com
     stop(sprintf(
       "lnk_bucket_log: log.json at %s missing required keys: %s",
       prefix, paste(missing, collapse = ", ")
+    ))
+  }
+  # Callers write its first characters into config.yaml and the run ledger.
+  sha <- parsed$head_sha
+  if (!is.character(sha) || length(sha) != 1L ||
+        !grepl("\\A[0-9a-f]{7,40}\\z", sha, perl = TRUE)) {
+    stop(sprintf(
+      "lnk_bucket_log: head_sha in log.json at %s is not a commit id (7 to 40 lower-case hexadecimal characters)",
+      prefix
     ))
   }
   parsed

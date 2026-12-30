@@ -17,6 +17,23 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-29) — the cleaning scripts name what they drop
+
+**`state_clean.sh` drops only what a scope names** (`--all`, `--schemas=`, `--tables=`), on this machine and on the hosts `--hosts=` and `--cy-workspaces=` name; with no scope it lists what `--all` would drop and stops. `lnk_pipeline_run()` refuses a working schema that holds results. `schema_consolidate()` stages a source's rows and swaps them in as one transaction. `recompute_parity.sh` puts the rows back when a pass fails, a signal ends it or its output closes; a kill it cannot catch, or a restore that fails, leaves the copy and the next start says so. The run's dump goes to a private folder, one kept per schema. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §8d.
+
+**A load, an install and a spin are judged by what they left.** `snapshot_bcfp.sh` skips only where its tables are there, the primitives by their `loader` record; it exits 110 when loaded but not stamped, 111 when nothing was loaded because the database is down or no settings name one. `update_hosts.sh` reads a completion marker on both routes. The driver stops before the prep where a spin made no machine, and holds a machine that may have been there before the run.
+
+**One address without a password, and the password in `PGPASSWORD`.** `snap_address()` (`data-raw/snapshot_bcfp_lib.sh`) splits it; `artifact_record.R` takes the password from `ARTIFACT_PGPASSWORD`. A script that reloads the snapshot sets `SNAPSHOT_BCFP_CONN=caller`.
+
+**Facts not worth re-deriving:**
+- **R's startup file sets `PGPASSWORD` over the caller's,** so a password meant for an R script goes in a variable of its own.
+- **`bcdata` logs the whole address it was given** once a load completes, and connects through libpq, which reads `PGPASSWORD`.
+- **bash 3.2's `printf -v x '%b' ""` leaves `x` unset,** which `set -u` then stops on.
+- **An `ogr2ogr` load commits rows as it goes,** so a table that is there with rows is no proof of a whole load; the comparison views carry a comment written after it.
+- **A loader's own exit status must avoid its tools':** under `set -e` a script ends with whatever `psql` (3), `curl` (up to about 100) or Python (120) returned.
+- **Ending an R client does not end the statement it started,** so a script that must undo a pass ends its database sessions too, by the `PGAPPNAME` it gave them.
+- **A test of `schema_consolidate()` needs no second database:** a stub `ssh` that reads the destination's schema name as the source's runs the script's own SQL between two schemas.
+
 ## Status (2026-12-29) — the Elk River in the habitat review groups, with cutthroat's tuned rearing rule drawn (#700)
 
 **`default_tuned_review` (`extends: default_tuned_parent`, schema `fresh_default_tuned_review`) draws westslope cutthroat (WCT) rearing by its published rule, and the review set and its tiles read it in place of `default_tuned_parent`.** The rule is underpowered (six groups), so no other bundle takes it. Its grades are withheld because its curve predicts no better than no rule does. The set covers BULK, ELKR, MORR, PINE and SETN (run `20261229_065028-3e7a75b1`): 1,941,640 rows, 237,591 segments, 14 keys. In ELKR the rule draws 2,514.9 km of WCT rearing against `default`'s 2,049.3; against `default_tuned_parent` nothing but WCT rearing and its mapping code moves (+630.2 km). Published: the export (beside the other configs), the knowledge repository's grades, the set and its tiles, whose `keys.json` carries seven limits. No token and no other bundle's `config_hash` moves. Mechanics: RUNBOOK §6b, §6d. Evidence: `data-raw/logs/elk_review_700/`.
@@ -1168,7 +1185,7 @@ Mechanics: RUNBOOK §6d (`access`, contract, gates, digest, versions) and §8c (
   - `lnk_habitat_validate()`'s cost has the same split.
   - `parity_crosssection.R` and `wsg_vignette_data.R` apply `.lnk_sql_lake_connection()` to `fresh.streams_vw_bcfp`.
   - **Capture still reads the `rearing` flag.** About half of in-lake fish records (bcfishobs A / B) sit on a 1450 line, so they are lake evidence.
-  - **Still on the flag:** the older one-off scripts with their own SQL (`compare_adms.R`, `exp_gradient_extra_breaks.R`). `lnk_aggregate()` splits connectors out since #478.
+  - **Still on the flag:** the older one-off script with its own SQL (`exp_gradient_extra_breaks.R`). `lnk_aggregate()` splits connectors out since #478.
 - **Measured** (`data-raw/logs/lake_connection_319/`):
   - Cross-section 25/25 pass before and after; FINA BT rearing −393.6 km on both sides.
   - #284's `habitat_change.csv` reproduces 36 / 36.
@@ -2004,7 +2021,7 @@ so they travel to every machine.
 
 ### A test that reads the source tree runs in `source-tests`, not in `R CMD check`
 
-`R CMD check` tests the built package, which holds no `R/`, no `data-raw/` and no git history (`.Rbuildignore`), so a test guarded by `skip_if_not(dir.exists(<source>))` skips there. The `source-tests` job in `.github/workflows/R-CMD-check.yaml` runs `devtools::test()` from a full-history checkout, with no `PG*` variable (live database tests still skip), lists every skip with its reason, and fails on a test failure, or on a skip whose reason is not on the job's list (no database, a tool or sibling checkout the runner lacks, a locale), so a source file or ref that stops resolving cannot read green. A new test that reads the source tree needs no workflow change; a new kind of accepted skip is added to that list.
+`R CMD check` tests the built package, which holds no `R/`, no `data-raw/` and no git history (`.Rbuildignore`), so a test guarded by `skip_if_not(dir.exists(<source>))` skips there. The `source-tests` job in `.github/workflows/R-CMD-check.yaml` runs `data-raw/source_tests_run.R`, which runs `devtools::test()` from a full-history checkout, with no `PG*` variable (live database tests still skip), lists every skip with its reason, and fails on a test failure, or on a skip whose reason is not on the script's list (no database, a tool or sibling checkout the runner lacks, a locale), so a source file or ref that stops resolving cannot read green. A new test that reads the source tree needs no workflow change; a new kind of accepted skip is added to that list.
 
 **Why:** #622's merge left `test-dictionaries.R` failing on `main` while CI read green (link#635).
 

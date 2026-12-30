@@ -25,6 +25,8 @@ Wed 5 AM PDT (12:00 UTC)      → THIS: snapshot_bcfp.sh on each host
    cat > ~/.config/snapshot-bcfp.env <<'EOF'
    # Choose one of:
    #   DATABASE_URL=postgresql://user:pass@localhost:5432/dbname
+   #     (percent-encode a % / @ or space in the password here; PGPASSWORD below
+   #     is used as written)
    # OR the PG* variables:
    PGUSER=postgres
    PGPASSWORD=...
@@ -83,7 +85,15 @@ Wed 5 AM PDT (12:00 UTC)      → THIS: snapshot_bcfp.sh on each host
 
 ## Skip-if-current behaviour
 
-The script calls `link::lnk_baseline_current()` early. If this host's most-recent ledger row in `data-raw/logs/bcfp_baselines.csv` already stamps the upstream `bcfp_model_version` from `s3://fresh-bc/bcfishpass/log.json`, the script logs "skipping" and exits 0 without re-snapshotting. Avoids redundant data loads when launchd / cron fires twice per cycle (e.g. wake-from-sleep catch-up runs on macOS).
+The script calls `link::lnk_baseline_current()` early. If this host's most-recent ledger row in `data-raw/logs/bcfp_baselines.csv` already stamps the upstream `bcfp_model_version` from `s3://fresh-bc/bcfishpass/log.json`, and every table it would load is there (the model's primitives recorded as loaded, the other PSCIS tables with rows), the script logs "skipping" and exits 0 without re-snapshotting. Avoids redundant data loads when launchd / cron fires twice per cycle (e.g. wake-from-sleep catch-up runs on macOS). Where the ledger is current and a table is missing (an earlier load was interrupted, or something dropped it), it names the table and loads.
+
+## A run that names its own database
+
+A script that reloads the snapshot as one of its steps (`study_area_run.sh --refresh-primitives`, `state_clean.sh`, `cypher_prep.sh`) sets `SNAPSHOT_BCFP_CONN=caller`, and the settings file is then not read: the tables go to the database that script uses. Set it with `PG*` on a run by hand to do the same.
+
+## A host whose database is down, or that has no settings
+
+The script writes `WARNING: nothing loaded: ...` to standard error (`launchd.err` beside `launchd.log` on macOS, `cron.log` on Linux), drops nothing and exits 111. The next run tries again. A server that answers and refuses (a wrong password, no such database) is a failure, not a warning. The exit statuses are listed at the top of `data-raw/snapshot_bcfp.sh`.
 
 ## Uninstall
 
