@@ -71,9 +71,9 @@ Runs from a clean detached worktree at the commit that ends Phase 1, so Phase 2 
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the bundle by its tests and every other bundle's unchanged hash; the builds by the verifier and one input load across four runs; the rule by Phase 4's equalities, which fail on anything but PSCIS crossings and the marks they set; the tiles, table and layer by reading the files back against the schemas, each check shown to fail on an edited copy.
