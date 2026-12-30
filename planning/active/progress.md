@@ -23,6 +23,7 @@
 - Phase 6: evidence README, `research/barrier_rules.md`, RUNBOOK, `CLAUDE.md`, `NEWS.md` written. Next: the whole test suite, code-check rounds 2 and on, archive, pull request
 - The whole test suite at `50065c41`: 118 files, 11,139 passes, 5 skips, and 17 failures, all in `test-recompute_parity.R`'s hangup cases: the suite had been started under `nohup`, whose ignored hangup signal every child inherits. Run without it the file passes, 368 of 368. Code-check round 2: no code defect; five statements in the prose corrected (what the 1,145 counts, which kept crossings have no drop, where GR came from, the direction of `NONE`, a column named `trial`)
 - Code-check round 3: no code defect; 103 claims enumerated, three findings, all a count named by a wider noun than the set it was made over. One was inside round 2's fix, so the loop ends on an enumeration (round 4)
+- Code-check round 4: clean. 437 pieces of text enumerated by construction; the verdict is in `review-verdict.md`. Next: archive, pull request
 
 ### Resume
 
