@@ -47,7 +47,7 @@ Move 53 is free to start as soon as this pass merges, and so is move 54.
 
 **Documents several moves add to:** none. `RUNBOOK.md` is named by moves 25, 53 and 54, each editing its own places in it.
 
-**Open pull requests no move owns:** #702 (the weekly CSV sync's workflow) edits `RUNBOOK.md`, one rule of `CLAUDE.md` and `data-raw/snapshot_bcfp.sh`. It conflicted with main on 2026-12-29, so no move is made to wait for it: batch 74 says whichever merges second brings main in. Moves 15, 25 and 53 share a file with it too, on the same rule.
+**Open pull requests no move owns:** none at the go. #702 (the weekly CSV sync's workflow), open and in conflict with main at the park, merged on 2026-12-29 (0.126.0), so the sentences about it left the draft.
 
 **Research check:** two files flagged. The 2026-05-11 parity record (sections) is a dated historical record, left as every pass has left it. `research/recompute_cost.md` (age) is #689. No research issue is filed.
 
@@ -59,11 +59,11 @@ Move 53 is free to start as soon as this pass merges, and so is move 54.
 
 ## Phase 1: write the pass, file the umbrellas, open the PR
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5 with `SWEEP_ISSUE=705`: the re-read makes the draft with `planning/active/backlog_edits.py` over origin's file. Apply each line it prints, correct any clause of the `**Verified:**` block that has moved (PR #702's state above all, there and in batch 74), then the draft becomes `planning/backlog.md`. Run the coverage check
-- [ ] Step 6: draft the two umbrella bodies (`UMBRELLAS=2`), each its head from `findings.md` and then the script's output for that move; run the scan
-- [ ] Step 7: file the two umbrellas after a duplicate search, write their numbers over #90001 and #90002 in the file, and run the tick check, `lanes` and the model check. No closure is posted
-- [ ] Also in step 7: the umbrella block with `MOVES="17 25 53 54"`; `findings.md` lists the `UMBRELLA-LOST` lines read at the plan, none of which has to be carried. Then the hand edits `findings.md` lists (the heads of #502 and #537, and one line each in #697, #695 and #689). Run the umbrella block again after any later edit to `planning/backlog.md`
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] `/backlog-sweep` step 5 with `SWEEP_ISSUE=705`: the re-read makes the draft with `planning/active/backlog_edits.py` over origin's file. Apply each line it prints, correct any clause of the `**Verified:**` block that has moved (PR #702's state above all, there and in batch 74), then the draft becomes `planning/backlog.md`. Run the coverage check
+- [x] Step 6: draft the two umbrella bodies (`UMBRELLAS=2`), each its head from `findings.md` and then the script's output for that move; run the scan
+- [x] Step 7: file the two umbrellas after a duplicate search, write their numbers over #90001 and #90002 in the file, and run the tick check, `lanes` and the model check. No closure is posted
+- [x] Also in step 7: the umbrella block with `MOVES="17 25 53 54"`; `findings.md` lists the `UMBRELLA-LOST` lines read at the plan, none of which has to be carried. Then the hand edits `findings.md` lists (the heads of #502 and #537, and one line each in #697, #695 and #689). Run the umbrella block again after any later edit to `planning/backlog.md`
 - [ ] Step 8 on this branch, never the default branch
 - [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push

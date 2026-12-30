@@ -10,7 +10,7 @@ Start it with `/planning-init <this issue> park review`.
 
 ## The checks
 
-Each claim the draft makes, with its source, read 2026-12-29 at `origin/main` 53a97613 (link 0.122.0).
+Each claim the draft makes, with its source, read 2026-12-29 at `origin/main` 53a97613 (link 0.122.0). Read again at the go, at c5152d18 (0.126.0): see "The go's re-read".
 
 | claim | source | verdict |
 |---|---|---|
@@ -31,6 +31,17 @@ Each claim the draft makes, with its source, read 2026-12-29 at `origin/main` 53
 | five schemas read the flow load of 2026-10-24 | each schema's `log` (`discharge_source` wet, builds of 2026-12-05 to 2026-12-29) and the flow table's comment, which still names that load | held on the database that holds them |
 | the review map's data has landed and the map is open | #332, #694 and #700 closed as completed; the map's own issue, in another repository, open | held |
 
+## The go's re-read
+
+Run 2026-12-29 (Vancouver) at `origin/main` c5152d18, link 0.126.0, after four releases (PRs #708, #709, #710, #702).
+
+- No frozen issue closed or was edited, no move is claimed, and no wait is met: crate's snapshot contract, fwapg's decision on the downstream walk and the review map's own issue are still open.
+- #707 (a test that orders events by clock time) and #711 (the Bulkley and Morice under the outlet-drop rule) were filed since the freeze. The next pass places them. #711 builds `default`, so it reads the value move 53 decides.
+- PR #702 merged, so its three sentences left the draft (the `**Verified:**` block, batch 74's `## Order` row and its prose).
+- `CLAUDE.md` above the marker, by the same script: 337,747 bytes, 2,251 lines, 118 Status sections of 292,122 bytes, 68 "Owed" paragraphs.
+- `RUNBOOK.md`'s changes (loads, consolidate, the CSV sync) reach none of the places batches 34, 72 and 74 name. `CLAUDE.md` is still pointed at from `RUNBOOK.md`, two `data-raw/` scripts and four `research/` files.
+- The umbrellas are #712 (move 53) and #713 (move 54). #502 and #537 were written back from the file, and the five hand edits below are made.
+
 ## Umbrella bodies
 
 Each body is the head below, then the script's output for the move.
@@ -43,7 +54,7 @@ Each body is the head below, then the script's output for the move.
 
 **Backlog move 54: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules**
 
-> **If we do it:** a session here starts with the rules it needs, and what a recompute costs is stated as the code stands. **If we never do:** every session loads about 335 KB of repo-specific text first, most of it history, and each release adds more.
+> **If we do it:** a session here starts with the rules it needs, and what a recompute costs is stated as the code stands. **If we never do:** every session loads about 338 KB of repo-specific text first, most of it history, and each release adds more.
 >
 > Move 54 of link's backlog, [`planning/backlog.md`](../blob/main/planning/backlog.md). Start it with `/planning-init <this issue>`: one phase per batch, one PR. `/gh-pr-merge` ticks the move on merge. When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 54, and places it nowhere in the backlog file.
 

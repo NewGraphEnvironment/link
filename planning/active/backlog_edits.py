@@ -9,21 +9,22 @@ them; a file that already holds one, or this pass's Verified block, is refused.
 """
 import sys
 
-VERIFIED = """**Verified:** 2026-12-29 against 23 open issues · **Produced by:** a read of the three open issues the file did
+VERIFIED = """**Verified:** 2026-12-29 against 23 open issues, and again at 0.126.0 (c5152d18) before it was written · **Produced by:** a read of the three open issues the file did
 not place (#697, #695, #689; no comments on any) and of the bodies of the placed ones; each premise against `origin/main`
 (53a97613, link 0.122.0): `default`'s bull trout row still holds `rear_gradient_max` at 0.1049, and the edit #697 asks
 for, tried on a copy, moves no output token and leaves both tuned bundles' threshold files byte for byte as they are (six
 test files run on it: five tests fail, all in `tests/testthat/test-lnk_config.R`; the PARS vignette's own check fails
 too); the evidence it cites merged in
-the knowledge repository on 2026-12-28 (merge commit d32fe530), whose register now reads 0.15; `CLAUDE.md` holds 335,165
-bytes in 2,234 lines above the conventions marker, 289,585 of them in 117 dated Status sections; and
+the knowledge repository on 2026-12-28 (merge commit d32fe530), whose register now reads 0.15; `CLAUDE.md` holds 337,747
+bytes in 2,251 lines above the conventions marker at 0.126.0, 292,122 of them in 118 dated Status sections; and
 `research/recompute_cost.md` still says the provincial share is not measured; open work in the knowledge repository on
 bull trout (`repo:NewGraphEnvironment/knowledge is:open bull trout`): a read of seven more sources on the same three
 rearing values, and a retune that starts from 15 % only if the link build it runs on holds it; the outside waits re-read:
 crate's snapshot contract (move 15), fwapg's decision on the default downstream walk (#366) and the habitat review map
 (move 25), all still open, the map's habitat layer, tiles and fifth group having landed on 2026-12-28 and 2026-12-29
 (#332, #694, #700); fresh's latest release is v0.68.0, past link's pin of v0.62.0, which no open issue here asks for; no
-open move is claimed; one pull request is open (#702, the weekly CSV sync's workflow, in conflict with main at this read), no move's own; the owner's
+open move was claimed at either read, and no pull request was open at the second; two issues filed after the first read,
+#707 and #711, are left for the next pass; the owner's
 decision of 2026-12-28 on the old flow load, in #687's body, is now in batch 25; the research check (2 files flagged: the
 2026-05-11 parity record on sections, a historical file move 24 left as it is, and `research/recompute_cost.md` on age,
 which is #689) · the pass's own issue, #705 · two umbrellas filed, for moves 53 and 54
@@ -36,7 +37,7 @@ ROWS = """| - [ ] 53 | #90001 | 72: bull trout's rearing gradient in `default` f
 
 ORDER = """| 72 | #90001 | bull trout's rearing gradient in `default`: #697 | 1 | the owner's yes to 15 %, shown beside link's own held-out test, which stops short of it; or to wait for the knowledge repository's read of seven more sources, and whether move 17's builds wait too | — | one threshold cell and one measured build, before move 17's provincial runs, which would otherwise be built at the old value and owed again |
 | 73 | #90002 | `research/recompute_cost.md` re-read against the code: #689 | 1 | — | likely | first in the move: batch 74 moves `CLAUDE.md`'s findings on the same subject into this file |
-| 74 | #90002 | `CLAUDE.md` cut to its working rules: #695 | 1 | — | likely | every session loads the file, and every move adds to it; PR #702 edits one of its rules, and whichever merges second brings main in |
+| 74 | #90002 | `CLAUDE.md` cut to its working rules: #695 | 1 | — | likely | every session loads the file, and every move adds to it |
 """
 
 SECTIONS = """### 72. Bull trout's rearing gradient in `default` from the literature
@@ -102,7 +103,7 @@ Members: #689.
 
 #695 (keep working rules, commands and one-line pointers above the conventions marker; move a finding that still holds
 to `research/`; drop a dated status another file already records, after checking that it does). What the plan has to know:
-(1) Most of the text is 117 dated Status sections. Each goes only once its content is found elsewhere (`NEWS.md`,
+(1) Most of the text is dated Status sections (118 at 0.126.0). Each goes only once its content is found elsewhere (`NEWS.md`,
 `research/`, `RUNBOOK.md`, the issue's archive) or moved there, and the plan's notes keep one line per section saying
 which.
 (2) 68 paragraphs open with "Owed". An owed step that is still open goes into the issue or batch that will do it, or an
@@ -115,8 +116,7 @@ of the research check's limit, so a finding for one of them needs room made firs
 (5) The local database section names `docker start` for a stopped container, and `docker compose up` for the first start
 alone.
 (6) The file says where a release's record goes from now on, or the sections come back.
-PR #702 edits one rule in this file: if it is still open when this batch is built, whichever merges second brings main
-in. A finding moved to a new research file gets its row in `research/README.md`. Gate: none. Closes when the four items of its proposed solution are
+A finding moved to a new research file gets its row in `research/README.md`. Gate: none. Closes when the four items of its proposed solution are
 met; the pull request gives the size before and after.
 Members: #695.
 

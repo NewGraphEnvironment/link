@@ -337,6 +337,26 @@ latest release is v0.67.0, past link's pin of v0.62.0, which no open issue here 
 flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it is, and
 `research/recompute_cost.md` on age, for which one issue is filed) · the pass's own issue, #688 · no umbrella filed
 
+**Verified:** 2026-12-29 against 23 open issues, and again at 0.126.0 (c5152d18) before it was written · **Produced by:** a read of the three open issues the file did
+not place (#697, #695, #689; no comments on any) and of the bodies of the placed ones; each premise against `origin/main`
+(53a97613, link 0.122.0): `default`'s bull trout row still holds `rear_gradient_max` at 0.1049, and the edit #697 asks
+for, tried on a copy, moves no output token and leaves both tuned bundles' threshold files byte for byte as they are (six
+test files run on it: five tests fail, all in `tests/testthat/test-lnk_config.R`; the PARS vignette's own check fails
+too); the evidence it cites merged in
+the knowledge repository on 2026-12-28 (merge commit d32fe530), whose register now reads 0.15; `CLAUDE.md` holds 337,747
+bytes in 2,251 lines above the conventions marker at 0.126.0, 292,122 of them in 118 dated Status sections; and
+`research/recompute_cost.md` still says the provincial share is not measured; open work in the knowledge repository on
+bull trout (`repo:NewGraphEnvironment/knowledge is:open bull trout`): a read of seven more sources on the same three
+rearing values, and a retune that starts from 15 % only if the link build it runs on holds it; the outside waits re-read:
+crate's snapshot contract (move 15), fwapg's decision on the default downstream walk (#366) and the habitat review map
+(move 25), all still open, the map's habitat layer, tiles and fifth group having landed on 2026-12-28 and 2026-12-29
+(#332, #694, #700); fresh's latest release is v0.68.0, past link's pin of v0.62.0, which no open issue here asks for; no
+open move was claimed at either read, and no pull request was open at the second; two issues filed after the first read,
+#707 and #711, are left for the next pass; the owner's
+decision of 2026-12-28 on the old flow load, in #687's body, is now in batch 25; the research check (2 files flagged: the
+2026-05-11 parity record on sections, a historical file move 24 left as it is, and `research/recompute_cost.md` on age,
+which is #689) · the pass's own issue, #705 · two umbrellas filed, for moves 53 and 54
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -374,14 +394,14 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 35 | #585 | 45, 46: the publish test's flake, `research/species_presence.md` under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/594 | J | — | opus |
 | - [ ] 15 | #500 | 23: load an export's input snapshots (1 issue) | **waiting** on crate's self-describing table snapshot contract (crate#66) | B | 14, 28 | opus |
 | - [x] 16 | #501 | 24: rainbow trout back in `default`, the presence review's last rows (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/517 | D | — | opus |
-| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (3 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39, 40, 45, 51 | opus |
+| - [ ] 17 | #502 | 25: province-wide builds at the new tokens, and the host steps before them (3 issues; #389's `default_mad` run folded in 2026-12-11) | **waiting** on the operator's word for the provincial runs | C | 3, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 33, 34, 39, 40, 45, 51, 53 | opus |
 | - [x] 19 | #531 | 27: study-area runs at 0.95.0: the recompute, the closure, the working schemas (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/547 | A | — | opus |
 | - [x] 20 | #532 | 28: the PSCIS placement in the persist schema (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/539 | B | — | opus |
 | - [x] 21 | #533 | 29: fresh 0.57.0 (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/541 | D | — | opus |
 | - [x] 22 | #534 | 30, 31: how vocabulary rows name a version, and six presence cells (2 issues; #516 left 2026-11-29) | done: https://github.com/NewGraphEnvironment/link/pull/544 | E | — | opus |
 | - [x] 23 | #535 | 32: which crossing and lift rules `default` adopts (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/558 | E | 22, 24, 26 | fable then opus |
 | - [x] 24 | #536 | 33: the research files (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/538 | F | — | sonnet |
-| - [ ] 25 | #537 | 34: dams and barrier ingredients (1 issue) | **waiting** until the habitat review map is out (its target-group build and its grades landed 2026-12-26; its habitat layer, #332, is to come), since this move changes the `barriers` table every build reads | G | 40 | fable |
+| - [ ] 25 | #537 | 34: dams and barrier ingredients (1 issue) | **waiting** until the habitat review map is out (its builds, grades, habitat layer and tiles have landed, the last on 2026-12-29; the map that reads them, in another repository, is to come), since this move changes the `barriers` table every build reads | G | 40 | fable |
 | - [x] 26 | #550 | 35: the vocabulary fill without the Imports floors (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/560 | H | — | sonnet |
 | - [x] 27 | #551 | 36: closure runs model the groups the line rule reads (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/562 | C | — | opus |
 | - [x] 30 | #565 | 39: two research files back under the limit (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/568 | C | 27 | sonnet |
@@ -407,16 +427,18 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/670 | V | — | sonnet |
 | - [x] 51 | #674 | 67, 68: coho in the Nazko, and a timeout on the weekly CSV sync (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/679 | C | — | sonnet |
 | - [x] 52 | #683 | 69, 70, 71: the export reads filled discharge once per group, live tests name their schemas per run, `state_clean.sh` reads a remote drop from what it prints (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/685 | C | — | opus |
+| - [ ] 53 | #712 | 72: bull trout's rearing gradient in `default` from the literature (1 issue) | open: start here | E | — | opus |
+| - [ ] 54 | #713 | 73, 74: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules (2 issues) | open | F | — | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (closed by PR #680), #332, the habitat layer the review map reads, a GeoParquet file (the grades it reads were uploaded on 2026-12-26, and its body gives their path and columns), #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on what its body lists under "Before it" and on the operator's word (the first item, an export that carries `access`, was met on 2026-12-25); #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #480 and #490, are placed in their moves) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (closed by PR #680), #332, the habitat layer the review map reads, a GeoParquet file (closed by PR #693), its tiles, #694 (closed by PR #698), the upper flow limits, #690 (closed by PR #699), the Elk River group, #700 (closed by PR #701), #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on what its body lists under "Before it" and on the operator's word (the first item, an export that carries `access`, was met on 2026-12-25); #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #480 and #490, are placed in their moves) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
 What knowledge waits on, placed (#468's table): #460, #462 and #463 in batch 1; #400 in batch 2; #434 in
-batch 3; #402 and rainbow trout's return in batch 5; #346 in batch 17 (closed by move 12) and #343 (closed 2026-12-11, its MAD minima knowledge's to fit); rainbow trout's return (#497, knowledge#148) in batch 24; the province-wide `default_parent` build (#490, knowledge#220's member 2) in batch 25; grayling's proposed `default` (#580) and chinook's rearing MAD floor (#588) in batch 43. #444 is closed: its table is
+batch 3; #402 and rainbow trout's return in batch 5; #346 in batch 17 (closed by move 12) and #343 (closed 2026-12-11, its MAD minima knowledge's to fit); rainbow trout's return (#497, knowledge#148) in batch 24; the province-wide `default_parent` build (#490, knowledge#220's member 2) in batch 25; grayling's proposed `default` (#580) and chinook's rearing MAD floor (#588) in batch 43; bull trout's proposed rearing gradient (#697) in batch 72, which its next retune starts from only if the build it runs on holds it. #444 is closed: its table is
 built and knowledge#120 reads it.
 
 ## Order
@@ -494,6 +516,9 @@ built and knowledge#120 reads it.
 | 69 | #683 | the export reads filled discharge once per group: #681 | 1 | — | likely | first in the move: its proof reads a build that is due to be dropped, and the province-wide `default_mad` build of move 17 would need a planner setting to export without it |
 | 70 | #683 | live tests name their schemas per run: #676 | 1 | — | likely | the suite proves the other two batches, and two sessions sharing a database read its collisions as regressions |
 | 71 | #683 | `state_clean.sh` reads a remote drop from what it prints: #677 | 1 | — | likely | one script and its test, too small for a move of its own; useful before move 17's host steps, and not a wait |
+| 72 | #712 | bull trout's rearing gradient in `default`: #697 | 1 | the owner's yes to 15 %, shown beside link's own held-out test, which stops short of it; or to wait for the knowledge repository's read of seven more sources, and whether move 17's builds wait too | — | one threshold cell and one measured build, before move 17's provincial runs, which would otherwise be built at the old value and owed again |
+| 73 | #713 | `research/recompute_cost.md` re-read against the code: #689 | 1 | — | likely | first in the move: batch 74 moves `CLAUDE.md`'s findings on the same subject into this file |
+| 74 | #713 | `CLAUDE.md` cut to its working rules: #695 | 1 | — | likely | every session loads the file, and every move adds to it |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -855,18 +880,24 @@ decisions stated per run; whether move 11's `acc` row goes in first. It waits on
 builds run at; the fresh pin move 34's gate picks; v0.60.0 and later refuse duplicate keys, and its known-spawning choice can move output), move 32 (the Duncan row, which moves the `default` family's `config_hash`; owner, #570) and move 33 (grayling's thresholds, which move it again), move 39 (it changes `R/lnk_pipeline_load.R`, on the gate's `crossings` input, so the gate runs once after it), and move 40 (the misc crossings in the union or out of the bundles: either changes what the runs build; owner, #612, 2026-12-13). Move 38 (`default`'s range rule, which moves the family's `config_hash`) lands before it too: move 40 waits on moves 37 and 38, so the runs wait on them through it. Move 45 (the kokanee spawning step, which stopped 13 groups of the 2026-12-16 run) lands before it too.
 PR #663 (#661, the dams numbered by `cabd_id`) merges before it too: without it a run on more than one host can stop at the host pre-flight, and #510's `snapshot_bcfp.sh --force` on each host comes after its release, since the dams' digest changes once at the first load with it.
 Move 51 (coho in the Nazko, #669, which moves the `acc` token of `default` and the bundles that extend it) lands before it too, so the builds carry it and are not owed again (merged 2026-12-25, PR #679).
+Move 53 (bull trout's rearing gradient in `default`, #697) lands before it too: it moves the `default` family's
+`config_hash` and what `default` draws, and the knowledge repository's next retune starts from the new value only on a
+build that holds it.
 Move 52 merges before this move's pre-run gate or after its runs, if batch 69 edits `R/lnk_discharge.R`, which the gate watches (merged 2026-12-26, PR #685).
 #687 (reload wet's published flow) is a host step of this move: the `default_mad` run reads wet, so the reload comes
 before that bundle's pre-run gate, or before any build of a bundle that reads wet that starts sooner. It may also be done
 alone, ahead of the move. The plan settles how; what it has to know:
 (1) The comment on `discharge.fwa_v1_segment_monthly` names the load. Read it on each host first: other repositories
 reload this table too, and hosts can hold different loads.
-(2) The builds of December 2026 in `fresh_default_mad`, `fresh_default_tuned` and `fresh_default_tuned_parent` read the
-load built on 2026-10-24. On a host whose comment still names that load, copy its annual pick (`scenario = 'historical'
-and month = 0 and pick`, about 4.5 M rows) to a side table that names it before the drop: the published parts have been
-replaced since, more than once, and #687's count needs the old flow.
-(3) Confirm that `wet::wet_catalog()` reads the manifest, then drop the table by hand at a time nothing reads it: a load
-that fails after the drop leaves no table. `data-raw/discharge_wet_load.R` alone does not reload (it exits where any load is
+(2) The builds of December 2026 in `fresh_default_mad`, `fresh_default_minimal_mad`, `fresh_default_tuned`,
+`fresh_default_tuned_parent` and `fresh_default_tuned_review` read the load built on 2026-10-24. On the host that holds
+that load whole, it is kept (owner, 2026-12-28, in #687's body): rename the table aside as
+`fwa_v1_segment_monthly_20261024` rather than drop it, and delete it only on the owner's word. #687's count reads the old
+flow there. On another host whose comment names that load, copy its annual pick (`scenario = 'historical' and month = 0
+and pick`, about 4.5 M rows) to a side table of another name before the drop: the published parts have been replaced
+since, more than once.
+(3) Confirm that `wet::wet_catalog()` reads the manifest, then rename or drop the table by hand at a time nothing reads
+it: a load that fails after that leaves no table under the name the builds read. `data-raw/discharge_wet_load.R` alone does not reload (it exits where any load is
 present, and under `--force` wet's loader refuses the old table for its missing `area_source` column).
 (4) **Load back what the host held.** A comment that ends in `; subset` and a filter means a part, and the script restores
 the annual pick; without it the table holds every month and source, which other work reads, and only
@@ -881,8 +912,8 @@ near-river minimums as well as floors, and more than this one change lies betwee
 The plan also asks at its gate whether the province-wide `default_minimal_mad` run rides these runs: owed since #601 on the
 operator's word, it reads wet too, and the knowledge repository's next flow retune waits on it. If it does not, the plan
 files it as its own issue.
-#332, on the publish track, plans rows in `data-raw/pretest_inputs.csv`, and any change to that file voids a gate record,
-so it merges before this move's gate or after its runs.
+After the reload the knowledge repository's review grades cannot be made again on that database until its next
+promotion (#687's body), so a new round of the habitat review map comes before the reload or after that promotion.
 knowledge waits on it: its publish umbrella,
 knowledge#301, which took in knowledge#220 on 2026-11-29.
 Members: #490, #510, #687.
@@ -989,9 +1020,9 @@ check flags 22 files: grown (`words` or `sections`) and undated as those issues 
 barrier rule can block a species, and a lift rule names the barrier kinds it may lift). It replaced #201 and #83 on
 2026-12-25, from the draft in #479's archived plan. The files above are a start, not a full list: its plan searches
 again for every reader of what it changes. The export's barrier parts carry `blocks_species` too, and a one-group run loads them, so dropping that column
-(its first question) reaches what is published. Gate: the questions #678 lists; a deliberate departure from bcfishpass.
-It waits until the habitat review map is out: the map's target-group build, #540, landed on 2026-12-26 (0.117.0) and
-its grades the same day, and its habitat layer (#332) is still to come. Move 40, which edited `R/lnk_barriers_unify.R` too, is done.
+(its first question) reaches what is published. Gate: the questions #678 lists; a deliberate departure from bcfishpass, and what it does to the exact-reproduction bar.
+It waits until the habitat review map is out: the map's builds, grades, habitat layer and tiles have landed (#540,
+#332, #694, #700), and the map that reads them, in another repository, is still to come. Move 40, which edited `R/lnk_barriers_unify.R` too, is done.
 Members: #678.
 
 ### 35. The vocabulary fill without the Imports floors
@@ -1693,6 +1724,86 @@ the remote leg changes into the real checkout. Step 5's local reload is one of t
 command and always exits 0 makes a failed drop, and a failed reload, end the script non-zero and named by host.
 Members: #677.
 
+### 72. Bull trout's rearing gradient in `default` from the literature
+
+- [ ] Carried by move 53, #712
+
+**Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `README.md`, `tests/testthat/test-lnk_config.R`, `research/habitat_baselines.md`, `research/habitat_thresholds.md`, `research/habitat_scoring.md`, `research/README.md`, `data-raw/habitat_score/README.md`, a new `data-raw/habitat_score/variants_697.csv`, a new `data-raw/habitat_score/wsg_roles_697.csv`, a new `data-raw/logs/bull_trout_default_697/`, `vignettes/pars-habitat-connectivity.Rmd`, `data-raw/wsg_vignette_data.R`, `inst/vignette-data/pars_tuned.rds`, `inst/vignette-data/pars_tuned.gpkg`, `man/figures/readme-pars.png`, `RUNBOOK.md`, `CLAUDE.md`
+
+#697 (BT `rear_gradient_max` 0.1049 to 0.15 in `default`, exactly 0.15 and not 0.1549; the other two rearing values and
+spawning stay). The value reaches `default`, `default_minimal`, `default_parent`, `default_mad` and
+`default_minimal_mad`, which read `default`'s thresholds file. `default_tuned` and the three bundles that extend it keep
+0.1049, knowledge's fitted value, which the fill copies over `default`'s: tried on a copy, the fill writes both tuned
+files byte for byte as they are. `config_hash` moves for all nine, since each hashes `default`'s `config.yaml`, which
+holds the thresholds file's checksum. No output token moves. In `tests/testthat/test-lnk_config.R` the table of the cells
+where `default_tuned` departs from `default` gains this one, and `default`'s three bull trout rearing cells are held to
+the knowledge repository's register in a check of their own, since the register has no spawning row for the species.
+The PARS vignette compares the two bundles' bull trout rows as it builds, and stops once `rear_gradient_max` differs. Its
+check, its "Four bull-trout cells" sentence, its cached km and the README figure all change here, so PARS is one of the
+groups measured, with `default` and `default_tuned` classified on one segmentation, and `data-raw/wsg_vignette_data.R`
+and `data-raw/readme_figure.R` run after it. `README.md`'s PARS km, and `RUNBOOK.md`'s comparison of the two size models
+in PARS, were measured at the old value.
+Gate, in the owner's words: should the default maps show bull trout rearing in streams up to 15 % steep, instead of about
+10.5 %? Published studies support 15 %. link's own check against fish records (`research/habitat_scoring.md`) supports
+about 13.5 % and not beyond (8 locations found where 25 were expected). Yes; no; or wait for the knowledge repository's
+open read of seven more sources, and then whether move 17's builds wait too.
+What each answer does here: a yes merges this move and frees move 17. On a no, or a wait that move 17 is not to share, a
+small pull request takes 53 out of move 17's `waits on` cell and its sentence out of batch 25, since closing an umbrella
+frees nothing; on a no it closes #697 and this move too, and on a wait this move's state becomes `**waiting**` on that
+read. A value other than 0.15 goes into the knowledge repository's register first, since its test compares the two.
+The evidence is cited at that repository's merge commit (d32fe530), not the branch commit the issue
+names. `research/habitat_thresholds.md` is 13 words under the research check's limit (2,987 of 3,000), so the value's
+basis goes in `research/habitat_baselines.md`, where grayling's and chinook's went.
+A before-and-after build of a few bull trout groups measures what moves, as batch 43's did. Move 17 waits on this move.
+Until `default` is exported again, the published maps keep drawing `default` at the old value.
+Closes when `default` holds 0.15 with its basis in `research/habitat_baselines.md`, the tests and the vignette pass and
+the measured build is recorded; or when the owner says no.
+Members: #697.
+
+### 73. `research/recompute_cost.md` re-read against the code
+
+- [ ] Carried by move 54, #713
+
+**Touches:** `research/recompute_cost.md`, `research/README.md`
+
+#689 (the file's `**Verified:**` line reads 2026-10-27, and three of its statements are out of date). Read against
+`origin/main` on 2026-12-29: "The provincial share is not measured here" is out of date, since
+`research/study_area_run.md` records two provincial recomputes after it (156.2 and 126.8 min summed, on builds of about half the segments, so the fall is not the
+walks' alone); the upstream
+observation walk is still listed among the walks that keep arrays, while `R/lnk_pipeline_access.R` asks it for the
+distinct species; and the row counts come from a build that held a gradient barrier once per group on its line. The issue
+also asks for the recompute minutes of two later `default` builds, exported on 2026-11-14 and 2026-12-25: an export
+carries its builds' recompute rows (`log_recompute.parquet` under `provenance/`), and a publish replaces the first export's
+parts but never deletes `provenance/`, so both builds' rows should still be in the published root, found by their
+recompute ids (not opened by this pass). The 2026-10 measurements stay, as dated measurements. Gate: none. Closes when each section is re-read, its own list is met and the research check no
+longer flags the file.
+Members: #689.
+
+### 74. `CLAUDE.md` cut to its working rules
+
+- [ ] Carried by move 54, #713
+
+**Touches:** `CLAUDE.md`, `RUNBOOK.md`, `research/`, `data-raw/recompute_schedule_sim.R`, and the comment of one host-prep script that cites this file
+
+#695 (keep working rules, commands and one-line pointers above the conventions marker; move a finding that still holds
+to `research/`; drop a dated status another file already records, after checking that it does). What the plan has to know:
+(1) Most of the text is dated Status sections (118 at 0.126.0). Each goes only once its content is found elsewhere (`NEWS.md`,
+`research/`, `RUNBOOK.md`, the issue's archive) or moved there, and the plan's notes keep one line per section saying
+which.
+(2) 68 paragraphs open with "Owed". An owed step that is still open goes into the issue or batch that will do it, or an
+issue of its own, before its section goes. A line about one machine's scratch goes to that machine's own notes, never
+into an issue here.
+(3) `RUNBOOK.md`, comments in two `data-raw/` scripts and four `research/` files point into `CLAUDE.md`; search for its name and set each
+pointer right (`research/provincial_run_runbook.md` already names a heading that is gone).
+(4) `research/habitat_thresholds.md`, `research/barrier_rules.md` and `research/species_presence.md` are within 50 words
+of the research check's limit, so a finding for one of them needs room made first.
+(5) The local database section names `docker start` for a stopped container, and `docker compose up` for the first start
+alone.
+(6) The file says where a release's record goes from now on, or the sections come back.
+A finding moved to a new research file gets its row in `research/README.md`. Gate: none. Closes when the four items of its proposed solution are
+met; the pull request gives the size before and after.
+Members: #695.
+
 ## Singles
 
 - #203: a globally unique `id_segment` re-models every persist schema and changes the export key. fresh's half is done (v0.64.0, 2026-12-24): it keeps the number per watershed group and matches rows on the parent line and both measures where both tables carry them, so what is left is link's own choice, best read again when link's fresh pin reaches v0.64.0.
@@ -1702,6 +1813,10 @@ Members: #677.
 
 ## Closed and transferred
 
+- #700: closed 2026-12-29 by PR #701 (0.121.0), on the publish track: the Elk River in the habitat review groups, with westslope cutthroat's tuned rearing rule drawn (`default_tuned_review`).
+- #690: closed 2026-12-28 by PR #699 (0.120.0), on the publish track: no upper flow limit on chinook, coho and steelhead rearing in the tuned bundles.
+- #694: closed 2026-12-28 by PR #698 (0.119.0), on the publish track: map tiles of the habitat review set.
+- #332: closed 2026-12-28 by PR #693, on the publish track: the habitat review set, two configs, the grades and the lines in one GeoParquet file.
 - #540: closed 2026-12-26 by PR #680 (0.117.0), on the publish track: `default_tuned_parent` built for MORR, BULK, PINE and SETN and published beside `default`.
 - #201: closed 2026-12-25 as replaced by #678, which carries its questions on barrier ingredients and lifting a dam.
 - #83: closed 2026-12-25 as replaced by #678, which puts per-species dam rules in the barrier rules table.

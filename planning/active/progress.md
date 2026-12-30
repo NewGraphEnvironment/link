@@ -95,3 +95,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-29, the build
+
+- Resumed: merged main (0.126.0); four plan files had moved, none against the plan but PR #702's merge
+- The go's re-read applied (`findings.md`, "The go's re-read"); `planning/backlog.md` written from `backlog_edits.py`
+- Filed #712 (move 53) and #713 (move 54); coverage 23 of 23, all five open moves tick on a copy, four clashes as planned, scan clean
+- Next: `/code-check branch`, archive, PR
