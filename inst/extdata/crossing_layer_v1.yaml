@@ -1,0 +1,82 @@
+# link's crossing layer, contract v1 (link#711): the assessed road and rail
+# crossings two builds of the same watershed groups placed on streams, one
+# build counting a crossing as a human-made barrier by the province's result
+# and one by its outlet drop, so a map can show which crossings change.
+#
+# Two files in one directory, which each build replaces whole:
+#   crossings.geojson   one point per crossing, in longitude and latitude
+#                       (RFC 7946), with the columns below as properties,
+#                       ordered by stream_crossing_id
+#   receipt.json        what made them: crate's receipt. recipe.config.settings
+#                       holds the two builds' configs and run ids, and the
+#                       outlet drop at and above which the rule counts a
+#                       crossing as a barrier (outlet_drop_min)
+#
+# Every property is on every point. One with no value is null, never 0: an
+# outlet_drop of 0 was measured, and a null one was not.
+#
+# The point is where link placed the crossing on its stream, which is where the
+# barrier acts, and not the surveyed position. An assessment link places on no
+# stream is not in the layer: no build counts it, whatever its result or drop.
+#
+# A crossing on a side channel (main_flow 0) is in neither build's barriers,
+# whatever decides it, because a build keeps barriers on main flow only.
+#
+# A change to the files, the columns or their meaning is a new contract version.
+version: 1
+files:
+  crossings: crossings.geojson
+cols:
+  - name: stream_crossing_id
+    type: integer
+    notes: The province's id for the crossing (PSCIS).
+  - name: watershed_group_code
+    type: string
+    notes: The watershed group link placed the crossing in.
+  - name: blue_line_key
+    type: integer
+    notes: The stream line it is placed on.
+  - name: downstream_route_measure
+    type: number
+    notes: Metres up that line from its mouth.
+  - name: outlet_drop
+    type: number
+    nullable: true
+    notes: The province's measured outlet drop, in metres. Null where none is recorded.
+  - name: province_result
+    type: string
+    nullable: true
+    notes: >-
+      The province's current barrier result: BARRIER, POTENTIAL, PASSABLE or
+      UNKNOWN.
+  - name: province_status
+    type: string
+    nullable: true
+    notes: The province's current status of the crossing, such as ASSESSED or REMEDIATED.
+  - name: correction
+    type: string
+    nullable: true
+    notes: >-
+      A reviewer's correction of the province's result, which stands over it and
+      over the outlet drop in both builds. Null where there is none.
+  - name: decided_by
+    type: string
+    notes: >-
+      What decides the crossing under the outlet-drop rule: status_corrected (the
+      correction), outlet_drop (its drop), status_unmeasured (the province's
+      result, as no drop is recorded) or remediated (passable: its drop was
+      measured before the fix).
+  - name: barrier_province
+    type: integer
+    notes: 1 where the build that takes the province's result counts it as a barrier, else 0.
+  - name: barrier_rule
+    type: integer
+    notes: 1 where the build that takes the outlet drop counts it as a barrier, else 0.
+  - name: change
+    type: string
+    notes: >-
+      stops (a barrier by the province's result only), starts (by the outlet drop
+      only) or same.
+  - name: main_flow
+    type: integer
+    notes: 0 where the crossing is on a side channel, else 1.

@@ -1,0 +1,37 @@
+The check of tiles_check.txt with three configs each read against another build's schema, which must fail for those three:
+default against zz711_default_xing, default_xing against zz711_default, default_tuned against zz711_default.
+default_tuned_xing is read against its own schema and passes.
+
+default: tiles/v2/config=default.pmtiles, 21506101 bytes, md5 equal TRUE, sources equal the root's parts TRUE; 71402 segments, species bt,ch,cm,co,ko,pk,rb,sk,st
+  access: 584882 cells read, 0 differ
+  mapping_code_barrier: 274585 cells read, 28211 differ
+  spawning: 584882 cells read, 0 differ
+  rearing: 584882 cells read, 0 differ
+  lake_rearing: 584882 cells read, 0 differ
+  wetland_rearing: 584882 cells read, 0 differ
+  accessible with no token: 0; blocked with a token: 0
+default_xing: tiles/v2/config=default_xing.pmtiles, 21500499 bytes, md5 equal TRUE, sources equal the root's parts TRUE; 71402 segments, species bt,ch,cm,co,ko,pk,rb,sk,st
+  access: 584882 cells read, 0 differ
+  mapping_code_barrier: 274585 cells read, 28211 differ
+  spawning: 584882 cells read, 0 differ
+  rearing: 584882 cells read, 0 differ
+  lake_rearing: 584882 cells read, 0 differ
+  wetland_rearing: 584882 cells read, 0 differ
+  accessible with no token: 0; blocked with a token: 0
+default_tuned: tiles/v2/config=default_tuned.pmtiles, 21483232 bytes, md5 equal TRUE, sources equal the root's parts TRUE; 71402 segments, species bt,ch,cm,co,ko,pk,rb,sk,st
+  access: 584882 cells read, 0 differ
+  mapping_code_barrier: 274585 cells read, 0 differ
+  spawning: 584882 cells read, 14476 differ
+  rearing: 584882 cells read, 28292 differ
+  lake_rearing: 584882 cells read, 151 differ
+  wetland_rearing: 584882 cells read, 972 differ
+  accessible with no token: 0; blocked with a token: 0
+default_tuned_xing: tiles/v2/config=default_tuned_xing.pmtiles, 21477918 bytes, md5 equal TRUE, sources equal the root's parts TRUE; 71402 segments, species bt,ch,cm,co,ko,pk,rb,sk,st
+  access: 584882 cells read, 0 differ
+  mapping_code_barrier: 274585 cells read, 0 differ
+  spawning: 584882 cells read, 0 differ
+  rearing: 584882 cells read, 0 differ
+  lake_rearing: 584882 cells read, 0 differ
+  wetland_rearing: 584882 cells read, 0 differ
+  accessible with no token: 0; blocked with a token: 0
+check failed: default values; default_xing values; default_tuned values

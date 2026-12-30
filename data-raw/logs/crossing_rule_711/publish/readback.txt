@@ -1,0 +1,4 @@
+s3://fresh-bc/habitat-trial/crossing-rule-2/fwa/v1: 225 of 225 listed objects downloaded with the md5 the manifest gives, and manifest.json
+s3://fresh-bc/habitat-trial/crossing-rule-2/crossings/v1/crossings.geojson: sha256 equal
+unsigned requests refused with 403: 8 of 8
+OK

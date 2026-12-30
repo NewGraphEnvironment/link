@@ -1,0 +1,68 @@
+
+=== run under verification ===
+20261230_035110-34205f7b|711|13|13|1|v0.7.15-60-gff36d9f|env|2026-12-30 03:57:11.330328+00|2026-12-30 05:05:35.515479+00
+expected_n = 13
+
+=== 1. Provenance per host ===
+m4|13|13|13|13|13|13|13|0|0|2026-12-30 04:04:49.328187+00|2026-12-30 05:05:35.515479+00
+
+=== 1b. Provenance verdict (per host) ===
+m4|OK
+
+=== 1c. Started but never finished (must be empty, or every row superseded) ===
+
+=== 2. The distinct SHAs -- all hosts must agree ===
+462366967cae4d5e20c3525f304a01b3f7ecf734|3ad8dea66737e5de329fa9515d487875cd78a446|9d1ed83bb53a75f66214087568bcbec99b8bf8ce|v0.7.15-60-gff36d9f|2026-12-23T03:42:22+00:00
+
+=== 2b. Inputs every host must agree on (must be one row) ===
+1|OK
+
+=== 2c. Loaded inputs every host must agree on (link#451) ===
+bcfishobs.observations|1|0|0|13|OK
+cabd.dams|0|13|1|0|OK
+fresh.modelled_stream_crossings|1|0|0|13|OK
+whse_fish.pscis_assessment_svw|0|13|1|0|OK
+
+=== 3. Coverage: every WSG of this run has streams rows ===
+BULK|42534
+KISP|30702
+KLUM|31438
+LKEL|3297
+LNAR|34344
+LSKE|37364
+MORR|28868
+MSKE|29967
+NASR|20599
+UNAR|30235
+USKE|27245
+WORC|24155
+ZYMO|23858
+
+=== 4. Modelled vs recomputed -- the difference, per WSG ===
+BULK|t|t|2026-12-30 04:23:38.68708+00|2026-12-30 05:06:24.172811+00|ok
+KISP|t|t|2026-12-30 04:15:11.969827+00|2026-12-30 04:58:58.3891+00|ok
+KLUM|t|t|2026-12-30 04:09:50.455856+00|2026-12-30 05:06:22.964007+00|ok
+LKEL|t|t|2026-12-30 04:30:12.193069+00|2026-12-30 04:58:30.228626+00|ok
+LNAR|t|t|2026-12-30 04:40:38.937664+00|2026-12-30 04:53:59.771053+00|ok
+LSKE|t|t|2026-12-30 04:04:49.328187+00|2026-12-30 05:02:39.818681+00|ok
+MORR|t|t|2026-12-30 04:28:52.114394+00|2026-12-30 04:58:54.169913+00|ok
+MSKE|t|t|2026-12-30 04:45:35.133358+00|2026-12-30 04:58:58.00584+00|ok
+NASR|t|t|2026-12-30 04:48:36.043639+00|2026-12-30 04:53:39.90227+00|ok
+UNAR|t|t|2026-12-30 04:52:54.414447+00|2026-12-30 04:53:43.720069+00|ok
+USKE|t|t|2026-12-30 04:58:00.980402+00|2026-12-30 04:58:47.838519+00|ok
+WORC|t|t|2026-12-30 05:01:25.39145+00|2026-12-30 05:02:13.041489+00|ok
+ZYMO|t|t|2026-12-30 05:05:35.515479+00|2026-12-30 05:06:17.320837+00|ok
+
+=== 5. Whole-schema picture: the mixture this run leaves behind ===
+13
+13
+1
+
+=== 6. ASSERTIONS (raise, so this script can actually fail) ===
+psql:data-raw/study_area_verify.sql:1101: NOTICE:  NOTE: 5 group(s) recomputed unchecked, the post-condition overridden (reason in zz711_default.log_recompute.notes; link#546): LNAR, MSKE, NASR, UNAR, USKE
+psql:data-raw/study_area_verify.sql:1101: NOTICE:  one holder per position (link#386): judged 13 group(s) built at 0.93.0 or later
+psql:data-raw/study_area_verify.sql:1101: NOTICE:  PSCIS placement (link#529): judged 13 group(s) built at 0.96.0 or later
+psql:data-raw/study_area_verify.sql:1101: NOTICE:  PASS: run 20261230_035110-34205f7b -- 13 WSG(s), all modelled, recomputed, settled, segmented and provenanced
+DO
+
+=== verify: OK ===

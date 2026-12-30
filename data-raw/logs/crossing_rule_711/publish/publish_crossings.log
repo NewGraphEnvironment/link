@@ -1,0 +1,8 @@
+2026-12-30T07:10:46Z PUBLISH link-711-out.crossings -> s3://fresh-bc/habitat-trial/crossing-rule-2/crossings/v1
+2026-12-30T07:10:47Z put crossings.geojson
+2026-12-30T07:10:48Z put receipt.json
+2026-12-30T07:10:50Z read back 2 files, each as sent
+2026-12-30T07:10:50Z an unsigned request for each is refused (403)
+2026-12-30T07:10:50Z crossings.geojson version 777flDEvA75xEZYdsL6Sku6Z8xkr7NAA
+2026-12-30T07:10:50Z receipt.json version Ng40fM4tqLK27147sU8EaMXgy8Xrffq8
+2026-12-30T07:10:50Z published

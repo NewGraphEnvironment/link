@@ -1,0 +1,8 @@
+2026-12-30T07:06:10Z BUILD reads database fwapg at localhost:5432 as postgres
+2026-12-30T07:06:10Z BUILD default:zz711_default,default_xing:zz711_default_xing,default_tuned:zz711_default_tuned,default_tuned_xing:zz711_default_tuned_xing -> ~/Projects/repo/link-711-out.export
+2026-12-30T07:08:14Z tiles tiles/v2/config=default.pmtiles: 71402 segments, 21.5 MB in 0.3 min
+2026-12-30T07:08:30Z tiles tiles/v2/config=default_xing.pmtiles: 71402 segments, 21.5 MB in 0.3 min
+2026-12-30T07:08:46Z tiles tiles/v2/config=default_tuned.pmtiles: 71402 segments, 21.5 MB in 0.3 min
+2026-12-30T07:09:04Z tiles tiles/v2/config=default_tuned_xing.pmtiles: 71402 segments, 21.5 MB in 0.3 min
+2026-12-30T07:09:05Z roll-up table rollup/v1/habitat_km.csv: 1447 rows, 4 builds, 180 kB in 1.3 s
+2026-12-30T07:09:06Z built 36 parts, 4 tiles, the roll-up table, and 167 provenance/bundle files in 2.9 mins; all verify
