@@ -218,20 +218,21 @@ barrier and a smaller one (0 included) is not, whatever the province’s
 result says; our field assessment decides first, then a reviewer’s
 correction, then the drop; a crossing with no measured drop keeps its
 status, and a remediated one stays passable whatever drop was measured
-before the fix. It resolves to `default_tuned`’s four tokens. Row order
-means nothing, so each precedence is an `is_null` row on every rule it
-stands over. The four barrier sets (`barriers_anthropogenic`, `_pscis`,
-`_dams` and unify’s anthropogenic source) read one predicate,
-`.lnk_sql_barrier_selected()`; a caller’s own `crossings` without the
-column falls back to `barrier_status IN ('BARRIER','POTENTIAL')`, the
-built-in rule `status`, which `bcfishpass` also ships as its one row.
-`barrier_status` stays the source’s own status (the persisted
-`passability`), and the remediation set and fresh’s break labels still
-read it. `species` accepts only `*` and `outcome` only `barrier`: a rule
-cannot block a species yet, so a rule change moves the barrier-below
-marks, the mapping code’s second token and the per-crossing totals,
-never access. The run log snapshots the rules applied
-(`log_parameters_barrier_rules`).
+before the fix. It resolves to `default_tuned`’s four tokens.
+`default_xing` (#711) is `default` under the same rules, a byte copy of
+the file, and resolves to `default`’s. Row order means nothing, so each
+precedence is an `is_null` row on every rule it stands over. The four
+barrier sets (`barriers_anthropogenic`, `_pscis`, `_dams` and unify’s
+anthropogenic source) read one predicate, `.lnk_sql_barrier_selected()`;
+a caller’s own `crossings` without the column falls back to
+`barrier_status IN ('BARRIER','POTENTIAL')`, the built-in rule `status`,
+which `bcfishpass` also ships as its one row. `barrier_status` stays the
+source’s own status (the persisted `passability`), and the remediation
+set and fresh’s break labels still read it. `species` accepts only `*`
+and `outcome` only `barrier`: a rule cannot block a species yet, so a
+rule change moves the barrier-below marks, the mapping code’s second
+token and the per-crossing totals, never access. The run log snapshots
+the rules applied (`log_parameters_barrier_rules`).
 
 Remediations (PASSABLE) are **not** in `blocks_species`. They flow
 separately via `<schema>.barriers_remediations` for the sequence-aware
@@ -2355,7 +2356,28 @@ new version.
   the crossing-rule scenario beside `default` and `default_tuned`, with
   version 2 tiles, is at
   `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1`
-  (`data-raw/logs/crossing_rule_630/`).
+  (`data-raw/logs/crossing_rule_630/`). The scenario under both models
+  (#711: `default`, `default_xing`, `default_tuned`,
+  `default_tuned_xing`, with the roll-up table), built since \#690
+  opened the tuned bundles’ upper flow limits for chinook, coho and
+  steelhead rearing, is at
+  `s3://fresh-bc/habitat-trial/crossing-rule-2/fwa/v1`, and the first is
+  kept.
+- **The crossing layer (#711).** One GeoJSON point per PSCIS crossing
+  two builds of the same groups placed: its outlet drop, the province’s
+  result, a reviewer’s correction, what decides it under the drop rule,
+  and whether each build holds it as a barrier. BUILD and PUBLISH:
+  `data-raw/habitat_crossings_publish.R`; contract
+  `inst/extdata/crossing_layer_v1.yaml`. It sits beside an export and is
+  not in its manifest (`habitat-trial/crossing-rule-2/crossings/v1/`,
+  private); its own `receipt.json` names the two builds. The builder
+  (`R/lnk_crossing_layer.R`) works out what each build should hold from
+  the crossing’s own values and refuses where the persisted barriers say
+  otherwise, where the two builds place a crossing differently, where
+  the PSCIS table is not the load both read, and where our own field
+  assessments (`crossing_assessments_link.csv`) have rows, which its
+  columns cannot show. An assessment link places on no stream is not in
+  it: no build counts it.
 - **Change tiles: one config against another (#593).**
   `lnk_tiles_diff_build(from, to)` writes one PMTiles file per pair at
   `tiles/diff/v1/<to>~<from>.pmtiles`, layer `habitat_change`, so a map
@@ -3285,8 +3307,13 @@ dispatch.**
     (`fresh_default_tuned_xing`), so set beside `default_tuned` it
     measures the outlet-drop rule alone (§2a): the same segments, access
     and habitat, other barrier-below marks and second tokens. It needs
-    wet’s table as `default_tuned` does, and `barriers_seed.R` refuses
-    to seed it from another bundle, because its barrier rules differ.
+    wet’s table as `default_tuned` does. `barriers_seed.R` seeds it from
+    a `default_xing` build, and refuses one of `default` or
+    `default_tuned`, whose barrier rules differ.
+  - **`default_xing`** (#711) is `default` with that same rules file and
+    nothing else (`fresh_default_xing`), so set beside `default` it
+    measures the rule on the untuned model. A test holds the two files
+    equal: change both together.
   - **`default_tuned_parent`** (#540) is `default_tuned` with each
     segment reading its minimal parent’s gradient
     (`fresh_default_tuned_parent`), so set beside `default_tuned` it

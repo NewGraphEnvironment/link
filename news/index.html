@@ -32,9 +32,16 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.126.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong>New config <code>default_xing</code>: <code>default</code> with an outlet drop of 0.5 m or more deciding which assessed crossings are barriers.</strong> Its rules file is <code>default_tuned_xing</code>’s, so the rule can be shown on either model. It gives the same segments, access and habitat as <code>default</code>. On the Bulkley and Morice, 870 of the 1,145 assessed crossings <code>default</code> counts as barriers stop counting under it. No other config’s <code>config_hash</code> or output token moves.</li>
+<li>
+<strong>A crossing layer shows which crossings change.</strong> <code>data-raw/habitat_crossings_publish.R</code> writes one GeoJSON point per assessed crossing that two builds of the same groups placed: its outlet drop, the province’s result, a reviewer’s correction, what decides it, and whether each build counts it as a barrier. Its columns are set out in <code>inst/extdata/crossing_layer_v1.yaml</code>. It refuses to write a layer that disagrees with the barriers either build holds.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.126.0" id="link-01260">link 0.126.0<a class="anchor" aria-label="anchor" href="#link-01260"></a></h2>
 <ul><li>The weekly CSV sync opens a pull request for review when a file loses more than a few rows.</li>
