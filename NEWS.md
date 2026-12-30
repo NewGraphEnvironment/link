@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.127.0
 
 - **New config `default_xing`: `default` with an outlet drop of 0.5 m or more deciding which assessed crossings are barriers.** Its rules file is `default_tuned_xing`'s, so the rule can be shown on either model. It gives the same segments, access and habitat as `default`. On the Bulkley and Morice, 870 of the 1,145 assessed crossings `default` counts as barriers stop counting under it. No other config's `config_hash` or output token moves.
 - **A crossing layer shows which crossings change.** `data-raw/habitat_crossings_publish.R` writes one GeoJSON point per assessed crossing that two builds of the same groups placed: its outlet drop, the province's result, a reviewer's correction, what decides it, and whether each build counts it as a barrier. Its columns are set out in `inst/extdata/crossing_layer_v1.yaml`. It refuses to write a layer that disagrees with the barriers either build holds.
