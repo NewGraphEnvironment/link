@@ -1847,7 +1847,7 @@ Members: #695.
 
 - [ ] Carried by move 55, #722
 
-**Touches:** `R/lnk_bucket_get.R`, `R/lnk_bucket_log.R`, `R/lnk_log.R`, `man/lnk_bucket_get.Rd`, `man/lnk_bucket_log.Rd`, `data-raw/sync_bcfishpass_csvs.R`, `data-raw/sync_bcfishpass_csvs_verify.py`, `tests/testthat/test-lnk_bucket.R`
+**Touches:** `R/lnk_bucket_get.R`, `R/lnk_bucket_log.R`, `R/lnk_log.R`, `man/lnk_bucket_get.Rd`, `man/lnk_bucket_log.Rd`, `data-raw/sync_bcfishpass_csvs.R`, `data-raw/sync_bcfishpass_csvs_verify.py`, `tests/testthat/test-lnk_bucket.R`, `RUNBOOK.md`
 
 #720 (link's anonymous reads of the published bcfishpass files and of the flow manifest name the bucket's S3 address; the
 same files are served at `https://fresh-bc.data.a11s.one/`). What the plan has to know:
@@ -1859,17 +1859,20 @@ manifest and the CSV the same bytes. Two reads in a row of each came from the bu
 cached: `log.json` and the CSV carry no `Cache-Control`. Before the sync moves, read the address's cache settings, or see a new
 `log.json` there soon after a weekly dump: a cached old copy would record one week's bcfishpass commit beside another week's
 file. `data-raw/snapshot_bcfp.sh` reads `log.json` through the same default, to decide whether to skip a load and to stamp it.
-(3) #720's second box, answered here by reading: nothing compares `log_input.artifact_url`, where a run writes this address, between
-runs: `.lnk_export_inputs()` reads that column only for the dams, PSCIS, the observations and the modelled
-crossings, and `provenance.source_artifact` holds no row for the flow table, since `lnk_artifact_record()` takes only the
-tables of `.lnk_input_primitives()`. `tests/testthat/test-lnk_preflight_discharge.R` matches the path alone.
+(3) #720's second box, read here: yes, two proof scripts compare `log_input.artifact_url`, where a run writes this address, between
+two builds, the flow table's row included: `data-raw/logs/rearing_limits_690/proof.R`, which `RUNBOOK.md` §6b names, and
+`data-raw/logs/elk_review_700/proof.R`. A copy of either, run on a build from before the change and one from after, fails on the
+address though both read the same load. The two scripts are dated records and stay as they are; `RUNBOOK.md`, where it names the first,
+gains a sentence: a later copy reads the two addresses as one. The package compares the address nowhere: `.lnk_export_inputs()`
+reads that column only for the dams, PSCIS, the observations and the modelled crossings.
+`tests/testthat/test-lnk_preflight_discharge.R` matches the path alone.
 The flow table's comment, which wet's loader writes, names a manifest address too, and that one is compared
 (`.lnk_discharge_wet_load_id()`). This batch does not change it; a move to the new address in wet would make one load read as two.
 (4) `R/lnk_log.R` is mapped `any` in `data-raw/pretest_inputs.csv`, so a change to it voids the pre-run gate's record. It merges before move
-17's gate or after its runs; if the gate has run by then, that one line is held back and the rest goes ahead (the two bucket
+17's gate or after its runs; if the gate has run by then, that one line is held back as an issue of its own, naming move 55, with (3)'s sentence, and the rest goes ahead (the two bucket
 files are mapped `none`, and the gate does not watch the sync scripts).
 No test holds the default address today: every call in `tests/testthat/test-lnk_bucket.R` passes its own. The `s3://` paths stay.
-Gate: none. Closes when #720's three boxes are met, with the fifth place done too.
+Gate: none. Closes when #720's three boxes are met, with the fifth place done too; what (4) holds back is met by the issue filed for it.
 Members: #720.
 
 ### 76. Two tests that depend on the machine they run on
