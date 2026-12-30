@@ -58,11 +58,12 @@ The PARS vignette compares the two bundles' bull trout rows as it builds, and st
 check, its "Four bull-trout cells" sentence, its cached km and the README figure all change here, so PARS is one of the
 groups measured, with `default` and `default_tuned` classified on one segmentation, and `data-raw/wsg_vignette_data.R`
 and `data-raw/readme_figure.R` run after it. Three things to know before that build:
-(1) `default_tuned` reads wet's flow, and #687 has that table reloaded before any new build that reads it (batch 25). The
-gradient change moves nothing in `default_tuned`, so the plan first looks for a way to leave it unbuilt: classify only the
-new `default`, on the segments of the build the vignette's cache was made from, if that build is still there. If it has to
-be built again, #687's reload comes first, with batch 25's steps for the old table and what they stop, and the plan says
-that the `default_tuned` km then move for the flow alone.
+(1) `default_tuned` reads wet's flow, and #687 has that table reloaded before any new build that reads it (batch 25). Its
+own thresholds do not move here, but the vignette compares the two bundles on one segmentation, and its cache is from a
+build at link 0.105.0. So the plan first settles whether `default_tuned` is built again. If it is, #687's reload comes
+first, with batch 25's steps for the old table and what they stop. Whatever is built at the current commit also moves for
+what changed in link, fresh and the inputs since 0.105.0, so the gradient's share is read from `default` built at the old
+value and at 0.15 from one commit, never from new km against the cached ones.
 (2) `data-raw/wsg_vignette_data.R` names its two source schemas in `tuned_schemas`, scratch ones from #480. Point that
 line at the new build first: left alone, it caches the old km again with no error.
 (3) The script also rewrites the other four files in `inst/vignette-data/` from whatever the persist schemas hold that
@@ -72,7 +73,8 @@ day. Commit only the two `pars_tuned` files, and restore the four.
 Gate, in the owner's words: should the default maps show bull trout rearing in streams up to 15 % steep, instead of about
 10.5 %? The published evidence reads both ways (#697 lists it): one study cut its streams at 15 % because under 1 % of
 the fish records in its database were steeper, and bull trout have been found to about 16 %; two papers call them rare or absent above 10 %
-in Idaho, and one fitted model nears zero there. link's own check against fish records (`research/habitat_scoring.md`)
+in Idaho, and one fitted model of young bull trout nears zero at 10 % in a Northwest Territories watershed, where its
+author says it did poorly. link's own check against fish records (`research/habitat_scoring.md`)
 supports about 13.5 % and not beyond (8 locations found where 25 were expected), counting bull trout and Dolly Varden
 together; for bull trout alone it does not settle going past 10.5 %. Yes; no; or wait for the knowledge repository's
 open read of seven more sources, and then whether move 17's builds wait too.
