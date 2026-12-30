@@ -34,7 +34,7 @@ Move 55 is free to start as soon as this pass merges.
 
 **What the issues leave out:**
 
-- #720 lists four places that hold the old address. There is a fifth, `data-raw/sync_bcfishpass_csvs_verify.py`, which checks what the weekly sync hands over. Its question about the logged address is answered: nothing compares the column it is written to between runs.
+- #720 lists four places that hold the old address. There is a fifth, `data-raw/sync_bcfishpass_csvs_verify.py`, which checks what the weekly sync hands over. Its question about the logged address is answered: the package compares it nowhere, but two proof scripts do, so batch 75 adds a sentence to `RUNBOOK.md` (corrected in code-check round 1).
 - #715 offers two ways. Only the stand-in is open today, because the fallback can go only once every database has fwapg's fix. The stand-in was tried and works.
 - #719 asks for a line beside what `CLAUDE.md` says about `Remotes:`. Only dated sections and the shared conventions mention it, so the line goes under "Working Conventions".
 
