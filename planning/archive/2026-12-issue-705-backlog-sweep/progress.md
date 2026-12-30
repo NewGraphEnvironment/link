@@ -101,4 +101,7 @@ mandate; the merge stays with me.
 - Resumed: merged main (0.126.0); four plan files had moved, none against the plan but PR #702's merge
 - The go's re-read applied (`findings.md`, "The go's re-read"); `planning/backlog.md` written from `backlog_edits.py`
 - Filed #712 (move 53) and #713 (move 54); coverage 23 of 23, all five open moves tick on a copy, four clashes as planned, scan clean
-- Next: `/code-check branch`, archive, PR
+- Pass committed at 6af81b4d; review rounds 1 to 4 at e6fa55c5, e5f119a5, 8c580400 and 74d2e604
+- Round 1 found 4, round 2 found 2 (both inside round 1's fix), round 3 read 263 statements and found 6, round 4 read 104 and found 3, all in texts not yet published
+- Round 3's inputs were cut short by a pipe in the session's own prep command; the reviewer read round 2's copies
+- Next: push and PR

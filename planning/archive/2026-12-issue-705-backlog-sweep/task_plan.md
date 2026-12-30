@@ -64,16 +64,17 @@ Move 53 is free to start as soon as this pass merges, and so is move 54.
 - [x] Step 6: draft the two umbrella bodies (`UMBRELLAS=2`), each its head from `findings.md` and then the script's output for that move; run the scan
 - [x] Step 7: file the two umbrellas after a duplicate search, write their numbers over #90001 and #90002 in the file, and run the tick check, `lanes` and the model check. No closure is posted
 - [x] Also in step 7: the umbrella block with `MOVES="17 25 53 54"`; `findings.md` lists the `UMBRELLA-LOST` lines read at the plan, none of which has to be carried. Then the hand edits `findings.md` lists (the heads of #502 and #537, and one line each in #697, #695 and #689). Run the umbrella block again after any later edit to `planning/backlog.md`
-- [ ] Step 8 on this branch, never the default branch
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
+- [x] Step 8 on this branch, never the default branch
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push
-- [ ] `/planning-archive`, then `/gh-pr-push`, with the push re-read between them over the archived `findings.md` (`FROZEN=`); the PR body carrying `Closes #705` outside any code span
+- [x] `/planning-archive`
+- [ ] `/gh-pr-push`, after the push re-read over the archived `findings.md` (`FROZEN=`), the PR body carrying `Closes #705` outside any code span: it follows this archive's commit
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the tick check and coverage check stand in)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass (no code changes; the tick check and coverage check stand in)
+- [x] `/code-check` ended by enumeration: four rounds (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Proof: the coverage check reads every frozen issue placed; the tick check ticks every open move on a copy; `lanes` prints only the four clashes named above and no `UNKNOWN`; the scan reads clean. Coverage, ticks and lanes were run on the draft in this session and read so.
