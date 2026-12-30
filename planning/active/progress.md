@@ -12,6 +12,8 @@
 
 - Resumed: nothing moved on main since the park, no open decision, no answer subsection in the issue
 - Phase 1: library with fresh 0.62.0 (`3ad8dea6`) and crate 0.28.0 (`8f6a4695`); `default_xing` added; the 12 other bundles' `config_hash` equal before and after; its own is `sha256:fdee39c5…`; the five test files touched or reading bundles pass (1,556 checks, 0 failed)
+- Phase 3 started 03:51 UTC: the chain runs from a clean detached worktree at `46236696`, no other session in the database, 277 GB free, `zz700_kept` holds its 42,534 and 28,868 segments. The vintage check refused because the modelled crossings were published again at their source; the runs go on under a written note and nothing is reloaded
+- Phase 2: contract, builder, driver, tests and gate rows. A column with no value is written as null, not left out, so every point has every column
 
 ### Resume
 
