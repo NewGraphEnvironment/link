@@ -34,7 +34,7 @@ log.json file at the top of a versioned S3 prefix into a named list."><meta prop
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Read the build-identifier <code>log.json</code> from a bucket prefix</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.125.0/R/lnk_bucket_log.R" class="external-link"><code>R/lnk_bucket_log.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/R/lnk_bucket_log.R" class="external-link"><code>R/lnk_bucket_log.R</code></a></small>
       <div class="d-none name"><code>lnk_bucket_log.Rd</code></div>
     </div>
 
@@ -63,7 +63,9 @@ prefix.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A named list with at minimum <code>model_version</code>, <code>date_completed</code>,
 <code>head_sha</code>. Function fails loud if any of these required keys are
-missing — the contract with the upstream dump workflow.</p>
+missing — the contract with the upstream dump workflow — or if
+<code>head_sha</code> is not one git commit id: 7 to 40 lower-case hexadecimal
+characters.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

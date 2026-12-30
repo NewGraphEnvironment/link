@@ -1,5 +1,10 @@
 # Changelog
 
+## link (development version)
+
+- The weekly CSV sync opens a pull request for review when a file loses
+  more than a few rows.
+
 ## link 0.125.0
 
 - **`snapshot_bcfp.sh` uses the connection it is given, and names it

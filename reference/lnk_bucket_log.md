@@ -23,7 +23,9 @@ lnk_bucket_log(
 
 A named list with at minimum `model_version`, `date_completed`,
 `head_sha`. Function fails loud if any of these required keys are
-missing — the contract with the upstream dump workflow.
+missing — the contract with the upstream dump workflow — or if
+`head_sha` is not one git commit id: 7 to 40 lower-case hexadecimal
+characters.
 
 ## Details
 

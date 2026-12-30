@@ -32,7 +32,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="logo.png" class="logo" alt=""><h1>link RUNBOOK — how the system actually works</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/link/blob/v0.125.0/RUNBOOK.md" class="external-link"><code>RUNBOOK.md</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/link/blob/main/RUNBOOK.md" class="external-link"><code>RUNBOOK.md</code></a></small>
     </div>
 
 <div id="link-runbook--how-the-system-actually-works" class="section level1">
@@ -378,7 +378,7 @@ residence, rows in precedence order, first matching `when` wins:
 <li>
 <strong>Redo the snapshot weekly.</strong> bcfp rebuilds Tuesdays (<code>bcfishpass.log</code> → <code>model_run_id</code>, <code>model_version</code>). <code>bash data-raw/snapshot_bcfp.sh --with-bcfp-views --force</code> (PG* env → local docker fwapg) refreshes both link’s inputs AND <code>fresh.*_vw_bcfp</code> for comparison. Tunnel-free (public sources: BCDC, CABD, bchamp objectstore, s3://newgraph).</li>
 <li>
-<strong><code>snapshot_bcfp.sh --with-bcfp-views</code> can end with a short streams view, and says so.</strong> The <code>bcfishpass.streams_vw.fgb.zip</code> on s3 is ~1.6 GB, read through <code>ogr2ogr /vsizip//vsicurl</code>; in 2026-05 that read died mid-file (<code>decompression failed z_err=-1</code>) and <strong>ogr2ogr exited 0</strong>. So each view’s rows are held to the feature count in its own file’s header, a short one is a <code>WARNING: ... is not whole</code> in the log, and the next run with <code>--with-bcfp-views</code> loads it again. Where it stays short, download the zip with <code>curl</code>, <code>unzip</code> it, <code>ogr2ogr</code> from the local <code>.fgb</code>, and mark it whole, or the next run loads it again: <code>COMMENT ON TABLE fresh.streams_vw_bcfp IS 'snapshot_bcfp.sh: loaded whole'</code>.</li>
+<strong><code>snapshot_bcfp.sh --with-bcfp-views</code> can end with a short streams view, and says so.</strong> The <code>bcfishpass.streams_vw.fgb.zip</code> on s3 is ~1.6 GB, read through <code>ogr2ogr /vsizip//vsicurl</code>; in 2026-05 that read died mid-file (<code>decompression failed z_err=-1</code>) and <strong>ogr2ogr exited 0</strong>. So each view’s rows are held to the feature count in its own file’s header, a short one is a <code>WARNING: ... is not whole</code> in the log, and the next run with <code>--with-bcfp-views</code> loads it again. A view with no rows fails the snapshot. Where it stays short, download the zip with <code>curl</code>, <code>unzip</code> it, <code>ogr2ogr</code> from the local <code>.fgb</code>, and mark it whole, or the next run loads it again: <code>COMMENT ON TABLE fresh.streams_vw_bcfp IS 'snapshot_bcfp.sh: loaded whole'</code>.</li>
 <li>
 <strong>Don’t persist from a half-built working schema.</strong> <code>lnk_persist_write</code> DELETE-WHERE-WSGs the persist tables before INSERT — running it against an incomplete working schema wipes good province-wide data for that WSG.</li>
 <li>
@@ -917,18 +917,18 @@ NATR,ko,t,"kept present in the #516 review (2026-12-12; the knowledge repository
 <th>When</th>
 <th>Workflow</th>
 </tr></thead><tbody><tr><td><code>byte</code></td>
-<td>bytes moved, shape and every token spec held</td>
+<td>bytes moved, shape and every token spec held, no copy lost more than 5 rows, and link’s test suite passes on the new files</td>
 <td>PR, merged by the workflow</td>
 </tr><tr><td><code>review</code></td>
-<td>a token spec moved (a presence cell), or the bundle no longer loads (an overlay row whose key upstream dropped)</td>
+<td>a token spec moved (a presence cell), the bundle no longer loads (an overlay row whose key upstream dropped), a copy has no rows or more than 5 fewer than main’s, or is not UTF-8 text, the test suite failed or did not finish, or the bucket changed between the workflow’s two jobs</td>
 <td>
-<code>token-review</code> PR, not merged, red run; the body names the axis and the new spec for <code>vocabulary.csv</code>
-</td>
+<code>token-review</code> PR, not merged, red run; the body names the axis and the new spec for <code>vocabulary.csv</code>, the file and its row counts, or the tests</td>
 </tr><tr><td><code>shape</code></td>
 <td>a header moved, or a canonical schema refused the file</td>
 <td>
 <code>schema-drift</code> PR, not merged, red run</td>
-</tr></tbody></table><p>The worst kind wins. A <code>review</code> PR needs the new vocabulary row and the old one retired, both naming <code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code>, before it merges (§6b, “Output vocabulary”). The dry run (<code>--dry-run</code>) does all of this but the writes.</p>
+</tr></tbody></table><p>The worst kind wins. A <code>review</code> PR for a moved token needs the new vocabulary row and the old one retired, both naming <code><a href="https://rdrr.io/r/base/Control.html" class="external-link">next</a></code>, before it merges (§6b, “Output vocabulary”). The dry run (<code>--dry-run</code>) does all of this but the writes; the test suite is the workflow’s.</p>
+<p>The workflow has two jobs. <code>compare</code> installs link, runs the sync, then the suite (<code>data-raw/source_tests_run.R</code>), with a read-only token. <code>commit</code> holds the write token and installs nothing: <code>data-raw/sync_bcfishpass_csvs_verify.py</code> reads the handed files, fetches the copies again, and refuses (red, no PR) a set that contradicts itself, such as a copy its checksum line does not describe. It commits only the copies, the two <code>config.yaml</code> files and <code>data-raw/logs/bcfp_baselines.csv</code>. A run dispatched from another branch opens its PR into that branch and does not merge it.</p>
 </div>
 <div class="section level3">
 <h3 id="who-owns-which-parameters_fresh-column">Who owns which <code>parameters_fresh</code> column<a class="anchor" aria-label="anchor" href="#who-owns-which-parameters_fresh-column"></a></h3>
