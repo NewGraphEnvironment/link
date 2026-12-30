@@ -106,7 +106,7 @@ Skip an edit whose new text is already there. `<umbrella>` is move 55's number.
 #721
 
 frozen: 2026-12-30T17:41:42Z 4ad4bb03c0ea16dd3c8a3bd7f1c59a73bb3ccd8d
-since: 2026-12-30T17:41:42Z 4ad4bb03c0ea16dd3c8a3bd7f1c59a73bb3ccd8d
+since: 2026-12-30T17:49:10Z 4ad4bb03c0ea16dd3c8a3bd7f1c59a73bb3ccd8d
 state: MOVE-STATE: move 15 (#500) unclaimed
 state: MOVE-STATE: move 17 (#502) unclaimed
 state: MOVE-STATE: move 25 (#537) unclaimed
@@ -115,4 +115,3 @@ state: MOVE-STATE: move 54 (#713) claimed on 713-backlog-move-54-research-recomp
 state: MOVE-STATE: move 55 (#90001) new, no umbrella yet
 state: GO-TRACKED: #490 track:wedzin-webmap
 state: GO-TRACKED: #490 track:habitat-map
-since: 2026-12-30T17:49:10Z 4ad4bb03c0ea16dd3c8a3bd7f1c59a73bb3ccd8d
