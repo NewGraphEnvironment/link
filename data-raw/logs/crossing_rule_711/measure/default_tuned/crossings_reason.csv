@@ -1,0 +1,13 @@
+"watershed_group_code","reason","in_base","in_scenario","crossings"
+"BULK","outlet_drop",FALSE,FALSE,37
+"BULK","outlet_drop",TRUE,FALSE,791
+"BULK","outlet_drop",TRUE,TRUE,140
+"BULK","remediated",FALSE,FALSE,1
+"BULK","status_corrected",FALSE,FALSE,400
+"BULK","status_corrected",TRUE,TRUE,120
+"BULK","status_unmeasured",FALSE,FALSE,72
+"MORR","outlet_drop",FALSE,FALSE,9
+"MORR","outlet_drop",TRUE,FALSE,79
+"MORR","outlet_drop",TRUE,TRUE,15
+"MORR","status_corrected",FALSE,FALSE,1
+"MORR","status_unmeasured",FALSE,FALSE,67

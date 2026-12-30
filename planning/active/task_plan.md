@@ -43,10 +43,10 @@ Runs from a clean detached worktree at the commit that ends Phase 1, so Phase 2 
 
 ## Phase 4: what the rule moves, and what it must not
 
-- [ ] `measure.R` from #630's, taking the two configs' names: for each pair (`default` with `default_xing`, `default_tuned` with `default_tuned_xing`), segments, access, every habitat table and every barrier but PSCIS crossings are equal; the PSCIS barriers are the set worked out from drop, status and correction; the marks follow from them. The tuned pair models two groups and holds seven seeded ones, with no placements, so the expected set runs over the groups both modelled, and the groups held are the modelled and the seeded (review)
-- [ ] Across the pairs: segments and access equal between `default` and `default_tuned`, and, in BULK and MORR, the same PSCIS barriers under each rule set
-- [ ] The count the issue asks for: how many of BULK and MORR's assessed barriers stop being barriers (870 of 1,145 on the last build), by the reason each stays or goes. A different count is explained crossing by crossing against `crossing_rule_630/measure/crossings.csv`
-- [ ] The main rivers are in: `default_tuned`'s rearing on the Bulkley and Morice main stems equals `fresh_default_tuned`'s 2026-12-28 build but where the newer inputs move it, each difference named
+- [x] `measure.R` from #630's, taking the two configs' names: for each pair (`default` with `default_xing`, `default_tuned` with `default_tuned_xing`), segments, access, every habitat table and every barrier but PSCIS crossings are equal; the PSCIS barriers are the set worked out from drop, status and correction; the marks follow from them. The tuned pair models two groups and holds seven seeded ones, with no placements, so the expected set runs over the groups both modelled, and the groups held are the modelled and the seeded (review)
+- [x] Across the pairs: segments and access equal between `default` and `default_tuned`, and, in BULK and MORR, the same PSCIS barriers under each rule set
+- [x] The count the issue asks for: how many of BULK and MORR's assessed barriers stop being barriers (870 of 1,145 on the last build), by the reason each stays or goes. A different count is explained crossing by crossing against `crossing_rule_630/measure/crossings.csv`
+- [x] The main rivers are in: `default_tuned`'s rearing on the Bulkley and Morice main stems equals `fresh_default_tuned`'s 2026-12-28 build but where the newer inputs move it, each difference named
 
 ## Phase 5: export, tiles, table, crossings; read back
 
