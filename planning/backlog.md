@@ -516,7 +516,7 @@ built and knowledge#120 reads it.
 | 69 | #683 | the export reads filled discharge once per group: #681 | 1 | — | likely | first in the move: its proof reads a build that is due to be dropped, and the province-wide `default_mad` build of move 17 would need a planner setting to export without it |
 | 70 | #683 | live tests name their schemas per run: #676 | 1 | — | likely | the suite proves the other two batches, and two sessions sharing a database read its collisions as regressions |
 | 71 | #683 | `state_clean.sh` reads a remote drop from what it prints: #677 | 1 | — | likely | one script and its test, too small for a move of its own; useful before move 17's host steps, and not a wait |
-| 72 | #712 | bull trout's rearing gradient in `default`: #697 | 1 | the owner's yes to 15 %, shown beside link's own held-out test, which stops short of it; or to wait for the knowledge repository's read of seven more sources, and whether move 17's builds wait too | — | one threshold cell and one measured build, before move 17's provincial runs, which would otherwise be built at the old value and owed again |
+| 72 | #712 | bull trout's rearing gradient in `default`: #697 | 1 | the owner's yes to 15 %, shown beside the published evidence against it and link's own held-out test, which stops short of it; or to wait for the knowledge repository's read of seven more sources, and whether move 17's builds wait too | — | one threshold cell and one measured build, before move 17's provincial runs, which would otherwise be built at the old value and owed again |
 | 73 | #713 | `research/recompute_cost.md` re-read against the code: #689 | 1 | — | likely | first in the move: batch 74 moves `CLAUDE.md`'s findings on the same subject into this file |
 | 74 | #713 | `CLAUDE.md` cut to its working rules: #695 | 1 | — | likely | every session loads the file, and every move adds to it |
 
@@ -1741,11 +1741,24 @@ the knowledge repository's register in a check of their own, since the register 
 The PARS vignette compares the two bundles' bull trout rows as it builds, and stops once `rear_gradient_max` differs. Its
 check, its "Four bull-trout cells" sentence, its cached km and the README figure all change here, so PARS is one of the
 groups measured, with `default` and `default_tuned` classified on one segmentation, and `data-raw/wsg_vignette_data.R`
-and `data-raw/readme_figure.R` run after it. `README.md`'s PARS km, and `RUNBOOK.md`'s comparison of the two size models
-in PARS, were measured at the old value.
+and `data-raw/readme_figure.R` run after it. Three things to know before that build:
+(1) `default_tuned` reads wet's flow, and #687 has that table reloaded before any new build that reads it (batch 25). The
+gradient change moves nothing in `default_tuned`, so the plan first looks for a way to leave it unbuilt: classify only the
+new `default`, on the segments of the build the vignette's cache was made from, if that build is still there. If it has to
+be built again, #687's reload comes first, with batch 25's steps for the old table and what they stop, and the plan says
+that the `default_tuned` km then move for the flow alone.
+(2) `data-raw/wsg_vignette_data.R` names its two source schemas in `tuned_schemas`, scratch ones from #480. Point that
+line at the new build first: left alone, it caches the old km again with no error.
+(3) The script also rewrites the other four files in `inst/vignette-data/` from whatever the persist schemas hold that
+day. Commit only the two `pars_tuned` files, and restore the four.
+`README.md` prints `default`'s bull trout row, 0.1049 among its values, and PARS km measured at the old value, and
+`RUNBOOK.md`'s comparison of the two size models in PARS was measured there too.
 Gate, in the owner's words: should the default maps show bull trout rearing in streams up to 15 % steep, instead of about
-10.5 %? Published studies support 15 %. link's own check against fish records (`research/habitat_scoring.md`) supports
-about 13.5 % and not beyond (8 locations found where 25 were expected). Yes; no; or wait for the knowledge repository's
+10.5 %? The published evidence reads both ways (#697 lists it): one study cut its streams at 15 % because under 1 % of
+the fish records in its database were steeper, and bull trout have been found to about 16 %; two papers call them rare or absent above 10 %
+in Idaho, and one fitted model nears zero there. link's own check against fish records (`research/habitat_scoring.md`)
+supports about 13.5 % and not beyond (8 locations found where 25 were expected), counting bull trout and Dolly Varden
+together; for bull trout alone it does not settle going past 10.5 %. Yes; no; or wait for the knowledge repository's
 open read of seven more sources, and then whether move 17's builds wait too.
 What each answer does here: a yes merges this move and frees move 17. On a no, or a wait that move 17 is not to share, a
 small pull request takes 53 out of move 17's `waits on` cell and its sentence out of batch 25, since closing an umbrella

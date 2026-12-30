@@ -33,7 +33,7 @@ Move 53 is free to start as soon as this pass merges, and so is move 54.
 
 **Ranked top three:** move 53 (#697), since move 17's four owed builds and the knowledge repository's next retune both read its value; #418 on the speed track (a rehearsal before those builds); move 54, since every session loads `CLAUDE.md`. No issue records a failure seen again since it was filed.
 
-**What #697 does, tried on a copy:** no output token moves, and both tuned bundles' files stay byte for byte as they are. Of six test files run, only `tests/testthat/test-lnk_config.R` fails. The PARS vignette's own check fails too, so the move rebuilds its cached data and the README figure. Its evidence has merged in the knowledge repository since it was filed, and the batch cites that commit. link's own held-out test stops at 13.49 %, short of the 15 % asked for; the batch puts that beside the question.
+**What #697 does, tried on a copy:** no output token moves, and both tuned bundles' files stay byte for byte as they are. Of six test files run, only `tests/testthat/test-lnk_config.R` fails. The PARS vignette's own check fails too, so the move rebuilds its cached data and the README figure. Its evidence has merged in the knowledge repository since it was filed, and the batch cites that commit. link's own held-out test stops at 13.49 %, short of the 15 % asked for; the batch puts that beside the question. So does the published evidence against 15 % (review round 1).
 
 **What #695 needs that it does not say:** 68 paragraphs of the text it cuts open with "Owed", and some of those steps are still open, so each has to land in an issue or a batch first.
 
