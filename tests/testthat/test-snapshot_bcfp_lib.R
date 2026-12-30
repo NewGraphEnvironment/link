@@ -195,15 +195,55 @@ test_that("the library parses under macOS /bin/bash 3.2", {
   expect_equal(r$status, 0L)
 })
 
+test_that("snap_nonempty takes a table with rows, and no other", {
+  d <- sb_world("ok 5")
+  st <- function(n) writeLines(n, file.path(d, "state", "fresh_t"))
+  cmd <- "snap_nonempty fresh.t || exit 1\necho went on"
+  r <- sb_run(d, cmd)
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "FATAL: fresh.t was not created by its load", fixed = TRUE)
+  st("0")
+  r <- sb_run(d, cmd)
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "FATAL: fresh.t loaded with 0 rows", fixed = TRUE)
+  st("1")
+  r <- sb_run(d, cmd)
+  expect_equal(r$status, 0L)
+  expect_identical(r$out, "went on")
+  # A psql that cannot answer is not a pass.
+  writeLines(c("#!/bin/sh", "exit 2"), file.path(d, "bin", "psql"))
+  r <- sb_run(d, cmd)
+  expect_identical(r$status, 1L)
+  expect_match(r$out, "FATAL: fresh.t: could not count its rows", fixed = TRUE)
+})
+
+test_that("snapshot_bcfp.sh checks each load it makes itself for rows", {
+  p <- normalizePath(testthat::test_path("..", "..", "data-raw", "snapshot_bcfp.sh"),
+                     mustWork = FALSE)
+  skip_if_not(file.exists(p))
+  src <- readLines(p)
+  at <- function(x) which(startsWith(trimws(src), x))
+  record <- at("if ! artifact_record \"$MANIFEST\"")
+  expect_length(record, 1L)
+  for (t in c("fresh.modelled_stream_crossings", "bcfishobs.observations")) {
+    check <- at(sprintf("snap_nonempty %s || exit 1", t))
+    expect_length(check, 1L)
+    expect_lt(check, at(sprintf("artifact_row %s", t)))
+    expect_lt(check, record)
+  }
+  expect_length(at("snap_nonempty \"$target\" || exit 1"), 1L)
+})
+
 # ---- cabd_load() (link#494): one column layout whatever GDAL creates ----------
 
 # Stubs for the call's shape: psql logs each -c and each script on stdin, and
-# answers the layout query from a file; ogr2ogr logs its arguments.
-cabd_world <- function(layout = "ogc_fid,geom", env = parent.frame()) {
+# answers the layout query and the staging table's row count from files; ogr2ogr logs its arguments.
+cabd_world <- function(layout = "ogc_fid,geom", rows = "3", env = parent.frame()) {
   d <- withr::local_tempdir(.local_envir = env)
   bin <- file.path(d, "bin")
   dir.create(bin)
   writeLines(layout, file.path(d, "layout"))
+  writeLines(rows, file.path(d, "rows"))
   stub <- function(name, body) {
     f <- file.path(bin, name)
     writeLines(c("#!/bin/sh", sprintf("D=%s", shQuote(d)), body), f)
@@ -213,7 +253,7 @@ cabd_world <- function(layout = "ogc_fid,geom", env = parent.frame()) {
     'q=""; prev=""; for a in "$@"; do [ "$prev" = "-c" ] && q="$a"; prev="$a"; done',
     'if [ -z "$q" ]; then { echo "psql<<"; cat; echo "<<psql"; } >> "$D/calls"; exit 0; fi',
     'echo "psql -c $q" >> "$D/calls"',
-    'case "$q" in *string_agg*) cat "$D/layout" ;; esac'))
+    'case "$q" in *string_agg*) cat "$D/layout" ;; *to_regclass*) echo t ;; *"count(*)"*) cat "$D/rows" ;; esac'))
   stub("ogr2ogr", 'echo "ogr2ogr $*" >> "$D/calls"')
   d
 }
@@ -260,6 +300,15 @@ test_that("cabd_load fails when ogr2ogr fails, before touching the table", {
   r <- sb_run(d, cabd_cmd)
   expect_false(r$status == 0L)
   expect_false(any(grepl("psql<<", r$calls, fixed = TRUE)))
+})
+
+test_that("cabd_load fails on an empty staging table, before touching the table", {
+  d <- cabd_world(rows = "0")
+  r <- sb_run(d, cabd_cmd)
+  expect_false(r$status == 0L)
+  expect_match(r$out, "FATAL: cabd.dams_load loaded with 0 rows", fixed = TRUE)
+  expect_false(any(grepl("psql<<", r$calls, fixed = TRUE)))
+  expect_false(any(grepl("DROP TABLE IF EXISTS cabd.dams;", r$calls, fixed = TRUE)))
 })
 
 # Live: the local docker fwapg (writable), a schema of the test's own, and the

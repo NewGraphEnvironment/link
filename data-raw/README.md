@@ -106,7 +106,9 @@ Generate package-shipped data, hex sticker, vignette inputs.
 | Script | Purpose |
 |--------|---------|
 | `build_rules.R` | Regenerates `inst/extdata/configs/<bundle>/rules.yaml` from each bundle's `dimensions.csv` via `lnk_rules_build()`. Run after editing dimensions. |
-| `sync_bcfishpass_csvs.R` | Pulls latest upstream `bcfishpass/data/` CSVs into `inst/extdata/configs/bcfishpass/overrides/`. Daily CI workflow runs this. |
+| `sync_bcfishpass_csvs.R` | Pulls the latest bcfishpass CSVs from `s3://fresh-bc/bcfishpass/csvs/` into the `bcfishpass` and `default` bundles' `overrides/`. The weekly workflow (`sync-bcfishpass-csvs.yml`) runs it. RUNBOOK, "The weekly sync". |
+| `sync_bcfishpass_csvs_verify.py` | Checks the files that run hands to the workflow's `commit` job against the bucket, then writes them. Standard library only; `python3 -I`. |
+| `source_tests_run.R` | Runs the test suite from the checkout and stops on a failure or a skip for a reason not on its list. `R-CMD-check.yaml`'s `source-tests` job and the weekly sync run it. |
 | `regen_provenance.R` | Recomputes `provenance:` checksums in each bundle's `config.yaml` after data file edits. Audited by `audit_configs.R`. |
 | `audit_configs.R` | Drift audit across rules / dimensions / parameters / overrides / provenance for every config bundle. Run before any provincial trifecta to catch staleness. |
 | `testdata.R` | Generates test fixtures committed to `inst/testdata/`. |

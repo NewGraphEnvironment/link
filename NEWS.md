@@ -1,3 +1,7 @@
+# link (development version)
+
+- The weekly CSV sync opens a pull request for review when a file loses more than a few rows.
+
 # link 0.125.0
 
 - **`snapshot_bcfp.sh` uses the connection it is given, and names it before it writes.** With `SNAPSHOT_BCFP_CONN=caller` it loads the database the caller's `PG*` variables name and reads no settings file. `study_area_run.sh --refresh-primitives`, `state_clean.sh` and `cypher_prep.sh` set it, so the tables land in the database they go on to use. Without it a host's settings file decides, as before.

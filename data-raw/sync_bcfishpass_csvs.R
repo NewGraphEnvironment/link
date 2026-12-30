@@ -25,19 +25,25 @@
 # Usage:
 #   Rscript data-raw/sync_bcfishpass_csvs.R [--dry-run]
 #
-# In CI: invoked by .github/workflows/sync-bcfishpass-csvs.yml. Writes
-# a markdown summary of changed files to /tmp/sync_summary.md for the
-# auto-PR body and a drift kind to /tmp/sync_drift_kind.
+# In CI: invoked by the `compare` job of
+# .github/workflows/sync-bcfishpass-csvs.yml. Writes a markdown summary of
+# changed files to /tmp/sync_summary.md for the auto-PR body, a drift kind
+# to /tmp/sync_drift_kind, and the path of each file it wrote to
+# /tmp/sync_files: the job hands exactly those to the `commit` job, which
+# checks them (data-raw/sync_bcfishpass_csvs_verify.py) and commits them.
 #
 # Drift kinds (the worst present wins: shape, review, byte, none):
 #   none   -- exit clean
 #   byte   -- bytes changed, column shape and every output token stable;
 #             auto-merge byte PR
-#   review -- an output token's spec moved (a presence cell, say), or a
+#   review -- an output token's spec moved (a presence cell, say), a
 #             bundle no longer loads after the write (an overlay row whose
-#             key upstream dropped); PR with token-review label, not merged.
-#             The PR body names the axis and the new spec for the
-#             vocabulary row (inst/extdata/vocabulary.csv)
+#             key upstream dropped), or a copy has no rows or more than 5
+#             fewer than the one it replaces, or is not UTF-8 text; PR with
+#             token-review label, not merged. The PR body names the axis and the new spec for
+#             the vocabulary row (inst/extdata/vocabulary.csv), or the file
+#             and both row counts. The workflow turns a `byte` week into
+#             this kind when the test suite fails on the new files
 #   shape  -- column rename / add / remove / reshape; halt with
 #             schema-drift label for coordinated review
 #
@@ -54,9 +60,8 @@
 # crate, yaml, digest). No GH_TOKEN needed -- s3://fresh-bc is public
 # read.
 
-# The source tree, never a stale installed copy (code-check-r). In CI the
-# workflow installs link from this checkout and has no pkgload, so the
-# installed package is the source tree there.
+# The source tree, never a stale installed copy (code-check-r). Without
+# pkgload, the installed package has to be this checkout's.
 if (requireNamespace("pkgload", quietly = TRUE)) {
   pkgload::load_all(".", quiet = TRUE)
 } else {
@@ -71,6 +76,7 @@ BUNDLES <- c("inst/extdata/configs/bcfishpass",
              "inst/extdata/configs/default")
 SUMMARY_PATH <- "/tmp/sync_summary.md"
 DRIFT_KIND_PATH <- "/tmp/sync_drift_kind"
+FILES_PATH <- "/tmp/sync_files"
 BASELINE_LEDGER <- "data-raw/logs/bcfp_baselines.csv"
 
 stopifnot(all(file.exists(file.path(BUNDLES, "config.yaml"))))
@@ -88,13 +94,19 @@ sha256_text <- function(content_bytes) {
 # Shape fingerprint: sha256 of normalized first line. Catches column
 # rename/add/remove/reshape but not type changes within stable columns.
 # Mirrors `link:::.lnk_shape_fingerprint()` so sync-time and runtime
-# computations agree.
+# computations agree: its readLines() drops a leading byte-order mark.
+# Works on bytes throughout, since rawToChar() stops at a NUL; one is dropped.
+# shape() in sync_bcfishpass_csvs_verify.py is the same steps.
 shape_fingerprint <- function(content_bytes) {
-  text <- rawToChar(content_bytes)
-  first_line <- sub("\n.*$", "", text)
-  if (!nzchar(first_line)) return(NA_character_)
-  normalized <- sub("\\s+$", "", first_line)
-  paste0("sha256:", digest::digest(normalized,
+  if (identical(utils::head(content_bytes, 3L), as.raw(c(0xef, 0xbb, 0xbf)))) {
+    content_bytes <- content_bytes[-(1:3)]
+  }
+  end <- match(as.raw(0x0a), content_bytes, nomatch = length(content_bytes) + 1L)
+  first_line <- content_bytes[seq_len(end - 1L)]
+  first_line <- first_line[first_line != as.raw(0L)]
+  if (length(first_line) == 0L) return(NA_character_)
+  kept <- which(!first_line %in% as.raw(c(0x09, 0x0b, 0x0c, 0x0d, 0x20)))
+  paste0("sha256:", digest::digest(first_line[seq_len(max(kept, 0L))],
                                     algo = "sha256",
                                     serialize = FALSE))
 }
@@ -224,6 +236,17 @@ for (bundle in BUNDLES) {
     shape_drift <- !is.null(prov[[rel]]$shape_checksum) &&
       !identical(observed_shape, prov[[rel]]$shape_checksum)
     cat(sprintf("  %s: %s DRIFT\n", rel, if (shape_drift) "SHAPE" else "byte"))
+    rows <- link:::.lnk_sync_rows_lost(file.path(bundle, rel), bytes)
+    if (rows$held) {
+      review <- c(review, sprintf(
+        "`%s` %s: %d rows, where the copy on main has %d; check upstream before taking it",
+        basename(bundle), rel, rows$new, rows$old))
+    }
+    if (!link:::.lnk_sync_is_text(bytes)) {
+      review <- c(review, sprintf(
+        "`%s` %s: holds a byte that is not UTF-8 text; check upstream before taking it",
+        basename(bundle), rel))
+    }
     changes[[paste(bundle, rel)]] <- list(
       bundle = bundle, rel = rel, bytes = bytes,
       old_checksum = prov[[rel]]$checksum, new_checksum = observed_byte,
@@ -331,6 +354,8 @@ for (ch in changes) {
 }
 
 # --- Append baseline ledger row --------------------------------------------
+# The note carries the kind as compared here; a week the workflow holds after
+# this (a failed suite) says so in its pull request.
 
 lnk_baseline_append(
   log,
@@ -341,12 +366,18 @@ lnk_baseline_append(
 )
 cat(sprintf("Appended row to %s\n", BASELINE_LEDGER))
 
+# The ledger and both config.yaml files are always listed, a copy only when
+# this run wrote it.
+writeLines(c(BASELINE_LEDGER, file.path(BUNDLES, "config.yaml"),
+             vapply(changes, function(ch) file.path(ch$bundle, ch$rel), "")),
+           FILES_PATH)
+
 # --- Markdown summary for PR body ------------------------------------------
 
 md_lines <- c(
   sprintf("# CSV sync -- %s%s", today,
           switch(drift_kind, shape = " -- SHAPE DRIFT",
-                 review = " -- TOKEN REVIEW", "")),
+                 review = " -- REVIEW", "")),
   "",
   sprintf("Pinned to bcfp build `%s` (head_sha `%s`, completed `%s`).",
           log$model_version, sha_short, log$date_completed),
@@ -364,10 +395,11 @@ md_lines <- c(
   if (length(review) > 0L) c(
     "## Needs review before merging",
     "",
-    "A run of the bundle below refuses until each item is resolved:",
-    "a moved spec needs a row in `inst/extdata/vocabulary.csv` (and the",
-    "row it replaces retired, both naming `next`, which the release fills);",
-    "a bundle that does not load needs its overlay fixed.",
+    "Resolve each item before merging. A moved spec needs a row in",
+    "`inst/extdata/vocabulary.csv` (and the row it replaces retired, both",
+    "naming `next`, which the release fills), and a bundle that does not",
+    "load needs its overlay fixed: a run refuses until then. A file with",
+    "far fewer rows needs its upstream change read.",
     "",
     paste0("- ", review),
     ""

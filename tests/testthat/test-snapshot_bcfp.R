@@ -23,11 +23,11 @@ snap_stub <- function(bin, name, ...) {
 # ledger: is this host's row the upstream build. check: what artifact_record.R
 # --check prints ("" = all there). views, pscis: is each whole. db: what the
 # connection test does ("up", or the words psql fails with). fail: the table whose
-# ogr2ogr load fails. features: the count in a view's file (the stub loads 7 rows).
+# ogr2ogr load fails. empty: the table that loads with no rows. features: the count in a view's file (the stub loads 7 rows).
 # stamp_rc: the ledger write's status. settings: lines of the
 # per-host settings file, NULL for none.
 snap_run <- function(args = character(), ledger = TRUE, check = "", views = TRUE, pscis = TRUE,
-                     db = "up", fail = "", stamp_rc = 0L, features = "7", settings = NULL,
+                     db = "up", fail = "", empty = "none", stamp_rc = 0L, features = "7", settings = NULL,
                      env = c(PGUSER = "u", PGPASSWORD = "p", PGHOST = "127.0.0.1",
                              PGPORT = "1", PGDATABASE = "d")) {
   src <- snap_dir()
@@ -64,6 +64,7 @@ snap_run <- function(args = character(), ledger = TRUE, check = "", views = TRUE
             '  *obj_description*)',
             sprintf('    case "$*" in *streams_vw*) %s && echo "snapshot_bcfp.sh: loaded whole" ;; *) echo "snapshot_bcfp.sh: loaded whole" ;; esac; true ;;',
                     yes(views)),
+            sprintf('  *"count(*) FROM %s") echo 0 ;;', empty),
             '  *"count(*)"*) echo 7 ;;',
             '  *"attnum IN (1, 2)"*) echo ogc_fid,geom ;;',
             '  *" -c "*) ;;',
@@ -160,6 +161,20 @@ test_that("a comparison view that never finished is loaded again, when the views
   expect_gt(r$status, 0L)
   expect_false(r$status %in% c(110L, 111L))
   expect_match(grep("COMMENT ON TABLE", r$calls, value = TRUE), "crossings_vw_bcfp")
+})
+
+test_that("a table that loads with no rows stops the snapshot, a comparison view too", {
+  for (t in c("cabd.dams_load", "fresh.modelled_stream_crossings", "bcfishobs.observations", snap_views)) {
+    r <- snap_run(c("--with-bcfp-views", "--force"), empty = t)
+    expect_identical(r$status, 1L, info = t)
+    expect_match(r$out, sprintf("FATAL: %s loaded with 0 rows", t), fixed = TRUE)
+    # it is the last thing loaded: nothing after it, and no ledger row
+    all <- c(snap_primitives, snap_views)
+    expect_identical(r$loads, all[seq_len(match(t, all))], info = t)
+    expect_false("stamp" %in% r$calls, info = t)
+    # and a view with no rows is not marked whole
+    expect_false(any(grepl(paste("COMMENT ON TABLE", t), r$calls, fixed = TRUE)), info = t)
+  }
 })
 
 test_that("--force loads whatever is here", {

@@ -16,13 +16,46 @@
 
 # The weekly workflow's gate. `shape` (a header moved, or a canonical schema
 # refused it) needs a coordinated change; `review` (an output token's spec
-# moved, or the bundle no longer loads) needs a vocabulary row or an overlay
-# fix; `byte` merges by itself. The worst kind present wins.
+# moved, the bundle no longer loads, or a copy lost more than a few rows) needs
+# a person to read it; `byte` merges by itself. The worst kind present wins.
 .lnk_sync_drift_kind <- function(byte, shape, review) {
   if (isTRUE(shape)) return("shape")
   if (isTRUE(review)) return("review")
   if (isTRUE(byte)) return("byte")
   "none"
+}
+
+# Data rows a copy may lose in one week and still merge by itself.
+# data-raw/sync_bcfishpass_csvs_verify.py applies the same limit.
+.lnk_sync_rows_max_lost <- 5L
+
+# Data rows of the CSV at `path`, as CSV records: a quoted field holding a
+# newline is one row, a blank line none. A file read.csv() refuses, an empty
+# one among them, holds 0 rows.
+.lnk_sync_rows <- function(path) {
+  # A copy with no final newline only warns, and is ordinary.
+  tryCatch(
+    nrow(suppressWarnings(utils::read.csv(path, colClasses = "character",
+                                          stringsAsFactors = FALSE))),
+    error = function(e) 0L)
+}
+
+# Rows of the copy at `old_path` and of the bytes that would replace it, and
+# whether the change is held for a person: no rows left, or more than
+# `.lnk_sync_rows_max_lost` fewer.
+.lnk_sync_rows_lost <- function(old_path, new_bytes) {
+  tmp <- tempfile(fileext = ".csv")
+  on.exit(unlink(tmp), add = TRUE)
+  writeBin(new_bytes, tmp)
+  old <- .lnk_sync_rows(old_path)
+  new <- .lnk_sync_rows(tmp)
+  list(old = old, new = new,
+       held = new == 0L || old - new > .lnk_sync_rows_max_lost)
+}
+
+# Are these bytes UTF-8 text? A NUL or a byte from another encoding is not.
+.lnk_sync_is_text <- function(bytes) {
+  !any(bytes == as.raw(0L)) && validUTF8(rawToChar(bytes))
 }
 
 # Token specs of the bundle at `dir`, loaded by path (never by name, which
@@ -85,12 +118,15 @@
 # Overlay rows whose cell the copy already holds: upstream has adopted the
 # change, so the row can be retired. Returns those overlay rows.
 .lnk_sync_overlay_redundant <- function(base_path, overlay_path) {
-  base <- utils::read.csv(base_path, colClasses = "character",
-                          stringsAsFactors = FALSE)
   ovl <- utils::read.csv(overlay_path, colClasses = "character",
                          stringsAsFactors = FALSE,
                          na.strings = character(0))
-  if (nrow(ovl) == 0L) return(ovl)
+  # A copy with no rows holds nothing, and read.csv() refuses an empty one.
+  if (nrow(ovl) == 0L || .lnk_sync_rows(base_path) == 0L) {
+    return(ovl[0L, , drop = FALSE])
+  }
+  base <- utils::read.csv(base_path, colClasses = "character",
+                          stringsAsFactors = FALSE)
   key_col <- names(ovl)[[1]]
   rows <- match(ovl[[key_col]], base[[key_col]])
   same <- vapply(seq_len(nrow(ovl)), function(i) {
@@ -109,6 +145,7 @@
     utils::read.csv(p, colClasses = "character", stringsAsFactors = FALSE,
                     na.strings = character(0), fileEncoding = "UTF-8-BOM")
   }
+  if (.lnk_sync_rows(base_path) == 0L) return(character(0))
   own <- rd(own_path)$observation_key
   intersect(own, rd(base_path)$observation_key)
 }
