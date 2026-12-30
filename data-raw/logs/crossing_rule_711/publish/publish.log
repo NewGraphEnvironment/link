@@ -1,0 +1,10 @@
+2026-12-30T07:10:15Z PUBLISH ~/Projects/repo/link-711-out.export -> s3://fresh-bc/habitat-trial/crossing-rule-2/fwa/v1
+2026-12-30T07:10:17Z no manifest.json is published at s3://fresh-bc/habitat-trial/crossing-rule-2/fwa/v1, so there is nothing to compare this root with: the first publish there (--first)
+2026-12-30T07:10:17Z checks: 0 keys listed, 167 of 167 files new, 0 of 16 per-group parts and 0 of 4 tiles unchanged in 1.6 s
+2026-12-30T07:10:17Z checks: the roll-up table is new or changed in 0.0 s
+2026-12-30T07:10:40Z put 167 new files, 36 parts, 16 of 16 per-group parts, 4 of 4 tiles, the roll-up table, the dependency map (8 at once) in 23.4 s
+2026-12-30T07:10:41Z versions recorded for 36 parts, 16 per-group parts and 4 tiles, the roll-up table in 0.0 s
+2026-12-30T07:10:41Z put manifest.json in 0.6 s
+2026-12-30T07:10:43Z 0 stale keys deleted in 2.3 s
+2026-12-30T07:10:45Z read back in 1.5 s
+2026-12-30T07:10:45Z published 36 parts, 16 per-group parts and 4 tiles, the roll-up table; 0 stale keys deleted; 0.5 min in all

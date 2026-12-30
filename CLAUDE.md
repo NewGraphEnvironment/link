@@ -17,6 +17,17 @@ The settled findings behind the methods (what is known, with provenance and the 
 
 **Take the next move from `planning/backlog.md`** (`bash <soul>/skills/_shared/backlog_moves.sh next planning/backlog.md`; `/compact-prep` names it): 13 moves, umbrellas #469–#481, each planned with one `/planning-init <umbrella>` and landed in one PR, ticked by `/gh-pr-merge`. Moves 12 and 13 wait on knowledge#139's flow-method decision and fresh 0.54.0. A link issue knowledge waits on says so in its batch section. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none. Record: `planning/archive/2026-11-issue-468-backlog-pass/`.
 
+## Status (2026-12-30) — the 0.5 m outlet-drop rule under both models, on the Bulkley and Morice (#711)
+
+**`default_xing` (`extends: default`, schema `fresh_default_xing`) is `default` under `default_tuned_xing`'s barrier rules,** the same file byte for byte, so the rule can be shown on either model. BULK and MORR were built under all four configs at `46236696` from one load of each input: 870 of 1,145 assessed crossings stop being barriers and none starts, the same 870 as on 2026-12-19, and segments, access and habitat do not move. **The crossing layer** (`.lnk_crossing_layer_build()`, contract `inst/extdata/crossing_layer_v1.yaml`, driver `data-raw/habitat_crossings_publish.R`) is one GeoJSON point per crossing two builds placed, with its drop, the province's result and whether each build counts it. Published privately at `s3://fresh-bc/habitat-trial/crossing-rule-2/`: the export with tiles and the roll-up table (`fwa/v1`) and the layer (`crossings/v1`); #630's trial is kept as it was. No token and no other bundle's `config_hash` moves. Mechanics: RUNBOOK §2a, §6d, §7. Write-up: `research/barrier_rules.md`. Evidence: `data-raw/logs/crossing_rule_711/`.
+
+**Owed:** tell the map that reads the trial the new prefix, the four config names, the table and the layer's columns; the pre-run gate before the next provincial run (`R/`, `inst/extdata/` changed); drop the four `zz711_*` schemas, the build and export worktrees and the local export, on the owner's word.
+
+**Facts not worth re-deriving:**
+- **`barriers_seed.R` seeds `default_tuned_xing` from a `default_xing` build** and refuses one of `default` or `default_tuned`, so four configs of two groups cost two closure runs and two two-group runs (191 minutes).
+- **A closure run holds species its focal groups do not model** (GR, from the Nass groups), so a script that loops over a schema's habitat tables meets one with no rows in the groups it reads.
+- **An assessment link places on no stream is in no build:** 216 inside BULK, 133 of them with a measured drop.
+
 ## Status (2026-12-29) — the cleaning scripts name what they drop
 
 **`state_clean.sh` drops only what a scope names** (`--all`, `--schemas=`, `--tables=`), on this machine and on the hosts `--hosts=` and `--cy-workspaces=` name; with no scope it lists what `--all` would drop and stops. `lnk_pipeline_run()` refuses a working schema that holds results. `schema_consolidate()` stages a source's rows and swaps them in as one transaction. `recompute_parity.sh` puts the rows back when a pass fails, a signal ends it or its output closes; a kill it cannot catch, or a restore that fails, leaves the copy and the next start says so. The run's dump goes to a private folder, one kept per schema. No model output, token or `config_hash` moves. Mechanics: RUNBOOK §8d.

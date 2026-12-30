@@ -50,18 +50,18 @@ Runs from a clean detached worktree at the commit that ends Phase 1, so Phase 2 
 
 ## Phase 5: export, tiles, table, crossings; read back
 
-- [ ] No file a build reads changed between the builds' commit and the export's (`git diff` over `R/`, `inst/extdata/`, `DESCRIPTION`, named in the evidence)
-- [ ] From a clean detached worktree at a named commit (untracked planning files count as a dirty tree, which PUBLISH refuses; review), BUILD into an empty root: `habitat_publish.R --root=<dir> --configs=default:zz711_default,default_xing:zz711_default_xing,default_tuned:zz711_default_tuned,default_tuned_xing:zz711_default_tuned_xing --wsgs=BULK,MORR --tiles --rollup`. The crossing layer is built from the same worktree
-- [ ] Before publishing: each tiles file at zoom 14 against its schema's rows (#630's `check_tiles.R`), and the table against `lnk_rollup_wsg()` on each schema and against Phase 4's token kilometres (#631's `check.R`, four configs, its edited copies still failing)
-- [ ] Build the crossing layer from `zz711_default` and `zz711_default_xing`; its `stops` count equals Phase 4's
-- [ ] PUBLISH the root with `--first`, then the layer. Read every object back against its md5 or sha256; an unsigned request for the manifest and for each tiles, table and layer file is refused
-- [ ] The 2026-12-19 prefix is untouched: its object listing (key, ETag, last modified) is the same before and after
+- [x] No file a build reads changed between the builds' commit and the export's (`git diff` over `R/`, `inst/extdata/`, `DESCRIPTION`, named in the evidence)
+- [x] From a clean detached worktree at a named commit (untracked planning files count as a dirty tree, which PUBLISH refuses; review), BUILD into an empty root: `habitat_publish.R --root=<dir> --configs=default:zz711_default,default_xing:zz711_default_xing,default_tuned:zz711_default_tuned,default_tuned_xing:zz711_default_tuned_xing --wsgs=BULK,MORR --tiles --rollup`. The crossing layer is built from the same worktree
+- [x] Before publishing: each tiles file at zoom 14 against its schema's rows (#630's `check_tiles.R`), and the table against `lnk_rollup_wsg()` on each schema and against Phase 4's token kilometres (#631's `check.R`, four configs, its edited copies still failing)
+- [x] Build the crossing layer from `zz711_default` and `zz711_default_xing`; its `stops` count equals Phase 4's
+- [x] PUBLISH the root with `--first`, then the layer. Read every object back against its md5 or sha256; an unsigned request for the manifest and for each tiles, table and layer file is refused
+- [x] The 2026-12-19 prefix is untouched: its object listing (key, ETag, last modified) is the same before and after
 
 ## Phase 6: evidence and docs
 
-- [ ] `data-raw/logs/crossing_rule_711/README.md`: the question, the runs, the counts, spawning and rearing km by barrier token for the four side by side, the addresses, the files
-- [ ] `research/barrier_rules.md` (2,991 words, against a 3,000 limit): replace the 0.5 m paragraph's numbers with this build's, not add to them
-- [ ] RUNBOOK §6d (the new trial prefix, the crossing layer), §2a where it names the scenario bundle, §7 (the bundle list: an entry for `default_xing`, and the line saying `barriers_seed.R` refuses to seed `default_tuned_xing`; review); `CLAUDE.md` status; a `NEWS.md` bullet under the development heading, no version changed, `Bump: minor` in the pull request
+- [x] `data-raw/logs/crossing_rule_711/README.md`: the question, the runs, the counts, spawning and rearing km by barrier token for the four side by side, the addresses, the files
+- [x] `research/barrier_rules.md` (2,991 words, against a 3,000 limit): replace the 0.5 m paragraph's numbers with this build's, not add to them
+- [x] RUNBOOK §6d (the new trial prefix, the crossing layer), §2a where it names the scenario bundle, §7 (the bundle list: an entry for `default_xing`, and the line saying `barriers_seed.R` refuses to seed `default_tuned_xing`; review); `CLAUDE.md` status; a `NEWS.md` bullet under the development heading, no version changed, `Bump: minor` in the pull request
 
 ## Owed at the end (reported, done after merge)
 

@@ -9,9 +9,11 @@
 #   moved_since.csv crossings that changed at the 2026-12-19 trial or change now
 #                   and not both, with the values each read; none when the
 #                   inputs behind them did not move
-#   main_stems.csv  rearing km on the Bulkley and Morice rivers by species, in
-#                   the trial's default_tuned and in fresh_default_tuned's
-#                   newest build, with the km that differ
+#   main_stems.csv  rearing km by species on the two stream lines that carry the
+#                   names Bulkley River and Morice River, each whole (the
+#                   Morice's runs on through Morice Lake), in the trial's
+#                   default_tuned and in fresh_default_tuned's newest build,
+#                   with the km that differ
 #
 # Exits 1 when across.csv holds a difference, or either river has no rearing for
 # chinook, coho or steelhead, the three whose upper flow limits #690 opened.
