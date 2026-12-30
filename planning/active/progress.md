@@ -21,6 +21,7 @@
 - Phase 4 done 07:06 UTC, every check passed. Both pairs: segments, access, habitat, lifts, placements and every barrier but PSCIS crossings equal; PSCIS barriers the expected set, marks follow. BULK and MORR: 870 of 1,145 stop, none starts, the same 870 as on 2026-12-19. Across pairs: segments, access and marks, placements and PSCIS barriers equal. Main stems: `default_tuned`'s rearing equals the 2026-12-28 build's on both rivers for all seven species. `measure.R` gained a skip for a species modelled only in a downstream group (GR)
 - Phase 5 done 07:11 UTC: export, four tiles files, table and crossing layer built at `3ee6dffb`, all checks passed (swapped and edited copies fail), published at `s3://fresh-bc/habitat-trial/crossing-rule-2/` and read back (225 of 225 and the layer; 8 of 8 unsigned requests refused); the 2026-12-19 trial's 171 objects unchanged
 - Phase 6: evidence README, `research/barrier_rules.md`, RUNBOOK, `CLAUDE.md`, `NEWS.md` written. Next: the whole test suite, code-check rounds 2 and on, archive, pull request
+- The whole test suite at `50065c41`: 118 files, no failure. Code-check round 2: no code defect; five statements in the prose corrected (what the 1,145 counts, which kept crossings have no drop, where GR came from, the direction of `NONE`, a column named `trial`)
 
 ### Resume
 

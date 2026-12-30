@@ -302,7 +302,7 @@ km <- mv <- list()
 for (x in sp) {
   d <- merge(one(base, x), one(scen, x), by = c("id_segment", "wsg"),
              suffixes = c("", ".s"))
-  # modelled in a group downstream and in neither of these two
+  # modelled in another group of the closure run and in neither of these two
   if (nrow(d) == 0L) {
     message(toupper(x), ": not modelled in BULK or MORR")
     next

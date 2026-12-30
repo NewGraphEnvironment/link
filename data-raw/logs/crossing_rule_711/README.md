@@ -15,8 +15,8 @@ Four builds at one commit (`46236696`) from one load of each input:
 | `default_xing` | the drop | 13 | `20261230_053042-384635a1` | 70 |
 | `default_tuned_xing` | the drop | 2, and 7 seeded | `20261230_064232-79790ec7` | 20 |
 
-- **Crossings:** of 1,145 assessed crossings that are barriers by the province's result, **870 stop being barriers and none starts**: BULK 1,051 → 260, MORR 94 → 15. They are the same 870 as on 2026-12-19 (`measure/moved_since.csv` is empty). The province calls 726 of them `BARRIER` and 144 `POTENTIAL`, and 375 have a measured drop of 0.
-- **What stays a barrier:** 155 crossings by their drop and 120 by a reviewer's correction, all 120 in BULK. No crossing without a measured drop is among them: in these two groups the province's result makes none of those a barrier (`measure/default/crossings_reason.csv`).
+- **Crossings:** `default` counts 1,145 of the 1,735 placed crossings as barriers, 1,039 by the province's result and 106 by a reviewer's correction over it, and **870 stop being barriers and none starts**: BULK 1,051 → 260, MORR 94 → 15. They are the same 870 as on 2026-12-19 (`measure/moved_since.csv` is empty). The province calls 726 of them `BARRIER` and 144 `POTENTIAL`, and 375 have a measured drop of 0.
+- **What stays a barrier:** 155 crossings by their drop and 120 by a reviewer's correction, all 120 in BULK. 105 of those 120 have no measured drop. None stays on the province's result alone (`measure/default/crossings_reason.csv`).
 - **What is equal within each pair:** segments, every habitat table, access, barrier lifts and their evidence, placements, every barrier that is not a PSCIS crossing, and the mapping code's first and third tokens (`measure/*/same.csv`).
 - **What is equal across the pairs:** `default` and `default_tuned` hold the same segments, access, marks, placements and PSCIS barriers, and so do the two scenarios (`measure/across.csv`). So the rule moves the same segments under either model, 10.8 to 14.2 % of each species' accessible km; what differs is how much habitat lies on them.
 - **What the script works out for itself:** the PSCIS barriers each build should hold, from the drop, status and correction, and the mark for one downstream on each of the 71,402 segments: none differs (`expected.csv`, `marks.csv`).
@@ -59,7 +59,7 @@ The export, tiles, table and layer were built at `3ee6dffb`. Between that commit
 | check | result |
 |---|---|
 | each tiles file at zoom 14 against its schema (`publish/tiles_check.txt`) | 71,402 segments, 0 cells differ in each |
-| the same with three of the four schemas swapped | fails for those three |
+| the same with three of the four schemas swapped (`publish/tiles_check_swapped.txt`) | fails for those three |
 | the table against `lnk_rollup_wsg()` and `measure.R` (`publish/rollup_check.txt`) | 3,360 comparisons, 0 differ; 8 edited copies all fail |
 | the layer's 870 `stops` against `measure.R`'s | the same crossings |
 | downloaded files against the manifest and the receipt (`publish/readback.txt`) | 225 of 225 and the layer equal |

@@ -28,6 +28,13 @@
 
 **The old trial** at `s3://fresh-bc/habitat-trial/crossing-rule/fwa/v1` holds 171 objects; its manifest was last written 2026-12-24.
 
+## Found while building and reviewing, 2026-12-30
+
+- **An assessment with no placement is not always far from a stream.** About 100 in BULK snap to one and are then dropped, nearly all by the hand-kept match file (`pscis_modelledcrossings_streams_xref.csv`).
+- **`measure.R`'s reason table covers main-flow crossings,** 1,732 of them, where the layer holds 1,735: 3 of BULK's are on side channels.
+- **The layer's receipt records each build's `link_sha` and does not compare them.** The input check in `run.sh verify` covers the four loaded primitives, not the Freshwater Atlas tables or the discharge the tuned pair reads. All four builds ran in one chain on one database.
+- **A column with no value is written as null, not left out,** so every point carries every column (the plan said absent).
+
 ## Issue context
 
 **If we do it:** a map can switch, on the Bulkley and Morice, between the province's crossing barriers and an outlet-drop rule of 0.5 m, for `default` and for `default_tuned`, with kilometres of spawning and rearing beside each, all on `link`'s current network. **If we never do:** the only published build of the rule predates main rivers being put back, so its lines and totals disagree with every current layer, and the rule can be shown only on old data.

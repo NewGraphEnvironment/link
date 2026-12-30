@@ -11,9 +11,9 @@
 #                   inputs behind them did not move
 #   main_stems.csv  rearing km by species on the two stream lines that carry the
 #                   names Bulkley River and Morice River, each whole (the
-#                   Morice's runs on through Morice Lake), in the trial's
-#                   default_tuned and in fresh_default_tuned's newest build,
-#                   with the km that differ
+#                   Morice's runs on through Morice Lake): km_711 in
+#                   zz711_default_tuned, km_current in fresh_default_tuned's
+#                   newest build, km_both in both, km_differ in one only
 #
 # Exits 1 when across.csv holds a difference, or either river has no rearing for
 # chinook, coho or steelhead, the three whose upper flow limits #690 opened.
@@ -81,7 +81,7 @@ stem <- do.call(rbind, lapply(sp, function(x) q(
         r AS (SELECT s.b, l.gnis_name, s.downstream_route_measure AS d,
                      s.upstream_route_measure AS u, l.blue_line_key AS k
                 FROM l JOIN (
-              SELECT 'trial' AS b, s.* FROM zz711_default_tuned.streams s
+              SELECT '711' AS b, s.* FROM zz711_default_tuned.streams s
                 JOIN zz711_default_tuned.streams_habitat_%1$s h
                USING (id_segment, watershed_group_code) WHERE h.rearing
               UNION ALL
@@ -90,19 +90,19 @@ stem <- do.call(rbind, lapply(sp, function(x) q(
                USING (id_segment, watershed_group_code) WHERE h.rearing) s
                   ON s.blue_line_key = l.blue_line_key AND s.%2$s)
    SELECT '%1$s' AS species, l.gnis_name,
-          coalesce((SELECT sum(u - d) FROM r WHERE b = 'trial' AND r.gnis_name = l.gnis_name), 0) / 1000 AS km_trial,
+          coalesce((SELECT sum(u - d) FROM r WHERE b = '711' AND r.gnis_name = l.gnis_name), 0) / 1000 AS km_711,
           coalesce((SELECT sum(u - d) FROM r WHERE b = 'current' AND r.gnis_name = l.gnis_name), 0) / 1000 AS km_current,
           coalesce((SELECT sum(least(x.u, y.u) - greatest(x.d, y.d)) FROM r x JOIN r y
-                      ON x.b = 'trial' AND y.b = 'current' AND x.k = y.k AND x.u > y.d AND y.u > x.d
+                      ON x.b = '711' AND y.b = 'current' AND x.k = y.k AND x.u > y.d AND y.u > x.d
                    WHERE x.gnis_name = l.gnis_name), 0) / 1000 AS km_both
      FROM (SELECT DISTINCT gnis_name FROM l) l ORDER BY 2", x, two)))
-stem$km_differ <- round(stem$km_trial + stem$km_current - 2 * stem$km_both, 3)
-for (k in c("km_trial", "km_current", "km_both")) stem[[k]] <- round(stem[[k]], 3)
+stem$km_differ <- round(stem$km_711 + stem$km_current - 2 * stem$km_both, 3)
+for (k in c("km_711", "km_current", "km_both")) stem[[k]] <- round(stem[[k]], 3)
 wr(stem, "main_stems.csv")
 print(stem, row.names = FALSE)
 DBI::dbDisconnect(conn)
 ok <- all(res$n_a > 0 & res$a_only == 0 & res$b_only == 0) &&
   setequal(stem$gnis_name, c("Bulkley River", "Morice River")) &&
-  all(stem$km_trial[stem$species %in% c("ch", "co", "st")] > 0)
+  all(stem$km_711[stem$species %in% c("ch", "co", "st")] > 0)
 cat(if (ok) "\nOK\n" else "\nFAIL\n")
 if (!ok) quit(status = 1L)
