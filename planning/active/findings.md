@@ -16,7 +16,7 @@ Each claim the draft makes, with its source, read 2026-12-29 at `origin/main` 53
 |---|---|---|
 | `default`'s BT `rear_gradient_max` is 0.1049; both tuned bundles read the same number | the `BT` row of each `parameters_habitat_thresholds.csv` | held |
 | #697's edit leaves both tuned files as they are | `data-raw/thresholds_knowledge_fill.R` run on a copy with the cell at 0.15, once plain and once with `--underpowered=WCT_rear`; `cmp` against the committed files | held |
-| no output token moves; five tests fail, all in one file | the six test files `lnk_config`, `thresholds_knowledge_fill`, `lnk_review_build`, `lnk_vocabulary`, `dictionaries` and `lnk_pipeline_classify` run on that copy | held: `test-lnk_config.R` 5 of 54, the rest 0 (one skip each in `lnk_review_build` and `lnk_vocabulary`). The full suite was not run |
+| no output token moves; five tests fail, all in one file | the six test files `lnk_config`, `thresholds_knowledge_fill`, `lnk_review_build`, `lnk_vocabulary`, `dictionaries` and `lnk_pipeline_classify` run on that copy | held: `test-lnk_config.R` 5 of 54 (4 of them only until the checksum in `config.yaml` is rewritten), the rest 0 (one skip each in `lnk_review_build` and `lnk_vocabulary`). The full suite was not run |
 | the PARS vignette stops its own build at 0.15 | its `tuned-load` chunk: `stopifnot(setequal(moved, ...))` over the two bundles' bull trout rows, with no `rear_gradient_max` in the set | held (found by the Plan review) |
 | nine bundles' `config_hash` moves | the `extends:` lines: `default` and eight that reach it | held by reading; the hashes were not computed |
 | the evidence merged at d32fe530 and the register reads 0.15 | the merged pull request and the register file on that repository's main branch | held |
@@ -38,9 +38,16 @@ Run 2026-12-29 (Vancouver) at `origin/main` c5152d18, link 0.126.0, after four r
 - No frozen issue closed or was edited, no move is claimed, and no wait is met: crate's snapshot contract, fwapg's decision on the downstream walk and the review map's own issue are still open.
 - #707 (a test that orders events by clock time) and #711 (the Bulkley and Morice under the outlet-drop rule) were filed since the freeze. The next pass places them. #711 builds `default`, so it reads the value move 53 decides.
 - PR #702 merged, so its three sentences left the draft (the `**Verified:**` block, batch 74's `## Order` row and its prose).
-- `CLAUDE.md` above the marker, by the same script: 337,747 bytes, 2,251 lines, 118 Status sections of 292,122 bytes, 68 "Owed" paragraphs.
+- `CLAUDE.md` above the marker, by the same script: 337,747 bytes, 2,251 lines, 118 Status sections of 292,122 bytes, 68 "Owed" paragraphs and 8 list items.
 - `RUNBOOK.md`'s changes (loads, consolidate, the CSV sync) reach none of the places batches 34, 72 and 74 name. `CLAUDE.md` is still pointed at from `RUNBOOK.md`, two `data-raw/` scripts and four `research/` files.
 - The umbrellas are #712 (move 53) and #713 (move 54). #502 and #537 were written back from the file, and the five hand edits below are made.
+
+## Cut in the review
+
+Two passages of batch 72 were found short of their source again after a rewording, so they are cut to what is settled:
+
+- The gate's summary of the published evidence (rounds 1, 2 and 3). The batch now sends the plan to #697's own list.
+- What else moves the PARS km in a new build (rounds 2 and 3). The batch keeps the instruction alone: old value against 0.15, from one commit.
 
 ## Umbrella bodies
 
@@ -54,7 +61,7 @@ Each body is the head below, then the script's output for the move.
 
 **Backlog move 54: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules**
 
-> **If we do it:** a session here starts with the rules it needs, and what a recompute costs is stated as the code stands. **If we never do:** every session loads about 338 KB of repo-specific text first, most of it history, and each release adds more.
+> **If we do it:** a session here starts with the rules it needs, and what a recompute costs is stated as the code stands. **If we never do:** every session loads about 338 KB of repo-specific text first, most of it history, and most releases add more.
 >
 > Move 54 of link's backlog, [`planning/backlog.md`](../blob/main/planning/backlog.md). Start it with `/planning-init <this issue>`: one phase per batch, one PR. `/gh-pr-merge` ticks the move on merge. When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 54, and places it nowhere in the backlog file.
 

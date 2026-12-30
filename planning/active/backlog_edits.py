@@ -13,8 +13,8 @@ VERIFIED = """**Verified:** 2026-12-29 against 23 open issues, and again at 0.12
 not place (#697, #695, #689; no comments on any) and of the bodies of the placed ones; each premise against `origin/main`
 (53a97613, link 0.122.0): `default`'s bull trout row still holds `rear_gradient_max` at 0.1049, and the edit #697 asks
 for, tried on a copy, moves no output token and leaves both tuned bundles' threshold files byte for byte as they are (six
-test files run on it: five tests fail, all in `tests/testthat/test-lnk_config.R`; the PARS vignette's own check fails
-too); the evidence it cites merged in
+test files run on it: five tests fail, all in `tests/testthat/test-lnk_config.R`, four of them only until the file's
+checksum in `config.yaml` is rewritten; the PARS vignette's own check fails too); the evidence it cites merged in
 the knowledge repository on 2026-12-28 (merge commit d32fe530), whose register now reads 0.15; `CLAUDE.md` holds 337,747
 bytes in 2,251 lines above the conventions marker at 0.126.0, 292,122 of them in 118 dated Status sections; and
 `research/recompute_cost.md` still says the provincial share is not measured; open work in the knowledge repository on
@@ -37,7 +37,7 @@ ROWS = """| - [ ] 53 | #90001 | 72: bull trout's rearing gradient in `default` f
 
 ORDER = """| 72 | #90001 | bull trout's rearing gradient in `default`: #697 | 1 | the owner's yes to 15 %, shown beside the published evidence against it and link's own held-out test, which stops short of it; or to wait for the knowledge repository's read of seven more sources, and whether move 17's builds wait too | — | one threshold cell and one measured build, before move 17's provincial runs, which would otherwise be built at the old value and owed again |
 | 73 | #90002 | `research/recompute_cost.md` re-read against the code: #689 | 1 | — | likely | first in the move: batch 74 moves `CLAUDE.md`'s findings on the same subject into this file |
-| 74 | #90002 | `CLAUDE.md` cut to its working rules: #695 | 1 | — | likely | every session loads the file, and every move adds to it |
+| 74 | #90002 | `CLAUDE.md` cut to its working rules: #695 | 1 | — | likely | every session loads the file, and most moves add to it |
 """
 
 SECTIONS = """### 72. Bull trout's rearing gradient in `default` from the literature
@@ -61,9 +61,8 @@ and `data-raw/readme_figure.R` run after it. Three things to know before that bu
 (1) `default_tuned` reads wet's flow, and #687 has that table reloaded before any new build that reads it (batch 25). Its
 own thresholds do not move here, but the vignette compares the two bundles on one segmentation, and its cache is from a
 build at link 0.105.0. So the plan first settles whether `default_tuned` is built again. If it is, #687's reload comes
-first, with batch 25's steps for the old table and what they stop. Whatever is built at the current commit also moves for
-what changed in link, fresh and the inputs since 0.105.0, so the gradient's share is read from `default` built at the old
-value and at 0.15 from one commit, never from new km against the cached ones.
+first, with batch 25's steps for the old table and what they stop. The gradient's share is read from `default` built at
+the old value and at 0.15 from one commit, never from new km against the cached ones.
 (2) `data-raw/wsg_vignette_data.R` names its two source schemas in `tuned_schemas`, scratch ones from #480. Point that
 line at the new build first: left alone, it caches the old km again with no error.
 (3) The script also rewrites the other four files in `inst/vignette-data/` from whatever the persist schemas hold that
@@ -71,10 +70,8 @@ day. Commit only the two `pars_tuned` files, and restore the four.
 `README.md` prints `default`'s bull trout row, 0.1049 among its values, and PARS km measured at the old value, and
 `RUNBOOK.md`'s comparison of the two size models in PARS was measured there too.
 Gate, in the owner's words: should the default maps show bull trout rearing in streams up to 15 % steep, instead of about
-10.5 %? The published evidence reads both ways (#697 lists it): one study cut its streams at 15 % because under 1 % of
-the fish records in its database were steeper, and bull trout have been found to about 16 %; two papers call them rare or absent above 10 %
-in Idaho, and one fitted model of young bull trout nears zero at 10 % in a Northwest Territories watershed, where its
-author says it did poorly. link's own check against fish records (`research/habitat_scoring.md`)
+10.5 %? The published evidence reads both ways: #697 lists it, for 15 % and against it, and the plan puts that list to
+the owner as it stands there, with no summary of it here. link's own check against fish records (`research/habitat_scoring.md`)
 supports about 13.5 % and not beyond (8 locations found where 25 were expected), counting bull trout and Dolly Varden
 together; for bull trout alone it does not settle going past 10.5 %. Yes; no; or wait for the knowledge repository's
 open read of seven more sources, and then whether move 17's builds wait too.
@@ -121,7 +118,7 @@ to `research/`; drop a dated status another file already records, after checking
 (1) Most of the text is dated Status sections (118 at 0.126.0). Each goes only once its content is found elsewhere (`NEWS.md`,
 `research/`, `RUNBOOK.md`, the issue's archive) or moved there, and the plan's notes keep one line per section saying
 which.
-(2) 68 paragraphs open with "Owed". An owed step that is still open goes into the issue or batch that will do it, or an
+(2) 68 paragraphs and 8 list items open with "Owed". An owed step that is still open goes into the issue or batch that will do it, or an
 issue of its own, before its section goes. A line about one machine's scratch goes to that machine's own notes, never
 into an issue here.
 (3) `RUNBOOK.md`, comments in two `data-raw/` scripts and four `research/` files point into `CLAUDE.md`; search for its name and set each

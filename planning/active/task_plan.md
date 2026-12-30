@@ -27,15 +27,15 @@ No plan gate ran in this session: drafted for the coordinator's plan gate, which
 | move | batches | gate | model | why that model |
 |---|---|---|---|---|
 | 53: bull trout's rearing gradient in `default` from the literature | 72 (#697) | the owner's yes to 15 %, a no, or a wait for the knowledge repository's read of seven more sources, and whether move 17's builds wait too | opus | a measured build and a judgement of evidence that reads both ways |
-| 54: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules | 73 (#689), 74 (#695) | none | opus | 117 sections, each checked against where its content is recorded before it goes |
+| 54: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules | 73 (#689), 74 (#695) | none | opus | 118 sections, each checked against where its content is recorded before it goes |
 
 Move 53 is free to start as soon as this pass merges, and so is move 54.
 
-**Ranked top three:** move 53 (#697), since move 17's four owed builds and the knowledge repository's next retune both read its value; #418 on the speed track (a rehearsal before those builds); move 54, since every session loads `CLAUDE.md`. No issue records a failure seen again since it was filed.
+**Ranked top three:** move 53 (#697), since move 17's four owed builds and the knowledge repository's next retune both read its value; #418 on the speed track (a rehearsal before those builds); move 54, since every session loads `CLAUDE.md`. One issue records its failure again since it was filed: #487, the stalled near-river walk, on 2026-11-18, 2026-11-24 and 2026-12-07. By the recurrence rule it goes above all three. Its next step is a plan captured from a stalling run, so it stays on the speed track, and the builds of moves 53 and 17 are where one can be caught (corrected in review round 3).
 
-**What #697 does, tried on a copy:** no output token moves, and both tuned bundles' files stay byte for byte as they are. Of six test files run, only `tests/testthat/test-lnk_config.R` fails. The PARS vignette's own check fails too, so the move rebuilds its cached data and the README figure. Its evidence has merged in the knowledge repository since it was filed, and the batch cites that commit. link's own held-out test stops at 13.49 %, short of the 15 % asked for; the batch puts that beside the question. So does the published evidence against 15 % (review round 1).
+**What #697 does, tried on a copy:** no output token moves, and both tuned bundles' files stay byte for byte as they are. Of six test files run, only `tests/testthat/test-lnk_config.R` fails: one test for the departures table, and four until the checksum in `config.yaml` is rewritten. The PARS vignette's own check fails too, so the move rebuilds its cached data and the README figure. Its evidence has merged in the knowledge repository since it was filed, and the batch cites that commit. link's own held-out test stops at 13.49 %, short of the 15 % asked for; the batch puts that beside the question. So does the published evidence against 15 % (review round 1).
 
-**What #695 needs that it does not say:** 68 paragraphs of the text it cuts open with "Owed", and some of those steps are still open, so each has to land in an issue or a batch first.
+**What #695 needs that it does not say:** 68 paragraphs and 8 list items of the text it cuts open with "Owed", and some of those steps are still open, so each has to land in an issue or a batch first.
 
 **The waits:** move 15 on crate's table snapshot contract, still open (since 2026-11-22); move 17 on the operator's word (since 2026-11-22), and now on move 53; move 25 on the habitat review map (since 2026-12-25), whose data has all landed and whose map, in another repository, is still open. None is met, and none names a count to run. #366 still waits on fwapg's decision about the default downstream walk. #203 is read again when link's fresh pin reaches v0.64.0; it is v0.62.0.
 
