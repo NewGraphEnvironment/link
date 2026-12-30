@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.126.0
 
 - The weekly CSV sync opens a pull request for review when a file loses
   more than a few rows.
