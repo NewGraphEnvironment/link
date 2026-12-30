@@ -94,3 +94,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-30, the build
+
+- Resumed at the owner's go. Main had not moved since the park, and the go's re-read printed no closed, new, claimed or edited issue
+- The draft, re-made by script over origin's file, is `planning/backlog.md`; coverage places all 31 frozen issues; every open move ticks on a copy; the only new lanes clashes are move 55 with moves 25, 53 and 54
+- Filed the umbrella for move 55 (#722) and the research issue (#723, which the next pass places); the scan of the file and both bodies was clean
+- #502: body written from the file, title no longer says "(waiting)". Its `UMBRELLA-LOST` lines were those named in `findings.md`, checked word for word against main's old section
+- Notes added to #720, #707, #715, #718, #719 and #717

@@ -64,12 +64,12 @@ Move 55 is free to start as soon as this pass merges.
 
 ## Phase 1: write the pass, file the umbrella, open the PR
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty. The record stays in `findings.md`, where the go reads it
-- [ ] `/backlog-sweep` step 5 with `SWEEP_ISSUE=721`: the re-read makes the draft with `planning/active/backlog_edits.py` over origin's file. Apply each line it prints, correct what has moved since, above all what moves 53 and 54 and #717 have done: in the `**Verified:**` block, in batch 25's new paragraphs, in the tracks line (#717 closed takes `closed by PR #M`) and in move 17's row, then the draft becomes `planning/backlog.md`. Run the coverage check
-- [ ] Step 6: draft the umbrella body (its head from `findings.md`, then the script's output for move 55) and the research issue's body; run the scan
-- [ ] Step 7: file both after a duplicate search, write the umbrella's number over #90001 in the file, and run the tick check, `lanes` and the model check. No closure is posted
-- [ ] Also in step 7: step 7's umbrella block with `MOVES="17 55"`. It stops once on move 17's `UMBRELLA-LOST` lines and prints a key; `findings.md` says what they are, so if they are those and no others, run it again with `READ="17:<key>"`. Then the hand edits `findings.md` lists. Run the umbrella block again after any later edit to `planning/backlog.md`
-- [ ] Step 8 on this branch, never the default branch
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty. The record stays in `findings.md`, where the go reads it
+- [x] `/backlog-sweep` step 5 with `SWEEP_ISSUE=721`: the re-read makes the draft with `planning/active/backlog_edits.py` over origin's file. Apply each line it prints, correct what has moved since, above all what moves 53 and 54 and #717 have done: in the `**Verified:**` block, in batch 25's new paragraphs, in the tracks line (#717 closed takes `closed by PR #M`) and in move 17's row, then the draft becomes `planning/backlog.md`. Run the coverage check
+- [x] Step 6: draft the umbrella body (its head from `findings.md`, then the script's output for move 55) and the research issue's body; run the scan
+- [x] Step 7: file both after a duplicate search, write the umbrella's number over #90001 in the file, and run the tick check, `lanes` and the model check. No closure is posted
+- [x] Also in step 7: step 7's umbrella block with `MOVES="17 55"`. It stops once on move 17's `UMBRELLA-LOST` lines and prints a key; `findings.md` says what they are, so if they are those and no others, run it again with `READ="17:<key>"`. Then the hand edits `findings.md` lists. Run the umbrella block again after any later edit to `planning/backlog.md`
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push
 - [ ] `/planning-archive`, then `/gh-pr-push`, with the push re-read between them over the archived `findings.md` (`FROZEN=`); the PR body carrying `Closes #721` outside any code span
