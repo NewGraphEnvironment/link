@@ -16,8 +16,10 @@
 #   crossings.csv  PSCIS crossings that leave or join the barrier set, one row
 #                  each, with the drop, status and correction behind it, over
 #                  the groups both modelled
-#   crossings_reason.csv  every placed crossing counted by group, what decides
-#                  it, and whether each build holds it
+#   crossings_reason.csv  the crossings placed on main flow, counted by group,
+#                  what decides each, and whether each build holds it (the
+#                  crossing layer also holds those on side channels, which are
+#                  in no build's barriers)
 #   tokens_km.csv  km per species, habitat and barrier token under each config;
 #                  `rearing` leaves lake connection lines out, as link's
 #                  rearing_km does (#319), and `rearing_lake_connection` holds

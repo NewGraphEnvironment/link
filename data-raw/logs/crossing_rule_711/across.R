@@ -13,7 +13,8 @@
 #                   the trial's default_tuned and in fresh_default_tuned's
 #                   newest build, with the km that differ
 #
-# Exits 1 when across.csv holds a difference, or a main stem has no rearing.
+# Exits 1 when across.csv holds a difference, or either river has no rearing for
+# chinook, coho or steelhead, the three whose upper flow limits #690 opened.
 #
 # From the repository root, after measure.R has written both pairs:
 #   Rscript data-raw/logs/crossing_rule_711/across.R <out dir>
