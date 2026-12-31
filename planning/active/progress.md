@@ -94,3 +94,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-31, resumed
+
+- Merged `main` (#727). fresh v0.68.1 had come out since the park: one comment under `R/`, so it is the tag pinned
+- Phase 1: pins moved in `ef562092`; both arms' worktrees and libraries made
+- Phase 2: fourteen builds, 130 table digests and 217 log columns identical. Six first attempts stalled in the near-river walk under three lanes (#487), three on each fresh, and finished alone
+- Phase 3: reach, pick, predicates and the pinned wet's load all as the plan expected
+- Phase 4: suite, lint, `document()` and the package check pass; RUNBOOK, NEWS and the evidence README written
+- Next: `/code-check branch`, drop the scratch, archive, pull request

@@ -183,6 +183,8 @@ lnk_preflight_fresh <- function(required = .lnk_fresh_required(),
 # since fresh 0.62.0, in place of the internals link took before (#654).
 # The first two are called with their arguments named; frs_sql_num() is
 # passed to vapply() and takes its one value by position.
+# The 0.68.1 floor stands for no call or change link needs since 0.62.0: it
+# keeps every host of a run on the one fresh the pin installs (#730).
 .lnk_fresh_required_formals <- function() {
   list(frs_db_conn = "connect_timeout",
        frs_habitat_classify = "params_method",
