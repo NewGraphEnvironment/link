@@ -444,7 +444,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/670 | V | — | sonnet |
 | - [x] 51 | #674 | 67, 68: coho in the Nazko, and a timeout on the weekly CSV sync (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/679 | C | — | sonnet |
 | - [x] 52 | #683 | 69, 70, 71: the export reads filled discharge once per group, live tests name their schemas per run, `state_clean.sh` reads a remote drop from what it prints (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/685 | C | — | opus |
-| - [ ] 53 | #712 | 72: bull trout's rearing gradient in `default` from the literature (1 issue) | open: start here | E | — | opus |
+| - [x] 53 | #712 | 72: bull trout's rearing gradient in `default` from the literature (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/726 | E | — | opus |
 | - [ ] 54 | #713 | 73, 74: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules (2 issues) | open | F | — | opus |
 | - [ ] 55 | #722 | 75, 76, 77: the published files read at their new address, two tests that depend on the machine they run on, two lines of documentation (5 issues) | open | W | — | sonnet |
 
@@ -1753,7 +1753,7 @@ Members: #677.
 
 ### 72. Bull trout's rearing gradient in `default` from the literature
 
-- [ ] Carried by move 53, #712
+- [x] Carried by move 53, #712 (merged in https://github.com/NewGraphEnvironment/link/pull/726)
 
 **Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `README.md`, `tests/testthat/test-lnk_config.R`, `research/habitat_baselines.md`, `research/habitat_thresholds.md`, `research/habitat_scoring.md`, `research/README.md`, `data-raw/habitat_score/README.md`, a new `data-raw/habitat_score/variants_697.csv`, a new `data-raw/habitat_score/wsg_roles_697.csv`, a new `data-raw/logs/bull_trout_default_697/`, `vignettes/pars-habitat-connectivity.Rmd`, `data-raw/wsg_vignette_data.R`, `inst/vignette-data/pars_tuned.rds`, `inst/vignette-data/pars_tuned.gpkg`, `man/figures/readme-pars.png`, `RUNBOOK.md`, `CLAUDE.md`
 
