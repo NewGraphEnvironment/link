@@ -2498,13 +2498,14 @@ per-source-per-species column + `lnk_barriers_unify` change — not a tweak.
 
 A bundle carries its own `parameters_habitat_thresholds.csv`, declared under `files:` with
 provenance, or inherits its parent's. An edit moves every bundle that reads the file; to change
-one inheriting bundle alone, give it a table of its own first.
+one inheriting bundle, give it a table of its own first, which any bundle that extends it then
+reads too (`default_minimal_mad` extends `default_minimal`).
 
 | The file in | is read by | how it changes |
 |---|---|---|
 | `bcfishpass` | `bcfishpass` | frozen |
 | `default` | `default`, `default_mad`, `default_minimal`, `default_minimal_mad`, `default_parent`, `default_xing` | edited in place |
-| `default_tuned` | `default_tuned`, `default_tuned_parent`, `default_tuned_xing` | written by `data-raw/thresholds_knowledge_fill.R` |
+| `default_tuned` | `default_tuned`, `default_tuned_parent`, `default_tuned_xing` | written by `data-raw/thresholds_knowledge_fill.R` on top of `default`'s, so it is written again after an edit there |
 | `default_tuned_review` | `default_tuned_review` | written by the same script |
 | `default_extrabreaks`, `default_rearbreaks` | each its own | older copies, left as they are |
 
@@ -2518,7 +2519,7 @@ so a threshold change moved the parity reference too.
   also opens the maxima the owner chose to open (`open_cells`: CH, CO and ST
   `rear_mad_max`, #690), which no fish record set and the published table does not carry.
   `default_tuned_review`'s copy is the script's `--underpowered=WCT_rear` output (#700).
-- **A bundle that declares none falls back to fresh's copy**, with a message, and
+- **A bundle that declares none, and whose parents declare none, falls back to fresh's copy**, with a message, and
   its `config_hash` then covers that file as `fresh:parameters_habitat_thresholds.csv`.
 - **Not every column is live on link's path.** Rules inherit gradient and channel
   width; `*_mad_*` replace channel width only for watershed groups the bundle's
@@ -2546,7 +2547,7 @@ so a threshold change moved the parity reference too.
 
 ### Channel width or discharge, per watershed group (#286)
 
-Each bundle also declares `parameters_habitat_method.csv` (`watershed_group_code`,
+Each bundle also declares, or inherits, `parameters_habitat_method.csv` (`watershed_group_code`,
 `model` = `cw` | `mad`), and `lnk_pipeline_classify()` passes it to
 `fresh::frs_habitat_classify(params_method =)`. That needs fresh >= 0.35.0; the
 preflight asserts the argument (`required_formals`), not the version, so **a cypher

@@ -218,3 +218,7 @@ because both files are on the pre-run gate's list and an edit there voids its re
   that would have put a threshold change where the model does not read it. Round 4 did the same for
   the sentences round 3's fixes changed and found 4; round 5, for round 4's, found 1: a section now pointed to for where thresholds are
   changed did not say it for most bundles. That is now a table of all 13 bundles, taken from what `lnk_config()` resolves.
+  Round 6 checked the table (every row right) and found 2 sentences beside it that forgot inheritance. The loop then ended by an
+  enumeration: the 95 sentences in `RUNBOOK.md` and `CLAUDE.md` that say each, every, all, no or a bundle or config, read against the files all 13
+  bundles resolve to. Three depended on who inherits what, all three corrected; the others hold.
+

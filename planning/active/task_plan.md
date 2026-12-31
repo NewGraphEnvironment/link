@@ -155,22 +155,22 @@ plan gate.
 
 ## Phase 3: Proof and release
 
-- [ ] Bring in `origin/main`. A Status section another branch added since `d77b2957` goes through the
+- [x] Bring in `origin/main`. A Status section another branch added since `d77b2957` goes through the
       ledger like the rest: move 53 (#712) is being built now, and its plan adds one. Repeat this after the
       last merge of `origin/main`, just before the pull request is ready
-- [ ] Run the ledger check again over the base and `origin/main`, and put its output in `findings.md`
-- [ ] The bytes from the marker down equal `origin/main`'s
-- [ ] Every relative link in `CLAUDE.md`, `RUNBOOK.md` and the touched `research/` files resolves
-- [ ] A fresh reader takes at least 20 sections, chosen by number and not by us, and judges for each row
+- [x] Run the ledger check again over the base and `origin/main`, and put its output in `findings.md`
+- [x] The bytes from the marker down equal `origin/main`'s
+- [x] Every relative link in `CLAUDE.md`, `RUNBOOK.md` and the touched `research/` files resolves
+- [x] A fresh reader takes at least 20 sections, chosen by number and not by us, and judges for each row
       whether the copied string says what the old fact said, and whether each `stale` is. On a miss, every
       row routed for the same reason or to the same file is read again, and a new sample is taken until one is clean
-- [ ] The fresh reader compares every Working Convention, old against new: the rule, its reason and how to
+- [x] The fresh reader compares every Working Convention, old against new: the rule, its reason and how to
       apply it are all still there
-- [ ] The research check flags no file this branch touched, `research/observation_breaks.md` apart: it is flagged
+- [x] The research check flags no file this branch touched, `research/observation_breaks.md` apart: it is flagged
       on age already, and one corrected pointer does not re-verify it
-- [ ] `NEWS.md` bullet under the development heading, no version changed; the pull request body carries
+- [x] `NEWS.md` bullet under the development heading, no version changed; the pull request body carries
       `Bump: patch` and the size before and after
-- [ ] The source-tree tests pass, since both touched scripts and the docs are in the source tree
+- [x] The source-tree tests pass, since both touched scripts and the docs are in the source tree
 
 ## Owed at the end (reported, done after merge)
 
@@ -178,9 +178,9 @@ plan gate.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (118 files, 0 failed)
+- [x] `/code-check branch`: six rounds, ended by enumeration (`review-verdict.md`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Phase 1 is proved by the committed script and its CSV, whose sums equal the table's last three rows; Phase 2 by the
