@@ -25,7 +25,7 @@ From `default`. `default_tuned` has its own `dimensions.csv` since #480, `defaul
 
 **Reading.** Across the four groups the floor removed 198.8 km (2,078 segment-species) of rearing, and observations sit on 3 of those species-locations, so fish observations barely use the small-wetland rearing it removes. The floor's value (1 ha) was not calibrated; BT's notes cite beaver complexes, often small, which are exactly what it removes. Calibrating it on observations is open.
 
-**Caveats.** Province-wide, 40 edge-1050 lines (about 6.6 km, 2026-10-07) have no `waterbody_key`, which a W-typed rule drops. In `edge_types = "categories"` mode the wetland-flow rule matches no FWA line (no shipped bundle uses categories). Mainlines (1000 / 1100) in sub-floor wetlands still rear through the stream rule, which has no waterbody test (0–0.62 km per floored species).
+**Caveats.** Province-wide, 40 edge-1050 lines (about 6.6 km, 2026-10-07) have no `waterbody_key`, which a W-typed rule drops. The wetland-flow rule is written as edge codes in both `edge_types` modes since #364; before it, `"categories"` mode matched no FWA line. Mainlines (1000 / 1100) in sub-floor wetlands still rear through the stream rule, which has no waterbody test (0–0.62 km per floored species).
 
 ## Through-wetland lines and the near-river test
 

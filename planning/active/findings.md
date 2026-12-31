@@ -130,3 +130,59 @@ branch voids no gate record.
 
 **Research check.** `research/recompute_cost.md` is flagged on age. `research/observation_breaks.md` is
 flagged on age too (2026-10-30); re-verifying it is not this move's work, though its one pointer changes.
+
+## Owed steps, placed (Phase 2b, 2026-12-30)
+
+302 `owed` rows in the ledger. Most were done or already in an open issue's body. Added under `## Also owed here` in
+the bodies of #270, #377, #418, #490, #491, #502, #510 and #577, and one row in the table of #487.
+
+**The one new issue**, as filed:
+
+> **Title:** Four small steps the old CLAUDE.md held and no issue did
+>
+> **If we do it:** four small gaps close: provisional presence calls are checked against the book they were made without, a merge
+> stops needing a hand step, and the export's contents are a decision and not an accident. **If we never do:** the eleven
+> calls stay provisional, each release that adds a vocabulary row waits on someone remembering a script, and a reader
+> of the published barriers cannot see which records lifted one.
+>
+> Each was in a status section of `CLAUDE.md` (cut in #695) and in no open issue.
+>
+> - [ ] Read McPhail (2007), *The Freshwater Fishes of British Columbia*, against the eleven presence calls #590 settled without
+>   it, all provisional (`data-raw/logs/presence_literature_590/README.md`), and correct any it contradicts. It waits for the book.
+> - [ ] With it, decide whether a native-or-introduced table per species by major drainage, and the "Provincial Fish Ranges -
+>   Watersheds" download, are still wanted. Neither was built or read (`research/species_presence.md`, "Range sources").
+> - [ ] Decide whether the habitat export carries `barrier_override_evidence`, the records behind each lifted barrier. It ships
+>   `barriers` and `barrier_overrides` only (`.lnk_export_group_tables()`), and #473, which was to carry it, closed without it.
+> - [ ] Declare `data-raw/vocabulary_version_fill.R` as a release hook, a tracked `.claude/release_hook`, so a merge fills
+>   `next` in `inst/extdata/vocabulary.csv` by itself. `CLAUDE.md`'s rule on `next` then drops its hand step.
+>
+> Relates to #590, #473, #523, #695
+
+**Dropped, with the reason.** UNRS in the list of known differences from bcfishpass (#175): seven months old, and its bull
+trout mapping code matched. The first rows of link's own field assessments (#557): a row is entered when an assessment exists.
+
+**Drafts that wait for the owner's word, not filed:** `state_clean.sh`'s last check prints blank counts for a remote
+host; `study_area_run.sh --seed-from` (`planning/archive/2026-12-issue-480-thresholds-from-knowledge/findings.md`); fresh's
+deprecation message fires with every argument given; river-polygon segments with no channel width fail the rule meant to skip the
+width test (`planning/archive/2026-09-issue-284-ch-bt-habitat-thresholds/draft_issue_riverpoly_null_width.md`); each threshold
+variant's output tokens in `built.csv`; for bcfishpass, the three excluded records (NewGraphEnvironment/bcfishpass#18) and
+the Keogh dam whose `cabd_id` matches no dam in CABD.
+
+**Notes to other repositories, drafted here, none posted:**
+
+- knowledge: "link's `default` carries your kokanee rule since #553 and your grayling and chinook rows since #583. Rainbow
+  trout is modelled again, and steelhead records count for it (#501). link keeps its own field assessments of crossings in
+  `overrides/crossing_assessments_link.csv` (#557). The Nazko coho change is in release 0.116.0 (#674). After the next provincial
+  run, `<schema>.pscis` holds the crossings with their gradients for your check (#529)." Its issue 148 is still open; whether any of
+  this was told before could not be settled by searching.
+- fwapg: nothing to ask; link's gate runs the head-measure tests once its issue 41's functions are on a shared database.
+- Two repositories that are not public, about the trial tiles, the build image and access to the export: kept out of this
+  file.
+
+**Living files found wrong while reading, and corrected:** `RUNBOOK.md` (§5 override wiring, §7 residence and method tables, §6b token
+table and which job runs the append-only test, §8d fresh pin), `research/output_vocabulary.md`, `research/crossing_snap.md`,
+`research/habitat_rearing_km.md`, `research/habitat_rearing_rules.md`, `research/study_area_run.md`, the header of
+`data-raw/habitat_variants_build.R`, and `NEWS.md` 0.90.0, which said a digest comparison had matched when its builds were never
+finished (`data-raw/logs/fresh_pin_507/README.md`). **Left alone:** the comments in `data-raw/study_area_run.sh`
+("WITHOUT a post-consolidate recompute"; it recomputes) and `R/lnk_pipeline_break.R` ("zero-cost"; the three tables are always built),
+because both files are on the pre-run gate's list and an edit there voids its records.

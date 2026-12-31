@@ -53,17 +53,19 @@ So access is its own axis, and the cut axis keeps naming the method:
 | grad | `grad-` | how a segment's gradient is measured | `gradient=segment` (built); `gradient=parent;parent_cut=<cut>` (`grad-parent`); `gradient=fwa_segment` (`grad-fwa`, no link build) |
 | flow | `q-` | `discharge_source` and `discharge_fill` | canonical string |
 
-With these axes, seven configs take nine of the ten live tokens (no bundle builds `grad-fwa`):
+Every bundle but two resolves to live tokens (`lnk_vocabulary_resolve()`, 2026-12-30; no bundle
+builds `grad-fwa`). A token's number moves with its definition, so ask the function, not this table:
 
 | Config | cut | acc | grad | flow |
 |---|---|---|---|---|
-| `default` | `cut-full-top` | `acc-v5` | `grad-seg` | `q-fwapg` |
-| `default_tuned` | `cut-full-top` | `acc-v5` | `grad-seg` | `q-wet-fill` |
-| `default_minimal` | `cut-min` | `acc-v5` | `grad-seg` | `q-fwapg` |
-| `default_parent` | `cut-full-top` | `acc-v5` | `grad-parent` | `q-fwapg` |
-| `bcfishpass` | `cut-full-ssf-all` | `acc-bcfp-4` | `grad-seg` | `q-fwapg` |
-| `default_extrabreaks` | none | none | `grad-seg` | `q-fwapg` |
-| `default_rearbreaks` | none | none | `grad-seg` | `q-fwapg` |
+| `default`, `default_xing` | `cut-full-top-5` | `acc-v11` | `grad-seg` | `q-fwapg` |
+| `default_mad`, `default_tuned`, `default_tuned_xing` | `cut-full-top-5` | `acc-v11` | `grad-seg` | `q-wet-fill` |
+| `default_tuned_parent`, `default_tuned_review` | `cut-full-top-5` | `acc-v11` | `grad-parent-2` | `q-wet-fill` |
+| `default_parent` | `cut-full-top-5` | `acc-v11` | `grad-parent-2` | `q-fwapg` |
+| `default_minimal` | `cut-min-2` | `acc-v11` | `grad-seg` | `q-fwapg` |
+| `default_minimal_mad` | `cut-min-2` | `acc-v11` | `grad-seg` | `q-wet-fill` |
+| `bcfishpass` | `cut-full-ssf-all-4` | `acc-bcfp-6` | `grad-seg` | `q-fwapg` |
+| `default_extrabreaks`, `default_rearbreaks` | none | none | `grad-seg` | `q-fwapg` |
 
 The two stale bundles get no rows (operator, 2026-10-29). A build of either refuses until
 someone names it.

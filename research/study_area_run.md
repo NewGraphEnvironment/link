@@ -91,7 +91,7 @@ Evidence: `data-raw/logs/pretest_372/`.
 
 - Legs: worker 109.8 min, dispatcher 121.9, cloud 159.2, 175.5 and 178.6, against a plan of about 198 each; the legs ran at 0.55 (worker) to 0.90 of their projections and the damped update moved the speeds to 1.310, 1.181 and 0.910 (worker, dispatcher, cloud). QUES took 27.0 min on a cloud host, under the 30-minute bound.
 - Consolidate: worker 42.9 min, cloud hosts 11.7 to 14.0. Recompute 156.2 min summed, 39.7 min after the last leg. `fresh_default` 19 GB, 5.55 M segments (the 0.68.0 build 11.39 M).
-- The parent table `streams_parent` joins this schema's segments to `fresh_default_minimal`'s (built at 0.78.1 in the same database); their `link_sha`s differ only by `DESCRIPTION`'s version, so the guard as worded refuses the pair.
+- The parent table `streams_parent` joins this schema's segments to `fresh_default_minimal`'s (built at 0.78.1 in the same database); their `link_sha`s differ only by `DESCRIPTION`'s version, so the guard, which looks for a modelling-path change and not for equal commits, passes the pair.
 
 ### The province-wide `default_minimal` run (2026-11-02)
 

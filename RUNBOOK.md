@@ -100,6 +100,10 @@ fractional thresholds via `.lnk_classes_bcfp` (`lnk_pipeline_prepare.R`):
 `class_value ≥ s$access_gradient_max`. BT's `access_gradient_max` is 0.25, so a
 2500-class gradient blocks BT; CH/CO/SK at 0.15 are blocked from 1500 up.
 
+**A PSCIS crossing on a side channel never becomes a barrier.** `lnk_barriers_unify()` takes
+only crossings with `blue_line_key = watershed_key`, so a count from a working schema's
+`crossings` can exceed the persisted one (BULK 1,053 against 1,051).
+
 **Key consequence: dams block *all* species in `blocks_species`.** There is no
 per-species dam rule in any config file. A dam (CABD, via the anthropogenic
 family) gets `blocks_species = {all species}`. This was the #196 dam-token bug.
@@ -730,8 +734,8 @@ Two senses, keep them apart:
     the override. These match bcfp exactly: BT row = threshold 1, date 1900,
     species `BT;CH;CO;SK;PK;CM;ST` (bcfp: ≥1 obs, BT+salmon+steelhead, "passable
     by salmon ⟹ passable by BT"); CH row = threshold 5, records after 1990-01-01 (written 1990-01-02, #426), species
-    `CH;CM;CO;PK;SK` (bcfp: >5 obs since 1990). The rules exist and are
-    species-specific; they're just not wired into `lnk_pipeline_access` yet.
+    `CH;CM;CO;PK;SK` (bcfp: >5 obs since 1990). Both reach access
+    since #200: `barriers_<sp>_access` leaves out what `barrier_overrides` lifts (above).
 - **Descriptor (token2):** YES, species-class-specific and already in link —
   resident (`mcbi_r`: next-downstream-dam, sequence-aware via `dam_dnstr_ind`)
   vs anadromous (`mcbi_a`: any dam downstream via `barriers_dams_dnstr`).
@@ -996,6 +1000,10 @@ of a: the record goes first. The rules that would fail a record are the operator
   happens to share those id_segment values → ~N(WSGs)× duplicates. Filter
   by `watershed_group_code` directly when the table has that column.
   `lnk_mapping_code` learned this the hard way.
+- **Compare two builds by `blue_line_key` and start measure**, never by `id_segment`
+  (one extra cut renumbers every later segment) and never by "overlaps at all":
+  neighbouring atlas segments overlap by about a millimetre, which pairs a segment with
+  its neighbour and reads as habitat that changed.
 
 ---
 
@@ -1193,8 +1201,8 @@ which kinds of break a network has, and each qualifier says how a source in it i
 
 | Source set | Cuts at | Status |
 |---|---|---|
-| `full` | observations, access-gradient positions, falls, user-definite barriers, habitat end points, crossings | `cut-full-top`, `cut-full-ssf-all` |
-| `min` | gradient barriers where a modelled species' access changes, falls, user-definite barriers | `cut-min` (`default_minimal`, #415; `default_minimal_mad`, #598) |
+| `full` | observations, access-gradient positions, falls, user-definite barriers, habitat end points, crossings | built: `cut-full-top-5`, `cut-full-ssf-all-4` |
+| `min` | gradient barriers where a modelled species' access changes, falls, user-definite barriers | built: `cut-min-2` (`default_minimal`, #415; `default_minimal_mad`, #598) |
 | a barriers-only set | falls and user-definite barriers, no access-gradient cuts | room in the pattern; named when built |
 | a no-cut set | FWA's own segments | room in the pattern; named when built |
 
@@ -1207,7 +1215,7 @@ which kinds of break a network has, and each qualifier says how a source in it i
 A set with no observation source takes no `top` or `all`, because the spec leaves
 `observation_breaks` out when `observations` is not in `break_order`. The same `cut` token
 under another `acc` token is another network (the next paragraph), so a second minimal
-network under other access classes is `cut-min` with a new `acc`.
+network under other access classes is `cut-min-2` with a new `acc`.
 
 **A network is `cut` and `acc` together.** Since #326, gradient positions cut a stream
 only where a modelled species' access changes, so the access rules move segments as
@@ -1247,7 +1255,7 @@ The rules:
   what changed from the last one. A transcription of bcfishpass's rules is `acc-bcfp`,
   then `acc-bcfp-2` (#399), `acc-bcfp-3` (#401) and so on.
 - `test-lnk_vocabulary.R` holds the rules against `origin/main`'s copy, in a checkout
-  only. CI's shallow clone and `R CMD check` skip that test, so run it locally before
+  only. `R CMD check` skips that test; the `source-tests` job runs it (#645), so read that job before
   merging an edit to the table.
 
 **Code changes can need a token too.** The specs see the bundle, not the code. A
@@ -1975,7 +1983,10 @@ the tiles test fails until an edit moves to a new version.
   `s3://fresh-bc/habitat-trial/fwa/v1`: an empty target has no live manifest,
   so nothing is compared or replaced. A host whose builds are older than the
   published root's cannot BUILD `--tiles` into a copy of that root, because
-  the export would put its older builds in place of the newer ones. Such a
+  the export would put its older builds in place of the newer ones.
+  `lnk_tiles_build()` called directly can: it tiles whatever parts a catalog lists,
+  the published root's included, on any host with the atlas's stream network, and
+  the internal `.lnk_manifest_tiles_set()` then writes the entry. Such a
   prefix is outside the noncurrent-expiry rule for `habitat/`, so deleting it
   means deleting every object version. BULK and MORR: 2.8 min to build,
   20.1 MB, 0.2 min to publish (`data-raw/logs/tiles_trial_566/`).
@@ -2198,6 +2209,9 @@ versions a manifest lists, owner 2026-11-29); discharge from wet's `discharge.fw
 | What each config column means | `configs/dictionary_*.csv` (one per bundle file), rendered as `configs/README.md` by `data-raw/dictionary_readme_build.R` (#75; `test-dictionaries.R` fails on a stale README) | data dictionaries — per-column type, group, default, description, and (for most) `owner` + `consumed_by` file:line; `lnk_rules_build()` warns on a `dimensions.csv` column the dictionary does not list (`strict = TRUE` stops) |
 | The sample rules (`inst/extdata/parameters_habitat_rules.yaml`, fresh's fallback without a config) | `data-raw/build_rules.R`: `default`'s `dimensions.csv` (copied to `inst/extdata/parameters_habitat_dimensions.csv`) with `default`'s thresholds (#129) | nothing a run reads; fresh's weekly `sync-link-rules` workflow opens one `rules-sync` PR when link main's differs from fresh's copy |
 
+**Build the rules under a UTF-8 locale.** Under `LC_CTYPE=C`, `yaml::as.yaml()` writes a
+non-ASCII value as `<U+00E9>`, so the file and its checksum change with nothing refusing it.
+
 ### The record rule: which fish records count (link#470)
 
 One rule decides which bcfishobs records a build reads, as which species, wherever records
@@ -2248,6 +2262,8 @@ per group:
 - **Year limits.** A tracker row's `obs_year_max` holds that code to records dated in or before
   the year.
 
+- **Link's own records count in the presence check, with blank measures.** The 50k code, zone
+  and lake measures read the provincial table's waterbody columns, which are not filled for them.
 - **Link's own records (link#542).** A bundle's `overrides/observations_link.csv` (`default`
   declares it, holding one reviewed row since link#572: `lnk_000001`, the owner's night snorkel sighting of a westslope cutthroat in Little Glacier Creek, DUNC, February 2009 (an estimate, entered as 2009-02-01), at 780 m on `blue_line_key` 356561251, below the line's first gradient barrier, at 910 m in `fresh_default`'s persisted barriers, a 2026-11-03 build) adds records the provincial database
   does not hold: our surveys, colleagues' data, the literature, each with `source`
@@ -2448,8 +2464,7 @@ Enforced in two places, both of which read `dictionary_parameters_fresh.csv`'s
 `rules.yaml` flows **link → fresh** (link owns the generator, `lnk_rules_build()`);
 the `parameters_fresh` column schema flows **fresh → link**.
 
-Three gaps worth knowing: **species residence** is hardcoded (data-drive is
-follow-up #189), **dam blocking is not rules-driven** at all (universal), and
+Two gaps worth knowing: **dam blocking is not rules-driven** at all (universal), and
 `rear_gradient_min` is carried in the schema but **read by no code in either
 package** — it is fresh-owned, so removing it is a fresh-side call.
 If dam blocking should ever become species-specific, it's a new
@@ -2503,8 +2518,10 @@ preflight asserts the argument (`required_formals`), not the version, so **a cyp
 image still on an older fresh hard-fails at preflight — re-prep hosts before the
 next dispatch.**
 
-- **Every shipped bundle is all `cw`**: a frozen copy of bcfishpass
-  `parameters/example_newgraph` (188 groups). Outputs did not change (ADMS and BULK
+- **`default`, `bcfishpass` and the two `default_*breaks` bundles are all `cw`**: a frozen
+  copy of bcfishpass `parameters/example_newgraph` (188 groups). `default_mad`,
+  `default_minimal_mad` and `default_tuned` are `mad` in all 246 groups. Outputs did not
+  change when the table moved into the bundles (ADMS and BULK
   `streams_habitat` digests identical against main on fresh 0.33.0 and 0.36.2,
   `data-raw/logs/params_method_286/`).
 - **Frozen, not csv-synced.** Its provenance `source` is deliberately not the
@@ -2888,7 +2905,9 @@ That was the pre-#227 method and it silently over-includes, because **two waters
 groups on the same stream share an outlet code** — so `@>` is true in *both*
 directions and calls each one downstream of the other. Closure is measure-aware,
 not code-aware. This is why `c("PARS","BULK")` dropped from 15 WSGs to 9 when
-#238 adopted fresh 0.33.0.
+#238 adopted fresh 0.33.0. The codes cannot come from
+`whse_basemapping.fwa_watershed_groups_poly` either: its `wscode_ltree` and `localcode_ltree`
+are NULL for all 246 groups. Read `whse_basemapping.fwa_stream_networks_sp`.
 
 **Worked example — the Kootenay, where it bites hardest.** FWA carries the whole
 river under one continuous `wscode_ltree = 300.625474`, including the stretch that
@@ -3126,8 +3145,7 @@ the same position `lnk_wsg_downstream_check(override=)` takes. `--auto-install`
 is remediation, not a skip: it re-runs the cyphers' install stage (which re-runs
 the fresh assertion) and re-checks exactly once.
 
-**A fresh bump reaches every host only through that assertion.** Since link#394 the pin is
-fresh v0.47.0, and `lnk_preflight_fresh()` asserts `frs_network_features(result)`, the
+**A fresh bump reaches every host only through that assertion.** `lnk_preflight_fresh()` asserts `frs_network_features(result)`, the
 existence walk `lnk_pipeline_access()` calls. A worker or cloud host still on 0.44.0 fails
 preflight rather than reaching a walk with an argument it does not take. Nothing is done by
 hand: a cloud host installs fresh at prep from the `Remotes:` pin, and a persistent worker
@@ -3180,7 +3198,7 @@ the pre-run gate owes a run on it once the dispatcher's shared library holds 0.5
 the tag. It was v0.57.0 from the release that closed #511 (`lake_rearing` gained
 reservoir lines and nothing else persisted moved, `data-raw/logs/fresh_pin_511/`), and
 v0.56.0 from link 0.90.0 (#507), when no persisted output moved
-(`data-raw/logs/fresh_pin_507/`).
+(`data-raw/logs/fresh_pin_507/`; expected from fresh's changes, its before-and-after build was never finished).
 
 ### The pre-run gate (link#372)
 
