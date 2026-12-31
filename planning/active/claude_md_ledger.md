@@ -8,7 +8,7 @@ overtook it. `owed`: a step, with the issue that holds it, or `unfiled draft`
 (listed in `findings.md` and the pull request, for the owner's word), `machine note`, `done`,
 `dropped` (reason in `findings.md`), or another repository's to do. `CLAUDE@base` is the old file itself: a later section of it overtook
 the fact. `here`: still in `CLAUDE.md`. Each quotation was checked against
-its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 119 log, 108 stale, 62 here, 31 moved-to.
+its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 228 story, 113 log, 108 stale, 62 here, 38 moved-to.
 
 
 ## L16: Status (2026-11-09) — the open issues are batched into moves: `planning/backlog.md` (#468)
@@ -81,7 +81,7 @@ its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 119
 | L48.4 | log | data-raw/logs/elk_review_700/README.md | “Both use `default`'s limits, one read by flow and the other by width, and 263.1 of the 269.4 km are streams under the minimum flow.” |  |
 | L48.4 | kept-at | inst/extdata/review_tiles_v1.yaml | “Westslope cutthroat spawning has no tuned rule. Both sides use the default limits, one by a stream's flow and the other by its width” |  |
 | L48.5 | kept-at | RUNBOOK.md | “**A rearing gain outside a rule's limits is not yet a fault:** the lake and wetland rules take no slope or flow limit” |  |
-| L48.6 | log | data-raw/logs/elk_review_700/README.md | “The fish observations were published again while `tuned` ran, and the input check refused the next step (`minimal_refused.log`). The rest ran under a” |  |
+| L48.6 | moved-to | RUNBOOK.md | **A chain of runs that must read the same inputs can be refused half way.** |  |
 
 ## L59: Status (2026-12-28) — no upper flow limit on chinook, coho and steelhead rearing in the tuned bundles (#690)
 
@@ -158,7 +158,7 @@ its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 119
 | L100.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L100.4 | kept-at | RUNBOOK.md | “`default_tuned_parent` carries four, on more lines, and there the parent's distance would let in up to 175 km of ST rearing, 106 of CH rearing, 91 of” |  |
 | L100.5 | kept-at | RUNBOOK.md | “inline, the fill's lookups could run once per segment (over 31 min for one group and species), and with statistics that lack the group the other” |  |
-| L100.6 | log | data-raw/logs/tuned_parent_540/check_export.R | “A part is compared without its version_id: an export clears it on every part and on the dependency map, and PUBLISH writes the new one.” |  |
+| L100.6 | moved-to | RUNBOOK.md | Every PUBLISH puts every config's segment parts again |  |
 | L100.7 | stale | data-raw/logs/recompute_cost_689/README.md | “live at the read named run `20261230_131328-1dc82bc1`.” | the live root's default is now the 2026-12-30 run at link 0.127.0 |
 | L100.8 | kept-at | RUNBOOK.md | “An export refuses to carry a config's parts forward across that change (re-export every config in the root).” |  |
 
@@ -485,9 +485,9 @@ its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 119
 | L312.4 | kept-at | RUNBOOK.md | “**Same input, same bytes.** tippecanoe writes the same file twice from the same input” |  |
 | L312.5 | log | data-raw/logs/tiles_335/README.md | “tippecanoe skips a missing input with only a warning.” |  |
 | L312.5 | kept-at | R/lnk_tiles_build.R | “system2() hands its arguments to the shell as they are: quote each” |  |
-| L312.6 | log | data-raw/logs/tiles_335/README.md | “At every zoom the segments missing from the tiles are fewer than those shorter than one tile unit there (about 0.35 m at z14 near 54°N), so the loss” |  |
+| L312.6 | moved-to | RUNBOOK.md | tippecanoe itself still drops a line too short to draw |  |
 | L312.7 | stale | data-raw/logs/recompute_cost_689/README.md | “live at the read named run `20261230_131328-1dc82bc1`.” | the root was exported again since, by links that write access (0.85.0 on), so #577 says the condition is met |
-| L312.8 | log | data-raw/logs/tiles_335/README.md | “(12.6 load, 5.0 write, 12.6 tile), with 7 GB of scratch disk for the GeoJSONSeq.” |  |
+| L312.8 | moved-to | RUNBOOK.md | Both files are made in R's temporary folder first |  |
 
 ## L325: Status (2026-12-01) — `default` lifts BT on two salmon records; the province's crossing result stays the one crossing rule (#535)
 
@@ -839,7 +839,7 @@ its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 119
 | L526.3 | story | planning/archive/2026-11-issue-470-record-rule-lift-evidence/README.md | “#236 is narrowed to multi-rule lifts and left open.” |  |
 | L526.4 | kept-at | RUNBOOK.md | “so its `species_code_remap` of the cutthroat aliases renames only records already coded `CT`” |  |
 | L526.5 | kept-at | RUNBOOK.md | “a DV record in a pooled upper-Skeena group counts as BT for every barrier and segment downstream of it, in the lower Skeena too” |  |
-| L526.6 | log | data-raw/logs/record_rule_470/README.md | “its `CCT` records reach 468 m, so under the record rule CT's top is 468 m and the cut at 104 m goes” |  |
+| L526.6 | moved-to | research/observation_breaks.md | they share CT's top on a line and set its code 2 |  |
 | L526.7 | log | data-raw/logs/record_rule_470/README.md | “LSKE 61 → 0, KLUM 123 → 4, SQAM 160 → 13, HOMA 57 → 5” |  |
 | L526.7 | story | NEWS.md | “"recorded upstream" km fall (LSKE 1,172 km across six species, KLUM 424, HOMA 366)” |  |
 | L526.8 | log | data-raw/logs/record_rule_470/README.md | “The change is parity with bcfishpass's SQL; it moves no lift there.” |  |
@@ -1164,8 +1164,8 @@ its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 119
 | L734.2 | owed | done | Run the pre-run gate again after 0.74.0. | later gates passed (2026-11-02, 2026-11-03); the next is #502's own |
 | L734.2 | owed | done | Make `default`'s presence table the copy plus an overlay (#431). | issue closed; 0.86.0 |
 | L734.2 | owed | unfiled draft | Tell bcfishpass that the Keogh `cabd_id` it lists matches no dam in CABD. | drafted in `planning/archive/2026-10-issue-429-csv-sync-copies-overlays/findings.md`, "NOT posted; for the operator's word" |
-| L734.4 | log | data-raw/logs/csv_sync_429/dams.sql | “do the two passability rows bcfishpass added on 2026-09-29 match a dam either build reads?” |  |
-| L734.4 | story | planning/archive/2026-10-issue-429-csv-sync-copies-overlays/README.md | “Keogh Dam (`242fa0e4`) is still `BARRIER` in NIMP in bcfishpass's own build. The CABD API has no `298b0f7e`, and lists `1c16395b` as a decommissioned” |  |
+| L734.4 | moved-to | RUNBOOK.md | **A dam correction whose `cabd_id` is not in `cabd.dams` does nothing, and nothing says so.** |  |
+| L734.4 | moved-to | RUNBOOK.md | **A dam correction whose `cabd_id` is not in `cabd.dams` does nothing, and nothing says so.** |  |
 | L734.5 | kept-at | RUNBOOK.md | “A `column` the copy lacks is added, empty elsewhere, before the first column that sorts after it” |  |
 | L734.6 | kept-at | RUNBOOK.md | “it writes the changes into a temporary copy of the bundle, loaded by path, and compares the four output token specs” |  |
 | L734.6 | kept-at | R/lnk_csv_sync.R | “loaded by path (never by name, which would read the installed package)” |  |

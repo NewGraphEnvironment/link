@@ -207,3 +207,8 @@ because both files are on the pre-run gate's list and an edit there voids its re
   record is an archive or a dated log (211), not a sample of them.
 - **The suite:** 118 files, 2,005 tests, 11,156 expectations passed, 0 failed, 0 errors, 5 skipped, each file in its own
   process from the source tree with no `PG*` variable set.
+- **Every fact with no living home, read in full** (211, 89 of them only the line "Facts not worth re-deriving"): 6 were still needed.
+  They are in `RUNBOOK.md` §6d, §7 and §8d and in `research/observation_breaks.md`, which said the opposite of the code about cutthroat
+  aliases. Found with it: only 2 of the 14 rows in the dam corrections file match a dam in the loaded CABD table.
+  `inst/extdata/tiles_habitat_v2.yaml`'s comment ("every segment is in every tile at maxzoom") is not quite true and stays, because the
+  contract's fingerprint covers the comment. The limit is in `RUNBOOK.md`.

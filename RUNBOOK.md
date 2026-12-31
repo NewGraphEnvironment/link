@@ -1865,7 +1865,10 @@ and read the one you want with `get-object --version-id`.
 publish supersedes it, the manifest's own old versions included (read live on
 2026-11-29 UTC; the rule lives in the infrastructure repository). Expiry runs
 asynchronously, so a superseded version is readable for at least 30 days after
-the republish that replaced it, and not reliably after. Past that the
+the republish that replaced it, and not reliably after. Every PUBLISH puts every
+config's segment parts again, changed or not, so it supersedes the versions of
+configs it did not rebuild too. An export drops `version_id` from the entries it
+carries forward, so compare two manifests by `md5`. Past the 30 days the
 versioned read fails and the reader falls back to the current object: the md5
 check refuses it unless that part's content is unchanged, and a part deleted
 as stale at the republish fails outright. A consumer that pins a build for
@@ -1931,7 +1934,13 @@ the tiles test fails until an edit moves to a new version.
   forced 2D, one part (`.lnk_segment_lines_sql()`, shared with #332); never a
   join on measure equality. A segment whose feature this database lacks, a
   cut that is not one line, or segment columns that differ between species
-  refuse the build rather than leave segments out. Features go to tippecanoe
+  refuse the build rather than leave segments out. tippecanoe itself still drops
+  a line too short to draw, and nothing reads the file back: the first province
+  build lacked 957 of 5,457,601 segments at zoom 12 and 60 at zoom 14 (version 1
+  tiles; version 2 was not counted). So look a segment up in the parquet, not the
+  tiles. Both files are made in R's temporary folder first, about 7 GB for a
+  province config on version 1: point `TMPDIR` at a disk with more than that.
+  Features go to tippecanoe
   as newline-delimited GeoJSON built in SQL; tippecanoe (2.17 or later)
   must be on the PATH of the host that builds (owner, 2026-12-01: every
   building host, the cloud image included).
@@ -2388,6 +2397,11 @@ NATR,ko,t,"kept present in the #516 review (2026-12-12; the knowledge repository
 - **A copy that reads badly is fixed in the reader, not the file.** The local read
   muffles only R's "incomplete final line" warning, which a short copy with no
   final newline raises (`cabd_blkey_xref.csv`; #347 had added a newline to it).
+- **A dam correction whose `cabd_id` is not in `cabd.dams` does nothing, and nothing says
+  so.** On the load of 2026-12-29 only 2 of the 14 rows of
+  `cabd_passability_status_updates.csv` match a dam. The Keogh River row (passable) is one
+  that does not: CABD files Keogh Dam under another id, and it is still a barrier in NIMP.
+  Look the id up in `cabd.dams` before taking a row as applied.
 - **Inheritance:** an overlay path resolves against the bundle that declares it,
   like `path:`. A child that re-declares the `files:` entry replaces it whole, so it
   drops the parent's overlay unless it repeats it.
@@ -3503,6 +3517,12 @@ set: they gain loader rows at the next FWA reload through
 they have them. An ETag is a byte identity, so a re-upload of identical content
 reads as changed: the gate fails toward an unneeded reload, never toward a stale
 one.
+
+**A chain of runs that must read the same inputs can be refused half way.** The check runs at
+every launch, so when a source is published again between two steps (two bundles to compare, a
+parent and its child) the later step is refused. Do not reload then, though the refusal suggests
+it: launch the remaining steps with `--preflight-note="<why>"`, and after the chain check that
+every run's `log_input` names one version of each input.
 
 ### Three things that look like checks and are not
 
