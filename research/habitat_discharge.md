@@ -56,7 +56,7 @@ Coverage: 9–28 % of tested locations sit on a line with no discharge (BT 11 %,
 - **The new cut-off is 0.043 m³/s, about half the old one,** for both spawning and rearing.
 - **It moved because the new dataset covers more of the province, not because the two disagree.** Where both have a flow value they match almost exactly. The new one adds nine Skeena groups the old one never covered, where bull trout use smaller water, and that pulls the number down.
 - **At the new cut-off, flow is the better test for bull trout.** Streams the width test keeps but the flow test drops hold very few bull trout (about a fifth of the normal rate); streams only the flow test keeps hold more than the normal rate for rearing, and about 70 % of it for spawning. Switching a group from width to flow would keep about 20 % less rearing habitat, but the habitat dropped is habitat fish rarely use.
-- **Nothing changes yet.** Every group still uses the width test.
+- **Nothing changed in `default`,** whose groups all use the width test. `default_tuned` has put every group on flow since #480, at the knowledge repository's fitted values rather than this cut-off.
 
 **How we did it.** We took every bull trout observation location in the groups already modelled, read the flow at each, and set the cut-off where about the smallest 10 % of them fall. We checked it against seven groups held back from the setup, asking whether fish use the extra streams a looser cut-off would add. They did not, so the cut-off held.
 

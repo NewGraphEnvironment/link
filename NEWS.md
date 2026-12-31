@@ -1,3 +1,7 @@
+# link (development version)
+
+- `RUNBOOK.md` says to start a stopped local database with `docker start fresh-db`, and keeps `docker compose up` for the first start, since it can recreate a container on another image or with other settings. It also says that the walk over fish records asks for each segment's distinct species, at model time only.
+
 # link 0.127.0
 
 - **New config `default_xing`: `default` with an outlet drop of 0.5 m or more deciding which assessed crossings are barriers.** Its rules file is `default_tuned_xing`'s, so the rule can be shown on either model. It gives the same segments, access and habitat as `default`. On the Bulkley and Morice, 870 of the 1,145 assessed crossings `default` counts as barriers stop counting under it. No other config's `config_hash` or output token moves.

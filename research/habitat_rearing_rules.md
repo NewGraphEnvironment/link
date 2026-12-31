@@ -50,6 +50,8 @@ From `default`. `default_tuned` has its own `dimensions.csv` since #480, `defaul
 
 **Decision (operator, 2026-10-21):** `default` takes the stream door for BT, CH, CO, ST, WCT, CT, DV and RB; CH's pair applies to its 1050 / 1150 rule only (`rear_near_river = wetland_flow`), the rule the issue stated, and on these groups neutral.
 
+**Lines of edge type 1200 and 1400 inside a wetland reach no rear rule in `default`, by the owner's decision** (#316, 2026-11-23). Of the 15,484 km of them measured in October 2026, 97 % have no channel width: through the stream door at most 156 km would become BT rearing, and admitting them as lakes are admitted would rear about 15,000 km on no evidence of width or slope.
+
 **Open.** CO's door scores no bands here (CO's known rearing reaches sit in these groups); it costs 67.9 km (−1.7 %) and no capture. Whether a lake's flow line counts as "a river" under each measure is a fresh biology question (fresh#262). The W polygon rule still admits 1000 / 1100 mainlines in wetlands of at least 1 ha with no size test (CH 2.5 to 142.0 km per group; `rear_wetland_area_only`'s call). CH's 0.75 m³/s flow floor and CO's pair are #346's.
 
 ## Order-1 streams off large rivers on a measured width

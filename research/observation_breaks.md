@@ -92,7 +92,7 @@ AFTER and 3.92 min BEFORE, so the first BEFORE's 6.67 min did not reproduce; wha
 is not known. Elsewhere the model minutes change by −4 to +6 %, and the recomputes, which take
 8 to 31 s, by at most 5 s. With segments down 0.7 to 3.6 %, the reduced breaks buy accuracy,
 not speed. The BULK BEFORE build's first attempt stalled for 45 min in fresh's near-river walk and
-was cancelled; its retry took 5.1 min (the shape CLAUDE.md records for OKAN), and the retry's
+was cancelled; its retry took 5.1 min (the shape [`study_area_run.md`](study_area_run.md) records for OKAN), and the retry's
 minutes are used.
 
 ## How much sampling bias is left (question 3)

@@ -12,7 +12,7 @@ bash data-raw/study_area_run.sh --config=<bundle> --schema=<persist schema> \
   --focal=<dispatcher csv> [--focal=<worker csv> ...] --focal=<cloud host 1 csv> --focal=<cloud host 2 csv>
 ```
 
-The driver needs bash 5.1 or later (it waits on legs with `wait -n -p`), an explicit `--config=` and, for any bundle but `bcfishpass`, an explicit `--schema=`. The number of `--focal=` lists is one dispatcher, then each worker in `--workers` order, then each cloud host in `--cy-workspaces` order; the largest goes first. `--preflight-only` runs the gates and exits with no spend. Launch a long run detached (`nohup … & disown`): one started inside a tool-managed background process was killed at 33 minutes. Leave the repository alone while it runs: an edit mid-run stamps part of it `link_dirty`.
+The driver needs bash 5.1 or later (it waits on legs with `wait -n -p`), an explicit `--config=` and, for any bundle but `bcfishpass`, an explicit `--schema=`. The number of `--focal=` lists is one dispatcher, then each worker in `--workers` order, then each cloud host in `--cy-workspaces` order; the largest goes first. `--preflight-only` runs the gates and exits with no spend. Launch a long run detached (`nohup … & disown`): one started inside a tool-managed background process was killed at 33 minutes. Leave the repository alone while it runs: an edit mid-run stamps part of it `link_dirty`. A `git worktree` at the run's commit, launched from there, keeps other work out of its way.
 
 ## What a run does
 

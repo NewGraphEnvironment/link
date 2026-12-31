@@ -4,7 +4,7 @@ Durable mental model of link's barrier → access → mapping_code machinery.
 Written because the data flow spans ~8 R files and gets re-derived from scratch
 every session (especially after context compaction). Read this first.
 
-For *what's shipped* and *conventions*, see `CLAUDE.md`. This doc is the
+For *what's shipped*, see `NEWS.md`; for *conventions*, `CLAUDE.md`. This doc is the
 *mechanics*: what feeds what, where each rule lives, and the gotchas that have
 bitten us. When the mechanics change, update this file in the same commit.
 
@@ -20,7 +20,10 @@ kdot `install_geo.sh`.
 ```bash
 # 1. Docker daemon + local fwapg
 open -a Docker                                    # if daemon down; wait ~30s
-cd ~/Projects/repo/fresh/docker && docker compose up -d db
+docker start fresh-db                             # the container exists and has stopped
+# First start only, from fresh's docker/ directory. On a container that exists, `up` can
+# recreate it on another image or with other settings:
+#   docker compose up -d db
 
 # 2. Install link
 cd ~/Projects/repo/link && Rscript -e 'pak::local_install(upgrade = FALSE, ask = FALSE)'
@@ -35,7 +38,7 @@ PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwap
 
 # 4. bcfp comparison tunnel (parity diffs ONLY — the build itself is tunnel-free)
 #    Forward the reference DB to :63333 however your environment reaches it.
-#    Host aliases and credentials are infrastructure — see rtj, not here.
+#    Host aliases and credentials are infrastructure, and are not kept here.
 psql "host=localhost port=63333 dbname=bcfishpass user=newgraph" \
   -c "SELECT model_run_id, model_version FROM bcfishpass.log ORDER BY 1 DESC LIMIT 1;"
 ```
@@ -846,7 +849,9 @@ where the owner would never hold it (no modelled species there, or it does not s
 in the lowest-coded modelled scanner (`.lnk_sql_gradient_held()`). `lnk_persist_write()`
 writes an override or evidence row only beside a natural barrier the group holds within 1 m
 (`.lnk_sql_override_held()`), never by the owner of the override's rounded position, which can
-fall on the neighbour's side of a boundary. Falls and user-definite rows were already filed by
+fall on the neighbour's side of a boundary. A reader does the same: join `barrier_overrides` to
+`barriers` by line and a 1 m window, since few overrides sit exactly on their barrier (1,681 of
+44,069 on 2026-11-12). Falls and user-definite rows were already filed by
 their files' groups, which own every one in `default`.
 
 The count is of distinct records (`count(DISTINCT o.observation_key)`, link#367):
@@ -975,6 +980,15 @@ of a: the record goes first. The rules that would fail a record are the operator
   calls per group (`data-raw/logs/prefilter_409/`; what costs it is not measured). Every
   downstream walk link makes passes `aoi` (`test-lnk_pipeline_access.R`); one
   without it gets the old province-wide walk with the same answers.
+- **A query that hangs on one group whose rows were just written is usually stale
+  planner statistics, not the SQL.** The planner expects one row for the group and
+  loops (#319, #328, #364). `ANALYZE` the schema's `streams`, `streams_access` and the
+  species' `streams_habitat_<sp>` by name, then run it again: counts that ran past 10
+  minutes took under a second.
+- **A scratch copy of `barriers` needs the persisted table's indexes** (GiST on
+  `wscode_ltree` and `localcode_ltree`, btree on line and measure) before
+  `lnk_access()` reads it. `CREATE TABLE AS` brings none, and the downstream walk then
+  scans the copy: one statement for BULK ran 16 minutes.
 - **`id_segment IN (…)` is cartesian against the persist schema** (link#203).
   `id_segment` is unique per WSG, not globally; a query like
   `SELECT * FROM <persist_access> WHERE id_segment IN (SELECT id_segment FROM
@@ -1118,6 +1132,9 @@ EXCEPT SELECT watershed_group_code FROM <persist>.log;
     persist schema). This table is what is loaded here, read by runs into
     every schema, and `state_clean.sh` drops `fresh` but not `provenance`, so
     loader rows that cannot be re-created (link#270's FWA rows) survive it.
+  - **Join it to `log_input`'s artifact columns on the table and the object's URL.**
+    `fwa_stream_networks_sp` is loaded from one object per group, so a join on the table
+    name alone reads every group's stream network as changed.
 - `log`, `log_input` and `log_recompute` carry `watershed_group_code` so
   `schema_consolidate.R` auto-discovers them. They are history, not per-group
   state: consolidate replaces their rows on the dispatcher by primary key (one
@@ -2912,7 +2929,8 @@ them in `wsgs_unheld` (note tag `link#386`), with every modelled group the datab
 FWA streams for, whose lines the rule cannot read; under the driver it warns at model time and
 the recompute's post-condition refuses. A deliberate partial build (a scratch set of groups)
 passes the post-condition with a written reason, `LNK_GUARD_DOWNSTREAM_NOTE="..."`, recorded as
-at model time.
+at model time. The check returns `pass` before it reads that reason, so a run made under one
+still shows which groups pass without it (`downstream check pass` against `override`).
 
 **`study_area_run.sh` asks this of the whole run before any spend (link#531).** A run that
 leaves such a group out, into a schema that does not hold it, would fail every affected
@@ -3116,6 +3134,10 @@ hand: a cloud host installs fresh at prep from the `Remotes:` pin, and a persist
 gets it when the run is launched with `--auto-install` (`worker_prep.sh`'s `install-fresh`
 stage), which re-checks its `RemoteSha` against the dispatcher's.
 
+**Release fresh before the PR that pins it.** A PR whose `Remotes:` names a tag that does not
+exist yet fails its pkgdown check on the install, without naming the tag: re-run the check once
+the tag is there.
+
 **link calls fresh's exports alone (link#654).** fresh 0.62.0 exports the three functions
 link used to take with `getFromNamespace()`: `frs_habitat_models()` (the size model each
 group is on), `frs_near_river_specs()` (the near_river pairs a bundle's rules read) and
@@ -3203,7 +3225,10 @@ bash data-raw/pretest_run.sh --config=default --schema=fresh_default
   group is picked), `none` (off the modelling path), `unexercised` (on the
   run's path but not the gate's: the recompute, the consolidate, the habitat
   gate). **A changed file the map does not name refuses the gate (exit 2):**
-  add a row naming what drives its cost. `test-pretest.R` checks that every
+  add a row naming what drives its cost. A new `data-raw/` script a run executes also
+  goes into `PRETEST_LINK_PATHS` (`data-raw/pretest.R`): only those paths are compared, so
+  a map row alone is never read. A renamed file is listed under its new path alone, so
+  check by hand what the old name mapped to. `test-pretest.R` checks that every
   file in `R/`, `inst/extdata/` and the entry points has a row, and that no
   `none` row names a file the static call graph from `wsg_run_one.R` reaches
   (`pretest_reach()`, which also follows `getFromNamespace()` strings); the
@@ -3455,7 +3480,7 @@ one.
 
 | looks like | actually |
 |---|---|
-| a provisioning tool's `plan` proves its credential | against a zero-resource workspace it plans without contacting the provider at all. The orchestrator and the provisioner also use *separate* credentials, which expire independently. Probe each against the provider's account endpoint. Details are infrastructure — see rtj |
+| a provisioning tool's `plan` proves its credential | against a zero-resource workspace it plans without contacting the provider at all. The orchestrator and the provisioner also use *separate* credentials, which expire independently. Probe each against the provider's account endpoint. Details are infrastructure, and are not kept here |
 | comparing `link_sha` across hosts | it is a real SHA on the `load_all` dispatcher and `NA` on every pak-installed cypher, so it can only ever fail. Key on **`repo_sha`**, read on each host from the checkout it installed from. `fresh_sha` was excluded alongside it on the grounds that it was `NA` everywhere and could only ever pass — that half was measured false on 2026-09-01 and the field is a real key since link#264 |
 | `max(last_analyze)` for vintage | NULL on all ten primitives, measured. Empty in bash reads as "nothing to see". Use `GREATEST(last_analyze, last_autoanalyze)`, and since link#265 only as context beside the load stamp |
 
@@ -3602,10 +3627,9 @@ consolidate, so consolidate wrote nothing to the dispatcher.
 Two things it does not do. It takes no lock, so do not run it while another
 driver on the same schema can resume: a driver paused with `kill -STOP`, as in
 #347's recovery, would run a second barrier-view build and pool on the schema.
-And `study_area_verify.sql` stays red for a group whose failed attempt left an
-open log row **on the dispatcher**. That row is never closed, so verify reports
-the group as started and never finished, even after the re-run succeeds. In
-#246 the open rows were on the cloud hosts, so it did not show.
+And it does not close the log row a failed attempt left open on the dispatcher.
+`study_area_verify.sql` prints a NOTE for one that a later finished row of the same
+group and `run_uid` supersedes, and fails only on one nothing supersedes (#361).
 Tests: `tests/testthat/test-study_area_finish.R`, on a scratch schema.
 
 ### A runaway statement fails its group (link#371)
@@ -3684,6 +3708,10 @@ model. `habitat_variants_build.R` keeps its focal schemas itself.
 `test<n>*`, `score<n>_*`, `fresh_<n>_*` by default; never a persist schema a shipped config
 names), largest first, with size and, from the stamp or a scratch persist schema's own `log`,
 the version, time and run that made it. It drops nothing: the operator reads it and decides.
+
+**Build one group once at a time on one database.** Two builds of a group share
+`working_<wsg>` whatever their configs or code, so the second drops the first's tables. Before
+reading or dropping a working schema, read whose it is from its comment.
 
 ### A stalled statement leaves samples (link#487)
 
@@ -4252,6 +4280,8 @@ one `--focal=` list per worker after the dispatcher's and before the cyphers'
   (`=== host` from prep, which its stamp row carries), including right after
   `<user>@` (ssh's failure line). A held worker's leg can write ssh's closing
   lines after the trap redacted its log: redact it again before committing.
+  Only the driver's own `<TS>_*` logs are covered: a launcher's saved stdout
+  (`run.log`) still holds addresses, so redact it by hand before committing it.
 - **Held, it is kept and reported** like a cypher, with no droplet, address or
   burn command, also on a run with no cyphers (`WORKERS_UP`). `--keep-cyphers`
   keeps cloud hosts only.
