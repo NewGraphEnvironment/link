@@ -65,18 +65,18 @@ kept 15 % on 2026-12-28, before the Northwest Territories curve and link's own t
 
 ## Phase 1: `default`'s bull trout row (batch 72, #697; one commit)
 
-- [ ] Before building: the backlog's members re-check for batch 72, as /planning-init step 4 gives it
+- [x] Before building: the backlog's members re-check for batch 72, as /planning-init step 4 gives it
 - [x] Read the owner's answer in the issue body's last `### Answered at the plan gate`; record it under "Decided at the gate"
-- [ ] Re-read the register at `9abbe38e` (`inst/method/baselines.csv`): BT rearing reads 0.15 (a proposal the owner departed from), 1.5 and 0.021
-- [ ] Before the edit, record in `data-raw/logs/bull_trout_default_697/config_before.csv` every shipped bundle's `config_hash`, four tokens and `lnk_config_verify()` result (the shape of `data-raw/logs/grayling_default_580/config_check.R`, but over every directory under `inst/extdata/configs`: that script names 8 bundles; expect 13 rows)
-- [ ] `inst/extdata/configs/default/parameters_habitat_thresholds.csv`: BT `rear_gradient_max` 0.1049 → 0.1349 and nothing else (`git diff --word-diff` shows one cell)
-- [ ] `inst/extdata/configs/default/config.yaml`: that file's `checksum:`, its `source:` text (BT's rearing gradient, the owner's judgement with link's held-out check, #697) and `synced:`; `shape_checksum` stays
-- [ ] `config_after.csv` the same way: tokens equal in all 13 bundles, `config_hash` moved in exactly the ten named above, verify clean in all 13
-- [ ] Both fills to temporary files, each `cmp` equal to its committed file: `Rscript data-raw/thresholds_knowledge_fill.R --out=<tmp1>` (`default_tuned`) and `Rscript data-raw/thresholds_knowledge_fill.R --underpowered=WCT_rear --out=<tmp2>` (`default_tuned_review`; without the flag its cutthroat cells differ)
-- [ ] Rules unchanged: `lnk_rules_build()` to a temporary file for `default` and the top-level sample; bodies equal below the `# Generated:` line (BT's `rear_wetland_flow` is `stream`, so no gradient is baked in)
-- [ ] Tests in `tests/testthat/test-lnk_config.R`: the "differs from default only in" table gains `BT,rear_gradient_max,0.1349,0.1049`, and its title still tells the truth; a check of its own holds `default`'s BT rearing gradient at the owner's 0.1349 and its other two rearing cells to the register at `9abbe38e`, and says where the gradient departs from it. Both seen to fail with 0.1049 put back
-- [ ] `inst/extdata/configs/default/README.md`: a bullet beside grayling's and chinook's, and the thresholds row of its file table; `inst/extdata/configs/default_tuned/README.md` and its `config.yaml` description read again (they state 0.1049 as `default_tuned`'s own, which stays true)
-- [ ] The whole suite green, its files run six at a time, one R process each (about 9 min against 16 to 22 in one process); every failure and skip listed
+- [x] Re-read the register at `9abbe38e` (`inst/method/baselines.csv`): BT rearing reads 0.15 (a proposal the owner departed from), 1.5 and 0.021
+- [x] Before the edit, record in `data-raw/logs/bull_trout_default_697/config_before.csv` every shipped bundle's `config_hash`, four tokens and `lnk_config_verify()` result (the shape of `data-raw/logs/grayling_default_580/config_check.R`, but over every directory under `inst/extdata/configs`: that script names 8 bundles; expect 13 rows)
+- [x] `inst/extdata/configs/default/parameters_habitat_thresholds.csv`: BT `rear_gradient_max` 0.1049 → 0.1349 and nothing else (`git diff --word-diff` shows one cell)
+- [x] `inst/extdata/configs/default/config.yaml`: that file's `checksum:`, its `source:` text (BT's rearing gradient, the owner's judgement with link's held-out check, #697) and `synced:`; `shape_checksum` stays
+- [x] `config_after.csv` the same way: tokens equal in all 13 bundles, `config_hash` moved in exactly the ten named above, verify clean in all 13
+- [x] Both fills to temporary files, each `cmp` equal to its committed file: `Rscript data-raw/thresholds_knowledge_fill.R --out=<tmp1>` (`default_tuned`) and `Rscript data-raw/thresholds_knowledge_fill.R --underpowered=WCT_rear --out=<tmp2>` (`default_tuned_review`; without the flag its cutthroat cells differ)
+- [x] Rules unchanged: `lnk_rules_build()` to a temporary file for `default` and the top-level sample; bodies equal below the `# Generated:` line (BT's `rear_wetland_flow` is `stream`, so no gradient is baked in)
+- [x] Tests in `tests/testthat/test-lnk_config.R`: the "differs from default only in" table gains `BT,rear_gradient_max,0.1349,0.1049`, and its title still tells the truth; a check of its own holds `default`'s BT rearing gradient at the owner's 0.1349 and its other two rearing cells to the register at `9abbe38e`, and says where the gradient departs from it. Both seen to fail with 0.1049 put back
+- [x] `inst/extdata/configs/default/README.md`: a bullet beside grayling's and chinook's, and the thresholds row of its file table; `inst/extdata/configs/default_tuned/README.md` and its `config.yaml` description read again (they state 0.1049 as `default_tuned`'s own, which stays true)
+- [x] The whole suite green, its files run six at a time, one R process each (about 9 min against 16 to 22 in one process); every failure and skip listed (`findings.md`)
 
 ## Phase 2: `default` at 0.1349 on #480's segmentation (first, since only this can raise a new question)
 
