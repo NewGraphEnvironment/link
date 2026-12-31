@@ -68,11 +68,11 @@ The Plan review changed: the schema-name check joins the #715 commit, the mid-ru
 
 ## Validation
 
-- [ ] The full suite passes, and the `source-tests` job reads green on the pull request
-- [ ] `lintr` adds no lint on the changed files
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] The full suite passes here (0 failed; findings, "Validation"). The `source-tests` job on the pull request is read after the push
+- [x] `lintr` adds no lint on the changed files
+- [x] `/code-check` clean (once over the branch: three rounds, `review-verdict.md`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
-- [ ] Before the pull request: the move 17 check of Phase 1 read again (if the answer has changed, revert the `R/lnk_log.R` line with its expectation and NEWS wording, and hold it back as above). The body says that the change to `R/lnk_log.R` voids the pre-run gate's record, so it merges before move 17's gate or after its runs (or that the line was held back), and says `Bump: patch`
+- [x] Before the pull request: the move 17 check of Phase 1 read again (if the answer has changed, revert the `R/lnk_log.R` line with its expectation and NEWS wording, and hold it back as above). The body says that the change to `R/lnk_log.R` voids the pre-run gate's record, so it merges before move 17's gate or after its runs (or that the line was held back), and says `Bump: patch`
 
 How each change is proved is in its phase. The pull request closes #720, #707, #715, #718, #719 and #722, less the two named in Phase 1 where the line is held back.

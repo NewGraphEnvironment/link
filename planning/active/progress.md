@@ -104,3 +104,4 @@ mandate; the merge stays with me.
 - Full suite at `013e3a5d`: 0 failed, 5 skipped (findings, "Validation"); no lint the base did not have
 - `/code-check branch`: round 1 one finding, fixed (`9bfd9ffb`); round 2 running
 - Next: finish the review and its verdict, tick Validation, read move 17 again, `/planning-archive`, `/gh-pr-push`
+- `/code-check branch`: three rounds, clean at the third (`review-verdict.md`). Move 17 read again before the pull request: still parked, so the `R/lnk_log.R` line stays and the body says it voids the gate's record
