@@ -49,9 +49,9 @@ Mechanism, decided in the plan (2026-12-30):
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (118 files; `test-study_area_legs.R`'s timing bound failed once under load and passes alone)
+- [x] `/code-check branch`: five rounds, ended by enumeration (`review-verdict.md`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
