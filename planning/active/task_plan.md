@@ -30,13 +30,13 @@ The Plan review changed: the proof now reaches the verify script's own fetch, an
 
 The Plan review changed: the schema-name check joins the #715 commit, the mid-run tests wait for a phase row and not a report row, the deferred test gains an order assertion, a fourth sleep-ordered test joins, and each broken copy is paired with its test.
 
-- [ ] Before building: the backlog's members re-check for batch 76, as /planning-init step 4 gives it
-- [ ] Reproduce #707 on the unchanged file, without relying on load: a temporary delay (about 6 s) in the stubbed consolidate, which should fail the burn and kept-report lines
-- [ ] `tests/testthat/test-study_area_legs.R`, the waiting itself:
+- [x] Before building: the backlog's members re-check for batch 76, as /planning-init step 4 gives it
+- [x] Reproduce #707 on the unchanged file, without relying on load: a temporary delay (about 6 s) in the stubbed consolidate, which should fail the burn and kept-report lines
+- [x] `tests/testthat/test-study_area_legs.R`, the waiting itself:
   - `run.sh` redirects its own stdout and stderr to a file in `stub/` as its first line, and `run_legs()` reads `out` from that file, so a leg can see what the driver has printed
   - a wait function written into `run.sh` above the `leg()` lines (`body` is too late), bounded on `$SECONDS` (about 40 s, under `run_legs()`'s 60 s), which always returns 0, so the leg still writes its `leg_end` line and the assertion fails rather than hangs
   - the consolidate stub (`#!/bin/bash`, 3.2 on macOS) gains a knob to wait for events, since `.sleep` cannot say "until both legs ended"
-- [ ] By test:
+- [x] By test:
   - a host that ends early: the dispatcher and the long leg wait for that host's line in `burn_times`
   - a consolidate with no outcome keeps its host: the other leg ends after `end ip-a` in `cons_calls`
   - legs ending during another host's copy: the two later legs end after that copy has started, and the copy ends after both have ended
@@ -44,8 +44,8 @@ The Plan review changed: the schema-name check joins the #715 commit, the mid-ru
   - a burn mid-run lists no host still modelling: the long leg waits for the refused host's `burn` row in `T0_phases.tsv` (`$2 == "burn" && $3 == "a"`), then copies. Not for the kept report's row: the report is appended one host at a time, so a copy taken at the first row can miss the second
   - a deferred host is not reported kept: `b`'s leg ends after the driver has deferred `a` or started copying it; the dispatcher waits for `b`'s `burn` row, then copies; and the test adds that `a`'s copy starts after the dispatcher's `leg_end`
   - a driver killed during a copy: `cons_ip-a.mode` is `die`; the kill is sent once the copy has started, and the copy and the other leg end only after it is sent
-- [ ] Prove #707: the file passes while the machine is loaded (load bounded by a timeout, stopped by its process ids) and with the temporary delay in place
-- [ ] Prove each rewritten test still fails on a broken copy of `data-raw/study_area_legs.sh` (`LNK_TEST_LEGS_LIB`), with zero skips (a wrong path skips every test) and the failing expectation recorded:
+- [x] Prove #707: the file passes while the machine is loaded (load bounded by a timeout, stopped by its process ids) and with the temporary delay in place
+- [x] Prove each rewritten test still fails on a broken copy of `data-raw/study_area_legs.sh` (`LNK_TEST_LEGS_LIB`), with zero skips (a wrong path skips every test) and the failing expectation recorded:
 
   | test | broken copy |
   |---|---|

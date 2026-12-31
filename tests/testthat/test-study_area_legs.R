@@ -1,9 +1,14 @@
 # data-raw/study_area_legs.sh: each cloud host is consolidated and burned when
 # its own leg ends, while the other legs keep modelling (link#369). The lib is
-# bash, so each test runs it in a bash process with real background "legs"
-# (sleeps of different lengths), the stub hosts of helper-study_area_hosts.R,
-# a stub consolidate that records when it ran, and a mock cypher_down.sh that
-# records when it burned.
+# bash, so each test runs it in a bash process with real background "legs", the
+# stub hosts of helper-study_area_hosts.R, a stub consolidate that records when
+# it ran, and a mock cypher_down.sh that records when it burned.
+#
+# A test whose result rests on the order of events takes that order from the
+# stubs, not from how long a leg sleeps (link#707): a leg, or the consolidate
+# stub, waits for what the driver or the other legs have left. Every wait gives
+# up after 40 s and goes on, so a broken lib fails an assertion inside
+# run_legs()'s 60 s instead of hanging.
 #
 # data-raw/ is .Rbuildignore'd, so under R CMD check the libs are absent and
 # these skip; devtools::test() from the source tree runs them.
@@ -30,11 +35,12 @@ skip_if_no_legs_lib <- function() {
 now_cmd <- "perl -MTime::HiRes=time -e 'printf \"%.3f\\n\", time'"
 
 # The stub world, plus: a consolidate stub (CONSOLIDATE_RSCRIPT) that reads the
-# host and outcome path from the R program, behaves as stub/cons_<host>.mode
-# says (ok, refuse:<stage>, die, ok_exit1), and on ok and ok_exit1 empties the
-# host's streams answer (consolidate deletes what it copied at the source;
-# ok_exit1 is R dying after that cleanup); and a
-# cypher_down.sh that also records the time of each burn.
+# host and outcome path from the R program, waits for the lines named in
+# stub/cons_<host>.wait to appear in stub/events, behaves as
+# stub/cons_<host>.mode says (ok, refuse:<stage>, die, ok_exit1), and on ok and
+# ok_exit1 empties the host's streams answer (consolidate deletes what it copied
+# at the source; ok_exit1 is R dying after that cleanup); and a cypher_down.sh
+# that also records the time of each burn.
 legs_world <- function(env = parent.frame()) {
   d <- hosts_world(env)
   st <- file.path(d, "stub")
@@ -47,7 +53,13 @@ legs_world <- function(env = parent.frame()) {
     sprintf('st=%s', shQuote(st)),
     sprintf('echo "$(%s) start $host" >> "$st/cons_calls"', now_cmd),
     'printf "%s\\n" "$prog" > "$st/cons_prog_$host"',
-    '[ -f "$st/cons_$host.sleep" ] && sleep "$(cat "$st/cons_$host.sleep")"',
+    'if [ -f "$st/cons_$host.wait" ]; then',
+    '  end=$((SECONDS + 40))',
+    '  while IFS= read -r want; do',
+    '    until grep -qs -- "$want" "$st/events" || [ "$SECONDS" -ge "$end" ]; do sleep 0.1; done',
+    '  done < "$st/cons_$host.wait"',
+    '  sleep 0.5  # a leg writes its line just before it exits',
+    'fi',
     'mode=ok; [ -f "$st/cons_$host.mode" ] && mode=$(cat "$st/cons_$host.mode")',
     "hdr='host\\tok\\tstage\\tgroups\\n'",
     "rc=0",
@@ -78,9 +90,24 @@ legs_host <- function(world, h, wsgs) {
   put(world, sprintf("ssh_ip-%s_mc.out", h), db_answer(wsgs))
 }
 
+# A wait for a leg's tail (or for `body`): until a line of one of `files` in
+# stub/ holds one of `patterns`.
+wait_saw <- function(world, files, patterns) {
+  paste("wait_for grep -qs", paste("-e", shQuote(patterns), collapse = " "),
+        paste(shQuote(file.path(world, "stub", files)), collapse = " "))
+}
+
+# A wait until the driver has written `host`'s row for `phase`.
+wait_phase <- function(world, phase, host) {
+  sprintf("wait_for awk -F'\\t' '$2 == \"%s\" && $3 == \"%s\" {f=1} END {exit !f}' %s",
+          phase, host, shQuote(file.path(world, "logs", "T0_phases.tsv")))
+}
+
 # Run `body` with all four libs sourced and the driver's globals set. `legs`
 # names each cypher's leg length in seconds; `disp` the dispatcher's. Each leg
-# appends "<time> leg_end <who>" to stub/events as it ends.
+# sleeps that long, runs its `leg_tail`, then appends "<time> leg_end <who>" to
+# stub/events. The driver's output goes to stub/driver.out as it is printed, so
+# a leg can wait for what the driver has said.
 run_legs <- function(world, body, legs = c(a = 1), disp = 2, buckets = NULL,
                      disp_bucket = "ZZZZ", leg_tail = list()) {
   cy <- names(legs)
@@ -92,8 +119,21 @@ run_legs <- function(world, body, legs = c(a = 1), disp = 2, buckets = NULL,
             secs, tail, now_cmd, who, shQuote(st))
   }
   script <- file.path(world, "run.sh")
+  said <- file.path(st, "driver.out")
   writeLines(c(
+    sprintf("exec > %s 2>&1", shQuote(said)),
     "set -euo pipefail",
+    # Above the legs, which run it in their tails. Always returns 0, so the leg
+    # goes on to write its leg_end line. It does not echo what it waited for:
+    # that would satisfy a wait on the driver's output.
+    "wait_for() {",
+    "  local end=$((SECONDS + 40))",
+    '  until "$@" > /dev/null 2>&1; do',
+    '    if [ "$SECONDS" -ge "$end" ]; then echo "wait_for: gave up after 40 s"; break; fi',
+    "    sleep 0.1",
+    "  done",
+    "  return 0",
+    "}",
     sprintf("source %s", shQuote(legs_libs())),
     "SCHEMA=fresh_test; RUN_UID=T0-0000; TS=T0",
     sprintf("LOG_DIR=%s; CYPHER_DIR=%s; CYPHER_TF=%s; REPO_ROOT=%s",
@@ -118,7 +158,8 @@ run_legs <- function(world, body, legs = c(a = 1), disp = 2, buckets = NULL,
     suppressWarnings(system2(hosts_bash(), script, stdout = TRUE, stderr = TRUE,
                              timeout = 60))
   )
-  list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L)
+  printed <- if (file.exists(said)) readLines(said, warn = FALSE) else character(0)
+  list(out = paste(c(printed, out), collapse = "\n"), status = attr(out, "status") %||% 0L)
 }
 
 # "<time> <what> <who>" lines -> data frame.
@@ -137,7 +178,10 @@ test_that("a host that ends early is consolidated and burned while a longer leg 
   w <- legs_world()
   legs_host(w, "a", "AAAA")
   legs_host(w, "b", "BBBB")
-  r <- run_legs(w, "legs_wait", legs = c(a = 0.5, b = 5), disp = 3)
+  # The longer legs end only once a is burned.
+  a_burned <- wait_saw(w, "burn_times", "--workspace a")
+  r <- run_legs(w, "legs_wait", legs = c(a = 0.5, b = 0.5), disp = 0.5,
+                leg_tail = list(b = a_burned, dispatcher = a_burned))
   expect_equal(r$status, 0L, info = r$out)
   ev <- events(w, "events")
   burns <- events(w, "burn_times")
@@ -164,10 +208,18 @@ test_that("legs that end during another host's copy are each consolidated once",
   skip_if_no_legs_lib()
   w <- legs_world()
   for (h in c("a", "b", "c")) legs_host(w, h, toupper(strrep(h, 4)))
-  put(w, "cons_ip-a.sleep", "2")
-  r <- run_legs(w, "legs_wait", legs = c(a = 0.3, b = 0.6, c = 0.9), disp = 0.1)
+  # b's and c's legs end after a's copy has started, and it ends after both.
+  put(w, "cons_ip-a.wait", c("leg_end b", "leg_end c"))
+  a_copying <- wait_saw(w, "cons_calls", "start ip-a")
+  r <- run_legs(w, "legs_wait", legs = c(a = 0.3, b = 0.6, c = 0.9), disp = 0.1,
+                leg_tail = list(b = a_copying, c = a_copying))
   expect_equal(r$status, 0L, info = r$out)
   cons <- events(w, "cons_calls")
+  ev <- events(w, "events")
+  for (h in c("b", "c")) {
+    expect_gt(when(ev, "leg_end", h), when(cons, "start", "ip-a"))
+    expect_lt(when(ev, "leg_end", h), when(cons, "end", "ip-a"))
+  }
   expect_identical(sort(cons$who[cons$what == "start"]), c("ip-a", "ip-b", "ip-c"))
   expect_identical(sort(burn_calls(w)), paste("--workspace", c("a", "b", "c")))
 })
@@ -176,7 +228,12 @@ test_that("a cypher whose bucket overlaps the dispatcher's waits for the dispatc
   skip_if_no_legs_lib()
   w <- legs_world()
   legs_host(w, "a", "AAAA")
-  r <- run_legs(w, "legs_wait", legs = c(a = 0.3), disp = 2, disp_bucket = "AAAA,ZZZZ")
+  # The dispatcher's leg ends once the driver has deferred a, or has started
+  # copying it.
+  a_placed <- wait_saw(w, c("driver.out", "cons_calls"),
+                       c("overlaps the dispatcher", "start ip-a"))
+  r <- run_legs(w, "legs_wait", legs = c(a = 0.3), disp = 0.1, disp_bucket = "AAAA,ZZZZ",
+                leg_tail = list(dispatcher = a_placed))
   expect_equal(r$status, 0L, info = r$out)
   expect_match(r$out, "overlaps the dispatcher's (AAAA)", fixed = TRUE)
   ev <- events(w, "events")
@@ -211,9 +268,14 @@ test_that("a consolidate with no outcome keeps its host and its groups in_flight
     legs_host(w, "a", "AAAA")
     legs_host(w, "b", "BBBB")
     put(w, "cons_ip-a.mode", mode)
+    # b's leg ends only after a's consolidate has.
     r <- run_legs(w, c("legs_wait", 'echo "FAILED=[$CONS_FAILED] EXCL=[$CONS_EXCLUDED] HOLD=[${HOST_HOLD[a]}]"'),
-                  legs = c(a = 0.3, b = 0.6), disp = 0.1)
+                  legs = c(a = 0.3, b = 0.6), disp = 0.1,
+                  leg_tail = list(b = wait_saw(w, "cons_calls", "end ip-a")))
     expect_equal(r$status, 0L, info = r$out)
+    cons <- events(w, "cons_calls")
+    expect_identical(cons$who[cons$what == "start"], c("ip-a", "ip-b"), info = mode)
+    expect_gt(when(events(w, "events"), "leg_end", "b"), when(cons, "end", "ip-a"))
     # b, after a, is still consolidated and burned.
     expect_identical(burn_calls(w), "--workspace b", info = mode)
     expect_match(r$out, "FAILED=[a] EXCL=[AAAA] HOLD=[1]", fixed = TRUE, info = mode)
@@ -233,10 +295,12 @@ test_that("a burn mid-run lists no host that is still modelling", {
   put(w, "cons_ip-a.mode", "refuse:dest_log_newer")
   logs <- shQuote(file.path(w, "logs"))
   st <- shQuote(file.path(w, "stub"))
-  # b's leg copies what the run had written by the time it ends.
-  tail_b <- sprintf("cp %s/T0_kept_hosts.tsv %s/kept_mid.tsv; cp %s/T0_consolidate_state.tsv %s/state_mid.tsv",
-                    logs, st, logs, st)
-  r <- run_legs(w, "legs_wait", legs = c(a = 0.3, b = 3), disp = 0.1,
+  # b's leg ends after a's burn row, so after the burn that wrote the kept
+  # report, and copies what the run had written by then.
+  copy <- sprintf("cp %s/T0_kept_hosts.tsv %s/kept_mid.tsv; cp %s/T0_consolidate_state.tsv %s/state_mid.tsv",
+                  logs, st, logs, st)
+  tail_b <- paste0(wait_phase(w, "burn", "a"), "; ", copy)
+  r <- run_legs(w, "legs_wait", legs = c(a = 0.3, b = 0.3), disp = 0.1,
                 leg_tail = list(b = tail_b))
   expect_equal(r$status, 0L, info = r$out)
   mid <- utils::read.delim(file.path(w, "stub", "kept_mid.tsv"), colClasses = "character")
@@ -251,9 +315,16 @@ test_that("a driver killed during one host's copy sees that host unsettled", {
   w <- legs_world()
   legs_host(w, "a", "AAAA")
   legs_host(w, "b", "BBBB")
-  put(w, "cons_ip-a.sleep", "6")
-  r <- run_legs(w, c("trap 'burn_cyphers' EXIT", "( sleep 2; kill -TERM $$ ) &", "legs_wait"),
-                legs = c(a = 0.2, b = 20), disp = 0.1)
+  # The kill is sent once a's copy has started. That copy and b's leg end only
+  # after it is sent; `die` keeps the copy from recording an outcome.
+  put(w, "cons_ip-a.mode", "die")
+  put(w, "cons_ip-a.wait", "kill driver")
+  killer <- sprintf("( %s; kill -TERM $$; echo \"$(%s) kill driver\" >> %s ) &",
+                    wait_saw(w, "cons_calls", "start ip-a"), now_cmd,
+                    shQuote(file.path(w, "stub", "events")))
+  r <- run_legs(w, c("trap 'burn_cyphers' EXIT", killer, "legs_wait"),
+                legs = c(a = 0.2, b = 0.2), disp = 0.1,
+                leg_tail = list(b = wait_saw(w, "events", "kill driver")))
   k <- kept_tsv(w)
   expect_identical(k$workspace, c("a", "b"))
   expect_identical(k$groups_measured, c("unsettled", "unsettled"))
@@ -282,10 +353,17 @@ test_that("a host deferred behind the dispatcher is not reported kept mid-run", 
   put(w, "cons_ip-b.mode", "refuse:dest_log_newer")
   logs <- shQuote(file.path(w, "logs"))
   st <- shQuote(file.path(w, "stub"))
-  tail_d <- sprintf("cp %s/T0_kept_hosts.tsv %s/kept_mid.tsv", logs, st)
-  r <- run_legs(w, "legs_wait", legs = c(a = 0.2, b = 0.5), disp = 3,
-                disp_bucket = "AAAA,ZZZZ", leg_tail = list(dispatcher = tail_d))
+  # b's leg ends after the driver has deferred a, or has started copying it; the
+  # dispatcher's ends after b's burn row, and copies the report as it stands.
+  a_placed <- wait_saw(w, c("driver.out", "cons_calls"),
+                       c("overlaps the dispatcher", "start ip-a"))
+  tail_d <- paste0(wait_phase(w, "burn", "b"), "; ",
+                   sprintf("cp %s/T0_kept_hosts.tsv %s/kept_mid.tsv", logs, st))
+  r <- run_legs(w, "legs_wait", legs = c(a = 0.2, b = 0.5), disp = 0.1,
+                disp_bucket = "AAAA,ZZZZ", leg_tail = list(b = a_placed, dispatcher = tail_d))
   expect_equal(r$status, 0L, info = r$out)
+  expect_gt(when(events(w, "cons_calls"), "start", "ip-a"),
+            when(events(w, "events"), "leg_end", "dispatcher"))
   # While the dispatcher modelled, only b (refused, finished) was kept; a
   # waited its turn and was then consolidated and burned.
   mid <- utils::read.delim(file.path(w, "stub", "kept_mid.tsv"), colClasses = "character")

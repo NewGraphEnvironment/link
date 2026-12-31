@@ -118,3 +118,19 @@ Members: #718, #719.
 - **`data-raw/sync_bcfishpass_csvs.R --dry-run`:** every copy clean, no drift, tree unchanged.
 - **The sync-script test** fails when either script's prefix is put back to the S3 address, each on its own expectation.
 - **The only logged address that comes from a link default** is the manifest on wet's flow-table row (`.lnk_input_primitives_run()`), which the RUNBOOK sentence names.
+
+## Phase 2, #707, as built
+
+- **Members re-check, batch 76:** `FREE #707`, `FREE #715`.
+- **Reproduced first** on the unchanged file with a 6 s delay in the stubbed consolidate: lines 147, 148, 243 and 292 failed (the issue's four).
+- **After:** 85 expectations pass in about 30 s; also with the same delay (about 3 min), and under 32 busy loops on 16 cores (1-minute load 38 to 61).
+- **Each broken copy of `study_area_legs.sh`, zero skips:**
+
+  | broken copy | failed on |
+  |---|---|
+  | consolidates only after every leg | a host that ends early: a's burn before the dispatcher's and b's `leg_end` |
+  | a returned pid kept pending (its test alone) | legs ending during a copy: exit status (the 60 s timeout) |
+  | no deferral | overlapping bucket: the message and the start order; deferred host: the start order |
+  | `ended` dropped from both `burn_cyphers` calls | burn mid-run: the kept report's workspace |
+  | a leg marked done when it ends | deferred host: the kept report's workspace |
+  | no `CONSOLIDATING` mark | driver killed: `groups_measured` and the message |
