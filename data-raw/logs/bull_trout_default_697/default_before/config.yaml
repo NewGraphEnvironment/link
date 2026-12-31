@@ -1,0 +1,13 @@
+name: default_before
+description: |
+  link#712's "before" for its measured build: `default` as on this branch,
+  with the thresholds file `default` held before the move (origin/main at
+  7d8559f2: BT rearing gradient 0.1049). Classified as a bundle variant on
+  the branch's `default` base by data-raw/habitat_variants_build.R, so the
+  two share segments and access. Not a shipped bundle.
+
+extends: ../../../../inst/extdata/configs/default
+
+files:
+  parameters_habitat_thresholds:
+    path: parameters_habitat_thresholds.csv
