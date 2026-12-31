@@ -7,17 +7,17 @@ Members: #490, #510, #687. The operator's word for the runs was given on 2026-12
 ## Open decisions
 
 1. **Run the province on this Mac plus three rented cloud machines?** Four runs are planned: the minimal network, `default`, `default` on the minimal network's slopes, and `default` sized by flow. The third can only run on this Mac. This Mac's model database is busy for about two days in all, and other modelling sessions on it have to wait. Its present November builds are renamed and kept; work that reads them by name stops until the new ones are in place.
-   - (a) Recommended: yes. The other three runs take roughly 4 hours each, and cost roughly $15 to $25 together, or $20 to $33 with the run in decision 2. That is November's estimate of $5 to $8 a run, not a bill. The rented machines are deleted as each finishes its share; nothing else is.
+   - (a) Recommended: yes. The other three runs take roughly 4 hours each, and cost roughly 15 to 25 dollars together, or 20 to 33 dollars with the run in decision 2. That is November's estimate of 5 to 8 dollars a run, not a bill. The rented machines are deleted as each finishes its share; nothing else is.
    - (b) yes, and use the second Mac as well. Each of the three runs is about an hour shorter. The second Mac's own November builds have to be renamed first and its `fresh` package put back to an older version, which other work there uses. Both can be undone.
    - (c) this Mac alone. No cost, but each run takes about 11 hours, so about three days in all.
    If not answered: nothing is run.
 2. **Also run the minimal network sized by flow (`default_minimal_mad`) for the whole province?** The knowledge repository's next retune of the flow limits waits for it, and it has been owed since move 37.
-   - (a) Recommended: yes, last. About 4 more hours and $5 to $8. It adds a build; the five groups held now are renamed and kept. The review map's own builds read those five, so they cannot be made again until `default_tuned` is rebuilt too, which this move already leaves owed.
+   - (a) Recommended: yes, last. About 4 more hours and 5 to 8 dollars. It adds a build; the five groups held now are renamed and kept. The review map's own builds read those five, so they cannot be made again until `default_tuned` is rebuilt too, which this move already leaves owed.
    - (b) no. It gets an issue of its own, and the retune goes on waiting.
    If not answered: it is run, as (a), once 1 is answered yes.
 3. **Also rebuild the `bcfishpass` comparison build for the whole province?** It is for checking link against bcfishpass; the one other reader is link's Parsnip article, which draws bull trout from its Parsnip group. The groups it holds were built at different times and are cut differently.
    - (a) Recommended: no, and the issue says so. A check builds the few groups it needs in a schema of its own, as the last ones did. The old build stays as it is.
-   - (b) yes. About 4 more hours and $5 to $8. It overwrites the 217 groups held now, which cannot be undone without building them again at the old version.
+   - (b) yes. About 4 more hours and 5 to 8 dollars. It overwrites the 217 groups held now, which cannot be undone without building them again at the old version.
    If not answered: it is not run, as (a).
 4. **Reload the published river flow now, though the review map's grades cannot be made again on this database until the knowledge repository's next promotion?** The runs sized by flow need the new flow. The review map already published does not change.
    - (a) Recommended: yes, after the first three runs. The old flow is renamed and kept whole, so it can be put back if a grade has to be made again.
