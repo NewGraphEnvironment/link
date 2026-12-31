@@ -8,7 +8,8 @@
 #
 # 1. Refuses unless each library's fresh is the version its arm names, each
 #    tree is clean, and no working_<wsg> of a group it builds exists (one this
-#    run did not make belongs to someone else).
+#    run did not make belongs to someone else). That last is asked again before
+#    each build, which is then not run and the schema left alone.
 # 2. Waits ONCE for five probes in a row, a minute apart, that find no other
 #    client running a statement; after QUIET_MAX_MIN minutes (default 60)
 #    without them it builds nothing and exits 3.
@@ -42,10 +43,10 @@ for s in before after; do
   [ -z "$dirty" ] || { echo "[run] $s: its tree has changes" >&2; exit 2; }
   echo "[run] $(stamp) $s: link $(git -C "${TREE[$s]}" rev-parse HEAD), fresh $got"
 done
+# yes only when the database says no such schema: a failed query is not a yes
+working_absent() { psqlq "SELECT CASE WHEN count(*) = 0 THEN 'yes' ELSE 'no' END FROM pg_namespace WHERE nspname = 'working_${1,,}'"; }
 for g in "${GROUPS_[@]}"; do
-  w="${g%%:*}"; w="${w,,}"
-  n=$(psqlq "SELECT count(*) FROM pg_namespace WHERE nspname = 'working_$w'") || exit 2
-  [ "$n" = 0 ] || { echo "[run] working_$w exists and this run did not make it; build nothing" >&2; exit 2; }
+  [ "$(working_absent "${g%%:*}")" = yes ] || { echo "[run] working_${g%%:*} exists and this run did not make it, or could not be asked; build nothing" >&2; exit 2; }
 done
 
 echo "[run] $(stamp) waiting for a quiet database"
@@ -57,7 +58,7 @@ while [ "$quiet" -lt 5 ] && [ "$waited" -lt "$QUIET_MAX_MIN" ]; do
   if [ "$n" = 0 ]; then quiet=$((quiet + 1)); else quiet=0; fi
   [ "$quiet" -lt 5 ] && { sleep 60; waited=$((waited + 1)); }
 done
-[ "$quiet" -ge 5 ] || { echo "[run] $(stamp) no five quiet minutes in $waited min; nothing built" >&2; exit 3; }
+[ "$quiet" -ge 5 ] || { echo "[run] $(stamp) no five quiet checks in a row in $waited min; nothing built" >&2; exit 3; }
 echo "[run] $(stamp) gate passed (waited $waited min)"
 
 printf 'step\tconfig\twsg\tstart_utc\tend_utc\texit\tload_start\tload_end\n' > "$STATUS"
@@ -65,6 +66,11 @@ printf 'step\tconfig\twsg\tstart_utc\tend_utc\texit\tload_start\tload_end\n' > "
 build() {  # build <step> <config> <WSG>
   local step="$1" config="$2" wsg="$3" log s e rc l0
   log="$DIR/${step}_${config}_${wsg}.log"
+  if [ "$(working_absent "$wsg")" != yes ]; then
+    echo "[run] $(stamp) $step $config $wsg not built: working_${wsg,,} exists, or could not be asked"
+    echo "$step $config $wsg" >> "$DIR/failed.txt"
+    return 0
+  fi
   s=$(stamp); l0=$(loadavg)
   ( cd "${TREE[$step]}" || exit 1
     R_LIBS="${LIB[$step]}" LNK_LOAD=loadall \

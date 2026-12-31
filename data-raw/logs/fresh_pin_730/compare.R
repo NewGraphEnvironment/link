@@ -6,9 +6,9 @@
 #   2. a pair of builds that read different inputs (log_input);
 #   3. a table, group, row count, column count, digest or log column that
 #      differs between the arms;
-#   4. a path the new fresh changed that the after builds give nothing to work
-#      on (exercised.csv, one count a row). A count shows the ground was there,
-#      not what the path changed on it;
+#   4. one of the rules counted in exercised.csv, those the groups were chosen
+#      for, with nothing to work on in the after builds. A count shows the
+#      ground was there, not what the rule changed on it;
 #   5. a planted change the digest does not see, or sees in another table.
 # Writes compare.csv, log_compare.csv, inputs.csv, exercised.csv, planted.csv
 # and builds.csv beside it.
@@ -113,7 +113,7 @@ if (!all(tab$same) || !all(lg$same)) {
   halt(sum(!tab$same), " table digests and ", sum(!lg$same), " log columns moved")
 }
 
-# 4. What the after builds exercised.
+# 4. The ground the after builds held for the rules the groups were chosen for.
 s <- function(config, wsg) schema_of("after", which(cases$config == config & cases$wsg == wsg))
 n <- function(sql) q(sprintf("SELECT count(*)::int AS n FROM (%s) x", sql))$n
 hab <- function(sc, sp) sprintf(
@@ -215,7 +215,7 @@ bad <- c(which(ex$n < 1 & !one & ex$path != no_reader),
          if (!any(ex$path == "near river, walked")) 1L,
          if (sum(ex$n[ex$path == "lake rearing"]) < 1) which(ex$path == "lake rearing"),
          if (sum(ex$n[ex$path == "wetland rearing"]) < 1) which(ex$path == "wetland rearing"))
-if (length(bad)) halt("not exercised: ", paste(unique(ex$path[bad]), collapse = "; "))
+if (length(bad)) halt("nothing to work on for: ", paste(unique(ex$path[bad]), collapse = "; "))
 
 # 5. A planted change is seen, in its table alone, and rolled back. And two
 # bundles that differ give digests that differ.

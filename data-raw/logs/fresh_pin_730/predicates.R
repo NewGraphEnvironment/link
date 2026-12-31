@@ -1,6 +1,7 @@
 #!/usr/bin/env Rscript
 # predicates.R — the habitat predicates lnk_habitat_validate() reads, written
-# out for every bundle, species and size model, so two fresh versions can be
+# out for every bundle and size model, and each species with both a habitat
+# threshold row and a parameters_fresh.csv row, so two fresh versions can be
 # compared (#730). No build runs that function. Reads no database.
 #
 # Usage, from a link tree with its library:

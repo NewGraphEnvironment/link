@@ -3232,8 +3232,8 @@ a call whose `x` or `ns` is not a literal, and does not see
 **The pin is fresh v0.68.1** since the link release that closed #730, with crate at v0.29.0.
 Link needs no call or change newer than v0.62.0: the pin moved so that every host of a run is on
 one current fresh, and the floor moved with it. No persisted output moves, over seven builds a
-side in ADMS, BABL, BULK, KOTL and MORR under five bundles (`data-raw/logs/fresh_pin_730/`). What
-changed on the modelling path:
+side in ADMS, BABL, BULK, KOTL and MORR under five bundles (`data-raw/logs/fresh_pin_730/`). The
+changes on the modelling path that bear on link's calls:
 
 - **0.64.0 matches a habitat row to its segment by `linear_feature_id` and both route measures**
   where both tables carry them, not by `id_segment`. The working tables fresh writes

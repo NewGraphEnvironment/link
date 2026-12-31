@@ -8,7 +8,7 @@ link pinned fresh v0.62.0, six minor releases behind. Every machine of a provinc
 
 ## Answer
 
-**Nothing moves.** Seven builds on each fresh are identical: 172 table digests, 134 of them of tables that hold rows, columns' names, types and order included (`compare.csv`), and 31 columns of each build's log row, the output tokens, `config_hash` and `streams_md5` among them (`log_compare.csv`). The log's other 14 columns name the run, the moment and the code, and differ by design. Both builds of each pair read the same inputs (`inputs.csv`). Views and indexes are not compared.
+**Nothing moves.** Seven builds on each fresh are identical: 172 table digests, 134 of them of tables that hold rows, columns' names, full types and order included (`compare.csv`), and 31 columns of each build's log row, the output tokens, `config_hash` and `streams_md5` among them (`log_compare.csv`). The log's other 14 columns name the run, the moment, the host and the code, and are not compared. Both builds of each pair read the same inputs (`inputs.csv`). Views and indexes are not compared.
 
 | group | config | what it holds of what changed |
 |---|---|---|
@@ -20,12 +20,13 @@ link pinned fresh v0.62.0, six minor releases behind. Every machine of a provinc
 | MORR | `default_tuned` | sized by flow, four near-river pairs |
 | MORR | `bcfishpass` | the order-1 rearing exception and the known-spawning trigger |
 
-**The comparison could have failed.** `exercised.csv` counts, for each path the new fresh changed, segments of the after builds that the path has to do with. A count shows that the path had ground to work on, not what it changed there. KOTL has no chinook, so its near-river pair is named in the log and never walked, and the `bcfishpass` build has no wetland rearing; both paths have ground in other builds. One rearing flag turned over in a transaction changes that table's digest and no other, and `default` and `default_minimal` give different digests in ADMS (`planted.csv`).
+**The comparison could have failed.** `exercised.csv` counts segments of the after builds under the rules these groups were chosen for (for filled discharge, it reads the log's flag). A count shows that a rule had ground to work on, not what it changed there. KOTL has no chinook, so its near-river pair is named in the log and never walked, and the `bcfishpass` build has no wetland rearing; both have ground in other builds. One rearing flag turned over in a transaction changes that table's digest and no other, and `default` and `default_minimal` give different digests in ADMS (`planted.csv`).
 
-**What no build runs:**
+**What the builds do not run:**
 
-- `lnk_habitat_validate()` reads fresh's habitat predicates. Their text is identical on both versions in 564 cases: 13 bundles, each species with a `parameters_fresh.csv` row, both size models, with the near-river table and without (`predicates.txt`). 44 of the cases are fresh's refusal of a near-river rule given no table, the same on both.
+- `lnk_habitat_validate()` reads fresh's habitat predicates. Their text is identical on both versions in 564 cases: 13 bundles, each species with both a habitat threshold row and a `parameters_fresh.csv` row, both size models, with the near-river table and without (`predicates.txt`). 44 of the cases are fresh's refusal of a near-river rule given no table, the same on both.
 - The recompute was not run here. The fresh functions it calls, and those they call, are the same at both tags.
+- `lnk_aggregate()`, the per-crossing totals: `frs_aggregate()` and the functions it calls are the same at both tags.
 - The pre-run gate's map needs no change: link's modelling path reaches the same 20 fresh files at both tags (`reach.md`). The gate's pick finds no changed file unmapped for `default` and `default_mad`, and names the same 13 groups for both (`pick.csv`). The gate itself is owed, since a new pin voids its record.
 
 **crate.** No file under `R/` changed between v0.28.0 and v0.29.0. It adds one table schema and rewords another.
@@ -40,7 +41,7 @@ So the minutes in `builds.csv` do not compare the two versions: some builds ran 
 
 ## How
 
-`run.sh <before tree> <before library> <after tree> <after library>` builds both arms on the local fwapg into a scratch schema per build, `fresh_pin730_<step>_<config>_<wsg>`, through `wsg_run_one.R` under `load_all`, with the habitat gate at model time and no recompute. It waited once for five quiet minutes on the database. A group's before and after builds run one after the other, since they share a working schema. `compare.R` stops on anything outside the answer above; `digest.R` holds its digest.
+`run.sh <before tree> <before library> <after tree> <after library>` builds both arms on the local fwapg into a scratch schema per build, `fresh_pin730_<step>_<config>_<wsg>`, through `wsg_run_one.R` under `load_all`, with the habitat gate at model time and no recompute. It waited once, for five checks a minute apart that found no other client running a statement. A group's before and after builds run one after the other, since they share a working schema. `compare.R` stops on anything outside the answer above; `digest.R` holds its digest.
 
 Before is link `dcf44344` on fresh v0.62.0 (`3ad8dea6`); after is the next commit, `ef562092`, which changes `DESCRIPTION` alone, on fresh v0.68.1 (`958b6f93`). Each fresh sat in a library of its own with crate v0.29.0 (`55d411a9`) and nothing else, installed by `pak::pkg_install(..., dependencies = FALSE)`. Everything else came from the shared library.
 

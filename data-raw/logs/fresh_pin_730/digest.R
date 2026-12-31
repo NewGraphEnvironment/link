@@ -2,24 +2,26 @@
 # before/after comparison. Sourced by compare.R; adapted from
 # data-raw/logs/fresh_pin_564/digest.R.
 #
-# digest_tables(): one row per base table but the log tables, and per group in
+# digest_tables(): one row per base table but log and log_input, and per group in
 # it: the row count, the column count and an md5 over the sorted md5s of the
 # rows, each row the text of its columns in name order (doubles print at full
 # precision and geometry as hex EWKB, so the digest is exact). An empty table
 # is a row with n = 0. The bundle's own tables (log_dimensions,
 # log_parameters_*) are keyed by config_hash and digested under it. Any other
 # table with no watershed_group_code stops it. `shape` is an md5 over the
-# columns' names, types and order. Left to compare.R: `log` and `log_input`,
+# columns' order, names, full types (length and geometry subtype) and NOT NULL. Left to compare.R: `log` and `log_input`,
 # column by column; log_recompute and log_downstream_load have to be empty.
 digest_tables <- function(conn, schema) {
   q <- function(sql) DBI::dbGetQuery(conn, sql)
   cols <- q(sprintf(
-    "SELECT c.table_name, c.column_name, c.udt_name, c.ordinal_position::int AS pos
-       FROM information_schema.columns c
-       JOIN information_schema.tables t USING (table_schema, table_name)
-      WHERE c.table_schema = '%s' AND t.table_type = 'BASE TABLE'
-        AND c.table_name NOT IN ('log', 'log_input')
-      ORDER BY c.table_name, c.ordinal_position", schema))
+    "SELECT c.relname::text AS table_name, a.attname::text AS column_name,
+            format_type(a.atttypid, a.atttypmod) || CASE WHEN a.attnotnull
+              THEN ' NOT NULL' ELSE '' END AS type, a.attnum::int AS pos
+       FROM pg_class c JOIN pg_attribute a ON a.attrelid = c.oid
+      WHERE c.relnamespace = '%s'::regnamespace AND c.relkind IN ('r', 'p')
+        AND a.attnum > 0 AND NOT a.attisdropped
+        AND c.relname NOT IN ('log', 'log_input')
+      ORDER BY 1, a.attnum", schema))
   tables <- sort(unique(cols$table_name), method = "radix")
   if (!length(tables)) stop(schema, " holds no table", call. = FALSE)
   do.call(rbind, lapply(tables, function(tb) {
@@ -28,7 +30,7 @@ digest_tables <- function(conn, schema) {
                        if (grepl("^log_(dimensions|parameters_)", tb)) "config_hash"), cn)[1]
     if (is.na(key)) stop(schema, ".", tb, " has no watershed_group_code", call. = FALSE)
     this <- cols[cols$table_name == tb, ]
-    shape <- digest::digest(paste(this$pos, this$column_name, this$udt_name, collapse = ";"),
+    shape <- digest::digest(paste(this$pos, this$column_name, this$type, collapse = ";"),
                             algo = "md5", serialize = FALSE)
     d <- q(sprintf(
       "SELECT %1$s AS grp, count(*)::int AS n,
