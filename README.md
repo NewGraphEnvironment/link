@@ -10,7 +10,7 @@ link is a tool for building models of where each fish species could spawn and re
 
 <img src="man/figures/readme-pars.png" alt="Two maps of the Table River basin, a tributary of the Parsnip River, side by side: bull trout spawning and rearing reaches under link's default config and under default_tuned" width="100%" />
 
-*Bull trout habitat in the Table River, a tributary of the Parsnip River in northern BC, under two configs on the same stream segments: `default` (left) and `default_tuned` (right), which takes its thresholds from a published table tuned against fish observations. Orange reaches are spawning and green rearing. `default_tuned` drops rearing from the smallest streams and adds spawning beside the larger rivers.*
+*Bull trout habitat in the Table River, a tributary of the Parsnip River in northern BC, under two configs on the same stream segments: `default` (left) and `default_tuned` (right), which takes its thresholds from a published table tuned against fish observations. Orange reaches are spawning and green rearing. `default_tuned` drops rearing from the smallest and steepest streams and adds spawning beside the larger rivers.*
 
 ## Installation
 
@@ -37,7 +37,7 @@ th[th$species_code %in% c("BT", "GR"),
    c("species_code", "spawn_gradient_max", "spawn_channel_width_min",
      "rear_gradient_max", "rear_channel_width_min")]
 #>   species_code spawn_gradient_max spawn_channel_width_min rear_gradient_max rear_channel_width_min
-#> 1           BT             0.0549                       2            0.1049                    1.5
+#> 1           BT             0.0549                       2            0.1349                    1.5
 #> 2           GR             0.0249                       3            0.0549                    1.5
 ```
 

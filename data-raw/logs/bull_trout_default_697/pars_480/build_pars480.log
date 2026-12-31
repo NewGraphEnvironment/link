@@ -1,0 +1,10 @@
+17:48:59 variant default into score480_default (PARS)
+17:53:45 variant default PARS steps (min): classify 1.07, connect 3.54, digest_working 0.00, digest_persist 0.01
+17:53:45 variant default PARS done in 4.6 min (habitat d598f10f)
+17:53:45 variant default: 1 groups in 4.8 min at 1 job
+17:53:48 variant default_bt1349 into score480_default_bt1349 (PARS)
+17:57:19 variant default_bt1349 PARS steps (min): classify 0.80, connect 2.38, digest_working 0.00, persist 0.26, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+17:57:19 variant default_bt1349 PARS done in 3.5 min (habitat ce6db761)
+17:57:19 variant default_bt1349: 1 groups in 3.5 min at 1 job
+17:57:19 build variants done in 8.3 min
+END rc 0
