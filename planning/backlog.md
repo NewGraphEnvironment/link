@@ -446,7 +446,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 52 | #683 | 69, 70, 71: the export reads filled discharge once per group, live tests name their schemas per run, `state_clean.sh` reads a remote drop from what it prints (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/685 | C | — | opus |
 | - [x] 53 | #712 | 72: bull trout's rearing gradient in `default` from the literature (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/726 | E | — | opus |
 | - [x] 54 | #713 | 73, 74: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/727 | F | — | opus |
-| - [ ] 55 | #722 | 75, 76, 77: the published files read at their new address, two tests that depend on the machine they run on, two lines of documentation (5 issues) | open | W | — | sonnet |
+| - [x] 55 | #722 | 75, 76, 77: the published files read at their new address, two tests that depend on the machine they run on, two lines of documentation (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/729 | W | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -1847,7 +1847,7 @@ Members: #695.
 
 ### 75. The published files read at their new address
 
-- [ ] Carried by move 55, #722
+- [x] Carried by move 55, #722 (merged in https://github.com/NewGraphEnvironment/link/pull/729)
 
 **Touches:** `R/lnk_bucket_get.R`, `R/lnk_bucket_log.R`, `R/lnk_log.R`, `man/lnk_bucket_get.Rd`, `man/lnk_bucket_log.Rd`, `data-raw/sync_bcfishpass_csvs.R`, `data-raw/sync_bcfishpass_csvs_verify.py`, `tests/testthat/test-lnk_bucket.R`, `RUNBOOK.md`
 
@@ -1879,7 +1879,7 @@ Members: #720.
 
 ### 76. Two tests that depend on the machine they run on
 
-- [ ] Carried by move 55, #722
+- [x] Carried by move 55, #722 (merged in https://github.com/NewGraphEnvironment/link/pull/729)
 
 **Touches:** `tests/testthat/test-study_area_legs.R`, `tests/testthat/test-lnk_barriers_unify.R`
 
@@ -1903,7 +1903,7 @@ Members: #707, #715.
 
 ### 77. Two lines of documentation
 
-- [ ] Carried by move 55, #722
+- [x] Carried by move 55, #722 (merged in https://github.com/NewGraphEnvironment/link/pull/729)
 
 **Touches:** `RUNBOOK.md`, `CLAUDE.md`
 
