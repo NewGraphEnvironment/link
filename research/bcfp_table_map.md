@@ -68,7 +68,10 @@ constraints and no `ON CONFLICT`, so every dedup is written into the SQL or done
   `(blue_line_key, downstream_route_measure)` dedup among the PSCIS rows (step 4d, mirroring the table's
   unique constraint), then the cross-reference overrides. The pick's tie rules are in `research/crossing_snap.md`.
 - **CABD branch:** reads `<schema>.dams`; `passability_status_code` maps to `BARRIER`, `POTENTIAL`,
-  `PASSABLE` or `UNKNOWN`.
+  `PASSABLE` or `UNKNOWN`. The code read is the one after `cabd_passability_status_updates.csv`, where
+  bcfishpass's `load_crossings.sql` reads the raw `cabd.dams` code and applies the updates to
+  `bcfishpass.dams` only (`smnorris/bcfishpass@620dbe4`). On 2026-10-23 the two rows of that file that
+  match a dam in CABD already carried its code there, so nothing differed; a matching row added later could.
 - **Modelled branch:** keeps a modelled crossing only if its `modelled_crossing_id` is absent from
   `<schema>.pscis` (the snap-derived and cross-reference matches together, as bcfishpass's step 1 claim
   is) and its fix `structure` is blank or `OBS`. `barrier_status` is `PASSABLE` for `OBS`, else

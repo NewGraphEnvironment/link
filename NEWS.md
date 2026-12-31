@@ -2,6 +2,12 @@
 
 - **The published files are read at `https://fresh-bc.data.a11s.one/`.** It is the default of `lnk_bucket_get()` and `lnk_bucket_log()`, the manifest address a run logs for wet's flow table, and where the weekly CSV sync reads bcfishpass's files. The old S3 address still works for anyone who passes it as `prefix`.
 
+# link 0.129.1
+
+- `RUNBOOK.md` says to start a stopped local database with `docker start fresh-db`, and keeps `docker compose up` for the first start, since it can recreate a container on another image or with other settings. It also says that the walk over fish records asks for each segment's distinct species, at model time only.
+- `RUNBOOK.md` gains the working facts that only `CLAUDE.md` held: how to build one group into a scratch schema, compare two builds or two versions of fresh, and read a query that hangs on freshly written rows, among others. Passages that no longer matched the code are corrected.
+- The entry for 0.90.0 said that builds before and after its fresh pin had matched. They were never finished, and it now says so.
+
 # link 0.129.0
 
 - **`default` and `default_tuned` set no upper flow limit on westslope cutthroat rearing, from 40 m³/s.** What the limit rested on is not known, and young cutthroat were caught on the Elk River where it carries 45 to 55 m³/s; other rivers that size are hardly tested. Nothing `default` draws changes, because it sizes streams by width. The configs that size by flow (`default_tuned`, `default_tuned_parent`, `default_tuned_xing`, `default_mad` and `default_minimal_mad`) can draw cutthroat rearing on up to about 1,000 km more of large river once they are built again. `config_hash` moves for every config but `bcfishpass`, `default_extrabreaks` and `default_rearbreaks`, so builds held under the others count as out of date; no output token moves. What the records say: `research/habitat_baselines.md`.
@@ -439,7 +445,7 @@
 
 # link 0.90.0
 
-**link pins fresh 0.56.0, and its pre-flight pins the four fresh internals it calls by their ordered arguments** ([#507](https://github.com/NewGraphEnvironment/link/issues/507), backlog move 18; [#504](https://github.com/NewGraphEnvironment/link/issues/504)). No persisted output and no output token moves: ADMS and BULK under `default` and ADMS under `bcfishpass`, built at 0.89.0 on fresh 0.55.1 and at this release on fresh 0.56.0, digest identical in every persisted table and group (__DIGESTS__; `data-raw/logs/fresh_pin_507/`).
+**link pins fresh 0.56.0, and its pre-flight pins the four fresh internals it calls by their ordered arguments** ([#507](https://github.com/NewGraphEnvironment/link/issues/507), backlog move 18; [#504](https://github.com/NewGraphEnvironment/link/issues/504)). No persisted output and no output token is expected to move. The builds meant to prove it, ADMS and BULK under `default` and ADMS under `bcfishpass` on each fresh, stalled and were never finished (`data-raw/logs/fresh_pin_507/`); this entry said until 2026-12-30 that they had matched.
 
 - **The internals are pinned by signature.** link reaches `.frs_run_connectivity`, `.frs_habitat_models`, `.frs_near_river_specs` and `.frs_sql_num` through `getFromNamespace()`, the last three positionally, so a reordered signature would bind their arguments to the wrong formals without an error. `lnk_preflight_fresh()` gains `required_internal_formals` (default `.lnk_fresh_required_internal_formals()`) and the result field `mismatched_internal_formals`: an internal passes when the declared formals are its leading formals in order and any later formal has a default, so a fresh adding a trailing optional argument still passes a launch. The test compares the installed fresh's formals exactly. The drivers' failure lines name a changed signature as well as a missing symbol.
 - **The drift guard reads `getFromNamespace()`.** `.lnk_fresh_internal_callsites()` finds every such call on fresh in link's namespace (bare, `utils::` or `utils:::`, positional or named) and its test requires the set to equal the pinned list; a call whose `x` or `ns` is not a literal is refused, not skipped.

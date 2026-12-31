@@ -22,8 +22,8 @@
 #              recomputed after the run (#348), so it is not in the pool and
 #              never lands; a group reading it waits for the final set.
 #   no_stalls  the dispatcher leg replayed in its recorded order with KTSU at
-#              1.3 min and OKAN at 7.6 min (their re-run times; CLAUDE.md
-#              2026-10-23), so OKAN lands and is recomputed.
+#              1.3 min and OKAN at 7.6 min (their re-run times;
+#              research/study_area_run.md, 2026-10-23), so OKAN lands and is recomputed.
 #
 # Not modelled: contention. A copy slowing the dispatcher leg (#369 measured
 # 1.11x against 1.19x, i.e. none) or concurrent recompute jobs slowing it,

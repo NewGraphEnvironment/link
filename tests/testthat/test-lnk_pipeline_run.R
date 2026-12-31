@@ -598,6 +598,8 @@ run_failing <- function(cleanup_working, fail_in = "classify", log = FALSE) {
     lnk_barriers_views = m_noop, lnk_pipeline_access = m_noop,
     lnk_habitat_gate = m_noop)
   phases[[paste0("lnk_pipeline_", fail_in)]] <- m_fail
+  # Not do.call(with_mocked_bindings, list(..., code = f())): building that list
+  # runs f() before any mock applies.
   do.call(local_mocked_bindings, c(phases, list(.env = environment())))
   local_mocked_bindings(dbExecute = m_exec, .package = "DBI")
   err <- tryCatch(
