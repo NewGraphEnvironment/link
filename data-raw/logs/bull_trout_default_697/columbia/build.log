@@ -1,0 +1,135 @@
+17:57:35 base: default, 7 WSGs (focal ELKR,BULL,REVL,UARL,CLRH,KOTL), plus 7 the line rule adds (CANO,COLR,DUNC,KHOR,KOTR,SLOC,SMAR) into score712c_default
+LARL BLOCKED (link#386) — 11 modelled group(s) touching a line on LARL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: BULL, CANO, CLRH, COLR, KETL, KHOR, KOTL, KOTR, REVL, SMAR, UARL.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:02:10 base LARL done in 4.6 min
+KOTL BLOCKED (link#386) — 11 modelled group(s) touching a line on KOTL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: BULL, CANO, CLRH, COLR, DUNC, KHOR, KOTR, REVL, SLOC, SMAR, UARL.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:08:28 base KOTL done in 6.3 min
+UARL BLOCKED (link#386) — 5 modelled group(s) touching a line on UARL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: CANO, CLRH, COLR, KHOR, REVL.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:12:20 base UARL done in 3.8 min
+BULL BLOCKED (link#386) — 8 modelled group(s) touching a line on BULL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: CANO, CLRH, COLR, ELKR, KHOR, KOTR, REVL, SMAR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:16:44 base BULL done in 4.4 min
+REVL BLOCKED (link#386) — 4 modelled group(s) touching a line on REVL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: CANO, CLRH, COLR, KHOR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:24:17 base REVL done in 7.5 min
+CLRH BLOCKED (link#386) — 3 modelled group(s) touching a line on CLRH's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: CANO, COLR, KHOR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:29:27 base CLRH done in 5.2 min
+ELKR BLOCKED (link#386) — 5 modelled group(s) touching a line on ELKR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: CANO, COLR, KHOR, KOTR, SMAR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:36:24 base ELKR done in 6.9 min
+CANO BLOCKED (link#386) — 2 modelled group(s) touching a line on CANO's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: COLR, KHOR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:39:07 base CANO done in 2.7 min
+COLR BLOCKED (link#386) — 3 modelled group(s) touching a line on COLR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KHOR, KOTR, SMAR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:43:20 base COLR done in 4.2 min
+DUNC BLOCKED (link#386) — 3 modelled group(s) touching a line on DUNC's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KHOR, KOTR, SMAR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:49:11 base DUNC done in 5.8 min
+KHOR BLOCKED (link#386) — 2 modelled group(s) touching a line on KHOR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: KOTR, SMAR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:54:15 base KHOR done in 5.1 min
+KOTR BLOCKED (link#386) — 1 modelled group(s) touching a line on KOTR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: SMAR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:59:05 base KOTR done in 4.8 min
+SLOC BLOCKED (link#386) — 1 modelled group(s) touching a line on SLOC's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: SMAR.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+19:02:34 base SLOC done in 3.5 min
+19:08:03 base SMAR done in 5.5 min
+19:08:58 recompute ELKR: streams_access unchanged
+19:09:22 recompute BULL: streams_access unchanged
+19:09:51 recompute REVL: streams_access unchanged
+19:10:35 recompute UARL: streams_access unchanged
+19:11:12 recompute CLRH: streams_access unchanged
+19:11:57 recompute KOTL: streams_access unchanged
+19:11:57 variants: starting 4 workers
+starting worker pid=70962 on localhost:11871 at 19:11:57.420
+starting worker pid=70959 on localhost:11871 at 19:11:57.420
+starting worker pid=70960 on localhost:11871 at 19:11:57.421
+starting worker pid=70961 on localhost:11871 at 19:11:57.421
+19:11:58 variants: workers 70962:54618 70959:54620 70961:54619 70960:54617
+19:11:58 variant default into score712c_default (ELKR,BULL,REVL,UARL,CLRH,KOTL), 4 jobs
+19:13:31 variant default UARL steps (min): classify 0.44, connect 0.86, digest_working 0.00, digest_persist 0.00
+19:13:31 variant default UARL done in 1.3 min (habitat 96fca1e8)
+19:13:56 variant default CLRH steps (min): classify 0.43, connect 1.29, digest_working 0.00, digest_persist 0.00
+19:13:56 variant default CLRH done in 1.7 min (habitat 9a904109)
+19:14:36 variant default REVL steps (min): classify 0.28, connect 0.67, digest_working 0.00, digest_persist 0.00
+19:14:36 variant default REVL done in 1.0 min (habitat c650168a)
+19:15:16 variant default BULL steps (min): classify 0.33, connect 0.93, digest_working 0.00, digest_persist 0.00
+19:15:16 variant default BULL done in 1.3 min (habitat 0b77d549)
+19:15:19 variant default KOTL steps (min): classify 1.01, connect 1.98, digest_working 0.00, digest_persist 0.00
+19:15:19 variant default KOTL done in 3.0 min (habitat 0b7f627d)
+19:15:51 variant default ELKR steps (min): classify 0.88, connect 2.79, digest_working 0.00, digest_persist 0.01
+19:15:51 variant default ELKR done in 3.7 min (habitat 5247727e)
+19:15:51 variant default: 6 groups in 3.9 min at 4 jobs
+19:15:54 variant default_before into score712c_default_before (ELKR,BULL,REVL,UARL,CLRH,KOTL), 4 jobs
+19:17:09 variant default_before UARL steps (min): classify 0.30, connect 0.65, digest_working 0.00, persist 0.22, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+19:17:09 variant default_before UARL done in 1.2 min (habitat b391171b)
+19:17:35 variant default_before CLRH steps (min): classify 0.32, connect 1.01, digest_working 0.00, persist 0.25, copy_access_analyze 0.01, gate 0.01, digest_persist 0.00
+19:17:35 variant default_before CLRH done in 1.6 min (habitat c7685db1)
+19:18:13 variant default_before REVL steps (min): classify 0.18, connect 0.59, digest_working 0.00, persist 0.24, copy_access_analyze 0.01, gate 0.01, digest_persist 0.00
+19:18:13 variant default_before REVL done in 1.0 min (habitat e8b77511)
+19:18:39 variant default_before KOTL steps (min): classify 0.78, connect 1.53, digest_working 0.00, persist 0.34, copy_access_analyze 0.02, gate 0.01, digest_persist 0.00
+19:18:39 variant default_before KOTL done in 2.7 min (habitat 387a727b)
+19:18:47 variant default_before BULL steps (min): classify 0.26, connect 0.75, digest_working 0.00, persist 0.15, copy_access_analyze 0.01, gate 0.00, digest_persist 0.00
+19:18:47 variant default_before BULL done in 1.2 min (habitat 85a41351)
+19:19:13 variant default_before ELKR steps (min): classify 0.69, connect 2.25, digest_working 0.00, persist 0.27, copy_access_analyze 0.01, gate 0.01, digest_persist 0.00
+19:19:13 variant default_before ELKR done in 3.2 min (habitat 9f582afb)
+19:19:13 variant default_before: 6 groups in 3.3 min at 4 jobs
+19:19:13 build all done in 81.7 min
+END rc 0

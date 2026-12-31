@@ -19,6 +19,13 @@
 - **The two checks fail at 0.1049:** in a copy of the tree with the old cell, "default_tuned differs from default only in ..." and "default's BT rearing gradient is the owner's 0.1349 ..." both fail (and the provenance check, on the checksum).
 - **Config:** 13 bundles, tokens equal, verify clean, `config_hash` moved in exactly the ten named; both fills byte-identical; three rules bodies identical.
 
+## Phases 2 to 5 (2026-12-31 UTC)
+
+- **PARS on #480's base:** digest `d598f10f` reproduced; BT rearing 2,663.2 to 2,818.4 km by the vignette's own count (connection lines in). The later base gives the same 1,682.66 and 2,778.29 km by `lnk_rollup_wsg()`.
+- **Measured:** `data-raw/logs/bull_trout_default_697/README.md` holds the numbers; +825.1 km of BT rearing over seven groups, nothing else.
+- **Sweep for the old value:** what is left is `default_tuned`'s own, dated history, the vignette's `bcfishpass` table, #284's ladder, and unit tests that use 0.1049 as an arbitrary range.
+- **README example:** `lnk_load_overrides()` returns a tibble, which prints 0.1349 as 0.135, so the example converts to a data frame.
+
 ## Issue context
 
 **If we do it:** `default`'s bull trout rearing gradient rests on a number with a recorded source, and the province-wide builds of move 17 carry it. **If we never do:** those builds are made at 10.49 %, which has no recorded source, and are owed again if the value is adopted later.

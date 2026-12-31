@@ -1,0 +1,67 @@
+17:57:32 base: default, 5 WSGs (focal PARS), plus 2 the line rule adds (FINA,LBTN) into score712p_default
+LPCE BLOCKED (link#386) — 8 modelled group(s) touching a line on LPCE's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINA, KISK, LBTN, PARA, PCEA, PINE, UBTN, UPCE.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+17:59:36 base LPCE done in 2.1 min
+UPCE BLOCKED (link#386) — 6 modelled group(s) touching a line on UPCE's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINA, LBTN, LHAF, PARA, PCEA, UHAF.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:02:58 base UPCE done in 3.4 min
+PCEA BLOCKED (link#386) — 3 modelled group(s) touching a line on PCEA's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINA, LBTN, PARA.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:08:09 base PCEA done in 5.2 min
+PARA BLOCKED (link#386) — 5 modelled group(s) touching a line on PARA's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: CARP, FINA, LBTN, NATR, PARS.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:11:19 base PARA done in 3.2 min
+PARS BLOCKED (link#386) — 2 modelled group(s) touching a line on PARS's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINA, LBTN.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:18:16 base PARS done in 6.9 min
+FINA BLOCKED (link#386) — 9 modelled group(s) touching a line on FINA's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: FINL, FIRE, INGR, LBTN, LOMI, MESI, OSPK, TOOD, UOMI.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:23:24 base FINA done in 5.1 min
+LBTN BLOCKED (link#386) — 1 modelled group(s) touching a line on LBTN's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: UBTN.
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+18:27:55 base LBTN done in 4.5 min
+18:28:34 recompute PARS: streams_access unchanged
+18:28:34 variants: starting 4 workers
+starting worker pid=25422 on localhost:11649 at 18:28:34.720
+starting worker pid=25425 on localhost:11649 at 18:28:34.720
+starting worker pid=25424 on localhost:11649 at 18:28:34.720
+starting worker pid=25423 on localhost:11649 at 18:28:34.720
+18:28:35 variants: workers 25425:48718 25422:48719 25424:48721 25423:48720
+18:28:35 variant default into score712p_default (PARS), 4 jobs
+18:32:42 variant default PARS steps (min): classify 1.00, connect 2.92, digest_working 0.00, digest_persist 0.01
+18:32:42 variant default PARS done in 3.9 min (habitat 1c80defe)
+18:32:42 variant default: 1 groups in 4.1 min at 4 jobs
+18:32:45 variant default_before into score712p_default_before (PARS), 4 jobs
+18:36:14 variant default_before PARS steps (min): classify 0.89, connect 2.17, digest_working 0.00, persist 0.30, copy_access_analyze 0.01, gate 0.01, digest_persist 0.00
+18:36:14 variant default_before PARS done in 3.4 min (habitat a4d2d8a3)
+18:36:14 variant default_before: 1 groups in 3.5 min at 4 jobs
+18:36:14 build all done in 38.7 min
+END rc 0

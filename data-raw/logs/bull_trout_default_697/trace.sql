@@ -28,8 +28,8 @@ FOREACH p IN ARRAY ARRAY['score712p_','score712c_'] LOOP
  END LOOP;
 END LOOP;
 ALTER TABLE diffs ADD COLUMN cls text;
-UPDATE diffs SET cls = CASE
-  WHEN sp <> 'BT' OR flag NOT IN ('rearing', 'lake_rearing', 'wetland_rearing') THEN 'unclassed'
+UPDATE diffs d SET cls = CASE
+  WHEN d.sp <> 'BT' OR flag NOT IN ('rearing', 'lake_rearing', 'wetland_rearing') THEN 'unclassed'
   WHEN after AND flag = 'rearing' AND gradient > 0.1049 AND gradient <= 0.1349
     THEN 'in the band (0.1049, 0.1349]'
   WHEN edge_type IN (1050, 1100, 1150, 1200, 1300, 1350, 1400, 1450, 1475) OR flag <> 'rearing'

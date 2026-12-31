@@ -52,11 +52,11 @@ lnk_pipeline_run(conn, aoi = "PARS", cfg = cfg, loaded = loaded,
 lnk_rollup_wsg(conn, aoi = "PARS", species = c("BT", "GR"),
                schema = "fresh_default")
 #>    wsg species accessible_km accessible_observed_km accessible_unobserved_km
-#> 1 PARS      BT       6882.15                 815.31                  6066.83
-#> 2 PARS      GR       4441.86                 590.11                  3851.75
+#> 1 PARS      BT       6882.15                 953.72                  5928.43
+#> 2 PARS      GR       4608.68                 369.82                  4238.86
 #>   spawning_km rearing_km rearing_lake_connection_km
-#> 1     1682.72    2624.20                      40.16
-#> 2      983.83    1398.15                      30.09
+#> 1     1682.66    2778.29                      40.16
+#> 2     1095.23    1694.73                      31.35
 ```
 
 Change a threshold, run again, and compare. Each run records its inputs, its parameters and the source versions its data was loaded from, in log tables beside its results.

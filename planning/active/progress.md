@@ -6,6 +6,11 @@
 - Created branch `712-backlog-move-53-bull-trout-s-rearing-gra` off origin/main
 - Scaffolded PWF baseline from issue #712 with the drafted phases
 
+## Session 2026-12-31 (UTC)
+
+- Decision 1 answered by the owner: 13.5 % (0.1349); plan re-based on it (`56eeb770`)
+- Phase 1: `973418cf`; inputs `d5ac3acd`; Phase 2 and the vignette, README figure; Phase 3 built from `d5ac3acd` (38.7 and 81.7 min); Phases 3 to 5 written up
+
 ### Resume
 
 ```
