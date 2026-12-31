@@ -13,7 +13,7 @@
 | Species | Stage | Cell | `default` | `default_tuned` | Table status | `holds_196` |
 |---|---|---|---|---|---|---|
 | BT | rear | `rear_mad_min` | 0.021 | **0.35** | fitted | FALSE |
-| BT | rear | `rear_gradient_max` | 0.1049 | 0.1049 | fitted | TRUE |
+| BT | rear | `rear_gradient_max` | 0.1349 | **0.1049** | fitted | TRUE |
 | BT | rear | near-river pair | none | none (fitted rule has none) | fitted | TRUE |
 | BT | spawn | `spawn_channel_width_min` | 2 | 2 | fitted (`cw`) | TRUE |
 | BT | spawn | `spawn_gradient_max` | 0.0549 | 0.0549, **kept** (published 0.25) | fitted (`cw`) | FALSE |
@@ -43,7 +43,7 @@ Retired with #480: link's own calibrations in `default_tuned` (BT `rear_gradient
 
 ## What it changes, and where each change comes from
 
-Built before #583 (GR 0.0349 and 4 m, CH 0.28 in `default`) and before #690 (CH, CO and ST rearing stopped at the maxima). Built on one segmentation (`default`'s base over the closure of the nine BT groups of #331, PARS, BULK and MORR; `default_tuned` and `default_mad`, which is `default` with every group on `mad` on wet with fill, classified as bundle variants on it), rearing and spawning km in the two groups that between them hold BT, GR, CH, CO and ST (`km_pars_bulk.csv`):
+Built before #583 (GR 0.0349 and 4 m, CH 0.28 in `default`), #690 (CH, CO and ST rearing stopped at the maxima) and #697 (BT rearing at 0.1049 in `default`). Built on one segmentation (`default`'s base over the closure of the nine BT groups of #331, PARS, BULK and MORR; `default_tuned` and `default_mad`, which is `default` with every group on `mad` on wet with fill, classified as bundle variants on it), rearing and spawning km in the two groups that between them hold BT, GR, CH, CO and ST (`km_pars_bulk.csv`):
 
 | Group | Species | Spawn `default` | Spawn `default_mad` | Spawn `default_tuned` | Rear `default` | Rear `default_mad` | Rear `default_tuned` |
 |---|---|---|---|---|---|---|---|
@@ -80,7 +80,7 @@ On the held-out BT groups `default_tuned` keeps 6,315 km of rearing against `def
 
 ## The evidence behind `default`'s gradient and width values
 
-Measured 2026-09 for #284, before `default_tuned` read knowledge's table; `default` still holds these values.
+Measured 2026-09 for #284, before `default_tuned` read knowledge's table; `default` holds these values.
 
 | Species | Threshold | `default` | Confidence |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Measured 2026-09 for #284, before `default_tuned` read knowledge's table; `defau
 | CH | `rear_channel_width_min` | 1.5 | medium |
 | CH | `spawn_gradient_min` | 0 | high |
 | BT | `spawn_gradient_max` | 0.0549 | medium |
-| BT | `rear_gradient_max` | 0.1049 | medium (link's 0.1349, scored in #284, retired) |
+| BT | `rear_gradient_max` | 0.1349 | medium (0.1049 until #697; [`habitat_baselines.md`](habitat_baselines.md)) |
 | BT | `spawn_channel_width_min` | 2 | medium |
 | BT | `rear_channel_width_min` | 1.5 | medium |
 | BT | `spawn_gradient_min` | 0 | medium |
@@ -132,7 +132,7 @@ The observations say 3–4.5 % still carries real spawning (14 observations), so
 
 bcfishobs gives BT **no life stage or activity at all**. BT and DV records are pooled (Method changes above), as the pipeline already pools them for access. Presence marked DV in 140 of 158 BT groups at the time (2026-09; the table has since been resynced, [`species_pooling.md`](species_pooling.md)), and the DV records are mostly Skeena and interior; the DV spawning records are mostly in MORR, ZYMO and BULK. The only staged char evidence comes from the DV records: in the committed evidence sets (`data-raw/logs/habitat_thresholds_284/`) 59 spawning and 587 rearing records; the 2026-09 first pass, over every Skeena group before the Hazelton split, counted 82 and 1,042 accessible and 76 and 991 gradient-tested, and the spawning-gradient figures below are from that first pass.
 
-**Rearing gradient — the observations argued for 0.1349; `default` keeps 0.1049.** `default_tuned` carried 0.1349 from #284 until #480; knowledge's table fits 0.1049 (`holds_196` TRUE), so it reads 0.1049 now.
+**Rearing gradient — 0.1349, as the observations argued (#697, the owner).** `default_tuned` carried 0.1349 from #284 until #480; knowledge's table fits 0.1049 (`holds_196` TRUE), so it reads 0.1049.
 
 | Evidence | n | P95 | Rule |
 |---|---|---|---|
@@ -142,7 +142,7 @@ bcfishobs gives BT **no life stage or activity at all**. BT and DV records are p
 
 - Pooled selection is about 0.7 from 5 to 12 %, dropping to 0.41 at 12–15 % and 0.24 at 15–20 %. DV rearing records are selected (ratio ≥ 1) from 6 % to 12 % (1.43 at 10.5–12 %) and drop to 0.72 at 12–15 %.
 - The literature agrees: Isaak et al. (2015) trim natal habitat at 15 % (under 1 % of occurrences above it), with a maximum habitat slope of 14.7 %; Porter et al. (2008) found BT CPUE highest in the steeper Thompson streams.
-- FISS presence sites (n 15) have a P95 of 0.106: fewer, but they do not contradict it. The current 0.1049 has no source.
+- FISS presence sites (n 15) have a P95 of 0.106: fewer, but they do not contradict it. The earlier 0.1049 had no source.
 
 All-stage use includes adults, so this infers rearing from occurrence.
 

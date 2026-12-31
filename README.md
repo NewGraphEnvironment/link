@@ -32,13 +32,13 @@ library(link)
 cfg    <- lnk_config("default")
 loaded <- lnk_load_overrides(cfg)
 
-th <- loaded$parameters_habitat_thresholds
+th <- as.data.frame(loaded$parameters_habitat_thresholds)
 th[th$species_code %in% c("BT", "GR"),
    c("species_code", "spawn_gradient_max", "spawn_channel_width_min",
      "rear_gradient_max", "rear_channel_width_min")]
 #>   species_code spawn_gradient_max spawn_channel_width_min rear_gradient_max rear_channel_width_min
 #> 1           BT             0.0549                       2            0.1349                    1.5
-#> 2           GR             0.0249                       3            0.0549                    1.5
+#> 5           GR             0.0249                       3            0.0549                    1.5
 ```
 
 Run it for a watershed group, then sum the habitat each species can reach:
