@@ -11,6 +11,8 @@
 - Decision 1 answered by the owner: 13.5 % (0.1349); plan re-based on it (`56eeb770`)
 - Phase 1: `973418cf`; inputs `d5ac3acd`; Phase 2 and the vignette, README figure; Phase 3 built from `d5ac3acd` (38.7 and 81.7 min); Phases 3 to 5 written up
 
+- `/code-check branch` round 1: 3 findings, all fixed, none inside a fix. Sentences reworded: the register's test (`habitat_baselines.md`, `CLAUDE.md`, `task_plan.md`, both issue bodies), "The literature agrees" (`habitat_thresholds.md`), a new departure 7 and one clause in `default_vs_bcfishpass.md`. Next: rounds 2 and 3, the verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`
+
 ### Resume
 
 ```

@@ -141,7 +141,7 @@ bcfishobs gives BT **no life stage or activity at all**. BT and DV records are p
 | DV rearing-staged | 587 | 0.154 | — |
 
 - Pooled selection is about 0.7 from 5 to 12 %, dropping to 0.41 at 12–15 % and 0.24 at 15–20 %. DV rearing records are selected (ratio ≥ 1) from 6 % to 12 % (1.43 at 10.5–12 %) and drop to 0.72 at 12–15 %.
-- The literature agrees: Isaak et al. (2015) trim natal habitat at 15 % (under 1 % of occurrences above it), with a maximum habitat slope of 14.7 %; Porter et al. (2008) found BT CPUE highest in the steeper Thompson streams.
+- The literature reads both ways ([`habitat_baselines.md`](habitat_baselines.md)); for it, Isaak et al. (2015) trim natal habitat at 15 % (under 1 % of occurrences above it), with a maximum habitat slope of 14.7 %; Porter et al. (2008) found BT CPUE highest in the steeper Thompson streams.
 - FISS presence sites (n 15) have a P95 of 0.106: fewer, but they do not contradict it. The earlier 0.1049 had no source.
 
 All-stage use includes adults, so this infers rearing from occurrence.

@@ -123,7 +123,7 @@ kept 15 % on 2026-12-28, before the Northwest Territories curve and link's own t
 
 - [ ] The pre-run gate before the next provincial run, since `inst/extdata/` changed; that run re-models every `default`-family group
 - [ ] The published maps keep `default` at the old value until it is exported again; the habitat review set and its tiles are rebuilt after that export
-- [ ] Tell the knowledge repository `default` holds 0.1349 and why: its register proposes 0.15 and a test there compares the two, on the owner's word
+- [ ] Tell the knowledge repository `default` holds 0.1349 and why: its register proposes 0.15, and its tests skip a `proposed` row, so nothing there flags the difference, on the owner's word
 - [ ] What the value moves under `mad`, from move 17's `default_mad` run
 - [ ] Drop `score712p_*`, `score712c_*`, their working schemas, `score480_default_bt1349`, and the worktrees, on the owner's word
 
