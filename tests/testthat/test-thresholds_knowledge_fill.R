@@ -135,6 +135,15 @@ test_that("a kept cell keeps default's value, and a stale keep refuses", {
   expect_match(r2$text, "keep_cells names cells no fitted row fills")
 })
 
+# default's file with one species' rearing maximum at another value.
+base_with_max <- function(sp, value) {
+  b <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
+  b$rear_mad_max[b$species_code == sp] <- value
+  f <- tempfile(fileext = ".csv")
+  utils::write.csv(b, f, row.names = FALSE, na = "NA", quote = TRUE)
+  f
+}
+
 test_that("the rearing maxima no fish record set are opened, and no other (#690)", {
   base <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
   r <- run_fill(fill_table())
@@ -144,19 +153,21 @@ test_that("the rearing maxima no fish record set are opened, and no other (#690)
     expect_equal(cell(r$out, sp, "rear_mad_max"), 9999, info = sp)
     expect_match(r$text, paste0(sp, ":rear_mad_max opened"), fixed = TRUE)
   }
-  expect_equal(cell(r$out, "WCT", "rear_mad_max"), 40)
+  # WCT's is open in default itself (link#717), so the script opens nothing:
+  # with default's old limit back, it comes through.
+  expect_equal(cell(base, "WCT", "rear_mad_max"), 9999)
+  expect_equal(cell(r$out, "WCT", "rear_mad_max"), 9999)
+  expect_no_match(r$text, "WCT:rear_mad_max", fixed = TRUE)
   expect_equal(cell(r$out, "WCT", "spawn_mad_max"), 59.15)
+  r40 <- run_fill(fill_table(), base = base_with_max("WCT", 40))
+  expect_identical(r40$status, 0L, info = r40$text)
+  expect_equal(cell(r40$out, "WCT", "rear_mad_max"), 40)
 })
 
 test_that("an open_cells entry that no longer fits refuses", {
   # default's own limit already open: nothing is left to open.
-  base <- utils::read.csv(fill_base(), stringsAsFactors = FALSE)
   for (v in c(9999, NA)) {
-    b <- base
-    b$rear_mad_max[b$species_code == "CO"] <- v
-    f <- tempfile(fileext = ".csv")
-    utils::write.csv(b, f, row.names = FALSE, na = "NA", quote = TRUE)
-    r <- run_fill(fill_table(), base = f)
+    r <- run_fill(fill_table(), base = base_with_max("CO", v))
     expect_false(identical(r$status, 0L), info = v)
     expect_match(r$text, "open_cells names cells already open in", fixed = TRUE)
     expect_match(r$text, "CO:rear_mad_max", fixed = TRUE)
@@ -213,8 +224,10 @@ test_that("only the filled and opened cells differ from default's file", {
 })
 
 test_that("--underpowered fills that key alone and opens its discharge maximum (#700)", {
-  plain <- run_fill(fill_table())
-  r <- run_fill(fill_table(), more = "--underpowered=WCT_rear")
+  # A base that still has the limit (default's until link#717): it is opened.
+  f <- base_with_max("WCT", 40)
+  plain <- run_fill(fill_table(), base = f)
+  r <- run_fill(fill_table(), base = f, more = "--underpowered=WCT_rear")
   expect_identical(r$status, 0L, info = r$text)
   expect_equal(cell(r$out, "WCT", "rear_gradient_max"), 0.25)
   expect_equal(cell(r$out, "WCT", "rear_mad_min"), 0.03)
@@ -226,6 +239,25 @@ test_that("--underpowered fills that key alone and opens its discharge maximum (
   want$rear_gradient_max[i] <- 0.25
   want$rear_mad_max[i] <- 9999
   expect_equal(r$out, want)
+})
+
+test_that("--underpowered leaves a maximum default already has open, and refuses a blank one (#717)", {
+  plain <- run_fill(fill_table())
+  r <- run_fill(fill_table(), more = "--underpowered=WCT_rear")
+  expect_identical(r$status, 0L, info = r$text)
+  expect_match(r$text, "WCT:rear_mad_max already open", fixed = TRUE)
+  expect_no_match(r$text, "WCT:rear_mad_max opened", fixed = TRUE)
+  want <- plain$out
+  want$rear_gradient_max[want$species_code == "WCT"] <- 0.25
+  expect_equal(r$out, want)
+  # Blank is no limit but no range either: the filled minimum would stand
+  # beside no maximum, and fresh's BETWEEN would pass nothing.
+  r2 <- run_fill(fill_table(), base = base_with_max("WCT", NA),
+                 more = "--underpowered=WCT_rear")
+  expect_false(identical(r2$status, 0L))
+  expect_match(r2$text, "open_cells names cells already open in", fixed = TRUE)
+  expect_match(r2$text, "WCT:rear_mad_max", fixed = TRUE)
+  expect_null(r2$out)
 })
 
 test_that("--underpowered refuses a name that is not an underpowered key", {

@@ -104,3 +104,6 @@ mandate; the merge stays with me.
 - Merged origin/main (0.128.0, #712 in). Moved since the park: `default`'s thresholds, manifest and README, `test-lnk_config.R`, `research/habitat_thresholds.md`, `RUNBOOK.md`, `NEWS.md`, all #712's; no phase changes. `habitat_thresholds.md` is now 1 word under its limit, not 13
 - Decision 1 answered (c) on the issue; recorded
 - Phase 1: both contracts say what the records show; the new assertions failed on the old words (3 in each file) and pass on the new. Every fact in the issue's sentences read against the merged write-up
+- Phase 2, option (c): the cell opened in `default`, the fill script and its tests changed, both tuned files written again, the record in `research/habitat_baselines.md`. The new test failed on the old script (the blocker the Plan review named). `research/habitat_validation.md` and `habitat_discharge.md` also stated the caps, which the plan had not listed
+- A wrong turn: the first draft said the 896.2 km was the most the change can add. It is the most *large river* it can add; a new reach can connect a smaller stream to spawning
+- Phase 3: `NEWS.md` and the issue's body

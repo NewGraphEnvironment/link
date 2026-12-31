@@ -248,13 +248,13 @@ provenance:
     checksum: sha256:7942a8031b4ce2e4c7e76620c0d3721796f400eca84e5833d99f75c70f0b693f
     shape_checksum: sha256:2350b190b48ca5e78b576450b72888d96cc922ffb2c7d4eb976e1fa8504f8ee0
   parameters_habitat_thresholds.csv:
-    source: link (fresh's copy plus MAD ranges for BT, GR, KO and RB converted from the width minima, link#307; GR's rearing gradient 0.0549 and spawning width 3, and CH's rearing MAD 0.5, from NewGraphEnvironment/knowledge@cd0208c4 inst/method/baselines.csv, link#580, link#588; GR's spawning MAD 0.2, converted from the earlier 4 m width, kept as a placeholder; BT's rearing gradient 0.1349, the owner's judgement from field experience in BC with link's held-out check against fish records, link#697)
+    source: link (fresh's copy plus MAD ranges for BT, GR, KO and RB converted from the width minima, link#307; GR's rearing gradient 0.0549 and spawning width 3, and CH's rearing MAD 0.5, from NewGraphEnvironment/knowledge@cd0208c4 inst/method/baselines.csv, link#580, link#588; GR's spawning MAD 0.2, converted from the earlier 4 m width, kept as a placeholder; BT's rearing gradient 0.1349, the owner's judgement from field experience in BC with link's held-out check against fish records, link#697; WCT's rearing MAD maximum opened, from a 40 no fish record set, link#717)
     path: inst/extdata/parameters_habitat_thresholds.csv
     upstream_sha: 7f12d99115b7d20302d5ed043188cb870f90f83b
     upstream_version: fresh@v0.33.0
     derived_from: NewGraphEnvironment/fresh@v0.33.0 inst/extdata/parameters_habitat_thresholds.csv, itself smnorris/bcfishpass@4699d0f parameters/example_newgraph/parameters_habitat_thresholds.csv (+ fresh#104 edge_types columns)
     synced: '2026-12-30'
-    checksum: sha256:dbdce14698d4529793da7a98dbad06e9bc18d28316ca86887d744c841cc9e535
+    checksum: sha256:d38aff7dd9d45fdd6e5f6b120aaa6c598778642a971c2299ad2b207987deb52c
     shape_checksum: sha256:b837e5dabbce8e69488a1523214bf111827682e4edf87526557231c377fa538e
   parameters_habitat_method.csv:
     source: link (frozen copy; not csv-synced, link#286). Moving a group to mad is a reviewed edit here

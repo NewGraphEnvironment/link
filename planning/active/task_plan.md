@@ -23,36 +23,29 @@ Mechanism, decided in the plan (2026-12-30):
 - [x] A test that reads the segment contract's lines, joins the wrapped comment and finds the cutthroat and the bull trout finding in it, since parsing drops comments and nothing else holds it (`test-lnk_review_build.R`)
 - [x] No other tracked file outside `planning/`, `data-raw/logs/` and `CLAUDE.md`'s history still says cutthroat was not checked (search, with a term that does match as the control)
 
-## Phase 2: Cutthroat's 40 m³/s, as decision 1 is answered
+## Phase 2: Cutthroat's 40 m³/s, opened in `default` and `default_tuned` (decision 1, option c)
 
 - [x] Record every bundle's `config_hash` before the first edit (`config_before.csv`), with #712 merged in, so it is `origin/main`'s at 0.128.0
-- [ ] `data-raw/logs/cutthroat_limit_717/`: `above_limit.R` (read-only), `above_limit.csv` (by group and river, above 40 m³/s: accessible km, km `default_tuned` rears, km it does not) and a short `README.md` naming the builds and the flow load. It reads `fresh_default_tuned` for the 14 groups it holds, and `fresh_default`'s line outside lakes and reservoirs for SHUL and USHU, as an upper bound. Expected: 896.2 km not drawn over the 14, 74.3 of it on the Elk; about 145 at most in the other two
-- [ ] `research/habitat_discharge_models.md`, the fill's list of finite maxima in `default_tuned` ("CH 100, CO 40, ST 60, WCT 40"): the first three were opened by #690. Correct it under any option, WCT's too under (b) or (c)
-- [ ] Under (a), the reason in three places, each found by a search afterwards: `inst/extdata/configs/default_tuned/README.md` (where it says WCT keeps `default`'s maxima; the reason is for rearing's 40, not spawning's 59.15), `research/habitat_thresholds.md` (the open maxima paragraph), and a comment at `open_cells` in `data-raw/thresholds_knowledge_fill.R`. The comment says what would reopen it, and agrees with the last paragraph of `default_tuned_review/README.md`. No bundle's `config_hash` moves
-- [ ] Under (b), in place of the line above:
-  - `WCT:rear_mad_max` in `open_cells` with its reason; run the script for both bundles (tried 2026-12-30: one cell of `default_tuned` moves, `default_tuned_review`'s file is unchanged byte for byte)
-  - `default_tuned/config.yaml`: description, `source`, `synced` and checksum; `default_tuned_review/config.yaml`: its "Two cells differ" text and `source`
-  - `test-lnk_config.R`: the review bundle's difference from its parent (one cell now, titles included), a row in the table of cells `default_tuned` changes, the maxima by bundle. `test-thresholds_knowledge_fill.R`: the opened cells and the changed-cell list; the spawning 59.15 stays pinned
-  - both bundles' READMEs, `research/habitat_thresholds.md`, `RUNBOOK.md` §7
-  - `config_hash` moves for `default_tuned`, `default_tuned_parent`, `default_tuned_xing` and `default_tuned_review`, and no other
-- [ ] Under (c), (b) with these differences, started only after #712 has merged:
-  - WCT's cell is opened in `default`'s own file and is not in `open_cells`. The script then stops for `--underpowered=WCT_rear`, which always adds that cell (reproduced 2026-12-30): it must skip a cell already open in the base, with a test
-  - `default/config.yaml` (`source`, `synced`, checksum), the READMEs of `default` and `default_mad`; `default_tuned`'s file and checksum change too, and WCT is then no difference between the two
-  - the tests that expect 40 for WCT on `default`'s base; `bcfishpass`, `default_extrabreaks` and `default_rearbreaks` keep it
-  - `config_hash` moves for ten bundles: `default`, `default_xing`, `default_mad`, `default_parent`, `default_minimal`, `default_minimal_mad` and the four of (b)
-- [ ] The fill script reproduces both committed tuned files, and the test of that is reported as run, since it skips without a network
-- [ ] The research word-limit check passes on both research files; `research/habitat_thresholds.md` sits 13 words under its limit, so cut as many words as go in
+- [x] `data-raw/logs/cutthroat_limit_717/`: `above_limit.R` (read-only), `above_limit.csv`, `README.md`. As expected: 896.2 km not drawn over the 14 groups, 74.3 of it on the Elk; at most 144.5 in SHUL and USHU
+- [x] WCT's cell opened in `default`'s own file, not in `open_cells`; the fill script leaves a maximum the base has open when `--underpowered` names its key, and still refuses a blank one, each with a test
+- [x] The script run for both tuned files: one cell of `default_tuned` moves, `default_tuned_review`'s file is unchanged
+- [x] Manifests: `default` and `default_tuned` (source or description, checksum), `default_tuned_review` (one cell differs), `default_mad` (description)
+- [x] Tests: the review bundle's one cell, the maxima by bundle (13 bundles), the opened cells; spawning's 59.15 stays pinned
+- [x] READMEs of `default`, `default_mad`, `default_tuned`, `default_tuned_review`; `RUNBOOK.md` §6b and §7
+- [x] Research: `habitat_baselines.md` (the decision and its evidence), `habitat_thresholds.md`, `habitat_discharge.md`, `habitat_discharge_models.md`, `habitat_validation.md`, `minimal_network.md`, the index; each under the word limit
+- [x] `config_hash` moves for the ten named bundles and no other; no token moves (`config_after.csv`)
+- [x] The fill script reproduces both committed tuned files (the test ran, not skipped)
 
 ## Phase 3: Release text
 
-- [ ] `NEWS.md`: one bullet for the words and one for the limit's decision, under the development heading, no version changed; `Bump: patch` in the pull request body under (a), `Bump: minor` under (b) or (c)
-- [ ] The issue's body ticked, with the decision under `## Decisions`
+- [x] `NEWS.md`: one bullet for the limit and one for the words, under the development heading, no version changed; `Bump: minor` in the pull request body
+- [x] The issue's body ticked, with the decision under `## Decisions`
 
 ## Owed at the end (reported, done after merge)
 
 - [ ] Rebuild the review map's tiles from the published review set and publish them, from a clean checkout of the merged commit, so the map shows the new words; then read `keys.json` back. The tiles' `recipe_id` changes, since the contract is in their recipe; the set's does not until it is next built
 - [ ] Tell the map's own repository that the fourth limit's text changed
-- [ ] Under (b) or (c) only: run the tuned builds again before anything starts from them. `barriers_seed.R` and the crossing layer refuse a build whose `config_hash` is not its bundle's, which is every group in `fresh_default_tuned` now. The published `default_tuned_parent` keeps the old limit until it is exported again
+- [ ] Run the tuned builds again before anything starts from them, and every `default`-family group at the next provincial run (this merges before move 17's pre-run gate, or those builds are owed again). `barriers_seed.R` and the crossing layer refuse a build whose `config_hash` is not its bundle's, which is every group in `fresh_default_tuned` now. The published `default_tuned_parent` keeps the old limit until it is exported again
 
 ## Validation
 

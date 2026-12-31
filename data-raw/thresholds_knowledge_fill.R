@@ -29,9 +29,10 @@
 #
 # --underpowered=<SPECIES>_<stage> fills one `underpowered` key as well, as if it
 # were fitted, and opens its stage's discharge maximum, since the published rule
-# has none (link#700). It is for a bundle that only shows the rule beside
-# `default`, the habitat review map's default_tuned_review; default_tuned adopts
-# no underpowered rule, so its file is refused as the output.
+# has none (link#700); one the base already has open is left as it is. It is for
+# a bundle that only shows the rule beside `default`, the habitat review map's
+# default_tuned_review; default_tuned adopts no underpowered rule, so its file is
+# refused as the output.
 #
 # The table is read at a pinned tag, and its md5 must match the one pinned here:
 # a moved tag refuses rather than writing other numbers under the same name.
@@ -57,7 +58,9 @@ keep_cells <- c(
 )
 
 # Discharge maxima opened, as "<species>:<column>" = reason. default's limits
-# came with its table; the published rules carry no maximum.
+# came with its table; the published rules carry no maximum. WCT:rear_mad_max is
+# not here because default's own is open (link#717): if default's limit comes
+# back, so does default_tuned's.
 open_value <- 9999
 open_cells <- c(
   "CH:rear_mad_max" = paste(
@@ -156,10 +159,17 @@ if (!is.null(under)) {
          call. = FALSE)
   }
   fill <- rbind(fill, tbl[key, , drop = FALSE])
-  opened <- paste0(tbl$species_code[key][1], ":", tbl$stage[key][1], "_mad_max")
-  open_cells[[opened]] <- paste(
-    "the published rule has no upper discharge limit; drawn for review, not adopted",
-    "(link#700, 2026-12-28)")
+  under_col <- paste0(tbl$stage[key][1], "_mad_max")
+  opened <- paste0(tbl$species_code[key][1], ":", under_col)
+  # Open in the base already (WCT rearing's, link#717): nothing to open. A blank
+  # one is not open here: it still refuses below.
+  under_max <- base[[under_col]][base$species_code == tbl$species_code[key][1]]
+  under_open <- length(under_max) == 1L && !is.na(under_max) && under_max >= open_value
+  if (!under_open) {
+    open_cells[[opened]] <- paste(
+      "the published rule has no upper discharge limit; drawn for review, not adopted",
+      "(link#700, 2026-12-28)")
+  }
 }
 if (any(!nzchar(fill$config))) {
   stop("a row to fill names no config", call. = FALSE)
@@ -195,7 +205,11 @@ set_cell <- function(sp, col, val) {
   }
   out[[col]][i] <<- val
 }
-log_rows <- character()
+log_rows <- if (!is.null(under) && under_open) {
+  sprintf("%s already open in %s", opened, base_csv)
+} else {
+  character()
+}
 kept <- character()
 
 for (sp in unique(fill$species_code)) {
