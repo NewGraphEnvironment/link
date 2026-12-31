@@ -43,16 +43,17 @@ Mechanism, decided in the plan (2026-12-30):
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] Rebuild the review map's tiles from the published review set and publish them, from a clean checkout of the merged commit, so the map shows the new words; then read `keys.json` back. The tiles' `recipe_id` changes, since the contract is in their recipe; the set's does not until it is next built
+- [ ] Build the review map's tiles again from the published review set, from a clean checkout of the merged commit, publish them, and read the published limits back, so the map shows the new words. The tiles' recipe changes, since the contract is in it; the set's does not until it is next built
 - [ ] Tell the map's own repository that the fourth limit's text changed
-- [ ] Run the tuned builds again before anything starts from them, and every `default`-family group at the next provincial run (this merges before move 17's pre-run gate, or those builds are owed again). `barriers_seed.R` and the crossing layer refuse a build whose `config_hash` is not its bundle's, which is every group in `fresh_default_tuned` now. The published `default_tuned_parent` keeps the old limit until it is exported again
+- [ ] Build the tuned configs again before anything starts from them, since a build whose config hash is not its bundle's is refused as a source, which is now every group held under `default_tuned`. The published `default_tuned_parent` keeps the old limit until it is exported again
+- [ ] Merge this before the pre-run gate of backlog move 17 (#502), or its builds of every `default`-family config are owed again
 
 ## Validation
 
 - [x] Tests pass (118 files; `test-study_area_legs.R`'s timing bound failed once under load and passes alone)
 - [x] `/code-check branch`: five rounds, ended by enumeration (`review-verdict.md`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved:
 
