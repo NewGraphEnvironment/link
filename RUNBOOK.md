@@ -2234,7 +2234,8 @@ per group:
   counts as rainbow trout where RB is marked present; a rainbow trout record never counts as
   steelhead, so a resident rainbow above a falls cannot open steelhead access. The two are one
   species (*O. mykiss*) whose juveniles cannot be told apart in the field: 58 % of RB records sit
-  in water steelhead can reach, and 348 ST records sit above a barrier no steelhead lift opens
+  in water steelhead can reach (no natural barrier below; dams, and whether steelhead live there,
+  are not counted), and 348 ST records sit above a barrier no steelhead lift opens
   (`data-raw/logs/rb_st_497/`). Counted as RB, a steelhead record takes RB's date floor (none),
   so undated and pre-1990 ones cut and set RB's code 2; a lift still needs a dated record (§5).
   RB's top record per line is then the higher of the RB and steelhead tops, which moved in 77
@@ -3738,7 +3739,9 @@ the version, time and run that made it. It drops nothing: the operator reads it 
 
 **Build one group once at a time on one database.** Two builds of a group share
 `working_<wsg>` whatever their configs or code, so the second drops the first's tables. Before
-reading or dropping a working schema, read whose it is from its comment.
+reading or dropping a working schema, read whose it is from its comment. The same holds for a
+recompute: `lnk_access()` drops and rebuilds `zz_lnk_streams_<wsg>` in the persist schema, so a
+measurement that calls it beside a live recompute of that group drops the other's table.
 
 ### A stalled statement leaves samples (link#487)
 

@@ -5,8 +5,10 @@ file; `L<n>.<k>` is its k-th paragraph, list item or bold-led paragraph. `kept-a
 quoted. `log`: a dated record under
 `data-raw/logs/` holds it, true of that run and not re-checked since. `moved-to`: this branch put it there. `story`: history, in an archive, a log or `NEWS.md`. `stale`: no longer true, with what
 overtook it. `owed`: a step, with the issue that holds it, or `unfiled draft`
-(listed in `findings.md` and the pull request, for the owner's word), `machine note` or `done`. `here`: still in `CLAUDE.md`. Each quotation was checked against
-its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 120 log, 108 stale, 62 here, 30 moved-to.
+(listed in `findings.md` and the pull request, for the owner's word), `machine note`, `done`,
+`dropped` (reason in `findings.md`), or another repository's to do. `CLAUDE@base` is the old file itself: a later section of it overtook
+the fact. `here`: still in `CLAUDE.md`. Each quotation was checked against
+its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 119 log, 108 stale, 62 here, 31 moved-to.
 
 
 ## L16: Status (2026-11-09) — the open issues are batched into moves: `planning/backlog.md` (#468)
@@ -1324,7 +1326,7 @@ its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 120
 | L840.5 | kept-at | RUNBOOK.md | “every column the walk reads, as record text in `C` order. Tables with equal keys share one walk. The key assumes nothing the walks read changes” |  |
 | L840.5 | log | data-raw/logs/recompute_access_394/README.md | “because `concat_ws()` skips a NULL (153 `fresh_default.barriers` rows have no `localcode_ltree`)” |  |
 | L840.6 | log | data-raw/logs/recompute_access_394/README.md | “In SETN the `pscis` walk (3,016 rows) went from 0.2 to 3.3 s” |  |
-| L840.7 | log | data-raw/logs/recompute_access_394/measure.R | “because lnk_access() builds and drops `<schema>.zz_lnk_streams_<aoi>`, the name a live recompute of the same group uses: a run beside one would drop” |  |
+| L840.7 | moved-to | RUNBOOK.md | `lnk_access()` drops and rebuilds `zz_lnk_streams_<wsg>` in the persist schema |  |
 | L840.7 | owed | #411 | Drop `lnk_access()`'s own scoped streams table, which fresh's walk now builds for itself. | already in body |
 | L840.8 | moved-to | RUNBOOK.md | **Compare two fresh versions from scratch libraries, never by reinstalling the shared one.** |  |
 

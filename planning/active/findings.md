@@ -201,3 +201,9 @@ because both files are on the pre-run gate's list and an edit there voids its re
   had lost (reinstall or `LNK_LOAD=loadall` before a trial run; model before scoring parity; ask, not say, before
   shipping without the sweep; only a skill may file unasked; name the reference a comparison read; an overlay and never a
   forked file). Four were wrong in the old text too.
+- **Second sample,** 24 other sections, 280 rows: 1 wrong sentence, new in `CLAUDE.md` (a crossing was said never to close
+  access; a user-definite barrier at its measure does), and 3 small facts with no living home, all fixed. Two of them sat in the
+  `log` rows already read again, so the sampling stops there: a fresh reader takes every fact whose only
+  record is an archive or a dated log (211), not a sample of them.
+- **The suite:** 118 files, 2,005 tests, 11,156 expectations passed, 0 failed, 0 errors, 5 skipped, each file in its own
+  process from the source tree with no `PG*` variable set.
