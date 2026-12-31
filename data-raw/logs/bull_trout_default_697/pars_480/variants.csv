@@ -1,0 +1,3 @@
+variant,species_code,column,value,flag,obs_stage,step_from,equals_bundle
+default,,,,,,,default
+default_bt1349,,,,,,default,data-raw/logs/bull_trout_default_697/pars_480/default_bt1349

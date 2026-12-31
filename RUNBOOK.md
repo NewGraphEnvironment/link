@@ -1365,7 +1365,8 @@ What follows from it:
   `default_tuned_parent` into its seeded schema. `data-raw/logs/rearing_limits_690/run.sh` is
   that chain, and `proof.R` beside it shows that nothing but the threshold's own habitat moved.
 - **`default_tuned_review` is for the habitat review map alone** (link#700): `default_tuned_parent`
-  (`extends:`) with WCT's published rearing rule drawn, gradient 0.25 and no upper flow. The rule
+  (`extends:`) with WCT's published rearing rule drawn, gradient 0.25 (no upper flow either, but
+  the other two have none since #717). The rule
   rests on six groups, so no other bundle takes it. It shares every token, segment, access code and
   barrier with `default_tuned_parent`, so only `config_hash` tells the two apart, and it reads the
   same `fresh_default_tuned`, `streams_parent` and seeded barrier rows. Build it last, for all five
@@ -2449,6 +2450,8 @@ so a threshold change moved the parity reference too.
   `data-raw/thresholds_knowledge_fill.R` since #480, and its tests pin them. That script
   also opens the maxima the owner chose to open (`open_cells`: CH, CO and ST
   `rear_mad_max`, #690), which no fish record set and the published table does not carry.
+  WCT's is open in `default`'s own file (#717), so the script takes it from there, and
+  `--underpowered` leaves a maximum the base has open as it is.
   `default_tuned_review`'s copy is the script's `--underpowered=WCT_rear` output (#700).
 - **A bundle that declares none falls back to fresh's copy**, with a message, and
   its `config_hash` then covers that file as `fresh:parameters_habitat_thresholds.csv`.
@@ -2622,7 +2625,8 @@ next dispatch.**
   `default_tuned`, `default_mad` and `default_minimal_mad` put every group on `mad` (#480, #598). At `default`'s
   values the two models agreed within about 5 % for these species on #307's build (NATR,
   ADMS, fwapg's discharge without the fill), but not on wet's with the fill: in PARS
-  `mad` reads BT and RB rearing 12–14 % above `cw`, and over PARS and TESR's Yukon groups
+  `mad` reads BT and RB rearing 12–14 % above `cw` (BT's measured at a 10.49 % rearing
+  gradient, before #697 set 13.49 %), and over PARS and TESR's Yukon groups
   GR spawning 11.5 % below it since #583 (`data-raw/logs/grayling_default_580/km.csv`);
   nor for the salmon, whose MAD minima were never converted (`data-raw/logs/default_mad_389/`). Read `research/habitat_discharge.md`
   before moving one. link also skips the stream-order rearing bypass

@@ -1,0 +1,14 @@
+name: default_bt1349
+description: |
+  link#712's bull trout side of the PARS vignette: `default` as it stood at
+  3eda2d94 (link 0.105.0, the commit #480's second variants pass ran from),
+  with the one cell link#697 moves, BT rear_gradient_max 0.1049 -> 0.1349.
+  Classified on #480's PARS segmentation by data-raw/habitat_variants_build.R,
+  so it shares segments and access with score480_default_tuned.
+  Not a shipped bundle.
+
+extends: ../../../../../inst/extdata/configs/default
+
+files:
+  parameters_habitat_thresholds:
+    path: parameters_habitat_thresholds.csv

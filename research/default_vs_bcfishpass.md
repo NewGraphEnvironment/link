@@ -1,6 +1,6 @@
 # default vs bcfishpass — method departures
 
-**Verified:** 2026-11-29 [Not re-run: the WCRP 0.5 multiplier, the Shass Creek figures, Observations §3's +4/+18/+93 km, `csv_only` 60.2 km and the 88.83 to 2.32 km figures.] · **Issues:** #51, #55, #130, #284, #310, #311, #324, #326, #364, #501 ·
+**Verified:** 2026-11-29 [Not re-run: the WCRP 0.5 multiplier, the Shass Creek figures, Observations §3's +4/+18/+93 km, `csv_only` 60.2 km and the 88.83 to 2.32 km figures.] · **Issues:** #51, #55, #130, #284, #310, #311, #324, #326, #364, #501, #697, #717 ·
 **Produced by:** a read of `inst/extdata/configs/{default,bcfishpass}/dimensions.csv`, `parameters_fresh.csv`, `parameters_habitat_thresholds.csv`, `rules.yaml` and `config.yaml`; `R/lnk_rules_build.R`, `R/lnk_compare_rollup.R`, `R/lnk_compare_run.R`, `R/lnk_pipeline_classify.R`; the habitat SQL of a local bcfishpass checkout (`7f444f1b`, not the pinned reference build) and fresh's inclusive `BETWEEN` range predicates (`R/utils.R`). Not re-run: every result figure in "Results", the observations' BABL sockeye buckets and the 5,670-segment count in Departures §6, which keep their dated producers; nothing here was rebuilt. The 2026-05 per-group result tables (link 0.9.0, fresh 0.21.0) were deleted: the bundles have changed too much for them to be read as current.
 
 link ships two bundles: `bcfishpass` (checks link against bcfishpass; parity in `research/bcfishpass_parity.md`) and `default` (link's own method, which departs on purpose). This file records each departure and why. How a result is measured is in `research/bcfishpass_comparison.md`; bcfishpass's own rules, species by species, are in `research/bcfishpass_methodology.md`.
@@ -60,6 +60,14 @@ Earlier text said bcfishpass excludes intermittent streams and `default` include
 
 Decided 2026-10-11 (operator, #324). bcfishpass spawns on width strictly greater than `spawn_channel_width_min`, and discharge strictly greater than `spawn_mad_min`, for every species (`load_habitat_linear_<sp>.sql`, `smnorris/bcfishpass@f8db4b9`; the same test is in the 2026-11-29 checkout). `default` keeps the tie: a segment at exactly the minimum spawns, because fresh's range predicate is inclusive (`BETWEEN`). The `bcfishpass` bundle keeps the tie too (decided 2026-10-27, operator, #326): no fresh option is needed, because widths carry two decimals, so a bundle minimum 0.005 above bcfishpass's would reproduce `>` exactly; that nudge was declined, and the bundle's thresholds stay bcfishpass's values. The tie is not small: on 2026-10-11, 5,670 segments in `fresh.streams` sat at exactly 2.0 m. In BT on the `bcfishpass` bundle it is 1.78 km (PCEA), 4.54 km (FINA) and 5.27 km (PARS) of spawning (`research/bcfp_segmentation_parity.md`).
 
+### 7. Bull trout rear in steeper streams
+
+`default` draws BT rearing to 13.49 % (`rear_gradient_max` 0.1349), bcfishpass to 10.49 % (#697). The value is the owner's judgement with link's held-out check; the basis and what it adds are in [`habitat_baselines.md`](habitat_baselines.md).
+
+### 8. No upper flow limit on westslope cutthroat rearing
+
+`default` leaves WCT's `rear_mad_max` open (9999), bcfishpass stops at 40 m³/s (#717). What the limit rests on is not known, and young cutthroat were caught on the Elk River above it. It is read only in a group sized by discharge (`mad`), so it changes nothing `default` draws; the basis is in [`habitat_baselines.md`](habitat_baselines.md). The other threshold cells that differ are recorded where they were decided: grayling's rearing gradient and spawning width and chinook's rearing discharge minimum there too; the discharge ranges of BT, GR, KO and RB, which bcfishpass leaves blank, in [`habitat_discharge.md`](habitat_discharge.md); and chinook's near-river pair, on through-wetland lines, in [`habitat_rearing_rules.md`](habitat_rearing_rules.md).
+
 ## Results
 
 At link 0.10.0 (fresh 0.21.0, bcfishpass `ea3c5d8`, May 2026), on ADMS, BULK, BABL, ELKR and DEAD, both bundles built the same way:
@@ -79,7 +87,7 @@ Lakes: `frs_habitat_classify()` honours `waterbody_type: L` rules and `lake_ha_m
 
 ### 2. Linear km differs under `default` for rearing, not for spawning
 
-`rearing` km are higher under `default` through the departures above (wetland flow and lake rearing; FWA 1050/1150 and lake centerlines). The size depends on the group's base network: BABL CH +1,376 km (+184 %), DEAD CH +31 km (+24 %), in the 2026-05 results. Spawning predicates are structurally equal between the bundles: the same explicit edge types, `spawn_lake = no`, the same connectivity gating per species, the same spawning thresholds in `parameters_habitat_thresholds.csv` (the discharge minima differ and act only in a group on `mad`), and the same dimension rows except sockeye's `spawn_connected_lake_adjacent` (`yes` in `bcfishpass`, `no` in `default`). The one 2026-05 exception was DEAD steelhead; its cause was not traced. RB is modelled under `default` and has no bcfishpass reference, so its comparison cells are NA.
+`rearing` km are higher under `default` through the departures above (wetland flow and lake rearing; FWA 1050/1150 and lake centerlines; for BT, steeper streams since #697). The size depends on the group's base network: BABL CH +1,376 km (+184 %), DEAD CH +31 km (+24 %), in the 2026-05 results. Spawning predicates are structurally equal between the bundles: the same explicit edge types, `spawn_lake = no`, the same connectivity gating per species, the same spawning thresholds in `parameters_habitat_thresholds.csv` (the discharge minima differ and act only in a group on `mad`), and the same dimension rows except sockeye's `spawn_connected_lake_adjacent` (`yes` in `bcfishpass`, `no` in `default`). The one 2026-05 exception was DEAD steelhead; its cause was not traced. RB is modelled under `default` and has no bcfishpass reference, so its comparison cells are NA.
 
 ### 3. SK spawning — connectivity is honoured
 

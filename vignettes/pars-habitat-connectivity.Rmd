@@ -548,9 +548,10 @@ thr_t <- thr("default_tuned")
 # in the other
 moved <- names(thr_d)[!mapply(function(a, b) identical(as.character(a), as.character(b)),
                               thr_d, thr_t)]
-stopifnot(setequal(moved, c("rear_mad_min", "spawn_river_measure",
+stopifnot(setequal(moved, c("rear_gradient_max", "rear_mad_min", "spawn_river_measure",
                             "spawn_river_discharge_min", "spawn_river_distance_max")))
 stopifnot(thr_d$rear_mad_min == 0.021, thr_t$rear_mad_min == 0.35,
+          thr_d$rear_gradient_max == 0.1349, thr_t$rear_gradient_max == 0.1049,
           thr_t$spawn_river_discharge_min == 1, thr_t$spawn_river_distance_max == 500)
 ```
 
@@ -567,10 +568,13 @@ against `r format(round(km_w$spawning_default), big.mark = ",")` km.
 Both were classified on one segmentation, so every segment is the same reach
 in both.
 
-Four bull-trout cells differ between the two bundles' thresholds. Rearing
-needs a mean annual discharge of at least 0.35 m³/s, where `default` (converted
+Five bull-trout cells differ between the two bundles' thresholds. `default`
+draws rearing in streams up to 13.49 % steep, a limit set by professional
+judgement from field work with bull trout in British Columbia and checked
+against fish records, where the published table's fitted limit is 10.49 %. Under
+`default_tuned`, rearing also needs a mean annual discharge of at least 0.35 m³/s, where `default` (converted
 from its 1.5 m width minimum) asks 0.021 m³/s, so small headwater streams drop
-out of rearing. Spawning gains a near-river exception: a stream within 500 m of
+out of rearing. Its spawning gains a near-river exception: a stream within 500 m of
 a river carrying at least 1 m³/s spawns whatever its own size.
 
 ```{r tuned-table, echo = FALSE}

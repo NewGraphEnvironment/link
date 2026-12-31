@@ -97,7 +97,7 @@ Raw numbers: `lifts.csv` (per species and per group), `lifts_obs.csv`.
 
 - **Segments and accessible km are identical,** every segment matched by line and measures.
 - **The fill values few main stems in these groups,** because wet values nearly every one: 4 edge 1250 segments in BULK (0.25 km) and 6 in PARS (0.34 km). fwapg values none of BULK's.
-- **The switch to `mad` moves most species as it moved `default` on the full network:** BT, RB, CM, PK and ST spawning and rearing within 0.5 percentage points of #389's change (BT rearing in PARS +14.2 % here, +14.0 % there), CO rearing and SK by more (SK rearing −8.9 % against −25.5 %). #389's builds predate #553, `acc-v10` and fresh 0.60.1, so the comparison is across those changes as well as the network; CH and GR are not quoted, #583 having moved their values.
+- **The switch to `mad` moves most species as it moved `default` on the full network:** BT, RB, CM, PK and ST spawning and rearing within 0.5 percentage points of #389's change (BT rearing in PARS +14.2 % here, +14.0 % there), CO rearing and SK by more (SK rearing −8.9 % against −25.5 %). #389's builds predate #553, `acc-v10` and fresh 0.60.1, so the comparison is across those changes as well as the network; CH and GR are not quoted, #583 having moved their values; BT's was measured at a 10.49 % rearing gradient, before #697 set 13.49 %.
 
 ## The tuned thresholds on the parent's gradient: `default_tuned_parent`
 
@@ -109,7 +109,7 @@ Raw numbers: `lifts.csv` (per species and per group), `lifts_obs.csv`.
 - **Rebuilt since with the CH, CO and ST rearing maxima open** (#690, `data-raw/logs/rearing_limits_690/README.md`). Both bundles gain the same km, on rivers above the old limits, so the rise reads CO +2.5 %, CH +1.3 % and ST +1.1 %. Two more differences sit on a changed gradient (3,161; one segment of the Bridge River, for CO and ST). The other figures above stand.
 - **Segments and access hold in a fifth group too, the Elk River** (#700, `data-raw/logs/elk_review_700/README.md`): segments and access are `default_tuned`'s, 11,455 of 38,402 segments read another gradient, and rearing moves by +19.7 km (westslope cutthroat), +1.1 (BT) and −5.8 (RB). There 7 segments' rearing moved in a cluster that holds no changed gradient, counted and not explained.
 
-**Westslope cutthroat's tuned rearing rule draws 2,514.9 km in the Elk River group, against `default`'s 2,049.3.** Both draw 1,935.6; the rule alone draws 579.3 and `default` alone 113.7. Against the same build at `default`'s cutthroat limits (1,884.7 km) it adds 630.2 km: 74.3 on the Elk River above 40 m³/s, 456.5 on slopes over 8.49 %, and 99.4 that join those. Only 4.8 km lie above a 20 % slope, which the access model treats as a barrier, though the rule allows 25 %. The rule rests on six groups, too few to trust, so only `default_tuned_review`, the review map's bundle, draws it.
+**Westslope cutthroat's tuned rearing rule draws 2,514.9 km in the Elk River group, against `default`'s 2,049.3.** Both draw 1,935.6; the rule alone draws 579.3 and `default` alone 113.7. Against the same build at the cutthroat limits `default` then had (1,884.7 km; its 40 m³/s was opened since, #717) it adds 630.2 km: 74.3 on the Elk River above 40 m³/s, 456.5 on slopes over 8.49 %, and 99.4 that join those. Only 4.8 km lie above a 20 % slope, which the access model treats as a barrier, though the rule allows 25 %. The rule rests on six groups, too few to trust, so only `default_tuned_review`, the review map's bundle, draws it.
 
 ## What is not measured
 

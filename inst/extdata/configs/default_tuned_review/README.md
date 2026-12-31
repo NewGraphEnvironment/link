@@ -7,13 +7,15 @@
 | File / key | Value | Role |
 |---|---|---|
 | `schema` | `fresh_default_tuned_review` | Persist schema |
-| `parameters_habitat_thresholds.csv` | `default_tuned`'s but for two cells | Below |
+| `parameters_habitat_thresholds.csv` | `default_tuned`'s but for one cell | Below |
 
 | WCT rearing | here | `default_tuned`, `default_tuned_parent` | published rule |
 |---|---:|---:|---|
 | gradient maximum | 0.25 | 0.0849 | 0.25 |
-| discharge maximum (m³/s) | 9999 (open) | 40 | none |
+| discharge maximum (m³/s) | 9999 (open) | 9999 (open) | none |
 | discharge minimum (m³/s) | 0.03 | 0.03 | 0.03 |
+
+The open maximum was this bundle's own until link#717 opened `default`'s, which `default_tuned` takes.
 
 Everything else is inherited, the rules and the output tokens included (`lnk_vocabulary_resolve(lnk_config("default_tuned_review"))`). The config hash is what tells its builds from `default_tuned_parent`'s.
 
@@ -30,4 +32,4 @@ Rscript data-raw/thresholds_knowledge_fill.R --underpowered=WCT_rear \
   --out=inst/extdata/configs/default_tuned_review/parameters_habitat_thresholds.csv
 ```
 
-Then update the checksums in `config.yaml` (`lnk_config_verify(lnk_config("default_tuned_review"))` reports the drift until you do). The script refuses once the key is no longer underpowered. If it is then `fitted`, `default_tuned` takes the gradient and the minimum, but not the open maximum: add `WCT` to `open_cells` in that script too, or the 40 m³/s limit comes back. With both done this bundle has nothing left to add.
+Then update the checksums in `config.yaml` (`lnk_config_verify(lnk_config("default_tuned_review"))` reports the drift until you do). The script refuses once the key is no longer underpowered. If it is then `fitted`, `default_tuned` takes the gradient and the minimum, and has the open maximum from `default`, so this bundle has nothing left to add.

@@ -1,0 +1,12 @@
+---
+date: 2026-12-30 17:57 MST
+step: variants; focal: PARS; variants: default,default_bt1349
+link: 0.105.0 @ 3eda2d94 (at launch)
+base: default
+variants: data-raw/logs/bull_trout_default_697/pars_480/variants.csv (md5 035cddc0d063e5122367a6b0ced916a8); roles: data-raw/habitat_score/wsg_roles_480.csv (md5 a5c663f182c9576ebe3df093b717ff2b)
+fresh: 0.58.0 @ 6b13be42bf7850cdafc7be2c54db7ac6724a4047
+db: docker fwapg localhost:5432
+base run_uid(s) in score480_default.log: none
+bcfishobs.observations rows: 375962
+thresholds sha256 (12): default=29afa9c2d7f3, default_bt1349=e35bd4aaa0ea
+
