@@ -32,9 +32,9 @@
 #                      for the group and the sub-basin, with the build they
 #                      came from
 #
-# The `default` / `default_tuned` comparison reads one build that classified
-# both bundles on ONE segmentation (data-raw/habitat_variants_build.R, a
-# bundle variant: `tuned_schemas` below), so its segments match one to one.
+# The `default` / `default_tuned` comparison reads two passes over one base's
+# segments (data-raw/habitat_variants_build.R, bundle variants:
+# `tuned_schemas` below), so its segments match one to one.
 #
 # Each config keeps its own segments (link#390): the two schemas break streams
 # at different places once their configs differ, so nothing joins them on
@@ -141,11 +141,17 @@ message("[wsg_vignette_data] accessible km (link|bcfp|diff%): ",
                       accessible$bcfp_km, accessible$diff_pct), collapse = "  "))
 
 # --- bull trout under default and default_tuned, one segmentation ----------
-# The variants build of link#480 (data-raw/logs/default_tuned_480/): `default`'s
-# base and `default_tuned` classified on its segments. The schemas are scratch;
-# the rds records the build (link sha, schemas) so the cache says where it
-# came from.
-tuned_schemas <- c(default = "score480_default", default_tuned = "score480_default_tuned")
+# The variants build of link#480 (data-raw/logs/default_tuned_480/), where both
+# were classified on one base's segments. `default_tuned` is that build's.
+# `default` is `default_bt1349`, classified there later: `default` as that
+# commit had it with bull trout's rearing gradient at 0.1349, the one bull
+# trout cell that has moved since (link#697;
+# data-raw/logs/bull_trout_default_697/pars_480/). The schemas are scratch;
+# the rds records each side's build (config, link sha, schema) so the cache
+# says where it came from.
+tuned_schemas <- c(default = "score480_default_bt1349",
+                   default_tuned = "score480_default_tuned")
+tuned_configs <- c(default = "default_bt1349", default_tuned = "default_tuned")
 tuned_basin   <- c(name = "Table River", wscode = "200.948755.936902.444931")
 sp_tuned      <- "bt"
 
@@ -154,7 +160,7 @@ prov <- do.call(rbind, lapply(names(tuned_schemas), function(cf) {
     "SELECT config_name, link_sha, link_version, date_end
        FROM %s.log WHERE watershed_group_code = %s AND date_end IS NOT NULL
       ORDER BY date_start DESC LIMIT 1", tuned_schemas[[cf]], DBI::dbQuoteLiteral(conn, aoi)))
-  stopifnot(nrow(x) == 1L, identical(x$config_name, cf))
+  stopifnot(nrow(x) == 1L, identical(x$config_name, tuned_configs[[cf]]))
   cbind(schema = tuned_schemas[[cf]], x)
 }))
 # one segmentation: the variant's streams are the base's, segment for segment

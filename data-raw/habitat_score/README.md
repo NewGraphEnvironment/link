@@ -134,6 +134,8 @@ A second scoring run gets its own `--prefix`; its working networks are then
 
 The inputs for #327 (the order-1 exception in `default`, and CH's near-river pair at `both` beside it) are `variants_327.csv` and `wsg_roles_327.csv`; evidence in `data-raw/logs/order1_327/`. A variant pass writes its group's row into the variant schema's `log` (link#476): the validator reads the near-river pairs, fill and source a group was classified on from it.
 
+The inputs for #697 (`default`'s bull trout rearing gradient, 0.1049 → 0.1349) are `variants_697.csv` and `wsg_roles_697.csv`: `default` against `default_before`, the bundle beside its evidence that holds the old value. They are built as two bases, PARS alone and the Columbia groups, so build and score each half with its own `--wsgs`, `--prefix` and `--out`. The held-out groups are five of #284's, a second look at the same fish records. Evidence in `data-raw/logs/bull_trout_default_697/`.
+
 ## The roles file
 
 One row per WSG × species: `held_out` WSGs decide a verdict; `in_sample` WSGs (among the

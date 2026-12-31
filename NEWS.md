@@ -1,3 +1,8 @@
+# link 0.128.0
+
+- **`default` draws bull trout rearing in streams up to 13.49 % steep, from 10.49 %.** The value is professional judgement from field experience with bull trout in British Columbia, taken with link's held-out check against fish records; the old one had no recorded source. In the Parsnip and six Columbia groups it adds 825 km of bull trout rearing (+7.8 %), and nothing else moves. `default_xing`, `default_mad`, `default_minimal`, `default_minimal_mad` and `default_parent` take it too. `default_tuned` and the configs that extend it keep their fitted 10.49 %. `config_hash` moves for every config but `bcfishpass` (for `default_extrabreaks` and `default_rearbreaks` only because their descriptions now say `default`'s thresholds have moved since theirs were copied), and no output token does. What it rests on, for and against: `research/habitat_baselines.md`.
+- The Parsnip article, its map and the README figure show `default` at the new value.
+
 # link 0.127.0
 
 - **New config `default_xing`: `default` with an outlet drop of 0.5 m or more deciding which assessed crossings are barriers.** Its rules file is `default_tuned_xing`'s, so the rule can be shown on either model. It gives the same segments, access and habitat as `default`. On the Bulkley and Morice, 870 of the 1,145 assessed crossings `default` counts as barriers stop counting under it. No other config's `config_hash` or output token moves.

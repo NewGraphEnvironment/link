@@ -1,0 +1,16 @@
+"variant","species_code","flag","stage","role","class","reason","mad_m3s_source","km","n"
+"default_before","BT","rearing","any","held_out","cw_only","in_mad_range","modelled",462.190106963855,38
+"default_before","BT","rearing","any","held_out","cw_only","mad_null","",2.88451773779023,0
+"default_before","BT","rearing","any","held_out","cw_only","outside_mad_range","modelled",26.6819053156046,0
+"default_before","BT","rearing","any","in_sample","cw_only","in_mad_range","modelled",169.820425312449,4
+"default_before","BT","rearing","any","in_sample","cw_only","outside_mad_range","modelled",8.27293596646575,0
+"default_before","BT","rearing","rear","held_out","cw_only","in_mad_range","modelled",462.190106963855,0
+"default_before","BT","rearing","rear","held_out","cw_only","mad_null","",2.88451773779023,0
+"default_before","BT","rearing","rear","held_out","cw_only","outside_mad_range","modelled",26.6819053156046,0
+"default_before","BT","rearing","rear","in_sample","cw_only","in_mad_range","modelled",169.820425312449,0
+"default_before","BT","rearing","rear","in_sample","cw_only","outside_mad_range","modelled",8.27293596646575,0
+"default_before","BT","rearing","spawn","held_out","cw_only","in_mad_range","modelled",462.190106963855,0
+"default_before","BT","rearing","spawn","held_out","cw_only","mad_null","",2.88451773779023,0
+"default_before","BT","rearing","spawn","held_out","cw_only","outside_mad_range","modelled",26.6819053156046,0
+"default_before","BT","rearing","spawn","in_sample","cw_only","in_mad_range","modelled",169.820425312449,0
+"default_before","BT","rearing","spawn","in_sample","cw_only","outside_mad_range","modelled",8.27293596646575,0
