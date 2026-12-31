@@ -30,8 +30,8 @@
 "known habitat, overlaid","default","ADMS","segments TRUE inside a known range, any species",647
 "known habitat, overlaid","default","BABL","segments TRUE inside a known range, any species",461
 "known habitat, overlaid","default_mad","BULK","segments TRUE inside a known range, any species",1130
-"known-spawning trigger","bcfishpass","MORR","CH segments in a known spawning range, not modelled as spawning",13
-"known-spawning trigger","bcfishpass","MORR","CO segments in a known spawning range, not modelled as spawning",127
-"known-spawning trigger","bcfishpass","MORR","ST segments in a known spawning range, not modelled as spawning",68
+"known-spawning trigger, given","bcfishpass","MORR","CH segments in a known spawning range, not modelled as spawning",13
+"known-spawning trigger, given","bcfishpass","MORR","CO segments in a known spawning range, not modelled as spawning",127
+"known-spawning trigger, given","bcfishpass","MORR","ST segments in a known spawning range, not modelled as spawning",68
 "order-1 exception","bcfishpass","MORR","CH rearing on order-1 stream lines under 1.5 m wide, parent order 5 or more",8
-"filled discharge","default_mad","BULK","log.discharge_fill TRUE, from wet",1
+"filled discharge, on","default_mad","BULK","log.discharge_fill TRUE, from wet",1

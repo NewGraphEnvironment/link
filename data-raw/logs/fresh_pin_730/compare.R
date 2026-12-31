@@ -7,7 +7,9 @@
 #   3. a table, group, row count, column count, digest or log column that
 #      differs between the arms;
 #   4. a path the new fresh changed that the after builds did not exercise
-#      (exercised.csv, one count a row, each above 0);
+#      (exercised.csv, one count a row, each above 0). Two of them show only
+#      that the path had something to work on, not what it did: the
+#      known-spawning trigger's input, and the log's discharge_fill flag;
 #   5. a planted change the digest does not see, or sees in another table.
 # Writes compare.csv, log_compare.csv, inputs.csv, exercised.csv, planted.csv
 # and builds.csv beside it.
@@ -56,7 +58,7 @@ for (step in names(want)) for (i in seq_len(nrow(cases))) {
 
 # 2. Both builds of a pair read the same inputs.
 input_cols <- "table_name, source, source_at::text, artifact_url, artifact_version_id,
-  artifact_etag, artifact_content_md5, table_comment"
+  artifact_etag, artifact_content_md5, table_comment, row_count::text"
 inputs <- do.call(rbind, lapply(seq_len(nrow(cases)), function(i) {
   rd <- function(step) q(sprintf(
     "SELECT %1$s FROM %2$s.log_input JOIN (SELECT run_id FROM %2$s.log
@@ -98,7 +100,7 @@ pair <- function(b, a, by, i, what) {
 tab <- do.call(rbind, lapply(seq_len(n_case), function(i) {
   pair(got("before", i)$tables, got("after", i)$tables, c("table", "grp"), i, "table or group")
 }))
-tab$same <- tab$n_before == tab$n_after & tab$cols_before == tab$cols_after &
+tab$same <- tab$n_before == tab$n_after & tab$shape_before == tab$shape_after &
   tab$md5_before == tab$md5_after
 write(tab, "compare.csv")
 lg <- do.call(rbind, lapply(seq_len(n_case), function(i) {
@@ -191,7 +193,7 @@ for (z in list(c("default", "ADMS"), c("default", "BABL"), c("default_mad", "BUL
 }
 sc <- s("bcfishpass", "MORR")
 for (p in c("ch", "co", "st")) {
-  add("known-spawning trigger", "bcfishpass", "MORR",
+  add("known-spawning trigger, given", "bcfishpass", "MORR",
       paste(toupper(p), "segments in a known spawning range, not modelled as spawning"),
       n(sprintf("SELECT DISTINCT st.id_segment FROM %s JOIN k730 k ON %s
                   WHERE k.set = 'bcfishpass' AND k.species_code = '%s' AND k.spawning
@@ -204,7 +206,7 @@ add("order-1 exception", "bcfishpass", "MORR",
                  AND st.edge_type IN (1000, 1100, 2000, 2300)", hab(sc, "ch"))))
 fill <- q(sprintf("SELECT discharge_fill, discharge_source FROM %s.log WHERE date_end IS NOT NULL",
                   s("default_mad", "BULK")))
-add("filled discharge", "default_mad", "BULK", "log.discharge_fill TRUE, from wet",
+add("filled discharge, on", "default_mad", "BULK", "log.discharge_fill TRUE, from wet",
     as.integer(isTRUE(fill$discharge_fill) && identical(fill$discharge_source, "wet")))
 write(ex, "exercised.csv")
 print(ex, row.names = FALSE)
@@ -248,5 +250,5 @@ tm <- function(x) as.POSIXct(x, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
 ok$minutes <- round(as.numeric(difftime(tm(ok$end_utc), tm(ok$start_utc), units = "mins")), 2)
 write(ok[, c("step", "config", "wsg", "start_utc", "end_utc", "minutes",
              "load_start", "load_end")], "builds.csv")
-message(sprintf("[compare] %d builds an arm: %d table digests (%d with rows) and %d log columns identical",
-                n_case, nrow(tab), sum(tab$n_after > 0), nrow(lg)))
+message(sprintf("[compare] %d builds an arm: %d table digests (%d with rows) identical, and %d log columns in each pair",
+                n_case, nrow(tab), sum(tab$n_after > 0), length(unique(lg$key))))

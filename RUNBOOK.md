@@ -3245,8 +3245,8 @@ changed on the modelling path:
   its default, off).
 - **0.66.0 reads the connected spawning check's rearing segments once** (sockeye and kokanee): a
   change of plan, not of rows. `frs_params()` refuses more rules files, none of the bundles'.
-- **0.67.0 and 0.68.0 drop two internals** link stopped calling in 0.115.1, so a link older than
-  that stops on this fresh.
+- **0.67.0 and 0.68.0 drop two internals** link stopped calling in 0.115.1, so link 0.56.0 to
+  0.115.0 stops on this fresh.
 
 It was v0.62.0 from the link release that closed #657: from v0.61.3, fresh's
 `R/` gains those three exports and changes one roxygen comment, so no build output moves,

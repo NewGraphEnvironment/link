@@ -79,7 +79,8 @@ build() {  # build <step> <config> <WSG>
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$step" "$config" "$wsg" "$s" "$e" "$rc" "$l0" "$(loadavg)" >> "$STATUS"
   echo "[run] $e $step $config $wsg exit=$rc"
   if [ "$rc" -ne 0 ]; then
-    mv "$log" "${log%.log}_failed.log"   # the retry must not overwrite its stall samples
+    # its stall samples are in it: no later attempt may write over them
+    mv "$log" "${log%.log}_failed_$(date -u +%H%M%S).log"
     psqlq "DROP SCHEMA IF EXISTS working_${wsg,,} CASCADE" > /dev/null 2>&1
     echo "$step $config $wsg" >> "$DIR/failed.txt"
   fi

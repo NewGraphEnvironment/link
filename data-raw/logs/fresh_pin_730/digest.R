@@ -6,31 +6,40 @@
 # it: the row count, the column count and an md5 over the sorted md5s of the
 # rows, each row the text of its columns in name order (doubles print at full
 # precision and geometry as hex EWKB, so the digest is exact). An empty table
-# is a row with n = 0. A table with no watershed_group_code stops it.
-digest_tables <- function(conn, schema, only = NULL) {
+# is a row with n = 0. The bundle's own tables (log_dimensions,
+# log_parameters_*) are keyed by config_hash and digested under it. Any other
+# table with no watershed_group_code stops it. `shape` is an md5 over the
+# columns' names, types and order. Left to compare.R: `log` and `log_input`,
+# column by column; log_recompute and log_downstream_load have to be empty.
+digest_tables <- function(conn, schema) {
   q <- function(sql) DBI::dbGetQuery(conn, sql)
   cols <- q(sprintf(
-    "SELECT c.table_name, c.column_name
+    "SELECT c.table_name, c.column_name, c.udt_name, c.ordinal_position::int AS pos
        FROM information_schema.columns c
        JOIN information_schema.tables t USING (table_schema, table_name)
       WHERE c.table_schema = '%s' AND t.table_type = 'BASE TABLE'
-        AND c.table_name !~ '^log(_|$)'", schema))
+        AND c.table_name NOT IN ('log', 'log_input')
+      ORDER BY c.table_name, c.ordinal_position", schema))
   tables <- sort(unique(cols$table_name), method = "radix")
   if (!length(tables)) stop(schema, " holds no table", call. = FALSE)
-  if (!is.null(only)) tables <- intersect(tables, only)
   do.call(rbind, lapply(tables, function(tb) {
     cn <- sort(cols$column_name[cols$table_name == tb], method = "radix")
-    if (!"watershed_group_code" %in% cn) {
-      stop(schema, ".", tb, " has no watershed_group_code", call. = FALSE)
-    }
+    key <- intersect(c("watershed_group_code",
+                       if (grepl("^log_(dimensions|parameters_)", tb)) "config_hash"), cn)[1]
+    if (is.na(key)) stop(schema, ".", tb, " has no watershed_group_code", call. = FALSE)
+    this <- cols[cols$table_name == tb, ]
+    shape <- digest::digest(paste(this$pos, this$column_name, this$udt_name, collapse = ";"),
+                            algo = "md5", serialize = FALSE)
     d <- q(sprintf(
-      "SELECT watershed_group_code AS grp, count(*)::int AS n,
+      "SELECT %1$s AS grp, count(*)::int AS n,
               md5(string_agg(h, '' ORDER BY h COLLATE \"C\")) AS md5
-         FROM (SELECT watershed_group_code, md5(row(%s)::text) AS h
-                 FROM %s.%s t) x
-        GROUP BY 1 ORDER BY 1", paste0("t.", cn, collapse = ", "), schema, tb))
+         FROM (SELECT %1$s, md5(row(%2$s)::text) AS h FROM %3$s.%4$s t) x
+        GROUP BY 1 ORDER BY 1", key, paste0("t.", cn, collapse = ", "), schema, tb))
+    if (tb %in% c("log_recompute", "log_downstream_load") && nrow(d)) {
+      stop(schema, ".", tb, " holds rows: nothing here should have written it", call. = FALSE)
+    }
     if (!nrow(d)) d <- data.frame(grp = "(none)", n = 0L, md5 = "")
-    data.frame(table = tb, grp = d$grp, n = d$n, md5 = d$md5, cols = length(cn))
+    data.frame(table = tb, grp = d$grp, n = d$n, md5 = d$md5, cols = length(cn), shape = shape)
   }))
 }
 

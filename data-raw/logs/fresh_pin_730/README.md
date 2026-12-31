@@ -8,7 +8,7 @@ link pinned fresh v0.62.0, six minor releases behind. Every machine of a provinc
 
 ## Answer
 
-**Nothing moves.** Seven builds on each fresh are identical: 130 table digests, 100 of them of tables that hold rows, and 217 columns of the run log, the output tokens, `config_hash` and `streams_md5` among them (`compare.csv`, `log_compare.csv`). Both builds of each pair read the same inputs (`inputs.csv`).
+**Nothing moves.** Seven builds on each fresh are identical: 172 table digests, 134 of them of tables that hold rows, columns' names, types and order included (`compare.csv`), and 31 columns of each build's log row, the output tokens, `config_hash` and `streams_md5` among them (`log_compare.csv`). The log's other 14 columns name the run, the moment and the code, and differ by design. Both builds of each pair read the same inputs (`inputs.csv`). Views and indexes are not compared.
 
 | group | config | what it holds of what changed |
 |---|---|---|
@@ -20,12 +20,12 @@ link pinned fresh v0.62.0, six minor releases behind. Every machine of a provinc
 | MORR | `default_tuned` | sized by flow, four near-river pairs |
 | MORR | `bcfishpass` | the order-1 rearing exception and the known-spawning trigger |
 
-**The comparison could have failed.** `exercised.csv` counts what each changed path did in the after builds: near-river distances walked and used, connected spawning, lake and wetland rearing, known habitat, the known-spawning trigger, the order-1 exception, filled discharge. Each is above 0 where a species of the group reads it; KOTL has no chinook, so its near-river pair is named in the log and never walked. One rearing flag turned over in a transaction changes that table's digest and no other, and `default` and `default_minimal` give different digests in ADMS (`planted.csv`).
+**The comparison could have failed.** `exercised.csv` counts what the changed paths did in the after builds: near-river distances walked and used, connected spawning, lake and wetland rearing, known habitat, the order-1 exception. For two more it shows only that the path had work to do: the segments given to the known-spawning trigger, and the log's flag that discharge was filled. Each count is above 0 in at least one build; KOTL has no chinook, so its near-river pair is named in the log and never walked, and the `bcfishpass` build has no wetland rearing. One rearing flag turned over in a transaction changes that table's digest and no other, and `default` and `default_minimal` give different digests in ADMS (`planted.csv`).
 
 **What no build runs:**
 
 - `lnk_habitat_validate()` reads fresh's habitat predicates. Their text is identical on both versions in 564 cases: 13 bundles, each species with a `parameters_fresh.csv` row, both size models, with the near-river table and without (`predicates.txt`). 44 of the cases are fresh's refusal of a near-river rule given no table, the same on both.
-- The recompute was not run here. The fresh files it calls are the same at both tags.
+- The recompute was not run here. The fresh functions it calls, and those they call, are the same at both tags.
 - The pre-run gate's map needs no change: link's modelling path reaches the same 20 fresh files at both tags (`reach.md`). The gate's pick finds no changed file unmapped for `default` and `default_mad`, and names the same 13 groups for both (`pick.csv`). The gate itself is owed, since a new pin voids its record.
 
 **crate.** No file under `R/` changed between v0.28.0 and v0.29.0. It adds one table schema and rewords another.
@@ -34,7 +34,7 @@ link pinned fresh v0.62.0, six minor releases behind. Every machine of a provinc
 
 ## Six first attempts stalled
 
-Six of the 14 builds were cancelled at their 15 minute statement bound on the first attempt, three on each fresh, every one in fresh's near-river walk (`frs_near_river_walk`), the stall #487 records. Three groups were building at once and the machine's load average stood between 3 and 19 as they started. Each finished on its own afterwards in 2.6 to 9.2 minutes (`status.tsv`, `builds.csv`). The compared builds are the finished ones. The stall is not the new fresh's: it came on both. The retry wrote over the first attempt's log, so the stall samples in it are lost; `run.sh` now keeps them.
+Six of the 14 builds were cancelled at their 15 minute statement bound on the first attempt, three on each fresh, every one in fresh's near-river walk (`frs_near_river_walk`), the stall #487 records. Three groups were building at once and the machine's load average stood between 3 and 19 as they started. Each finished on its own afterwards in 2.6 to 9.2 minutes (`status.tsv`, `builds.csv`). The compared builds are the finished ones. The stall is not the new fresh's: it came on both. The retry wrote over the first attempt's log, so the stall samples in it are lost; `run.sh` now keeps each failed attempt's log. The statement's name comes from the database server's own log.
 
 So the minutes in `builds.csv` do not compare the two versions: some builds ran beside others and some alone.
 
