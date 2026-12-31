@@ -1,5 +1,20 @@
 # Changelog
 
+## link (development version)
+
+- `RUNBOOK.md` says to start a stopped local database with
+  `docker start fresh-db`, and keeps `docker compose up` for the first
+  start, since it can recreate a container on another image or with
+  other settings. It also says that the walk over fish records asks for
+  each segment’s distinct species, at model time only.
+- `RUNBOOK.md` gains the working facts that only `CLAUDE.md` held: how
+  to build one group into a scratch schema, compare two builds or two
+  versions of fresh, and read a query that hangs on freshly written
+  rows, among others. Passages that no longer matched the code are
+  corrected.
+- The entry for 0.90.0 said that builds before and after its fresh pin
+  had matched. They were never finished, and it now says so.
+
 ## link 0.129.0
 
 - **`default` and `default_tuned` set no upper flow limit on westslope
@@ -1928,10 +1943,11 @@ internals it calls by their ordered arguments**
 ([\#507](https://github.com/NewGraphEnvironment/link/issues/507),
 backlog move 18;
 [\#504](https://github.com/NewGraphEnvironment/link/issues/504)). No
-persisted output and no output token moves: ADMS and BULK under
-`default` and ADMS under `bcfishpass`, built at 0.89.0 on fresh 0.55.1
-and at this release on fresh 0.56.0, digest identical in every persisted
-table and group (**DIGESTS**; `data-raw/logs/fresh_pin_507/`).
+persisted output and no output token is expected to move. The builds
+meant to prove it, ADMS and BULK under `default` and ADMS under
+`bcfishpass` on each fresh, stalled and were never finished
+(`data-raw/logs/fresh_pin_507/`); this entry said until 2026-12-30 that
+they had matched.
 
 - **The internals are pinned by signature.** link reaches
   `.frs_run_connectivity`, `.frs_habitat_models`,
