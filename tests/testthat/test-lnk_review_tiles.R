@@ -291,6 +291,15 @@ test_that("keys.json holds every key, with null where a value is missing", {
   expect_length(w$limits, 7L)
   expect_match(w$limits[[3]], "1,276 of 78,273 km in the Bulkley, Elk River, Morice, Pine and Seton")
   expect_match(w$limits[[4]], "neither support nor oppose steelhead")
+  # what the fish records show for westslope cutthroat and bull trout (#717)
+  expect_match(w$limits[[4]], paste(
+    "Young westslope cutthroat are caught along the margins of the Elk River",
+    "where it carries 45 to 55 m\u00b3/s, at four places, one of them the pond",
+    "above Elko Dam; the records hardly test other rivers that size."), fixed = TRUE)
+  expect_match(w$limits[[4]], paste(
+    "Bull trout in their first year have been caught on the Elk River, but",
+    "reports put most of their young in smaller streams."), fixed = TRUE)
+  expect_false(any(grepl("not checked", unlist(w$limits), fixed = TRUE)))
   expect_match(w$limits[[5]], "^Westslope cutthroat rearing .* no grade")
   expect_match(w$limits[[6]], "^Westslope cutthroat spawning has no tuned rule")
   expect_match(w$limits[[7]], "^No Arctic grayling is drawn in the Elk River")
