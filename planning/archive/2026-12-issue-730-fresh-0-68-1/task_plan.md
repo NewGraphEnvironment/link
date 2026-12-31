@@ -72,20 +72,21 @@ Seven builds an arm, in groups that hold what fresh 0.64.0 and 0.66.0 changed:
 - [x] `NEWS.md` under a development heading: the pins, that every host needs fresh 0.68.1, that no output, token or `config_hash` moves, and that the gate's record is voided
 - [x] `CLAUDE.md`'s #332 section still lists fresh 0.62.0 as owed on each host: name the new pin there, or nothing if #727, which cuts that section, has merged *(#727 has merged and cut it: nothing to change.)*
 - [x] `data-raw/logs/fresh_pin_730/README.md`: what was asked, the answer, how, the stamps, how to run it again. Search everything under the directory for home paths and machine names before it is committed, the build logs included
-- [ ] Drop the `fresh_pin730_*` schemas this move made, its worktrees and its scratch libraries
-- [ ] `/code-check branch`, archive, and the pull request, `Bump: patch`, as #654's pin was. If #727 or #729 has merged by then, merge `main` first: both edit `RUNBOOK.md` and `NEWS.md`
+- [x] Remove this move's worktrees and scratch libraries (one library kept until CI is green; the schemas are under "Owed at the end")
+- [x] `/code-check branch` and archive, then the pull request, `Bump: patch`, as #654's pin was. If #727 or #729 has merged by then, merge `main` first: both edit `RUNBOOK.md` and `NEWS.md`
 
 ## Owed at the end (reported, done after merge)
 
+- [ ] Drop the fourteen `fresh_pin730_*` schemas, before the merge: the evidence README says they were dropped, and the local database stopped answering before it could be done
 - [ ] #510's first box and its crate box name the versions this pin sets (fresh 0.68.1, crate 0.29.0)
 - [ ] #502's plan installs the pins this move sets, and its pre-run gate runs at them
 - [ ] #687's body says that the pinned loader can do the reload, with the evidence
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the pin by `compare.R` over seven builds an arm, with `exercised.csv` and the planted change showing that the comparison could have failed; the gate's map by the call graph at both tags and the pick; crate by the diff between its tags and the export tests; wet by the one part loaded.
