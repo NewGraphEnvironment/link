@@ -1,0 +1,7 @@
+manifest built: 2026-12-27T06:10:50Z
+part: segment_monthly/scenario=historical/forcing=climr/source=wet_balance/part-945.parquet rows 4316
+columns: scenario, forcing, source, linear_feature_id, watershed_group_code, month, runoff_mm, q_m3s, coverage, area_source, period, pick
+columns the table held now lacks: area_source
+   area_source    n
+ mainflow_tree   39
+       polygon 4277

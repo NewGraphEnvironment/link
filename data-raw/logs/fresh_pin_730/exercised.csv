@@ -1,0 +1,37 @@
+"path","config","wsg","what","n"
+"near river, walked","default","ADMS","channel_width:15:1000",2896
+"lake rearing","default","ADMS","segments, any species",2189
+"wetland rearing","default","ADMS","segments, any species",1627
+"near river, walked","default_minimal","ADMS","channel_width:15:1000",2195
+"lake rearing","default_minimal","ADMS","segments, any species",1967
+"wetland rearing","default_minimal","ADMS","segments, any species",1592
+"near river, walked","default","BABL","channel_width:15:1000",3165
+"lake rearing","default","BABL","segments, any species",11304
+"wetland rearing","default","BABL","segments, any species",18520
+"near river, no species here reads the pair","default","KOTL","channel_width:15:1000",0
+"lake rearing","default","KOTL","segments, any species",2797
+"wetland rearing","default","KOTL","segments, any species",1682
+"near river, walked","default_mad","BULK","discharge:3:1000",3392
+"lake rearing","default_mad","BULK","segments, any species",2729
+"wetland rearing","default_mad","BULK","segments, any species",12665
+"near river, walked","default_tuned","MORR","discharge:1:250",3184
+"near river, walked","default_tuned","MORR","discharge:1:500",4215
+"near river, walked","default_tuned","MORR","discharge:3:1000",3519
+"near river, walked","default_tuned","MORR","discharge:3:2000",5526
+"lake rearing","default_tuned","MORR","segments, any species",6896
+"wetland rearing","default_tuned","MORR","segments, any species",11802
+"lake rearing","bcfishpass","MORR","segments, any species",876
+"wetland rearing","bcfishpass","MORR","segments, any species",0
+"near river, used","default","ADMS","chinook rearing on through-wetland lines under 1.5 m or of no width, within the pair's distance",26
+"connected spawning","default","ADMS","SK spawning segments",869
+"connected spawning","default","BABL","SK spawning segments",1340
+"connected spawning","default","BABL","KO spawning segments",199
+"connected spawning","default","KOTL","KO spawning segments",397
+"known habitat, overlaid","default","ADMS","segments TRUE inside a known range, any species",647
+"known habitat, overlaid","default","BABL","segments TRUE inside a known range, any species",461
+"known habitat, overlaid","default_mad","BULK","segments TRUE inside a known range, any species",1130
+"known-spawning trigger, given","bcfishpass","MORR","CH segments in a known spawning range, not modelled as spawning",13
+"known-spawning trigger, given","bcfishpass","MORR","CO segments in a known spawning range, not modelled as spawning",127
+"known-spawning trigger, given","bcfishpass","MORR","ST segments in a known spawning range, not modelled as spawning",68
+"order-1 exception","bcfishpass","MORR","CH rearing on order-1 stream lines under 1.5 m wide, parent order 5 or more",8
+"filled discharge, on","default_mad","BULK","log.discharge_fill TRUE, from wet",1

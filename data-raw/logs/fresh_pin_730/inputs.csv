@@ -1,0 +1,8 @@
+"config","wsg","inputs","same"
+"default","ADMS",12,TRUE
+"default_minimal","ADMS",12,TRUE
+"default","BABL",12,TRUE
+"default","KOTL",12,TRUE
+"default_mad","BULK",13,TRUE
+"default_tuned","MORR",13,TRUE
+"bcfishpass","MORR",12,TRUE
