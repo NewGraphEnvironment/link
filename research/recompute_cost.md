@@ -10,8 +10,8 @@ indexes its scripts and outputs). The 2026-10 timings are on the 2026-10-23 `def
 
 ## The answer
 
-A group's post-consolidate recompute is mostly its downstream walks: one per distinct set of
-barriers among its present species' access views, plus three by source (all human-made
+Until October 2026 a group's post-consolidate recompute was mostly its downstream walks; their share
+since has not been measured. It makes one walk per distinct set of barriers among its present species' access views, plus three by source (all human-made
 barriers, PSCIS crossings, dams). It walks no fish records: `lnk_access()` passes
 `observations = NULL` and keeps the code the model wrote.
 

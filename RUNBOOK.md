@@ -1938,8 +1938,9 @@ the tiles test fails until an edit moves to a new version.
   a line too short to draw, and nothing reads the file back: the first province
   build lacked 957 of 5,457,601 segments at zoom 12 and 60 at zoom 14 (version 1
   tiles; version 2 was not counted). So look a segment up in the parquet, not the
-  tiles. Both files are made in R's temporary folder first, about 7 GB for a
-  province config on version 1: point `TMPDIR` at a disk with more than that.
+  tiles. Both files are made in R's temporary folder first, about 8 GB together
+  for a province config on version 1 (6.6 and 1.5): point `TMPDIR` at a disk with
+  more than that. tippecanoe's own working files go to `/tmp` whatever `TMPDIR` says.
   Features go to tippecanoe
   as newline-delimited GeoJSON built in SQL; tippecanoe (2.17 or later)
   must be on the PATH of the host that builds (owner, 2026-12-01: every
@@ -2243,8 +2244,8 @@ per group:
   counts as rainbow trout where RB is marked present; a rainbow trout record never counts as
   steelhead, so a resident rainbow above a falls cannot open steelhead access. The two are one
   species (*O. mykiss*) whose juveniles cannot be told apart in the field: 58 % of RB records sit
-  in water steelhead can reach (no natural barrier below; dams, and whether steelhead live there,
-  are not counted), and 348 ST records sit above a barrier no steelhead lift opens
+  in water steelhead can reach (no unlifted natural barrier to steelhead below; dams,
+  and whether steelhead live there, are not counted), and 348 ST records sit above a barrier no steelhead lift opens
   (`data-raw/logs/rb_st_497/`). Counted as RB, a steelhead record takes RB's date floor (none),
   so undated and pre-1990 ones cut and set RB's code 2; a lift still needs a dated record (§5).
   RB's top record per line is then the higher of the RB and steelhead tops, which moved in 77
@@ -2397,6 +2398,10 @@ NATR,ko,t,"kept present in the #516 review (2026-12-12; the knowledge repository
 - **A copy that reads badly is fixed in the reader, not the file.** The local read
   muffles only R's "incomplete final line" warning, which a short copy with no
   final newline raises (`cabd_blkey_xref.csv`; #347 had added a newline to it).
+- **Never put an overlay on the thresholds or the method table.** Classify and connect hand
+  fresh those files by path, and an overlay changes only the table in memory, which is the one
+  the run log records. So the log would show a value the model never read, with no warning.
+  Edit the bundle's own file.
 - **A dam correction whose `cabd_id` is not in `cabd.dams` does nothing, and nothing says
   so.** On the load of 2026-12-29 only 2 of the 14 rows of
   `cabd_passability_status_updates.csv` match a dam. The Keogh River row (passable) is one

@@ -205,5 +205,5 @@ only code 1 to 2 moved, 25.98 km under `default` and 0.05 km under `bcfishpass`
 - Every persisted `default` group re-segments again at the next provincial run, stacked on
   #326's owed re-model. The `bcfishpass` schema does not.
 - Known-vs-suspected fish under `default`, #398 to #403: #398 (CT aliases; done by #470), #399 (a record at a
-  segment's start; done, above), #400 (what counts as known), #401 (every group's records; done, above), #402
-  (presence checked against the records), #403 (the rollup).
+  segment's start; done, above), #400 (what counts as known; done by #470), #401 (every group's records; done,
+  above), #402 (presence checked against the records; done), #403 (the rollup; done, above).

@@ -237,7 +237,7 @@ A bundle file copied from bcfishpass stays byte for byte as published, and the w
 
 **Why:** an edit inside a copy hides what link adds, and the sync then reports drift forever or overwrites it. As rows with reasons, link's departures can be read, offered upstream one by one, and retired when bcfishpass adopts them (operator, #429).
 
-**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell goes in the overlay, and so does a position link takes on a parameter or a presence cell: an overlay, never a forked file. Mechanics: `RUNBOOK.md` §7, "Copies and overlays".
+**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell in a copy goes in the overlay, a presence cell included. A threshold is not a copy: edit the bundle's own parameters file, since an overlay on the thresholds or the method table is loaded and logged but never modelled. Mechanics: `RUNBOOK.md` §7, "Copies and overlays".
 
 ### Groom inputs before the engine; never add a switch inside it
 
@@ -272,7 +272,7 @@ Give a `/code-check` reviewer, or any frozen copy, `git worktree add <path> <ref
 
 **Why:** two copies of fresh made with `cp -r` each took `docker/postgres-data`, the local database's own folder (over 200 GB, which git ignores and `cp -r` does not), and filled the disk. A database folder copied while it runs is broken anyway.
 
-**How to apply:** a worktree holds tracked files only, which is enough, since the tests reach the database over a connection. Check `du -sh` of any other copy before handing it over. The shared planning convention offers `cp -r`; here this rule wins.
+**How to apply:** a worktree holds tracked files only, which is enough, since the tests reach the database over a connection. Check `du -sh` of any other copy before handing it over.
 
 ### Never `pip install` into a shared Python
 
