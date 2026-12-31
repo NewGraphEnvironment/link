@@ -3170,7 +3170,8 @@ stage), which re-checks its `RemoteSha` against the dispatcher's.
 **Compare two fresh versions from scratch libraries, never by reinstalling the shared one.**
 Install the other fresh alone (`R CMD INSTALL -l <library> <worktree of the tag>`; `pak` would
 put its dependencies there too, so the arms would differ in more than fresh) and run with
-`R_LIBS=<library>` and `FRESH_GIT_SHA=<sha>` for the stamp. `load_all()` refuses a fresh below
+`R_LIBS=<library>`, `FRESH_GIT_SHA=<sha>` and, from a clean worktree, `FRESH_GIT_DIRTY=false`:
+such an install records no commit, and a build stamped with an unknown one cannot be published. `load_all()` refuses a fresh below
 `DESCRIPTION`'s floor, so the older fresh runs under link's older code, from a worktree.
 
 **Write a run's own logs outside the checkout, or under `data-raw/logs/`.** Any other untracked
