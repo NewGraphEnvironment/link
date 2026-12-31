@@ -136,7 +136,8 @@ flagged on age too (2026-10-30); re-verifying it is not this move's work, though
 302 `owed` rows in the ledger. Most were done or already in an open issue's body. Added under `## Also owed here` in
 the bodies of #270, #377, #418, #490, #491, #502, #510 and #577, and one row in the table of #487.
 
-**The one new issue**, as filed:
+**The one new issue** (#725), as first filed; a fifth step was added when the review found that an overlay on the thresholds is
+logged and never modelled:
 
 > **Title:** Four small steps the old CLAUDE.md held and no issue did
 >
@@ -212,3 +213,6 @@ because both files are on the pre-run gate's list and an edit there voids its re
   aliases. Found with it: only 2 of the 14 rows in the dam corrections file match a dam in the loaded CABD table.
   `inst/extdata/tiles_habitat_v2.yaml`'s comment ("every segment is in every tile at maxzoom") is not quite true and stays, because the
   contract's fingerprint covers the comment. The limit is in `RUNBOOK.md`.
+- **`/code-check branch`:** round 1 found 7, round 2 found 3, one of them inside a round 1 fix, so round 3 gave a verdict to
+  every sentence, table row and command the branch wrote or changed (632 items, two reviewers) and found 7. The worst was a rule in the new `CLAUDE.md`
+  that would have put a threshold change where the model does not read it. Round 4 does the same for the sentences round 3's fixes changed.
