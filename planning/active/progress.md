@@ -107,3 +107,5 @@ mandate; the merge stays with me.
 - Phase 2, option (c): the cell opened in `default`, the fill script and its tests changed, both tuned files written again, the record in `research/habitat_baselines.md`. The new test failed on the old script (the blocker the Plan review named). `research/habitat_validation.md` and `habitat_discharge.md` also stated the caps, which the plan had not listed
 - A wrong turn: the first draft said the 896.2 km was the most the change can add. It is the most *large river* it can add; a new reach can connect a smaller stream to spawning
 - Phase 3: `NEWS.md` and the issue's body
+- Whole test suite, 118 files, six at a time: 11,186 passed, 1 failed, 5 skipped. The failure is `test-study_area_legs.R`'s timing bound (0.37 s late under load; no file of this branch); alone it passes, 76 of 76
+- `/code-check branch` round 1: 3 findings, all in prose (the Elk is unregulated in the write-up's sense, not undammed; the 14 groups are one build of 2026-12-29; the km counts lines with a flow of their own), all fixed
