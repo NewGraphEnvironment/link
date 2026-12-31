@@ -445,7 +445,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 51 | #674 | 67, 68: coho in the Nazko, and a timeout on the weekly CSV sync (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/679 | C | — | sonnet |
 | - [x] 52 | #683 | 69, 70, 71: the export reads filled discharge once per group, live tests name their schemas per run, `state_clean.sh` reads a remote drop from what it prints (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/685 | C | — | opus |
 | - [x] 53 | #712 | 72: bull trout's rearing gradient in `default` from the literature (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/726 | E | — | opus |
-| - [ ] 54 | #713 | 73, 74: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules (2 issues) | open | F | — | opus |
+| - [x] 54 | #713 | 73, 74: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/727 | F | — | opus |
 | - [ ] 55 | #722 | 75, 76, 77: the published files read at their new address, two tests that depend on the machine they run on, two lines of documentation (5 issues) | open | W | — | sonnet |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
@@ -1803,7 +1803,7 @@ Members: #697.
 
 ### 73. `research/recompute_cost.md` re-read against the code
 
-- [ ] Carried by move 54, #713
+- [x] Carried by move 54, #713 (merged in https://github.com/NewGraphEnvironment/link/pull/727)
 
 **Touches:** `research/recompute_cost.md`, `research/README.md`
 
@@ -1822,7 +1822,7 @@ Members: #689.
 
 ### 74. `CLAUDE.md` cut to its working rules
 
-- [ ] Carried by move 54, #713
+- [x] Carried by move 54, #713 (merged in https://github.com/NewGraphEnvironment/link/pull/727)
 
 **Touches:** `CLAUDE.md`, `RUNBOOK.md`, `research/`, `data-raw/recompute_schedule_sim.R`, and the comment of one host-prep script that cites this file
 
