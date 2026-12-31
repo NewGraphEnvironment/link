@@ -105,7 +105,8 @@ mandate; the merge stays with me.
 - Phase 2 done: `CLAUDE.md` above the marker cut to about 26 KB, the ledger in `planning/active/claude_md_ledger.md`,
   30 facts moved, owed steps added to nine open issues' bodies, and #725 filed for the four that fit none. No file
   under `R/` is edited, so no pre-run gate record is voided.
-- Phase 3, in progress. First proof pass recorded in `findings.md`. Still to come, in order: the second sample's reader,
-  the suite's result (every file run apart, six at a time, no `PG*` variable, link installed in a scratch library),
-  `/code-check branch`, `/planning-archive`, `/gh-pr-push` with `Closes #713`, #689 and #695, `Bump: patch`, the sizes, and
-  the unfiled drafts and notes from `findings.md`. The merge is the operator's.
+- Phase 3 done: the ledger proved by script and by fresh readers (two samples, then every fact with no living home); the suite
+  passed (118 files, 0 failed); `/code-check branch` ran six rounds and ended by an enumeration (`review-verdict.md`). #725 gained a
+  fifth step from the review: refuse an overlay on a file the model reads by path.
+- Next: `/planning-archive`, then `/gh-pr-push` with `Closes #713`, #689 and #695, `Bump: patch`, the sizes, and the unfiled drafts
+  and notes from `findings.md`. The merge is the operator's.
