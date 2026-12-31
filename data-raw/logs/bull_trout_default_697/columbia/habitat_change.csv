@@ -1,0 +1,7 @@
+"variant","watershed_group_code","species_code","role","rearing_km","spawning_km","rearing_km_base","spawning_km_base","rearing_km_added","rearing_pct_added","spawning_km_added"
+"default_before","REVL","BT","held_out",701.37,407.24,739.85,407.24,-38.48,-5.20105426775698,0
+"default_before","CLRH","BT","held_out",1247.39,729.45,1318.53,729.45,-71.1399999999999,-5.39540245576512,0
+"default_before","UARL","BT","held_out",928.73,522.79,1008.89,522.79,-80.16,-7.94536569893645,0
+"default_before","BULL","BT","held_out",1132.22,714.48,1233.93,714.48,-101.71,-8.24276903876233,0
+"default_before","ELKR","BT","held_out",2112.51,1532.25,2312.77,1532.25,-200.26,-8.6588809090398,0
+"default_before","KOTL","BT","in_sample",1848.33,1029.11,2026.42,1029.11,-178.09,-8.78840516773424,0

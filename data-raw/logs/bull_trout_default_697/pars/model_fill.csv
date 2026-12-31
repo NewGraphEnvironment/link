@@ -1,0 +1,7 @@
+"variant","species_code","flag","stage","role","class","reason","mad_m3s_source","km","n"
+"default_before","BT","rearing","any","in_sample","cw_only","in_mad_range","modelled",149.468902852148,8
+"default_before","BT","rearing","any","in_sample","cw_only","outside_mad_range","modelled",5.78643100335783,0
+"default_before","BT","rearing","rear","in_sample","cw_only","in_mad_range","modelled",149.468902852148,0
+"default_before","BT","rearing","rear","in_sample","cw_only","outside_mad_range","modelled",5.78643100335783,0
+"default_before","BT","rearing","spawn","in_sample","cw_only","in_mad_range","modelled",149.468902852148,0
+"default_before","BT","rearing","spawn","in_sample","cw_only","outside_mad_range","modelled",5.78643100335783,0

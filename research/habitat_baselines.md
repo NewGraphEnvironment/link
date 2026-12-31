@@ -1,10 +1,10 @@
-# `default`'s values from knowledge's baselines register
+# `default`'s adopted values: knowledge's baselines register, and the owner's bull trout gradient
 
-**Verified:** 2026-12-06 (GR's and CH's rows against NewGraphEnvironment/knowledge@cd0208c4 `inst/method/baselines.csv`; one build on m4, link 0.106.0, fresh 0.58.0) · **Issues:** #583 (backlog move 33), #580, #588 · **Produced by:** `data-raw/thresholds_knowledge_fill.R`; `data-raw/habitat_variants_build.R` / `_score.R` with `variants_583.csv`, `wsg_roles_583.csv`, `km.sql`, `trace.sql` → `data-raw/logs/grayling_default_580/` · **Status:** the register holds GR's and CH's rows at `cd0208c4`; `default` takes the three that differed from it
+**Verified:** 2026-12-30 (BT's row against NewGraphEnvironment/knowledge@9abbe38e and two builds, link 0.127.0, fresh 0.62.0); 2026-12-06 (GR's and CH's rows against NewGraphEnvironment/knowledge@cd0208c4 `inst/method/baselines.csv`; one build on m4, link 0.106.0, fresh 0.58.0) · **Issues:** #712 (backlog move 53), #697; #583 (backlog move 33), #580, #588 · **Produced by:** `data-raw/thresholds_knowledge_fill.R`; `data-raw/habitat_variants_build.R` / `_score.R` with `variants_583.csv`, `wsg_roles_583.csv`, `km.sql`, `trace.sql` → `data-raw/logs/grayling_default_580/`; the same with `variants_697.csv`, `wsg_roles_697.csv`, `km.R`, `trace.sql` → `data-raw/logs/bull_trout_default_697/` · **Status:** `default` takes the three GR and CH cells that differed from the register at `cd0208c4`, and departs from its proposal on BT's rearing gradient
 
 The knowledge repository keeps a baselines register: one row per species, stage and threshold, with the value it proposes, its source, its purpose (biological or screening) and its standing (grounded, a placeholder, or borrowed). `default` takes a row from it only on the owner's word; [`habitat_thresholds.md`](habitat_thresholds.md) holds what `default_tuned` reads from knowledge's separate tuned table.
 
-Since #583 (the owner's answers at its plan gate, 2026-12-06), three of `default`'s cells come from the knowledge repository's baselines register (`inst/method/baselines.csv` at `cd0208c48773e531941cf227bfc6959d1608a900`), which records each value's source, purpose and standing. They reach `default`, `default_minimal`, `default_parent` and `default_mad`, which read `default`'s file, and `default_tuned` where the fill takes `default`'s cell.
+Since #583 (the owner's answers at its plan gate, 2026-12-06), three of `default`'s cells come from the knowledge repository's baselines register (`inst/method/baselines.csv` at `cd0208c48773e531941cf227bfc6959d1608a900`), which records each value's source, purpose and standing. They reach `default`, `default_minimal`, `default_minimal_mad`, `default_parent`, `default_mad` and `default_xing`, which read `default`'s file, and `default_tuned` where the fill takes `default`'s cell.
 
 | Species | Cell | Was | Now | Standing in the register | What it rests on |
 |---|---|---|---|---|---|
@@ -20,3 +20,28 @@ Against the gradient: in #480's build the GR rearing `default_tuned` added in PA
 
 **Its use rate**, size-adjusted and in sample (`model_verdict.csv`): the 940 km of GR rearing the move adds under `cw` hold 3 grayling locations where 21.8 were expected at the core's rate (0.14), and the 276 km of spawning 1 where 22.6 were expected (0.04), both read "not habitat"; grayling locations on rearing go from 224 to 227 of 244 accessible, on spawning from 206 to 207. That agrees with #480's 0 of 48 in PARS alone, now in the Yukon groups too, and is the reading the owner's decision weighed against knowledge's catch rate. The CH band holds no chinook location, but with 19 in the whole core it is underpowered.
 
+## Bull trout's rearing gradient: 13.49 %
+
+`default` draws bull trout (BT) rearing in streams up to 13.49 % steep (`rear_gradient_max` 0.1349, from 0.1049, which had no recorded source). The value is the owner's professional judgement from field experience with bull trout in British Columbia, taken with link's held-out check against fish records (2026-12-31, #712's plan gate). It is not the register's: that proposes 0.15 (`inst/method/baselines.csv` at `9abbe38e`, the row marked `proposed`, which its tests do not compare with `default`), so nothing there flags the difference. BT's rearing width (1.5 m) and MAD minimum (0.021 m³/s) stay, as the register's placeholders; it has no BT spawning row. The value reaches `default`, `default_xing`, `default_mad`, `default_minimal`, `default_minimal_mad` and `default_parent`; the `default_tuned` family keeps knowledge's fitted 0.1049.
+
+**What was weighed.**
+
+- *link's check* ([`habitat_scoring.md`](habitat_scoring.md), step 5) took both steps from 10.49 to 13.49 % (0.60 and 0.71 of the core's rate) and not the next (8 locations found, about 25 expected). It counts bull trout and Dolly Varden together. Without the two Babine groups, where the records are nearly all Dolly Varden, the two steps read 0.49 and 0.40, under the bar of 0.5, so for bull trout alone it does not settle going past 10.49 %.
+- *For a higher limit:* Isaak et al. (2015) cut their network at 15 %, with under 1 % of species occurrences steeper; bull trout were found to 14.5 % in the Morice, 15.6 % in Montana and about 16 % in Idaho; Washington's 2019 manual gives 20 %, as expert judgement.
+- *For a lower one:* two papers read Idaho's bull trout as rare or absent above 10 %, a limit neither original study states; in one Northwest Territories watershed fitted juvenile occupancy nears zero at 10 %; about 95 % of Isaak et al.'s juvenile sites are at 12 % or less; studies in Montana, Glacier National Park and Alberta found bull trout less often in steeper reaches, where two in Idaho and one in British Columbia found no relation. Sources and rows: the knowledge repository's `research/habitat_literature.md`, "Bull trout rearing's baselines".
+
+**What it moves**, under `cw`, each group's two values on one segmentation (`km.csv`). Only BT rearing moves: no other species, no spawning, no access.
+
+| Group | Before (km) | After (km) | Added |
+|---|---|---|---|
+| ELKR | 2,112.5 | 2,312.8 | +200.3 (9.5 %) |
+| KOTL | 1,848.3 | 2,026.4 | +178.1 (9.6 %) |
+| PARS | 2,623.0 | 2,778.3 | +155.3 (5.9 %) |
+| BULL | 1,132.2 | 1,233.9 | +101.7 (9.0 %) |
+| UARL | 928.7 | 1,008.9 | +80.2 (8.6 %) |
+| CLRH | 1,247.4 | 1,318.5 | +71.1 (5.7 %) |
+| REVL | 701.4 | 739.9 | +38.5 (5.5 %) |
+
+Of the 825.1 km, 640.4 km is between the two limits, 184.4 km is gentler stream that the change joins to spawning, and 0.3 km is a lake, reservoir or wetland line. None is lost. What the value moves under `mad` is not measured: `default_mad` and `default_minimal_mad` read wet's flow, and their provincial runs will show it.
+
+**Its use rate, read again** (`columbia/model_verdict.csv`). Five of the groups (ELKR, BULL, REVL, UARL, CLRH) are held-out groups of the earlier check, so this is largely the same fish records a second time, not new evidence. The 491.8 km added there hold 38 bull trout and Dolly Varden locations. At the core's overall rate 80 were expected (0.47, under the bar). At its rate in streams of the same order 37 were (1.03, over it): the added streams are small, and small streams hold fewer records per km. 25 of the 38 are in UARL; the other four groups hold 13. PARS and KOTL, in sample, hold 8 and 4, too few to read by stream order. So the check supports the value where stream size is allowed for, rests much on one group, and does not settle it alone.
