@@ -2,9 +2,9 @@
 # habitat_variants_build.R — model habitat-threshold variants on ONE shared
 # segmentation, for scoring against fish observations (link#284 step 5).
 #
-# Two full pipeline runs are not bit-reproducible (the PSCIS tie in
-# lnk_pipeline_pscis_build.R moves a segment), so variants are never run
-# independently. Instead:
+# Segmenting is the slow part and is the same for every threshold variant, so
+# variants are never run independently. (Two full runs were not reproducible
+# either, until link 0.68.0.) Instead:
 #
 #   base      lnk_pipeline_run() for the --base bundle (`default` unless
 #             given) over the drainage closure of the focal WSGs, downstream
@@ -34,7 +34,8 @@
 # fixes cells without being a ladder rung, and is scored against the base.
 # A bundle variant (link#480: no `column`, species, value, flag, obs_stage,
 # model, set, dims or discharge cells, stepping from the base, with
-# `equals_bundle` naming a shipped bundle) classifies every species with that
+# `equals_bundle` naming a shipped bundle, or the path of one that
+# `extends:` it) classifies every species with that
 # bundle's own thresholds, rules, method table and discharge, on the base's
 # segmentation. The bundle must model the base's species, read the base's
 # override files and resolve to the base's cut, acc and grad tokens, so its
