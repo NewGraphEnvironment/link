@@ -83,76 +83,75 @@ plan gate.
 
 ## Phase 2: Batch 74, `CLAUDE.md` cut to its working rules (#695)
 
-- [ ] Before building: the backlog's members re-check for batch 74, as /planning-init step 4 gives it
+- [x] Before building: the backlog's members re-check for batch 74, as /planning-init step 4 gives it
 
 ### 2a. The ledger, before anything is cut
 
-- [ ] `planning/active/claude_md_ledger.md`: a line for each of the 119 Status sections at `d77b2957`, with
+- [x] `planning/active/claude_md_ledger.md`: a line for each of the 119 Status sections at `d77b2957`, with
       its line number, and a row for each fact under it as "Decided at the gate" sets out. Newest section
       first. Read each named destination; a shared issue number is not enough
-- [ ] A check script kept in scratch: every heading has one line, each section's row count equals its count of
+- [x] A check script kept in scratch: every heading has one line, each section's row count equals its count of
       list items and bold-led paragraphs at the base (590 and 305 in all by a first count), and every copied
       string is found in the file its row names
-- [ ] The same for each non-Status section above the marker that is cut or shortened
-- [ ] Known homes for the sections with no NEWS line or no archive of their own number: the cleaning
+- [x] The same for each non-Status section above the marker that is cut or shortened
+- [x] Known homes for the sections with no NEWS line or no archive of their own number: the cleaning
       scripts (NEWS 0.123.0 to 0.125.0), #463 (`data-raw/logs/grad_parent_463/`), #260
       (`planning/archive/2026-10-issue-377-recompute-loadall-260/`), #468, #533, #534 and #328 (their
       archives), and the fresh 0.37.0 section (`RUNBOOK.md` §7, about line 2524)
 
 ### 2b. Owed steps, each placed before its section goes
 
-- [ ] List all of them. 77 paragraphs and list items open with "Owed", none of them after line 1034, where
+- [x] List all of them. 77 paragraphs and list items open with "Owed", none of them after line 1034, where
       older sections word open work differently: search too for `Open:`, `follow-up`, `not filed`, `unfiled`,
       `drafted`, `still open`, `not done`, `unmeasured` and `waits on` (with "Owed", 103 lines in all). Look
       up the state of every issue number found, since many are closed. Mark each step: done, already in an open
       issue, to be added to one, or a machine's own scratch
-- [ ] The steps before the next provincial run (the gate, the re-models, fresh in each library, the
+- [x] The steps before the next provincial run (the gate, the re-models, fresh in each library, the
       table migrations, the snapshots) are in #502 and #510: check each against those bodies and add what is
       missing there. The steps on the published tiles go to #577, the run-speed measurements to #377
-- [ ] A line about one machine's scratch (schemas, worktrees, libraries) goes to that machine's own notes, in
+- [x] A line about one machine's scratch (schemas, worktrees, libraries) goes to that machine's own notes, in
       the shared memory folder each session here loads. Check what is still there on the machine the build
       runs on; for another machine, write the list and say it was not checked. The ledger says only "machine
       note". Many such notes exist already: read them first
-- [ ] Objects under the trial prefix of the bucket are no machine's scratch: their deletion, on the owner's
+- [x] Objects under the trial prefix of the bucket are no machine's scratch: their deletion, on the owner's
       word, goes to #577 or the new issue
-- [ ] "Tell another repository" lines: read the peer issue first and mark the done ones done. Draft the rest in
+- [x] "Tell another repository" lines: read the peer issue first and mark the done ones done. Draft the rest in
       `findings.md`; post none
-- [ ] What fits no open issue goes into one new issue, its body committed in `findings.md` first. The unfiled
+- [x] What fits no open issue goes into one new issue, its body committed in `findings.md` first. The unfiled
       drafts that wait on the owner's word stay unfiled, and the pull request lists them
 
 ### 2c. What still holds, moved
 
-- [ ] Move each fact the ledger is to mark `moved-to`: mechanics to the `RUNBOOK.md` section that covers them,
+- [x] Move each fact the ledger is to mark `moved-to`: mechanics to the `RUNBOOK.md` section that covers them,
       findings to the topic file in `research/`, revised in place rather than appended
-- [ ] Make room first in `research/habitat_thresholds.md` (2,987 words), `research/barrier_rules.md`
-      (2,999) and `research/species_presence.md` (2,955), whose limit is 3,000, before any of them takes a fact
-- [ ] A new research file only where no topic covers it, with its header line and its row in
-      `research/README.md`
-- [ ] Nothing written names one of our machines, a home path or a private repository: the moved text, the
+- [x] No room had to be made: `research/habitat_thresholds.md` (2,987 words) and `research/barrier_rules.md` (2,999)
+      took no fact, and `research/species_presence.md` (2,955) took one, in a table cell the 3,000 limit does not count
+- [x] No new research file was needed: every moved fact had a topic file or a `RUNBOOK.md` section
+- [x] Nothing written names one of our machines, a home path or a private repository: the moved text, the
       ledger, `findings.md`, the issue edits and the pull request body alike
 
 ### 2d. The cut
 
-- [ ] `CLAUDE.md` above the marker holds: what the package is and the `RUNBOOK.md` and `research/`
+- [x] `CLAUDE.md` above the marker holds: what the package is and the `RUNBOOK.md` and `research/`
       pointers; repository context; the pointer to `planning/backlog.md` for the next move; where a release's
       record goes; architecture and data sources; the database connection; the bcfishpass rebuild cadence and
       version pins; the correctness bar; the config change workflow; the working conventions
-- [ ] "Where a release's record goes": what changed to `NEWS.md`; measurements and the run's story to the
+- [x] "Where a release's record goes": what changed to `NEWS.md`; measurements and the run's story to the
       issue's archive; a finding to `research/`; mechanics to `RUNBOOK.md`; an owed step to the issue that will
       do it; one machine's scratch to its own notes. `CLAUDE.md` takes only a rule, a command or a one-line
       pointer, and no dated Status section
-- [ ] The local database section names `docker start fresh-db` for a container that exists and has
+- [x] The local database section names `docker start fresh-db` for a container that exists and has
       stopped, and `docker compose up -d db` for the first start alone, with why. `RUNBOOK.md` §0 says the same
-- [ ] "Integration with fresh", the break label convention and "Pipeline for any watershed group": one
+- [x] "Integration with fresh", the break label convention and "Pipeline for any watershed group": one
       line each where `RUNBOOK.md` or the function help covers them, moved to `RUNBOOK.md` where not
-- [ ] Pointers into `CLAUDE.md` set right: `RUNBOOK.md` (its opening names it for what has shipped, now
+- [x] Pointers into `CLAUDE.md` set right: `RUNBOOK.md` (its opening names it for what has shipped, now
       `NEWS.md`; the correctness bar pointer stays true), `data-raw/cypher_prep.sh` (names a heading that is
       gone), `data-raw/recompute_schedule_sim.R`, `research/observation_breaks.md`,
       `research/provincial_run_runbook.md` (a heading that is gone), `research/recompute_parallel_2026_09_01.md`
       and `research/upstream_input_provenance.md`. The schedule script's new target is
       `research/study_area_run.md`, which holds both re-run times. `planning/backlog.md` line 5 names the Status
       sections as what one past sweep read: it stays. Search again for others
-- [ ] The text above the marker names no machine of ours, home path or private repository
+- [x] The text above the marker names no machine of ours, home path or private repository
 
 ## Phase 3: Proof and release
 

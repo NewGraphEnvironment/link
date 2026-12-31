@@ -90,7 +90,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L59.2 | owed | done | Tell the knowledge repository's review-map umbrella the run of 2026-12-28. | overtaken: its umbrella names the later run of 2026-12-29, which replaced that set and tiles |
 | L59.2 | owed | #502 | Run the pre-run gate before the next provincial run. | already in body |
 | L59.2 | owed | done | Rebuild the crossing-rule trial maps that showed the old rearing limits. | built again under all four configs on 2026-12-30 at the crossing-rule-2 prefix (crossing_rule_711); the first trial at crossing-rule/ is kept as it was, old limits included |
-| L59.2 | owed | new | Decide whether the BULK and MORR change tiles at the first trial prefix, which show the old rearing limits, are rebuilt or deleted. | the trial at habitat-trial/fwa/v1 (#593) is as it was; #577 is about the province's tiles |
+| L59.2 | owed | #577 | Decide whether the BULK and MORR change tiles at the first trial prefix, which show the old rearing limits, are rebuilt or deleted. | the trial at habitat-trial/fwa/v1 (#593) is as it was; #577 is about the province's tiles |
 | L59.2 | owed | done | Drop zz690_before, zz690_kept and zz690_grade. | dropped by the owner (2026-12-30) |
 | L59.2 | owed | machine note | One machine's scratch. |  |
 | L59.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
@@ -135,7 +135,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L90.1 | kept-at | tests/testthat/helper-schema.R | “Make the schema, and drop it when `env` (the test) ends.” |  |
 | L90.1 | story | planning/archive/2026-12-issue-683-discharge-exports-test-schemas/README.md | “Backlog move 52, batches 69 to 71.” |  |
 | L90.2 | owed | machine note | One machine's scratch. |  |
-| L90.2 | owed | draft | Fix state_clean.sh's last check (verify_host), which prints blank counts for a remote host. | unfiled; data-raw/state_clean.sh still has verify_host() with its errors sent to /dev/null; no open issue names it |
+| L90.2 | owed | unfiled draft | Fix state_clean.sh's last check (verify_host), which prints blank counts for a remote host. | unfiled; data-raw/state_clean.sh still has verify_host() with its errors sent to /dev/null; no open issue names it |
 | L90.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L90.4 | kept-at | tests/testthat/helper-schema.R | “An on.exit() later in the same test needs `add = TRUE`: without it, it replaces the drop and the schema stays.” |  |
 | L90.5 | kept-at | R/lnk_scenario_export.R | “Where the statistics lack the group the planner expects 1 segment and loops over the whole group once per segment (35 s on 23,859 segments, growing” |  |
@@ -280,7 +280,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L183.2 | owed | another repository | A step for a repository that is not public. |  |
 | L183.2 | owed | done | Drop zz593_default and zz593_default_tuned and the build and export worktrees. | schemas dropped by the owner; neither worktree in `git worktree list` |
 | L183.2 | owed | machine note | One machine's scratch. |  |
-| L183.2 | owed | new | When the owner ends the tile trials, delete every object version under habitat-trial/, and any map that reads them first moves off. | RUNBOOK section 6d says why each version has to be deleted; no open issue carries the step (#577 is the province's tiles) |
+| L183.2 | owed | #577 | When the owner ends the tile trials, delete every object version under habitat-trial/, and any map that reads them first moves off. | RUNBOOK section 6d says why each version has to be deleted; no open issue carries the step (#577 is the province's tiles) |
 | L183.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L183.4 | kept-at | RUNBOOK.md | “Two builds pass when they share the `cut` and `acc` tokens and were made at one commit from the same inputs for the same groups (the tokens do not” |  |
 | L183.5 | kept-at | data-raw/logs/tiles_tuned_593/README.md | “rearing goes down for each of the six species that rear here (CM and PK have none; BT −2,537 km net, ST −1,954, CH −1,180, CO −947, RB −115, SK −35)” |  |
@@ -300,7 +300,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L196.2 | owed | done | Fill `next` for acc-v10 at the release. | vocabulary.csv: acc-v10 introduced 0.109.0 |
 | L196.2 | owed | #502 | Run the pre-run gate, then re-model the default family with kokanee in it (default_minimal before default_parent). | already in body |
 | L196.2 | owed | #490 | Rebuild streams_parent after the default and default_minimal runs. | already in body |
-| L196.2 | owed | new | Read McPhail (2007) against the eleven provisional presence calls of #590 once the book is held. | research/species_presence.md says it is not held; no open issue carries it |
+| L196.2 | owed | #725 | Read McPhail (2007) against the eleven provisional presence calls of #590 once the book is held. | research/species_presence.md says it is not held; no open issue carries it |
 | L196.2 | owed | for knowledge | Tell the knowledge repository that its kokanee rule is in `default`. | drafted in #553's pull request; no issue found there that says it (searched 2026-12-30) |
 | L196.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L196.4 | kept-at | research/kokanee_presence.md | “then applies the rule to the 2026-12-12 measures, which are byte-identical to those of 2026-12-04” |  |
@@ -372,7 +372,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L243.2 | owed | done | File the knowledge issue drafted in #480's archive, then close #343 and #322 pointing at it. | research/habitat_thresholds.md names two knowledge issues it spawned; #343 and #322 are closed |
 | L243.2 | owed | #502 | Run the pre-run gate before the next provincial run. | already in body |
 | L243.2 | owed | #502 | Run default_mad province-wide (#389's last box). | already in body (folded in 2026-12-11) |
-| L243.2 | owed | draft | File the issue asking study_area_run.sh to seed a run's line-rule groups from another build itself (--seed-from). | the draft is in planning/archive/2026-12-issue-480-thresholds-from-knowledge/findings.md; no --seed-from in the driver, no open issue names it |
+| L243.2 | owed | unfiled draft | File the issue asking study_area_run.sh to seed a run's line-rule groups from another build itself (--seed-from). | the draft is in planning/archive/2026-12-issue-480-thresholds-from-knowledge/findings.md; no --seed-from in the driver, no open issue names it |
 | L243.2 | owed | machine note | One machine's scratch. |  |
 | L243.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L243.4 | kept-at | research/habitat_discharge_models.md | “**For the salmon it moves a lot, and the cause is `default`'s MAD values, not the model.** `default`'s CH, CO, PK, SK and ST MAD minima predate #307” |  |
@@ -402,7 +402,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L266.1 | kept-at | RUNBOOK.md | “BULK and MORR: 2.8 min to build, 20.1 MB, 0.2 min to publish (`data-raw/logs/tiles_trial_566/`).” |  |
 | L266.2 | owed | #577 | Publish the province's tiles. | already in body |
 | L266.2 | owed | done | Tell the Wedzin Kwa web map the trial's key and how a browser reads it. | its issue records two sections drawn from the trial tiles through an address signed for 7 days |
-| L266.2 | owed | new | When the owner ends the tile trials, delete every object version under habitat-trial/. | same step as L183.2; RUNBOOK section 6d says how |
+| L266.2 | owed | #577 | When the owner ends the tile trials, delete every object version under habitat-trial/. | same step as L183.2; RUNBOOK section 6d says how |
 | L266.2 | owed | done | Remove the link-566-build worktree. | not in `git worktree list` |
 | L266.2 | owed | machine note | One machine's scratch. |  |
 | L266.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
@@ -441,7 +441,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L290.1 | moved-to | RUNBOOK.md | **Link's own records count in the presence check, with blank measures.** |  |
 | L290.2 | owed | #502 | Run the pre-run gate, then re-model the default family at the new config_hash. | already in body |
 | L290.2 | owed | done | Enter the Duncan cutthroat row once the owner gives its details, then run the presence check again. | #572 closed; observations_link.csv holds lnk_000001 |
-| L290.2 | owed | new | Enter the first rows of link's own field assessments of crossings (overrides/crossing_assessments_link.csv). | the file still holds its header alone (2026-12-30); #557 is closed and no open issue asks for the rows |
+| L290.2 | owed | dropped | Enter the first rows of link's own field assessments of crossings (overrides/crossing_assessments_link.csv). | the file still holds its header alone (2026-12-30); #557 is closed and no open issue asks for the rows |
 | L290.2 | owed | for knowledge | Tell the knowledge repository that link's field-assessment table exists. | no issue found there that names crossing_assessments_link (searched 2026-12-30) |
 | L290.2 | owed | done | Drop the zz552_* schemas and the four link-552-* worktrees. | schemas dropped by the owner; none in `git worktree list` |
 | L290.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
@@ -551,7 +551,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L360.1 | kept-at | R/lnk_vocabulary.R | “A row added or retired on a branch names the release it ships in as `next`: the merge cuts the version, and the release writes it into every `next`” |  |
 | L360.1 | kept-at | research/species_presence.md | “so CRYL, one 1985 lake record, stays absent; UFRT is the lower Liard and TUTR the Yukon, outside the range” |  |
 | L360.1 | stale | CLAUDE@base | “`species_modelled.csv` pauses nothing, no tracker row pending” | kokanee came back in #553; no review row is pending |
-| L360.2 | owed | new | Declare the vocabulary fill in a tracked `.claude/release_hook`, so the release skill runs it instead of the merging session by hand. | the release skill reads that file since its own issue closed, and this repo has none (`git ls-files .claude`) |
+| L360.2 | owed | #725 | Declare the vocabulary fill in a tracked `.claude/release_hook`, so the release skill runs it instead of the merging session by hand. | the release skill reads that file since its own issue closed, and this repo has none (`git ls-files .claude`) |
 | L360.2 | kept-at | data-raw/vocabulary_version_fill.R | “this fill runs at the release, in the release tree, once DESCRIPTION and NEWS.md carry the new version and before the release commit” |  |
 | L360.2 | owed | #502 | Run the pre-run gate before the next provincial run. | already in body |
 | L360.2 | owed | done | Build a link-owned observations table (#542). | #542 closed, shipped in #552; the Duncan row landed in #572 |
@@ -790,7 +790,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L501.1 | story | planning/archive/2026-11-issue-481-fresh-pin/progress.md | “36 table-group digests identical over the old columns, tokens unchanged” |  |
 | L501.2 | owed | #510 | Install fresh at link's pin on each host, run `lnk_persist_init()` once on the three persist schemas at a quiet time, and rebuild the variants bases with `--step=base`. | already in body (three boxes) |
 | L501.2 | owed | #502 | Run the pre-run gate before the next provincial run. | already in body |
-| L501.2 | owed | draft | File on fresh that its deprecation message fires with every argument given. | link works around it (`lnk_db_conn()` unsets the variables for such a call); no fresh issue found by search |
+| L501.2 | owed | unfiled draft | File on fresh that its deprecation message fires with every argument given. | link works around it (`lnk_db_conn()` unsets the variables for such a call); no fresh issue found by search |
 | L501.3 | story | planning/archive/2026-11-issue-481-fresh-pin/progress.md | “36 table-group digests identical over the old columns, tokens unchanged” |  |
 | L501.4 | kept-at | data-raw/logs/fresh_pin_481/README.md | “.Renviron` sets it and wins; the first attempt at the proof read nothing for that reason” |  |
 | L501.4 | kept-at | RUNBOOK.md | “.Renviron` after the” |  |
@@ -809,7 +809,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L513.1 | stale | CLAUDE@base | “`acc-v11` (`next`) replaces `acc-v10` for the seven `default`-family bundles” | the tokens named have moved; the exclusions and groups have not |
 | L513.2 | owed | #502 | Run the pre-run gate, and re-model GUIC and the groups reading its records with the rest. | already in body for the gate and the full re-model |
 | L513.2 | owed | done | Decide #402's pending rows. | #402 closed; no tracker row is pending |
-| L513.2 | owed | draft | Offer the three excluded records to bcfishpass. | NewGraphEnvironment/bcfishpass#18, open; posting is the owner's word |
+| L513.2 | owed | unfiled draft | Offer the three excluded records to bcfishpass. | NewGraphEnvironment/bcfishpass#18, open; posting is the owner's word |
 | L513.2 | owed | #487 | File the fix for the near-river stall once its plan is seen. | already in body ("the next step is `auto_explain`") |
 | L513.3 | story | planning/archive/2026-11-issue-472-presence-overlay/README.md | “One release, 0.86.0, covering #431, #436 and #292, with #402's decisions written as overlay rows.” |  |
 | L513.4 | kept-at | data-raw/logs/presence_overlay_431/README.md | “presence tables digest identical before and after in their key and species columns” |  |
@@ -829,7 +829,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L526.1 | stale | CLAUDE@base | “Tokens: `default`, `default_tuned`, `default_parent` `cut-full-top-5 acc-v8`” | the tokens named here were replaced, then again |
 | L526.1 | story | planning/archive/2026-11-issue-470-record-rule-lift-evidence/README.md | “#236 is narrowed to multi-rule lifts and left open.” |  |
 | L526.2 | owed | #502 | Run the pre-run gate and re-model every group of `fresh_default` and `fresh`. | already in body for `default`; `fresh` (the `bcfishpass` config) is not named there (add) |
-| L526.2 | owed | new | Decide whether the habitat export should carry `barrier_override_evidence`, and add it or drop the idea. | never done: `.lnk_export_group_tables()` holds `barriers` and `barrier_overrides` only, #473 closed without it, and knowledge#178 closed on other work; no open issue names it |
+| L526.2 | owed | #725 | Decide whether the habitat export should carry `barrier_override_evidence`, and add it or drop the idea. | never done: `.lnk_export_group_tables()` holds `barriers` and `barrier_overrides` only, #473 closed without it, and knowledge#178 closed on other work; no open issue names it |
 | L526.2 | owed | #418 | Run cases 6j to 6l of `study_area_verify_negative.sh` end to end against a provincial run. | already in body ("is right on every case it can run") |
 | L526.2 | owed | done | Fix the stale test of the habitat gate's remote leg (#493). | #493 closed |
 | L526.3 | story | planning/archive/2026-11-issue-470-record-rule-lift-evidence/README.md | “#236 is narrowed to multi-rule lifts and left open.” |  |
@@ -1135,7 +1135,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L723.1 | stale | CLAUDE@base | “its 122 departures (#402's 110 added and 10 removed cells, UTRE CH and LARL GR kept absent)” | the cells are now overlay rows on the copy, and later reviews (#501, #516, #590, #669) added to them |
 | L723.2 | owed | done | Decide the 154 tracker rows left pending. | the tracker holds no pending row; #402, #432, #515 and #590 are closed |
 | L723.2 | owed | done | Read the literature for Okanagan and Similkameen steelhead, the Yukon cells, TURN ST, CLRH CT and DUNC CT. | #515 and #590 closed (`data-raw/logs/presence_literature_590/README.md`) |
-| L723.2 | owed | new | Read McPhail (2007) against the presence calls settled without it (eleven #590 cells, all provisional) and correct any it contradicts. | add; `data-raw/logs/presence_literature_590/README.md`: "Every call is provisional until McPhail (2007) is read"; only closed issues name the book |
+| L723.2 | owed | #725 | Read McPhail (2007) against the presence calls settled without it (eleven #590 cells, all provisional) and correct any it contradicts. | add; `data-raw/logs/presence_literature_590/README.md`: "Every call is provisional until McPhail (2007) is read"; only closed issues name the book |
 | L723.2 | owed | done | Exclude three misplaced records (KOTL ST, MESI SK, GUIC CH) through a link-owned exclusions file. | #436 closed; `overrides/observation_exclusions_link.csv` |
 | L723.2 | owed | done | Re-model the 80 edited groups and those reading their records. | the 2026-11-03 build |
 | L723.2 | owed | done | The agreed order: pause KO and RB, the minimal bundle and proof, the gate, the minimal run. | #432, #415 and #441 all landed (L657 to L711) |
@@ -1159,7 +1159,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L734.2 | owed | #502 | Re-model UTRE and QUES (with the rest) in the `fresh` (`bcfishpass`) schema, with chinook and steelhead present there. | add; #502's body lists no `bcfishpass` run; same step as L644.2 |
 | L734.2 | owed | done | Run the pre-run gate again after 0.74.0. | later gates passed (2026-11-02, 2026-11-03); the next is #502's own |
 | L734.2 | owed | done | Make `default`'s presence table the copy plus an overlay (#431). | issue closed; 0.86.0 |
-| L734.2 | owed | draft | Tell bcfishpass that the Keogh `cabd_id` it lists matches no dam in CABD. | drafted in `planning/archive/2026-10-issue-429-csv-sync-copies-overlays/findings.md`, "NOT posted; for the operator's word" |
+| L734.2 | owed | unfiled draft | Tell bcfishpass that the Keogh `cabd_id` it lists matches no dam in CABD. | drafted in `planning/archive/2026-10-issue-429-csv-sync-copies-overlays/findings.md`, "NOT posted; for the operator's word" |
 | L734.4 | kept-at | data-raw/logs/csv_sync_429/dams.sql | “do the two passability rows bcfishpass added on 2026-09-29 match a dam either build reads?” |  |
 | L734.4 | story | planning/archive/2026-10-issue-429-csv-sync-copies-overlays/README.md | “Keogh Dam (`242fa0e4`) is still `BARRIER` in NIMP in bcfishpass's own build. The CABD API has no `298b0f7e`, and lists `1c16395b` as a decommissioned” |  |
 | L734.5 | kept-at | RUNBOOK.md | “A `column` the copy lacks is added, empty elsewhere, before the first column that sorts after it” |  |
@@ -1177,8 +1177,8 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L747.1 | kept-at | RUNBOOK.md | “Before a record counts, it is measured, not judged (operator, 2026-10-31)” |  |
 | L747.1 | kept-at | research/species_presence.md | “319 of the 351 rows; the other 32 are the 24 present cells with no counting record and 8 BT cells resting on pooled DV” |  |
 | L747.2 | owed | done | Hold the decision session on the record rules and the 351 rows, and apply it. | `research/species_presence.md`, "The decisions in force"; 0.75.0 |
-| L747.2 | owed | new | Read McPhail (2007) against the presence calls settled without it. | add; same step as L723.2 |
-| L747.2 | owed | new | Decide whether a native-or-introduced table per species by major drainage, and the "Provincial Fish Ranges - Watersheds" custom download, are still wanted; neither was built or read. | add, with the McPhail step; `research/species_presence.md` "Range sources" says both are not done |
+| L747.2 | owed | #725 | Read McPhail (2007) against the presence calls settled without it. | add; same step as L723.2 |
+| L747.2 | owed | #725 | Decide whether a native-or-introduced table per species by major drainage, and the "Provincial Fish Ranges - Watersheds" custom download, are still wanted; neither was built or read. | add, with the McPhail step; `research/species_presence.md` "Range sources" says both are not done |
 | L747.4 | kept-at | research/species_presence.md | “36 sit above a blocking natural barrier with at most 2 records of their class above it; 21 sit above 1,400 m, 10 of them not caught by the barrier; 6” |  |
 | L747.4 | kept-at | research/species_presence.md | “The other 21 have no geometric tell” |  |
 | L747.5 | kept-at | research/species_presence.md | “Comparing the record's code with the matched stream's repeats bcfishobs's own matching (A, C and D are matched by that code).” |  |
@@ -1295,7 +1295,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L827.1 | stale | tests/testthat/test-lnk_log.R | “c("'cut-full-top-5'", "'acc-v11'", "'grad-seg'", "'q-wet-fill'")” | the tokens listed (`cut-full-top acc-v2`, `cut-full-ssf-all acc-bcfp-2`) are retired; the live ones are in `inst/extdata/vocabulary.csv` |
 | L827.2 | owed | done | Gate and run a provincial build that carries the tokens, for the tuning archive to read. | the 2026-11-02 and 2026-11-03 runs; `research/study_area_run.md` |
 | L827.2 | kept-at | RUNBOOK.md | “Builds logged before link 0.70.0 have NULL tokens.” |  |
-| L827.2 | owed | draft | Record each threshold variant's output tokens in the variants harness's `built.csv`. | `planning/archive/2026-10-issue-414-output-vocabulary/README.md`: "A follow-up issue, drafted and not filed" |
+| L827.2 | owed | unfiled draft | Record each threshold variant's output tokens in the variants harness's `built.csv`. | `planning/archive/2026-10-issue-414-output-vocabulary/README.md`: "A follow-up issue, drafted and not filed" |
 | L827.2 | owed | done | Add the minimal network's cut token (#415). | `cut-min` at 0.77.0, `cut-min-2` since 0.93.0 |
 | L827.4 | kept-at | RUNBOOK.md | “Since #326, gradient positions cut a stream only where a modelled species' access changes, so the access rules move segments as much as the break” |  |
 | L827.5 | kept-at | R/lnk_vocabulary.R | “Values are never folded (no trimming, no "t" = "TRUE"): readers of these tables test values exactly” |  |
@@ -2073,7 +2073,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1567.4 | stale | R/lnk_habitat_validate.R | “only each species' top observation on a line breaks it” | "observations are the break points" holds only for `observation_breaks: all` (the bcfishpass bundle) since #396 |
 | L1567.5 | kept-at | research/habitat_thresholds.md | “a rearing cluster is kept if spawning lies anywhere **upstream** of it, with no gradient test” |  |
 | L1567.6 | kept-at | research/habitat_thresholds.md | “River-polygon segments with NULL width fail the rule's `channel_width [0, 9999]` (a `BETWEEN`), so they drop out of spawning and rearing.” |  |
-| L1567.6 | owed | draft | File the issue on river-polygon segments with no channel width failing the rule meant to skip the width test. | planning/archive/2026-09-issue-284-ch-bt-habitat-thresholds/draft_issue_riverpoly_null_width.md; no matching link or fresh issue found; the fix is fresh's; in a `mad` group the rule's width bypass is ignored, so this is for `cw` groups |
+| L1567.6 | owed | unfiled draft | File the issue on river-polygon segments with no channel width failing the rule meant to skip the width test. | planning/archive/2026-09-issue-284-ch-bt-habitat-thresholds/draft_issue_riverpoly_null_width.md; no matching link or fresh issue found; the fix is fresh's; in a `mad` group the rule's width bypass is ignored, so this is for `cw` groups |
 | L1567.7 | kept-at | data-raw/logs/habitat_thresholds_284/README.md | “Only aggregates are committed here. Site rows are written only when `LNK_FISS_SITES_OUT` names a path.” |  |
 | L1567.8 | kept-at | research/habitat_thresholds.md | “(LSKE, KLUM, LKEL, ZYMO) carry 565 of the 1,745 CH locations” |  |
 
@@ -2190,7 +2190,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1771.2 | kept-at | research/study_area_run.md | “A host holds only its own bucket's barriers while it models, so its access is computed against an incomplete set.” |  |
 | L1771.2 | stale | RUNBOOK.md | “Since 0.93.0, then, the closure decides whether the recompute's post-condition passes; before it, it was only a speed knob.” | bucketing alone; the recompute is still the guarantee |
 | L1771.2 | owed | done | Build the cheap access recompute (#205), heal the persist tables' shape (#204), and run once by the driver alone. | both closed; driver runs since 2026-05-28 |
-| L1771.2 | owed | new | Record UNRS in the list of known differences from bcfishpass, or drop the step. | the step is unticked in planning/archive/2026-05-issue-175-study-area-parity/task_plan.md; SETN has entries in research/bcfp_divergence_taxonomy.yml, UNRS has none; its bull trout mapping code matched 61.8 % then and about 91 % in the 2026-11 `default` runs, on another pattern; too small and old to need an issue unless the owner wants it |
+| L1771.2 | owed | dropped | Record UNRS in the list of known differences from bcfishpass, or drop the step. | the step is unticked in planning/archive/2026-05-issue-175-study-area-parity/task_plan.md; SETN has entries in research/bcfp_divergence_taxonomy.yml, UNRS has none; its bull trout mapping code matched 61.8 % then and about 91 % in the 2026-11 `default` runs, on another pattern; too small and old to need an issue unless the owner wants it |
 
 ## L1777: Status (2026-05-19)
 
