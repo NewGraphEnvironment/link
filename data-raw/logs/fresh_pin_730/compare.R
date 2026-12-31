@@ -6,10 +6,9 @@
 #   2. a pair of builds that read different inputs (log_input);
 #   3. a table, group, row count, column count, digest or log column that
 #      differs between the arms;
-#   4. a path the new fresh changed that the after builds did not exercise
-#      (exercised.csv, one count a row, each above 0). Two of them show only
-#      that the path had something to work on, not what it did: the
-#      known-spawning trigger's input, and the log's discharge_fill flag;
+#   4. a path the new fresh changed that the after builds give nothing to work
+#      on (exercised.csv, one count a row). A count shows the ground was there,
+#      not what the path changed on it;
 #   5. a planted change the digest does not see, or sees in another table.
 # Writes compare.csv, log_compare.csv, inputs.csv, exercised.csv, planted.csv
 # and builds.csv beside it.
@@ -57,13 +56,13 @@ for (step in names(want)) for (i in seq_len(nrow(cases))) {
 }
 
 # 2. Both builds of a pair read the same inputs.
-input_cols <- "table_name, source, source_at::text, artifact_url, artifact_version_id,
-  artifact_etag, artifact_content_md5, table_comment, row_count::text"
+# Every column of log_input but run_id, one added later included.
 inputs <- do.call(rbind, lapply(seq_len(nrow(cases)), function(i) {
   rd <- function(step) q(sprintf(
-    "SELECT %1$s FROM %2$s.log_input JOIN (SELECT run_id FROM %2$s.log
+    "SELECT i.table_name, (to_jsonb(i) - 'run_id')::text AS row
+       FROM %1$s.log_input i JOIN (SELECT run_id FROM %1$s.log
       WHERE date_end IS NOT NULL ORDER BY date_start DESC LIMIT 1) l USING (run_id)
-      ORDER BY table_name", input_cols, schema_of(step, i)))
+      ORDER BY 1, 2", schema_of(step, i)))
   b <- rd("before")
   a <- rd("after")
   if (!nrow(b) || !identical(b, a)) {

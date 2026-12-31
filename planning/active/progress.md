@@ -104,3 +104,5 @@ mandate; the merge stays with me.
 - Phase 4: suite, lint, `document()` and the package check pass; RUNBOOK, NEWS and the evidence README written
 - Next: `/code-check branch`, drop the scratch, archive, pull request
 - `/code-check branch` round 1: five findings, all about what the evidence claims or covers. The comparison now takes in the bundle's logged tables, column names and types, and input row counts (172 digests, all equal). Merged `main` again (#729, link 0.129.2)
+- Round 2: three findings, two inside round 1's fixes (the `exercised.csv` paragraph, `digest.R`'s header), so the loop ends on an enumeration of every claim the diff makes, with each copy of a changed fact. Fixed; `compare.R` now reads every column of `log_input` but the run id
+- Left: round 3 (that enumeration), verdict (`/code-check` step 4b), drop the scratch (schemas `fresh_pin730_*`; worktrees `link-730-before`, `link-730-after`, and fresh's `fresh-730-v0620`, `fresh-730-v0681`; libraries `.rlib-730-*`), archive, pull request (`Bump: patch`), then the issue lines under "Owed at the end"

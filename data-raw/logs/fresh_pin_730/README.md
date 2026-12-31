@@ -20,7 +20,7 @@ link pinned fresh v0.62.0, six minor releases behind. Every machine of a provinc
 | MORR | `default_tuned` | sized by flow, four near-river pairs |
 | MORR | `bcfishpass` | the order-1 rearing exception and the known-spawning trigger |
 
-**The comparison could have failed.** `exercised.csv` counts what the changed paths did in the after builds: near-river distances walked and used, connected spawning, lake and wetland rearing, known habitat, the order-1 exception. For two more it shows only that the path had work to do: the segments given to the known-spawning trigger, and the log's flag that discharge was filled. Each count is above 0 in at least one build; KOTL has no chinook, so its near-river pair is named in the log and never walked, and the `bcfishpass` build has no wetland rearing. One rearing flag turned over in a transaction changes that table's digest and no other, and `default` and `default_minimal` give different digests in ADMS (`planted.csv`).
+**The comparison could have failed.** `exercised.csv` counts, for each path the new fresh changed, segments of the after builds that the path has to do with. A count shows that the path had ground to work on, not what it changed there. KOTL has no chinook, so its near-river pair is named in the log and never walked, and the `bcfishpass` build has no wetland rearing; both paths have ground in other builds. One rearing flag turned over in a transaction changes that table's digest and no other, and `default` and `default_minimal` give different digests in ADMS (`planted.csv`).
 
 **What no build runs:**
 
