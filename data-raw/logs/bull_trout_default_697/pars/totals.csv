@@ -1,0 +1,13 @@
+"variant","buffer_m","species_code","role","stage","n_obs","n_accessible","n_spawning","n_rearing","n_rearing_any","n_obs_outside_uhc_spawn","n_spawning_outside_uhc","n_obs_outside_uhc_rear","n_rearing_any_outside_uhc","accessible_km","spawning_km","rearing_km","share_accessible","share_spawning","share_rearing","share_rearing_any"
+"default",0,"BT","in_sample","any",281,281,231,266,266,281,231,281,266,6882.15,1682.66,2778.29,1,0.822064056939502,0.94661921708185,0.94661921708185
+"default_before",0,"BT","in_sample","any",281,281,231,258,258,281,231,281,258,6882.15,1682.66,2623.03,1,0.822064056939502,0.918149466192171,0.918149466192171
+"default",100,"BT","in_sample","any",281,281,232,267,267,281,232,281,267,6882.15,1682.66,2778.29,1,0.825622775800712,0.95017793594306,0.95017793594306
+"default_before",100,"BT","in_sample","any",281,281,232,260,260,281,232,281,260,6882.15,1682.66,2623.03,1,0.825622775800712,0.925266903914591,0.925266903914591
+"default",0,"BT","in_sample","rear",0,0,0,0,0,0,0,0,0,6882.15,1682.66,2778.29,,,,
+"default_before",0,"BT","in_sample","rear",0,0,0,0,0,0,0,0,0,6882.15,1682.66,2623.03,,,,
+"default",100,"BT","in_sample","rear",0,0,0,0,0,0,0,0,0,6882.15,1682.66,2778.29,,,,
+"default_before",100,"BT","in_sample","rear",0,0,0,0,0,0,0,0,0,6882.15,1682.66,2623.03,,,,
+"default",0,"BT","in_sample","spawn",0,0,0,0,0,0,0,0,0,6882.15,1682.66,2778.29,,,,
+"default_before",0,"BT","in_sample","spawn",0,0,0,0,0,0,0,0,0,6882.15,1682.66,2623.03,,,,
+"default",100,"BT","in_sample","spawn",0,0,0,0,0,0,0,0,0,6882.15,1682.66,2778.29,,,,
+"default_before",100,"BT","in_sample","spawn",0,0,0,0,0,0,0,0,0,6882.15,1682.66,2623.03,,,,

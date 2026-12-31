@@ -1,0 +1,25 @@
+"variant","species_code","flag","stage","role","direction","band_km","n_band","core_km","n_core","density_band","density_core","density_ratio","class","expected","km_merged_rate","km_pooled_rate","ratio_size_adjusted","decision_size_adjusted","n_expected_pooled","decision_pooled","decision_found_floor","of_record","reading"
+"default_before","BT","rearing","any","held_out","removed",491.75653001725,38,6981.47539291144,1138,0.0772740119966826,0.163002794675099,0.474065565260442,"cw_only",36.7670519558227,203.098647834063,0,1.03353404688684,"habitat",80.157688692541,"not habitat","not habitat",TRUE,"cw-only habitat; mad-only open"
+"default_before","BT","rearing","any","held_out","added",0,0,6981.47539291144,1138,,0.163002794675099,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",TRUE,"cw-only habitat; mad-only open"
+"default_before","BT","rearing","any","in_sample","removed",178.093361278914,4,2162.06802770166,173,0.0224601297391178,0.0800159836709227,0.280695539924727,"cw_only",6.91570424257934,153.6662899583,0,0.578393733984802,"underpowered",14.2503154879934,"not habitat","underpowered",FALSE,
+"default_before","BT","rearing","any","in_sample","added",0,0,2162.06802770166,173,,0.0800159836709227,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","rear","held_out","removed",491.75653001725,0,6981.47539291144,0,0,0,,"cw_only",0,491.75653001725,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","rear","held_out","added",0,0,6981.47539291144,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","rear","in_sample","removed",178.093361278914,0,2162.06802770166,0,0,0,,"cw_only",0,178.093361278914,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","rear","in_sample","added",0,0,2162.06802770166,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","spawn","held_out","removed",491.75653001725,0,6981.47539291144,0,0,0,,"cw_only",0,491.75653001725,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","spawn","held_out","added",0,0,6981.47539291144,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","spawn","in_sample","removed",178.093361278914,0,2162.06802770166,0,0,0,,"cw_only",0,178.093361278914,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","spawn","in_sample","added",0,0,2162.06802770166,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","any","held_out","removed",0,0,3906.20418071628,940,,0.240642822676933,,"cw_only",0,0,0,,"underpowered",0,"underpowered","underpowered",TRUE,"open"
+"default_before","BT","spawning","any","held_out","added",0,0,3906.20418071628,940,,0.240642822676933,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",TRUE,"open"
+"default_before","BT","spawning","any","in_sample","removed",0,0,1029.10949617434,115,,0.111747098270404,,"cw_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","any","in_sample","added",0,0,1029.10949617434,115,,0.111747098270404,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","rear","held_out","removed",0,0,3906.20418071628,0,,0,,"cw_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","rear","held_out","added",0,0,3906.20418071628,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","rear","in_sample","removed",0,0,1029.10949617434,0,,0,,"cw_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","rear","in_sample","added",0,0,1029.10949617434,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","spawn","held_out","removed",0,0,3906.20418071628,0,,0,,"cw_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","spawn","held_out","added",0,0,3906.20418071628,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","spawn","in_sample","removed",0,0,1029.10949617434,0,,0,,"cw_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","spawn","in_sample","added",0,0,1029.10949617434,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,

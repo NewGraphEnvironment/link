@@ -2536,3 +2536,21 @@ its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 228 story, 113
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
 | L2255.0 | here | CLAUDE.md | “### Never `pip install` into a shared Python” |  |
+
+## Added on main while this branch was open: Status (2026-12-30) — bull trout rearing to 13.49 % in `default` (#712, #697)
+
+At `3cff0d01`, line 20 of `CLAUDE.md`. Fact 3 is the line "Facts not worth re-deriving".
+
+| fact | what | where | words or step | note |
+|---|---|---|---|---|
+| M53.1 | kept-at | research/habitat_baselines.md | “`default` draws bull trout (BT) rearing in streams up to 13.49 % steep” |  |
+| M53.1 | kept-at | research/habitat_baselines.md | “At the core's overall rate 80 were expected (0.47, under the bar)” |  |
+| M53.2 | owed | #502 | The pre-run gate and the re-model that carries the value. |  |
+| M53.2 | owed | #502 | The published maps, the review set and its tiles after `default` is exported again (added). |  |
+| M53.2 | owed | #502 | What the value moves under `mad` (added). |  |
+| M53.2 | owed | for knowledge | `default` holds 0.1349 where its register proposes 0.15; on the owner's word. |  |
+| M53.2 | owed | machine note | One machine's scratch. |  |
+| M53.3 | story | planning/archive/2026-12-issue-712-bull-trout-rearing-gradient/README.md | “What was learned: a loosened rearing gradient adds more than its own band” |  |
+| M53.4 | kept-at | data-raw/wsg_vignette_data.R | “The variants build of link#480 (data-raw/logs/default_tuned_480/), where both” |  |
+| M53.4 | log | data-raw/logs/bull_trout_default_697/README.md | “harness first re-classified `default` there and got #480's digest” |  |
+| M53.5 | kept-at | research/habitat_baselines.md | “184.4 km is gentler stream that the change joins to spawning” |  |

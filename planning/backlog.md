@@ -444,7 +444,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 50 | #664 | 65, 66: a built package out of the repository, and `research/access_columns.md` re-read against the code (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/670 | V | — | sonnet |
 | - [x] 51 | #674 | 67, 68: coho in the Nazko, and a timeout on the weekly CSV sync (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/679 | C | — | sonnet |
 | - [x] 52 | #683 | 69, 70, 71: the export reads filled discharge once per group, live tests name their schemas per run, `state_clean.sh` reads a remote drop from what it prints (3 issues) | done: https://github.com/NewGraphEnvironment/link/pull/685 | C | — | opus |
-| - [ ] 53 | #712 | 72: bull trout's rearing gradient in `default` from the literature (1 issue) | open: start here | E | — | opus |
+| - [x] 53 | #712 | 72: bull trout's rearing gradient in `default` from the literature (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/726 | E | — | opus |
 | - [ ] 54 | #713 | 73, 74: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules (2 issues) | open | F | — | opus |
 | - [ ] 55 | #722 | 75, 76, 77: the published files read at their new address, two tests that depend on the machine they run on, two lines of documentation (5 issues) | open | W | — | sonnet |
 
@@ -1753,18 +1753,20 @@ Members: #677.
 
 ### 72. Bull trout's rearing gradient in `default` from the literature
 
-- [ ] Carried by move 53, #712
+- [x] Carried by move 53, #712 (merged in https://github.com/NewGraphEnvironment/link/pull/726)
 
 **Touches:** `inst/extdata/configs/default/parameters_habitat_thresholds.csv`, `inst/extdata/configs/default/config.yaml`, `inst/extdata/configs/default/README.md`, `README.md`, `tests/testthat/test-lnk_config.R`, `research/habitat_baselines.md`, `research/habitat_thresholds.md`, `research/habitat_scoring.md`, `research/README.md`, `data-raw/habitat_score/README.md`, a new `data-raw/habitat_score/variants_697.csv`, a new `data-raw/habitat_score/wsg_roles_697.csv`, a new `data-raw/logs/bull_trout_default_697/`, `vignettes/pars-habitat-connectivity.Rmd`, `data-raw/wsg_vignette_data.R`, `inst/vignette-data/pars_tuned.rds`, `inst/vignette-data/pars_tuned.gpkg`, `man/figures/readme-pars.png`, `RUNBOOK.md`, `CLAUDE.md`
 
-#697 (BT `rear_gradient_max` 0.1049 to 0.15 in `default`, exactly 0.15 and not 0.1549; the other two rearing values and
-spawning stay). The value reaches `default`, `default_minimal`, `default_parent`, `default_mad` and
-`default_minimal_mad`, which read `default`'s thresholds file. `default_tuned` and the three bundles that extend it keep
+Answered at the plan gate, 2026-12-31 (UTC): 13.49 % (0.1349), the owner's judgement from field experience, waiting on no
+register. The gate below is kept as it was put, when the proposal was 15 %.
+#697 (BT `rear_gradient_max` 0.1049 to 0.1349 in `default`; the other two rearing values and
+spawning stay). The value reaches `default`, `default_minimal`, `default_parent`, `default_mad`,
+`default_minimal_mad` and `default_xing`, which read `default`'s thresholds file. `default_tuned` and the three bundles that extend it keep
 0.1049, knowledge's fitted value, which the fill copies over `default`'s: tried on a copy, the fill writes both tuned
-files byte for byte as they are. `config_hash` moves for all nine, since each hashes `default`'s `config.yaml`, which
-holds the thresholds file's checksum. No output token moves. In `tests/testthat/test-lnk_config.R` the table of the cells
-where `default_tuned` departs from `default` gains this one, and `default`'s three bull trout rearing cells are held to
-the knowledge repository's register in a check of their own, since the register has no spawning row for the species.
+files byte for byte as they are. `config_hash` moves for all ten, since each hashes `default`'s `config.yaml`, which
+holds the thresholds file's checksum, and for the two frozen experiments, whose descriptions are corrected. No output token moves. In `tests/testthat/test-lnk_config.R` the table of the cells
+where `default_tuned` departs from `default` gains this one, and `default`'s three bull trout rearing cells are held in
+a check of their own, the gradient to the owner's value and the other two to the knowledge repository's register.
 The PARS vignette compares the two bundles' bull trout rows as it builds, and stops once `rear_gradient_max` differs. Its
 check, its "Four bull-trout cells" sentence, its cached km and the README figure all change here, so PARS is one of the
 groups measured, with `default` and `default_tuned` classified on one segmentation, and `data-raw/wsg_vignette_data.R`
@@ -1773,7 +1775,7 @@ and `data-raw/readme_figure.R` run after it. Three things to know before that bu
 own thresholds do not move here, but the vignette compares the two bundles on one segmentation, and its cache is from a
 build at link 0.105.0. So the plan first settles whether `default_tuned` is built again. If it is, #687's reload comes
 first, with batch 25's steps for the old table and what they stop. The gradient's share is read from `default` built at
-the old value and at 0.15 from one commit, never from new km against the cached ones.
+the old value and at 0.1349 from one commit, never from new km against the cached ones.
 (2) `data-raw/wsg_vignette_data.R` names its two source schemas in `tuned_schemas`, scratch ones from #480. Point that
 line at the new build first: left alone, it caches the old km again with no error.
 (3) The script also rewrites the other four files in `inst/vignette-data/` from whatever the persist schemas hold that
@@ -1789,13 +1791,13 @@ open read of seven more sources, and then whether move 17's builds wait too.
 What each answer does here: a yes merges this move and frees move 17. On a no, or a wait that move 17 is not to share, a
 small pull request takes 53 out of move 17's `waits on` cell and its sentence out of batch 25, since closing an umbrella
 frees nothing; on a no it closes #697 and this move too, and on a wait this move's state becomes `**waiting**` on that
-read. A value other than 0.15 goes into the knowledge repository's register first, since its test compares the two.
+read. The knowledge repository's register keeps its proposed 0.15, which its tests do not compare with `default`.
 The evidence is cited at that repository's merge commit (d32fe530), not the branch commit the issue
 names. `research/habitat_thresholds.md` is 13 words under the research check's limit (2,987 of 3,000), so the value's
 basis goes in `research/habitat_baselines.md`, where grayling's and chinook's went.
 A before-and-after build of a few bull trout groups measures what moves, as batch 43's did. Move 17 waits on this move.
 Until `default` is exported again, the published maps keep drawing `default` at the old value.
-Closes when `default` holds 0.15 with its basis in `research/habitat_baselines.md`, the tests and the vignette pass and
+Closes when `default` holds 0.1349 with its basis in `research/habitat_baselines.md`, the tests and the vignette pass and
 the measured build is recorded; or when the owner says no.
 Members: #697.
 

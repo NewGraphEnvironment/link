@@ -1,0 +1,8 @@
+watershed_group_code,species_code,role
+ELKR,BT,held_out
+BULL,BT,held_out
+REVL,BT,held_out
+UARL,BT,held_out
+CLRH,BT,held_out
+KOTL,BT,in_sample
+PARS,BT,in_sample

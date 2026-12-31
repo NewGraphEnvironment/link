@@ -1,0 +1,13 @@
+"variant","species_code","flag","stage","role","direction","band_km","n_band","core_km","n_core","density_band","density_core","density_ratio","class","expected","km_merged_rate","km_pooled_rate","ratio_size_adjusted","decision_size_adjusted","n_expected_pooled","decision_pooled","decision_found_floor","of_record","reading"
+"default_before","BT","rearing","any","in_sample","removed",155.255333855505,8,2663.19276295345,258,0.0515280203348474,0.0968762019741603,0.531895545911176,"cw_only",5.86445368896422,71.5213852444092,0,1.36415093788778,"underpowered",15.0405470801516,"habitat","underpowered",FALSE,
+"default_before","BT","rearing","any","in_sample","added",0,0,2663.19276295345,258,,0.0968762019741603,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","rear","in_sample","removed",155.255333855505,0,2663.19276295345,0,0,0,,"cw_only",0,155.255333855505,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","rear","in_sample","added",0,0,2663.19276295345,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","spawn","in_sample","removed",155.255333855505,0,2663.19276295345,0,0,0,,"cw_only",0,155.255333855505,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","rearing","spawn","in_sample","added",0,0,2663.19276295345,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","any","in_sample","removed",0,0,1682.65620965125,231,,0.137282945069259,,"cw_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","any","in_sample","added",0,0,1682.65620965125,231,,0.137282945069259,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","rear","in_sample","removed",0,0,1682.65620965125,0,,0,,"cw_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","rear","in_sample","added",0,0,1682.65620965125,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","spawn","in_sample","removed",0,0,1682.65620965125,0,,0,,"cw_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,
+"default_before","BT","spawning","spawn","in_sample","added",0,0,1682.65620965125,0,,0,,"mad_only",0,0,0,,"underpowered",0,"underpowered","underpowered",FALSE,

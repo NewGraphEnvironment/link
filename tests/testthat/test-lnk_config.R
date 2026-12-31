@@ -612,10 +612,12 @@ test_that("a child's break_order: ~ is refused, not read as the default sources"
   expect_identical(lnk_config(ok)$pipeline$break_order, "falls")
 })
 
-test_that("default_tuned differs from default only in knowledge's fitted cells and three opened maxima", {
+test_that("default_tuned differs from default only in knowledge's cells and three opened maxima", {
   # Every cell knowledge's published table (v0.7.0) fits and the owner took
   # (link#480), and the three rearing discharge maxima the owner opened
   # because no fish record set them (link#690); every other cell is default's.
+  # BT's rearing gradient is one of knowledge's: it stayed at 0.1049 when
+  # default moved to 0.1349 (link#697).
   # A cell outside this list changing is an untracked calibration: refill with
   # data-raw/thresholds_knowledge_fill.R.
   rd <- function(cfg) {
@@ -639,6 +641,7 @@ test_that("default_tuned differs from default only in knowledge's fitted cells a
   diffs <- diffs[order(diffs$species_code, diffs$column), ]
   rownames(diffs) <- NULL
   want <- utils::read.csv(text = "species_code,column,default,tuned
+BT,rear_gradient_max,0.1349,0.1049
 BT,rear_mad_min,0.021,0.35
 BT,spawn_river_discharge_min,,1
 BT,spawn_river_distance_max,,500
@@ -723,6 +726,31 @@ test_that("default's GR and CH rows are knowledge's baselines register (#580, #5
     rear_mad_min = c(0.021, 0.5),
     row.names = c("GR", "CH"))
   expect_identical(th[rownames(want), cols], want)
+})
+
+test_that("default's BT rearing gradient is the owner's 0.1349; its width and MAD are knowledge's register (#697)", {
+  # The gradient is the owner's judgement with link's held-out check against
+  # fish records (research/habitat_baselines.md), not the register's: that
+  # proposes 0.15 (NewGraphEnvironment/knowledge@9abbe38e
+  # inst/method/baselines.csv). The other two are the register's placeholders.
+  # The register has no BT spawning row.
+  rear <- function(bundle) {
+    th <- utils::read.csv(lnk_config(bundle)$files$parameters_habitat_thresholds$path,
+                          stringsAsFactors = FALSE)
+    unlist(th[th$species_code == "BT",
+              c("rear_gradient_max", "rear_channel_width_min", "rear_mad_min")])
+  }
+  want <- c(rear_gradient_max = 0.1349, rear_channel_width_min = 1.5,
+            rear_mad_min = 0.021)
+  # Every bundle that reads default's file, and none that has its own.
+  for (b in c("default", "default_xing", "default_mad", "default_parent",
+              "default_minimal", "default_minimal_mad")) {
+    expect_identical(rear(b), want, info = b)
+  }
+  for (b in c("bcfishpass", "default_tuned", "default_tuned_parent",
+              "default_tuned_xing", "default_tuned_review")) {
+    expect_identical(rear(b)[["rear_gradient_max"]], 0.1049, info = b)
+  }
 })
 
 test_that("inherited provenance verifies against the parent's files", {

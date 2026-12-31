@@ -2693,7 +2693,8 @@ next dispatch.**
   `default_tuned`, `default_mad` and `default_minimal_mad` put every group on `mad` (#480, #598). At `default`'s
   values the two models agreed within about 5 % for these species on #307's build (NATR,
   ADMS, fwapg's discharge without the fill), but not on wet's with the fill: in PARS
-  `mad` reads BT and RB rearing 12–14 % above `cw`, and over PARS and TESR's Yukon groups
+  `mad` reads BT and RB rearing 12–14 % above `cw` (BT's measured at a 10.49 % rearing
+  gradient, before #697 set 13.49 %), and over PARS and TESR's Yukon groups
   GR spawning 11.5 % below it since #583 (`data-raw/logs/grayling_default_580/km.csv`);
   nor for the salmon, whose MAD minima were never converted (`data-raw/logs/default_mad_389/`). Read `research/habitat_discharge.md`
   before moving one. link also skips the stream-order rearing bypass

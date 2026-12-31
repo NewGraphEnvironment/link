@@ -10,7 +10,7 @@ link is a tool for building models of where each fish species could spawn and re
 
 <img src="man/figures/readme-pars.png" alt="Two maps of the Table River basin, a tributary of the Parsnip River, side by side: bull trout spawning and rearing reaches under link's default config and under default_tuned" width="100%" />
 
-*Bull trout habitat in the Table River, a tributary of the Parsnip River in northern BC, under two configs on the same stream segments: `default` (left) and `default_tuned` (right), which takes its thresholds from a published table tuned against fish observations. Orange reaches are spawning and green rearing. `default_tuned` drops rearing from the smallest streams and adds spawning beside the larger rivers.*
+*Bull trout habitat in the Table River, a tributary of the Parsnip River in northern BC, under two configs on the same stream segments: `default` (left) and `default_tuned` (right), which takes its thresholds from a published table tuned against fish observations. Orange reaches are spawning and green rearing. `default_tuned` drops rearing from the smallest and steepest streams and adds spawning beside the larger rivers.*
 
 ## Installation
 
@@ -32,13 +32,13 @@ library(link)
 cfg    <- lnk_config("default")
 loaded <- lnk_load_overrides(cfg)
 
-th <- loaded$parameters_habitat_thresholds
+th <- as.data.frame(loaded$parameters_habitat_thresholds)
 th[th$species_code %in% c("BT", "GR"),
    c("species_code", "spawn_gradient_max", "spawn_channel_width_min",
      "rear_gradient_max", "rear_channel_width_min")]
 #>   species_code spawn_gradient_max spawn_channel_width_min rear_gradient_max rear_channel_width_min
-#> 1           BT             0.0549                       2            0.1049                    1.5
-#> 2           GR             0.0249                       3            0.0549                    1.5
+#> 1           BT             0.0549                       2            0.1349                    1.5
+#> 5           GR             0.0249                       3            0.0549                    1.5
 ```
 
 Run it for a watershed group, then sum the habitat each species can reach:
@@ -52,11 +52,11 @@ lnk_pipeline_run(conn, aoi = "PARS", cfg = cfg, loaded = loaded,
 lnk_rollup_wsg(conn, aoi = "PARS", species = c("BT", "GR"),
                schema = "fresh_default")
 #>    wsg species accessible_km accessible_observed_km accessible_unobserved_km
-#> 1 PARS      BT       6882.15                 815.31                  6066.83
-#> 2 PARS      GR       4441.86                 590.11                  3851.75
+#> 1 PARS      BT       6882.15                 953.72                  5928.43
+#> 2 PARS      GR       4608.68                 369.82                  4238.86
 #>   spawning_km rearing_km rearing_lake_connection_km
-#> 1     1682.72    2624.20                      40.16
-#> 2      983.83    1398.15                      30.09
+#> 1     1682.66    2778.29                      40.16
+#> 2     1095.23    1694.73                      31.35
 ```
 
 Change a threshold, run again, and compare. Each run records its inputs, its parameters and the source versions its data was loaded from, in log tables beside its results.

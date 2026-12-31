@@ -222,3 +222,9 @@ because both files are on the pre-run gate's list and an edit there voids its re
   enumeration: the 95 sentences in `RUNBOOK.md` and `CLAUDE.md` that say each, every, all, no or a bundle or config, read against the files all 13
   bundles resolve to. Three depended on who inherits what, all three corrected; the others hold.
 
+## Move 53 merged while the pull request was open (2026-12-31 UTC)
+
+It added one dated section to `CLAUDE.md`. The section went through the ledger like the others (5 facts, 11 rows), its two steps
+that no issue held went to #502, and the section was not kept. `CLAUDE.md` was resolved to this branch's text above the marker and
+`main`'s below it; `NEWS.md` keeps this branch's bullets under the development heading, above 0.128.0. One more note for the
+knowledge repository, not posted: "link's `default` holds bull trout's rearing gradient at 0.1349, the owner's value; your register proposes 0.15."

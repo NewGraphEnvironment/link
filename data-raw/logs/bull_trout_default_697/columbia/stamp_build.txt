@@ -1,0 +1,12 @@
+---
+date: 2026-12-30 19:19 MST
+step: all; focal: ELKR,BULL,REVL,UARL,CLRH,KOTL; variants: default,default_before
+link: 0.127.0 @ d5ac3acd (at launch)
+base: default
+variants: data-raw/habitat_score/variants_697.csv (md5 7a5839cdee4398edc2c8dc4c8634a042); roles: data-raw/habitat_score/wsg_roles_697.csv (md5 2533247daed2f68eec0317cc3f3cee16)
+fresh: 0.62.0 @ 3ad8dea66737e5de329fa9515d487875cd78a446
+db: docker fwapg localhost:5432
+base run_uid(s) in score712c_default.log: none
+bcfishobs.observations rows: 375962
+thresholds sha256 (12): default=dbdce14698d4, default_before=43e2f0e6f4ae
+
