@@ -134,3 +134,9 @@ Members: #718, #719.
   | `ended` dropped from both `burn_cyphers` calls | burn mid-run: the kept report's workspace |
   | a leg marked done when it ends | deferred host: the kept report's workspace |
   | no `CONSOLIDATING` mark | driver killed: `groups_measured` and the message |
+
+## Phase 2, #715, as built
+
+- The gap test no longer skips; a second test puts a stand-in `fwa_locatealong()` first on the search path, in a transaction rolled back.
+- The stand-in test fails with the fallback arm removed (with the older test's gap expectations, since this database has the gap) and with the search path not set (the stand-in check). Both pass as written, and no schema is left.
+- `test-schema_names.R` rejected the new name until `CREATE FUNCTION` was a verb, as the plan review said it would.
