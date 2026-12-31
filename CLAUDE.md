@@ -10,7 +10,7 @@ What is known about the methods, with its provenance, is in [`research/README.md
 
 **Repository:** NewGraphEnvironment/link · **Language:** R · **Prefix:** `lnk_` · **Branch:** `main` · **Version:** `DESCRIPTION`
 
-**The next move** comes from [`planning/backlog.md`](planning/backlog.md): the first row of its **Moves** table that is neither ticked nor waiting. Each move has an umbrella issue, is planned with one `/planning-init <umbrella>` and lands in one PR, which `/gh-pr-merge` ticks. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none.
+**The next move** comes from [`planning/backlog.md`](planning/backlog.md): the first row of its **Moves** table that is not ticked, not marked waiting, and names no unticked move in its `waits on` column. Each move has an umbrella issue, is planned with one `/planning-init <umbrella>` and lands in one PR, which `/gh-pr-merge` ticks. A new issue joins the open move whose batches touch its files; run `/backlog-sweep` again when one fits none.
 
 ## Where a release's record goes
 
@@ -34,20 +34,20 @@ bcdata (PSCIS assessments)   ─┘                                             
           per-crossing and per-group rollups, access, mapping codes  ← link ─┘
 ```
 
-Interpretation belongs in link, the network engine in fresh. `lnk_pipeline_run()` runs one watershed group end to end (`RUNBOOK.md` §1), and a loop over groups runs the province (`data-raw/study_area_run.sh`, §8d). Methods are data: a config bundle in `inst/extdata/configs/<name>/` names its rules, thresholds and override files, and `inst/extdata/configs/README.md` describes every column. Break labels, `label_block`, `gate` and runs on any area of interest are fresh's: see the help of `fresh::frs_habitat_classify()` and `fresh::frs_habitat()`.
+Interpretation belongs in link, the network engine in fresh. `lnk_pipeline_run()` runs one watershed group end to end (`RUNBOOK.md` §1), and a loop over groups runs the province (`data-raw/study_area_run.sh`, §8d). Methods are data: a config bundle in `inst/extdata/configs/<name>/` names its rules, thresholds and override files, `inst/extdata/configs/README.md` describes every column of link's own tables, and `research/bcfp_table_map.md` says what each file copied from bcfishpass is for. Break labels, `label_block`, `gate` and runs on any area of interest are fresh's: see the help of `fresh::frs_habitat_classify()` and `fresh::frs_habitat()`. The labels link gives its crossings (`barrier`, `potential`, `passable`, `unknown`) are never in `label_block`, so a crossing never closes access.
 
 | Data | Source |
 |---|---|
 | Crossings | built per group by `lnk_pipeline_crossings()` from the database primitives: PSCIS, CABD dams, modelled stream crossings (never from `crossings.csv`) |
 | The primitives, fish observations | loaded into the local database by `data-raw/snapshot_bcfp.sh` |
-| Override files | the bundle's `overrides/`: verbatim copies of bcfishpass's `data/`, synced weekly, with link's changes in overlays (`RUNBOOK.md` §7) |
+| Override files | the bundle's `overrides/`. In `bcfishpass` and `default`: verbatim copies of bcfishpass's `data/`, synced weekly, with link's changes in overlays; `default` also holds link's own tables (`*_link.csv`). The two `default_*breaks` bundles hold older copies that are not synced (`RUNBOOK.md` §7) |
 | Habitat thresholds | the bundle's `parameters_habitat_thresholds.csv` |
 
 ## Database Connection
 
 `lnk_db_conn()` connects as `fresh::frs_db_conn()` does: explicit arguments, then the standard `PG*` variables, then `PG_*_SHARE` only when no `PG*` is set, never mixed.
 
-**With no arguments it reaches whatever the environment names**, which may be the bcfishpass reference database (it holds `bcfishpass.*` and no `fresh.*`). For work on the local fwapg pass all five fields, with the values its container was started with. The local database holds the persist schemas, the `working_<wsg>` schemas and `fresh.streams_vw_bcfp`.
+**With no arguments it reaches whatever the environment names**, which may be the bcfishpass reference database (it holds `bcfishpass.*` and no `fresh.*`). For work on the local fwapg pass all five fields, with the values its container was started with. The local database holds the persist schemas and `fresh.streams_vw_bcfp`; a `working_<wsg>` schema lasts only while its group is built, unless `LNK_KEEP_WORKING=1`.
 
 **Starting the local database:** `docker start fresh-db` for a container that exists and has stopped. `docker compose up -d db`, from fresh's `docker/` directory, is for the first start only: on an existing container it can recreate it on another image or with other settings.
 
@@ -66,7 +66,7 @@ FROM bcfishpass.log ORDER BY model_run_id DESC LIMIT 5;
 
 ### Pin upstream versions in issue and PR bodies
 
-When a body gives upstream behaviour (bcfishpass SQL, a fresh primitive, fwapg) as its reason, write the version it was read at, as `<owner>/<repo>@<tag-or-sha>`: for bcfishpass `model_version`'s, with `model_run_id` and the date beside it.
+When a body gives upstream behaviour (bcfishpass SQL, a fresh primitive, fwapg) as its reason or as what it is compared with, write the version it was read at, as `<owner>/<repo>@<tag-or-sha>`: for bcfishpass `model_version`'s, with `model_run_id` and the date beside it.
 
 **Why:** "this exists upstream" rots; months later the body describes code that is gone, and nobody can tell what was compared. A `@<sha>` reference notifies nobody, unlike `<owner>/<repo>#<n>`, so put an upstream issue number in backticks.
 
@@ -80,8 +80,8 @@ A comparison with bcfishpass (`diff_pct` in a rollup) is a diagnostic, not pass 
 
 When changing a bundle's `dimensions.csv`, or any file `lnk_rules_build()` reads:
 
-1. **Rebuild and read the rules first.** `Rscript data-raw/build_rules.R`, then `git diff inst/extdata/configs/<name>/rules.yaml`: the diff matches the intent (`spawn_lake = no` for SK removes the `waterbody_type: L` rule under `SK.spawn`). Seconds here, against a run spent on a rule nobody meant. Commit only a file whose body moved, since the `# Generated:` date alone moves a checksum.
-2. **Model one group before many:** the smallest that holds the species the change touches, with `data-raw/wsg_run_one.R` into a scratch schema (`RUNBOOK.md` §8). Report it as departures from bcfishpass, not raw km: a small change usually lands within about 20 % of its values, more than 50 % is a flag, and 100 % or a tenfold swing is looked into before anything else runs.
+1. **Rebuild and read the rules first.** `Rscript data-raw/build_rules.R`, then `git diff inst/extdata/configs/<name>/rules.yaml`: the diff matches the intent (`spawn_lake = no` for SK removes the `waterbody_type: L` rule under `SK.spawn`). Seconds here, against a run spent on a rule nobody meant. Commit only a file whose body moved, since the `# Generated:` date alone moves a checksum. The script leaves out `default_extrabreaks` and `default_rearbreaks`, so an empty diff there says nothing.
+2. **Model one group before many:** the smallest that holds the species the change touches (ADMS is small, BULK large), into a scratch schema, with `LNK_LOAD=loadall` or after reinstalling link. Without either the run reads the installed bundle and shows "no change". The command is in `RUNBOOK.md` §8, "One group into a scratch schema". Report it as departures from bcfishpass, not raw km: a small change usually lands within about 20 % of its values, more than 50 % is a flag, and 100 % or a tenfold swing is looked into before anything else runs. For lake species read the kilometres by source too (`research/default_vs_bcfishpass.md`, "Three-way overlap"): they show more than the total.
 3. **Ask the database first where it can answer.** When the effect is a count or a length (lake edges leaving SK spawning), one query on the persisted habitat, grouped by `edge_type`, shows the direction in seconds.
 4. **fresh's copy of the sample rules follows by itself.** `build_rules.R` rewrites the top-level sample from `default`, and fresh's weekly `sync-link-rules` workflow opens a PR there when it differs. Run fresh's checks on that PR by hand, and release fresh after merging it.
 
@@ -101,7 +101,7 @@ For a choice that carries weight (a function's name, a family or a single functi
 
 **Why:** twice in one session a design was built without asking and had to be redone. The decisions sit between agreeing the direction and writing the diff; working fast means executing a chosen path fast, not skipping the choice.
 
-**How to apply:** after the *what*, ask the *how*: which prefix, one function or a family, what does the package already do? Read `noun_verb-detail` in the shared naming conventions before inventing a name.
+**How to apply:** after the *what*, ask the *how*: which prefix, one function or a family, what does the package already do? Read `noun_verb-detail` in soul's `conventions/newgraph.md` before inventing a name.
 
 ### Read the issue before re-deriving its design
 
@@ -109,7 +109,7 @@ When work names a function or feature that has an issue, read that body in full,
 
 **Why:** a whole session once re-derived `frs_order_child` decisions that fresh#158 and its predecessor fresh#156 already recorded.
 
-**How to apply:** `gh issue view <N>` first; then closed issues ("closed in favor of" comments carry the reason) and `planning/archive/`. If the issue contradicts what you are about to test, say so first. Do not assume parity with bcfishpass is the goal of any one primitive: fresh#158 says `frs_order_child` is deliberately not after it.
+**How to apply:** `gh issue view <N>` first; then closed issues ("closed in favor of" comments carry the reason) and `planning/archive/`. If the issue contradicts what you are about to test, say so first. Do not assume parity with bcfishpass is the goal of any one primitive: a comment on fresh#158 says `frs_order_child` departs from it by design.
 
 ### Detective work before scoping a "gap"
 
@@ -133,7 +133,7 @@ Draft the body, show it, and wait for an explicit yes before `gh issue create` o
 
 **Why:** "yes write the issue" once came in the same message as open design questions; #112 was filed too early and the user had to correct a public issue.
 
-**How to apply:** draft to a temporary file and show it. Design questions in the same message mean the design is not settled: answer those, get the yes, then file. The one exception is a task or skill whose explicit ask is the filing.
+**How to apply:** draft to a temporary file and show it. Design questions in the same message mean the design is not settled: answer those, get the yes, then file. The one exception is a skill whose explicit ask is the filing.
 
 ### PWF checkboxes are an integrity contract
 
@@ -149,7 +149,7 @@ Before a minor or major release: `devtools::test()`, `devtools::check()`, `lintr
 
 **Why:** each of these shipped or nearly did: a primitive that matched on ADMS and lost rows elsewhere; a consolidate that dropped its source when the restore had failed; a resume check that read "a file exists" as "the group is done".
 
-**How to apply:** if you tested ADMS, also test BULK or HORS; if PSCIS barriers, also dams. When the user says ship and the sweep has not run, say so first. Show a failure with a proposed fix; never paper over it.
+**How to apply:** if you tested ADMS, also test BULK or HORS; if PSCIS barriers, also dams. When the user says ship and the sweep has not run, ask first and wait for the answer: asking costs seconds, a regression found later costs days. Show a failure with a proposed fix; never paper over it.
 
 ### Stamp the environment in every verification log
 
@@ -157,7 +157,7 @@ A verification run records the state it ran on, not only its numbers.
 
 **Why:** a refactor seemed to move ADMS bull trout rearing by 0.4 points; hours went on a bug that did not exist, because an input had changed between the two dates.
 
-**How to apply:** `lnk_stamp()` gives link's and fresh's version and SHA; a modelled group's `log` and `log_input` rows carry them with the inputs' identities. A script that bypasses the pipeline writes them, with the input row counts, in its header.
+**How to apply:** `lnk_stamp()` gives link's and fresh's version and SHA; a modelled group's `log` and `log_input` rows carry them with the inputs' identities. A script that bypasses the pipeline writes them, with the input row counts, in its header. A comparison with bcfishpass also writes which reference it read (`model_run_id`, `model_version`) and the reference's row counts, which `lnk_stamp()` does not hold.
 
 ### How to talk about bcfishpass
 
@@ -165,7 +165,7 @@ Never describe link or fresh as superseding or replacing bcfishpass. It is the s
 
 **Why:** it is community infrastructure that smnorris maintains with many groups, and calling our work a replacement misstates the relationship.
 
-**How to apply:** "validates against", not "replaces"; "builds on the foundation of", not "improves on"; "community-maintained override CSVs", not "our data". Our differences (wetland rearing, intermittent streams) are *our biological defaults*, not corrections. In link's descriptions (DESCRIPTION, the README opening) it gets one real acknowledgement, in the README's "Data and methods it builds on"; descriptions elsewhere do not name it. Connectivity modelling is a core function and is always named in them (#338).
+**How to apply:** "validates against", not "replaces"; "builds on the foundation of", not "improves on"; "community-maintained override CSVs", not "our data". Our differences (wetland rearing, intermittent streams) are *our biological defaults*, not corrections. The comparison is a validation step, not the package's goal. In link's descriptions (DESCRIPTION, the README opening, which the company website copies) it gets one real acknowledgement, in the README's "Data and methods it builds on": the method link follows, the community correction data it reads, and the `bcfishpass` config for checking against. Descriptions elsewhere do not name it. Connectivity modelling is a core function and is always named in them (#338).
 
 ### Never write into smnorris/* without explicit approval
 
@@ -199,11 +199,11 @@ Keep `_pkgdown.yml` to `url:`, `template:` and `articles:`; pkgdown builds the f
 
 fresh and link can sit on one machine against the same databases, so fresh runs link's scripts itself; a session here is not the middleman.
 
-**How to apply:** an issue in fresh names the command and the numbers to expect (`LNK_CONFIG=bcfishpass Rscript <link checkout>/data-raw/parity_crosssection.R BULK`), never "we'll test and report back". fresh installs link and verifies before pushing.
+**How to apply:** an issue in fresh names the commands and the numbers to expect, never "we'll test and report back". Model first, then score: `parity_crosssection.R` only reads what is persisted, so alone it scores the build before the change. The sequence is in `research/bcfishpass_parity.md`, "Re-scoring". fresh installs link and verifies before pushing.
 
 ### Infrastructure identity stays out of this repo
 
-link is public. Host names, addresses, ssh aliases and key names stay in machine-local notes; write the mechanism (which failure, what to do when a host key rotates) and leave the identity out.
+link is public. Host names, addresses, ssh aliases and key names stay in machine-local notes; write the mechanism (which failure, what to do when a host key rotates) and leave the identity out. The local database's own ports, as `RUNBOOK.md` §0 gives them, are mechanism.
 
 **Why:** 33 host addresses in 101 tracked files had to be scrubbed. None was a credential; the rule is about how the repository reads and where such facts live. No organization policy stands behind it, since the account is a personal one. The history still holds them, on purpose: the current state is what counts.
 
@@ -237,7 +237,7 @@ A bundle file copied from bcfishpass stays byte for byte as published, and the w
 
 **Why:** an edit inside a copy hides what link adds, and the sync then reports drift forever or overwrites it. As rows with reasons, link's departures can be read, offered upstream one by one, and retired when bcfishpass adopts them (operator, #429).
 
-**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell goes in the overlay. Mechanics: `RUNBOOK.md` §7, "Copies and overlays".
+**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell goes in the overlay, and so does a position link takes on a parameter or a presence cell: an overlay, never a forked file. Mechanics: `RUNBOOK.md` §7, "Copies and overlays".
 
 ### Groom inputs before the engine; never add a switch inside it
 
@@ -270,7 +270,7 @@ It is not in `.Rbuildignore`, so a PR that edits it is a patch at the least, nev
 
 Give a `/code-check` reviewer, or any frozen copy, `git worktree add <path> <ref>`, in fresh and here.
 
-**Why:** two copies of fresh made with `cp -r` each took `docker/postgres-data`, the local database's own folder (over 200 GB, untracked and not ignored), and filled the disk. A database folder copied while it runs is broken anyway.
+**Why:** two copies of fresh made with `cp -r` each took `docker/postgres-data`, the local database's own folder (over 200 GB, which git ignores and `cp -r` does not), and filled the disk. A database folder copied while it runs is broken anyway.
 
 **How to apply:** a worktree holds tracked files only, which is enough, since the tests reach the database over a connection. Check `du -sh` of any other copy before handing it over. The shared planning convention offers `cp -r`; here this rule wins.
 

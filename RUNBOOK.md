@@ -3152,6 +3152,15 @@ hand: a cloud host installs fresh at prep from the `Remotes:` pin, and a persist
 gets it when the run is launched with `--auto-install` (`worker_prep.sh`'s `install-fresh`
 stage), which re-checks its `RemoteSha` against the dispatcher's.
 
+**Compare two fresh versions from scratch libraries, never by reinstalling the shared one.**
+Install the other fresh alone (`R CMD INSTALL -l <library> <worktree of the tag>`; `pak` would
+put its dependencies there too, so the arms would differ in more than fresh) and run with
+`R_LIBS=<library>` and `FRESH_GIT_SHA=<sha>` for the stamp. `load_all()` refuses a fresh below
+`DESCRIPTION`'s floor, so the older fresh runs under link's older code, from a worktree.
+
+**Write a run's own logs outside the checkout, or under `data-raw/logs/`.** Any other untracked
+or changed file stamps every row `link_dirty`, and PUBLISH then refuses the build.
+
 **Release fresh before the PR that pins it.** A PR whose `Remotes:` names a tag that does not
 exist yet fails its pkgdown check on the install, without naming the tag: re-run the check once
 the tag is there.
@@ -4509,6 +4518,19 @@ docker exec fresh-db psql -U postgres -d fwapg -c \
 LNK_SCHEMA=fresh_default LNK_RUN_LABEL=pars-check \
   Rscript data-raw/wsg_run_one.R PARS default
 ```
+
+**One group into a scratch schema**, to try a change to the code or a bundle. The recipe above
+writes `fresh_default`; this one leaves it alone, and models the checkout and not the installed
+link:
+
+```bash
+LNK_LOAD=loadall LNK_SCHEMA=<scratch> LNK_RUN_LABEL=<why> \
+  LNK_GUARD_DOWNSTREAM_NOTE="<why one group alone is enough>" \
+  Rscript data-raw/wsg_run_one.R ADMS default
+```
+
+The note is needed because an empty schema holds no barriers for the groups downstream (§8c, "What
+a one-group run needs").
 
 A standalone `wsg_run_one.R` / `wsg_recompute_one.R` (no `LNK_RUN_UID`) refuses an empty
 `LNK_RUN_LABEL` (`data-raw/run_label_check.R`; label characters `A-Z a-z 0-9 . _ -`). Its

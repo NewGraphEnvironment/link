@@ -1,6 +1,8 @@
 # link (development version)
 
 - `RUNBOOK.md` says to start a stopped local database with `docker start fresh-db`, and keeps `docker compose up` for the first start, since it can recreate a container on another image or with other settings. It also says that the walk over fish records asks for each segment's distinct species, at model time only.
+- `RUNBOOK.md` gains the working facts that only `CLAUDE.md` held: how to build one group into a scratch schema, compare two builds or two versions of fresh, and read a query that hangs on freshly written rows, among others. Passages that no longer matched the code are corrected.
+- The entry for 0.90.0 said that builds before and after its fresh pin had matched. They were never finished, and it now says so.
 
 # link 0.127.0
 

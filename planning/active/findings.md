@@ -186,3 +186,18 @@ table and which job runs the append-only test, §8d fresh pin), `research/output
 finished (`data-raw/logs/fresh_pin_507/README.md`). **Left alone:** the comments in `data-raw/study_area_run.sh`
 ("WITHOUT a post-consolidate recompute"; it recomputes) and `R/lnk_pipeline_break.R` ("zero-cost"; the three tables are always built),
 because both files are on the pre-run gate's list and an edit there voids its records.
+
+## The proof, first pass (Phase 3, 2026-12-30)
+
+- **Ledger check:** 982 facts in 119 Status sections and 116 in the other sections above the marker, every one with a
+  row, every quotation found in its file (0 bad). `origin/main` has added no Status section since `d77b2957`.
+- **Marker:** the bytes from it down equal `origin/main`'s. Above it: 339,830 bytes before, under 27,000 after.
+- **First sample,** 24 sections drawn by a seeded script, 357 rows: no fact lost, 3 wrong verdicts. A scratch schema
+  marked dropped still exists (every other row claiming a drop was then checked against the database: none
+  false); one spin time was quoted against a comment that says otherwise; one row rested on a dated log for something
+  that has changed. So the 126 rows resting on `data-raw/logs/` were read again and got their own kind, `log`, and two
+  rules found among them were moved to `RUNBOOK.md` §8d. A second sample follows.
+- **The other sections, old against new:** 19 findings, all acted on. Six were conditions or meanings the shorter text
+  had lost (reinstall or `LNK_LOAD=loadall` before a trial run; model before scoring parity; ask, not say, before
+  shipping without the sweep; only a skill may file unasked; name the reference a comparison read; an overlay and never a
+  forked file). Four were wrong in the old text too.

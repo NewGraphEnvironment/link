@@ -2,9 +2,11 @@
 
 The text above the conventions marker at `d77b2957`, section by section, newest first. `L<n>` is a section's line in that
 file; `L<n>.<k>` is its k-th paragraph, list item or bold-led paragraph. `kept-at`: a living file already says it, in the words
-quoted. `moved-to`: this branch put it there. `story`: history, in an archive, a log or `NEWS.md`. `stale`: no longer true, with what
-overtook it. `owed`: a step, with the issue that holds it. `here`: still in `CLAUDE.md`. Each quotation was checked against
-its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108 stale, 62 here, 24 moved-to.
+quoted. `log`: a dated record under
+`data-raw/logs/` holds it, true of that run and not re-checked since. `moved-to`: this branch put it there. `story`: history, in an archive, a log or `NEWS.md`. `stale`: no longer true, with what
+overtook it. `owed`: a step, with the issue that holds it, or `unfiled draft`
+(listed in `findings.md` and the pull request, for the owner's word), `machine note` or `done`. `here`: still in `CLAUDE.md`. Each quotation was checked against
+its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 229 story, 120 log, 108 stale, 62 here, 30 moved-to.
 
 
 ## L16: Status (2026-11-09) — the open issues are batched into moves: `planning/backlog.md` (#468)
@@ -18,7 +20,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
 | L20.1 | kept-at | RUNBOOK.md | “`default_xing` (#711) is `default` under the same rules, a byte copy of the file, and resolves to `default`'s.” |  |
-| L20.1 | kept-at | data-raw/logs/crossing_rule_711/README.md | “`default` counts 1,145 of the 1,735 assessed crossings link placed as barriers, 1,039 by the province's result and 106 by a reviewer's correction” |  |
+| L20.1 | log | data-raw/logs/crossing_rule_711/README.md | “`default` counts 1,145 of the 1,735 assessed crossings link placed as barriers, 1,039 by the province's result and 106 by a reviewer's correction” |  |
 | L20.1 | kept-at | RUNBOOK.md | “One GeoJSON point per PSCIS crossing two builds of the same groups placed: its outlet drop, the province's result, a reviewer's correction, what” |  |
 | L20.1 | kept-at | RUNBOOK.md | “The scenario under both models (#711: `default`, `default_xing`, `default_tuned`, `default_tuned_xing`, with the roll-up tabl” |  |
 | L20.1 | kept-at | research/README.md | “which crossings are human-made barriers as a rules table, with three measured rule sets compared (the last an outlet drop of 0.5 m alone, on BULK and” |  |
@@ -30,7 +32,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L20.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L20.4 | kept-at | RUNBOOK.md | “`barriers_seed.R` seeds it from a `default_xing` build, and refuses one of `default` or `default_tun” |  |
 | L20.4 | story | planning/archive/2026-12-issue-711-outlet-drop-rule-both-models/progress.md | “Phase 3 done 07:02 UTC, 191 minutes: `default` 75” |  |
-| L20.6 | kept-at | data-raw/logs/crossing_rule_711/README.md | “**The layer leaves out assessments link places on no stream.** 216 lie inside BULK (133 with a measured drop, 16 of those 0.5 m or more)” |  |
+| L20.6 | log | data-raw/logs/crossing_rule_711/README.md | “**The layer leaves out assessments link places on no stream.** 216 lie inside BULK (133 with a measured drop, 16 of those 0.5 m or more)” |  |
 | L20.6 | kept-at | inst/extdata/crossing_layer_v1.yaml | “An assessment link places on no stream is not in the layer: no build counts it, whatever its result or drop.” |  |
 | L20.5 | story | planning/archive/2026-12-issue-711-outlet-drop-rule-both-models/progress.md | “Phase 3 done 07:02 UTC, 191 minutes: `default` 75” |  |
 
@@ -66,25 +68,25 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 |---|---|---|---|---|
 | L48.1 | kept-at | RUNBOOK.md | “with WCT's published rearing rule drawn, gradient 0.25 and no upper flow. The rule rests on six groups, so no other bundle takes it.” |  |
 | L48.1 | kept-at | inst/extdata/review_segment_v1.yaml | “Its grades are withheld because its curve predicts no better than no rule does.” |  |
-| L48.1 | kept-at | data-raw/logs/elk_review_700/README.md | “In the Elk River group (ELKR) the rule draws 2,514.9 km of rearing against `default`'s 2,049.3.” |  |
+| L48.1 | log | data-raw/logs/elk_review_700/README.md | “In the Elk River group (ELKR) the rule draws 2,514.9 km of rearing against `default`'s 2,049.3.” |  |
 | L48.1 | kept-at | RUNBOOK.md | “for the five groups those grades cover (BULK, ELKR, MORR, PINE, SETN; ELKR since link#700)” |  |
 | L48.2 | owed | done | Tell the knowledge repository's review-map umbrella the new config, run, group and WCT's columns. | its umbrella issue names default_tuned_review, run 20261229_065028-3e7a75b1, WCT's columns and the seven limits (read 2026-12-30) |
 | L48.2 | owed | another repository | A step for a repository that is not public. |  |
 | L48.2 | owed | #502 | Run the pre-run gate before the next provincial run. | already in body |
-| L48.2 | owed | done | Drop zz700_kept. | dropped by the owner (2026-12-30) |
+| L48.2 | owed | machine note | One machine's scratch. |  |
 | L48.2 | owed | machine note | One machine's scratch. |  |
 | L48.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
-| L48.4 | kept-at | data-raw/logs/elk_review_700/README.md | “Both use `default`'s limits, one read by flow and the other by width, and 263.1 of the 269.4 km are streams under the minimum flow.” |  |
+| L48.4 | log | data-raw/logs/elk_review_700/README.md | “Both use `default`'s limits, one read by flow and the other by width, and 263.1 of the 269.4 km are streams under the minimum flow.” |  |
 | L48.4 | kept-at | inst/extdata/review_tiles_v1.yaml | “Westslope cutthroat spawning has no tuned rule. Both sides use the default limits, one by a stream's flow and the other by its width” |  |
 | L48.5 | kept-at | RUNBOOK.md | “**A rearing gain outside a rule's limits is not yet a fault:** the lake and wetland rules take no slope or flow limit” |  |
-| L48.6 | kept-at | data-raw/logs/elk_review_700/README.md | “The fish observations were published again while `tuned` ran, and the input check refused the next step (`minimal_refused.log`). The rest ran under a” |  |
+| L48.6 | log | data-raw/logs/elk_review_700/README.md | “The fish observations were published again while `tuned` ran, and the input check refused the next step (`minimal_refused.log`). The rest ran under a” |  |
 
 ## L59: Status (2026-12-28) — no upper flow limit on chinook, coho and steelhead rearing in the tuned bundles (#690)
 
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
 | L59.1 | kept-at | inst/extdata/configs/default_tuned/README.md | “The rearing MAD maxima of CH, CO and ST are open (9999), where `default` stops at 100, 40 and 60 m³/s. No fish record set those limits and the” |  |
-| L59.1 | kept-at | data-raw/logs/rearing_limits_690/README.md | “No rearing is lost, and no segment, slope, access code or barrier moves, nor any other species or stage.” |  |
+| L59.1 | log | data-raw/logs/rearing_limits_690/README.md | “No rearing is lost, and no segment, slope, access code or barrier moves, nor any other species or stage.” |  |
 | L59.1 | story | NEWS.md | “On MORR, BULK, PINE and SETN rearing rises by 255 km for chinook, 364 km for coho and 362 km for steelhead” |  |
 | L59.1 | kept-at | RUNBOOK.md | “**After a new build of `default_tuned_review`**, in order (link#690): export it, have the knowledge repository grade it, build this set, then its” |  |
 | L59.2 | owed | done | Tell the knowledge repository's review-map umbrella the run of 2026-12-28. | overtaken: its umbrella names the later run of 2026-12-29, which replaced that set and tiles |
@@ -96,7 +98,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L59.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L59.4 | kept-at | RUNBOOK.md | “Their habitat in `fresh_default_tuned` stays at the old thresholds until they are rebuilt too: read none of it as current.” |  |
 | L59.5 | kept-at | inst/extdata/review_segment_v1.yaml | “Young chinook and coho are caught there (above 100 and 40 m3/s). The electrofishing records neither support nor oppose steelhead rearing above 60” |  |
-| L59.5 | kept-at | data-raw/logs/rearing_limits_690/README.md | “Rearing drawn on a large river is the whole channel line.” |  |
+| L59.5 | log | data-raw/logs/rearing_limits_690/README.md | “Rearing drawn on a large river is the whole channel line.” |  |
 
 ## L69: Status (2026-12-28) — map tiles of the habitat review set (#694)
 
@@ -110,7 +112,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L69.2 | owed | done | Tell the infrastructure repository that a public read grant on habitat/ must leave out review_tiles/. | an open issue there says review_grade/, review_segment/ and review_tiles/ stay private; #718 carries the wording in RUNBOOK |
 | L69.2 | kept-at | RUNBOOK.md | “**Make them again whenever the review set is replaced:**” |  |
 | L69.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
-| L69.4 | kept-at | data-raw/logs/review_tiles_694/README.md | “**Look a segment up at zoom 14.** A line too short to draw at a lower zoom is left out of it.” |  |
+| L69.4 | log | data-raw/logs/review_tiles_694/README.md | “**Look a segment up at zoom 14.** A line too short to draw at a lower zoom is left out of it.” |  |
 | L69.5 | kept-at | RUNBOOK.md | “**Compare decoded measures with duckdb or a JSON parser, not `as.numeric()`:** on some machines R's own parser is off in the last bit” |  |
 
 ## L79: Status (2026-12-28) — the habitat review set: two configs, the grades and the lines in one GeoParquet (#332)
@@ -145,7 +147,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
 | L100.1 | kept-at | RUNBOOK.md | “A `default_tuned_parent` build passes the same checks against `default_tuned` on MORR, BULK, PINE and SETN” |  |
-| L100.1 | kept-at | data-raw/logs/tuned_parent_540/README.md | “Over the four groups together, rearing rises for most species, by 2.7 % at most (coho), and spawning moves by under 0.3 % for all but GR, KO and SK;” |  |
+| L100.1 | log | data-raw/logs/tuned_parent_540/README.md | “Over the four groups together, rearing rises for most species, by 2.7 % at most (coho), and spawning moves by under 0.3 % for all but GR, KO and SK;” |  |
 | L100.1 | kept-at | inst/extdata/configs/default_tuned_parent/config.yaml | “The persisted `gradient` is the parent's, the value classify read; the segment's own sits at the same position in `fresh_default_tuned.streams`.” |  |
 | L100.2 | owed | done | Tell the knowledge repository the config, schema, run id, address and limits. | its closed grading issue carries them (read 2026-12-30) |
 | L100.2 | owed | #502 | Run the pre-run gate before the next provincial run. | already in body |
@@ -154,7 +156,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L100.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L100.4 | kept-at | RUNBOOK.md | “`default_tuned_parent` carries four, on more lines, and there the parent's distance would let in up to 175 km of ST rearing, 106 of CH rearing, 91 of” |  |
 | L100.5 | kept-at | RUNBOOK.md | “inline, the fill's lookups could run once per segment (over 31 min for one group and species), and with statistics that lack the group the other” |  |
-| L100.6 | kept-at | data-raw/logs/tuned_parent_540/check_export.R | “A part is compared without its version_id: an export clears it on every part and on the dependency map, and PUBLISH writes the new one.” |  |
+| L100.6 | log | data-raw/logs/tuned_parent_540/check_export.R | “A part is compared without its version_id: an export clears it on every part and on the dependency map, and PUBLISH writes the new one.” |  |
 | L100.7 | stale | data-raw/logs/recompute_cost_689/README.md | “live at the read named run `20261230_131328-1dc82bc1`.” | the live root's default is now the 2026-12-30 run at link 0.127.0 |
 | L100.8 | kept-at | RUNBOOK.md | “An export refuses to carry a config's parts forward across that change (re-export every config in the root).” |  |
 
@@ -200,8 +202,8 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L130.2 | owed | done | Drop the zz644* schemas. | dropped by the owner (2026-12-30) |
 | L130.2 | owed | machine note | One machine's scratch. |  |
 | L130.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
-| L130.4 | kept-at | data-raw/logs/kokanee_connect_636/README.md | “Run one at a time into temp tables, the parts take seconds. With `valid_clusters AS MATERIALIZED` the statement takes seconds and keeps the same” |  |
-| L130.5 | kept-at | data-raw/logs/kokanee_connect_636/README.md | “each species' rows are kept at the step's entry (`streams_habitat_pre_cwb_<sp>`), each statement is timed” |  |
+| L130.4 | log | data-raw/logs/kokanee_connect_636/README.md | “Run one at a time into temp tables, the parts take seconds. With `valid_clusters AS MATERIALIZED` the statement takes seconds and keeps the same” |  |
+| L130.5 | log | data-raw/logs/kokanee_connect_636/README.md | “each species' rows are kept at the step's entry (`streams_habitat_pre_cwb_<sp>`), each statement is timed” |  |
 
 ## L140: Status (2026-12-19) — a crossing-rule scenario, `default_tuned_xing`, and the barrier token in the export and tiles (#638)
 
@@ -276,25 +278,25 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 |---|---|---|---|---|
 | L183.1 | kept-at | RUNBOOK.md | “per species modelled in its group under both, `<sp>_spawning` and `<sp>_rearing` are 1 (gained under `to`), -1 (lost) or 0” |  |
 | L183.1 | kept-at | RUNBOOK.md | “the builder refuses a segment under one config only, segment columns that differ, a species modelled in a group under one config only, access that” |  |
-| L183.1 | kept-at | data-raw/logs/tiles_tuned_593/README.md | “71,399 (42,531 + 28,868), none differing in line, measures, order or edge type” |  |
+| L183.1 | log | data-raw/logs/tiles_tuned_593/README.md | “71,399 (42,531 + 28,868), none differing in line, measures, order or edge type” |  |
 | L183.2 | owed | another repository | A step for a repository that is not public. |  |
 | L183.2 | owed | done | Drop zz593_default and zz593_default_tuned and the build and export worktrees. | schemas dropped by the owner; neither worktree in `git worktree list` |
 | L183.2 | owed | machine note | One machine's scratch. |  |
 | L183.2 | owed | #577 | When the owner ends the tile trials, delete every object version under habitat-trial/, and any map that reads them first moves off. | RUNBOOK section 6d says why each version has to be deleted; no open issue carries the step (#577 is the province's tiles) |
 | L183.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L183.4 | kept-at | RUNBOOK.md | “Two builds pass when they share the `cut` and `acc` tokens and were made at one commit from the same inputs for the same groups (the tokens do not” |  |
-| L183.5 | kept-at | data-raw/logs/tiles_tuned_593/README.md | “rearing goes down for each of the six species that rear here (CM and PK have none; BT −2,537 km net, ST −1,954, CH −1,180, CO −947, RB −115, SK −35)” |  |
+| L183.5 | log | data-raw/logs/tiles_tuned_593/README.md | “rearing goes down for each of the six species that rear here (CM and PK have none; BT −2,537 km net, ST −1,954, CH −1,180, CO −947, RB −115, SK −35)” |  |
 | L183.6 | kept-at | RUNBOOK.md | “--targets=<the closure groups> --root=<a scratch directory>” |  |
 | L183.6 | kept-at | data-raw/study_area_run.sh | “closure mode adds the groups one level of the line rule names” |  |
-| L183.7 | kept-at | data-raw/logs/tiles_tuned_593/README.md | “because its run logs were written into the build worktree's root, which `lnk_stamp()` counts (anything but `data-raw/logs`)” |  |
-| L183.8 | kept-at | data-raw/logs/tiles_tuned_593/README.md | “KISP, KLUM and LSKE hit the 30 min statement bound in fresh's near-river walk (#487's stall shape), LSKE and KLUM while another session's build” |  |
+| L183.7 | moved-to | RUNBOOK.md | **Write a run's own logs outside the checkout, or under `data-raw/logs/`.** |  |
+| L183.8 | log | data-raw/logs/tiles_tuned_593/README.md | “KISP, KLUM and LSKE hit the 30 min statement bound in fresh's near-river walk (#487's stall shape), LSKE and KLUM while another session's build” |  |
 
 ## L196: Status (2026-12-13) — kokanee modelled in `default` again; eleven salmon and steelhead cells from the literature (#553)
 
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
 | L196.1 | kept-at | inst/extdata/vocabulary.csv | “KO is present in 129 groups, where a counting KO record lies in a lake not on DFO's list of known sockeye lakes or above a barrier that blocks O.” |  |
-| L196.1 | kept-at | data-raw/logs/presence_check_516/kokanee_rule.R | “KO records only (no SK records above a barrier), introduced k” |  |
+| L196.1 | log | data-raw/logs/presence_check_516/kokanee_rule.R | “KO records only (no SK records above a barrier), introduced k” |  |
 | L196.1 | kept-at | research/species_presence.md | “KUSR CH added, McPhail and Carveth's key naming chinook spawning in Bennett Lake's tributaries; ten kept absent, among them the lower Liard chum” |  |
 | L196.1 | stale | inst/extdata/vocabulary.csv | “As acc-v10, but default's species presence table marks coho (CO) present in NAZR (link#669)” | only the token: acc-v11 replaced acc-v10 at 0.116.0 |
 | L196.2 | owed | done | Fill `next` for acc-v10 at the release. | vocabulary.csv: acc-v10 introduced 0.109.0 |
@@ -304,8 +306,8 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L196.2 | owed | for knowledge | Tell the knowledge repository that its kokanee rule is in `default`. | drafted in #553's pull request; no issue found there that says it (searched 2026-12-30) |
 | L196.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L196.4 | kept-at | research/kokanee_presence.md | “then applies the rule to the 2026-12-12 measures, which are byte-identical to those of 2026-12-04” |  |
-| L196.5 | kept-at | data-raw/logs/kokanee_return_516/README.md | “Each sits on a line whose segments KO's new cuts split, or joins such a line” |  |
-| L196.6 | kept-at | data-raw/logs/kokanee_return_516/README.md | “**KUSR keeps its segments:** CH's 0.15 gradient sits where grayling's already cut.” |  |
+| L196.5 | log | data-raw/logs/kokanee_return_516/README.md | “Each sits on a line whose segments KO's new cuts split, or joins such a line” |  |
+| L196.6 | log | data-raw/logs/kokanee_return_516/README.md | “**KUSR keeps its segments:** CH's 0.15 gradient sits where grayling's already cut.” |  |
 
 ## L207: Status (2026-12-12) — the load stages crossing overrides only; a temp-table test scoped to its session (#609)
 
@@ -313,11 +315,11 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 |---|---|---|---|---|
 | L207.1 | kept-at | R/lnk_crossings_apply_overrides.R | “CSV families that [lnk_pipeline_load()] has already staged as `<schema>.pscis_fixes` + `<schema>.crossing_fixes`.” |  |
 | L207.1 | story | NEWS.md | “It now writes `crossing_fixes`, `pscis_fixes` and the field assessments only, and no longer prints `lnk_override()`'s orphan and duplicate report.” |  |
-| L207.1 | kept-at | data-raw/logs/crossings_csv_604/README.md | “**165 table comparisons are equal before and after, 0 differ**” |  |
+| L207.1 | log | data-raw/logs/crossings_csv_604/README.md | “**165 table comparisons are equal before and after, 0 differ**” |  |
 | L207.2 | owed | #502 | Run the pre-run gate before the next provincial run. | already in body (move 39 is named there) |
 | L207.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L207.4 | kept-at | data-raw/exp_gradient_extra_breaks.R | “The crossings step needs <schema>.dams, which prepare writes only when it has a connection to read cabd.dams from.” |  |
-| L207.5 | kept-at | data-raw/logs/crossings_csv_604/run.sh | “A working schema is digested or dropped only while its comment names this step's run uid (lnk_pipeline_run() stamps it)” |  |
+| L207.5 | log | data-raw/logs/crossings_csv_604/run.sh | “A working schema is digested or dropped only while its comment names this step's run uid (lnk_pipeline_run() stamps it)” |  |
 | L207.5 | kept-at | RUNBOOK.md | “Working schemas are dropped; `lnk_working_schemas()` lists what is left (link#525)” |  |
 
 ## L217: Status (2026-12-07) — known habitat reaches fresh's range rule and connectivity step; fresh v0.60.1 (#584)
@@ -334,11 +336,11 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L217.2 | owed | done | Drop the zz584_* schemas and the link-584-* worktrees. | schemas dropped by the owner; none in `git worktree list` |
 | L217.2 | owed | machine note | One machine's scratch. |  |
 | L217.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
-| L217.4 | kept-at | data-raw/logs/known_habitat_573/README.md | “MORR coho has 11 such segments and does not move” |  |
+| L217.4 | log | data-raw/logs/known_habitat_573/README.md | “MORR coho has 11 such segments and does not move” |  |
 | L217.4 | kept-at | research/bcfishpass_comparison.md | “was 6.6 km under bcfishpass's in total on 2026-12-07, and 0.8 km under once known spawning reached the connectivity step” |  |
 | L217.5 | kept-at | R/lnk_pipeline_connect.R | “[lnk_pipeline_classify()] has already written known spawning into `spawning` by the same range rule, so the trigger adds nothing there.” |  |
 | L217.6 | kept-at | RUNBOOK.md | “`linear_feature_id, id_segment, measure, threshold, distance_max` on the near-river table, which holds no `species_code`” |  |
-| L217.7 | kept-at | data-raw/logs/known_habitat_573/README.md | “had been active 3.8 h and 0.75 h, CPU-bound with no wait event and no blocker; they were ended” |  |
+| L217.7 | log | data-raw/logs/known_habitat_573/README.md | “had been active 3.8 h and 0.75 h, CPU-bound with no wait event and no blocker; they were ended” |  |
 | L217.8 | stale | RUNBOOK.md | “NewGraphEnvironment/fresh#382 (PR fresh#383, fresh v0.61.3) computes that CTE once” | the 70 min was the same spawning statement (sockeye takes it under bcfishpass; 90.6 min captured on BABL); link pins a fresh with the fix |
 
 ## L230: Status (2026-12-06) — `default`'s grayling and chinook values from knowledge's baselines register (#583)
@@ -346,7 +348,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
 | L230.1 | kept-at | tests/testthat/test-lnk_config.R | “GR's six rows and CH's six, each grounded, a placeholder or borrowed there. Moving one of these is a decision recorded in that register first.” |  |
-| L230.1 | kept-at | data-raw/logs/grayling_default_580/README.md | “`default`'s GR `rear_gradient_max` 0.0349 → 0.0549 and `spawn_channel_width_min` 4 → 3 (#580), GR `spawn_mad_min` 0.2 kept, CH `rear_mad_min` 0.28 →” |  |
+| L230.1 | log | data-raw/logs/grayling_default_580/README.md | “`default`'s GR `rear_gradient_max` 0.0349 → 0.0549 and `spawn_channel_width_min` 4 → 3 (#580), GR `spawn_mad_min` 0.2 kept, CH `rear_mad_min` 0.28 →” |  |
 | L230.1 | kept-at | research/habitat_discharge.md | “both from knowledge's baselines register at `cd0208c4`, #583” |  |
 | L230.2 | owed | #502 | Run the pre-run gate before the next provincial run. | already in body (move 33 is named there) |
 | L230.2 | owed | #502 | After PARS is re-modelled, renew the README's PARS rollup and the PARS vignette's cache, whose `default` panel prints grayling's old values (0.0349 and 4). | add; #712 rewrites the bull trout parts of both and re-measures PARS, so it may carry this first |
@@ -355,7 +357,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L230.4 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “asked at the resume, the owner chose **CH `rear_mad_min` 0.28 → 0.5** as #588 proposes; `spawn_mad_min` stays 0.46.” |  |
 | L230.5 | kept-at | research/habitat_baselines.md | “Under `cw` only GR moves: rearing +934.5 km over the six groups” |  |
 | L230.6 | kept-at | research/habitat_baselines.md | “the 940 km of GR rearing the move adds under `cw` hold 3 grayling locations where 21.8 were expected at the core's rate (0.14), and the 276 km of” |  |
-| L230.7 | kept-at | data-raw/logs/grayling_default_580/default_mad_before/config.yaml | “Classified as a bundle variant on the branch's `default` base by data-raw/habitat_variants_build.R. Not a shipped bundle.” |  |
+| L230.7 | log | data-raw/logs/grayling_default_580/default_mad_before/config.yaml | “Classified as a bundle variant on the branch's `default` base by data-raw/habitat_variants_build.R. Not a shipped bundle.” |  |
 | L230.7 | kept-at | RUNBOOK.md | “A relative `extends:` path resolves against the child bundle, not the working directory.” |  |
 | L230.8 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/findings.md | “It reads `default`'s real file; GR now equals the fit, so the cell left the list” |  |
 
@@ -377,7 +379,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L243.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L243.4 | kept-at | research/habitat_discharge_models.md | “**For the salmon it moves a lot, and the cause is `default`'s MAD values, not the model.** `default`'s CH, CO, PK, SK and ST MAD minima predate #307” |  |
 | L243.5 | kept-at | research/habitat_thresholds.md | “Where link's rate disagrees (BT spawning's pair, ST's floor, GR's gradient), the disagreement goes to knowledge with the retuning issues; link moves” |  |
-| L243.6 | kept-at | data-raw/logs/default_mad_389/README.md | “As one `UPDATE`, the fill's lateral lookups were planned per updated row and passed the 30 min statement bound in 9 of 19 groups of the” |  |
+| L243.6 | log | data-raw/logs/default_mad_389/README.md | “As one `UPDATE`, the fill's lateral lookups were planned per updated row and passed the 30 min statement bound in 9 of 19 groups of the” |  |
 
 ## L254: Status (2026-12-04) — `default` holds its first own fish record, the Duncan westslope cutthroat (#572)
 
@@ -389,16 +391,16 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L254.2 | owed | #502 | Run the pre-run gate, then re-model the default family at the new config_hash. | already in body (move 32 is named there) |
 | L254.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L254.4 | kept-at | RUNBOOK.md | “cuts one segment at its measure and changes WCT access (`access_wct`) on the two segments below it (0.780 km) and nothing else” |  |
-| L254.5 | kept-at | data-raw/logs/known_habitat_573/compare.R | “two persisted builds of the same groups, table by table, keyed on each segment's line and start measure (never id_segment)” |  |
+| L254.5 | log | data-raw/logs/known_habitat_573/compare.R | “two persisted builds of the same groups, table by table, keyed on each segment's line and start measure (never id_segment)” |  |
 | L254.5 | moved-to | RUNBOOK.md | **Compare two builds by `blue_line_key` and start measure** |  |
-| L254.6 | kept-at | data-raw/logs/observations_link_572/README.md | “its first 749 m is an edge 1450 lake connector in Duncan Lake; the first gradient barriers in the persisted `fresh_default.barriers` (a copy from the” |  |
+| L254.6 | log | data-raw/logs/observations_link_572/README.md | “its first 749 m is an edge 1450 lake connector in Duncan Lake; the first gradient barriers in the persisted `fresh_default.barriers` (a copy from the” |  |
 | L254.7 | kept-at | research/species_presence.md | “so DUNC's WCT cell goes from 9 to 10 counting records (`presence_check_542/cells.csv`)” |  |
 
 ## L266: Status (2026-12-04) — habitat tiles published as a trial: BULK and MORR at `s3://fresh-bc/habitat-trial/fwa/v1` (#566)
 
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
-| L266.1 | kept-at | data-raw/logs/tiles_trial_566/README.md | “The owner narrowed #566 to this trial at its plan gate (2026-12-03): two groups, built locally, then published to a prefix outside the published root” |  |
+| L266.1 | log | data-raw/logs/tiles_trial_566/README.md | “The owner narrowed #566 to this trial at its plan gate (2026-12-03): two groups, built locally, then published to a prefix outside the published root” |  |
 | L266.1 | kept-at | RUNBOOK.md | “BULK and MORR: 2.8 min to build, 20.1 MB, 0.2 min to publish (`data-raw/logs/tiles_trial_566/`).” |  |
 | L266.2 | owed | #577 | Publish the province's tiles. | already in body |
 | L266.2 | owed | done | Tell the Wedzin Kwa web map the trial's key and how a browser reads it. | its issue records two sections drawn from the trial tiles through an address signed for 7 days |
@@ -425,10 +427,10 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L278.2 | owed | done | Remove the link-564-* worktrees. | none in `git worktree list` |
 | L278.2 | owed | machine note | One machine's scratch. |  |
 | L278.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
-| L278.4 | kept-at | data-raw/logs/fresh_pin_564/README.md | “**Every per-point row is identical** between arm A” |  |
-| L278.4 | kept-at | data-raw/logs/fresh_pin_564/README.md | “So fresh's per-point lateral made arm B no slower than arm C; against arm A the order may account for the gap.” |  |
-| L278.5 | kept-at | data-raw/logs/fresh_pin_564/README.md | “Where the lower segment carries another `localcode`, arm C adds what lies above that code instead, so a point can keep its total for a species whose” |  |
-| L278.6 | kept-at | data-raw/logs/fresh_pin_564/README.md | “That count is a proxy: a build rebuilds `crossings` from the database primitives” |  |
+| L278.4 | log | data-raw/logs/fresh_pin_564/README.md | “**Every per-point row is identical** between arm A” |  |
+| L278.4 | log | data-raw/logs/fresh_pin_564/README.md | “So fresh's per-point lateral made arm B no slower than arm C; against arm A the order may account for the gap.” |  |
+| L278.5 | log | data-raw/logs/fresh_pin_564/README.md | “Where the lower segment carries another `localcode`, arm C adds what lies above that code instead, so a point can keep its total for a species whose” |  |
+| L278.6 | log | data-raw/logs/fresh_pin_564/README.md | “That count is a proxy: a build rebuilds `crossings` from the database primitives” |  |
 | L278.7 | story | planning/archive/2026-12-issue-571-fresh-0-58-0-aggregate/review-round3.md | “The proof host's fwapg holds 121 leftover `working_<wsg>` schemas” |  |
 
 ## L290: Status (2026-12-03) — link's own fish records and field assessments are bundle files a run reads (#552)
@@ -446,7 +448,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L290.2 | owed | done | Drop the zz552_* schemas and the four link-552-* worktrees. | schemas dropped by the owner; none in `git worktree list` |
 | L290.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L290.4 | kept-at | R/lnk_observation_records.R | “A row is placed from its line and measure: the segment whose half-open interval `[downstream, top)` holds the measure, the lower one where two overlap” |  |
-| L290.5 | kept-at | data-raw/logs/observations_link_542/README.md | “a barrier below them that provincial records had already lifted for the same seven species, so the stand-ins join its evidence and add no lift.” |  |
+| L290.5 | log | data-raw/logs/observations_link_542/README.md | “a barrier below them that provincial records had already lifted for the same seven species, so the stand-ins join its evidence and add no lift.” |  |
 | L290.6 | kept-at | RUNBOOK.md | “Two rows joining one crossing are refused, and so is one row joining two: the build can match two PSCIS crossings to one modelled crossing” |  |
 | L290.6 | kept-at | RUNBOOK.md | “a dam never joins, so an `is_null` row scoped wider would catch every dam.” |  |
 | L290.7 | kept-at | research/barrier_rules.md | “A row changes the barrier set by its own crossing alone, so barrier-below marks, mapping codes and per-crossing totals move only where that crossing” |  |
@@ -479,11 +481,11 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L312.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L312.4 | kept-at | R/lnk_tiles_build.R | “an absolute path would put the builder's machine in a published file and make the same input give different bytes.” |  |
 | L312.4 | kept-at | RUNBOOK.md | “**Same input, same bytes.** tippecanoe writes the same file twice from the same input” |  |
-| L312.5 | kept-at | data-raw/logs/tiles_335/README.md | “tippecanoe skips a missing input with only a warning.” |  |
+| L312.5 | log | data-raw/logs/tiles_335/README.md | “tippecanoe skips a missing input with only a warning.” |  |
 | L312.5 | kept-at | R/lnk_tiles_build.R | “system2() hands its arguments to the shell as they are: quote each” |  |
-| L312.6 | kept-at | data-raw/logs/tiles_335/README.md | “At every zoom the segments missing from the tiles are fewer than those shorter than one tile unit there (about 0.35 m at z14 near 54°N), so the loss” |  |
+| L312.6 | log | data-raw/logs/tiles_335/README.md | “At every zoom the segments missing from the tiles are fewer than those shorter than one tile unit there (about 0.35 m at z14 near 54°N), so the loss” |  |
 | L312.7 | stale | data-raw/logs/recompute_cost_689/README.md | “live at the read named run `20261230_131328-1dc82bc1`.” | the root was exported again since, by links that write access (0.85.0 on), so #577 says the condition is met |
-| L312.8 | kept-at | data-raw/logs/tiles_335/README.md | “(12.6 load, 5.0 write, 12.6 tile), with 7 GB of scratch disk for the GeoJSONSeq.” |  |
+| L312.8 | log | data-raw/logs/tiles_335/README.md | “(12.6 load, 5.0 write, 12.6 tile), with 7 GB of scratch disk for the GeoJSONSeq.” |  |
 
 ## L325: Status (2026-12-01) — `default` lifts BT on two salmon records; the province's crossing result stays the one crossing rule (#535)
 
@@ -504,9 +506,9 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L325.3 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “`CLAUDE.md` status block (date, what landed, owed, facts not worth re-deriving)” |  |
 | L325.4 | kept-at | research/barrier_rules.md | “It adds 963 BT lifts, of which 334 sit at a position that blocks BT (gradient 25 % or 30 %, or a falls). The rest are 15 % and 20 % positions, which” |  |
 | L325.5 | kept-at | research/barrier_rules.md | “(a summer- or winter-run code names a run, not a stage); province-wide, 1,586 of 17,309 steelhead records are.” |  |
-| L325.6 | kept-at | data-raw/logs/lift_rules_520/README.md | “The per-lift columns of `count2_lifts.csv` count (lift, record) pairs.” |  |
+| L325.6 | log | data-raw/logs/lift_rules_520/README.md | “The per-lift columns of `count2_lifts.csv` count (lift, record) pairs.” |  |
 | L325.7 | kept-at | research/barrier_rules.md | “recomputing the five scores from the measurements gives the stored final score on all but 2 of the 11,963 assessments carrying every measurement.” |  |
-| L325.8 | kept-at | data-raw/logs/lift_rules_520/proof/build.R | “the recompute's post-condition is recognized in its 0.99.0 wording ("FAILED (post-condition)", link#527) as well as the earlier one” |  |
+| L325.8 | log | data-raw/logs/lift_rules_520/proof/build.R | “the recompute's post-condition is recognized in its 0.99.0 wording ("FAILED (post-condition)", link#527) as well as the earlier one” |  |
 
 ## L338: Status (2026-12-02) — a closure run models the groups one level of the line rule names (#551)
 
@@ -521,7 +523,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L338.2 | owed | done | Drop `zz551_closure`. | the owner dropped the zz schemas |
 | L338.3 | story | planning/archive/2026-12-issue-551-closure-line-rule/README.md | “lands #546 under the owner's gate answers (1a, one level; 2a, the variants base in warn mode over its focal groups)” |  |
 | L338.4 | story | data-raw/logs/closure_line_546/README.md | “3 of those touching none of the 124 `working_<wsg>` schemas this database held” |  |
-| L338.4 | kept-at | data-raw/logs/closure_line_546/README.md | “so the run shows a check that passes (NECL) and one recorded as an override (BELA)” |  |
+| L338.4 | log | data-raw/logs/closure_line_546/README.md | “so the run shows a check that passes (NECL) and one recorded as an override (BELA)” |  |
 | L338.5 | kept-at | data-raw/study_area_finish.sh | “the per-job directory is deleted once the recompute passes, before this report” |  |
 | L338.6 | kept-at | R/lnk_stamp.R | “so the run's own outputs are excluded and nothing else is” |  |
 
@@ -539,7 +541,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L349.2 | owed | machine note | One machine's scratch. |  |
 | L349.3 | story | NEWS.md | “**`study_area_run.sh` asks this before spend**, in both bucket modes and under `--preflight-only`” |  |
 | L349.4 | kept-at | research/study_area_run.md | “every grayling-only and rainbow-trout-only group under `default` reads 192 or more, most coastal groups none” |  |
-| L349.4 | kept-at | data-raw/logs/study_area_531/README.md | “KITL and TSAY are closed under the line rule (each reads only the other)” |  |
+| L349.4 | log | data-raw/logs/study_area_531/README.md | “KITL and TSAY are closed under the line rule (each reads only the other)” |  |
 | L349.5 | stale | RUNBOOK.md | “downgrades *only* vintage and parity, and only with a written justification” | the driver's vintage gate can be passed with `--preflight-note`, so "no bypass" is wrong; only an unconditional skip does not exist |
 | L349.5 | kept-at | RUNBOOK.md | “a different ETag is **stale whatever its age**” |  |
 | L349.6 | moved-to | RUNBOOK.md | The check returns `pass` before it reads that reason |  |
@@ -559,8 +561,8 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L360.4 | kept-at | research/species_presence.md | “the generalized layer reads them exotic over all 35 BC Liard groups, and bcfishpass's copy marks RB present in 15” |  |
 | L360.4 | kept-at | research/species_presence.md | “neither range layer is independent of the records” |  |
 | L360.5 | kept-at | research/species_presence.md | “McPhail (2007) is not in the library” |  |
-| L360.5 | kept-at | data-raw/logs/presence_literature_590/README.md | “Its distribution tables lost their cells in OCR.” |  |
-| L360.6 | kept-at | data-raw/logs/presence_literature_590/ranges_eleven.R | “bcdata translates the filter's calls, so its values come from variables.” |  |
+| L360.5 | log | data-raw/logs/presence_literature_590/README.md | “Its distribution tables lost their cells in OCR.” |  |
+| L360.6 | log | data-raw/logs/presence_literature_590/ranges_eleven.R | “bcdata translates the filter's calls, so its values come from variables.” |  |
 
 ## L371: Status (2026-11-29) — fresh 0.57.0: reservoirs in `lake_rearing`; YAML read as UTF-8 (#533)
 
@@ -579,9 +581,9 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L371.4 | story | planning/archive/2026-11-issue-533-fresh-0-57-0/task_plan.md | “**`data-raw/` YAML reads stay out of the locale fix.**” |  |
 | L371.5 | moved-to | RUNBOOK.md | **Build the rules under a UTF-8 locale.** |  |
 | L371.6 | kept-at | R/lnk_discharge.R | “That reset is why this does not call `fresh::frs_col_join()`, which adds a column and updates only the rows it matches” |  |
-| L371.7 | kept-at | data-raw/logs/fresh_pin_511/README.md | “the only SK group with a reservoir that large on its stream lines is OKAN (231 ha), left out for its stall history” |  |
-| L371.7 | kept-at | data-raw/logs/fresh_pin_511/README.md | “NARC holds the largest reservoir on any FWA stream line in the province (235.6 ha; OKAN's 231.0 is next)” |  |
-| L371.7 | kept-at | data-raw/logs/fresh_pin_511/README.md | “because CH has no access on any of its 17 segments (`access_ch = 0`), so the gate settles it FALSE” |  |
+| L371.7 | log | data-raw/logs/fresh_pin_511/README.md | “the only SK group with a reservoir that large on its stream lines is OKAN (231 ha), left out for its stall history” |  |
+| L371.7 | log | data-raw/logs/fresh_pin_511/README.md | “NARC holds the largest reservoir on any FWA stream line in the province (235.6 ha; OKAN's 231.0 is next)” |  |
+| L371.7 | log | data-raw/logs/fresh_pin_511/README.md | “because CH has no access on any of its 17 segments (`access_ch = 0`), so the gate settles it FALSE” |  |
 | L371.8 | story | planning/archive/2026-11-issue-533-fresh-0-57-0/review-round3.md | “fresh refuses empty keys and reversed or non-finite ranges for every species in a file” |  |
 | L371.8 | kept-at | data-raw/pretest/lake_vertices.sql | “200 ha is the floor of sockeye's and kokanee's lake rule in every bundle” |  |
 
@@ -606,7 +608,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L384.5 | kept-at | RUNBOOK.md | “is built from that row, so the two agree on line and measure” |  |
 | L384.5 | kept-at | RUNBOOK.md | “for every placed assessment, barrier or not” |  |
 | L384.6 | kept-at | R/lnk_pipeline_pscis_build.R | “which leaves both scores NULL (link#529)” |  |
-| L384.6 | kept-at | data-raw/logs/pscis_persist_529/README.md | “(`pscis_summary.csv`: ATNA 2 snap / 2 xref, ADMS 69 / 0, BULK 102 / 1,462)” |  |
+| L384.6 | log | data-raw/logs/pscis_persist_529/README.md | “(`pscis_summary.csv`: ATNA 2 snap / 2 xref, ADMS 69 / 0, BULK 102 / 1,462)” |  |
 
 ## L395: Status (2026-11-27) — the mapping code's barrier token is rules; persist and compare families renamed (#477, 0.95.0)
 
@@ -671,13 +673,13 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L420.4 | kept-at | research/barrier_rules.md | “No two copies differed in subtype or species list. One position was missing from its owner” |  |
 | L420.5 | kept-at | research/barrier_rules.md | “no natural barrier sits within 1 m of any, because fresh's `falls.csv` already leaves those falls out” |  |
 | L420.6 | kept-at | research/barrier_rules.md | “no segment, access or habitat value moved, no lift lost” |  |
-| L420.6 | kept-at | data-raw/logs/barrier_copies_386/README.md | “under both bundles every persisted model table (15 under `bcfishpass`, 18 under `default`) digests equal in all 11 groups” |  |
+| L420.6 | log | data-raw/logs/barrier_copies_386/README.md | “under both bundles every persisted model table (15 under `bcfishpass`, 18 under `default`) digests equal in all 11 groups” |  |
 | L420.7 | kept-at | tests/testthat/test-lnk_log.R | “no column a log snapshot table is built from is a reserved word (#341, DB)” |  |
 | L420.8 | moved-to | RUNBOOK.md | **A scratch copy of `barriers` needs the persisted table's indexes** |  |
-| L420.9 | kept-at | data-raw/logs/barrier_copies_386/README.md | “so its recompute's downstream post-condition fails after the recompute commits” |  |
-| L420.9 | kept-at | data-raw/logs/minimal_breaks_415/README.md | “That check runs after the work commits, and a scratch schema holds no groups below the ones built.” |  |
+| L420.9 | log | data-raw/logs/barrier_copies_386/README.md | “so its recompute's downstream post-condition fails after the recompute commits” |  |
+| L420.9 | log | data-raw/logs/minimal_breaks_415/README.md | “That check runs after the work commits, and a scratch schema holds no groups below the ones built.” |  |
 | L420.10 | kept-at | research/barrier_rules.md | “BULK's PSCIS crossings go from barrier to not on 779 of 1,564” |  |
-| L420.10 | kept-at | data-raw/logs/barrier_rules_341/README.md | “the province's result reads more than outlet drop and slope” |  |
+| L420.10 | log | data-raw/logs/barrier_rules_341/README.md | “the province's result reads more than outlet drop and slope” |  |
 
 ## L435: Status (2026-11-24) — crossings snap by one rule; habitat upstream of each crossing over the network (#478, 0.92.0)
 
@@ -717,9 +719,9 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L447.3 | story | planning/archive/2026-11-issue-501-rainbow-trout-presence-review/README.md | “BT added in nine groups, DV back in VICT, RB removed in LPRO and UPET, four cells kept absent, six native-range cells sent to #515.” |  |
 | L447.4 | kept-at | RUNBOOK.md | “Readers key on the record and the species it reads as” |  |
 | L447.5 | kept-at | RUNBOOK.md | “a steelhead record takes RB's date floor (none), so undated and pre-1990 ones cut and set RB's code 2; a lift still needs a dated record (§5)” |  |
-| L447.6 | kept-at | data-raw/logs/rb_return_501/README.md | “LKEL 9 → 14, 6 of them resting on steelhead records” |  |
-| L447.6 | kept-at | data-raw/logs/kokanee_return_516/README.md | “a paused species' lifts are still built (RUNBOOK §7, "Pausing a species")” |  |
-| L447.7 | kept-at | data-raw/logs/rb_st_497/README.md | “"Reachable" is geometry only: it ignores dams and whether steelhead live in the drainage” |  |
+| L447.6 | log | data-raw/logs/rb_return_501/README.md | “LKEL 9 → 14, 6 of them resting on steelhead records” |  |
+| L447.6 | log | data-raw/logs/kokanee_return_516/README.md | “a paused species' lifts are still built (RUNBOOK §7, "Pausing a species")” |  |
+| L447.7 | log | data-raw/logs/rb_st_497/README.md | “"Reachable" is geometry only: it ignores dams and whether steelhead live in the drainage” |  |
 | L447.8 | kept-at | RUNBOOK.md | “a group with CT or DV marked and no RB cell breaks its streams at RB's barriers (`ct_dv_rb`), while the record rule reads the cell as written” |  |
 | L447.8 | kept-at | research/species_presence.md | “LPRO's DV cell still makes RB present there for breaks through the `ct_dv_rb` presence group.” |  |
 | L447.9 | kept-at | RUNBOOK.md | “Under `default` there are none since RB is modelled again (#501)” |  |
@@ -775,8 +777,8 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L483.9 | kept-at | RUNBOOK.md | “lays its table out `geom` last; every later load puts it second, with or without `OGR_TRUNCATE`” |  |
 | L483.9 | kept-at | tests/testthat/test-snapshot_bcfp_lib.R | “In a database GDAL has loaded into before, its own layout is geom second, so the old call passes this test too” |  |
 | L483.10 | kept-at | RUNBOOK.md | “ogr2ogr's own drop under `-overwrite` takes a view over the table with it silently, and a plain `DROP` fails the snapshot instead” |  |
-| L483.11 | kept-at | data-raw/logs/publish_parallel_488/README.md | “here a call is about 0.55 s, 60 % of it start-up” |  |
-| L483.11 | kept-at | data-raw/logs/publish_parallel_488/README.md | “the pool makes a full publish **8.9 times faster**.” |  |
+| L483.11 | log | data-raw/logs/publish_parallel_488/README.md | “here a call is about 0.55 s, 60 % of it start-up” |  |
+| L483.11 | log | data-raw/logs/publish_parallel_488/README.md | “the pool makes a full publish **8.9 times faster**.” |  |
 | L483.12 | kept-at | R/lnk_publish.R | “Uses base R only, because a PSOCK worker is a fresh R session with no link loaded: `.lnk_publish_run()` sends it with a global environment.” |  |
 | L483.13 | kept-at | tests/testthat/fixtures/publish_488/aws | “concurrent puts update one file: held under a lock” |  |
 
@@ -792,12 +794,12 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L501.2 | owed | #502 | Run the pre-run gate before the next provincial run. | already in body |
 | L501.2 | owed | unfiled draft | File on fresh that its deprecation message fires with every argument given. | link works around it (`lnk_db_conn()` unsets the variables for such a call); no fresh issue found by search |
 | L501.3 | story | planning/archive/2026-11-issue-481-fresh-pin/progress.md | “36 table-group digests identical over the old columns, tokens unchanged” |  |
-| L501.4 | kept-at | data-raw/logs/fresh_pin_481/README.md | “.Renviron` sets it and wins; the first attempt at the proof read nothing for that reason” |  |
+| L501.4 | log | data-raw/logs/fresh_pin_481/README.md | “.Renviron` sets it and wins; the first attempt at the proof read nothing for that reason” |  |
 | L501.4 | kept-at | RUNBOOK.md | “.Renviron` after the” |  |
 | L501.5 | story | data-raw/logs/fresh_pin_481/README.md | “19 fresh files, `frs_db_conn.R` new among them now that `lnk_db_conn()` delegates to it (#288)” |  |
 | L501.6 | kept-at | RUNBOOK.md | “**`public.wsg_outlet` is gone as a concept** (#227).” |  |
 | L501.6 | kept-at | tests/testthat/test-lnk_wsg_resolve.R | “on one that holds what closure mode reads: the whse_basemapping.fwa_downstream() routine frs_wsg_drainage() calls” |  |
-| L501.7 | kept-at | data-raw/logs/fresh_pin_511/README.md | “Each fresh was installed alone into a scratch library (`R CMD INSTALL -l` from a worktree of the tag), so the shared library was not touched, and” |  |
+| L501.7 | moved-to | RUNBOOK.md | **Compare two fresh versions from scratch libraries, never by reinstalling the shared one.** |  |
 
 ## L513: Status (2026-11-18) — default's presence table is bcfishpass's copy plus an overlay; link's own exclusions; presence groups in the bundle (#472, 0.86.0)
 
@@ -812,7 +814,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L513.2 | owed | unfiled draft | Offer the three excluded records to bcfishpass. | NewGraphEnvironment/bcfishpass#18, open; posting is the owner's word |
 | L513.2 | owed | #487 | File the fix for the near-river stall once its plan is seen. | already in body ("the next step is `auto_explain`") |
 | L513.3 | story | planning/archive/2026-11-issue-472-presence-overlay/README.md | “One release, 0.86.0, covering #431, #436 and #292, with #402's decisions written as overlay rows.” |  |
-| L513.4 | kept-at | data-raw/logs/presence_overlay_431/README.md | “presence tables digest identical before and after in their key and species columns” |  |
+| L513.4 | log | data-raw/logs/presence_overlay_431/README.md | “presence tables digest identical before and after in their key and species columns” |  |
 | L513.5 | kept-at | R/lnk_presence.R | “lnk_presence() takes, in file order (the order reaches the acc spec)” |  |
 | L513.6 | kept-at | RUNBOOK.md | “so if upstream later flips such a cell the sync reports only the `acc` review: read the tracker for link's decision before taking it” |  |
 | L513.7 | kept-at | R/lnk_pipeline_prepare.R | “Bound as text because the copy's empty columns read as logical.” |  |
@@ -835,10 +837,10 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L526.3 | story | planning/archive/2026-11-issue-470-record-rule-lift-evidence/README.md | “#236 is narrowed to multi-rule lifts and left open.” |  |
 | L526.4 | kept-at | RUNBOOK.md | “so its `species_code_remap` of the cutthroat aliases renames only records already coded `CT`” |  |
 | L526.5 | kept-at | RUNBOOK.md | “a DV record in a pooled upper-Skeena group counts as BT for every barrier and segment downstream of it, in the lower Skeena too” |  |
-| L526.6 | kept-at | data-raw/logs/record_rule_470/README.md | “its `CCT` records reach 468 m, so under the record rule CT's top is 468 m and the cut at 104 m goes” |  |
-| L526.7 | kept-at | data-raw/logs/record_rule_470/README.md | “LSKE 61 → 0, KLUM 123 → 4, SQAM 160 → 13, HOMA 57 → 5” |  |
+| L526.6 | log | data-raw/logs/record_rule_470/README.md | “its `CCT` records reach 468 m, so under the record rule CT's top is 468 m and the cut at 104 m goes” |  |
+| L526.7 | log | data-raw/logs/record_rule_470/README.md | “LSKE 61 → 0, KLUM 123 → 4, SQAM 160 → 13, HOMA 57 → 5” |  |
 | L526.7 | story | NEWS.md | “"recorded upstream" km fall (LSKE 1,172 km across six species, KLUM 424, HOMA 366)” |  |
-| L526.8 | kept-at | data-raw/logs/record_rule_470/README.md | “The change is parity with bcfishpass's SQL; it moves no lift there.” |  |
+| L526.8 | log | data-raw/logs/record_rule_470/README.md | “The change is parity with bcfishpass's SQL; it moves no lift there.” |  |
 | L526.8 | kept-at | research/species_presence.md | “added lifts only where at least two records stand above a barrier” |  |
 | L526.9 | kept-at | RUNBOOK.md | “Each species' (barrier, record) pairs are built once, in a temp table the lift and its evidence both read” |  |
 | L526.9 | kept-at | R/lnk_barrier_overrides.R | “natural_barriers can hold one position twice” |  |
@@ -923,9 +925,9 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L590.2 | owed | another repository | A step for a repository that is not public. |  |
 | L590.3 | story | planning/archive/2026-11-issue-474-backlog-move-6-stamps-and-primitives/README.md | “with minutes from a committed `data-raw/logs/build_minutes.csv` (#450)” |  |
 | L590.4 | kept-at | data-raw/snapshot_bcfp_lib.sh | “DataBC's GeoServer pages only with a sort ("Cannot do natural order without a primary key")” |  |
-| L590.4 | kept-at | data-raw/logs/snapshot_fallbacks_459/README.md | “**`objectid` is renumbered when DataBC republishes,** not per request” |  |
+| L590.4 | log | data-raw/logs/snapshot_fallbacks_459/README.md | “**`objectid` is renumbered when DataBC republishes,** not per request” |  |
 | L590.5 | kept-at | data-raw/snapshot_bcfp_lib.sh | “A host that fell back therefore reads as holding different content, and the pre-flight's compare_inputs refuses the run until it reloads: the safe” |  |
-| L590.6 | kept-at | data-raw/logs/snapshot_fallbacks_459/README.md | “has two columns named `observation_key`: an int64 GDAL row index (0, 1, 2, ...) and the string key” |  |
+| L590.6 | log | data-raw/logs/snapshot_fallbacks_459/README.md | “has two columns named `observation_key`: an int64 GDAL row index (0, 1, 2, ...) and the string key” |  |
 | L590.6 | kept-at | data-raw/snapshot_bcfp_lib.sh | “GDAL writes a double to Postgres at 15 significant digits” |  |
 | L590.7 | kept-at | R/lnk_log.R | “because RPostgres sets this session's own zone to UTC” |  |
 | L590.7 | kept-at | data-raw/pretest.R | “a bigint count arrives as integer64, whose arithmetic without bit64 attached orders on the raw bits” |  |
@@ -939,7 +941,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L604.1 | kept-at | RUNBOOK.md | “between break and classify, sets each working segment's `gradient` to its parent's `gradient_minimal`” |  |
 | L604.1 | stale | tests/testthat/test-lnk_vocabulary.R | “c(cut = "cut-full-top-5", acc = "acc-v11", grad = "grad-parent-2", flow = "q-fwapg")” | `default_parent`'s tokens now, in place of `cut-full-top acc-v5 grad-parent q-fwapg` |
 | L604.1 | kept-at | research/minimal_network.md | “on four groups only habitat moves, and rearing rises much as it does on the minimal network itself” |  |
-| L604.1 | kept-at | data-raw/logs/grad_parent_463/README.md | “Rearing rises (CH +3.9 %, ST +3.3 %, CO +1.5 %, BT +1.1 % over the four groups) and spawning barely moves (at most ±0.33 %). The near-river transfer” |  |
+| L604.1 | log | data-raw/logs/grad_parent_463/README.md | “Rearing rises (CH +3.9 %, ST +3.3 %, CO +1.5 %, BT +1.1 % over the four groups) and spawning barely moves (at most ±0.33 %). The near-river transfer” |  |
 | L604.1 | kept-at | research/output_vocabulary.md | “`grad-fwa` (#460) reads the gradient of the Freshwater Atlas segment a segment lies on” |  |
 | L604.2 | owed | #490 | Build `default_parent` province-wide on the dispatcher, after new `default` and `default_minimal` provincial builds at one `acc`. | already in body |
 | L604.2 | owed | done | Make a bundle that carries the tuned thresholds on the parent's gradient. | `default_tuned_parent` (#540), then `default_tuned_review` (#700) |
@@ -955,7 +957,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L604.8 | kept-at | research/minimal_network.md | “the two distances differ on 94, by up to 542 m, and none crosses 1,000 m” |  |
 | L604.9 | kept-at | R/lnk_log.R | “The stream network is one object per group; this run reads its own.” |  |
 | L604.9 | moved-to | RUNBOOK.md | **Join it to `log_input`'s artifact columns on the table and the object's URL.** |  |
-| L604.9 | kept-at | data-raw/logs/grad_parent_463/README.md | “carry none on either side, so they are not compared” |  |
+| L604.9 | log | data-raw/logs/grad_parent_463/README.md | “carry none on either side, so they are not compared” |  |
 
 ## L618: Status (2026-11-12) — a one-group run reads its downstream groups' barriers from the export (#465)
 
@@ -1045,9 +1047,9 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L657.2 | owed | #502 | Rebuild the `fresh` (`bcfishpass`) schema province-wide. | add; same step as L644.2 |
 | L657.4 | kept-at | RUNBOOK.md | “The path can change between runs, so check `tailscale ping <worker>` just before launch, and pack less onto a relayed worker or put it first to” |  |
 | L657.5 | kept-at | research/study_area_run.md | “at equal speeds the cloud hosts set the end, and the first calibrator update moved the speeds to 1.18, 1.11 and 0.95” |  |
-| L657.6 | kept-at | data-raw/logs/provincial_246/verify_extra.sql | “row_count is the table-wide reltuples estimate, logged per group, and nothing holds it still between two groups” |  |
+| L657.6 | log | data-raw/logs/provincial_246/verify_extra.sql | “row_count is the table-wide reltuples estimate, logged per group, and nothing holds it still between two groups” |  |
 | L657.6 | story | planning/archive/2026-11-issue-441-minimal-provincial-run/findings.md | “`reltuples` estimates (`R/lnk_log.R`, `row_count_estimated`); whether the hosts hold the same F” |  |
-| L657.7 | kept-at | data-raw/logs/consolidate_on_finish_369/README.md | “**The launcher's stdout is outside the driver's redaction**, which covers `<TS>_*` only.” |  |
+| L657.7 | log | data-raw/logs/consolidate_on_finish_369/README.md | “**The launcher's stdout is outside the driver's redaction**, which covers `<TS>_*` only.” |  |
 | L657.3 | story | planning/archive/2026-10-issue-404-variant-cost/task_plan.md | “`CLAUDE.md` Status entry (facts not worth re-deriving)” |  |
 
 ## L669: Status (2026-11-02, before launch) — #441's run is ready to launch; its five PRs are merged (0.78.1)
@@ -1080,7 +1082,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L684.4 | story | planning/archive/2026-11-issue-441-minimal-provincial-run/findings.md | “69 changed files, none unmapped, across link `1d00c04c` to HEAD and fresh 0.42.0 to 0.52.0” |  |
 | L684.5 | kept-at | RUNBOOK.md | “A history no range can cover, a build with no `link_sha` or from a dirty or unknown tree, is refused under `--pick-only` too.” |  |
 | L684.6 | kept-at | R/lnk_stamp.R | “A package installed from a source checkout (`pak::local_install`, `R CMD INSTALL`) gets `RemoteType: local` and no `RemoteSha`” |  |
-| L684.7 | kept-at | data-raw/study_area_run.sh | “cypher_up's own comment puts a snapshot spin at 3-5 min.” |  |
+| L684.7 | story | data-raw/study_area_run.sh | “cypher_up's own comment puts a snapshot spin at 3-5 min.” |  |
 | L684.7 | story | planning/archive/2026-11-issue-454-default-provincial-run/progress.md | “each cloud host burned as its consolidate ended (0.5 min each)” |  |
 | L684.3 | story | planning/archive/2026-10-issue-404-variant-cost/task_plan.md | “`CLAUDE.md` Status entry (facts not worth re-deriving)” |  |
 
@@ -1097,12 +1099,12 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L696.4 | story | planning/archive/2026-11-issue-415-minimal-network/review-round3.md | “reduced after; falls unreduced source” |  |
 | L696.5 | kept-at | research/minimal_network.md | “It keeps a flag only where a segment lies wholly inside a range, and no cut falls at a range's end. Under-applied km, of the km the ranges cover:” |  |
 | L696.6 | kept-at | research/minimal_network.md | “A longer segment's averaged gradient passing that bridge more often is the likely reason” |  |
-| L696.7 | kept-at | data-raw/logs/minimal_breaks_415/README.md | “So a minimal cut can be absent from the full network, and a full segment can straddle it by up to 1 m.” |  |
+| L696.7 | log | data-raw/logs/minimal_breaks_415/README.md | “So a minimal cut can be absent from the full network, and a full segment can straddle it by up to 1 m.” |  |
 | L696.7 | kept-at | research/minimal_network.md | “The 96 straddling segments are cuts the full build skipped because they lay within 1 m of an existing end.” |  |
 | L696.8 | kept-at | research/output_vocabulary.md | “`grad-parent` (#444) reads the gradient of the `cut-min` segment a full segment lies in; `default_parent` builds it (#463)” |  |
 | L696.8 | story | planning/archive/2026-11-issue-444-parent-attributes/findings.md | “because knowledge archives a setup by link's four tokens and two readings on one build would collide” |  |
 | L696.9 | kept-at | inst/extdata/configs/default_minimal/config.yaml | “replaces default's list wholesale (`pipeline:` merges one key at a time, never inside a key)” |  |
-| L696.10 | kept-at | data-raw/logs/minimal_breaks_415/README.md | “A crossing that no longer counts on a segment can expose a dam or remediation below it, so these can gain km as well” |  |
+| L696.10 | log | data-raw/logs/minimal_breaks_415/README.md | “A crossing that no longer counts on a segment can expose a dam or remediation below it, so these can gain km as well” |  |
 | L696.10 | kept-at | inst/extdata/configs/default_minimal/README.md | “`dam_dnstr_ind` and `remediated_dnstr_ind` read the next feature downstream, which that can change, so they can move either way.” |  |
 | L696.11 | kept-at | inst/extdata/configs/default_minimal/config.yaml | “Their tables are still built, and nothing but the cuts reads them.” |  |
 | L696.3 | story | planning/archive/2026-10-issue-404-variant-cost/task_plan.md | “`CLAUDE.md` Status entry (facts not worth re-deriving)” |  |
@@ -1160,7 +1162,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L734.2 | owed | done | Run the pre-run gate again after 0.74.0. | later gates passed (2026-11-02, 2026-11-03); the next is #502's own |
 | L734.2 | owed | done | Make `default`'s presence table the copy plus an overlay (#431). | issue closed; 0.86.0 |
 | L734.2 | owed | unfiled draft | Tell bcfishpass that the Keogh `cabd_id` it lists matches no dam in CABD. | drafted in `planning/archive/2026-10-issue-429-csv-sync-copies-overlays/findings.md`, "NOT posted; for the operator's word" |
-| L734.4 | kept-at | data-raw/logs/csv_sync_429/dams.sql | “do the two passability rows bcfishpass added on 2026-09-29 match a dam either build reads?” |  |
+| L734.4 | log | data-raw/logs/csv_sync_429/dams.sql | “do the two passability rows bcfishpass added on 2026-09-29 match a dam either build reads?” |  |
 | L734.4 | story | planning/archive/2026-10-issue-429-csv-sync-copies-overlays/README.md | “Keogh Dam (`242fa0e4`) is still `BARRIER` in NIMP in bcfishpass's own build. The CABD API has no `298b0f7e`, and lists `1c16395b` as a decommissioned” |  |
 | L734.5 | kept-at | RUNBOOK.md | “A `column` the copy lacks is added, empty elsewhere, before the first column that sorts after it” |  |
 | L734.6 | kept-at | RUNBOOK.md | “it writes the changes into a temporary copy of the bundle, loaded by path, and compares the four output token specs” |  |
@@ -1231,7 +1233,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L775.4 | story | planning/archive/2026-10-issue-401-obs-province/README.md | “`pre_post_diff.R` recomputes code 2 independently of fresh with bcfishpass's join and stopped on two hand edits.” |  |
 | L775.5 | kept-at | research/known_suspected_km.md | “0.00 km for BULK BT, CH, CO, PK and SK, PARS BT and UPCE BT, whose −0.05 km before #401 was two pieces” |  |
 | L775.6 | kept-at | RUNBOOK.md | “The distinct walk over every group's records costs less than the array walk over the group's own did (LFRA 65 to 37 s, BULK 21 to 8 s, SETN 47 to 45 s” |  |
-| L775.6 | kept-at | data-raw/logs/obs_province_401/README.md | “Per-species existence walks were built first and dropped for this” |  |
+| L775.6 | log | data-raw/logs/obs_province_401/README.md | “Per-species existence walks were built first and dropped for this” |  |
 | L775.6 | kept-at | RUNBOOK.md | “a Fraser main-stem segment in LFRA has about 79,000 above it (126,371 raw bcfishobs records under wscode `100`” |  |
 | L775.7 | kept-at | R/lnk_preflight_fresh.R | “A new value of an existing argument is invisible to this check, so only the Imports floor guards it.” |  |
 | L775.8 | stale | R/lnk_vocabulary.R | “A row added or retired on a branch names the release it ships in as `next`: the merge cuts the version” | since #523 the pull request bumps no version |
@@ -1250,7 +1252,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L789.4 | kept-at | RUNBOOK.md | “only that code moved: 346.6 and 93.6 km of 2 to 1, at most 5.4 % of a species' observed km, every piece at a record” |  |
 | L789.5 | kept-at | research/known_suspected_km.md | “link minus bcfishpass is 0.00 km for BULK BT, CH, CO, PK and SK and for PARS BT, from 1.91 to 29.70 km before” |  |
 | L789.6 | kept-at | RUNBOOK.md | “That is bcfishpass's reading: its walk calls `FWA_Upstream(…, False, 1)`” |  |
-| L789.7 | kept-at | data-raw/logs/record_at_start_399/README.md | “a gate whose probe always fails reads every minute as busy” |  |
+| L789.7 | log | data-raw/logs/record_at_start_399/README.md | “a gate whose probe always fails reads every minute as busy” |  |
 
 ## L801: Status (2026-10-30, later) — the group rollup splits accessible km by whether the species is recorded upstream (#403)
 
@@ -1279,8 +1281,8 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L812.6 | kept-at | RUNBOOK.md | “`link_dirty` and `fresh_dirty` FALSE; a `link_sha` git resolves, with no difference to the working tree in” |  |
 | L812.6 | kept-at | RUNBOOK.md | “Anything unknown refuses: a recompute that reads wrongly cannot be undone.” |  |
 | L812.7 | kept-at | RUNBOOK.md | “A recompute writes its own group's access, habitat and mapping codes, never barrier rows, so a reader's readers read nothing that moved.” |  |
-| L812.8 | kept-at | data-raw/logs/partial_readers_274/README.md | “The line rule errs wide by design: ADMS reads BBAR under it, but BBAR's 23 rows on the Fraser (`100`) all lie upstream of ADMS.” |  |
-| L812.8 | kept-at | data-raw/logs/partial_readers_274/README.md | “For nine pairs that row is the only link: the owner rule has no pair and the line rule does” |  |
+| L812.8 | log | data-raw/logs/partial_readers_274/README.md | “The line rule errs wide by design: ADMS reads BBAR under it, but BBAR's 23 rows on the Fraser (`100`) all lie upstream of ADMS.” |  |
+| L812.8 | log | data-raw/logs/partial_readers_274/README.md | “For nine pairs that row is the only link: the owner rule has no pair and the line rule does” |  |
 | L812.9 | kept-at | R/lnk_fanout_judge.R | “job(s) reported but were not asked for” |  |
 | L812.9 | kept-at | RUNBOOK.md | “A reader whose recompute fails does fail the run, as any recompute failure does.” |  |
 | L812.10 | kept-at | research/bcfishpass_parity.md | “--pretest-note records into it, so it must exist” |  |
@@ -1317,14 +1319,14 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L840.1 | kept-at | RUNBOOK.md | “With one walk per distinct set it took 4.0, 9.3, 35.3 and 136.5 s. Every output digest was identical.” |  |
 | L840.2 | kept-at | RUNBOOK.md | “a cloud host installs fresh at prep from the `Remotes:` pin, and a persistent worker gets it when the run is launched with `--auto-install`” |  |
 | L840.2 | owed | done | Launch the next provincial run with `--auto-install`, run the gate and fill #377's runs row with its recompute minutes. | the 2026-11-02 and 2026-11-03 runs (126.8 and 156.2 min summed, `research/study_area_run.md`) |
-| L840.4 | kept-at | data-raw/logs/recompute_access_394/README.md | “CHWK 25×, LFRA 13×, SALR 7×. SETN gains 2.2×, because its cost is the output.” |  |
+| L840.4 | log | data-raw/logs/recompute_access_394/README.md | “CHWK 25×, LFRA 13×, SALR 7×. SETN gains 2.2×, because its cost is the output.” |  |
 | L840.5 | kept-at | research/recompute_cost.md | “walks repeating an earlier walk's segments were 58 % of walk seconds in CHWK, LFRA and SETN, and none in SALR” |  |
 | L840.5 | kept-at | RUNBOOK.md | “every column the walk reads, as record text in `C` order. Tables with equal keys share one walk. The key assumes nothing the walks read changes” |  |
-| L840.5 | kept-at | data-raw/logs/recompute_access_394/README.md | “because `concat_ws()` skips a NULL (153 `fresh_default.barriers` rows have no `localcode_ltree`)” |  |
-| L840.6 | kept-at | data-raw/logs/recompute_access_394/README.md | “In SETN the `pscis` walk (3,016 rows) went from 0.2 to 3.3 s” |  |
-| L840.7 | kept-at | data-raw/logs/recompute_access_394/measure.R | “because lnk_access() builds and drops `<schema>.zz_lnk_streams_<aoi>`, the name a live recompute of the same group uses: a run beside one would drop” |  |
+| L840.5 | log | data-raw/logs/recompute_access_394/README.md | “because `concat_ws()` skips a NULL (153 `fresh_default.barriers` rows have no `localcode_ltree`)” |  |
+| L840.6 | log | data-raw/logs/recompute_access_394/README.md | “In SETN the `pscis` walk (3,016 rows) went from 0.2 to 3.3 s” |  |
+| L840.7 | log | data-raw/logs/recompute_access_394/measure.R | “because lnk_access() builds and drops `<schema>.zz_lnk_streams_<aoi>`, the name a live recompute of the same group uses: a run beside one would drop” |  |
 | L840.7 | owed | #411 | Drop `lnk_access()`'s own scoped streams table, which fresh's walk now builds for itself. | already in body |
-| L840.8 | kept-at | data-raw/logs/recompute_access_394/README.md | “So 0.47.0 went into a scratch library (`R_LIBS`), which let the variants interleave.” |  |
+| L840.8 | moved-to | RUNBOOK.md | **Compare two fresh versions from scratch libraries, never by reinstalling the shared one.** |  |
 
 ## L853: Status (2026-10-29, late) — fresh v0.46.0: the recompute's downstream walks read only the features on the group's lines or downstream codes (#409)
 
@@ -1334,14 +1336,14 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L853.1 | kept-at | research/recompute_cost.md | “serially, four times each (each version's fastest run, 2026-10-29)” |  |
 | L853.1 | story | planning/archive/2026-10-issue-409-fresh-v046-walk-prefilter/README.md | “CHWK 686 → 75 s, LSKE 580 → 178, LKEL 111 → 46, SALR 42 → 23 (77 % less over the four)” |  |
 | L853.2 | owed | done | Re-prep the hosts, run the gate at the new pin and read the provincial recompute's minutes. | the 2026-11 runs; later pins' host steps are #510 |
-| L853.4 | kept-at | data-raw/logs/prefilter_409/README.md | “under 0.46.0 they are 41 % (SALR) to 83 % (SETN) of these runs, against 66 to 96 % under 0.44.0” |  |
-| L853.4 | kept-at | data-raw/logs/prefilter_409/README.md | “**The natural walks, summed per group, gain 4.7× to 17×** (SETN 2.2×; per walk 1.6× to 18.5×” |  |
+| L853.4 | log | data-raw/logs/prefilter_409/README.md | “under 0.46.0 they are 41 % (SALR) to 83 % (SETN) of these runs, against 66 to 96 % under 0.44.0” |  |
+| L853.4 | log | data-raw/logs/prefilter_409/README.md | “**The natural walks, summed per group, gain 4.7× to 17×** (SETN 2.2×; per walk 1.6× to 18.5×” |  |
 | L853.5 | kept-at | research/recompute_cost.md | “each PSCIS and dam walk cost 1.0 to 1.3 s more in SALR, LKEL and CHWK, and 3.5 to 3.9 s in SETN” |  |
 | L853.6 | kept-at | research/recompute_cost.md | “No two human-made barriers shared a position on the 2026-10-23 build (502,233 rows), so `dam_dnstr_ind` could not move.” |  |
 | L853.6 | stale | CLAUDE@base | “since #479 (0.93.0) one group holds each gradient position” | the co-located copies in the natural views are gone from builds since 0.93.0 |
-| L853.7 | kept-at | data-raw/logs/prefilter_409/README.md | “(pak had put copies of 25 dependencies into the scratch library; they were removed)” |  |
-| L853.7 | kept-at | data-raw/logs/fresh_pin_507/README.md | “fresh comes from a scratch library holding it alone (`R CMD INSTALL -l` from a worktree of each tag)” |  |
-| L853.8 | kept-at | data-raw/logs/prefilter_409/rerun_all.sh | “a session that runs walks back to back leaves gaps of seconds, and a run started in one was refused at its own lock check” |  |
+| L853.7 | moved-to | RUNBOOK.md | **Compare two fresh versions from scratch libraries, never by reinstalling the shared one.** |  |
+| L853.7 | moved-to | RUNBOOK.md | **Compare two fresh versions from scratch libraries, never by reinstalling the shared one.** |  |
+| L853.8 | log | data-raw/logs/prefilter_409/rerun_all.sh | “a session that runs walks back to back leaves gaps of seconds, and a run started in one was refused at its own lock check” |  |
 | L853.9 | owed | #411 | Drop `lnk_access()`'s scoped streams table. | already in body, with its 2.7 to 7.7 s |
 
 ## L867: Status (2026-10-29) — a scoped pre-run gate before every provincial run (#372)
@@ -1360,7 +1362,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L867.6 | kept-at | data-raw/pretest.R | “read from its parsed body and formals (not from deparsed text, which wraps lines)” |  |
 | L867.6 | stale | CLAUDE@base | “**fresh's reach from `wsg_run_one.R` is 19 files at v0.55.1**” | the counts (40 of link's, 18 of fresh's) moved; `data-raw/pretest_reach_fresh.R <fresh dir>` prints today's |
 | L867.7 | kept-at | RUNBOOK.md | “refuses to start beside any other active client session unless `--allow-busy` (written to the record's notes)” |  |
-| L867.7 | kept-at | data-raw/logs/pretest_372/README.md | “Every group passed, at 36 to 75 % of its” |  |
+| L867.7 | log | data-raw/logs/pretest_372/README.md | “Every group passed, at 36 to 75 % of its” |  |
 | L867.8 | story | planning/archive/2026-10-issue-372-pretest-gate/README.md | “filtered a missing stand-in out instead of refusing. Twice the defect was inside the previous round's fix.” |  |
 | L867.9 | kept-at | RUNBOOK.md | “Access cost across groups: the scratch `barriers` hold only the picks, where a run's hold every group's.” |  |
 
@@ -1369,28 +1371,28 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
 | L881.2 | story | planning/archive/2026-10-issue-404-variant-cost/task_plan.md | “`CLAUDE.md` Status entry (facts not worth re-deriving)” |  |
-| L881.1 | kept-at | data-raw/logs/variants_parallel_406/README.md | “`--jobs=4` is the width to use for a tuning ladder on” |  |
+| L881.1 | log | data-raw/logs/variants_parallel_406/README.md | “`--jobs=4` is the width to use for a tuning ladder on” |  |
 | L881.1 | kept-at | data-raw/habitat_variants_build.R | “Variants still run one after another (the base pass licenses the others), and only this process writes built.csv and variant_timing.csv” |  |
-| L881.3 | kept-at | data-raw/logs/variants_parallel_406/README.md | “their summed minutes grow 30 to 41 % at four jobs and 48 to 89 % at eight, against one (`steps.csv`). Persist does not grow” |  |
+| L881.3 | log | data-raw/logs/variants_parallel_406/README.md | “their summed minutes grow 30 to 41 % at four jobs and 48 to 89 % at eight, against one (`steps.csv`). Persist does not grow” |  |
 | L881.4 | kept-at | data-raw/habitat_variants_build.R | “First dispatch to last return: the number a width is judged on (#406).” |  |
-| L881.4 | kept-at | data-raw/logs/variants_parallel_406/analyze.R | “so contention shows as a step whose summed minutes grow with width” |  |
+| L881.4 | log | data-raw/logs/variants_parallel_406/analyze.R | “so contention shows as a step whose summed minutes grow with width” |  |
 | L881.5 | kept-at | data-raw/habitat_variants_build.R | “kill the R pids and pg_terminate_backend() the backends the log names” |  |
 | L881.6 | kept-at | data-raw/habitat_variants_build.R | “A variant with no groups here takes the serial branch: clusterApplyLB() returns NULL, not an empty list, for no tasks.” |  |
-| L881.7 | kept-at | data-raw/logs/variants_parallel_406/README.md | “They come from the data directory's Docker Desktop bind mount, and Postgres completes the drop.” |  |
+| L881.7 | log | data-raw/logs/variants_parallel_406/README.md | “They come from the data directory's Docker Desktop bind mount, and Postgres completes the drop.” |  |
 
 ## L892: Status (2026-10-28, late) — where a threshold variant's pass spends its time (#404)
 
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
 | L892.2 | story | planning/archive/2026-10-issue-404-variant-cost/task_plan.md | “`CLAUDE.md` Status entry (facts not worth re-deriving)” |  |
-| L892.1 | kept-at | data-raw/logs/variant_cost_404/README.md | “(5.6 min over the nine), and the two verification steps are 0.4 % of it.**” |  |
-| L892.1 | kept-at | data-raw/logs/variant_cost_404/README.md | “costs 6.8 min over the nine groups (0.3 to 1.5 per group): classify 48.5 %, connect 51.0 %” |  |
-| L892.3 | kept-at | data-raw/logs/variant_cost_404/README.md | “the base's cost is in what a variant does not re-run (prepare, breaks, barriers, persisting every species)” |  |
-| L892.4 | kept-at | data-raw/logs/variant_cost_404/README.md | “classify and connect rise about linearly with segment count in both passes, with the all-species pass about twice the one-species pass per segment” |  |
-| L892.5 | kept-at | data-raw/logs/variant_cost_404/README.md | “The REVL pre-flight and the full pass produced the same habitat digests” |  |
+| L892.1 | log | data-raw/logs/variant_cost_404/README.md | “(5.6 min over the nine), and the two verification steps are 0.4 % of it.**” |  |
+| L892.1 | log | data-raw/logs/variant_cost_404/README.md | “costs 6.8 min over the nine groups (0.3 to 1.5 per group): classify 48.5 %, connect 51.0 %” |  |
+| L892.3 | log | data-raw/logs/variant_cost_404/README.md | “the base's cost is in what a variant does not re-run (prepare, breaks, barriers, persisting every species)” |  |
+| L892.4 | log | data-raw/logs/variant_cost_404/README.md | “classify and connect rise about linearly with segment count in both passes, with the all-species pass about twice the one-species pass per segment” |  |
+| L892.5 | log | data-raw/logs/variant_cost_404/README.md | “The REVL pre-flight and the full pass produced the same habitat digests” |  |
 | L892.6 | kept-at | data-raw/habitat_variants_build.R | “A name list went stale when #364 added a column (link#404)” |  |
 | L892.7 | story | data-raw/logs/variant_cost_404/README.md | “variant on the same nine groups took 9.8 min (0.5 REVL to 2.4 PARS) against 5.6 here, and the `default` pass 12.0 against 6.8” |  |
-| L892.8 | kept-at | data-raw/logs/variant_cost_404/README.md | “at loads of 6.3 and 4.4, so the group, not the load, accounts for it” |  |
+| L892.8 | log | data-raw/logs/variant_cost_404/README.md | “at loads of 6.3 and 4.4, so the group, not the load, accounts for it” |  |
 | L892.9 | story | data-raw/logs/variant_cost_404/README.md | “fresh 0.44.0 installed on 2026-10-28 19:03 UTC from the `v0.44.0` tag” |  |
 | L892.10 | owed | done | Run a variant's groups in parallel (#406). | shipped as `--jobs` (L881) |
 | L892.10 | owed | for fresh | fresh's own record of the pipeline's province-wide cost, describing the same classify and connect calls (its issue 275). | that issue is open; the per-group minutes were posted on it |
@@ -1443,18 +1445,18 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
-| L936.1 | kept-at | data-raw/logs/recompute_cost_261/README.md | “#261's hypothesis is refuted, and the cost is not CHWK's alone: every group pays the province-wide probe.” |  |
-| L936.1 | kept-at | data-raw/logs/recompute_cost_261/README.md | “1.8 against 10.3 µs per feature” |  |
-| L936.1 | kept-at | data-raw/logs/recompute_cost_261/README.md | “predicted walk seconds (sample walk × view size)” |  |
+| L936.1 | log | data-raw/logs/recompute_cost_261/README.md | “#261's hypothesis is refuted, and the cost is not CHWK's alone: every group pays the province-wide probe.” |  |
+| L936.1 | log | data-raw/logs/recompute_cost_261/README.md | “1.8 against 10.3 µs per feature” |  |
+| L936.1 | log | data-raw/logs/recompute_cost_261/README.md | “predicted walk seconds (sample walk × view size)” |  |
 | L936.2 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “(date, what landed, owed, facts not worth re-deriving)” |  |
-| L936.3 | kept-at | data-raw/logs/recompute_cost_261/README.md | “unchanged (4 tables)” |  |
-| L936.4 | kept-at | data-raw/logs/recompute_cost_261/README.md | “All 32 walks return the same features per segment.” |  |
-| L936.4 | kept-at | data-raw/logs/recompute_cost_261/README.md | “as `IN (SELECT …)`: SALR's CH walk took 6.1 s, against 2.9 s for `= ANY (ARRAY(…))`” |  |
+| L936.3 | log | data-raw/logs/recompute_cost_261/README.md | “unchanged (4 tables)” |  |
+| L936.4 | log | data-raw/logs/recompute_cost_261/README.md | “All 32 walks return the same features per segment.” |  |
+| L936.4 | log | data-raw/logs/recompute_cost_261/README.md | “as `IN (SELECT …)`: SALR's CH walk took 6.1 s, against 2.9 s for `= ANY (ARRAY(…))`” |  |
 | L936.4 | story | planning/archive/2026-10-issue-261-recompute-cost/README.md | “per group 3.6× (SPAT) to 24.6× (CHWK) faster, SETN 1.2×” |  |
-| L936.5 | kept-at | data-raw/logs/recompute_cost_261/README.md | “SETN is output-bound: its prefiltered CH walk keeps 140,159 features” |  |
+| L936.5 | log | data-raw/logs/recompute_cost_261/README.md | “SETN is output-bound: its prefiltered CH walk keeps 140,159 features” |  |
 | L936.5 | stale | RUNBOOK.md | “The join still enumerates every pair, so an output-bound group gains little (SETN 1.2×).” | the existence test was measured since (#394): it does not remove the pairs |
 | L936.6 | stale | data-raw/logs/prefilter_409/README.md | “array's `ORDER BY` now ends on the feature id” | the tie ended with fresh 0.45.0 |
-| L936.7 | kept-at | data-raw/logs/recompute_cost_261/README.md | “CHWK and LFRA hold coastal codes as well as the Fraser main stem” |  |
+| L936.7 | log | data-raw/logs/recompute_cost_261/README.md | “CHWK and LFRA hold coastal codes as well as the Fraser main stem” |  |
 | L936.8 | owed | #377 | Decide whether to re-run `predictors.R` and `correlations.R` on a build made since #326, or drop it: the walk they explain was replaced in fresh 0.45.0 and 0.47.0. | add: not in #377's body; the step stands in `data-raw/logs/recompute_cost_261/README.md` ("Owed"); its fresh#272 half was answered by #409 and #394 |
 
 ## L948: Status (2026-10-27) — streams break only where a present species' access changes (#326)
@@ -1475,9 +1477,9 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L948.7 | kept-at | research/bcfp_segmentation_parity.md | “Each barrier is 1.07 to 1.43 m from its nearest break.” |  |
 | L948.8 | kept-at | research/bcfp_segmentation_parity.md | “Two residuals were named at #326 and measured at 0 on 2026-10-27” |  |
 | L948.9 | kept-at | research/bcfp_segmentation_parity.md | “would turn away at most 2.7 km per species per group (BULK CH). In LFRA and KOTR it would turn away 0 km.” |  |
-| L948.10 | kept-at | data-raw/logs/segmentation_326/README.md | “The recompute's access, gate and mapping-code work commits before that check runs” |  |
+| L948.10 | log | data-raw/logs/segmentation_326/README.md | “The recompute's access, gate and mapping-code work commits before that check runs” |  |
 | L948.11 | kept-at | RUNBOOK.md | “can lift a segment (0 → 1), and the gate cannot give its habitat back: only a re-model of the group does” |  |
-| L948.11 | kept-at | data-raw/logs/segmentation_326/README.md | “ELKR's habitat stayed low because the habitat gate is one-way, so round 2 re-models ELKR.” |  |
+| L948.11 | log | data-raw/logs/segmentation_326/README.md | “ELKR's habitat stayed low because the habitat gate is one-way, so round 2 re-models ELKR.” |  |
 
 ## L964: Status (2026-10-26, late) — each group is recomputed while the legs run, once what it reads has landed (#374)
 
@@ -1487,14 +1489,14 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L964.1 | kept-at | RUNBOOK.md | “starts each group's `wsg_recompute_one.R` as soon as the group, and every group it reads, has **landed** on the dispatcher. `--recompute-at-end`” |  |
 | L964.1 | kept-at | RUNBOOK.md | “(FWA only, about 80 s, in the background through spin and prep; no leg is dispatched without it)” |  |
 | L964.1 | kept-at | RUNBOOK.md | “A start or landing it cannot prove (exit 2) fails the run too, never passes” |  |
-| L964.1 | kept-at | data-raw/logs/recompute_early_374/README.md | “A, B and A2 match row for row in all 13 output tables” |  |
+| L964.1 | log | data-raw/logs/recompute_early_374/README.md | “A, B and A2 match row for row in all 13 output tables” |  |
 | L964.3 | kept-at | RUNBOOK.md | “A watershed group is not one drainage, so the outlet closure (`frs_wsg_drainage()`) misses readers in 150 of 241 groups” |  |
 | L964.3 | kept-at | research/study_area_run.md | “median 9 readers per group, complete by construction” |  |
 | L964.3 | stale | RUNBOOK.md | “From 0.93.0 each gradient position is persisted once, by its owner” | the co-held copies ended with #479 |
 | L964.4 | kept-at | RUNBOOK.md | “FWA's unassigned `999…` codes are left out on both sides.” |  |
 | L964.5 | kept-at | RUNBOOK.md | “A full-width recompute roughly doubles the dispatcher's modelling time, and full width is still best” |  |
 | L964.6 | kept-at | RUNBOOK.md | “replaces `streams_habitat_long_vw` only when its definition changed, for the same reason” |  |
-| L964.7 | kept-at | data-raw/logs/recompute_early_374/README.md | “the closure differs on 2 segments in each, the ones #361 traced to groups outside it” |  |
+| L964.7 | log | data-raw/logs/recompute_early_374/README.md | “the closure differs on 2 segments in each, the ones #361 traced to groups outside it” |  |
 | L964.8 | kept-at | RUNBOOK.md | “So `LNK_LOG=0` (which skips `log_recompute`) is refused in early mode.” |  |
 | L964.9 | kept-at | RUNBOOK.md | “it looks for the final set every second, not every poll” |  |
 | L964.10 | kept-at | RUNBOOK.md | “the `wsg` of each row of `<TS>_recompute_deps.tsv` whose `dep` is a kept group, which is wider than "upstream of it"” |  |
@@ -1507,10 +1509,10 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
 | L979.2 | story | planning/archive/2026-12-issue-583-grayling-chinook-default-thresholds/task_plan.md | “(date, what landed, owed, facts not worth re-deriving)” |  |
-| L979.1 | kept-at | data-raw/logs/loadall_260/README.md | “So the in-run bound on the prologue is **4.7 min, 4.3 % of the span**” |  |
+| L979.1 | log | data-raw/logs/loadall_260/README.md | “So the in-run bound on the prologue is **4.7 min, 4.3 % of the span**” |  |
 | L979.1 | kept-at | data-raw/wsg_recompute_one.R | “The prologue above (R startup, load, connect, config, overrides) is outside” |  |
-| L979.3 | kept-at | data-raw/logs/loadall_260/README.md | “whose `date_start` is written after the prologue, so its summed work leaves every prologue out” |  |
-| L979.4 | kept-at | data-raw/logs/loadall_260/README.md | “no `_phases.tsv` exists for that run (phases began with #375). `log_recompute` gives 110.3 min.” |  |
+| L979.3 | log | data-raw/logs/loadall_260/README.md | “whose `date_start` is written after the prologue, so its summed work leaves every prologue out” |  |
+| L979.4 | log | data-raw/logs/loadall_260/README.md | “no `_phases.tsv` exists for that run (phases began with #375). `log_recompute` gives 110.3 min.” |  |
 
 ## L987: Status (2026-10-24, late night) — persistent workers beside the dispatcher and the cloud hosts (#376)
 
@@ -1523,9 +1525,9 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L987.4 | kept-at | RUNBOOK.md | “.Renviron` after the environment, so a line there beats anything the driver exports” |  |
 | L987.5 | kept-at | data-raw/study_area_hosts.sh | “workspace; HOST_SSH is the ssh target, cypher@<ip> for a cloud host)” |  |
 | L987.6 | owed | #707 | Make `test-study_area_legs.R` take its order from the stubs, not from how long they sleep, since it fails on a busy machine. | already in body |
-| L987.7 | kept-at | data-raw/logs/worker_376/README.md | “both legs model, the worker is accounted, consolidated and released (burn row skipped)” |  |
+| L987.7 | log | data-raw/logs/worker_376/README.md | “both legs model, the worker is accounted, consolidated and released (burn row skipped)” |  |
 | L987.8 | kept-at | RUNBOOK.md | “A login shell, because a non-interactive ssh command on macOS gets PATH `/usr/local/bin:/usr/bin:/bin`, without `psql`, `ogr2ogr` or `bcdata`.” |  |
-| L987.9 | kept-at | data-raw/logs/worker_376/README.md | “KHTZ and MAHD were cancelled after 30 min in `frs_near_river_walk`, a statement that took under 2 min per group in Run A” |  |
+| L987.9 | log | data-raw/logs/worker_376/README.md | “KHTZ and MAHD were cancelled after 30 min in `frs_near_river_walk`, a statement that took under 2 min per group in Run A” |  |
 | L987.10 | owed | done | Run a provincial run with a persistent worker, compare its longest leg with the packing estimate and learn the worker's speed. | #376 closed; both 2026-11 runs used a worker (`research/study_area_run.md`), speeds in `data-raw/logs/host_speeds_history.tsv` |
 | L987.10 | owed | #418 | Measure whether a dropped ssh session, rather than a killed loop, ends a worker's modelling loop. | add: not in #418's body; until then a worker with no end marker is held as unsettled, so the unknown is safe |
 
@@ -1537,11 +1539,11 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1001.1 | kept-at | RUNBOOK.md | “takes the legs in the order they end, and for each cypher accounts it, consolidates that one source, releases it and burns it while the other legs” |  |
 | L1001.1 | kept-at | RUNBOOK.md | “**The backup is taken once, before any leg writes.**” |  |
 | L1001.1 | kept-at | research/study_area_run.md | “The driver needs bash 5.1 or later (it waits on legs with `wait -n -p`)” |  |
-| L1001.3 | kept-at | data-raw/logs/consolidate_on_finish_369/README.md | “Each cypher was consolidated within seconds of its leg ending (0.5 min for one group, 0.9 min for five) and burned about half a minute later.” |  |
+| L1001.3 | log | data-raw/logs/consolidate_on_finish_369/README.md | “Each cypher was consolidated within seconds of its leg ending (0.5 min for one group, 0.9 min for five) and burned about half a minute later.” |  |
 | L1001.4 | kept-at | RUNBOOK.md | “lock their table before finding the work done (both block behind a `COPY`'s ROW EXCLUSIVE; the `ALTER` also behind `pg_dump`'s ACCESS SHARE)” |  |
 | L1001.5 | kept-at | RUNBOOK.md | “returns an already-returned job again, so each pid leaves the pending list once returned” |  |
 | L1001.6 | story | data-raw/logs/consolidate_on_finish_369/README.md | “`.lnk_read_git_head()` read a worktree's branch ref beside its private `HEAD` instead of in the common dir or `packed-refs`.” |  |
-| L1001.7 | kept-at | data-raw/logs/consolidate_on_finish_369/README.md | “**The launcher's stdout is outside the driver's redaction**, which covers `<TS>_*` only.” |  |
+| L1001.7 | log | data-raw/logs/consolidate_on_finish_369/README.md | “**The launcher's stdout is outside the driver's redaction**, which covers `<TS>_*` only.” |  |
 | L1001.7 | moved-to | RUNBOOK.md | `run.log` |  |
 | L1001.8 | kept-at | research/study_area_run.md | “**Another session's load on the database stalls single groups**, so a run, and the pre-run gate whose bound is a time, wants a quiet database.” |  |
 | L1001.9 | owed | done | Measure consolidate-on-finish on a provincial run. | #369 closed; `research/study_area_run.md` and #377's runs rows for 2026-11-02 and 2026-11-03 |
@@ -1600,9 +1602,9 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1050.1 | story | planning/archive/2026-10-issue-367-provincial-prep/README.md | “released as link 0.68.0” |  |
 | L1050.1 | kept-at | RUNBOOK.md | “bcfishpass then keeps only the nearest instream one per PSCIS per blue line, before the pick; link had skipped that step” |  |
 | L1050.1 | kept-at | RUNBOOK.md | “which gives each placeholder whose `barrier_ind` is true code 1, so it becomes an anthropogenic barrier” |  |
-| L1050.3 | kept-at | data-raw/logs/provincial_prep_367/README.md | “the pick built twice at main and twice at the branch: 464 differing picks at main, 0 at the branch” |  |
+| L1050.3 | log | data-raw/logs/provincial_prep_367/README.md | “the pick built twice at main and twice at the branch: 464 differing picks at main, 0 at the branch” |  |
 | L1050.3 | kept-at | RUNBOOK.md | “never `row_number() OVER ()`, so two builds from the same inputs give every barrier the same id” |  |
-| L1050.4 | kept-at | data-raw/logs/provincial_prep_367/pick_repeat.md | “so the pick covers every PSCIS crossing that matches a stream: 17,377” |  |
+| L1050.4 | log | data-raw/logs/provincial_prep_367/pick_repeat.md | “so the pick covers every PSCIS crossing that matches a stream: 17,377” |  |
 | L1050.4 | owed | done | Re-score bcfishpass parity after the provincial run at 0.68.0. | `data-raw/logs/parity_0.68.0/`, 48/50 (`research/bcfishpass_parity.md`, "What moves a score": the pick moved no pair by 0.1 km) |
 | L1050.5 | kept-at | RUNBOOK.md | “That is an upstream regression: from July 2023 they had their own `BARRIER` crossings insert, which stopped matching in v0.7.7” |  |
 | L1050.6 | moved-to | research/bcfp_table_map.md | cabd_passability_status_updates.csv |  |
@@ -1620,7 +1622,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1063.1 | kept-at | RUNBOOK.md | “`default` uses it for every `rear_wetland = yes` species” |  |
 | L1063.1 | kept-at | research/habitat_rearing_rules.md | “`rear_near_river = wetland_flow` (the pair applies to the 1050 / 1150 rule only)” |  |
 | L1063.3 | kept-at | RUNBOOK.md | “the operator's call on 2026-10-21, after `both` added 275.6 km of CH rearing on five held-out groups where CH are found at 5 % of the core rate” |  |
-| L1063.4 | kept-at | data-raw/logs/wetland_door_364/README.md | “The door keeps 83 to 95 % of CH's through-wetland rearing in four groups and 58 % on SQAM.” |  |
+| L1063.4 | log | data-raw/logs/wetland_door_364/README.md | “The door keeps 83 to 95 % of CH's through-wetland rearing in four groups and 58 % on SQAM.” |  |
 | L1063.5 | kept-at | RUNBOOK.md | “So a schema built before #364 cannot be validated under a bundle with a pair until it is re-modelled.” |  |
 | L1063.5 | kept-at | R/lnk_habitat_validate.R | “.streams_near_river has no linear_feature_id: run” |  |
 | L1063.5 | owed | #510 | Run `lnk_persist_init()` once on each persist schema so `streams_near_river` gains `linear_feature_id`. | already in body |
@@ -1649,7 +1651,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1075.10 | kept-at | research/bcfishpass_parity.md | “cannot be scored: bcfishpass models neither TURN nor UKEC” |  |
 | L1075.10 | owed | done | Run the province-wide `default` run after the parity re-score, recomputing at `--recompute-jobs=8`. | #361's run 20261023_074321-24d85e8c and two since (`research/study_area_run.md`) |
 | L1075.11 | kept-at | research/bcfishpass_parity.md | “so the previous build's schema is kept until the next re-score (`fresh_parity441` here)” |  |
-| L1075.11 | kept-at | data-raw/logs/parity_0.78.0/moves.R | “unique within a persist schema, and must have the same length (within 1 mm).” |  |
+| L1075.11 | log | data-raw/logs/parity_0.78.0/moves.R | “unique within a persist schema, and must have the same length (within 1 mm).” |  |
 | L1075.12 | kept-at | data-raw/study_area_verify.sql | “`-v schema=` defaults to `fresh`.” |  |
 | L1075.12 | kept-at | research/study_area_run.md | “The driver needs bash 5.1 or later (it waits on legs with `wait -n -p`)” |  |
 
@@ -1797,7 +1799,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1192.11 | kept-at | research/README.md | “habitat_rearing_km.md” |  |
 | L1192.12 | kept-at | research/habitat_rearing_km.md | “The earlier scores keep their numbers for the species they scored.” |  |
 | L1192.13 | kept-at | data-raw/habitat_score/README.md | “Per-threshold ladders are retired.” |  |
-| L1192.13 | kept-at | data-raw/logs/lake_connection_319/README.md | “cannot run at any HEAD after #307: the variant bundles `extends: default` by name, `default`'s thresholds have changed, and the script stops” |  |
+| L1192.13 | log | data-raw/logs/lake_connection_319/README.md | “cannot run at any HEAD after #307: the variant bundles `extends: default` by name, `default`'s thresholds have changed, and the script stops” |  |
 | L1192.14 | kept-at | research/habitat_rearing_km.md | “SK and KO do (KO KOTL about 310 km), so a re-score would move the in-sample KO cost rows; no verdict reads them.” |  |
 | L1192.15 | moved-to | RUNBOOK.md | **A query that hangs on one group whose rows were just written is usually stale planner statistics, not the SQL.** |  |
 | L1192.15 | kept-at | RUNBOOK.md | “**Always terminate the server-side backend**” |  |
@@ -1832,7 +1834,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1229.5 | kept-at | research/habitat_rearing_km.md | “SK and KO are unchanged: a rearing test anchored on spawning would be circular for them, and the builder refuses it.” |  |
 | L1229.6 | kept-at | R/lnk_rules_build.R | “is retired (#310): connect lake / wetland rearing to” |  |
 | L1229.7 | kept-at | RUNBOOK.md | “**Rollups split `rearing` km by the polygon each line sits in, not by edge type.**” |  |
-| L1229.8 | kept-at | data-raw/logs/lake_connected_310/README.md | “were re-classified twice (classify + connect) on the **same segmentation**” |  |
+| L1229.8 | log | data-raw/logs/lake_connected_310/README.md | “were re-classified twice (classify + connect) on the **same segmentation**” |  |
 | L1229.9 | kept-at | research/habitat_rearing_km.md | “+237 to +255 km per species on ADMS (SK and KO 0) and +408 to +525 km on NATR” |  |
 | L1229.10 | kept-at | research/habitat_rearing_km.md | “Hectares and centreline km follow different tests.” |  |
 | L1229.11 | stale | research/habitat_rearing_km.md | “Connection lines stay in the flag and the rollups report them apart.” | #317 closed it 2026-10-08; ADMS CH is +38.9 % since |
@@ -1853,14 +1855,14 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1249.3 | kept-at | RUNBOOK.md | “fresh takes the **first** W rule in `rear:` as the `wetland_rearing` bucket rule and as the `requires_connected` anchor” |  |
 | L1249.4 | kept-at | R/lnk_rules_build.R | “would stop meaning "no W rule"” |  |
 | L1249.5 | kept-at | RUNBOOK.md | “A species with no floor keeps the unfloored carve-out in its old place, so the `bcfishpass` rules are byte-identical.” |  |
-| L1249.6 | kept-at | data-raw/logs/wetland_floor_311/README.md | “then re-classified three ways on the **same segmentation**” |  |
+| L1249.6 | log | data-raw/logs/wetland_floor_311/README.md | “then re-classified three ways on the **same segmentation**” |  |
 | L1249.7 | kept-at | research/habitat_rearing_rules.md | “fresh gives as an upper bound: 26.6 here, about 26.4 there” |  |
 | L1249.8 | kept-at | research/habitat_rearing_rules.md | “Across the four groups the floor removed 198.8 km (2,078 segment-species) of rearing” |  |
 | L1249.9 | kept-at | research/habitat_rearing_rules.md | “3 of 2,265 species-locations on rearing are lost.” |  |
 | L1249.10 | kept-at | research/habitat_rearing_rules.md | “The measurements below were taken on the earlier, floored wetland-flow rule.” |  |
 | L1249.11 | owed | done | Re-prep the cloud hosts for the fresh 0.39.0 pin before the next dispatch. | many dispatches and pins since; a cloud host installs fresh at prep from the pin (RUNBOOK §8d) and lnk_preflight_fresh() refuses an older one |
 | L1249.12 | kept-at | research/habitat_rearing_rules.md | “The floor's value (1 ha) was not calibrated” |  |
-| L1249.13 | kept-at | data-raw/logs/recompute_access_394/README.md | “**The shared library holds one fresh.** `load_all()` of the branch refuses fresh 0.44.0 against its 0.47.0 floor” |  |
+| L1249.13 | moved-to | RUNBOOK.md | **Compare two fresh versions from scratch libraries, never by reinstalling the shared one.** |  |
 | L1249.14 | kept-at | R/lnk_habitat_validate.R | “Character vector of `match_type` classes (first letter) to keep” |  |
 | L1249.15 | kept-at | research/habitat_rearing_rules.md | “The wetland-flow rule is written as edge codes in both `edge_types` modes since #364” |  |
 | L1249.15 | stale | RUNBOOK.md | “The rule is emitted as `edge_types_explicit: [1050, 1150]` in both edge modes, because fresh's `wetland` category is 1700 shorelines.” | the mode no longer changes what the rule matches |
@@ -1903,7 +1905,7 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 | L1286.10 | stale | RUNBOOK.md | “Since #310 `default`'s buckets keep only polygons connected to same-species spawning, except SK's and KO's” | "the buckets still ignore spawning connectivity" ended with #310 |
 | L1286.11 | stale | data-raw/habitat_score/README.md | “The ladder inputs (`variants.csv` and `wsg_roles.csv` for #284, `variants_302.csv` and `wsg_roles_302.csv`” | ladders retired with #480, inputs in git history; build one from a commit before #480 |
 | L1286.12 | kept-at | data-raw/build_rules.R | “Commit a rules.yaml only where its body moved: the `# Generated:` date changes on every run.” |  |
-| L1286.13 | kept-at | data-raw/logs/habitat_thresholds_307/README.md | “NATR is one of only two groups holding all four species (BT, GR, KO and RB).” |  |
+| L1286.13 | log | data-raw/logs/habitat_thresholds_307/README.md | “NATR is one of only two groups holding all four species (BT, GR, KO and RB).” |  |
 
 ## L1319: Status (2026-10-06) — discharge filled on river-polygon main stems (#305)
 
@@ -2068,13 +2070,13 @@ its file by script. 1098 facts, 1721 rows: 997 kept-at, 302 owed, 228 story, 108
 |---|---|---|---|---|
 | L1567.1 | stale | research/habitat_thresholds.md | “link keeps no calibration of its own” | the staging table and its one moved cell were retired by #480; the values were scored in #284 step 5 before that |
 | L1567.2 | kept-at | research/habitat_thresholds.md | “bcfishobs gives BT **no life stage or activity at all**” |  |
-| L1567.3 | kept-at | data-raw/logs/habitat_thresholds_284/README.md | “**`BT_any_dv` is the primary BT evidence**: BT and DV records pooled where `default`'s `species_pooling.csv` pools them” |  |
+| L1567.3 | log | data-raw/logs/habitat_thresholds_284/README.md | “**`BT_any_dv` is the primary BT evidence**: BT and DV records pooled where `default`'s `species_pooling.csv` pools them” |  |
 | L1567.4 | kept-at | research/habitat_thresholds.md | “the segment *starting* at the point (the upstream one) is used” |  |
 | L1567.4 | stale | R/lnk_habitat_validate.R | “only each species' top observation on a line breaks it” | "observations are the break points" holds only for `observation_breaks: all` (the bcfishpass bundle) since #396 |
 | L1567.5 | kept-at | research/habitat_thresholds.md | “a rearing cluster is kept if spawning lies anywhere **upstream** of it, with no gradient test” |  |
 | L1567.6 | kept-at | research/habitat_thresholds.md | “River-polygon segments with NULL width fail the rule's `channel_width [0, 9999]` (a `BETWEEN`), so they drop out of spawning and rearing.” |  |
 | L1567.6 | owed | unfiled draft | File the issue on river-polygon segments with no channel width failing the rule meant to skip the width test. | planning/archive/2026-09-issue-284-ch-bt-habitat-thresholds/draft_issue_riverpoly_null_width.md; no matching link or fresh issue found; the fix is fresh's; in a `mad` group the rule's width bypass is ignored, so this is for `cw` groups |
-| L1567.7 | kept-at | data-raw/logs/habitat_thresholds_284/README.md | “Only aggregates are committed here. Site rows are written only when `LNK_FISS_SITES_OUT` names a path.” |  |
+| L1567.7 | log | data-raw/logs/habitat_thresholds_284/README.md | “Only aggregates are committed here. Site rows are written only when `LNK_FISS_SITES_OUT` names a path.” |  |
 | L1567.8 | kept-at | research/habitat_thresholds.md | “(LSKE, KLUM, LKEL, ZYMO) carry 565 of the 1,745 CH locations” |  |
 
 ## L1593: Status (2026-09-01) — v0.49.0: provenance gaps closed before the 217-WSG run (#262, #257)
