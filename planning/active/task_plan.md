@@ -47,16 +47,16 @@ plan gate.
 
 ## Phase 1: Batch 73, `research/recompute_cost.md` re-read against the code (#689)
 
-- [ ] Before building: the backlog's members re-check for batch 73, as /planning-init step 4 gives it
-- [ ] Save the published recompute minutes as evidence: `data-raw/logs/recompute_cost_689/` with a README,
+- [x] Before building: the backlog's members re-check for batch 73, as /planning-init step 4 gives it
+- [x] Save the published recompute minutes as evidence: `data-raw/logs/recompute_cost_689/` with a README,
       one script that reads each run's `log_recompute` records from the published export (`RUNBOOK.md` §6d has
       the layout, under `provenance/recompute_id=<id>/`; it needs read credentials; the three run ids are in
       `findings.md`), and its CSV (one row per run and group: run id, config, group, minutes, link and fresh
       version). No host column. The script refuses a run without 241
       distinct finished groups
-- [ ] Count the rows the chinook access view holds today from the published `default` barriers (the view's
+- [x] Count the rows the chinook access view holds today from the published `default` barriers (the view's
       own source list, `R/lnk_barriers_views.R`), before and after overrides, in the same evidence folder
-- [ ] Re-read each section against `R/lnk_pipeline_access.R`, `R/lnk_access.R`, `R/lnk_barriers_views.R` and
+- [x] Re-read each section against `R/lnk_pipeline_access.R`, `R/lnk_access.R`, `R/lnk_barriers_views.R` and
       `data-raw/wsg_recompute_one.R`, and correct what moved:
   - the provincial share is measured: a table of the seven provincial recomputes with date, config, link and
     fresh version, width, segments where recorded and minutes summed: 597 (2026-10-17, `-j4`), 839
@@ -73,10 +73,13 @@ plan gate.
     cost was small. Today's size of the view is given beside it (first count: 7,245,550 rows before overrides in the
     2026-12-25 export), and not as the measure of the copies
   - "What would fix it" becomes what was done; the 2026-10 measurements stay, each with its date
-- [ ] Fold the two issue-headed sections into the current statement where that reads better, and add no
+- [x] Fold the two issue-headed sections into the current statement where that reads better, and add no
       new issue-headed section
-- [ ] Date the `**Verified:**` line, add #689 to its issues, and correct the row in `research/README.md`
-- [ ] The research check reads `research/recompute_cost.md` as OK
+- [x] Date the `**Verified:**` line, add #689 to its issues, and correct the row in `research/README.md`
+- [x] The research check reads `research/recompute_cost.md` as OK
+- [x] (Found at the build) A fourth later run, 2026-12-30 at link 0.127.0, was published the day this was
+      built, so the table has eight runs; `RUNBOOK.md` §3 listed the observation walk among the array walks
+      too, and is corrected
 
 ## Phase 2: Batch 74, `CLAUDE.md` cut to its working rules (#695)
 

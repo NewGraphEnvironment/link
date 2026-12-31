@@ -478,13 +478,14 @@ for what the step reads (fresh ≥ 0.47.0):
 
 - **Arrays (`result = "ids"`)** for `anthropogenic` and `dams` when both are given
   (`dam_dnstr_ind` reads the first anthropogenic id and looks it up in the dams array),
-  for `remediations` when `crossings_table` is set (`remediated_dnstr_ind`), and for the
-  upstream observation walk (species codes). A table given in one of those roles is walked
+  and for `remediations` when `crossings_table` is set (`remediated_dnstr_ind`). A table given in one of those roles is walked
   as arrays even where it also serves as a species table.
 - **Existence (`result = "exists"`)** for everything else: the per-species views and
   `pscis`, which are read only as `id %in% result$id`. Same join and answer, reduced
   to distinct segments instead of arrays. The join still enumerates every pair, so an
   output-bound group gains little (SETN 1.2×).
+- **Distinct species (`result = "distinct"`)** for the upstream observation walk (§2c), at
+  model time only: a recompute passes no observations.
 - **One walk per distinct barrier set.** The species views over one barriers table often
   hold the same rows (CHWK's CH, CM, CO, PK and SK views). Before walking,
   `.lnk_walk_keys()` digests each existence table's rows that `fwa_downstream()` could

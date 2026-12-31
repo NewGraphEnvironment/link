@@ -111,6 +111,8 @@ Evidence: `data-raw/logs/pretest_372/`.
 
 241 groups at link `ee21eb13` into `fresh_default`: recompute 154 min at `-j4` (median 2.0 min per group, 597 summed), `fresh_default` 31 GB, 11.39 M segments. The run carries three link SHAs (`ee21eb13`; two groups failed on bugs fixed in `a17e9177` and were re-run under the same run_uid; UPET again at `eb93f343` after its RB mapping codes read empty). A `bcfishpass` build of the closure of ADMS, BULK, BABL and ELKR scored 48 of 50 at the same code (BULK SK parked); the current parity result is in [`bcfishpass_parity.md`](bcfishpass_parity.md).
 
+Four later `default` builds of all 241 groups ran on a schedule on cloud hosts (2026-11-14, 2026-12-09, 2026-12-25 and 2026-12-30, link 0.82.0 to 0.127.0) and are known here only by their published records: their recompute minutes are in [`recompute_cost.md`](recompute_cost.md), "What the province costs".
+
 Once a newer run lands, an older run's subsection keeps only what its table row and evidence prefix do not hold.
 
 ## Moved topics

@@ -94,3 +94,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-30, the build
+
+- Resumed: `main` merged; only `planning/backlog.md` had moved, which no phase edits. Move 55's batch 77 will add
+  one line under `CLAUDE.md`'s "Working Conventions" (#719), and move 17 is open now: neither changes this plan.
+- Phase 1: `data-raw/logs/recompute_cost_689/` and `research/recompute_cost.md` rewritten around what was done; both
+  issue-headed sections folded; `RUNBOOK.md` §3 corrected. A scheduled `default` run at 0.127.0 had been published
+  that day, so it is in the table too.
