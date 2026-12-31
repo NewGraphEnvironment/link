@@ -8,7 +8,7 @@ overtook it. `owed`: a step, with the issue that holds it, or `unfiled draft`
 (listed in `findings.md` and the pull request, for the owner's word), `machine note`, `done`,
 `dropped` (reason in `findings.md`), or another repository's to do. `CLAUDE@base` is the old file itself: a later section of it overtook
 the fact. `here`: still in `CLAUDE.md`. Each quotation was checked against
-its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 228 story, 113 log, 108 stale, 62 here, 38 moved-to.
+its file by script. 1103 facts, 1732 rows, the section move 53 added included: 874 kept-at, 307 owed, 229 story, 114 log, 108 stale, 62 here, 38 moved-to.
 
 
 ## L16: Status (2026-11-09) — the open issues are batched into moves: `planning/backlog.md` (#468)
