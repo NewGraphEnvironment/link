@@ -3961,11 +3961,37 @@ fresh promises nothing about an internal’s arguments. The guard refuses
 a call whose `x` or `ns` is not a literal, and does not see
 `get(…, envir = asNamespace("fresh"))` or `asNamespace("fresh")$x`.
 
-**The pin is fresh v0.62.0** since the link release that closed \#657:
-from v0.61.3, fresh’s `R/` gains those three exports and changes one
-roxygen comment, so no build output moves, and link’s three call sites
-return identical values from the exports for every bundle. The pin was
-fresh v0.61.3 since the link release that closed \#644: its
+**The pin is fresh v0.68.1** since the link release that closed \#730,
+with crate at v0.29.0. Link needs no call or change newer than v0.62.0:
+the pin moved so that every host of a run is on one current fresh, and
+the floor moved with it. No persisted output moves, over seven builds a
+side in ADMS, BABL, BULK, KOTL and MORR under five bundles
+(`data-raw/logs/fresh_pin_730/`). The changes on the modelling path that
+bear on link’s calls:
+
+- **0.64.0 matches a habitat row to its segment by `linear_feature_id`
+  and both route measures** where both tables carry them, not by
+  `id_segment`. The working tables fresh writes (`streams_habitat`,
+  `streams_habitat_near_river`) gain the two measure columns, and
+  [`lnk_persist_write()`](https://newgraphenvironment.github.io/link/reference/lnk_persist_write.md)
+  names the columns it copies, so no persisted table changes shape.
+  fresh now refuses a streams table with a missing measure, or with two
+  segments of one line at the same measures. The persisted
+  `streams_near_river` holds no measures, so
+  [`lnk_habitat_validate()`](https://newgraphenvironment.github.io/link/reference/lnk_habitat_validate.md)
+  goes on matching it by segment and line (`near_river_extent` stays at
+  its default, off).
+- **0.66.0 reads the connected spawning check’s rearing segments once**
+  (sockeye and kokanee): a change of plan, not of rows. `frs_params()`
+  refuses more rules files, none of the bundles’.
+- **0.67.0 and 0.68.0 drop two internals** link stopped calling in
+  0.115.1, so link 0.56.0 to 0.115.0 stops on this fresh.
+
+It was v0.62.0 from the link release that closed \#657: from v0.61.3,
+fresh’s `R/` gains those three exports and changes one roxygen comment,
+so no build output moves, and link’s three call sites return identical
+values from the exports for every bundle. The pin was fresh v0.61.3
+since the link release that closed \#644: its
 `.frs_connected_waterbody()` computes the lake-adjacent spawning test’s
 valid clusters once (NewGraphEnvironment/fresh#382), and fresh’s `R/`
 beyond that differs from v0.60.1 by one roxygen comment, with the

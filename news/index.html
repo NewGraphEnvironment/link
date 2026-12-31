@@ -36,6 +36,14 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="link-development-version">link (development version)<a class="anchor" aria-label="anchor" href="#link-development-version"></a></h2>
+<ul><li>
+<strong>link pins fresh v0.68.1, from v0.62.0, and crate v0.29.0, from v0.28.0</strong> (<a href="https://github.com/NewGraphEnvironment/link/issues/730" class="external-link">#730</a>), so the next province-wide builds run on the current releases. No output, output token or <code>config_hash</code> moves: seven builds on each fresh, in five watershed groups under five configs, are identical in every persisted table, the run logs’ own times, versions and ids aside (<code>data-raw/logs/fresh_pin_730/</code>).
+<ul><li>
+<strong>Every host needs fresh 0.68.1</strong> in its shared library: <code>load_all()</code> refuses anything below it. The pin voids the pre-run gate’s record, so run the gate again before the next provincial run.</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.129.2" id="link-01292">link 0.129.2<a class="anchor" aria-label="anchor" href="#link-01292"></a></h2>
 <ul><li>
 <strong>The published files are read at <code>https://fresh-bc.data.a11s.one/</code>.</strong> It is the default of <code><a href="../reference/lnk_bucket_get.html">lnk_bucket_get()</a></code> and <code><a href="../reference/lnk_bucket_log.html">lnk_bucket_log()</a></code>, the manifest address a run logs for wet’s flow table, and where the weekly CSV sync reads bcfishpass’s files. The old S3 address still works for anyone who passes it as <code>prefix</code>.</li>
