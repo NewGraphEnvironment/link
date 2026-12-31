@@ -1,3 +1,7 @@
+# link (development version)
+
+- **The published files are read at `https://fresh-bc.data.a11s.one/`.** It is the default of `lnk_bucket_get()` and `lnk_bucket_log()`, the manifest address a run logs for wet's flow table, and where the weekly CSV sync reads bcfishpass's files. The old S3 address still works for anyone who passes it as `prefix`.
+
 # link 0.129.1
 
 - `RUNBOOK.md` says to start a stopped local database with `docker start fresh-db`, and keeps `docker compose up` for the first start, since it can recreate a container on another image or with other settings. It also says that the walk over fish records asks for each segment's distinct species, at model time only.

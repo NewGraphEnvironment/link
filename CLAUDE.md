@@ -282,6 +282,10 @@ Python tools (the `bcdata` CLI, for one) go into an environment of their own: `u
 
 **How to apply:** an ABI or version conflict means a fresh environment with pinned versions, not an upgrade in place. If unsure, stop and say what is broken.
 
+### A move of the `gq` tag in `Remotes:` moves fresh's too
+
+When link's `gq` tag moves, open the matching change in fresh. Its `link-tests` workflow installs both packages' dependencies in one step and pak takes one reference per package, so two tags are refused on every fresh pull request before a test starts. link's moves first, since the workflow reads link's default branch (link#719).
+
 <!-- BEGIN SOUL CONVENTIONS — DO NOT EDIT BELOW THIS LINE -->
 
 

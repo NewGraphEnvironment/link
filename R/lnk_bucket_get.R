@@ -54,7 +54,7 @@
 #' @seealso [lnk_bucket_log()]
 #' @export
 lnk_bucket_get <- function(name,
-                           prefix = "https://fresh-bc.s3.us-west-2.amazonaws.com/bcfishpass",
+                           prefix = "https://fresh-bc.data.a11s.one/bcfishpass",
                            to = NULL) {
   stopifnot(
     is.character(name), length(name) == 1L, nzchar(name),
