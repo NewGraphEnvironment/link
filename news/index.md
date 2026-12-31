@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.129.1
 
 - `RUNBOOK.md` says to start a stopped local database with
   `docker start fresh-db`, and keeps `docker compose up` for the first
