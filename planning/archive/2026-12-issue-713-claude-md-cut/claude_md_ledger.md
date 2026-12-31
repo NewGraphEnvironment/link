@@ -68,7 +68,7 @@ its file by script. 1103 facts, 1732 rows, the section move 53 added included: 8
 
 | fact | what | where | words or step | note |
 |---|---|---|---|---|
-| L48.1 | kept-at | RUNBOOK.md | “with WCT's published rearing rule drawn, gradient 0.25 and no upper flow. The rule rests on six groups, so no other bundle takes it.” |  |
+| L48.1 | kept-at | RUNBOOK.md | “with WCT's published rearing rule drawn, gradient 0.25 (no upper flow either, but the other two have none since #717). The rule rests on six groups, so no other bundle takes it.” |  |
 | L48.1 | kept-at | inst/extdata/review_segment_v1.yaml | “Its grades are withheld because its curve predicts no better than no rule does.” |  |
 | L48.1 | log | data-raw/logs/elk_review_700/README.md | “In the Elk River group (ELKR) the rule draws 2,514.9 km of rearing against `default`'s 2,049.3.” |  |
 | L48.1 | kept-at | RUNBOOK.md | “for the five groups those grades cover (BULK, ELKR, MORR, PINE, SETN; ELKR since link#700)” |  |

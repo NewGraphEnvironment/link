@@ -475,7 +475,7 @@ test_that("default_tuned_parent is default_tuned but for its gradient and schema
 
 # -- default_tuned_review: default_tuned_parent with WCT's tuned rule (#700) ---
 
-test_that("default_tuned_review is default_tuned_parent but for its schema and two WCT cells", {
+test_that("default_tuned_review is default_tuned_parent but for its schema and one WCT cell", {
   cfg <- lnk_config("default_tuned_review")
   par <- lnk_config("default_tuned_parent")
   expect_identical(cfg$extends, "default_tuned_parent")
@@ -503,12 +503,12 @@ test_that("default_tuned_review is default_tuned_parent but for its schema and t
   }
   want <- rd(par)
   wct <- want$species_code == "WCT"
-  # Its published minimum is the one the tuned bundles already carry.
+  # Its published minimum is the one the tuned bundles already carry, and so is
+  # the open maximum since default's was opened (link#717).
   expect_identical(want$rear_mad_min[wct], "0.03")
   expect_identical(want$rear_gradient_max[wct], "0.0849")
-  expect_identical(want$rear_mad_max[wct], "40")
+  expect_identical(want$rear_mad_max[wct], "9999")
   want$rear_gradient_max[wct] <- "0.25"
-  want$rear_mad_max[wct] <- "9999"
   expect_identical(rd(cfg), want)
 })
 
@@ -666,21 +666,24 @@ ST,rear_river_measure,,discharge", colClasses = "character", na.strings = "")
   expect_identical(diffs, want)
 })
 
-test_that("the opened rearing maxima reach default_tuned's family and no other bundle (#690)", {
-  # The bundles that keep the limits are outside #690. WCT keeps its own in
-  # every bundle but the review map's (#700).
+test_that("the opened rearing maxima reach the bundles they were opened for and no other (#690, #717)", {
+  # CH, CO and ST are open in default_tuned's family alone (#690); WCT in
+  # default's own file, so in every bundle that reads or fills from it (#717).
   sp <- c("CH", "CO", "ST", "WCT")
   limits <- function(b) {
     th <- utils::read.csv(lnk_config(b)$files$parameters_habitat_thresholds$path,
                           stringsAsFactors = FALSE)
     th$rear_mad_max[match(sp, th$species_code)]
   }
-  for (b in c("default_tuned", "default_tuned_parent", "default_tuned_xing")) {
-    expect_equal(limits(b), c(9999, 9999, 9999, 40), info = b)
+  for (b in c("default_tuned", "default_tuned_parent", "default_tuned_xing",
+              "default_tuned_review")) {
+    expect_equal(limits(b), rep(9999, 4), info = b)
   }
-  expect_equal(limits("default_tuned_review"), rep(9999, 4))
   for (b in c("default", "default_xing", "default_mad", "default_parent",
-              "default_minimal", "default_minimal_mad", "bcfishpass")) {
+              "default_minimal", "default_minimal_mad")) {
+    expect_equal(limits(b), c(100, 40, 60, 9999), info = b)
+  }
+  for (b in c("bcfishpass", "default_extrabreaks", "default_rearbreaks")) {
     expect_equal(limits(b), c(100, 40, 60, 40), info = b)
   }
 })

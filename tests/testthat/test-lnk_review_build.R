@@ -48,6 +48,21 @@ test_that("the contract is whole, and its CRS text is EPSG:3005", {
   expect_false(sf::st_crs(txt) == sf::st_crs(3153))
 })
 
+test_that("the contract says what fish records show on the large rivers drawn (#717)", {
+  # Parsing drops comments, so the wrapped lines are joined and read as text.
+  y <- readLines(.lnk_review_contract_path(), encoding = "UTF-8")
+  txt <- gsub("\\s+", " ", paste(sub("^#\\s*", "", grep("^#", y, value = TRUE)),
+                                collapse = " "))
+  expect_match(txt, paste(
+    "Young westslope cutthroat are caught along the margins of the Elk River",
+    "where it carries 45 to 55 m3/s, at four places, one of them the pond",
+    "above Elko Dam; the records hardly test other rivers that size."), fixed = TRUE)
+  expect_match(txt, paste(
+    "Bull trout in their first year have been caught on the Elk River, but",
+    "reports put most of their young in smaller streams."), fixed = TRUE)
+  expect_no_match(txt, "was not part of that count", fixed = TRUE)
+})
+
 test_that("one row per segment and key, with each config's flag and the grade", {
   d <- withr::local_tempdir()
   r <- review_build(local_review_habitat(), local_review_grades(), d)

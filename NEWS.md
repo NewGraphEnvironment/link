@@ -4,6 +4,11 @@
 - `RUNBOOK.md` gains the working facts that only `CLAUDE.md` held: how to build one group into a scratch schema, compare two builds or two versions of fresh, and read a query that hangs on freshly written rows, among others. Passages that no longer matched the code are corrected.
 - The entry for 0.90.0 said that builds before and after its fresh pin had matched. They were never finished, and it now says so.
 
+# link 0.129.0
+
+- **`default` and `default_tuned` set no upper flow limit on westslope cutthroat rearing, from 40 m³/s.** What the limit rested on is not known, and young cutthroat were caught on the Elk River where it carries 45 to 55 m³/s; other rivers that size are hardly tested. Nothing `default` draws changes, because it sizes streams by width. The configs that size by flow (`default_tuned`, `default_tuned_parent`, `default_tuned_xing`, `default_mad` and `default_minimal_mad`) can draw cutthroat rearing on up to about 1,000 km more of large river once they are built again. `config_hash` moves for every config but `bcfishpass`, `default_extrabreaks` and `default_rearbreaks`, so builds held under the others count as out of date; no output token moves. What the records say: `research/habitat_baselines.md`.
+- The habitat review map's notes say what fish records show for westslope cutthroat and bull trout on the large rivers it draws, in place of "was not checked". The map shows them once its tiles are built again.
+
 # link 0.128.0
 
 - **`default` draws bull trout rearing in streams up to 13.49 % steep, from 10.49 %.** The value is professional judgement from field experience with bull trout in British Columbia, taken with link's held-out check against fish records; the old one had no recorded source. In the Parsnip and six Columbia groups it adds 825 km of bull trout rearing (+7.8 %), and nothing else moves. `default_xing`, `default_mad`, `default_minimal`, `default_minimal_mad` and `default_parent` take it too. `default_tuned` and the configs that extend it keep their fitted 10.49 %. `config_hash` moves for every config but `bcfishpass` (for `default_extrabreaks` and `default_rearbreaks` only because their descriptions now say `default`'s thresholds have moved since theirs were copied), and no output token does. What it rests on, for and against: `research/habitat_baselines.md`.

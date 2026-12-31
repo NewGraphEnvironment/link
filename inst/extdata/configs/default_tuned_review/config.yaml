@@ -6,10 +6,10 @@ description: |
   groups, too few to trust (status `underpowered` in the published table), so
   `default_tuned` and `default_tuned_parent` keep `default`'s values for it.
   Drawing it here does not adopt it: use one of those two for anything but the
-  map. Two cells differ from theirs, both on WCT rearing: the gradient maximum
-  is the published 0.25 (theirs 0.0849), and the discharge maximum is open
-  (9999; theirs 40), since the published rule has none. The published discharge
-  minimum, 0.03 m3/s, is theirs already.
+  map. One cell differs from theirs, on WCT rearing: the gradient maximum is the
+  published 0.25 (theirs 0.0849). The published discharge minimum, 0.03 m3/s,
+  is theirs already, and so is an open discharge maximum, since link#717 opened
+  `default`'s; the published rule has none.
   A threshold reaches no segment, access code or barrier, so it reads the same
   full network, minimal network and parent table as `default_tuned_parent`,
   and every other species comes out equal to that bundle's build.
@@ -25,7 +25,7 @@ pipeline:
 
 provenance:
   parameters_habitat_thresholds.csv:
-    source: link (default_tuned's parameters_habitat_thresholds.csv with knowledge's underpowered WCT rearing rule filled in and its discharge maximum opened, by data-raw/thresholds_knowledge_fill.R --underpowered=WCT_rear; link#700). Table md5 fe144782de25d74d76864992b12c643d
+    source: link (default_tuned's parameters_habitat_thresholds.csv with knowledge's underpowered WCT rearing rule filled in, by data-raw/thresholds_knowledge_fill.R --underpowered=WCT_rear; link#700; its discharge maximum is default's own open one, link#717). Table md5 fe144782de25d74d76864992b12c643d
     derived_from: NewGraphEnvironment/knowledge@v0.7.0 data/thresholds.csv
     upstream_sha: 80dfad0ee2e44b05ddcdaa2261fad68ebd9df56e
     upstream_version: knowledge@v0.7.0

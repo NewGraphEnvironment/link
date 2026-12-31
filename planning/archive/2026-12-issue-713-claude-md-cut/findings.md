@@ -228,3 +228,11 @@ It added one dated section to `CLAUDE.md`. The section went through the ledger l
 that no issue held went to #502, and the section was not kept. `CLAUDE.md` was resolved to this branch's text above the marker and
 `main`'s below it; `NEWS.md` keeps this branch's bullets under the development heading, above 0.128.0. One more note for the
 knowledge repository, not posted: "link's `default` holds bull trout's rearing gradient at 0.1349, the owner's value; your register proposes 0.15."
+
+## #717 merged while the pull request was open (2026-12-31 UTC)
+
+Link 0.129.0 opened westslope cutthroat rearing's upper flow limit in `default` and `default_tuned`. It added no section to
+`CLAUDE.md`. Two files met. `NEWS.md` keeps this branch's bullets under the development heading, above 0.129.0. In
+`research/habitat_validation.md` one long bullet had been edited on both sides: it takes `main`'s list of the flow maxima that still
+bind and keeps this branch's two sentences, on a `cw` predicate over a `mad` run and on `no_mad_threshold` as a floor. `main` also
+reworded one `RUNBOOK.md` sentence the ledger quotes, so row L48.1 quotes the new words.

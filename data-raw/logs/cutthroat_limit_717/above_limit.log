@@ -1,0 +1,76 @@
+flow: wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50) 
+                       build accessible_km drawn_km not_drawn_km
+         fresh_default_tuned        1844.8    948.6        896.2
+ fresh_default (upper bound)         251.8    107.2        144.5
+                       build watershed_group_code accessible_km drawn_km
+         fresh_default_tuned                 KHOR         128.3      0.0
+ fresh_default (upper bound)                 USHU         133.9     20.3
+         fresh_default_tuned                 SMAR         111.4      0.0
+         fresh_default_tuned                 KOTR          94.7      0.0
+         fresh_default_tuned                 LARL         188.8    108.8
+         fresh_default_tuned                 KETL          77.5      0.0
+         fresh_default_tuned                 ELKR          85.2     10.8
+         fresh_default_tuned                 DUNC         116.0     44.5
+         fresh_default_tuned                 KOTL         231.3    160.3
+         fresh_default_tuned                 SLOC          69.4     12.2
+         fresh_default_tuned                 UARL         201.5    148.2
+         fresh_default_tuned                 COLR          43.2      0.0
+ fresh_default (upper bound)                 SHUL         117.8     86.9
+         fresh_default_tuned                 CLRH         273.7    258.1
+         fresh_default_tuned                 REVL         155.0    142.3
+         fresh_default_tuned                 BULL          68.8     63.4
+ not_drawn_km
+        128.3
+        113.6
+        111.4
+         94.7
+         80.0
+         77.5
+         74.3
+         71.5
+         71.1
+         57.2
+         53.3
+         43.1
+         30.9
+         15.7
+         12.7
+          5.4
+                       build                river accessible_km drawn_km
+         fresh_default_tuned       Kootenay River         435.8    153.6
+         fresh_default_tuned       Columbia River         699.7    474.9
+ fresh_default (upper bound)        Shuswap River         152.4     37.5
+         fresh_default_tuned         Kettle River          77.5      0.0
+         fresh_default_tuned            Elk River          90.8     16.5
+         fresh_default_tuned         Slocan River          57.2      0.0
+         fresh_default_tuned        Lardeau River          38.3      0.0
+         fresh_default_tuned         Duncan River          78.1     44.9
+         fresh_default_tuned  Illecillewaet River          33.1      0.0
+ fresh_default (upper bound)          Eagle River          32.8      3.1
+         fresh_default_tuned Pend-d'Oreille River          24.7      0.8
+         fresh_default_tuned  Kicking Horse River          22.8      0.0
+         fresh_default_tuned   Incomappleux River          17.5      0.6
+         fresh_default_tuned         Beaver River           7.0      1.1
+         fresh_default_tuned     Goldstream River           4.4      0.0
+         fresh_default_tuned                              257.8    256.3
+ fresh_default (upper bound)                               65.8     65.8
+ fresh_default (upper bound)          Adams River           0.8      0.8
+ not_drawn_km
+        282.2
+        224.8
+        114.8
+         77.5
+         74.3
+         57.2
+         38.3
+         33.2
+         33.1
+         29.7
+         23.8
+         22.8
+         16.9
+          5.9
+          4.4
+          1.6
+          0.0
+          0.0
