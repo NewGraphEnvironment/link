@@ -54,12 +54,12 @@ legs_world <- function(env = parent.frame()) {
     sprintf('echo "$(%s) start $host" >> "$st/cons_calls"', now_cmd),
     'printf "%s\\n" "$prog" > "$st/cons_prog_$host"',
     'if [ -f "$st/cons_$host.wait" ]; then',
-    '  end=$((SECONDS + 40))',
-    '  while IFS= read -r want; do',
+    "  end=$((SECONDS + 40))",
+    "  while IFS= read -r want; do",
     '    until grep -qs -- "$want" "$st/events" || [ "$SECONDS" -ge "$end" ]; do sleep 0.1; done',
     '  done < "$st/cons_$host.wait"',
-    '  sleep 0.5  # a leg writes its line just before it exits',
-    'fi',
+    "  sleep 0.5  # a leg writes its line just before it exits",
+    "fi",
     'mode=ok; [ -f "$st/cons_$host.mode" ] && mode=$(cat "$st/cons_$host.mode")',
     "hdr='host\\tok\\tstage\\tgroups\\n'",
     "rc=0",
@@ -228,12 +228,14 @@ test_that("a cypher whose bucket overlaps the dispatcher's waits for the dispatc
   skip_if_no_legs_lib()
   w <- legs_world()
   legs_host(w, "a", "AAAA")
-  # The dispatcher's leg ends once the driver has deferred a, or has started
-  # copying it.
+  # The dispatcher's leg ends a second after the driver has deferred a, or has
+  # started copying it, so that a copy which follows the message at once still
+  # starts before the leg ends. A busy machine can only hide that, never fail a
+  # sound lib.
   a_placed <- wait_saw(w, c("driver.out", "cons_calls"),
                        c("overlaps the dispatcher", "start ip-a"))
   r <- run_legs(w, "legs_wait", legs = c(a = 0.3), disp = 0.1, disp_bucket = "AAAA,ZZZZ",
-                leg_tail = list(dispatcher = a_placed))
+                leg_tail = list(dispatcher = paste0(a_placed, "; sleep 1")))
   expect_equal(r$status, 0L, info = r$out)
   expect_match(r$out, "overlaps the dispatcher's (AAAA)", fixed = TRUE)
   ev <- events(w, "events")

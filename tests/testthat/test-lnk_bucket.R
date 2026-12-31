@@ -147,10 +147,9 @@ test_that("the bucket reads and the flow manifest default to the published addre
     lnk_bucket_get("csvs/example.csv")
     lnk_bucket_log()
   })
-  expect_identical(
-    c(mockery::mock_args(m)[[1]][[1]], mockery::mock_args(m)[[2]][[1]]),
-    c("https://fresh-bc.data.a11s.one/bcfishpass/csvs/example.csv",
-      "https://fresh-bc.data.a11s.one/bcfishpass/log.json"))
+  called <- vapply(mockery::mock_args(m), function(a) a[[1]], "")
+  expect_identical(called, c("https://fresh-bc.data.a11s.one/bcfishpass/csvs/example.csv",
+                             "https://fresh-bc.data.a11s.one/bcfishpass/log.json"))
   expect_identical(.lnk_discharge_wet_manifest(),
                    "https://fresh-bc.data.a11s.one/discharge/fwa/v1/manifest.json")
 })

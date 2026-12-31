@@ -147,3 +147,9 @@ Members: #718, #719.
 - **The manifest at `habitat/fwa/v1/`** lists `default`, `default_tuned_parent` and `default_tuned_review`.
 - **Anonymous reads:** the new address and the S3 address both answer 403 for the export's manifest, the review set's receipt and the review tiles' `keys.json`, and 200 for `bcfishpass/log.json`. The new address serves nothing the old one refused, on these four keys.
 - **#719's claim** is what fresh's `link-tests.yaml` says of itself: pak takes one reference per `Remotes:` package.
+
+## Validation
+
+- **Full suite** (`data-raw/source_tests_run.R`, this checkout installed into a scratch library, at `013e3a5d`): 2011 tests, 0 failed, 0 errors, 5 skipped. The script exits non-zero here on two skip reasons it does not list, both this machine's: `test-pretest.R` asks for a `.git` directory and this checkout is a linked worktree, and `test-lnk_fwapg_gate.R` reads the local database's fwapg migration. The branch changes neither file. The pull request's `source-tests` job is the run that counts.
+- **Lint** on the changed R files: no lint the base did not have (122 against 129). One entry reads as added, the object-name lint on the `S3_PREFIX` line whose value changed.
+- **After round 1:** the overlapping-bucket test's dispatcher leg waits a further second, so a library that announces the deferral and copies at once still fails it (proved on that broken copy). The first rewrite had lost that.

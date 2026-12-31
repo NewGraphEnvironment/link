@@ -245,25 +245,29 @@ test_that("a measure in FWA's segment gap still gets a point (#326)", {
   # one below ends short of it, so 1153.64 sits in the gap. Where this database's
   # FWA_LocateAlong() gives no point there the fallback answers; the next test
   # takes the fallback on any database.
-  pts <- DBI::dbGetQuery(conn, sprintf(
+  sql <- sprintf(
     "SELECT ST_AsText(%s) AS gap_pt, ST_AsText(%s) AS mid_pt,
             ST_AsText(ST_Force2D((SELECT geom FROM FWA_LocateAlong(360611439, 1500)))) AS fwa_pt",
     .lnk_sql_locate("360611439", "1153.64"),
-    .lnk_sql_locate("360611439", "1500")))
+    .lnk_sql_locate("360611439", "1500")
+  )
+  pts <- DBI::dbGetQuery(conn, sql)
   expect_match(pts$gap_pt, "^POINT\\(")
   # Where FWA_LocateAlong() answers, the helper returns its point.
   expect_identical(pts$mid_pt, pts$fwa_pt)
 
   # Through columns named like FWA's own, as unify passes them: each gap point
   # lands on its own line, two lines in one statement.
-  d <- DBI::dbGetQuery(conn, sprintf(
+  sql <- sprintf(
     "SELECT ST_Distance(%s, (SELECT ST_Force2D(ST_Collect(s.geom))
                                FROM whse_basemapping.fwa_stream_networks_sp s
                               WHERE s.blue_line_key = g.blue_line_key)) AS dist
        FROM (VALUES (360611439, 1153.64::double precision),
                     (360656798, 900.63::double precision))
             g(blue_line_key, downstream_route_measure)",
-    .lnk_sql_locate("g.blue_line_key", "g.downstream_route_measure")))
+    .lnk_sql_locate("g.blue_line_key", "g.downstream_route_measure")
+  )
+  d <- DBI::dbGetQuery(conn, sql)
   expect_identical(nrow(d), 2L)
   expect_true(all(d$dist < 0.01))
 })
@@ -274,29 +278,34 @@ test_that("the gap fallback takes the nearest segment's end (#715)", {
   # A FWA_LocateAlong() that answers nowhere, ahead of FWA's on the search path,
   # so the fallback runs whatever this database's own function does. The path is
   # set for one transaction, rolled back before the schema is dropped.
-  DBI::dbExecute(conn, sprintf(
+  sql <- sprintf(
     "CREATE FUNCTION %s.fwa_locatealong(blue_line_key integer,
                                         downstream_route_measure double precision)
-     RETURNS TABLE(geom geometry) LANGUAGE sql AS 'SELECT NULL::geometry WHERE false'", s))
+     RETURNS TABLE(geom geometry) LANGUAGE sql AS 'SELECT NULL::geometry WHERE false'",
+    s
+  )
+  DBI::dbExecute(conn, sql)
   DBI::dbBegin(conn)
   withr::defer(DBI::dbRollback(conn))
   path <- DBI::dbGetQuery(conn, "SELECT current_setting('search_path') AS p")$p
   DBI::dbExecute(conn, sprintf("SET LOCAL search_path TO %s, %s", s, path))
   # The stand-in is the one called: no point mid-segment, where FWA's has one.
-  n <- DBI::dbGetQuery(conn,
-    "SELECT count(*)::int AS n FROM FWA_LocateAlong(360611439, 1500)")$n
+  sql <- "SELECT count(*)::int AS n FROM FWA_LocateAlong(360611439, 1500)"
+  n <- DBI::dbGetQuery(conn, sql)$n
   expect_identical(n, 0L)
 
   # Only gap measures: the fallback takes the segment with the nearest end, which
   # in the middle of a segment can be far off.
-  d <- DBI::dbGetQuery(conn, sprintf(
+  sql <- sprintf(
     "SELECT ST_Distance(%s, (SELECT ST_Force2D(ST_EndPoint(ST_GeometryN(s.geom, 1)))
                                FROM whse_basemapping.fwa_stream_networks_sp s
                               WHERE s.linear_feature_id = g.lfid)) AS dist
        FROM (VALUES (360611439, 1153.64::double precision, 139051606),
                     (360656798, 900.63::double precision, 139054311))
             g(blue_line_key, downstream_route_measure, lfid)",
-    .lnk_sql_locate("g.blue_line_key", "g.downstream_route_measure")))
+    .lnk_sql_locate("g.blue_line_key", "g.downstream_route_measure")
+  )
+  d <- DBI::dbGetQuery(conn, sql)
   expect_identical(nrow(d), 2L)
   expect_true(all(d$dist < 0.01))
 })

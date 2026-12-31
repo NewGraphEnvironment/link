@@ -1364,7 +1364,7 @@ What follows from it:
   `default_tuned` into the schema that holds the groups below, `streams_parent`, then
   `default_tuned_parent` into its seeded schema. `data-raw/logs/rearing_limits_690/run.sh` is
   that chain, and `proof.R` beside it shows that nothing but the threshold's own habitat moved.
-  A later copy of that proof reads the two addresses of the published files as one
+  A later copy of that proof has to read the two addresses of the published files as one
   (`fresh-bc.s3.us-west-2.amazonaws.com` and, since link#720, `fresh-bc.data.a11s.one`): it
   compares `log_input.artifact_url`, which for wet's flow table is the manifest's address, so
   builds from either side of that change differ there though both read the same load.
