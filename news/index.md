@@ -1,5 +1,16 @@
 # Changelog
 
+## link (development version)
+
+- **The published files are read at `https://fresh-bc.data.a11s.one/`.**
+  It is the default of
+  [`lnk_bucket_get()`](https://newgraphenvironment.github.io/link/reference/lnk_bucket_get.md)
+  and
+  [`lnk_bucket_log()`](https://newgraphenvironment.github.io/link/reference/lnk_bucket_log.md),
+  the manifest address a run logs for wet’s flow table, and where the
+  weekly CSV sync reads bcfishpass’s files. The old S3 address still
+  works for anyone who passes it as `prefix`.
+
 ## link 0.129.1
 
 - `RUNBOOK.md` says to start a stopped local database with

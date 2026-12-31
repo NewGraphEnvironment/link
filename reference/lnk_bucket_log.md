@@ -8,9 +8,7 @@ versioned S3 prefix into a named list.
 ## Usage
 
 ``` r
-lnk_bucket_log(
-  prefix = "https://fresh-bc.s3.us-west-2.amazonaws.com/bcfishpass"
-)
+lnk_bucket_log(prefix = "https://fresh-bc.data.a11s.one/bcfishpass")
 ```
 
 ## Arguments

@@ -1701,7 +1701,12 @@ What follows from it:
   groups below, `streams_parent`, then `default_tuned_parent` into its
   seeded schema. `data-raw/logs/rearing_limits_690/run.sh` is that
   chain, and `proof.R` beside it shows that nothing but the threshold’s
-  own habitat moved.
+  own habitat moved. A later copy of that proof has to read the two
+  addresses of the published files as one
+  (`fresh-bc.s3.us-west-2.amazonaws.com` and, since link#720,
+  `fresh-bc.data.a11s.one`): it compares `log_input.artifact_url`, which
+  for wet’s flow table is the manifest’s address, so builds from either
+  side of that change differ there though both read the same load.
 - **`default_tuned_review` is for the habitat review map alone**
   (link#700): `default_tuned_parent` (`extends:`) with WCT’s published
   rearing rule drawn, gradient 0.25 (no upper flow either, but the other
@@ -2634,9 +2639,12 @@ private, so a public read grant on `habitat/` must leave them out.
 
 **Not yet:** public read (an infrastructure change after the account’s
 budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
-`s3:GetObject` on `habitat/` only, so an anonymous reader can name the
-versions a manifest lists, owner 2026-11-29); discharge from wet’s
-`discharge.fwa_v1_segment_monthly` (#331).
+`s3:GetObject`, so an anonymous reader can name the versions a manifest
+lists, owner 2026-11-29). The grant goes on `habitat/fwa/v1/`, not
+`habitat/`, which would take in the review sets above (link#718). That
+prefix also holds two tuned configs, `default_tuned_parent` and
+`default_tuned_review`, which need a decision before the grant. Nor yet:
+discharge from wet’s `discharge.fwa_v1_segment_monthly` (#331).
 
 ## 7. Where every rule lives
 
