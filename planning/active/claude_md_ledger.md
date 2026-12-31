@@ -839,7 +839,7 @@ its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 228 story, 113
 | L526.3 | story | planning/archive/2026-11-issue-470-record-rule-lift-evidence/README.md | “#236 is narrowed to multi-rule lifts and left open.” |  |
 | L526.4 | kept-at | RUNBOOK.md | “so its `species_code_remap` of the cutthroat aliases renames only records already coded `CT`” |  |
 | L526.5 | kept-at | RUNBOOK.md | “a DV record in a pooled upper-Skeena group counts as BT for every barrier and segment downstream of it, in the lower Skeena too” |  |
-| L526.6 | moved-to | research/observation_breaks.md | they share CT's top on a line and set its code 2 |  |
+| L526.6 | moved-to | research/observation_breaks.md | they share CT's top on a line, and so its cut |  |
 | L526.7 | log | data-raw/logs/record_rule_470/README.md | “LSKE 61 → 0, KLUM 123 → 4, SQAM 160 → 13, HOMA 57 → 5” |  |
 | L526.7 | story | NEWS.md | “"recorded upstream" km fall (LSKE 1,172 km across six species, KLUM 424, HOMA 366)” |  |
 | L526.8 | log | data-raw/logs/record_rule_470/README.md | “The change is parity with bcfishpass's SQL; it moves no lift there.” |  |
@@ -2123,7 +2123,7 @@ its file by script. 1098 facts, 1721 rows: 870 kept-at, 302 owed, 228 story, 113
 | L1692.4 | kept-at | research/study_area_scope_and_funders.md | “**Peace is FWCP. Fraser and Skeena are HCTF** (Habitat Conservation Trust” |  |
 | L1692.5 | kept-at | research/study_area_scope_and_funders.md | “**FIELD scope** — the WSGs a GIS/Mergin project's AOI covers, i.e. where crews collected data.” |  |
 | L1692.6 | stale | research/study_area_scope_and_funders.md | “which counted 217 on 2026-08-31; the difference from 241 is not traced here” | the 1.76 times ratio is kept there as read on 2026-08-31 |
-| L1692.7 | stale | research/recompute_cost.md | “A provincial recompute summed 839 minutes before them and has summed 128 to 220 since” | the estimates are replaced by measured provincial runs, and #250 made the recompute parallel in 0.48.0 |
+| L1692.7 | stale | research/recompute_cost.md | “summed 839 minutes before them. The six since summed 127 to 220” | the estimates are replaced by measured provincial runs, and #250 made the recompute parallel in 0.48.0 |
 | L1692.8 | owed | done | Finish #246 phases 3 to 5 and #247. | both closed; the vintage gate reads load stamps since #265 |
 
 ## L1737: Status (2026-08-06) — v0.45.1 shipped (WSG drainage closure rebuilt; #227 re-scoped)

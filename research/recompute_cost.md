@@ -23,8 +23,8 @@ walk timing per group predicts the minutes at 0.982, against 0.993 between two p
 Three changes in October 2026 cut the walks: fresh reads only the features a group can reach, a
 walk that is read as yes or no builds no arrays, and views holding the same rows are walked once.
 Together they made the access step 5.6× (SETN) to 57× (CHWK) faster. A provincial recompute
-summed 839 minutes before them and has summed 128 to 220 since, on builds that also hold about
-half the segments.
+summed 839 minutes before them. The six since summed 127 to 220, and the two of those whose
+segments were counted held about half as many.
 
 ## The mechanism
 
@@ -82,7 +82,8 @@ that `fwa_downstream()` could admit from the group, and tables with equal digest
 walks instead of 11 in those three groups. The digest query costs 0.7 to 9.2 s there and 0.16 s in
 SALR, where nothing repeats.
 
-The access step alone, seconds, mean of two runs per group in a balanced order (2026-10-29):
+The access step alone, seconds, mean of two runs per group in a balanced order, four for "yes or no"
+(2026-10-29):
 
 | group | fresh 0.44.0 | reachable features only | yes or no | one walk per set |
 |---|---|---|---|---|

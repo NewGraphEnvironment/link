@@ -126,7 +126,8 @@ tables, and link's `bcfishpass` bundle keeps every observation break. The file-b
 is `readers_code2.md`.
 
 Cutthroat aliases (`CCT`, `ACT`, `CT/RB`) count as CT under `default` since #470: they share CT's
-top on a line and set its code 2 (`RUNBOOK.md` §7, "The record rule"). The counts in this file
+top on a line, and so its cut (`RUNBOOK.md` §7, "The record rule"). `default` does not model CT, so
+no build writes a code 2 for it. The counts in this file
 were made before that, when each alias kept its own top and none set code 2. Under `bcfishpass`
 they cut nothing.
 

@@ -70,8 +70,8 @@ constraints and no `ON CONFLICT`, so every dedup is written into the SQL or done
 - **CABD branch:** reads `<schema>.dams`; `passability_status_code` maps to `BARRIER`, `POTENTIAL`,
   `PASSABLE` or `UNKNOWN`. The code read is the one after `cabd_passability_status_updates.csv`, where
   bcfishpass's `load_crossings.sql` reads the raw `cabd.dams` code and applies the updates to
-  `bcfishpass.dams` only (`smnorris/bcfishpass@620dbe4`). On 2026-10-23 both dams in that file already
-  carried the updated code in CABD, so nothing differed; a dam added to it later could.
+  `bcfishpass.dams` only (`smnorris/bcfishpass@620dbe4`). On 2026-10-23 the two rows of that file that
+  match a dam in CABD already carried its code there, so nothing differed; a matching row added later could.
 - **Modelled branch:** keeps a modelled crossing only if its `modelled_crossing_id` is absent from
   `<schema>.pscis` (the snap-derived and cross-reference matches together, as bcfishpass's step 1 claim
   is) and its fix `structure` is blank or `OBS`. `barrier_status` is `PASSABLE` for `OBS`, else

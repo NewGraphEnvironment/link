@@ -34,7 +34,7 @@ bcdata (PSCIS assessments)   ─┘                                             
           per-crossing and per-group rollups, access, mapping codes  ← link ─┘
 ```
 
-Interpretation belongs in link, the network engine in fresh. `lnk_pipeline_run()` runs one watershed group end to end (`RUNBOOK.md` §1), and a loop over groups runs the province (`data-raw/study_area_run.sh`, §8d). Methods are data: a config bundle in `inst/extdata/configs/<name>/` names its rules, thresholds and override files, `inst/extdata/configs/README.md` describes every column of link's own tables, and `research/bcfp_table_map.md` says what each file copied from bcfishpass is for. Break labels, `label_block`, `gate` and runs on any area of interest are fresh's: see the help of `fresh::frs_habitat_classify()` and `fresh::frs_habitat()`. The labels link gives its crossings (`barrier`, `potential`, `passable`, `unknown`) are never in `label_block`, so which crossings count as barriers never changes access; a user-definite barrier at a crossing's measure does.
+Interpretation belongs in link, the network engine in fresh. `lnk_pipeline_run()` runs one watershed group end to end (`RUNBOOK.md` §1), and a loop over groups runs the province (`data-raw/study_area_run.sh`, §8d). Methods are data: a config bundle in `inst/extdata/configs/<name>/` names its rules, thresholds and override files, `inst/extdata/configs/README.md` describes the columns of the tables that have a `dictionary_*.csv`, and `research/bcfp_table_map.md` what the main files copied from bcfishpass are for; the bundle's `config.yaml` declares every file. Break labels, `label_block`, `gate` and runs on any area of interest are fresh's: see the help of `fresh::frs_habitat_classify()` and `fresh::frs_habitat()`. The labels link gives its crossings (`barrier`, `potential`, `passable`, `unknown`) are never in `label_block`, so which crossings count as barriers never changes access; a user-definite barrier at a crossing's measure does.
 
 | Data | Source |
 |---|---|
@@ -47,7 +47,7 @@ Interpretation belongs in link, the network engine in fresh. `lnk_pipeline_run()
 
 `lnk_db_conn()` connects as `fresh::frs_db_conn()` does: explicit arguments, then the standard `PG*` variables, then `PG_*_SHARE` only when no `PG*` is set, never mixed.
 
-**With no arguments it reaches whatever the environment names**, which may be the bcfishpass reference database (it holds `bcfishpass.*` and no `fresh.*`). For work on the local fwapg pass all five fields, with the values its container was started with. The local database holds the persist schemas and `fresh.streams_vw_bcfp`; a `working_<wsg>` schema lasts only while its group is built, unless `LNK_KEEP_WORKING=1`.
+**With no arguments it reaches whatever the environment names**, which may be the bcfishpass reference database (it holds `bcfishpass.*` and no `fresh.*`). For work on the local fwapg pass all five fields, with the values its container was started with. The local database holds the persist schemas and `fresh.streams_vw_bcfp`; a `working_<wsg>` schema is dropped once its group is built, and stays when the group failed or `LNK_KEEP_WORKING=1` kept it (`lnk_working_schemas()` lists what is left).
 
 **Starting the local database:** `docker start fresh-db` for a container that exists and has stopped. `docker compose up -d db`, from fresh's `docker/` directory, is for the first start only: on an existing container it can recreate it on another image or with other settings.
 

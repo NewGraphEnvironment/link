@@ -3522,7 +3522,10 @@ one.
 every launch, so when a source is published again between two steps (two bundles to compare, a
 parent and its child) the later step is refused. Do not reload then, though the refusal suggests
 it: launch the remaining steps with `--preflight-note="<why>"`, and after the chain check that
-every run's `log_input` names one version of each input.
+every run's `log_input` names one version of each input. This holds for the dispatcher alone or with
+persistent workers. A run with cloud hosts loads the primitives at prep and is refused without
+`--refresh-primitives`, whatever the note, so it cannot be held to an earlier load: build a chain
+that must share inputs without cloud hosts, or build all of it again after the source moved.
 
 ### Three things that look like checks and are not
 
