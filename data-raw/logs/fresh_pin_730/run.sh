@@ -16,8 +16,8 @@
 # 3. One lane per group, LANES at a time (default 3), longest group first. In a
 #    lane each config's before and after builds run one after the other: a
 #    group's working schema is shared, so a group is never built twice at once.
-# 4. A failed build's working schema is dropped (this run made it), and the
-#    build runs once more, alone, after the lanes end.
+# 4. A failed build's working schema is dropped where its comment names that
+#    build, and the build runs once more, alone, after the lanes end.
 # Each build goes into a schema of its own, fresh_pin730_<step>_<config>_<wsg>,
 # logs to <step>_<config>_<WSG>.log and adds a row to status.tsv.
 set -uo pipefail
@@ -45,6 +45,8 @@ for s in before after; do
 done
 # yes only when the database says no such schema: a failed query is not a yes
 working_absent() { psqlq "SELECT CASE WHEN count(*) = 0 THEN 'yes' ELSE 'no' END FROM pg_namespace WHERE nspname = 'working_${1,,}'"; }
+# yes only when that schema's comment ends "; run <uid>"
+working_mine() { psqlq "SELECT CASE WHEN right(c, length('; run $2')) = '; run $2' THEN 'yes' END FROM (SELECT obj_description(oid, 'pg_namespace') AS c FROM pg_namespace WHERE nspname = 'working_${1,,}') s"; }
 for g in "${GROUPS_[@]}"; do
   [ "$(working_absent "${g%%:*}")" = yes ] || { echo "[run] working_${g%%:*} exists and this run did not make it, or could not be asked; build nothing" >&2; exit 2; }
 done
@@ -87,7 +89,12 @@ build() {  # build <step> <config> <WSG>
   if [ "$rc" -ne 0 ]; then
     # its stall samples are in it: no later attempt may write over them
     mv "$log" "${log%.log}_failed_$(date -u +%H%M%S).log"
-    psqlq "DROP SCHEMA IF EXISTS working_${wsg,,} CASCADE" > /dev/null 2>&1
+    # Drop its working schema only where the comment ends in this build's run
+    # uid, as lnk_pipeline_run() writes it. Any other is left, and the next
+    # build of the group is then not run.
+    if [ "$(working_mine "$wsg" "730_${step}_${config}_${wsg}")" = yes ]; then
+      psqlq "DROP SCHEMA working_${wsg,,} CASCADE" > /dev/null 2>&1
+    fi
     echo "$step $config $wsg" >> "$DIR/failed.txt"
   fi
 }

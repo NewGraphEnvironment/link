@@ -10,7 +10,7 @@ link pinned fresh v0.62.0, six minor releases behind. Every machine of a provinc
 
 **Nothing moves.** Seven builds on each fresh are identical: 172 table digests, 134 of them of tables that hold rows, columns' names, full types and order included (`compare.csv`), and 31 columns of each build's log row, the output tokens, `config_hash` and `streams_md5` among them (`log_compare.csv`). The log's other 14 columns name the run, the moment, the host and the code, and are not compared. Both builds of each pair read the same inputs (`inputs.csv`). Views and indexes are not compared.
 
-| group | config | what it holds of what changed |
+| group | config | what it was chosen for |
 |---|---|---|
 | ADMS | `default` | sockeye's connected spawning, known habitat, chinook's near-river pair by width |
 | ADMS | `default_minimal` | the same rules on the longest segments |
@@ -20,7 +20,7 @@ link pinned fresh v0.62.0, six minor releases behind. Every machine of a provinc
 | MORR | `default_tuned` | sized by flow, four near-river pairs |
 | MORR | `bcfishpass` | the order-1 rearing exception and the known-spawning trigger |
 
-**The comparison could have failed.** `exercised.csv` counts segments of the after builds under the rules these groups were chosen for (for filled discharge, it reads the log's flag). A count shows that a rule had ground to work on, not what it changed there. KOTL has no chinook, so its near-river pair is named in the log and never walked, and the `bcfishpass` build has no wetland rearing; both have ground in other builds. One rearing flag turned over in a transaction changes that table's digest and no other, and `default` and `default_minimal` give different digests in ADMS (`planted.csv`).
+**The comparison could have failed.** `exercised.csv` counts segments of the after builds under the rules these groups were chosen for, once for each species where it says "any species" (for filled discharge, it reads the log's flag). A count shows that a rule had ground to work on, not what it changed there. KOTL has no chinook, so its near-river pair is named in the log and never walked, and the `bcfishpass` build has no wetland rearing; both have ground in other builds. One rearing flag turned over in a transaction changes that table's digest and no other, and `default` and `default_minimal` give different digests in ADMS (`planted.csv`).
 
 **What the builds do not run:**
 
