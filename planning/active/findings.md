@@ -17,7 +17,7 @@
 
 - **Full suite at the change, eight files at once: 118 files, 0 errors, 6 skips.** Five tests in `test-recompute_parity.R` (4) and `test-study_area_legs.R` (1) failed at a 1-minute load near 20 and passed when run again at a load under 8; both order events by clock time (#707). Skips: three in `test-lnk_fwapg_gate.R` (this database's fwapg predates the change they test), one in `test-lnk_review_build.R` and two in `test-pretest.R` (each needs something this host's scratch library or schema lacks).
 - **The two checks fail at 0.1049:** in a copy of the tree with the old cell, "default_tuned differs from default only in ..." and "default's BT rearing gradient is the owner's 0.1349 ..." both fail (and the provenance check, on the checksum).
-- **Config:** 13 bundles, tokens equal, verify clean, `config_hash` moved in exactly the ten named; both fills byte-identical; three rules bodies identical.
+- **Config:** 13 bundles, tokens equal, verify clean, `config_hash` moved in exactly the ten named (twelve since round 2's fix, which corrects the description of `default_extrabreaks` and `default_rearbreaks`); both fills byte-identical; three rules bodies identical.
 
 ## Phases 2 to 5 (2026-12-31 UTC)
 

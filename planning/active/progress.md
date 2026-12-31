@@ -11,7 +11,7 @@
 - Decision 1 answered by the owner: 13.5 % (0.1349); plan re-based on it (`56eeb770`)
 - Phase 1: `973418cf`; inputs `d5ac3acd`; Phase 2 and the vignette, README figure; Phase 3 built from `d5ac3acd` (38.7 and 81.7 min); Phases 3 to 5 written up
 
-- `/code-check branch` round 1: 3 findings, all fixed, none inside a fix. Sentences reworded: the register's test (`habitat_baselines.md`, `CLAUDE.md`, `task_plan.md`, both issue bodies), "The literature agrees" (`habitat_thresholds.md`), a new departure 7 and one clause in `default_vs_bcfishpass.md`. Next: rounds 2 and 3, the verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`
+- `/code-check branch` round 1: 3 findings, all fixed, none inside a fix. Sentences reworded: the register's test (`habitat_baselines.md`, `CLAUDE.md`, `task_plan.md`, both issue bodies), "The literature agrees" (`habitat_thresholds.md`), a new departure 7 and one clause in `default_vs_bcfishpass.md`. Round 2: 3 findings, all fixed, none inside round 1's fixes. Reworded: the two frozen bundles' descriptions, the `config_hash` counts (`NEWS.md`, `CLAUDE.md`, evidence README, `findings.md`), one clause under "link's use rate" (`habitat_thresholds.md`), the re-run recipe for `pars_480/` (evidence README). Next: round 3, the verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`
 
 ### Resume
 

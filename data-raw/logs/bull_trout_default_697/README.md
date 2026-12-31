@@ -8,7 +8,7 @@ Read in `research/habitat_baselines.md`.
 ## The config change
 
 - `config_check.R` → `config_before.csv`, `config_after.csv`: all 13 shipped bundles verify clean,
-  output tokens equal, `config_hash` moved in the ten that hash `default`'s manifest, the value in
+  output tokens equal, `config_hash` moved in the ten that hash `default`'s manifest and in the two frozen bundles whose description changed, the value in
   the six that read its thresholds file.
 - `rules_check.R` → `rules_check.log`: `default`, `default_tuned` and the top-level sample rebuild
   to the committed rules bodies.
@@ -46,6 +46,12 @@ from one detached worktree; in each, `default` and `default_before` (this direct
   #480's PARS base at that commit under fresh 0.58.0, into `score480_default_bt1349`. The
   harness first re-classified `default` there and got #480's digest (`d598f10f`), which is what
   licenses comparing it with #480's `default_tuned`. `inst/vignette-data/pars_tuned.*` read it.
+- To run it again: a detached worktree at `3eda2d94`, with `pars_480/` copied in at this same path
+  (that commit predates it) and #480's `data-raw/logs/default_tuned_480/base_habitat_digest.csv`
+  copied into it, since the harness reads the digest from `--out`; then, with fresh 0.58.0 in the
+  library, `Rscript data-raw/habitat_variants_build.R --base=default --step=variants --wsgs=PARS
+  --only=default_bt1349 --variants=<pars_480>/variants.csv
+  --roles=data-raw/habitat_score/wsg_roles_480.csv --prefix=score480_ --out=<pars_480>`.
 - Against the later base: `lnk_rollup_wsg()` gives PARS BT 1,682.66 km of spawning and 2,778.29 of
   rearing on both.
 

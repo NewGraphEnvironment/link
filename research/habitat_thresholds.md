@@ -61,7 +61,7 @@ The switch to `mad` moves every species; the filled rows move only their own. Ev
 
 ## link's use rate beside the table's picks
 
-The check the owner kept: the size-matched use rate of the habitat `default_tuned` drops or adds against `default` (observations per km in the band against the core both keep, within stream-order classes; `model_verdict.csv`, the rule in [`habitat_discharge_models.md`](habitat_discharge_models.md), "`cw` against `mad`"). Only BT has held-out groups (#331's seven); CH and ST are read on BULK and MORR, CO on MORR and GR on PARS, in-sample, so they inform and decide nothing. The bands mix the switch to `mad` with the filled rows; `default_mad`'s own bands are beside them in the file.
+The check the owner kept: the size-matched use rate of the habitat `default_tuned` drops or adds against `default` (observations per km in the band against the core both keep, within stream-order classes; `model_verdict.csv`, the rule in [`habitat_discharge_models.md`](habitat_discharge_models.md), "`cw` against `mad`"). Only BT has held-out groups (#331's seven); CH and ST are read on BULK and MORR, CO on MORR and GR on PARS, in-sample, so they decide nothing. `default` is read before #697. The bands mix the switch to `mad` with the filled rows; `default_mad`'s own bands are beside them in the file.
 
 | Species, stage | Band | km | Found | Expected | Size-adjusted ratio | Reading |
 |---|---|---|---|---|---|---|

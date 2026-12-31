@@ -12,9 +12,10 @@ description: |
   a lower local gradient and may newly pass per-segment spawn / rear
   predicates. Use against `fresh_default` (today's default-bundle
   reference) to quantify the methodology delta.
-  Its thresholds CSV is `default`'s as of v0.58.0, before link#307 gave
-  `default` MAD ranges for BT, GR, KO and RB, so on a group put on `mad` it
-  also differs from `default` in those cells; compare on `cw` groups only.
+  Its thresholds CSV is `default`'s as of v0.58.0. `default`'s values have
+  moved since, on `cw` groups (GR in link#580, BT rearing gradient in
+  link#697) and on `mad` ones (link#307, link#588), so a comparison with a
+  later `default` mixes those changes with the breaks.
 
 # Non-tabular pipeline inputs (paths only)
 rules: rules.yaml
