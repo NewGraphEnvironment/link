@@ -66,7 +66,7 @@ Decided 2026-10-11 (operator, #324). bcfishpass spawns on width strictly greater
 
 ### 8. No upper flow limit on westslope cutthroat rearing
 
-`default` leaves WCT's `rear_mad_max` open (9999), bcfishpass stops at 40 m³/s (#717). No fish record set the limit, and young cutthroat were caught on the Elk River above it. It is read only in a group sized by discharge (`mad`), so it changes nothing `default` draws; the basis is in [`habitat_baselines.md`](habitat_baselines.md). The other threshold cells that differ are recorded where they were decided: grayling's rearing gradient and spawning width and chinook's rearing discharge minimum there too; the discharge ranges of BT, GR, KO and RB, which bcfishpass leaves blank, in [`habitat_discharge.md`](habitat_discharge.md); and chinook's near-river pair, on through-wetland lines, in [`habitat_rearing_rules.md`](habitat_rearing_rules.md).
+`default` leaves WCT's `rear_mad_max` open (9999), bcfishpass stops at 40 m³/s (#717). What the limit rests on is not known, and young cutthroat were caught on the Elk River above it. It is read only in a group sized by discharge (`mad`), so it changes nothing `default` draws; the basis is in [`habitat_baselines.md`](habitat_baselines.md). The other threshold cells that differ are recorded where they were decided: grayling's rearing gradient and spawning width and chinook's rearing discharge minimum there too; the discharge ranges of BT, GR, KO and RB, which bcfishpass leaves blank, in [`habitat_discharge.md`](habitat_discharge.md); and chinook's near-river pair, on through-wetland lines, in [`habitat_rearing_rules.md`](habitat_rearing_rules.md).
 
 ## Results
 

@@ -48,7 +48,7 @@ Of the 825.1 km, 640.4 km is between the two limits, 184.4 km is gentler stream 
 
 ## Westslope cutthroat's upper flow on rearing: open
 
-`default` sets no upper limit on the flow westslope cutthroat (WCT) rear in (`rear_mad_max` 9999, from 40 m³/s; the owner, 2026-12-31, #717). The ground is steelhead's in `default_tuned` (#690): no fish record set the limit. It came with bcfishpass's example parameter file. Every bundle that reads `default`'s file or fills from it takes the open value, `default_tuned` and those that extend it included; `bcfishpass`, `default_extrabreaks` and `default_rearbreaks` keep 40. WCT spawning's 59.15 m³/s stands: nothing here tested it.
+`default` sets no upper limit on the flow westslope cutthroat (WCT) rear in (`rear_mad_max` 9999, from 40 m³/s; the owner, 2026-12-31, #717). The ground is steelhead's in `default_tuned` (#690): no fish record is known to have set the limit. It came with bcfishpass's example parameter file, and what it rests on there is not known. Every bundle that reads `default`'s file or fills from it takes the open value, `default_tuned` and those that extend it included; `bcfishpass`, `default_extrabreaks` and `default_rearbreaks` keep 40. WCT spawning's 59.15 m³/s stands: nothing here tested it.
 
 **What the fish records say** (the knowledge repository's `research/large_rivers.md`; electrofishing visits to rivers it counts as unregulated, above 40 m³/s; the Elk is among them because the dam records behind that flag hold no reservoir at Elko Dam):
 
