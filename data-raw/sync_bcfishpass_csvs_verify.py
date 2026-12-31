@@ -39,7 +39,7 @@ import sys
 import time
 import urllib.request
 
-PREFIX = "https://fresh-bc.s3.us-west-2.amazonaws.com/bcfishpass"
+PREFIX = "https://fresh-bc.data.a11s.one/bcfishpass"
 SOURCE = "https://github.com/smnorris/bcfishpass"
 BUNDLES = ("inst/extdata/configs/bcfishpass", "inst/extdata/configs/default")
 LEDGER = "data-raw/logs/bcfp_baselines.csv"

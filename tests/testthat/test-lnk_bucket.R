@@ -131,3 +131,44 @@ test_that("lnk_bucket_log takes only a commit id as head_sha", {
     expect_error(log_with(bad[[k]]), "is not a commit id", info = k)
   }
 })
+
+# The published files' address stands in five places (link#720): the two bucket
+# defaults, the flow manifest a run logs, and the two scripts of the weekly sync.
+test_that("the bucket reads and the flow manifest default to the published address", {
+  payload <- '{"model_version": "vX.Y.Z", "date_completed": "2026-05-06", "head_sha": "6e9cf1c"}'
+  fake_resp <- structure(
+    list(status_code = 200L, content = charToRaw(payload),
+         url = "https://example.com/log.json",
+         headers = list(`content-type` = "application/json")),
+    class = "response"
+  )
+  m <- mockery::mock(fake_resp, cycle = TRUE)
+  with_mocked_bindings(GET = m, .package = "httr", {
+    lnk_bucket_get("csvs/example.csv")
+    lnk_bucket_log()
+  })
+  expect_identical(
+    c(mockery::mock_args(m)[[1]][[1]], mockery::mock_args(m)[[2]][[1]]),
+    c("https://fresh-bc.data.a11s.one/bcfishpass/csvs/example.csv",
+      "https://fresh-bc.data.a11s.one/bcfishpass/log.json"))
+  expect_identical(.lnk_discharge_wet_manifest(),
+                   "https://fresh-bc.data.a11s.one/discharge/fwa/v1/manifest.json")
+})
+
+test_that("the weekly sync's two scripts read the prefix the package reads", {
+  r_script <- testthat::test_path("..", "..", "data-raw", "sync_bcfishpass_csvs.R")
+  py_script <- testthat::test_path("..", "..", "data-raw", "sync_bcfishpass_csvs_verify.py")
+  testthat::skip_if_not(file.exists(r_script) && file.exists(py_script),
+                        "data-raw/sync_bcfishpass_csvs* absent")
+
+  assigned <- Filter(function(e) {
+    is.call(e) && identical(e[[1L]], as.name("<-")) && identical(e[[2L]], as.name("S3_PREFIX"))
+  }, as.list(parse(r_script, keep.source = FALSE)))
+  expect_length(assigned, 1L)
+  expect_identical(assigned[[1L]][[3L]], formals(lnk_bucket_get)$prefix)
+
+  line <- grep("^PREFIX\\s*=", readLines(py_script), value = TRUE)
+  expect_length(line, 1L)
+  expect_identical(sub('^PREFIX\\s*=\\s*"([^"]*)"\\s*$', "\\1", line),
+                   formals(lnk_bucket_get)$prefix)
+})

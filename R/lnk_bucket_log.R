@@ -33,7 +33,7 @@
 #' @family bucket
 #' @seealso [lnk_bucket_get()], [lnk_baseline_append()]
 #' @export
-lnk_bucket_log <- function(prefix = "https://fresh-bc.s3.us-west-2.amazonaws.com/bcfishpass") {
+lnk_bucket_log <- function(prefix = "https://fresh-bc.data.a11s.one/bcfishpass") {
   bytes <- lnk_bucket_get("log.json", prefix = prefix) # nolint: object_usage_linter
   parsed <- jsonlite::fromJSON(rawToChar(bytes), simplifyVector = TRUE)
 

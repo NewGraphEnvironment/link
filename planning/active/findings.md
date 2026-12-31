@@ -109,3 +109,12 @@ Members: #718, #719.
 **Batch 76, #715.** The local database still has the gap (`FWA_LocateAlong(360611439, 1153.64)` returns no row). The function is `whse_basemapping.fwa_locatealong(blue_line_key integer, downstream_route_measure double precision)`, returning `TABLE(geom geometry)`, and the search path is `public, whse_basemapping, usgs, hydrosheds`; the stand-in matches that signature and keeps the rest of the path.
 
 **Batch 77.** No accepted-skip reason in `data-raw/source_tests_run.R` names the gap, so removing that skip needs no change there.
+
+## Phase 1, as built (2026-12-30 Vancouver)
+
+- **Move 17 (#502), read before the `R/lnk_log.R` line:** claimed, its branch holds only the parked baseline, five decisions open and unanswered, no box ticked, no gate run since. Its plan expects #720's line to merge before its runs or be held to the end. The line is edited, not held.
+- **Members re-check, batch 75:** `FREE #720`.
+- **The verify script's `fetch()`** returns the same bytes as the S3 address for `log.json` and all 14 copies (15 keys, 0 differ).
+- **`data-raw/sync_bcfishpass_csvs.R --dry-run`:** every copy clean, no drift, tree unchanged.
+- **The sync-script test** fails when either script's prefix is put back to the S3 address, each on its own expectation.
+- **The only logged address that comes from a link default** is the manifest on wet's flow-table row (`.lnk_input_primitives_run()`), which the RUNBOOK sentence names.

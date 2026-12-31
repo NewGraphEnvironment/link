@@ -71,7 +71,7 @@ if (requireNamespace("pkgload", quietly = TRUE)) {
 args <- commandArgs(trailingOnly = TRUE)
 dry_run <- "--dry-run" %in% args
 
-S3_PREFIX <- "https://fresh-bc.s3.us-west-2.amazonaws.com/bcfishpass"
+S3_PREFIX <- "https://fresh-bc.data.a11s.one/bcfishpass"
 BUNDLES <- c("inst/extdata/configs/bcfishpass",
              "inst/extdata/configs/default")
 SUMMARY_PATH <- "/tmp/sync_summary.md"

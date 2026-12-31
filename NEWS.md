@@ -1,3 +1,7 @@
+# link (development version)
+
+- **The published files are read at `https://fresh-bc.data.a11s.one/`.** It is the default of `lnk_bucket_get()` and `lnk_bucket_log()`, the manifest address a run logs for wet's flow table, and where the weekly CSV sync reads bcfishpass's files. The old S3 address still works for anyone who passes it as `prefix`.
+
 # link 0.129.0
 
 - **`default` and `default_tuned` set no upper flow limit on westslope cutthroat rearing, from 40 m³/s.** What the limit rested on is not known, and young cutthroat were caught on the Elk River where it carries 45 to 55 m³/s; other rivers that size are hardly tested. Nothing `default` draws changes, because it sizes streams by width. The configs that size by flow (`default_tuned`, `default_tuned_parent`, `default_tuned_xing`, `default_mad` and `default_minimal_mad`) can draw cutthroat rearing on up to about 1,000 km more of large river once they are built again. `config_hash` moves for every config but `bcfishpass`, `default_extrabreaks` and `default_rearbreaks`, so builds held under the others count as out of date; no output token moves. What the records say: `research/habitat_baselines.md`.

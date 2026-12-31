@@ -893,7 +893,7 @@ lnk_log_read <- function(conn, cfg, aoi = NULL, latest = TRUE,
 #' The manifest wet's discharge is published under
 #' @noRd
 .lnk_discharge_wet_manifest <- function() {
-  "https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json"
+  "https://fresh-bc.data.a11s.one/discharge/fwa/v1/manifest.json"
 }
 
 #' Record fingerprints of the DB primitives this run read.
