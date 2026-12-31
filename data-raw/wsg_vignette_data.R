@@ -32,9 +32,9 @@
 #                      for the group and the sub-basin, with the build they
 #                      came from
 #
-# The `default` / `default_tuned` comparison reads one build that classified
-# both bundles on ONE segmentation (data-raw/habitat_variants_build.R, a
-# bundle variant: `tuned_schemas` below), so its segments match one to one.
+# The `default` / `default_tuned` comparison reads two passes over one base's
+# segments (data-raw/habitat_variants_build.R, bundle variants:
+# `tuned_schemas` below), so its segments match one to one.
 #
 # Each config keeps its own segments (link#390): the two schemas break streams
 # at different places once their configs differ, so nothing joins them on
