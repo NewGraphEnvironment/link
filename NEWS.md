@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.129.2
 
 - **The published files are read at `https://fresh-bc.data.a11s.one/`.** It is the default of `lnk_bucket_get()` and `lnk_bucket_log()`, the manifest address a run logs for wet's flow table, and where the weekly CSV sync reads bcfishpass's files. The old S3 address still works for anyone who passes it as `prefix`.
 
