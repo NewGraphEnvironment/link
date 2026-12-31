@@ -2398,10 +2398,13 @@ NATR,ko,t,"kept present in the #516 review (2026-12-12; the knowledge repository
 - **A copy that reads badly is fixed in the reader, not the file.** The local read
   muffles only R's "incomplete final line" warning, which a short copy with no
   final newline raises (`cabd_blkey_xref.csv`; #347 had added a newline to it).
-- **Never put an overlay on the thresholds or the method table.** Classify and connect hand
-  fresh those files by path, and an overlay changes only the table in memory, which is the one
-  the run log records. So the log would show a value the model never read, with no warning.
-  Edit the bundle's own file.
+- **Never put an overlay on the thresholds or the method table.** Classify reads both by path,
+  and connect the thresholds, while an overlay changes only the table in memory. For the
+  thresholds that is the table the run log records, so the log would show a value the model
+  never read; the method table is in no log table. Neither gives a warning. Where a bundle's
+  thresholds are changed, and which are frozen, is "Where habitat thresholds live" below.
+- **A table whose key column repeats takes no overlay:** the loader refuses one on
+  `user_barriers_definite.csv` and `user_barriers_definite_control.csv`, which have no unique column.
 - **A dam correction whose `cabd_id` is not in `cabd.dams` does nothing, and nothing says
   so.** On the load of 2026-12-29 only 2 of the 14 rows of
   `cabd_passability_status_updates.csv` match a dam. The Keogh River row (passable) is one

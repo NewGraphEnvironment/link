@@ -237,7 +237,7 @@ A bundle file copied from bcfishpass stays byte for byte as published, and the w
 
 **Why:** an edit inside a copy hides what link adds, and the sync then reports drift forever or overwrites it. As rows with reasons, link's departures can be read, offered upstream one by one, and retired when bcfishpass adopts them (operator, #429).
 
-**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell in a copy goes in the overlay, a presence cell included. A threshold is not a copy: edit the bundle's own parameters file, since an overlay on the thresholds or the method table is loaded and logged but never modelled. Mechanics: `RUNBOOK.md` §7, "Copies and overlays".
+**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell goes in the overlay, where the loader takes one on that file. An overlay on the thresholds or the method table is loaded and never modelled, so never write one. Which files take an overlay is in `RUNBOOK.md` §7, "Copies and overlays"; where a threshold is changed is in "Where habitat thresholds live".
 
 ### Groom inputs before the engine; never add a switch inside it
 
