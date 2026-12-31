@@ -2432,7 +2432,8 @@ there had pointed at the tracker, and each overlay row carries its own reason. A
 leaves a cell as the copy has it (74 `keep` rows, QUES ST's `add`) has no overlay row, so
 if upstream later flips such a cell the sync reports only the `acc` review: read the tracker
 for link's decision before taking it.
-The parameters files are frozen derived copies (`derived_from`), not synced.
+The parameters files are not synced; which thresholds are frozen and which are edited is in
+"Where habitat thresholds live".
 `default_extrabreaks` and `default_rearbreaks` hold older copies of their own and
 are not synced.
 
@@ -2495,8 +2496,19 @@ per-source-per-species column + `lnk_barriers_unify` change — not a tweak.
 
 ### Where habitat thresholds live (#282)
 
-Each bundle carries its own `parameters_habitat_thresholds.csv`, declared under
-`files:` with provenance. Before #282 every bundle ran fresh's installed copy,
+A bundle carries its own `parameters_habitat_thresholds.csv`, declared under `files:` with
+provenance, or inherits its parent's. An edit moves every bundle that reads the file; to change
+one inheriting bundle alone, give it a table of its own first.
+
+| The file in | is read by | how it changes |
+|---|---|---|
+| `bcfishpass` | `bcfishpass` | frozen |
+| `default` | `default`, `default_mad`, `default_minimal`, `default_minimal_mad`, `default_parent`, `default_xing` | edited in place |
+| `default_tuned` | `default_tuned`, `default_tuned_parent`, `default_tuned_xing` | written by `data-raw/thresholds_knowledge_fill.R` |
+| `default_tuned_review` | `default_tuned_review` | written by the same script |
+| `default_extrabreaks`, `default_rearbreaks` | each its own | older copies, left as they are |
+
+Before #282 every bundle ran fresh's installed copy,
 so a threshold change moved the parity reference too.
 
 - **bcfishpass's copy is frozen.** It is fresh's file byte-for-byte (bcfishpass

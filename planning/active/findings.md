@@ -215,4 +215,6 @@ because both files are on the pre-run gate's list and an edit there voids its re
   contract's fingerprint covers the comment. The limit is in `RUNBOOK.md`.
 - **`/code-check branch`:** round 1 found 7, round 2 found 3, one of them inside a round 1 fix, so round 3 gave a verdict to
   every sentence, table row and command the branch wrote or changed (632 items, two reviewers) and found 7. The worst was a rule in the new `CLAUDE.md`
-  that would have put a threshold change where the model does not read it. Round 4 does the same for the sentences round 3's fixes changed.
+  that would have put a threshold change where the model does not read it. Round 4 did the same for
+  the sentences round 3's fixes changed and found 4; round 5, for round 4's, found 1: a section now pointed to for where thresholds are
+  changed did not say it for most bundles. That is now a table of all 13 bundles, taken from what `lnk_config()` resolves.
