@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.128.0
 
 - **`default` draws bull trout rearing in streams up to 13.49 % steep,
   from 10.49 %.** The value is professional judgement from field
