@@ -1,18 +1,18 @@
 "bundle","verify_drift_rows","verify_rows","tokens","config_hash","wct_rear_mad_max"
 "bcfishpass",0,23,"cut-full-ssf-all-4 acc-bcfp-6 grad-seg q-fwapg","sha256:e2e308ec5e95e6854ceb5592f0382962cd1db95681abf432b7c17df0b098b5df",40
-"default",0,30,"cut-full-top-5 acc-v11 grad-seg q-fwapg","sha256:076a22ee0e754e9a1bea886ab98f4904e424f1155cc014c039a7f9d35be538ae",9999
+"default",0,30,"cut-full-top-5 acc-v11 grad-seg q-fwapg","sha256:f9b65de6535aec7f5ce170d08b1afee10e2d1c92d34e7ed2873b53021d4bb989",9999
 "default_extrabreaks",0,13,"refused: config 'default_extrabreaks': no cut token in inst/extdata/vocabulary.csv has the spec
   break_order=observations,gradient_minimal,falls,barriers_definite,habitat_endpoints,crossings;observation_breaks=all;observation_records=sha256:c34cff19ee302657b920f41d92e4d8c2e2fe1ed71666868393cf5332502a456e;gradient_classes=0249:0.0249,0349:0.0349,0449:0.0449,0549:0.0549,0649:0.0649,0849:0.0849,1049:0.1049,1500:0.15,2000:0.2,2500:0.25;barrier_inputs=user_barriers_definite,user_barriers_definite_control,user_habitat_classification
 Add a row naming this output before building it (RUNBOOK, ""Output vocabulary"")","sha256:91565f4c7a4ea497831daf8ee6b72876a3161c15dd6f6b046a0302a0b1c032db",40
-"default_mad",0,30,"cut-full-top-5 acc-v11 grad-seg q-wet-fill","sha256:8fa4c70736e2c0906976fee10241ca2b8fb7df85845d2ea17494af2f869d936c",9999
-"default_minimal",0,30,"cut-min-2 acc-v11 grad-seg q-fwapg","sha256:841675e67e8ccce6436f7e1769d91c0545b9c46863e600f6c3fcee2191ebae15",9999
-"default_minimal_mad",0,30,"cut-min-2 acc-v11 grad-seg q-wet-fill","sha256:6097c300bfae4d893d43a5e17d3e9bd24ea438f0a13a1e5bcb99e1494603c722",9999
-"default_parent",0,30,"cut-full-top-5 acc-v11 grad-parent-2 q-fwapg","sha256:fa5cf7669f40a1925bd1ffb4c693c698073796ee418ae83db7643ea09cb63486",9999
+"default_mad",0,30,"cut-full-top-5 acc-v11 grad-seg q-wet-fill","sha256:67dba089af3f1740d9e512ca6d17f035c9bf55ccbfcf1936c93cedb715c2d77d",9999
+"default_minimal",0,30,"cut-min-2 acc-v11 grad-seg q-fwapg","sha256:ed2104a4c42e087fa389d087e736f48059e9160551fbe0885a12726cc2b08e8c",9999
+"default_minimal_mad",0,30,"cut-min-2 acc-v11 grad-seg q-wet-fill","sha256:0252ea9ac8d8e9d55951d48a074943029a17ee5bbf121de50c5d1471d95a1834",9999
+"default_parent",0,30,"cut-full-top-5 acc-v11 grad-parent-2 q-fwapg","sha256:a47dbb34dec1175ddaf67cd61137b7f3e94068b541b6d8e68fb6edcf31cb31c9",9999
 "default_rearbreaks",0,13,"refused: config 'default_rearbreaks': no cut token in inst/extdata/vocabulary.csv has the spec
   break_order=observations,gradient_minimal,falls,barriers_definite,habitat_endpoints,crossings;observation_breaks=all;observation_records=sha256:c34cff19ee302657b920f41d92e4d8c2e2fe1ed71666868393cf5332502a456e;gradient_classes=0349:0.0349,0549:0.0549,0849:0.0849,1049:0.1049,1500:0.15,2000:0.2,2500:0.25;barrier_inputs=user_barriers_definite,user_barriers_definite_control,user_habitat_classification
 Add a row naming this output before building it (RUNBOOK, ""Output vocabulary"")","sha256:c83672238aed4d65282b4f7bb505f930871fc83f1ece3064cec593fdb52c2905",40
-"default_tuned",0,30,"cut-full-top-5 acc-v11 grad-seg q-wet-fill","sha256:aff27f97c864980fa4a21ca080fe06e873cffcf8bf2faf9e19ebcf6ded151c34",9999
-"default_tuned_parent",0,30,"cut-full-top-5 acc-v11 grad-parent-2 q-wet-fill","sha256:c96fbd4440a22c6e73edd5d6c5d7e8f5b805a8044c50d237155dfcc6be111aad",9999
-"default_tuned_review",0,30,"cut-full-top-5 acc-v11 grad-parent-2 q-wet-fill","sha256:01be49eefb182967ea5fc152b04d0f2f1df1042e73d107b1a09a5575faf9abc7",9999
-"default_tuned_xing",0,30,"cut-full-top-5 acc-v11 grad-seg q-wet-fill","sha256:c59c0509cd8b74c3dedbb8f125d878c410312b1b9530f43325891be8158f9ace",9999
-"default_xing",0,30,"cut-full-top-5 acc-v11 grad-seg q-fwapg","sha256:aa757dbc39f63660fb019836ce10b4838e7d9b614a3cd4566baafdb5e626e214",9999
+"default_tuned",0,30,"cut-full-top-5 acc-v11 grad-seg q-wet-fill","sha256:7ae57496de8bc06f34325bb5ceb83aceca9a86965c8309d5decf86a5f50b9895",9999
+"default_tuned_parent",0,30,"cut-full-top-5 acc-v11 grad-parent-2 q-wet-fill","sha256:a2c03182dc144797a1e7a042d0aa84657d51aa2d96b8ea3f5c7f1953998f382b",9999
+"default_tuned_review",0,30,"cut-full-top-5 acc-v11 grad-parent-2 q-wet-fill","sha256:cbf00f3cc07a7850fe5904a1e64b24b1bdeb9878a53aca5843dc2901bb06a80e",9999
+"default_tuned_xing",0,30,"cut-full-top-5 acc-v11 grad-seg q-wet-fill","sha256:b7923d381dd71d2444af4c99751a7e75f152676962c36581d223d45e860d6a19",9999
+"default_xing",0,30,"cut-full-top-5 acc-v11 grad-seg q-fwapg","sha256:c5c55dfdb5f0211a560205f97035211dbb62b92ad3ea97bd22db7a0fd608d029",9999

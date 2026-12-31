@@ -162,7 +162,8 @@ if (!is.null(under)) {
   under_col <- paste0(tbl$stage[key][1], "_mad_max")
   opened <- paste0(tbl$species_code[key][1], ":", under_col)
   # Open in the base already (WCT rearing's, link#717): nothing to open. A blank
-  # one is not open here: it still refuses below.
+  # one, which fresh also reads as open, still refuses below, so that an open
+  # limit is always written 9999.
   under_max <- base[[under_col]][base$species_code == tbl$species_code[key][1]]
   under_open <- length(under_max) == 1L && !is.na(under_max) && under_max >= open_value
   if (!under_open) {

@@ -250,8 +250,8 @@ test_that("--underpowered leaves a maximum default already has open, and refuses
   want <- plain$out
   want$rear_gradient_max[want$species_code == "WCT"] <- 0.25
   expect_equal(r$out, want)
-  # Blank is no limit but no range either: the filled minimum would stand
-  # beside no maximum, and fresh's BETWEEN would pass nothing.
+  # fresh reads a blank maximum as open; the script refuses it, so that an open
+  # limit is always written 9999.
   r2 <- run_fill(fill_table(), base = base_with_max("WCT", NA),
                  more = "--underpowered=WCT_rear")
   expect_false(identical(r2$status, 0L))
