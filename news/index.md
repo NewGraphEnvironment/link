@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.129.3
 
 - **link pins fresh v0.68.1, from v0.62.0, and crate v0.29.0, from
   v0.28.0**
