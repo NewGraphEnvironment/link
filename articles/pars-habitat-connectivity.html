@@ -406,15 +406,19 @@ thresholds tuned against fish observations (knowledge’s
 <code>data/thresholds.csv</code>, read at a pinned version), every
 watershed group sized on mean annual discharge, and wet’s discharge in
 place of fwapg’s. In the Parsnip it keeps 1,530 km of bull-trout rearing
-where <code>default</code> keeps 2,663 km, and 2,031 km of spawning
+where <code>default</code> keeps 2,818 km, and 2,031 km of spawning
 against 1,683 km. Both were classified on one segmentation, so every
 segment is the same reach in both.</p>
-<p>Four bull-trout cells differ between the two bundles’ thresholds.
-Rearing needs a mean annual discharge of at least 0.35 m³/s, where
+<p>Five bull-trout cells differ between the two bundles’ thresholds.
+<code>default</code> draws rearing in streams up to 13.49 % steep, a
+limit set by professional judgement from field work with bull trout in
+British Columbia and checked against fish records, where the published
+table’s fitted limit is 10.49 %. Under <code>default_tuned</code>,
+rearing also needs a mean annual discharge of at least 0.35 m³/s, where
 <code>default</code> (converted from its 1.5 m width minimum) asks 0.021
-m³/s, so small headwater streams drop out of rearing. Spawning gains a
-near-river exception: a stream within 500 m of a river carrying at least
-1 m³/s spawns whatever its own size.</p>
+m³/s, so small headwater streams drop out of rearing. Its spawning gains
+a near-river exception: a stream within 500 m of a river carrying at
+least 1 m³/s spawns whatever its own size.</p>
 <table class="table">
 <caption>The bull-trout cells of parameters_habitat_thresholds.csv that
 differ between default and default_tuned, read from the installed
@@ -426,21 +430,26 @@ bundles. NA means the rule has no near-river exception.</caption>
 </tr></thead>
 <tbody>
 <tr class="odd">
+<td align="left">rear_gradient_max</td>
+<td align="left">0.1349</td>
+<td align="left">0.1049</td>
+</tr>
+<tr class="even">
 <td align="left">rear_mad_min</td>
 <td align="left">0.021</td>
 <td align="left">0.35</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">spawn_river_measure</td>
 <td align="left">NA</td>
 <td align="left">discharge</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">spawn_river_discharge_min</td>
 <td align="left">NA</td>
 <td align="left">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">spawn_river_distance_max</td>
 <td align="left">NA</td>
 <td align="left">500</td>
@@ -469,14 +478,14 @@ Table River under the two bundles, on one segmentation.</caption>
 <td align="left">PARS</td>
 <td align="right">1682.7</td>
 <td align="right">2030.6</td>
-<td align="right">2663.2</td>
+<td align="right">2818.4</td>
 <td align="right">1529.7</td>
 </tr>
 <tr class="even">
 <td align="left">Table River</td>
 <td align="right">161.2</td>
 <td align="right">199.4</td>
-<td align="right">236.7</td>
+<td align="right">257.3</td>
 <td align="right">127.7</td>
 </tr>
 </tbody>

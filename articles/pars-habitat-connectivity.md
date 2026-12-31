@@ -276,19 +276,24 @@ near-river numbers taken from a published table of thresholds tuned
 against fish observations (knowledge’s `data/thresholds.csv`, read at a
 pinned version), every watershed group sized on mean annual discharge,
 and wet’s discharge in place of fwapg’s. In the Parsnip it keeps 1,530
-km of bull-trout rearing where `default` keeps 2,663 km, and 2,031 km of
+km of bull-trout rearing where `default` keeps 2,818 km, and 2,031 km of
 spawning against 1,683 km. Both were classified on one segmentation, so
 every segment is the same reach in both.
 
-Four bull-trout cells differ between the two bundles’ thresholds.
-Rearing needs a mean annual discharge of at least 0.35 m³/s, where
-`default` (converted from its 1.5 m width minimum) asks 0.021 m³/s, so
-small headwater streams drop out of rearing. Spawning gains a near-river
-exception: a stream within 500 m of a river carrying at least 1 m³/s
-spawns whatever its own size.
+Five bull-trout cells differ between the two bundles’ thresholds.
+`default` draws rearing in streams up to 13.49 % steep, a limit set by
+professional judgement from field work with bull trout in British
+Columbia and checked against fish records, where the published table’s
+fitted limit is 10.49 %. Under `default_tuned`, rearing also needs a
+mean annual discharge of at least 0.35 m³/s, where `default` (converted
+from its 1.5 m width minimum) asks 0.021 m³/s, so small headwater
+streams drop out of rearing. Its spawning gains a near-river exception:
+a stream within 500 m of a river carrying at least 1 m³/s spawns
+whatever its own size.
 
 | threshold                 | default | default_tuned |
 |:--------------------------|:--------|:--------------|
+| rear_gradient_max         | 0.1349  | 0.1049        |
 | rear_mad_min              | 0.021   | 0.35          |
 | spawn_river_measure       | NA      | discharge     |
 | spawn_river_discharge_min | NA      | 1             |
@@ -300,8 +305,8 @@ means the rule has no near-river exception. {.table}
 
 | area | spawning, default | spawning, default_tuned | rearing, default | rearing, default_tuned |
 |:---|---:|---:|---:|---:|
-| PARS | 1682.7 | 2030.6 | 2663.2 | 1529.7 |
-| Table River | 161.2 | 199.4 | 236.7 | 127.7 |
+| PARS | 1682.7 | 2030.6 | 2818.4 | 1529.7 |
+| Table River | 161.2 | 199.4 | 257.3 | 127.7 |
 
 Bull-trout spawning and rearing km in the Parsnip and in the Table River
 under the two bundles, on one segmentation. {.table}
