@@ -103,11 +103,13 @@ mandate; the merge stays with me.
   issue-headed sections folded; `RUNBOOK.md` §3 corrected. A scheduled `default` run at 0.127.0 had been published
   that day, so it is in the table too.
 - Phase 2, in progress. The new text above the marker is in place (about 24 KB); the pointers into it are corrected.
-  Five readers write the ledger in scratch, one file per part (parts 1 and 5 still running at this note); parts 2, 3
-  and 4 are complete and checked, and the facts they mark `move` are in `RUNBOOK.md`, `research/`, `data-raw/README.md`
+  Five readers write the ledger in scratch, one file per part (only part 1 still running at this note); parts 2 to 5
+  are complete and checked, and the facts they mark `move` are in `RUNBOOK.md`, `research/`, `data-raw/README.md`
   and one test's comment. No file under `R/` is edited, so no pre-run gate record is voided: the one fact meant
   for a function's help (build the rules under a UTF-8 locale) goes to `RUNBOOK.md` §7 instead.
 - Still to do: act on the readers' notes (living files they found wrong); part 1's and 5's moves; the ledger rendered
   into `planning/active/claude_md_ledger.md` with `move` rows turned to `moved-to`; owed steps added to #502, #510,
   #377, #418, #487, #490, #491 and #270; one new issue; drafts and notes to other repositories listed in
   `findings.md`; machine notes; then Phase 3.
+- Of part 5's four `move` rows, two are in `research/habitat_validation.md` and one in `RUNBOOK.md` §6; the last
+  (L1737.3) needs a database query first. The readers' notes on living files that are wrong are not acted on yet.
