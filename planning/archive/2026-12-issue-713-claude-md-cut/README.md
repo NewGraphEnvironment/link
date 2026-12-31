@@ -20,7 +20,7 @@ for them; and shortening a rule changes it more easily than it seems (six condit
   lines the branch wrote or changed. It ended by an enumeration (`review-verdict.md`).
   The merge of move 53, resolved by hand, was reviewed after that (`review-round7.md` on).
 - The four later provincial recomputes summed 128.5, 181.2, 166.0 and 219.7 minutes (`research/recompute_cost.md`). The rise is not explained.
-- The suite: 118 files, 2,005 tests, 0 failed.
+- The suite, run again after move 53 was merged in: 118 files, 2,006 tests, 0 failed.
 
 ## Evidence
 
