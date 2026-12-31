@@ -123,7 +123,7 @@ Members: #718, #719.
 
 - **Members re-check, batch 76:** `FREE #707`, `FREE #715`.
 - **Reproduced first** on the unchanged file with a 6 s delay in the stubbed consolidate: lines 147, 148, 243 and 292 failed (the issue's four).
-- **After:** 85 expectations pass in about 30 s; also with the same delay (about 3 min), and under 32 busy loops on 16 cores (1-minute load 38 to 61).
+- **After:** 85 expectations pass in about 30 s; also with the same delay (about 3 min), and with twice as many busy loops running as the machine has cores.
 - **Each broken copy of `study_area_legs.sh`, zero skips:**
 
   | broken copy | failed on |
