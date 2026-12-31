@@ -3,6 +3,10 @@
 - **link pins fresh v0.68.1, from v0.62.0, and crate v0.29.0, from v0.28.0** ([#730](https://github.com/NewGraphEnvironment/link/issues/730)), so the next province-wide builds run on the current releases. No output, output token or `config_hash` moves: seven builds on each fresh, in five watershed groups under five configs, are identical in every persisted table (`data-raw/logs/fresh_pin_730/`).
   - **Every host needs fresh 0.68.1** in its shared library: `load_all()` refuses anything below it. The pin voids the pre-run gate's record, so run the gate again before the next provincial run.
 
+# link 0.129.2
+
+- **The published files are read at `https://fresh-bc.data.a11s.one/`.** It is the default of `lnk_bucket_get()` and `lnk_bucket_log()`, the manifest address a run logs for wet's flow table, and where the weekly CSV sync reads bcfishpass's files. The old S3 address still works for anyone who passes it as `prefix`.
+
 # link 0.129.1
 
 - `RUNBOOK.md` says to start a stopped local database with `docker start fresh-db`, and keeps `docker compose up` for the first start, since it can recreate a container on another image or with other settings. It also says that the walk over fish records asks for each segment's distinct species, at model time only.

@@ -225,6 +225,7 @@ sn_verb <- paste0(
   "(?:LNK_SCHEMA=|--schema=|(?:(?:CREATE|DROP|ALTER) SCHEMA(?: IF (?:NOT )?EXISTS)?|",
   "CREATE (?:UNLOGGED )?TABLE(?: IF NOT EXISTS)?|",
   "CREATE (?:OR REPLACE )?(?:MATERIALIZED )?VIEW|CREATE SEQUENCE|",
+  "CREATE (?:OR REPLACE )?FUNCTION|",
   "(?:DROP|ALTER) (?:TABLE|VIEW|MATERIALIZED VIEW|SEQUENCE)(?: IF EXISTS)?|",
   "INSERT INTO|DELETE FROM|TRUNCATE(?: TABLE)?|UPDATE|",
   "COMMENT ON (?:SCHEMA|TABLE))\\s+\"?)")
@@ -500,6 +501,8 @@ test_that("the check refuses each way a fixed name reaches the database (#676)",
   refused(block("  DBI::dbExecute(conn, 'DROP SCHEMA probe CASCADE')"), "'probe'")
   refused(block("  DBI::dbExecute(conn, 'INSERT INTO", "    probe.t VALUES (1)')"), "'probe'")
   refused(block("  DBI::dbExecute(conn, 'CREATE TABLE fresh.t (x int)')"), "'fresh'")
+  refused(block("  DBI::dbExecute(conn, 'CREATE OR REPLACE FUNCTION probe.f() RETURNS int')"),
+          "'probe'")
   # through a variable, a vector and a loop, and a name built from constants
   refused(block("  s <- 'probe'", "  DBI::dbExecute(conn, sprintf('CREATE SCHEMA %s', s))"),
           "3: SQL writes to `s`")
