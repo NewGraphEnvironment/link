@@ -140,3 +140,10 @@ Members: #718, #719.
 - The gap test no longer skips; a second test puts a stand-in `fwa_locatealong()` first on the search path, in a transaction rolled back.
 - The stand-in test fails with the fallback arm removed (with the older test's gap expectations, since this database has the gap) and with the search path not set (the stand-in check). Both pass as written, and no schema is left.
 - `test-schema_names.R` rejected the new name until `CREATE FUNCTION` was a verb, as the plan review said it would.
+
+## Phase 3, as built
+
+- **Members re-check, batch 77:** `FREE #718`, `FREE #719`.
+- **The manifest at `habitat/fwa/v1/`** lists `default`, `default_tuned_parent` and `default_tuned_review`.
+- **Anonymous reads:** the new address and the S3 address both answer 403 for the export's manifest, the review set's receipt and the review tiles' `keys.json`, and 200 for `bcfishpass/log.json`. The new address serves nothing the old one refused, on these four keys.
+- **#719's claim** is what fresh's `link-tests.yaml` says of itself: pak takes one reference per `Remotes:` package.

@@ -2161,9 +2161,12 @@ grant on `habitat/` must leave them out.
 
 **Not yet:** public read (an infrastructure change after the account's
 budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
-`s3:GetObject` on `habitat/` only, so an anonymous reader can name the
-versions a manifest lists, owner 2026-11-29); discharge from wet's `discharge.fwa_v1_segment_monthly`
-(#331).
+`s3:GetObject`, so an anonymous reader can name the versions a manifest lists,
+owner 2026-11-29). The grant goes on `habitat/fwa/v1/`, not `habitat/`, which
+would take in the review sets above (link#718). That prefix also holds two
+tuned configs, `default_tuned_parent` and `default_tuned_review`, which need a
+decision before the grant. Nor yet: discharge from wet's
+`discharge.fwa_v1_segment_monthly` (#331).
 
 ## 7. Where every rule lives
 

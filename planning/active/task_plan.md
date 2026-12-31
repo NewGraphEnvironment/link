@@ -62,9 +62,9 @@ The Plan review changed: the schema-name check joins the #715 commit, the mid-ru
 
 ## Phase 3: Two lines of documentation (batch 77, #718 and #719)
 
-- [ ] Before building: the backlog's members re-check for batch 77, as /planning-init step 4 gives it
-- [ ] `RUNBOOK.md` §6d, "Not yet": the grant is on `habitat/fwa/v1/`, not `habitat/`, and the two tuned configs in that prefix (`config=default_tuned_parent`, `config=default_tuned_review`) need a decision before it (#718). Read the prefix or its manifest first to see both are still there
-- [ ] `CLAUDE.md`, "Working Conventions" (above the conventions marker): when the `gq` tag in `Remotes:` moves, open the matching change in fresh, whose test of link's suite installs both packages at once and takes one tag (#719)
+- [x] Before building: the backlog's members re-check for batch 77, as /planning-init step 4 gives it
+- [x] `RUNBOOK.md` §6d, "Not yet": the grant is on `habitat/fwa/v1/`, not `habitat/`, and the two tuned configs in that prefix (`config=default_tuned_parent`, `config=default_tuned_review`) need a decision before it (#718). Read the prefix or its manifest first to see both are still there
+- [x] `CLAUDE.md`, "Working Conventions" (above the conventions marker): when the `gq` tag in `Remotes:` moves, open the matching change in fresh, whose test of link's suite installs both packages at once and takes one tag (#719)
 
 ## Validation
 
