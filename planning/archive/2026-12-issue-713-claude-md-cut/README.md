@@ -18,9 +18,9 @@ for them; and shortening a rule changes it more easily than it seems (six condit
 - Fresh readers: 48 sections in two random samples (637 rows), then all 211 facts whose only record was an archive or a dated log.
 - `/code-check branch`: six rounds, 7, 3, 7, 4, 1 and 2 findings; round 3 gave a verdict on each of the 632 sentences, table rows and
   lines the branch wrote or changed. It ended by an enumeration (`review-verdict.md`).
-  The merge of move 53, resolved by hand, was reviewed after that (`review-round7.md` on).
+  Two merges of `main` resolved by hand were reviewed after that: move 53's (`review-round7.md` and `review-round8.md`) and #717's (`review-round9.md`, clean).
 - The four later provincial recomputes summed 128.5, 181.2, 166.0 and 219.7 minutes (`research/recompute_cost.md`). The rise is not explained.
-- The suite, run again after move 53 was merged in: 118 files, 2,006 tests, 0 failed.
+- The suite, run again after #717 was merged in: 118 files, 2,008 tests, 0 failed.
 
 ## Evidence
 
