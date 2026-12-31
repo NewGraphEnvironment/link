@@ -95,3 +95,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-31 (resumed)
+
+- Merged origin/main (`73f1bef4`); no plan edit spot had moved, and the issue held no plan-gate answers to record
+- Move 17 (#502) read at the start: parked, its gate not run, so the `R/lnk_log.R` line was edited; to be read again before the pull request
+- Phase 1, the published files' new address (`4c7760d4`); phase 2, the legs tests (`ecc7a41a`, #707) and the segment-gap tests (`cbc0e5f9`, #715); phase 3, the two documentation lines (`013e3a5d`)
+- Full suite at `013e3a5d`: 0 failed, 5 skipped (findings, "Validation"); no lint the base did not have
+- `/code-check branch`: round 1 one finding, fixed (`9bfd9ffb`); round 2 running
+- Next: finish the review and its verdict, tick Validation, read move 17 again, `/planning-archive`, `/gh-pr-push`
