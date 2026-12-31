@@ -25,7 +25,7 @@ From `default`. `default_tuned` has its own `dimensions.csv` since #480, `defaul
 
 **Reading.** Across the four groups the floor removed 198.8 km (2,078 segment-species) of rearing, and observations sit on 3 of those species-locations, so fish observations barely use the small-wetland rearing it removes. The floor's value (1 ha) was not calibrated; BT's notes cite beaver complexes, often small, which are exactly what it removes. Calibrating it on observations is open.
 
-**Caveats.** Province-wide, 40 edge-1050 lines (about 6.6 km, 2026-10-07) have no `waterbody_key`, which a W-typed rule drops. In `edge_types = "categories"` mode the wetland-flow rule matches no FWA line (no shipped bundle uses categories). Mainlines (1000 / 1100) in sub-floor wetlands still rear through the stream rule, which has no waterbody test (0–0.62 km per floored species).
+**Caveats.** Province-wide, 40 edge-1050 lines (about 6.6 km, 2026-10-07) have no `waterbody_key`, which a W-typed rule drops. The wetland-flow rule is written as edge codes in both `edge_types` modes since #364; before it, `"categories"` mode matched no FWA line. Mainlines (1000 / 1100) in sub-floor wetlands still rear through the stream rule, which has no waterbody test (0–0.62 km per floored species).
 
 ## Through-wetland lines and the near-river test
 
@@ -49,6 +49,8 @@ From `default`. `default_tuned` has its own `dimensions.csv` since #480, `defaul
 - **The ladders**, holding scope `both`, read the same way: each anchor (the pair at its tightest, 30 m or 250 m) admits 158 to 196 km with at most one location against 10 to 13 expected; every later step is underpowered.
 
 **Decision (operator, 2026-10-21):** `default` takes the stream door for BT, CH, CO, ST, WCT, CT, DV and RB; CH's pair applies to its 1050 / 1150 rule only (`rear_near_river = wetland_flow`), the rule the issue stated, and on these groups neutral.
+
+**Lines of edge type 1200 and 1400 inside a wetland reach no rear rule in `default`, by the owner's decision** (#316, 2026-11-23). Of the 15,484 km of them measured in October 2026, 97 % have no channel width: through the stream door at most 156 km would become BT rearing, and admitting them as lakes are admitted would rear about 15,000 km on no evidence of width or slope.
 
 **Open.** CO's door scores no bands here (CO's known rearing reaches sit in these groups); it costs 67.9 km (−1.7 %) and no capture. Whether a lake's flow line counts as "a river" under each measure is a fresh biology question (fresh#262). The W polygon rule still admits 1000 / 1100 mainlines in wetlands of at least 1 ha with no size test (CH 2.5 to 142.0 km per group; `rear_wetland_area_only`'s call). CH's 0.75 m³/s flow floor and CO's pair are #346's.
 

@@ -261,8 +261,8 @@ export SNAPSHOT_BCFP_CONN=caller   # load that one, whatever a settings file her
 # of being masked by `| tail -5` (set -e doesn't propagate exit codes
 # through pipelines). On success, tail-5 to stdout preserves the
 # umbrella's downstream `grep -q "snapshot_bcfp.sh: complete"` check
-# (study_area_run.sh's cypher prep). Bug class documented in CLAUDE.md
-# "Shell Scripts → pipefail with ssh+tee"; sibling fix in an internal issue.
+# (study_area_run.sh's cypher prep). The bug class: a pipeline's exit status is
+# its last command's, so `cmd | tail` hides a failure of `cmd`.
 TMP_SNAP_LOG=$(mktemp)
 SNAP_RC=0
 bash snapshot_bcfp.sh > "$TMP_SNAP_LOG" 2>&1 || SNAP_RC=$?

@@ -1,0 +1,5 @@
+run_uid,config,link,fresh,groups,minutes_summed,minutes_median,longest,minutes_longest,at_once,span_minutes
+20261114_171303-7d4d486c,default,0.82.0,0.52.0,241,128.5,0.45,SETN,5.1,8,195.4
+20261209_131519-291f2ca4,default,0.107.1,0.58.0,241,181.2,0.59,SETN,8.1,8,329.2
+20261225_090537-5117538f,default,0.115.3,0.62.0,241,166,0.56,SETN,9.4,8,324.3
+20261230_131328-1dc82bc1,default,0.127.0,0.62.0,241,219.7,0.74,SETN,7.3,8,328.4

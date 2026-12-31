@@ -4,7 +4,7 @@ Durable mental model of link's barrier → access → mapping_code machinery.
 Written because the data flow spans ~8 R files and gets re-derived from scratch
 every session (especially after context compaction). Read this first.
 
-For *what's shipped* and *conventions*, see `CLAUDE.md`. This doc is the
+For *what's shipped*, see `NEWS.md`; for *conventions*, `CLAUDE.md`. This doc is the
 *mechanics*: what feeds what, where each rule lives, and the gotchas that have
 bitten us. When the mechanics change, update this file in the same commit.
 
@@ -20,7 +20,10 @@ kdot `install_geo.sh`.
 ```bash
 # 1. Docker daemon + local fwapg
 open -a Docker                                    # if daemon down; wait ~30s
-cd ~/Projects/repo/fresh/docker && docker compose up -d db
+docker start fresh-db                             # the container exists and has stopped
+# First start only, from fresh's docker/ directory. On a container that exists, `up` can
+# recreate it on another image or with other settings:
+#   docker compose up -d db
 
 # 2. Install link
 cd ~/Projects/repo/link && Rscript -e 'pak::local_install(upgrade = FALSE, ask = FALSE)'
@@ -35,7 +38,7 @@ PGUSER=postgres PGPASSWORD=postgres PGHOST=localhost PGPORT=5432 PGDATABASE=fwap
 
 # 4. bcfp comparison tunnel (parity diffs ONLY — the build itself is tunnel-free)
 #    Forward the reference DB to :63333 however your environment reaches it.
-#    Host aliases and credentials are infrastructure — see rtj, not here.
+#    Host aliases and credentials are infrastructure, and are not kept here.
 psql "host=localhost port=63333 dbname=bcfishpass user=newgraph" \
   -c "SELECT model_run_id, model_version FROM bcfishpass.log ORDER BY 1 DESC LIMIT 1;"
 ```
@@ -96,6 +99,10 @@ fractional thresholds via `.lnk_classes_bcfp` (`lnk_pipeline_prepare.R`):
 `1500→0.15, 2000→0.20, 2500→0.25, 3000→0.30`. A class blocks species `s` when
 `class_value ≥ s$access_gradient_max`. BT's `access_gradient_max` is 0.25, so a
 2500-class gradient blocks BT; CH/CO/SK at 0.15 are blocked from 1500 up.
+
+**A PSCIS crossing on a side channel never becomes a barrier.** `lnk_barriers_unify()` takes
+only crossings with `blue_line_key = watershed_key`, so a count from a working schema's
+`crossings` can exceed the persisted one (BULK 1,053 against 1,051).
 
 **Key consequence: dams block *all* species in `blocks_species`.** There is no
 per-species dam rule in any config file. A dam (CABD, via the anthropogenic
@@ -478,13 +485,14 @@ for what the step reads (fresh ≥ 0.47.0):
 
 - **Arrays (`result = "ids"`)** for `anthropogenic` and `dams` when both are given
   (`dam_dnstr_ind` reads the first anthropogenic id and looks it up in the dams array),
-  for `remediations` when `crossings_table` is set (`remediated_dnstr_ind`), and for the
-  upstream observation walk (species codes). A table given in one of those roles is walked
+  and for `remediations` when `crossings_table` is set (`remediated_dnstr_ind`). A table given in one of those roles is walked
   as arrays even where it also serves as a species table.
 - **Existence (`result = "exists"`)** for everything else: the per-species views and
   `pscis`, which are read only as `id %in% result$id`. Same join and answer, reduced
   to distinct segments instead of arrays. The join still enumerates every pair, so an
   output-bound group gains little (SETN 1.2×).
+- **Distinct species (`result = "distinct"`)** for the upstream observation walk (§2c), at
+  model time only: a recompute passes no observations.
 - **One walk per distinct barrier set.** The species views over one barriers table often
   hold the same rows (CHWK's CH, CM, CO, PK and SK views). Before walking,
   `.lnk_walk_keys()` digests each existence table's rows that `fwa_downstream()` could
@@ -726,8 +734,8 @@ Two senses, keep them apart:
     the override. These match bcfp exactly: BT row = threshold 1, date 1900,
     species `BT;CH;CO;SK;PK;CM;ST` (bcfp: ≥1 obs, BT+salmon+steelhead, "passable
     by salmon ⟹ passable by BT"); CH row = threshold 5, records after 1990-01-01 (written 1990-01-02, #426), species
-    `CH;CM;CO;PK;SK` (bcfp: >5 obs since 1990). The rules exist and are
-    species-specific; they're just not wired into `lnk_pipeline_access` yet.
+    `CH;CM;CO;PK;SK` (bcfp: >5 obs since 1990). Both reach access
+    since #200: `barriers_<sp>_access` leaves out what `barrier_overrides` lifts (above).
 - **Descriptor (token2):** YES, species-class-specific and already in link —
   resident (`mcbi_r`: next-downstream-dam, sequence-aware via `dam_dnstr_ind`)
   vs anadromous (`mcbi_a`: any dam downstream via `barriers_dams_dnstr`).
@@ -845,7 +853,9 @@ where the owner would never hold it (no modelled species there, or it does not s
 in the lowest-coded modelled scanner (`.lnk_sql_gradient_held()`). `lnk_persist_write()`
 writes an override or evidence row only beside a natural barrier the group holds within 1 m
 (`.lnk_sql_override_held()`), never by the owner of the override's rounded position, which can
-fall on the neighbour's side of a boundary. Falls and user-definite rows were already filed by
+fall on the neighbour's side of a boundary. A reader does the same: join `barrier_overrides` to
+`barriers` by line and a 1 m window, since few overrides sit exactly on their barrier (1,681 of
+44,069 on 2026-11-12). Falls and user-definite rows were already filed by
 their files' groups, which own every one in `default`.
 
 The count is of distinct records (`count(DISTINCT o.observation_key)`, link#367):
@@ -974,6 +984,15 @@ of a: the record goes first. The rules that would fail a record are the operator
   calls per group (`data-raw/logs/prefilter_409/`; what costs it is not measured). Every
   downstream walk link makes passes `aoi` (`test-lnk_pipeline_access.R`); one
   without it gets the old province-wide walk with the same answers.
+- **A query that hangs on one group whose rows were just written is usually stale
+  planner statistics, not the SQL.** The planner expects one row for the group and
+  loops (#319, #328, #364). `ANALYZE` the schema's `streams`, `streams_access` and the
+  species' `streams_habitat_<sp>` by name, then run it again: counts that ran past 10
+  minutes took under a second.
+- **A scratch copy of `barriers` needs the persisted table's indexes** (GiST on
+  `wscode_ltree` and `localcode_ltree`, btree on line and measure) before
+  `lnk_access()` reads it. `CREATE TABLE AS` brings none, and the downstream walk then
+  scans the copy: one statement for BULK ran 16 minutes.
 - **`id_segment IN (…)` is cartesian against the persist schema** (link#203).
   `id_segment` is unique per WSG, not globally; a query like
   `SELECT * FROM <persist_access> WHERE id_segment IN (SELECT id_segment FROM
@@ -981,6 +1000,10 @@ of a: the record goes first. The rules that would fail a record are the operator
   happens to share those id_segment values → ~N(WSGs)× duplicates. Filter
   by `watershed_group_code` directly when the table has that column.
   `lnk_mapping_code` learned this the hard way.
+- **Compare two builds by `blue_line_key` and start measure**, never by `id_segment`
+  (one extra cut renumbers every later segment) and never by "overlaps at all":
+  neighbouring atlas segments overlap by about a millimetre, which pairs a segment with
+  its neighbour and reads as habitat that changed.
 
 ---
 
@@ -1117,6 +1140,9 @@ EXCEPT SELECT watershed_group_code FROM <persist>.log;
     persist schema). This table is what is loaded here, read by runs into
     every schema, and `state_clean.sh` drops `fresh` but not `provenance`, so
     loader rows that cannot be re-created (link#270's FWA rows) survive it.
+  - **Join it to `log_input`'s artifact columns on the table and the object's URL.**
+    `fwa_stream_networks_sp` is loaded from one object per group, so a join on the table
+    name alone reads every group's stream network as changed.
 - `log`, `log_input` and `log_recompute` carry `watershed_group_code` so
   `schema_consolidate.R` auto-discovers them. They are history, not per-group
   state: consolidate replaces their rows on the dispatcher by primary key (one
@@ -1175,8 +1201,8 @@ which kinds of break a network has, and each qualifier says how a source in it i
 
 | Source set | Cuts at | Status |
 |---|---|---|
-| `full` | observations, access-gradient positions, falls, user-definite barriers, habitat end points, crossings | `cut-full-top`, `cut-full-ssf-all` |
-| `min` | gradient barriers where a modelled species' access changes, falls, user-definite barriers | `cut-min` (`default_minimal`, #415; `default_minimal_mad`, #598) |
+| `full` | observations, access-gradient positions, falls, user-definite barriers, habitat end points, crossings | built: `cut-full-top-5`, `cut-full-ssf-all-4` |
+| `min` | gradient barriers where a modelled species' access changes, falls, user-definite barriers | built: `cut-min-2` (`default_minimal`, #415; `default_minimal_mad`, #598) |
 | a barriers-only set | falls and user-definite barriers, no access-gradient cuts | room in the pattern; named when built |
 | a no-cut set | FWA's own segments | room in the pattern; named when built |
 
@@ -1189,7 +1215,7 @@ which kinds of break a network has, and each qualifier says how a source in it i
 A set with no observation source takes no `top` or `all`, because the spec leaves
 `observation_breaks` out when `observations` is not in `break_order`. The same `cut` token
 under another `acc` token is another network (the next paragraph), so a second minimal
-network under other access classes is `cut-min` with a new `acc`.
+network under other access classes is `cut-min-2` with a new `acc`.
 
 **A network is `cut` and `acc` together.** Since #326, gradient positions cut a stream
 only where a modelled species' access changes, so the access rules move segments as
@@ -1229,7 +1255,7 @@ The rules:
   what changed from the last one. A transcription of bcfishpass's rules is `acc-bcfp`,
   then `acc-bcfp-2` (#399), `acc-bcfp-3` (#401) and so on.
 - `test-lnk_vocabulary.R` holds the rules against `origin/main`'s copy, in a checkout
-  only. CI's shallow clone and `R CMD check` skip that test, so run it locally before
+  only. `R CMD check` skips that test; the `source-tests` job runs it (#645), so read that job before
   merging an edit to the table.
 
 **Code changes can need a token too.** The specs see the bundle, not the code. A
@@ -1840,7 +1866,10 @@ and read the one you want with `get-object --version-id`.
 publish supersedes it, the manifest's own old versions included (read live on
 2026-11-29 UTC; the rule lives in the infrastructure repository). Expiry runs
 asynchronously, so a superseded version is readable for at least 30 days after
-the republish that replaced it, and not reliably after. Past that the
+the republish that replaced it, and not reliably after. Every PUBLISH puts every
+config's segment parts again, changed or not, so it supersedes the versions of
+configs it did not rebuild too. An export drops `version_id` from the entries it
+carries forward, so compare two manifests by `md5`. Past the 30 days the
 versioned read fails and the reader falls back to the current object: the md5
 check refuses it unless that part's content is unchanged, and a part deleted
 as stale at the republish fails outright. A consumer that pins a build for
@@ -1906,7 +1935,14 @@ the tiles test fails until an edit moves to a new version.
   forced 2D, one part (`.lnk_segment_lines_sql()`, shared with #332); never a
   join on measure equality. A segment whose feature this database lacks, a
   cut that is not one line, or segment columns that differ between species
-  refuse the build rather than leave segments out. Features go to tippecanoe
+  refuse the build rather than leave segments out. tippecanoe itself still drops
+  a line too short to draw, and nothing reads the file back: the first province
+  build lacked 957 of 5,457,601 segments at zoom 12 and 60 at zoom 14 (version 1
+  tiles; version 2 was not counted). So look a segment up in the parquet, not the
+  tiles. Both files are made in R's temporary folder first, about 8 GB together
+  for a province config on version 1 (6.6 and 1.5): point `TMPDIR` at a disk with
+  more than that. tippecanoe's own working files go to `/tmp` whatever `TMPDIR` says.
+  Features go to tippecanoe
   as newline-delimited GeoJSON built in SQL; tippecanoe (2.17 or later)
   must be on the PATH of the host that builds (owner, 2026-12-01: every
   building host, the cloud image included).
@@ -1958,7 +1994,10 @@ the tiles test fails until an edit moves to a new version.
   `s3://fresh-bc/habitat-trial/fwa/v1`: an empty target has no live manifest,
   so nothing is compared or replaced. A host whose builds are older than the
   published root's cannot BUILD `--tiles` into a copy of that root, because
-  the export would put its older builds in place of the newer ones. Such a
+  the export would put its older builds in place of the newer ones.
+  `lnk_tiles_build()` called directly can: it tiles whatever parts a catalog lists,
+  the published root's included, on any host with the atlas's stream network, and
+  the internal `.lnk_manifest_tiles_set()` then writes the entry. Such a
   prefix is outside the noncurrent-expiry rule for `habitat/`, so deleting it
   means deleting every object version. BULK and MORR: 2.8 min to build,
   20.1 MB, 0.2 min to publish (`data-raw/logs/tiles_trial_566/`).
@@ -2181,6 +2220,9 @@ versions a manifest lists, owner 2026-11-29); discharge from wet's `discharge.fw
 | What each config column means | `configs/dictionary_*.csv` (one per bundle file), rendered as `configs/README.md` by `data-raw/dictionary_readme_build.R` (#75; `test-dictionaries.R` fails on a stale README) | data dictionaries — per-column type, group, default, description, and (for most) `owner` + `consumed_by` file:line; `lnk_rules_build()` warns on a `dimensions.csv` column the dictionary does not list (`strict = TRUE` stops) |
 | The sample rules (`inst/extdata/parameters_habitat_rules.yaml`, fresh's fallback without a config) | `data-raw/build_rules.R`: `default`'s `dimensions.csv` (copied to `inst/extdata/parameters_habitat_dimensions.csv`) with `default`'s thresholds (#129) | nothing a run reads; fresh's weekly `sync-link-rules` workflow opens one `rules-sync` PR when link main's differs from fresh's copy |
 
+**Build the rules under a UTF-8 locale.** Under `LC_CTYPE=C`, `yaml::as.yaml()` writes a
+non-ASCII value as `<U+00E9>`, so the file and its checksum change with nothing refusing it.
+
 ### The record rule: which fish records count (link#470)
 
 One rule decides which bcfishobs records a build reads, as which species, wherever records
@@ -2203,7 +2245,8 @@ per group:
   counts as rainbow trout where RB is marked present; a rainbow trout record never counts as
   steelhead, so a resident rainbow above a falls cannot open steelhead access. The two are one
   species (*O. mykiss*) whose juveniles cannot be told apart in the field: 58 % of RB records sit
-  in water steelhead can reach, and 348 ST records sit above a barrier no steelhead lift opens
+  in water steelhead can reach (no unlifted natural barrier to steelhead below; dams,
+  and whether steelhead live there, are not counted), and 348 ST records sit above a barrier no steelhead lift opens
   (`data-raw/logs/rb_st_497/`). Counted as RB, a steelhead record takes RB's date floor (none),
   so undated and pre-1990 ones cut and set RB's code 2; a lift still needs a dated record (§5).
   RB's top record per line is then the higher of the RB and steelhead tops, which moved in 77
@@ -2231,6 +2274,8 @@ per group:
 - **Year limits.** A tracker row's `obs_year_max` holds that code to records dated in or before
   the year.
 
+- **Link's own records count in the presence check, with blank measures.** The 50k code, zone
+  and lake measures read the provincial table's waterbody columns, which are not filled for them.
 - **Link's own records (link#542).** A bundle's `overrides/observations_link.csv` (`default`
   declares it, holding one reviewed row since link#572: `lnk_000001`, the owner's night snorkel sighting of a westslope cutthroat in Little Glacier Creek, DUNC, February 2009 (an estimate, entered as 2009-02-01), at 780 m on `blue_line_key` 356561251, below the line's first gradient barrier, at 910 m in `fresh_default`'s persisted barriers, a 2026-11-03 build) adds records the provincial database
   does not hold: our surveys, colleagues' data, the literature, each with `source`
@@ -2354,6 +2399,18 @@ NATR,ko,t,"kept present in the #516 review (2026-12-12; the knowledge repository
 - **A copy that reads badly is fixed in the reader, not the file.** The local read
   muffles only R's "incomplete final line" warning, which a short copy with no
   final newline raises (`cabd_blkey_xref.csv`; #347 had added a newline to it).
+- **Never put an overlay on the thresholds or the method table.** Classify reads both by path,
+  and connect the thresholds, while an overlay changes only the table in memory. For the
+  thresholds that is the table the run log records, so the log would show a value the model
+  never read; the method table is in no log table. Neither gives a warning. Where a bundle's
+  thresholds are changed, and which are frozen, is "Where habitat thresholds live" below.
+- **A table whose key column repeats takes no overlay:** the loader refuses one on
+  `user_barriers_definite.csv` and `user_barriers_definite_control.csv`, which have no unique column.
+- **A dam correction whose `cabd_id` is not in `cabd.dams` does nothing, and nothing says
+  so.** On the load of 2026-12-29 only 2 of the 14 rows of
+  `cabd_passability_status_updates.csv` match a dam. The Keogh River row (passable) is one
+  that does not: CABD files Keogh Dam under another id, and it is still a barrier in NIMP.
+  Look the id up in `cabd.dams` before taking a row as applied.
 - **Inheritance:** an overlay path resolves against the bundle that declares it,
   like `path:`. A child that re-declares the `files:` entry replaces it whole, so it
   drops the parent's overlay unless it repeats it.
@@ -2376,7 +2433,8 @@ there had pointed at the tracker, and each overlay row carries its own reason. A
 leaves a cell as the copy has it (74 `keep` rows, QUES ST's `add`) has no overlay row, so
 if upstream later flips such a cell the sync reports only the `acc` review: read the tracker
 for link's decision before taking it.
-The parameters files are frozen derived copies (`derived_from`), not synced.
+The parameters files are not synced; which thresholds are frozen and which are edited is in
+"Where habitat thresholds live".
 `default_extrabreaks` and `default_rearbreaks` hold older copies of their own and
 are not synced.
 
@@ -2431,8 +2489,7 @@ Enforced in two places, both of which read `dictionary_parameters_fresh.csv`'s
 `rules.yaml` flows **link → fresh** (link owns the generator, `lnk_rules_build()`);
 the `parameters_fresh` column schema flows **fresh → link**.
 
-Three gaps worth knowing: **species residence** is hardcoded (data-drive is
-follow-up #189), **dam blocking is not rules-driven** at all (universal), and
+Two gaps worth knowing: **dam blocking is not rules-driven** at all (universal), and
 `rear_gradient_min` is carried in the schema but **read by no code in either
 package** — it is fresh-owned, so removing it is a fresh-side call.
 If dam blocking should ever become species-specific, it's a new
@@ -2440,8 +2497,20 @@ per-source-per-species column + `lnk_barriers_unify` change — not a tweak.
 
 ### Where habitat thresholds live (#282)
 
-Each bundle carries its own `parameters_habitat_thresholds.csv`, declared under
-`files:` with provenance. Before #282 every bundle ran fresh's installed copy,
+A bundle carries its own `parameters_habitat_thresholds.csv`, declared under `files:` with
+provenance, or inherits its parent's. An edit moves every bundle that reads the file; to change
+one inheriting bundle, give it a table of its own first, which any bundle that extends it then
+reads too (`default_minimal_mad` extends `default_minimal`).
+
+| The file in | is read by | how it changes |
+|---|---|---|
+| `bcfishpass` | `bcfishpass` | frozen |
+| `default` | `default`, `default_mad`, `default_minimal`, `default_minimal_mad`, `default_parent`, `default_xing` | edited in place |
+| `default_tuned` | `default_tuned`, `default_tuned_parent`, `default_tuned_xing` | written by `data-raw/thresholds_knowledge_fill.R` on top of `default`'s, so it is written again after an edit there |
+| `default_tuned_review` | `default_tuned_review` | written by the same script |
+| `default_extrabreaks`, `default_rearbreaks` | each its own | older copies, left as they are |
+
+Before #282 every bundle ran fresh's installed copy,
 so a threshold change moved the parity reference too.
 
 - **bcfishpass's copy is frozen.** It is fresh's file byte-for-byte (bcfishpass
@@ -2453,7 +2522,7 @@ so a threshold change moved the parity reference too.
   WCT's is open in `default`'s own file (#717), so the script takes it from there, and
   `--underpowered` leaves a maximum the base has open as it is.
   `default_tuned_review`'s copy is the script's `--underpowered=WCT_rear` output (#700).
-- **A bundle that declares none falls back to fresh's copy**, with a message, and
+- **A bundle that declares none, and whose parents declare none, falls back to fresh's copy**, with a message, and
   its `config_hash` then covers that file as `fresh:parameters_habitat_thresholds.csv`.
 - **Not every column is live on link's path.** Rules inherit gradient and channel
   width; `*_mad_*` replace channel width only for watershed groups the bundle's
@@ -2481,15 +2550,17 @@ so a threshold change moved the parity reference too.
 
 ### Channel width or discharge, per watershed group (#286)
 
-Each bundle also declares `parameters_habitat_method.csv` (`watershed_group_code`,
+Each bundle also declares, or inherits, `parameters_habitat_method.csv` (`watershed_group_code`,
 `model` = `cw` | `mad`), and `lnk_pipeline_classify()` passes it to
 `fresh::frs_habitat_classify(params_method =)`. That needs fresh >= 0.35.0; the
 preflight asserts the argument (`required_formals`), not the version, so **a cypher
 image still on an older fresh hard-fails at preflight — re-prep hosts before the
 next dispatch.**
 
-- **Every shipped bundle is all `cw`**: a frozen copy of bcfishpass
-  `parameters/example_newgraph` (188 groups). Outputs did not change (ADMS and BULK
+- **`default`, `bcfishpass` and the two `default_*breaks` bundles are all `cw`**: a frozen
+  copy of bcfishpass `parameters/example_newgraph` (188 groups). `default_mad`,
+  `default_minimal_mad` and `default_tuned` are `mad` in all 246 groups. Outputs did not
+  change when the table moved into the bundles (ADMS and BULK
   `streams_habitat` digests identical against main on fresh 0.33.0 and 0.36.2,
   `data-raw/logs/params_method_286/`).
 - **Frozen, not csv-synced.** Its provenance `source` is deliberately not the
@@ -2874,7 +2945,9 @@ That was the pre-#227 method and it silently over-includes, because **two waters
 groups on the same stream share an outlet code** — so `@>` is true in *both*
 directions and calls each one downstream of the other. Closure is measure-aware,
 not code-aware. This is why `c("PARS","BULK")` dropped from 15 WSGs to 9 when
-#238 adopted fresh 0.33.0.
+#238 adopted fresh 0.33.0. The codes cannot come from
+`whse_basemapping.fwa_watershed_groups_poly` either: its `wscode_ltree` and `localcode_ltree`
+are NULL for all 246 groups. Read `whse_basemapping.fwa_stream_networks_sp`.
 
 **Worked example — the Kootenay, where it bites hardest.** FWA carries the whole
 river under one continuous `wscode_ltree = 300.625474`, including the stretch that
@@ -2915,7 +2988,8 @@ them in `wsgs_unheld` (note tag `link#386`), with every modelled group the datab
 FWA streams for, whose lines the rule cannot read; under the driver it warns at model time and
 the recompute's post-condition refuses. A deliberate partial build (a scratch set of groups)
 passes the post-condition with a written reason, `LNK_GUARD_DOWNSTREAM_NOTE="..."`, recorded as
-at model time.
+at model time. The check returns `pass` before it reads that reason, so a run made under one
+still shows which groups pass without it (`downstream check pass` against `override`).
 
 **`study_area_run.sh` asks this of the whole run before any spend (link#531).** A run that
 leaves such a group out, into a schema that does not hold it, would fail every affected
@@ -3111,13 +3185,26 @@ the same position `lnk_wsg_downstream_check(override=)` takes. `--auto-install`
 is remediation, not a skip: it re-runs the cyphers' install stage (which re-runs
 the fresh assertion) and re-checks exactly once.
 
-**A fresh bump reaches every host only through that assertion.** Since link#394 the pin is
-fresh v0.47.0, and `lnk_preflight_fresh()` asserts `frs_network_features(result)`, the
+**A fresh bump reaches every host only through that assertion.** `lnk_preflight_fresh()` asserts `frs_network_features(result)`, the
 existence walk `lnk_pipeline_access()` calls. A worker or cloud host still on 0.44.0 fails
 preflight rather than reaching a walk with an argument it does not take. Nothing is done by
 hand: a cloud host installs fresh at prep from the `Remotes:` pin, and a persistent worker
 gets it when the run is launched with `--auto-install` (`worker_prep.sh`'s `install-fresh`
 stage), which re-checks its `RemoteSha` against the dispatcher's.
+
+**Compare two fresh versions from scratch libraries, never by reinstalling the shared one.**
+Install the other fresh alone (`R CMD INSTALL -l <library> <worktree of the tag>`; `pak` would
+put its dependencies there too, so the arms would differ in more than fresh) and run with
+`R_LIBS=<library>`, `FRESH_GIT_SHA=<sha>` and, from a clean worktree, `FRESH_GIT_DIRTY=false`:
+such an install records no commit, and a build stamped with an unknown one cannot be published. `load_all()` refuses a fresh below
+`DESCRIPTION`'s floor, so the older fresh runs under link's older code, from a worktree.
+
+**Write a run's own logs outside the checkout, or under `data-raw/logs/`.** Any other untracked
+or changed file stamps every row `link_dirty`, and PUBLISH then refuses the build.
+
+**Release fresh before the PR that pins it.** A PR whose `Remotes:` names a tag that does not
+exist yet fails its pkgdown check on the install, without naming the tag: re-run the check once
+the tag is there.
 
 **link calls fresh's exports alone (link#654).** fresh 0.62.0 exports the three functions
 link used to take with `getFromNamespace()`: `frs_habitat_models()` (the size model each
@@ -3161,7 +3248,7 @@ the pre-run gate owes a run on it once the dispatcher's shared library holds 0.5
 the tag. It was v0.57.0 from the release that closed #511 (`lake_rearing` gained
 reservoir lines and nothing else persisted moved, `data-raw/logs/fresh_pin_511/`), and
 v0.56.0 from link 0.90.0 (#507), when no persisted output moved
-(`data-raw/logs/fresh_pin_507/`).
+(`data-raw/logs/fresh_pin_507/`; expected from fresh's changes, its before-and-after build was never finished).
 
 ### The pre-run gate (link#372)
 
@@ -3206,7 +3293,10 @@ bash data-raw/pretest_run.sh --config=default --schema=fresh_default
   group is picked), `none` (off the modelling path), `unexercised` (on the
   run's path but not the gate's: the recompute, the consolidate, the habitat
   gate). **A changed file the map does not name refuses the gate (exit 2):**
-  add a row naming what drives its cost. `test-pretest.R` checks that every
+  add a row naming what drives its cost. A new `data-raw/` script a run executes also
+  goes into `PRETEST_LINK_PATHS` (`data-raw/pretest.R`): only those paths are compared, so
+  a map row alone is never read. A renamed file is listed under its new path alone, so
+  check by hand what the old name mapped to. `test-pretest.R` checks that every
   file in `R/`, `inst/extdata/` and the entry points has a row, and that no
   `none` row names a file the static call graph from `wsg_run_one.R` reaches
   (`pretest_reach()`, which also follows `getFromNamespace()` strings); the
@@ -3454,11 +3544,20 @@ they have them. An ETag is a byte identity, so a re-upload of identical content
 reads as changed: the gate fails toward an unneeded reload, never toward a stale
 one.
 
+**A chain of runs that must read the same inputs can be refused half way.** The check runs at
+every launch, so when a source is published again between two steps (two bundles to compare, a
+parent and its child) the later step is refused. Do not reload then, though the refusal suggests
+it: launch the remaining steps with `--preflight-note="<why>"`, and after the chain check that
+every run's `log_input` names one version of each input. This holds for the dispatcher alone or with
+persistent workers. A run with cloud hosts loads the primitives at prep and is refused without
+`--refresh-primitives`, whatever the note, so it cannot be held to an earlier load: build a chain
+that must share inputs without cloud hosts, or build all of it again after the source moved.
+
 ### Three things that look like checks and are not
 
 | looks like | actually |
 |---|---|
-| a provisioning tool's `plan` proves its credential | against a zero-resource workspace it plans without contacting the provider at all. The orchestrator and the provisioner also use *separate* credentials, which expire independently. Probe each against the provider's account endpoint. Details are infrastructure — see rtj |
+| a provisioning tool's `plan` proves its credential | against a zero-resource workspace it plans without contacting the provider at all. The orchestrator and the provisioner also use *separate* credentials, which expire independently. Probe each against the provider's account endpoint. Details are infrastructure, and are not kept here |
 | comparing `link_sha` across hosts | it is a real SHA on the `load_all` dispatcher and `NA` on every pak-installed cypher, so it can only ever fail. Key on **`repo_sha`**, read on each host from the checkout it installed from. `fresh_sha` was excluded alongside it on the grounds that it was `NA` everywhere and could only ever pass — that half was measured false on 2026-09-01 and the field is a real key since link#264 |
 | `max(last_analyze)` for vintage | NULL on all ten primitives, measured. Empty in bash reads as "nothing to see". Use `GREATEST(last_analyze, last_autoanalyze)`, and since link#265 only as context beside the load stamp |
 
@@ -3605,10 +3704,9 @@ consolidate, so consolidate wrote nothing to the dispatcher.
 Two things it does not do. It takes no lock, so do not run it while another
 driver on the same schema can resume: a driver paused with `kill -STOP`, as in
 #347's recovery, would run a second barrier-view build and pool on the schema.
-And `study_area_verify.sql` stays red for a group whose failed attempt left an
-open log row **on the dispatcher**. That row is never closed, so verify reports
-the group as started and never finished, even after the re-run succeeds. In
-#246 the open rows were on the cloud hosts, so it did not show.
+And it does not close the log row a failed attempt left open on the dispatcher.
+`study_area_verify.sql` prints a NOTE for one that a later finished row of the same
+group and `run_uid` supersedes, and fails only on one nothing supersedes (#361).
 Tests: `tests/testthat/test-study_area_finish.R`, on a scratch schema.
 
 ### A runaway statement fails its group (link#371)
@@ -3687,6 +3785,12 @@ model. `habitat_variants_build.R` keeps its focal schemas itself.
 `test<n>*`, `score<n>_*`, `fresh_<n>_*` by default; never a persist schema a shipped config
 names), largest first, with size and, from the stamp or a scratch persist schema's own `log`,
 the version, time and run that made it. It drops nothing: the operator reads it and decides.
+
+**Build one group once at a time on one database.** Two builds of a group share
+`working_<wsg>` whatever their configs or code, so the second drops the first's tables. Before
+reading or dropping a working schema, read whose it is from its comment. The same holds for a
+recompute: `lnk_access()` drops and rebuilds `zz_lnk_streams_<wsg>` in the persist schema, so a
+measurement that calls it beside a live recompute of that group drops the other's table.
 
 ### A stalled statement leaves samples (link#487)
 
@@ -4255,6 +4359,8 @@ one `--focal=` list per worker after the dispatcher's and before the cyphers'
   (`=== host` from prep, which its stamp row carries), including right after
   `<user>@` (ssh's failure line). A held worker's leg can write ssh's closing
   lines after the trap redacted its log: redact it again before committing.
+  Only the driver's own `<TS>_*` logs are covered: a launcher's saved stdout
+  (`run.log`) still holds addresses, so redact it by hand before committing it.
 - **Held, it is kept and reported** like a cypher, with no droplet, address or
   burn command, also on a run with no cyphers (`WORKERS_UP`). `--keep-cyphers`
   keeps cloud hosts only.
@@ -4464,6 +4570,19 @@ docker exec fresh-db psql -U postgres -d fwapg -c \
 LNK_SCHEMA=fresh_default LNK_RUN_LABEL=pars-check \
   Rscript data-raw/wsg_run_one.R PARS default
 ```
+
+**One group into a scratch schema**, to try a change to the code or a bundle. The recipe above
+writes `fresh_default`; this one leaves it alone, and models the checkout and not the installed
+link:
+
+```bash
+LNK_LOAD=loadall LNK_SCHEMA=<scratch> LNK_RUN_LABEL=<why> \
+  LNK_GUARD_DOWNSTREAM_NOTE="<why one group alone is enough>" \
+  Rscript data-raw/wsg_run_one.R ADMS default
+```
+
+The note is needed because an empty schema holds no barriers for the groups downstream (§8c, "What
+a one-group run needs").
 
 A standalone `wsg_run_one.R` / `wsg_recompute_one.R` (no `LNK_RUN_UID`) refuses an empty
 `LNK_RUN_LABEL` (`data-raw/run_label_check.R`; label characters `A-Z a-z 0-9 . _ -`). Its
