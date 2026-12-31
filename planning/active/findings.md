@@ -26,6 +26,14 @@
 - **Sweep for the old value:** what is left is `default_tuned`'s own, dated history, the vignette's `bcfishpass` table, #284's ladder, and unit tests that use 0.1049 as an arbitrary range.
 - **README example:** `lnk_load_overrides()` returns a tibble, which prints 0.1349 as 0.135, so the example converts to a data frame.
 
+## Kept from the build (2026-12-31 UTC)
+
+- **#284's own two steps, 10.49 to 13.49 %, on the five held-out Columbia groups:** 35 locations found against about 82 expected (0.43), from `data-raw/logs/habitat_score_284/bands.csv` (stage any). This move's 0.47 on the same groups is a new measurement, not a copy of that one.
+- **Without UARL the four other held-out groups hold 13 of about 70 expected (0.19), pooled.** ELKR alone holds 3 where about 53 would be expected at its own core rate (`columbia/model_bands.csv`).
+- **`tests/testthat/test-pretest.R:774` skips in a git worktree:** it asks `dir.exists(".git")`, and there `.git` is a file. The `source-tests` job runs from a checkout, so it runs there.
+- **Two test files fail under load** (`test-study_area_legs.R`, `test-recompute_parity.R`) and pass alone: #707.
+- **Dry-run a trace on an existing schema pair before the long build ends:** `trace.sql` named a loop variable like a column, found in under a second that way.
+
 ## Issue context
 
 **If we do it:** `default`'s bull trout rearing gradient rests on a number with a recorded source, and the province-wide builds of move 17 carry it. **If we never do:** those builds are made at 10.49 %, which has no recorded source, and are owed again if the value is adopted later.
