@@ -116,8 +116,8 @@ kept 15 % on 2026-12-28, before the Northwest Territories curve and link's own t
 - [x] Sweep: `git grep -nE '0\.1049|10\.49|10\.5 ?%'` outside `planning/archive`, `data-raw/logs`, NEWS history and the frozen `bcfishpass`, `default_extrabreaks` and `default_rearbreaks` copies; each hit left is `default_tuned`'s or dated history, listed in `findings.md`
 - [x] `NEWS.md` bullet under the development heading, no version change; PR body `Bump: minor`
 - [x] `CLAUDE.md` status block: what landed, what is owed, what is not worth re-deriving
-- [ ] #697's and #712's bodies say what was decided and built (0.1349), #697 retitled
-- [ ] `/code-check branch`, then `/planning-archive`, then `/gh-pr-push` closing #697 and #712
+- [x] #697's and #712's bodies say what was decided and built (0.1349), #697 retitled
+- [x] `/code-check branch`, then `/planning-archive`, then `/gh-pr-push` closing #697 and #712
 
 ## Owed at the end (reported, done after merge)
 
@@ -138,10 +138,10 @@ kept 15 % on 2026-12-28, before the Northwest Territories curve and link's own t
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: one cell in the thresholds diff; tokens equal and `config_hash` moved in
 exactly ten bundles; the fill's two outputs byte-identical; both tests seen to fail at the old value; the

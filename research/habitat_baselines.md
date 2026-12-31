@@ -4,7 +4,7 @@
 
 The knowledge repository keeps a baselines register: one row per species, stage and threshold, with the value it proposes, its source, its purpose (biological or screening) and its standing (grounded, a placeholder, or borrowed). `default` takes a row from it only on the owner's word; [`habitat_thresholds.md`](habitat_thresholds.md) holds what `default_tuned` reads from knowledge's separate tuned table.
 
-Since #583 (the owner's answers at its plan gate, 2026-12-06), three of `default`'s cells come from the knowledge repository's baselines register (`inst/method/baselines.csv` at `cd0208c48773e531941cf227bfc6959d1608a900`), which records each value's source, purpose and standing. They reach `default`, `default_minimal`, `default_parent` and `default_mad`, which read `default`'s file, and `default_tuned` where the fill takes `default`'s cell.
+Since #583 (the owner's answers at its plan gate, 2026-12-06), three of `default`'s cells come from the knowledge repository's baselines register (`inst/method/baselines.csv` at `cd0208c48773e531941cf227bfc6959d1608a900`), which records each value's source, purpose and standing. They reach `default`, `default_minimal`, `default_minimal_mad`, `default_parent`, `default_mad` and `default_xing`, which read `default`'s file, and `default_tuned` where the fill takes `default`'s cell.
 
 | Species | Cell | Was | Now | Standing in the register | What it rests on |
 |---|---|---|---|---|---|
