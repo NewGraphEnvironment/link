@@ -181,7 +181,7 @@ plan gate.
 - [x] Tests pass (118 files, 0 failed)
 - [x] `/code-check branch`: six rounds, ended by enumeration (`review-verdict.md`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Phase 1 is proved by the committed script and its CSV, whose sums equal the table's last three rows; Phase 2 by the
 ledger check, the fresh reader's sample and the sizes; the cut itself by the unchanged bytes below the
