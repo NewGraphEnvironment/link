@@ -2,17 +2,11 @@
 
 The review map's words on large rivers end "Westslope cutthroat on the Elk River was not checked." and say nothing of bull trout. The knowledge repository has since read the records for both (`research/large_rivers.md` there, merged 2026-12-30). `rear_mad_max` for WCT is 40 m³/s in `default` and `default_tuned` and open in `default_tuned_review`; the records contradict it on the Elk River and hardly test it elsewhere.
 
-## Open decisions
-
-1. **Should the tuned habitat go on leaving westslope cutthroat rearing out of rivers that carry more than 40 m³/s?** The review map does not change either way: it already draws those rivers. The `default` maps do not change either: `default` sizes streams by width, never reads the limit and already draws them. Only the builds that size streams by flow (`default_tuned`, and `default_tuned_parent` and `default_tuned_xing` made from it) leave them out: about 1,000 km in 16 watershed groups, about half of it on the Kootenay and Columbia, 74 km of it the Elk. Above the limit young cutthroat were caught on 9 of 28 visits to the Elk and on none of 71 visits to other undammed rivers, most of them in groups that could hardly have shown it. On dammed rivers that size, 693 visits caught none.
-   - (a) Recommended: keep the limit in both, and write down why: the records show young cutthroat on one large river and hardly test the rest. The tuned builds stay as they are and go on leaving out the Elk, where the records say young cutthroat are. This treats cutthroat differently from steelhead, whose limit you opened with no catch above it because no fish record had set it. Cutthroat's can be opened at any later time.
-   - (b) open it in the tuned builds only, on the same ground as steelhead: no fish record set it. The next tuned builds draw cutthroat rearing on up to about 1,000 km more of large river. Nothing already built or published changes until they are run and published, but the tuned builds we hold count as out of date, so a build that starts from one has to wait for it to be run again. It can be undone by putting the number back.
-   - (c) open it in the tuned builds and in `default` as well. Beyond (b), nothing `default` draws changes. The two comparison builds that run `default` on flow would draw those rivers too, and every build made from `default` counts as out of date and is owed again. It waits for the bull trout rearing gradient move (#712), which is changing the same file. It can be undone by putting the number back.
-   If not answered: the limit is kept in both and the reason written down, as (a).
-
 ## Decided at the gate
 
-No plan gate ran in this pane: parked for the coordinator's plan gate. Mechanism, decided in the plan (2026-12-30):
+1. **Westslope cutthroat's 40 m³/s rearing limit is opened in the tuned builds and in `default` as well: option (c)** (the owner, on the issue, 2026-12-31). The two comparison builds that run `default` on flow (`default_mad`, `default_minimal_mad`) take it too. Nothing `default` draws changes, since it sizes by width; every build made from `default` counts as out of date and is owed again. It waited for #712, merged as 0.128.0 before this resume. It can be undone by putting the number back.
+
+Mechanism, decided in the plan (2026-12-30):
 
 - **The issue's sentences are used as written.** They are true of the write-up's tables. The contract's comment (`review_segment_v1.yaml`) carries them in its own form, ASCII and wrapped, and keeps that the limit is open in the set's tuned side since #700.
 - **Both contracts stay at version 1.** Words change, no column, file, order or CRS does; #690 and #700 changed the same list at version 1.
@@ -23,15 +17,15 @@ No plan gate ran in this pane: parked for the coordinator's plan gate. Mechanism
 
 ## Phase 1: What the map says
 
-- [ ] `inst/extdata/review_tiles_v1.yaml`, fourth limit: replace "Westslope cutthroat on the Elk River was not checked." with the issue's two sentences, word for word
-- [ ] `inst/extdata/review_segment_v1.yaml`, the large-river comment: replace "was not part of that count" with the same finding
-- [ ] `tests/testthat/test-lnk_review_tiles.R`: hold the fourth limit in `keys.json` to both sentences whole (`fixed = TRUE`) and to no "not checked"; seen failing before the edit. (Review: a loose pattern would pass on other words)
-- [ ] A test that reads the segment contract's lines, joins the wrapped comment and finds the cutthroat and the bull trout finding in it, since parsing drops comments and nothing else holds it (`test-lnk_review_build.R`)
-- [ ] No other tracked file outside `planning/`, `data-raw/logs/` and `CLAUDE.md`'s history still says cutthroat was not checked (search, with a term that does match as the control)
+- [x] `inst/extdata/review_tiles_v1.yaml`, fourth limit: replace "Westslope cutthroat on the Elk River was not checked." with the issue's two sentences, word for word
+- [x] `inst/extdata/review_segment_v1.yaml`, the large-river comment: replace "was not part of that count" with the same finding
+- [x] `tests/testthat/test-lnk_review_tiles.R`: hold the fourth limit in `keys.json` to both sentences whole (`fixed = TRUE`) and to no "not checked"; seen failing before the edit. (Review: a loose pattern would pass on other words)
+- [x] A test that reads the segment contract's lines, joins the wrapped comment and finds the cutthroat and the bull trout finding in it, since parsing drops comments and nothing else holds it (`test-lnk_review_build.R`)
+- [x] No other tracked file outside `planning/`, `data-raw/logs/` and `CLAUDE.md`'s history still says cutthroat was not checked (search, with a term that does match as the control)
 
 ## Phase 2: Cutthroat's 40 m³/s, as decision 1 is answered
 
-- [ ] Record every bundle's `config_hash` before the first edit, at this branch's merge base: #712 moves ten of them when it merges, so `origin/main` is no reference
+- [x] Record every bundle's `config_hash` before the first edit (`config_before.csv`), with #712 merged in, so it is `origin/main`'s at 0.128.0
 - [ ] `data-raw/logs/cutthroat_limit_717/`: `above_limit.R` (read-only), `above_limit.csv` (by group and river, above 40 m³/s: accessible km, km `default_tuned` rears, km it does not) and a short `README.md` naming the builds and the flow load. It reads `fresh_default_tuned` for the 14 groups it holds, and `fresh_default`'s line outside lakes and reservoirs for SHUL and USHU, as an upper bound. Expected: 896.2 km not drawn over the 14, 74.3 of it on the Elk; about 145 at most in the other two
 - [ ] `research/habitat_discharge_models.md`, the fill's list of finite maxima in `default_tuned` ("CH 100, CO 40, ST 60, WCT 40"): the first three were opened by #690. Correct it under any option, WCT's too under (b) or (c)
 - [ ] Under (a), the reason in three places, each found by a search afterwards: `inst/extdata/configs/default_tuned/README.md` (where it says WCT keeps `default`'s maxima; the reason is for rearing's 40, not spawning's 59.15), `research/habitat_thresholds.md` (the open maxima paragraph), and a comment at `open_cells` in `data-raw/thresholds_knowledge_fill.R`. The comment says what would reopen it, and agrees with the last paragraph of `default_tuned_review/README.md`. No bundle's `config_hash` moves

@@ -98,3 +98,9 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-31 (UTC): resumed
+
+- Merged origin/main (0.128.0, #712 in). Moved since the park: `default`'s thresholds, manifest and README, `test-lnk_config.R`, `research/habitat_thresholds.md`, `RUNBOOK.md`, `NEWS.md`, all #712's; no phase changes. `habitat_thresholds.md` is now 1 word under its limit, not 13
+- Decision 1 answered (c) on the issue; recorded
+- Phase 1: both contracts say what the records show; the new assertions failed on the old words (3 in each file) and pass on the new. Every fact in the issue's sentences read against the merged write-up
