@@ -13,6 +13,8 @@
 - Phase 5 so far, on another machine, a detached worktree and a scratch library of its own: the export, downstream, scenario and load tests pass against a database (73 tests, 458 expectations, none skipped); the view proof is in `data-raw/logs/build_species_views_725/`; the load proof is running there. Not yet: the full suite at the final commit, then the pull request
 - Move 17's `default` run is using this machine's database, so nothing here may open it
 
+- Code review: round 1 (6 findings, fixed in `6df9e92e`); round 2 (4 findings, `review-round2.md`), some inside round 1's fixes, so the loop ends only by an enumeration. Next: fix round 2, round 3, then enumerate; then tick #725's boxes, the full suite elsewhere at the final commit, archive, pull request
+
 ### Resume
 
 ```
