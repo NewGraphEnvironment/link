@@ -20,7 +20,11 @@ Nobody was at a plan gate in this pane: these are the planning session's mechani
 - **The release hook file names this repository's own script and nothing else.** It is public.
 - **The two October research files keep their tables.** Nothing is built or measured again for them.
 - **An unanswered open decision is not an answer for #725's box.** With no answer the runbook sentence is written as (a), and the box stays open with the pull request saying so. The pull request then does not close #725.
-- **Version:** `Bump: patch`, or `minor` where the owner takes (b) below.
+- **Version:** `Bump: minor`, since the owner took (b) below.
+
+## Answered by the owner
+
+- **1. Should the published habitat export carry the fish records behind each lifted barrier? (b), yes** (#736, "Answered at the plan gate, 2027-01-01"): a third table for each group from the next export on. The records' keys and dates, our own sightings among them, become public with the rest when the export is opened. Every machine updates the package before its next one-group run against such an export. The reader takes both kinds of export and does not load this table.
 
 ## Where and when the heavy checks run
 
@@ -30,21 +34,14 @@ Move 17's province-wide runs hold the local database of the machine this branch 
 - The load proof, the full test suite and the scratch-schema proof (all Phase 5) run on another machine; the last two need a local database there, the load proof needs none. Or they run here in a gap between move 17's runs, after a comment on #502 says the database is free and no later run has been launched.
 - Before each of them, read #502's newest comments again. An answer from earlier in the session is not a current one.
 
-## Open decisions
-
-1. **Should the published habitat export carry the fish records behind each lifted barrier?** Today it carries the barriers and the lifts, not the records. This is the gate #736 names and the first box of #725.
-   - (a) Recommended: no. The records stay in the database of the machine that built them, where the one reader found takes them, and the runbook gains a sentence that they are left out on purpose. Nothing published changes.
-   - (b) yes, as a third table for each group from the next export on. Someone reading the published barriers can see which fish records lifted one. The records' keys and dates, our own sightings among them, become public with the rest when the export is opened, and a copy someone has downloaded by then cannot be taken back. Every machine must update the package before its next one-group run against such an export.
-   If not answered: nothing is added to the export, as (a), and the runbook says so.
-
 ## Phase 1: Batch 78, the token check (#731)
 
-- [ ] Before building: the backlog's members re-check for batch 78, as /planning-init step 4 gives it
-- [ ] Write the failing tests in `tests/testthat/test-study_area_hosts.R`: the three rows of #731's table; two `*.auto.tfvars` where the later name wins, with names that a locale sort would order the other way; a name beginning with a dot; a commented-out line; an `*.auto.tfvars` symlink with no target; `terraform.tfvars` absent, and a link with no target; a JSON variable file beside them (`terraform.tfvars.json` and `*.auto.tfvars.json`), named and refused; no token anywhere, with `TF_VAR_do_token` set and not set. In the row where only an `*.auto.tfvars` has the token, `terraform.tfvars` is there without one. Every case asserts that no output holds the made-up token
-- [ ] A test row for each form refused by file name: an empty string, `null`, a heredoc, a value holding a backslash, `${` or `%{`, two assignments in one file, a file with a `/*` comment, and a matching name that is unreadable or a directory
-- [ ] `hosts_tofu_token()` in `data-raw/study_area_hosts.sh`, and its line in that file's header of globals
-- [ ] The driver's check in `data-raw/study_area_run.sh` calls it. The "not found" and the HTTP 401 messages name the file it read. The token still reaches `curl` on standard input, never on a command line. Both variables are unset afterwards
-- [ ] A source test that the driver's check calls the function and names no fixed `terraform.tfvars`
+- [x] Before building: the backlog's members re-check for batch 78, as /planning-init step 4 gives it
+- [x] Write the failing tests in `tests/testthat/test-study_area_hosts.R`: the three rows of #731's table; two `*.auto.tfvars` where the later name wins, with names that a locale sort would order the other way; a name beginning with a dot; a commented-out line; an `*.auto.tfvars` symlink with no target; `terraform.tfvars` absent, and a link with no target; a JSON variable file beside them (`terraform.tfvars.json` and `*.auto.tfvars.json`), named and refused; no token anywhere, with `TF_VAR_do_token` set and not set. In the row where only an `*.auto.tfvars` has the token, `terraform.tfvars` is there without one. Every case asserts that no output holds the made-up token
+- [x] A test row for each form refused by file name: an empty string, `null`, a heredoc, a value holding a backslash, `${` or `%{`, two assignments in one file, a file with a `/*` comment, and a matching name that is unreadable or a directory
+- [x] `hosts_tofu_token()` in `data-raw/study_area_hosts.sh`, and its line in that file's header of globals
+- [x] The driver's check in `data-raw/study_area_run.sh` calls it. The "not found" and the HTTP 401 messages name the file it read. The token still reaches `curl` on standard input, never on a command line. Both variables are unset afterwards
+- [x] A source test that the driver's check calls the function and names no fixed `terraform.tfvars`
 - [ ] `csv_lines()`, `recompute_one()` and `run_recompute_pool()` keep their first lines: `tests/testthat/test-recompute_parity.R` still finds them
 
 ## Phase 2: Batch 78, the parity test on a busy machine (#732)
@@ -83,7 +80,7 @@ Move 17's province-wide runs hold the local database of the machine this branch 
 - [ ] **Scoring floor.** `data-raw/habitat_variants_score.R` defaults to `--floor=expected`: the option, its comment and the usage line. `research/habitat_scoring.md` changes in both places, the default and what the flag does: it sets the label "floor of record", and a model or bundle variant is decided on the expected count whatever it says. The table's record of step 5 (`found`) stays
 - [ ] `RUNBOOK.md` §8d: `--minutes-exclude=KTSU,OKAN` is said to be an example from 2026-10-23, since both groups have been measured again
 - [ ] `RUNBOOK.md` §6d: the last sentence of "Not yet" (flow from wet, #331) goes
-- [ ] **The export and the lift records,** by the owner's answer. (a): a sentence in `RUNBOOK.md` §6d that `barrier_override_evidence` stays in the building machine's database on purpose. (b): the third table, over the last ten files of the batch's Touches line; where that proves more than a small change, it is filed as an issue of its own naming move 56, and #725's box names it
+- [ ] **The export and the lift records,** by the owner's answer, (b): the third table, over the last ten files of the batch's Touches line; where that proves more than a small change, it is filed as an issue of its own naming move 56, and #725's box names it
 - [ ] **The join.** The `--bcfp` views of `data-raw/build_species_views.R` join the mapping codes on `id_segment` and `watershed_group_code`. `data-raw/maps/_lnk_map_compare.R` is left
 - [ ] #725's boxes ticked in its body, each with what was done
 

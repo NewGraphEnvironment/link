@@ -1447,27 +1447,23 @@ q(status = if (res$ok) 0L else 1L)' "$CONFIG" 2>&1 | sed 's/^/    /'; exit "${PI
     #
     # `tofu plan` is NOT a valid probe: against a workspace with no
     # resources it returns "Plan: N to add" without ever contacting DO.
-    # BSD sed on this PATH, so POSIX classes only — no \s, no \+.
-    local tok code
-    tok=$(sed -nE \
-      's/^[[:space:]]*do_token[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' \
-      "$CYPHER_TF/terraform.tfvars" 2>/dev/null | head -1) || tok=""
-    if [ -z "$tok" ]; then
-      echo "  ✗ could not read do_token from $CYPHER_TF/terraform.tfvars"
+    # hosts_tofu_token finds the file tofu takes it from, or says why it cannot.
+    local code
+    if ! hosts_tofu_token "$CYPHER_TF"; then
       fail=1
     else
       # --config - keeps the token out of argv, which `ps` exposes.
-      code=$(printf 'header = "Authorization: Bearer %s"\n' "$tok" \
+      code=$(printf 'header = "Authorization: Bearer %s"\n' "$HOSTS_TOKEN" \
         | curl -sS --config - --max-time 20 -o /dev/null -w '%{http_code}' \
                https://api.digitalocean.com/v2/account 2>/dev/null) || code="000"
       case "$code" in
         200) echo "  ✓ tofu do_token valid (HTTP 200 /v2/account)" ;;
-        401) echo "  ✗ tofu do_token expired/revoked (HTTP 401) — mint a new PAT and update $CYPHER_TF/terraform.tfvars"; fail=1 ;;
+        401) echo "  ✗ tofu do_token expired/revoked (HTTP 401) — mint a new PAT and update $HOSTS_TOKEN_FILE"; fail=1 ;;
         000) echo "  ✗ could not reach the DO API (network/DNS)"; fail=1 ;;
         *)   echo "  ✗ tofu do_token probe returned HTTP $code"; fail=1 ;;
       esac
     fi
-    unset tok
+    unset HOSTS_TOKEN HOSTS_TOKEN_FILE
 
     # Leg 3 — the s3 state backend. This exercises the AWS credentials, NOT
     # DigitalOcean. Labelling it a DO check is what kept the old pre-flight

@@ -1033,3 +1033,145 @@ test_that("a failed spin stops the run only where it made no machine", {
   expect_lt(up, grep("tofu output -raw droplet_ip", drv))
   expect_length(grep("cypher_up.sh --workspace", drv), 0L)
 })
+
+# -- The token the pre-run check probes (link#731) -------------------------
+
+# Each token here is made up, and written to a temporary directory only.
+# `files`: name -> lines. `links`: names that point at nothing. `dirs`: directories.
+# `var`: TF_VAR_do_token, NA for not set.
+tofu_token <- function(files = list(), links = character(), dirs = character(),
+                       var = NA, unreadable = character()) {
+  w <- hosts_world()
+  tf <- file.path(w, "tf")
+  for (n in names(files)) writeLines(files[[n]], file.path(tf, n))
+  for (n in links) file.symlink(file.path(w, "nowhere"), file.path(tf, n))
+  for (n in dirs) dir.create(file.path(tf, n))
+  for (n in unreadable) Sys.chmod(file.path(tf, n), "000")
+  r <- withr::with_envvar(c(TF_VAR_do_token = var), run_hosts(w, c(
+    'hosts_tofu_token "$CYPHER_TF" && rc=0 || rc=$?',
+    # what was read goes to files, so that `out` is what an operator would see
+    sprintf('printf %%s "$HOSTS_TOKEN" > %s', shQuote(file.path(w, "token"))),
+    sprintf('printf %%s "${HOSTS_TOKEN_FILE##*/}" > %s', shQuote(file.path(w, "from"))),
+    'echo "RC=$rc"'
+  )))
+  one <- function(f) paste(readLines(file.path(w, f), warn = FALSE), collapse = "\n")
+  list(out = r$out, token = one("token"), from = one("from"))
+}
+tok <- function(x) sprintf('do_token = "%s"', x)
+
+# The made-up tokens all begin with made_, so no message may hold that.
+expect_token <- function(r, token, from) {
+  expect_identical(r$out, "RC=0")
+  expect_identical(c(r$token, r$from), c(token, from))
+}
+expect_no_token <- function(r, says, info = NULL) {
+  expect_match(r$out, "RC=1", fixed = TRUE, info = info)
+  for (s in says) expect_match(r$out, s, fixed = TRUE, info = info)
+  expect_no_match(r$out, "made_", info = info)
+  expect_identical(c(r$token, r$from), c("", ""), info = info)
+}
+
+test_that("the token is read from the file tofu takes it from", {
+  skip_if_no_hosts_lib()
+  # the three rows of #731's table
+  expect_token(tofu_token(list(terraform.tfvars = tok("made_base"), x.auto.tfvars = 'region = "tor1"')),
+               "made_base", "terraform.tfvars")
+  expect_token(tofu_token(list(terraform.tfvars = 'region = "tor1"', x.auto.tfvars = tok("made_auto"))),
+               "made_auto", "x.auto.tfvars")
+  both <- list(terraform.tfvars = tok("made_base"), x.auto.tfvars = tok("made_auto"))
+  expect_token(tofu_token(both), "made_auto", "x.auto.tfvars")
+  # the last name in byte order wins, where a locale would sort b before C
+  expect_token(tofu_token(c(both, list(C.auto.tfvars = tok("made_C"), b.auto.tfvars = tok("made_b")))),
+               "made_auto", "x.auto.tfvars")
+  expect_token(tofu_token(list(terraform.tfvars = "", C.auto.tfvars = tok("made_C"), b.auto.tfvars = tok("made_b"))),
+               "made_b", "b.auto.tfvars")
+  # a name that begins with a dot is read too, and sorts first
+  expect_token(tofu_token(list(terraform.tfvars = tok("made_base"), .z.auto.tfvars = tok("made_dot"))),
+               "made_dot", ".z.auto.tfvars")
+  # not variable files
+  expect_token(tofu_token(list(terraform.tfvars = tok("made_base"), x.tfvars = tok("made_no"),
+                               x.auto.tfvars.bak = tok("made_no"))), "made_base", "terraform.tfvars")
+})
+
+test_that("a token is found beside what is not one", {
+  skip_if_no_hosts_lib()
+  lines <- list(
+    comment_above = c('# do_token = "made_old"', '// do_token = "made_old"', tok("made_new")),
+    comment_after = '\tdo_token="made_new" # was "made_old" /* then',
+    marks_in_strings = c('url = "https://x/*"', 'say = "a \\" do_token = # <<"', tok("made_new")),
+    other_names = c('old_do_token = "made_old"', 'do_token_2 = "made_old"', tok("made_new")),
+    in_a_map = c("x = {", '  do_token = "made_old"', "}", "y = [", '  "{",', "]", tok("made_new")),
+    windows = paste0(tok("made_new"), "\r")
+  )
+  for (n in names(lines)) {
+    r <- tofu_token(list(terraform.tfvars = tok("made_base"), x.auto.tfvars = lines[[n]]))
+    expect_identical(c(r$token, r$from), c("made_new", "x.auto.tfvars"), info = n)
+  }
+  # commented out in the later file: the earlier one's is used
+  expect_token(tofu_token(list(terraform.tfvars = tok("made_base"), x.auto.tfvars = paste("#", tok("made_old")))),
+               "made_base", "terraform.tfvars")
+  # an earlier file's empty value does not matter where a later one has the token
+  expect_token(tofu_token(list(terraform.tfvars = tok(""), x.auto.tfvars = tok("made_auto"))),
+               "made_auto", "x.auto.tfvars")
+})
+
+test_that("a value the check cannot be sure of is refused by file, never passed over", {
+  skip_if_no_hosts_lib()
+  bad <- list(
+    empty = tok(""), null = "do_token = null", escape = tok("made_\\u0041"),
+    template = tok("made_${x}"), directive = tok("made_%{x}"), space = tok("made_ x"),
+    heredoc = c("do_token = <<EOT", "made_x", "EOT"), twice = c(tok("made_1"), tok("made_2")),
+    block_comment = c("/*", tok("made_old"), "*/"), one_line_map = 'x = { do_token = "made_x" }',
+    quoted_name = '"do_token" = "made_x"', open_quote = 'do_token = "made_x',
+    byte_order_mark = paste0("\ufeff", tok("made_x")), bare = "do_token = made_x"
+  )
+  for (n in names(bad)) {
+    r <- tofu_token(list(terraform.tfvars = tok("made_base"), x.auto.tfvars = bad[[n]]))
+    expect_no_token(r, "/tf/x.auto.tfvars", info = n)
+  }
+  # two in an earlier file stop tofu whatever a later one says
+  expect_no_token(tofu_token(list(terraform.tfvars = bad$twice, x.auto.tfvars = tok("made_auto"))),
+                  c("/tf/terraform.tfvars", "more than once"))
+})
+
+test_that("a variable file tofu stops on, or this check does not read, is named", {
+  skip_if_no_hosts_lib()
+  base <- list(terraform.tfvars = tok("made_base"))
+  expect_no_token(tofu_token(base, links = "x.auto.tfvars"), c("/tf/x.auto.tfvars", "no target"))
+  expect_no_token(tofu_token(base, dirs = "x.auto.tfvars"), "/tf/x.auto.tfvars")
+  for (j in c("terraform.tfvars.json", "x.auto.tfvars.json", ".x.auto.tfvars.json")) {
+    r <- tofu_token(c(base, stats::setNames(list('{"do_token": "made_json"}'), j)))
+    expect_no_token(r, c(paste0("/tf/", j), "JSON"), info = j)
+  }
+  # tofu passes over these two in silence, and cypher_up.sh then does not start
+  auto <- list(x.auto.tfvars = tok("made_auto"))
+  expect_no_token(tofu_token(auto), c("/tf/terraform.tfvars", "absent"))
+  expect_no_token(tofu_token(auto, links = "terraform.tfvars"), c("/tf/terraform.tfvars", "no target"))
+  skip_if(Sys.info()[["effective_user"]] == "root", "root reads any file")
+  expect_no_token(tofu_token(c(base, auto), unreadable = "x.auto.tfvars"), "/tf/x.auto.tfvars")
+})
+
+test_that("with no token in a file, the check says whether the variable is set", {
+  skip_if_no_hosts_lib()
+  none <- list(terraform.tfvars = 'region = "tor1"')
+  expect_no_token(tofu_token(none), c("/tf/terraform.tfvars", "TF_VAR_do_token is not set"))
+  expect_no_token(tofu_token(none, var = "made_env"), "TF_VAR_do_token is set")
+  # a file's token is used over the variable's, as tofu does
+  expect_token(tofu_token(list(terraform.tfvars = tok("made_base")), var = "made_env"),
+               "made_base", "terraform.tfvars")
+})
+
+test_that("the driver's check takes its token from the library, and keeps it off a command line", {
+  p <- testthat::test_path("..", "..", "data-raw", "study_area_run.sh")
+  skip_if_not(file.exists(p), "data-raw/study_area_run.sh absent")
+  src <- readLines(p)
+  body <- src[seq(grep("^preflight_local\\(\\) \\{", src), grep("^preflight_workers\\(\\) \\{", src))]
+  expect_length(grep('if ! hosts_tofu_token "$CYPHER_TF"; then', body, fixed = TRUE), 1L)
+  expect_length(grep("do_token.*HTTP 401.*\\$HOSTS_TOKEN_FILE", body), 1L)
+  expect_length(grep("unset HOSTS_TOKEN HOSTS_TOKEN_FILE", body, fixed = TRUE), 1L)
+  # the value is named once in the whole driver: printf, a builtin, hands it to curl
+  used <- grep("HOSTS_TOKEN([^_A-Z]|$)", grep("^ *unset ", src, value = TRUE, invert = TRUE), value = TRUE)
+  expect_length(used, 1L)
+  expect_match(used, "$(printf 'header = ", fixed = TRUE)
+  expect_length(grep("terraform\\.tfvars", src), 0L)
+})

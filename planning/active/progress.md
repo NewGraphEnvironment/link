@@ -7,6 +7,8 @@
 - Scaffolded PWF baseline from issue #736 with the drafted phases
 - Next: parked 2027-01-01; paste the block under ### Resume into a fresh session
 
+- 2027-01-01 18:45 UTC, resumed on the same machine. `main` moved by two description pull requests (#738, #739): in the plan's files only words changed (`RUNBOOK.md`, one comment in `data-raw/study_area_hosts.sh`, `CLAUDE.md`'s synced part), so the plan stands. Owner's answer to the one open decision recorded: (b)
+
 ### Resume
 
 ```

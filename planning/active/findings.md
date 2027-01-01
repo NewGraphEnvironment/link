@@ -128,3 +128,10 @@ Members: #725.
 - **OpenTofu 1.11.7, measured offline with made-up values in an empty directory:** `a.auto.tfvars` beats `B.auto.tfvars`, and `_x` beats `B` (byte order); `.z.auto.tfvars` is read; a later `n.auto.tfvars` beats `m.auto.tfvars.json`, which beats `terraform.tfvars`; an `*.auto.tfvars` that is a link with no target, or a directory, stops it ("Failed to read variables file"); a `terraform.tfvars` that is a link with no target is passed over in silence, and `TF_VAR_do_token` is then used; two assignments in one file stop it ("Attribute redefined"); an assignment inside `/* */` is not one.
 - **`system2(timeout = 2)` over a job in its own process group** returned 124 after 7 s, when the 7 s job ended. It does not bound the parity test's runs.
 - **Both of #396's builds are link 0.69.1** (`43e34096` before, `71ccc2ce` after). #399's before-build is 0.71.1 (`804276e6`), #401's 0.72.0 (`47bb3dfa`).
+
+## Phase 1, the token read (2027-01-01)
+
+- **Every form the check refuses or reads was put to OpenTofu 1.11.7, offline, with made-up values.** It reads a file that starts with a byte order mark and a value in parentheses (both refused here, since the reader cannot parse them for certain), reads CRLF line ends and a `//` comment after the value (both read here), and stops on a quoted name and on a value on the next line (both refused here). A `do_token` inside a map is not the variable.
+- **A slip the tests caught:** a refusal after `terraform.tfvars` had been read left its token in the caller's variable. The function now sets both variables only on success.
+- **With the old read in the function's place** five of the six new tests fail; the sixth reads the driver's source.
+- Test files are run here with every Postgres connection refused, in shards, so nothing reaches the database move 17's runs use.

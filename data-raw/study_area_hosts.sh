@@ -42,6 +42,7 @@
 # otherwise; one host at a time since link#369), HOST_LEG_DONE (assoc: 1 once a
 # host's leg has ended, read by `burn_cyphers ended`).
 #   CYPHERS_UP KEPT_N KEPT_CAUSE_N
+#   HOSTS_TOKEN HOSTS_TOKEN_FILE (by hosts_tofu_token alone; its caller unsets both)
 # Every map is declared below, ONCE, so a caller cannot forget one: under
 # `set -u` an undeclared map kills the EXIT trap and leaks the droplets. Source
 # this file at the TOP LEVEL, before installing the trap; sourced from inside
@@ -454,6 +455,98 @@ host_drop_partials() {
   fi
   echo "  WARN: $(.hosts_label "$ws"): the drop of partial groups ${HOST_PARTIAL[$ws]} did not finish; the next run refuses this worker until they are gone"
   return 1
+}
+
+# .hosts_token_scan <file>: what one variable file says of do_token, on one line:
+# NONE, OK <value>, DUP, or DOUBT <why>. Only a plain quoted string on one line is
+# a value here. Anything else that may assign it is a doubt, never "not there":
+# that would send the caller on to a token tofu does not use.
+.hosts_token_scan() {
+  LC_ALL=C awk '
+    { sub(/\r$/, "")
+      raw = $0; t = raw
+      if (raw ~ /do_token/) seen = 1
+      # strings first, so that a # or // in one is not taken for a comment
+      gsub(/"([^"\\]|\\.)*"/, "\"\"", t); sub(/(#|\/\/).*/, "", t)
+      u = t; gsub(/""/, "", u)
+      if (t ~ /\/\*/) why = "holds a /* comment"
+      if (t ~ /<</) why = "holds a heredoc"
+      if (u ~ /"/) why = "holds a quote that is not closed on its line"
+      if (depth == 0) {
+        if (t ~ /^[ \t]*do_token[ \t]*=/) {
+          n++; v = ""
+          if (t !~ /^[ \t]*do_token[ \t]*=[ \t]*""[ \t]*$/) bad = "is not one quoted string"
+          else {
+            match(raw, /"[^"]*"/); v = substr(raw, RSTART + 1, RLENGTH - 2)
+            if (v == "") bad = "is empty"
+            else if (v ~ /\\/ || v ~ /[$%]\{/) bad = "holds an escape or a template"
+            else if (v ~ /[^!-~]/) bad = "holds a space or a character no token has"
+          }
+        } else if (t ~ /(^|[^A-Za-z0-9_-])do_token([^A-Za-z0-9_-]|$)/ || raw ~ /^[ \t]*"do_token"/) {
+          why = "names do_token other than as do_token = \"...\" on a line of its own"
+        }
+      }
+      depth += gsub(/[[{(]/, "", u) - gsub(/[]})]/, "", u)
+    }
+    END {
+      if (n > 1) print "DUP"
+      else if (seen && why != "") print "DOUBT it " why
+      else if (n == 1 && bad != "") print "DOUBT its do_token " bad
+      else if (n == 1) print "OK " v
+      else print "NONE"
+    }' "$1" 2>/dev/null
+}
+
+# hosts_tofu_token <dir>: the do_token tofu will use in <dir>, in HOSTS_TOKEN, and
+# the file it is in, in HOSTS_TOKEN_FILE (link#731). Returns 1, both empty, having
+# said why and which file. It never prints the token.
+#
+# tofu reads, later ones winning: TF_VAR_do_token, terraform.tfvars,
+# terraform.tfvars.json, then *.auto.tfvars and *.auto.tfvars.json by file name, in
+# byte order, a name that begins with a dot included. JSON is not read here, so one
+# of those stops the check, as does a file tofu itself stops on. terraform.tfvars has
+# to be there whoever holds the token: cypher_up.sh does not start without it.
+hosts_tofu_token() {
+  local dir="$1" f got name names=() last="" why="" val=""
+  HOSTS_TOKEN=""; HOSTS_TOKEN_FILE=""
+  mapfile -d '' -t names < <(
+    cd "$dir" 2>/dev/null || exit 0
+    LC_ALL=C; shopt -s nullglob dotglob
+    for f in terraform.tfvars.json *.auto.tfvars.json *.auto.tfvars; do
+      if [ -e "$f" ] || [ -L "$f" ]; then printf '%s\0' "$f"; fi
+    done)
+  for name in terraform.tfvars ${names[@]+"${names[@]}"}; do
+    f="$dir/$name"
+    case "$name" in *.json)
+      echo "  ✗ $f may hold a do_token, and this check does not read JSON: move its values to a .tfvars file"
+      return 1 ;;
+    esac
+    if [ ! -f "$f" ] || [ ! -r "$f" ]; then
+      echo "  ✗ $f is absent, a link with no target, or not a file this user can read"
+      return 1
+    fi
+    got=$(.hosts_token_scan "$f") || got="DOUBT it could not be read"
+    case "$got" in
+      NONE) ;;
+      DUP) echo "  ✗ $f assigns do_token more than once, which stops tofu"; return 1 ;;
+      "OK "*) last="$f"; why=""; val="${got#OK }" ;;
+      *) last="$f"; why="${got#DOUBT }"; val="" ;;
+    esac
+  done
+  if [ -z "$last" ]; then
+    echo "  ✗ could not read do_token from $dir/terraform.tfvars or any *.auto.tfvars beside it"
+    if [ -n "${TF_VAR_do_token+x}" ]; then
+      echo "    TF_VAR_do_token is set; this check reads files only, so put the token in one"
+    else
+      echo "    TF_VAR_do_token is not set either"
+    fi
+    return 1
+  fi
+  if [ -z "$val" ]; then
+    echo "  ✗ could not read do_token from $last, the file tofu takes it from: ${why:-nothing was read}"
+    return 1
+  fi
+  HOSTS_TOKEN="$val"; HOSTS_TOKEN_FILE="$last"
 }
 
 # Droplet name for a tofu workspace, the same name its OpenTofu code gives the
