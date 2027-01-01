@@ -1113,6 +1113,10 @@ test_that("a token is found beside what is not one", {
   # an earlier file's empty value does not matter where a later one has the token
   expect_token(tofu_token(list(terraform.tfvars = tok(""), x.auto.tfvars = tok("made_auto"))),
                "made_auto", "x.auto.tfvars")
+  # nor do two old tokens it keeps in a comment, which are no second assignment
+  old <- c("/*", tok("made_1"), tok("made_2"), "*/")
+  expect_token(tofu_token(list(terraform.tfvars = old, x.auto.tfvars = tok("made_auto"))),
+               "made_auto", "x.auto.tfvars")
 })
 
 test_that("a value the check cannot be sure of is refused by file, never passed over", {
@@ -1133,6 +1137,9 @@ test_that("a value the check cannot be sure of is refused by file, never passed 
     r <- tofu_token(list(terraform.tfvars = tok("made_base"), x.auto.tfvars = bad[[n]]))
     expect_no_token(r, "/tf/x.auto.tfvars", info = n)
   }
+  # where the comment is in the file that counts, the message says so
+  r <- tofu_token(list(terraform.tfvars = c("/*", tok("made_old"), "*/", tok("made_new"))))
+  expect_no_token(r, c("/tf/terraform.tfvars", "holds a /* comment"))
   # two in an earlier file stop tofu whatever a later one says
   expect_no_token(tofu_token(list(terraform.tfvars = bad$twice, x.auto.tfvars = tok("made_auto"))),
                   c("/tf/terraform.tfvars", "more than once"))

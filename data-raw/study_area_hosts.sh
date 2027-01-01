@@ -493,8 +493,9 @@ host_drop_partials() {
     }
     END {
       if (depth > 0 && why == "") why = "leaves a bracket open"
-      if (n > 1) print "DUP"
-      else if (seen && why != "") print "DOUBT it " why
+      # first: a line counted in a comment or a heredoc is no second assignment
+      if (seen && why != "") print "DOUBT it " why
+      else if (n > 1) print "DUP"
       else if (n == 1 && bad != "") print "DOUBT its do_token " bad
       else if (n == 1) print "OK " v
       else print "NONE"

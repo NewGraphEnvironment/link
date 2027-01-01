@@ -27,8 +27,9 @@ parity_world <- function(env = parent.frame()) {
   exe <- function(name, ...) {
     p <- file.path(d, "bin", name)
     writeLines(c("#!/bin/bash", sprintf("D=%s", shQuote(d)),
-                 # until the run leaves file $1, the deadline passes, or the test is over
-                 "hold() { local end=$((SECONDS + HOLD))",
+                 # until the run leaves file $1, the deadline passes ($2 times HOLD), or the
+                 # test is over
+                 "hold() { local end=$((SECONDS + HOLD * ${2:-1}))",
                  '  until [ -e "$D/$1" ] || [ "$SECONDS" -ge "$end" ] || [ ! -d "$D" ]; do sleep 0.1; done; }',
                  ...), p)
     Sys.chmod(p, "755")
@@ -64,7 +65,8 @@ parity_world <- function(env = parent.frame()) {
       "  *wsg_recompute_one.R)",
       '    echo $$ >> "$D/job_pids"; echo "job start" >> "$D/calls"',
       '    [ ! -f "$D/slow" ] || hold released',
-      '    while [ -f "$D/stuck" ]; do sleep 0.1; done',
+      # past every deadline of the run, and still not for ever
+      '    [ ! -f "$D/stuck" ] || hold never 5',
       '    echo "job end" >> "$D/calls"',
       '    [ ! -f "$D/job_fails" ] || exit 1 ;;',
       "  *fanout_judge.R)",
@@ -98,7 +100,8 @@ parity_run <- function(d, before = character(), during = NULL, reader_gone = FAL
     "set -m",
     sprintf("D=%s; cd \"$D\"; export HOLD=%d; r=", shQuote(d), ceiling(hold)),
     sprintf("AT_S=%d; LIMIT_S=%d; GONE_S=%d", ceiling(hold * 2 / 3), ceiling(hold * 8 / 3), ceiling(hold / 3)),
-    'cut_off() { kill -KILL -- "-$p" $r 2>/dev/null; wait "$p" $r 2>/dev/null; echo "CUT OFF: $2"; exit "$1"; }',
+    # the jobs by id too: a changed script may give them a group of their own
+    'cut_off() { kill -KILL -- "-$p" $r $(cat job_pids 2>/dev/null) 2>/dev/null; wait "$p" $r 2>/dev/null; echo "CUT OFF: $2"; exit "$1"; }',
     sprintf("set -- %s %s AAAA bcfishpass 2", shQuote(bash),
             shQuote(file.path(d, "repo", "data-raw", "recompute_parity.sh"))),
     if (reader_gone) c('mkfifo out; cat out > /dev/null & r=$!', '"$@" < /dev/null > out 2>&1 &')
