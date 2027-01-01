@@ -30,7 +30,7 @@ filed, for move 56, and one issue split from #725
 ROW = """| - [ ] 56 | #90001 | 78, 79, 80: the driver's token check and a test that fails on a busy machine, two research files on fish records, six small steps from the `CLAUDE.md` cut (4 issues) | open | X | — | opus |
 """
 
-ORDER = """| 78 | #90001 | the driver's token check, and a test that fails on a busy machine: #731, #732 | 2 | — | likely | the test copies the driver, and the script it tests takes its pool from it, so both are proved by one set of stub tests |
+ORDER = """| 78 | #90001 | the driver's token check, and a test that fails on a busy machine: #731, #732 | 2 | — | likely | the test copies the driver, and the script it tests takes its pool from it, so both are proved by stub tests of the driver's scripts |
 | 79 | #90001 | two research files on fish records re-read against the code: #723 | 1 | — | likely | both files rest on the same rule for which records count, and both still call closed issues work to come; no code moves |
 | 80 | #90001 | six small steps from the `CLAUDE.md` cut: #725 | 1 | whether the habitat export carries the records behind each lifted barrier | — | each is too small for a move of its own, and batch 78 needs the same full suite run |
 """
@@ -111,7 +111,7 @@ verdict moves. The research file states the default and says that the flag picks
 (5) Two passages of `RUNBOOK.md`: §8d's `--minutes-exclude=KTSU,OKAN` is said to be an example, since both groups have been measured again, and the last sentence of §6d's "Not yet" paragraph, on discharge from wet, goes, since
 the export has read it since #331.
 (6) With them, one line #203's audit turns up: the `--bcfp` views of `data-raw/build_species_views.R` join the mapping codes on `id_segment`
-alone, so on a schema that holds more than one group each segment repeats. The join takes `watershed_group_code` too, and a view then has as many
+alone, so on a schema that holds more than one group a segment repeats once for each group that uses its number. The join takes `watershed_group_code` too, and a view then has as many
 rows as `streams`, shown in a scratch schema and never in one move 17 is building. An old map helper, `data-raw/maps/_lnk_map_compare.R`, has the same join on
 a table link no longer writes, and is left. #203 stays open, a single: the pull request names it without closing it.
 
@@ -135,6 +135,10 @@ SINGLE_203_NEW = ("so what is left is link's own choice. link's pin passed that 
                   "One live join still uses the number alone (batch 80 mends it), and the change would owe a new province-wide build of every schema, "
                   "so read it again before the provincial builds that follow move 17's.")
 
+SINGLE_203_COST_OLD = "a globally unique `id_segment` re-models every persist schema and changes the export key."
+SINGLE_203_COST_NEW = ("a globally unique `id_segment` re-models every persist schema; the exp"
+                       "ort's key is the stream line and its measures, and stays.")
+
 SINGLE_BOOK = """- #90002: eleven presence calls to check against McPhail (2007), and the native-or-introduced table; split from #725, and waits for the book, which the owner would have to get.
 """
 
@@ -153,6 +157,7 @@ EDITS = [
      ORDER + "\n### 1. The parent gradient and the grad tokens"),
     ("the new batch sections", "\n## Singles\n", "\n" + SECTIONS + "## Singles\n"),
     ("single #203", SINGLE_203_OLD, SINGLE_203_NEW),
+    ("single #203's cost", SINGLE_203_COST_OLD, SINGLE_203_COST_NEW),
     ("the new single", "\n## Closed and transferred\n\n",
      SINGLE_BOOK + "\n## Closed and transferred\n\n" + CLOSED),
 ]

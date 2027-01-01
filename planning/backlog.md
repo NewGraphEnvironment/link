@@ -556,7 +556,7 @@ built and knowledge#120 reads it.
 | 75 | #722 | the published files read at their new address: #720 | 1 | — | likely | one address in five places; its one line in `R/lnk_log.R` merges before move 17's pre-run gate or after its runs |
 | 76 | #722 | two tests that depend on the machine they run on: #707, #715 | 2 | — | likely | both are test-only fixes to a result that changes with the machine or the database, and batch 75 needs the same full suite run |
 | 77 | #722 | two lines of documentation: #718, #719 | 2 | — | likely | a sentence or two each, too small for a move of their own |
-| 78 | #736 | the driver's token check, and a test that fails on a busy machine: #731, #732 | 2 | — | likely | the test copies the driver, and the script it tests takes its pool from it, so both are proved by one set of stub tests |
+| 78 | #736 | the driver's token check, and a test that fails on a busy machine: #731, #732 | 2 | — | likely | the test copies the driver, and the script it tests takes its pool from it, so both are proved by stub tests of the driver's scripts |
 | 79 | #736 | two research files on fish records re-read against the code: #723 | 1 | — | likely | both files rest on the same rule for which records count, and both still call closed issues work to come; no code moves |
 | 80 | #736 | six small steps from the `CLAUDE.md` cut: #725 | 1 | whether the habitat export carries the records behind each lifted barrier | — | each is too small for a move of its own, and batch 78 needs the same full suite run |
 
@@ -2012,7 +2012,7 @@ verdict moves. The research file states the default and says that the flag picks
 (5) Two passages of `RUNBOOK.md`: §8d's `--minutes-exclude=KTSU,OKAN` is said to be an example, since both groups have been measured again, and the last sentence of §6d's "Not yet" paragraph, on discharge from wet, goes, since
 the export has read it since #331.
 (6) With them, one line #203's audit turns up: the `--bcfp` views of `data-raw/build_species_views.R` join the mapping codes on `id_segment`
-alone, so on a schema that holds more than one group each segment repeats. The join takes `watershed_group_code` too, and a view then has as many
+alone, so on a schema that holds more than one group a segment repeats once for each group that uses its number. The join takes `watershed_group_code` too, and a view then has as many
 rows as `streams`, shown in a scratch schema and never in one move 17 is building. An old map helper, `data-raw/maps/_lnk_map_compare.R`, has the same join on
 a table link no longer writes, and is left. #203 stays open, a single: the pull request names it without closing it.
 
@@ -2031,7 +2031,7 @@ Members: #725.
 
 ## Singles
 
-- #203: a globally unique `id_segment` re-models every persist schema and changes the export key. fresh's half is done (v0.64.0, 2026-12-24): it keeps the number per watershed group and matches rows on the parent line and both measures where both tables carry them, so what is left is link's own choice. link's pin passed that version on 2026-12-31 (v0.68.1, #730) and no output moved. One live join still uses the number alone (batch 80 mends it), and the change would owe a new province-wide build of every schema, so read it again before the provincial builds that follow move 17's.
+- #203: a globally unique `id_segment` re-models every persist schema; the export's key is the stream line and its measures, and stays. fresh's half is done (v0.64.0, 2026-12-24): it keeps the number per watershed group and matches rows on the parent line and both measures where both tables carry them, so what is left is link's own choice. link's pin passed that version on 2026-12-31 (v0.68.1, #730) and no output moved. One live join still uses the number alone (batch 80 mends it), and the change would owe a new province-wide build of every schema, so read it again before the provincial builds that follow move 17's.
 - #366: the downstream checks reviewed against fwapg's walk measurement; waits on fwapg#36.
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
 - #270: fwapg's load trace as `loader` rows; move 6 (PR #485) shipped the wrapper, which can be checked only at the next Freshwater Atlas reload.
