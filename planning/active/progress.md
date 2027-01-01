@@ -9,6 +9,10 @@
 
 - 2027-01-01 18:45 UTC, resumed on the same machine. `main` moved by two description pull requests (#738, #739): in the plan's files only words changed (`RUNBOOK.md`, one comment in `data-raw/study_area_hosts.sh`, `CLAUDE.md`'s synced part), so the plan stands. Owner's answer to the one open decision recorded: (b)
 
+- Phases 1 to 4 built, 2027-01-01: `7c2cda2c` (token), `6d11ae60` (research), `eef6167d` (small steps, export table, view join, hook), `38f3e23a` (parity test), `89121d80` (NEWS, view proof). Left: tick #725's boxes; `/code-check branch` (round 1 spawned 19:34 UTC, findings in `review-round1.md`); Phase 5
+- Phase 5 so far, on another machine, a detached worktree and a scratch library of its own: the export, downstream, scenario and load tests pass against a database (73 tests, 458 expectations, none skipped); the view proof is in `data-raw/logs/build_species_views_725/`; the load proof is running there. Not yet: the full suite at the final commit, then the pull request
+- Move 17's `default` run is using this machine's database, so nothing here may open it
+
 ### Resume
 
 ```
