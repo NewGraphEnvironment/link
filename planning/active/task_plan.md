@@ -82,16 +82,16 @@ Move 17's province-wide runs hold the local database of the machine this branch 
 - [x] `RUNBOOK.md` §6d: the last sentence of "Not yet" (flow from wet, #331) goes
 - [x] **The export and the lift records,** by the owner's answer, (b): the third table, over the last ten files of the batch's Touches line; where that proves more than a small change, it is filed as an issue of its own naming move 56, and #725's box names it
 - [x] **The join.** The `--bcfp` views of `data-raw/build_species_views.R` join the mapping codes on `id_segment` and `watershed_group_code`. `data-raw/maps/_lnk_map_compare.R` is left
-- [ ] #725's boxes ticked in its body, each with what was done
+- [x] #725's boxes ticked in its body, each with what was done
 
 ## Phase 5: The checks that need a free machine, and the pull request
 
-- [ ] #502's newest comments read again, and the place for these checks chosen by the section above
-- [ ] The load proof: with about twice as many busy loops as the machine has cores, the new parity test passes three times, and its time on a quiet machine is recorded beside the old one's. The file from `main` is run under the same load and its failing lines recorded. Where it passes, that is said, and the proof without load (Phase 2) stands for the fault
-- [ ] The view proof: a scratch schema of this branch's own with small `streams`, `streams_habitat_bt` and `streams_mapping_code` tables in which two groups share `id_segment` values. The script from `main` gives more rows than `streams`; the new one gives exactly as many, each with its own group's code. The schema is dropped after, and the output kept under `data-raw/logs/`
+- [x] #502's newest comments read again, and the place for these checks chosen by the section above
+- [x] The load proof: with about twice as many busy loops as the machine has cores, the new parity test passes three times, and its time on a quiet machine is recorded beside the old one's. The file from `main` is run under the same load and its failing lines recorded. Where it passes, that is said, and the proof without load (Phase 2) stands for the fault
+- [x] The view proof: a scratch schema of this branch's own with small `streams`, `streams_habitat_bt` and `streams_mapping_code` tables in which two groups share `id_segment` values. The script from `main` gives more rows than `streams`; the new one gives exactly as many, each with its own group's code. The schema is dropped after, and the output kept under `data-raw/logs/`
 - [ ] The full suite through `data-raw/source_tests_run.R`, with its skip list read
 - [ ] `lintr` on the changed R files against `main`: nothing new
-- [ ] `NEWS.md` under a development heading, in the package's own terms
+- [x] `NEWS.md` under a development heading, in the package's own terms
 - [ ] `origin/main` merged in (an open pull request also edits `RUNBOOK.md` and `data-raw/README.md`), and the changed files' tests run again
 - [ ] The pull request says that #203 stays open, and that `R/lnk_config.R` and the driver are on the modelling path, so the pre-run gate's record is void for the next run started from `main`. Move 17's branch carries neither
 - [ ] It closes #736, #731, #732 and #723, and #725 once its six boxes are ticked. It also says that it adds `.claude/release_hook`, a command every release will run, so the merge is the owner's to make

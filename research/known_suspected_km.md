@@ -1,6 +1,6 @@
 # Accessible km with and without the species recorded upstream
 
-**Verified:** 2027-01-01, every section read against the code; nothing was built or measured again, so each table keeps its own date and build ("Which builds the numbers come from") · **Issues:** #403 (from #396), #399, #401, #470 (#398 and #400), #423, #723 · **Produced by:** `data-raw/logs/known_suspected_403/` (its README indexes it): `rollup.R`, `parity_pieces.sql`; after #399, `data-raw/logs/record_at_start_399/`; after #401, `data-raw/logs/obs_province_401/` · **Status:** the split ships in `lnk_rollup_wsg()`'s default; the first tables below are a baseline taken before #399, "After #399" and "After #401" have the same groups after each, and every table is older than the record rule of link 0.84.0 ("What has moved these numbers since")
+**Verified:** 2027-01-01, every section read against the code; nothing was built or measured again, so each table keeps its own date and build ("Which builds the numbers come from") · **Issues:** #403 (from #396), #399, #401, #470 (#398 and #400), #423, #723 · **Produced by:** `data-raw/logs/known_suspected_403/` (its README indexes it): `rollup.R`, `parity_pieces.sql`; after #399, `data-raw/logs/record_at_start_399/`; after #401, `data-raw/logs/obs_province_401/` · **Status:** the split ships in `lnk_rollup_wsg()`'s default; the first tables below are a baseline taken before #399, "After #399" and "After #401" have the same groups after each, and those tables are all older than the record rule of link 0.84.0; "What has moved these numbers since" sets later builds beside them
 
 ## The rule
 
@@ -27,6 +27,9 @@ Versions alone do not tell a before from an after, so each has its commit:
 | the baseline, "Against bcfishpass" | `default` at `71ccc2ce`, its change column against `43e34096`; `bcfishpass` at `71ccc2ce` (all link 0.69.1); summed by the rollup at `735349e0` (0.71.0) | 2026-10-28 |
 | "After #399" | `804276e6` before, `9a84317d` after (both 0.71.1) | 2026-10-30 |
 | "After #401" | `47bb3dfa` before, `ff6e7ea2` after (both 0.72.0) | 2026-10-30 and 31 |
+| "What has moved these numbers since", LKEL | `5b649456`, #501's branch on `b89d3150` (0.89.0); `data-raw/logs/rb_return_501/km.csv`, state `ship` | 2026-11-23 |
+| the same, BULK, and GR in PARS | `3eda2d94` (0.105.0); `data-raw/logs/default_tuned_480/summary.csv` | 2026-12-04 |
+| the same, BT in ELKR and PARS | `d5ac3acd` (0.127.0); `data-raw/logs/bull_trout_default_697/` | 2026-12-30 |
 
 ## How much of the accessible network has a record upstream
 
@@ -156,10 +159,8 @@ Steelhead stays apart, as above.
 
 ## What has moved these numbers since
 
-**Measured again in four of the five groups, for some species.** The last table's `default` rows (link 0.73.0's code,
-`data-raw/logs/obs_province_401/rollup.csv`) beside the newest build in this repository that reports observed km:
-BULK, ELKR and PARS at link 0.105.0 (`data-raw/logs/default_tuned_480/summary.csv`, variant `default`), LKEL on the branch
-that became 0.91.0 (`data-raw/logs/rb_return_501/km.csv`, state `ship`):
+**Later builds under `default`** reported observed km for some of these rows. Here they are beside the "After #401"
+build (`data-raw/logs/obs_province_401/rollup.csv`); "Which builds the numbers come from" has each one's commit:
 
 | group | species | accessible km | observed km |
 |---|---|---|---|
@@ -175,11 +176,11 @@ that became 0.91.0 (`data-raw/logs/rb_return_501/km.csv`, state `ship`):
 | LKEL | PK | 332.03, the same | 56.77 → 22.70 |
 | LKEL | RB | 407.36 → 407.57 | 98.84 → 108.63 |
 | LKEL | ST | 370.19, the same | 63.18 → 30.11 |
-| PARS | BT | 6,882.15, the same | 815.31 → 953.86 |
+| PARS | BT | 6,882.15, the same | 815.31 → 953.72 |
 | PARS | GR | 4,441.86 → 4,608.68 | 590.11 → 369.82 |
 
-So the accessible totals here hardly moved and the observed ones did, both ways. UPCE and the other species have no later
-observed km. These builds differ from the last table in every release between them, so no one change is measured alone.
+The accessible totals moved by less than 0.1 % but for GR in PARS (+3.8 %); the observed ones moved both ways. UPCE, and the
+baseline's species not listed, have no later observed km in these logs. Everything released between two builds is in the difference, so no one change is measured alone.
 
 What changed in `default`'s access rules (the `acc` tokens of `inst/extdata/vocabulary.csv`) after the last table, where
 it reaches these groups:

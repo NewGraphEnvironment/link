@@ -149,8 +149,9 @@ reach a rule's gradient is taken over, rather than in a large gradient shift.
 ## Who reads code 2 (question 4)
 
 When this was measured nothing in link told 2 from 1: every reader tested `access IN (1, 2)`,
-`> 0` or `= 0`. Two things do now: `lnk_rollup_wsg()` splits accessible km by it (#403, link 0.71.1), and
-the habitat export carries the code itself as its `access` column (#423, link 0.85.0).
+`> 0` or `= 0`. Since then `lnk_rollup_wsg()` splits accessible km by it (#403, link 0.71.1), and the code
+itself is carried by the habitat export (its `access` column, #423, link 0.85.0), the map tiles
+(`<species>_access`) and the review set's segments (`access`).
 The QGIS styles and project files in the sibling repos read bcfishpass's text
 `model_access_<sp>`, not link's integer. bcfishpass's own `aw_linear_summary()` sums
 `access_<sp> = 2` km as `length_naturallyaccessible_obsrvd_<sp>`; it runs on bcfishpass's

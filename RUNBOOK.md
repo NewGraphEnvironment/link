@@ -409,7 +409,8 @@ point against point
 Until #403 nothing in link told 2 from 1 (every reader tested `IN (1, 2)`, `> 0` or `= 0`;
 `data-raw/logs/observation_breaks_396/readers_code2.md`). Now `lnk_rollup_wsg()`'s default
 `accessible_observed_km` / `accessible_unobserved_km` do, as bcfishpass's `aw_linear_summary()`
-does on its own tables (`length_naturallyaccessible_obsrvd_<sp>` / `_model_<sp>`).
+does on its own tables (`length_naturallyaccessible_obsrvd_<sp>` / `_model_<sp>`), and the habitat
+export, the map tiles and the review set carry the code itself.
 
 **The access changes follow from one fact: a segment's codes depend only on where it
 starts.** Both tests in the walk are monotone in the start: the same-line measure test
