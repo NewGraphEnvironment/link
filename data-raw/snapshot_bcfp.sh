@@ -41,9 +41,7 @@
 #   - `aws` CLI (only for --with-bcfp-views).
 #   - R with link package installed (for the baseline-stamp step).
 #
-# Install paths by host:
-#   M4/m1: kdot install_geo.sh (Homebrew GDAL + uv + bcdata)
-#   cypher: rtj cloud-init (micromamba conda-forge GDAL + uv + bcdata)
+# Install paths by host: data-raw/README.md, "Install paths by host".
 #
 # Required env (or pgpass):
 #   PGUSER, PGPASSWORD, PGHOST, PGPORT, PGDATABASE
