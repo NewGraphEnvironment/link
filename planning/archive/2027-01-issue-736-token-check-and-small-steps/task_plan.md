@@ -105,6 +105,6 @@ Move 17's province-wide runs hold the local database of the machine this branch 
 - [x] Tests pass
 - [x] `/code-check` over the branch, five rounds, ended by enumeration (`review-verdict.md`). As planned: `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: #731 by a test per row that fails on the old read; #732 by the old file failing and the new one passing with the same delays, by the new one passing under load, and by broken copies that still fail; #723 by a claim-by-evidence list; the hook by its runner in a scratch clone; the refusal by tests that fail without it; the view by row counts on two groups.
