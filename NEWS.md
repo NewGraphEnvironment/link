@@ -1,3 +1,23 @@
+# link 0.129.3
+
+- **link pins fresh v0.68.1, from v0.62.0, and crate v0.29.0, from v0.28.0** ([#730](https://github.com/NewGraphEnvironment/link/issues/730)), so the next province-wide builds run on the current releases. No output, output token or `config_hash` moves: seven builds on each fresh, in five watershed groups under five configs, are identical in every persisted table, the run logs' own times, versions and ids aside (`data-raw/logs/fresh_pin_730/`).
+  - **Every host needs fresh 0.68.1** in its shared library: `load_all()` refuses anything below it. The pin voids the pre-run gate's record, so run the gate again before the next provincial run.
+
+# link 0.129.2
+
+- **The published files are read at `https://fresh-bc.data.a11s.one/`.** It is the default of `lnk_bucket_get()` and `lnk_bucket_log()`, the manifest address a run logs for wet's flow table, and where the weekly CSV sync reads bcfishpass's files. The old S3 address still works for anyone who passes it as `prefix`.
+
+# link 0.129.1
+
+- `RUNBOOK.md` says to start a stopped local database with `docker start fresh-db`, and keeps `docker compose up` for the first start, since it can recreate a container on another image or with other settings. It also says that the walk over fish records asks for each segment's distinct species, at model time only.
+- `RUNBOOK.md` gains the working facts that only `CLAUDE.md` held: how to build one group into a scratch schema, compare two builds or two versions of fresh, and read a query that hangs on freshly written rows, among others. Passages that no longer matched the code are corrected.
+- The entry for 0.90.0 said that builds before and after its fresh pin had matched. They were never finished, and it now says so.
+
+# link 0.129.0
+
+- **`default` and `default_tuned` set no upper flow limit on westslope cutthroat rearing, from 40 m³/s.** What the limit rested on is not known, and young cutthroat were caught on the Elk River where it carries 45 to 55 m³/s; other rivers that size are hardly tested. Nothing `default` draws changes, because it sizes streams by width. The configs that size by flow (`default_tuned`, `default_tuned_parent`, `default_tuned_xing`, `default_mad` and `default_minimal_mad`) can draw cutthroat rearing on up to about 1,000 km more of large river once they are built again. `config_hash` moves for every config but `bcfishpass`, `default_extrabreaks` and `default_rearbreaks`, so builds held under the others count as out of date; no output token moves. What the records say: `research/habitat_baselines.md`.
+- The habitat review map's notes say what fish records show for westslope cutthroat and bull trout on the large rivers it draws, in place of "was not checked". The map shows them once its tiles are built again.
+
 # link 0.128.0
 
 - **`default` draws bull trout rearing in streams up to 13.49 % steep, from 10.49 %.** The value is professional judgement from field experience with bull trout in British Columbia, taken with link's held-out check against fish records; the old one had no recorded source. In the Parsnip and six Columbia groups it adds 825 km of bull trout rearing (+7.8 %), and nothing else moves. `default_xing`, `default_mad`, `default_minimal`, `default_minimal_mad` and `default_parent` take it too. `default_tuned` and the configs that extend it keep their fitted 10.49 %. `config_hash` moves for every config but `bcfishpass` (for `default_extrabreaks` and `default_rearbreaks` only because their descriptions now say `default`'s thresholds have moved since theirs were copied), and no output token does. What it rests on, for and against: `research/habitat_baselines.md`.
@@ -430,7 +450,7 @@
 
 # link 0.90.0
 
-**link pins fresh 0.56.0, and its pre-flight pins the four fresh internals it calls by their ordered arguments** ([#507](https://github.com/NewGraphEnvironment/link/issues/507), backlog move 18; [#504](https://github.com/NewGraphEnvironment/link/issues/504)). No persisted output and no output token moves: ADMS and BULK under `default` and ADMS under `bcfishpass`, built at 0.89.0 on fresh 0.55.1 and at this release on fresh 0.56.0, digest identical in every persisted table and group (__DIGESTS__; `data-raw/logs/fresh_pin_507/`).
+**link pins fresh 0.56.0, and its pre-flight pins the four fresh internals it calls by their ordered arguments** ([#507](https://github.com/NewGraphEnvironment/link/issues/507), backlog move 18; [#504](https://github.com/NewGraphEnvironment/link/issues/504)). No persisted output and no output token is expected to move. The builds meant to prove it, ADMS and BULK under `default` and ADMS under `bcfishpass` on each fresh, stalled and were never finished (`data-raw/logs/fresh_pin_507/`); this entry said until 2026-12-30 that they had matched.
 
 - **The internals are pinned by signature.** link reaches `.frs_run_connectivity`, `.frs_habitat_models`, `.frs_near_river_specs` and `.frs_sql_num` through `getFromNamespace()`, the last three positionally, so a reordered signature would bind their arguments to the wrong formals without an error. `lnk_preflight_fresh()` gains `required_internal_formals` (default `.lnk_fresh_required_internal_formals()`) and the result field `mismatched_internal_formals`: an internal passes when the declared formals are its leading formals in order and any later formal has a default, so a fresh adding a trailing optional argument still passes a launch. The test compares the installed fresh's formals exactly. The drivers' failure lines name a changed signature as well as a missing symbol.
 - **The drift guard reads `getFromNamespace()`.** `.lnk_fresh_internal_callsites()` finds every such call on fresh in link's namespace (bare, `utils::` or `utils:::`, positional or named) and its test requires the set to equal the pinned list; a call whose `x` or `ns` is not a literal is refused, not skipped.

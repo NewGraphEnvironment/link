@@ -1,0 +1,37 @@
+"watershed_group_code","river","build","accessible_km","drawn_km","not_drawn_km"
+"BULL","","fresh_default_tuned",1.397,0.995,0.402
+"BULL","Elk River","fresh_default_tuned",5.665,5.665,0
+"BULL","Kootenay River","fresh_default_tuned",61.731,56.767,4.964
+"CLRH","","fresh_default_tuned",135.617,135.617,0
+"CLRH","Beaver River","fresh_default_tuned",6.975,1.068,5.907
+"CLRH","Columbia River","fresh_default_tuned",131.155,121.376,9.779
+"COLR","","fresh_default_tuned",1.206,0.04,1.166
+"COLR","Columbia River","fresh_default_tuned",41.957,0,41.957
+"DUNC","Duncan River","fresh_default_tuned",77.704,44.504,33.2
+"DUNC","Lardeau River","fresh_default_tuned",38.316,0,38.316
+"ELKR","Elk River","fresh_default_tuned",85.157,10.827,74.33
+"KETL","Kettle River","fresh_default_tuned",77.543,0,77.543
+"KHOR","Columbia River","fresh_default_tuned",105.488,0,105.488
+"KHOR","Kicking Horse River","fresh_default_tuned",22.806,0,22.806
+"KOTL","","fresh_default_tuned",63.003,63.003,0
+"KOTL","Duncan River","fresh_default_tuned",0.439,0.439,0
+"KOTL","Kootenay River","fresh_default_tuned",167.885,96.828,71.057
+"KOTR","Kootenay River","fresh_default_tuned",94.654,0,94.654
+"LARL","Columbia River","fresh_default_tuned",163.955,107.925,56.03
+"LARL","Kootenay River","fresh_default_tuned",0.13,0,0.13
+"LARL","Pend-d'Oreille River","fresh_default_tuned",24.671,0.846,23.826
+"REVL","","fresh_default_tuned",8.853,8.853,0
+"REVL","Columbia River","fresh_default_tuned",141.709,133.447,8.262
+"REVL","Goldstream River","fresh_default_tuned",4.43,0,4.43
+"SLOC","","fresh_default_tuned",12.236,12.236,0
+"SLOC","Slocan River","fresh_default_tuned",57.185,0,57.185
+"SMAR","Kootenay River","fresh_default_tuned",111.419,0,111.419
+"UARL","","fresh_default_tuned",35.511,35.511,0
+"UARL","Columbia River","fresh_default_tuned",115.416,112.133,3.283
+"UARL","Illecillewaet River","fresh_default_tuned",33.086,0,33.086
+"UARL","Incomappleux River","fresh_default_tuned",17.504,0.555,16.949
+"SHUL","","fresh_default (upper bound)",65.848,65.848,0
+"SHUL","Adams River","fresh_default (upper bound)",0.751,0.751,0
+"SHUL","Eagle River","fresh_default (upper bound)",32.808,3.134,29.674
+"SHUL","Shuswap River","fresh_default (upper bound)",18.442,17.214,1.228
+"USHU","Shuswap River","fresh_default (upper bound)",133.918,20.304,113.615

@@ -4,9 +4,7 @@
 \alias{lnk_bucket_log}
 \title{Read the build-identifier \code{log.json} from a bucket prefix}
 \usage{
-lnk_bucket_log(
-  prefix = "https://fresh-bc.s3.us-west-2.amazonaws.com/bcfishpass"
-)
+lnk_bucket_log(prefix = "https://fresh-bc.data.a11s.one/bcfishpass")
 }
 \arguments{
 \item{prefix}{Bucket prefix as an HTTPS URL. Defaults to NGE's bcfp dump

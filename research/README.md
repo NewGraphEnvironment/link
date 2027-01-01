@@ -41,7 +41,7 @@ renamed.
 |---|---|
 | [`habitat_thresholds.md`](habitat_thresholds.md) | What `default_tuned` reads from knowledge's published thresholds table, what each filled row changes, link's use rate beside the picks; and the observation, literature and FISS evidence behind `default`'s CH and BT gradient and width values; its "Moved topics" table says where each older section went |
 | [`habitat_scoring.md`](habitat_scoring.md) | How a threshold change is scored on one shared segmentation: the two pre-registered floors, step 5's results |
-| [`habitat_baselines.md`](habitat_baselines.md) | `default`'s adopted values: GR's rearing gradient and spawning width and CH's rearing MAD minimum from knowledge's baselines register, and BT's rearing gradient of 13.49 % from the owner's judgement; what each rests on, and what they move |
+| [`habitat_baselines.md`](habitat_baselines.md) | `default`'s adopted values: GR's rearing gradient and spawning width and CH's rearing MAD minimum from knowledge's baselines register, BT's rearing gradient of 13.49 % from the owner's judgement, and WCT rearing's open upper flow; what each rests on, and what they move |
 | [`habitat_discharge.md`](habitat_discharge.md) | The MAD (discharge) ranges in force for BT, GR, KO and RB, `default`'s width-converted minima, and MAD on wet's discharge |
 | [`habitat_discharge_scoring.md`](habitat_discharge_scoring.md) | How the MAD ranges were scored: candidates, method, literature, FISS sites, results |
 | [`habitat_discharge_models.md`](habitat_discharge_models.md) | `cw` against `mad` scored on observations, the main-stem discharge fill and wet's Build B |
@@ -60,7 +60,7 @@ renamed.
 | [`study_area_scope_and_funders.md`](study_area_scope_and_funders.md) | Funders, and field scope vs model scope |
 | [`upstream_input_provenance.md`](upstream_input_provenance.md) | What pins fwapg, bcfishobs and bcfishpass inputs |
 | [`recompute_parallel_2026_09_01.md`](recompute_parallel_2026_09_01.md) | Parallelising the post-consolidate recompute |
-| [`recompute_cost.md`](recompute_cost.md) | What a group's recompute costs and why: the downstream walk's province-wide probe, not the barriers below the group (#261) |
+| [`recompute_cost.md`](recompute_cost.md) | What a group's recompute costs and why (the shape of its downstream walks, not the barriers below it), what cut the walks, and what eight provincial recomputes took (#261, #409, #394, #689) |
 
 ## Run records (dated; kept for their evidence)
 

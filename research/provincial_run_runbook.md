@@ -14,7 +14,7 @@ Companion docs:
 - `research/provincial_parity_2026_05_12.md` — most recent run results
 - `research/bcfp_divergence_taxonomy.yml` — known divergence patterns
 - diagnostic recipes (the investigation file was retired; `research/bcfp_divergence_taxonomy.yml` and [`bcfishpass_parity.md`](bcfishpass_parity.md) carry the mechanisms)
-- CLAUDE.md `## bcfishpass tunnel rebuild cadence` — timing semantics
+- `CLAUDE.md`, "bcfishpass reference rebuild cadence" — timing semantics
 
 ## TL;DR sequence
 

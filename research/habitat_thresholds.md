@@ -1,6 +1,6 @@
 # Habitat thresholds — what `default_tuned` reads, and the evidence behind `default`'s gradient and width values
 
-**Verified:** 2026-12-28 (the open maxima); 2026-12-21; 2026-12-06 (#583's cells); 2026-12-04 (`default_tuned` against knowledge's `data/thresholds.csv` at `v0.7.0`, md5 `fe144782`; km and use rates from one build, link `3eda2d94`, fresh 0.58.0; the 2026-09-29 percentiles carried, not re-run) · **Issues:** #690, #583, #480 (backlog move 12: #346, #343, #322), #284 (gradient and width), #290 (pooling), #282 (`default_tuned`); spawned knowledge#348, knowledge#349 · **Produced by:** `data-raw/thresholds_knowledge_fill.R`; `data-raw/habitat_variants_build.R` / `_score.R` with `variants_480.csv`, `wsg_roles_480.csv` → `data-raw/logs/default_tuned_480/`; for `default`'s values, `data-raw/query_habitat_thresholds_obs.R` and `_fiss.R` → `data-raw/logs/habitat_thresholds_284/` · **Status:** `default_tuned` reads the published table; link keeps no calibration of its own
+**Verified:** 2026-12-30 (the open maxima); 2026-12-21; 2026-12-06 (#583's cells); 2026-12-04 (`default_tuned` against knowledge's `data/thresholds.csv` at `v0.7.0`, md5 `fe144782`; km and use rates from one build, link `3eda2d94`, fresh 0.58.0; the 2026-09-29 percentiles carried, not re-run) · **Issues:** #717, #690, #583, #480 (backlog move 12: #346, #343, #322), #284 (gradient and width), #290 (pooling), #282 (`default_tuned`); spawned knowledge#348, knowledge#349 · **Produced by:** `data-raw/thresholds_knowledge_fill.R`; `data-raw/habitat_variants_build.R` / `_score.R` with `variants_480.csv`, `wsg_roles_480.csv` → `data-raw/logs/default_tuned_480/`; for `default`'s values, `data-raw/query_habitat_thresholds_obs.R` and `_fiss.R` → `data-raw/logs/habitat_thresholds_284/` · **Status:** `default_tuned` reads the published table; link keeps no calibration of its own
 
 `default_tuned` takes its flow, size, gradient and near-river numbers from knowledge, which tunes them against fish observations and publishes one row per rule component. link reads the table and reports its own size-matched use rate beside it as a check (the owner, 2026-12-03). `default`'s values are link's biological defaults; the evidence for its chinook (CH) and bull trout (BT) gradient and width values is the second half of this file.
 
@@ -35,7 +35,7 @@
 
 `holds_196` is knowledge's test of whether the pick holds on the 196-group evaluation; FALSE does not refuse a row here. Every spawning stage but BT's is `no_response`, WCT rearing `underpowered`, RB and KO `not_modelled`: those keep `default`'s values, and their tuning is a knowledge issue drafted with #480 (taking over #343 and #322). GR rearing and BT spawning were fitted on width; under `mad` they run on `default`'s MAD floors (0.021 and 0.041 m³/s), and BT spawning's width (2 m) is not read.
 
-**The three open maxima (#690, owner 2026-12-28).** No fish record set `default`'s upper limits, the published rules carry none, and on `mad` they left the Bulkley, and for CO and ST the lower Morice, out. `default_tuned` reads 9999 (`open_cells` in the fill script). A large river is then drawn bank to bank, while its CH records are from the margins (knowledge's `research/chinook_stream_size.md`). Evidence: `data-raw/logs/rearing_limits_690/`.
+**The three open maxima (#690, owner 2026-12-28).** No fish record set `default`'s upper limits, the published rules carry none, and on `mad` they left the Bulkley, and for CO and ST the lower Morice, out. `default_tuned` reads 9999 (`open_cells` in the fill script); WCT's is open in `default` itself ([`habitat_baselines.md`](habitat_baselines.md), #717). A large river is drawn bank to bank; its CH records are from the margins (knowledge's `research/chinook_stream_size.md`). Evidence: `data-raw/logs/rearing_limits_690/`.
 
 What the values were tuned on, stated rather than corrected (decisions 3 and 6): `default`'s minimal network (`cut-min`, run `20261102_203300-60ab009d`) with wet's annual discharge as `knw_link_flow()` reads it (a segment with none takes its parent's; a 0 stays); `default_tuned` runs on the full network with main stems filled. knowledge#348 retunes on wet's discharge, #349 on the full network.
 
@@ -142,7 +142,7 @@ bcfishobs gives BT **no life stage or activity at all**. BT and DV records are p
 
 - Pooled selection is about 0.7 from 5 to 12 %, dropping to 0.41 at 12–15 % and 0.24 at 15–20 %. DV rearing records are selected (ratio ≥ 1) from 6 % to 12 % (1.43 at 10.5–12 %) and drop to 0.72 at 12–15 %.
 - The literature reads both ways ([`habitat_baselines.md`](habitat_baselines.md)); for it, Isaak et al. (2015) trim natal habitat at 15 % (under 1 % of occurrences above it), with a maximum habitat slope of 14.7 %; Porter et al. (2008) found BT CPUE highest in the steeper Thompson streams.
-- FISS presence sites (n 15) have a P95 of 0.106: fewer, but they do not contradict it. The earlier 0.1049 had no source.
+- FISS presence sites (n 15) have a P95 of 0.106: fewer, but they do not contradict it.
 
 All-stage use includes adults, so this infers rearing from occurrence.
 

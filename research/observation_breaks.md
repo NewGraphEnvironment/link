@@ -92,7 +92,7 @@ AFTER and 3.92 min BEFORE, so the first BEFORE's 6.67 min did not reproduce; wha
 is not known. Elsewhere the model minutes change by −4 to +6 %, and the recomputes, which take
 8 to 31 s, by at most 5 s. With segments down 0.7 to 3.6 %, the reduced breaks buy accuracy,
 not speed. The BULK BEFORE build's first attempt stalled for 45 min in fresh's near-river walk and
-was cancelled; its retry took 5.1 min (the shape CLAUDE.md records for OKAN), and the retry's
+was cancelled; its retry took 5.1 min (the shape [`study_area_run.md`](study_area_run.md) records for OKAN), and the retry's
 minutes are used.
 
 ## How much sampling bias is left (question 3)
@@ -117,16 +117,19 @@ reach a rule's gradient is taken over, rather than in a large gradient shift.
 
 ## Who reads code 2 (question 4)
 
-Nothing in link tells 2 from 1: every reader tests `access IN (1, 2)`, `> 0` or `= 0`.
+When this was measured nothing in link told 2 from 1: every reader tested `access IN (1, 2)`,
+`> 0` or `= 0`. Since #403 `lnk_rollup_wsg()` splits accessible km by it.
 The QGIS styles and project files in the sibling repos read bcfishpass's text
 `model_access_<sp>`, not link's integer. bcfishpass's own `aw_linear_summary()` sums
 `access_<sp> = 2` km as `length_naturallyaccessible_obsrvd_<sp>`; it runs on bcfishpass's
 tables, and link's `bcfishpass` bundle keeps every observation break. The file-by-file list
 is `readers_code2.md`.
 
-Cutthroat aliases (`CCT`, `ACT`, `CT/RB`) pass the presence filter but never set code 2 for
-CT, because the code-2 test is exact. Each alias keeps its own top under the new rule, so the
-reduced breaks change nothing there; making the reader see aliases is a separate change.
+Cutthroat aliases (`CCT`, `ACT`, `CT/RB`) count as CT under `default` since #470: they share CT's
+top on a line, and so its cut (`RUNBOOK.md` §7, "The record rule"). `default` does not model CT, so
+no build writes a code 2 for it. The counts in this file
+were made before that, when each alias kept its own top and none set code 2. Under `bcfishpass`
+they cut nothing.
 
 ## Is the remaining redundancy worth removing (question 5)
 
@@ -201,6 +204,6 @@ only code 1 to 2 moved, 25.98 km under `default` and 0.05 km under `bcfishpass`
 
 - Every persisted `default` group re-segments again at the next provincial run, stacked on
   #326's owed re-model. The `bcfishpass` schema does not.
-- Known-vs-suspected fish under `default`, #398 to #403: #398 (CT aliases), #399 (a record at a
-  segment's start; done, above), #400 (what counts as known), #401 (every group's records; done, above), #402
-  (presence checked against the records), #403 (the rollup).
+- Known-vs-suspected fish under `default`, #398 to #403: #398 (CT aliases; done by #470), #399 (a record at a
+  segment's start; done, above), #400 (what counts as known; done by #470), #401 (every group's records; done,
+  above), #402 (presence checked against the records; done), #403 (the rollup; done, above).

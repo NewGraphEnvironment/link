@@ -12,7 +12,7 @@ bash data-raw/study_area_run.sh --config=<bundle> --schema=<persist schema> \
   --focal=<dispatcher csv> [--focal=<worker csv> ...] --focal=<cloud host 1 csv> --focal=<cloud host 2 csv>
 ```
 
-The driver needs bash 5.1 or later (it waits on legs with `wait -n -p`), an explicit `--config=` and, for any bundle but `bcfishpass`, an explicit `--schema=`. The number of `--focal=` lists is one dispatcher, then each worker in `--workers` order, then each cloud host in `--cy-workspaces` order; the largest goes first. `--preflight-only` runs the gates and exits with no spend. Launch a long run detached (`nohup … & disown`): one started inside a tool-managed background process was killed at 33 minutes. Leave the repository alone while it runs: an edit mid-run stamps part of it `link_dirty`.
+The driver needs bash 5.1 or later (it waits on legs with `wait -n -p`), an explicit `--config=` and, for any bundle but `bcfishpass`, an explicit `--schema=`. The number of `--focal=` lists is one dispatcher, then each worker in `--workers` order, then each cloud host in `--cy-workspaces` order; the largest goes first. `--preflight-only` runs the gates and exits with no spend. Launch a long run detached (`nohup … & disown`): one started inside a tool-managed background process was killed at 33 minutes. Leave the repository alone while it runs: an edit mid-run stamps part of it `link_dirty`. A `git worktree` on the run's own pushed branch, launched from there, keeps other work out of its way; a detached commit is refused when the run has remote hosts.
 
 ## What a run does
 
@@ -91,7 +91,7 @@ Evidence: `data-raw/logs/pretest_372/`.
 
 - Legs: worker 109.8 min, dispatcher 121.9, cloud 159.2, 175.5 and 178.6, against a plan of about 198 each; the legs ran at 0.55 (worker) to 0.90 of their projections and the damped update moved the speeds to 1.310, 1.181 and 0.910 (worker, dispatcher, cloud). QUES took 27.0 min on a cloud host, under the 30-minute bound.
 - Consolidate: worker 42.9 min, cloud hosts 11.7 to 14.0. Recompute 156.2 min summed, 39.7 min after the last leg. `fresh_default` 19 GB, 5.55 M segments (the 0.68.0 build 11.39 M).
-- The parent table `streams_parent` joins this schema's segments to `fresh_default_minimal`'s (built at 0.78.1 in the same database); their `link_sha`s differ only by `DESCRIPTION`'s version, so the guard as worded refuses the pair.
+- The parent table `streams_parent` joins this schema's segments to `fresh_default_minimal`'s (built at 0.78.1 in the same database); their `link_sha`s differ only by `DESCRIPTION`'s version, so the guard, which looks for a modelling-path change and not for equal commits, passes the pair.
 
 ### The province-wide `default_minimal` run (2026-11-02)
 
@@ -110,6 +110,8 @@ Evidence: `data-raw/logs/pretest_372/`.
 ### The province-wide `default` run (2026-10-17)
 
 241 groups at link `ee21eb13` into `fresh_default`: recompute 154 min at `-j4` (median 2.0 min per group, 597 summed), `fresh_default` 31 GB, 11.39 M segments. The run carries three link SHAs (`ee21eb13`; two groups failed on bugs fixed in `a17e9177` and were re-run under the same run_uid; UPET again at `eb93f343` after its RB mapping codes read empty). A `bcfishpass` build of the closure of ADMS, BULK, BABL and ELKR scored 48 of 50 at the same code (BULK SK parked); the current parity result is in [`bcfishpass_parity.md`](bcfishpass_parity.md).
+
+Four later `default` builds of all 241 groups ran on a schedule on cloud hosts (2026-11-14, 2026-12-09, 2026-12-25 and 2026-12-30, link 0.82.0 to 0.127.0) and are known here only by their published records: their recompute minutes are in [`recompute_cost.md`](recompute_cost.md), "What the province costs".
 
 Once a newer run lands, an older run's subsection keeps only what its table row and evidence prefix do not hold.
 
