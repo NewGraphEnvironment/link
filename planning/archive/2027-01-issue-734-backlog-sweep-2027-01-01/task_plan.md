@@ -77,14 +77,14 @@ The gate is asked when move 56 is planned, not by this pass. Batch 80 holds its 
 - [x] Step 8 on this branch, never the default branch
 - [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push
-- [ ] `/planning-archive`
+- [x] `/planning-archive`
 - [ ] `/gh-pr-push`, after the push re-read over the archived `findings.md` (`FROZEN=`), the PR body carrying `Closes #734` outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes; the tick check and coverage check stand in)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Proof: the coverage check reads every frozen issue placed; the tick check ticks every open move on a copy; `lanes` prints only the one new clash named above and no `UNKNOWN`; the scan reads clean. Coverage, ticks and lanes were run on the draft in this session and read so.
