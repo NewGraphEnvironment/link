@@ -42,21 +42,21 @@ Move 17's province-wide runs hold the local database of the machine this branch 
 - [x] `hosts_tofu_token()` in `data-raw/study_area_hosts.sh`, and its line in that file's header of globals
 - [x] The driver's check in `data-raw/study_area_run.sh` calls it. The "not found" and the HTTP 401 messages name the file it read. The token still reaches `curl` on standard input, never on a command line. Both variables are unset afterwards
 - [x] A source test that the driver's check calls the function and names no fixed `terraform.tfvars`
-- [ ] `csv_lines()`, `recompute_one()` and `run_recompute_pool()` keep their first lines: `tests/testthat/test-recompute_parity.R` still finds them
+- [x] `csv_lines()`, `recompute_one()` and `run_recompute_pool()` keep their first lines: `tests/testthat/test-recompute_parity.R` still finds them
 
 ## Phase 2: Batch 78, the parity test on a busy machine (#732)
 
-- [ ] Before building: the backlog's members re-check for batch 78, as /planning-init step 4 gives it
-- [ ] List in `findings.md` each place in `tests/testthat/test-recompute_parity.R` that rests on the clock, with what it is there to show. At the plan's read: the wait for the `at` line (100 tries of 0.1 s, then the signal goes anyway); the job stub's 20 s and 1 s; the 2 s in `slow_digest`, `slow_restore` and `slow_drop`; the limits of 18 and 20 s
-- [ ] The wait for the `at` line gets a deadline (60 s). When it passes, no signal is sent: the run is killed and ends with a status of its own, which the test reports
-- [ ] Every run, those with no signal included, has the watchdog: at its limit it says so, kills the script's process group and the reader, and exits with its own status. The limit (240 s) is longer than the deadlines inside one run added up. An environment variable shortens the deadlines for the broken copies. A test shows that a stub which never ends is cut off and leaves no process
-- [ ] The job stub writes its process id, then holds until it is released, its deadline (90 s) passes or its temporary directory is gone. Where a signal is sent nothing releases it. Where none is sent (the `0` case) the run releases it once the reader is gone
-- [ ] The `slow_digest`, `slow_restore` and `slow_drop` stubs hold until the run has sent its signal, in the process-group cases too. The release is a file written after the signal that stays, since `slow_drop` holds a second time in the exit handler's own restore
-- [ ] `expect_lt(r$secs, 18)` and `expect_lt(r$secs, 20)` go. In the signalled cases of both tests `job end` is asserted absent and the job's process gone
-- [ ] A new case: a pass fails with a reader present, the stub that ends the sessions holds, and TERM arrives there. The rows still go back, the copy is dropped and the script says "restored". No test sends a signal once the exit handler has started from a plain failure
-- [ ] The file passes in both shells it drives (bash 3.2 and the newer one)
-- [ ] The fault shown without load: the stub's `job start` line delayed by 11 s, and separately the signal delayed by 3 s. The file from `main` fails each and the new one passes both
-- [ ] Broken copies of `data-raw/recompute_parity.sh` through `LNK_TEST_PARITY` each fail at least one test inside the limit: the jobs are not stopped; only the direct job is stopped, not what it started; the signal traps are gone; the trap's body does not ignore the other signals; the exit handler does not (the new case is for this one); the copy is dropped outside the restoring transaction; the rows are not put back. Record which test each fails. One that none fails is reported as redundant code, not counted as proved
+- [x] Before building: the backlog's members re-check for batch 78, as /planning-init step 4 gives it
+- [x] List in `findings.md` each place in `tests/testthat/test-recompute_parity.R` that rests on the clock, with what it is there to show. At the plan's read: the wait for the `at` line (100 tries of 0.1 s, then the signal goes anyway); the job stub's 20 s and 1 s; the 2 s in `slow_digest`, `slow_restore` and `slow_drop`; the limits of 18 and 20 s
+- [x] The wait for the `at` line gets a deadline (60 s). When it passes, no signal is sent: the run is killed and ends with a status of its own, which the test reports
+- [x] Every run, those with no signal included, has the watchdog: at its limit it says so, kills the script's process group and the reader, and exits with its own status. The limit (240 s) is longer than the deadlines inside one run added up. An environment variable shortens the deadlines for the broken copies. A test shows that a stub which never ends is cut off and leaves no process
+- [x] The job stub writes its process id, then holds until it is released, its deadline (90 s) passes or its temporary directory is gone. Where a signal is sent nothing releases it. Where none is sent (the `0` case) the run releases it once the reader is gone
+- [x] The `slow_digest`, `slow_restore` and `slow_drop` stubs hold until the run has sent its signal, in the process-group cases too. The release is a file written after the signal that stays, since `slow_drop` holds a second time in the exit handler's own restore
+- [x] `expect_lt(r$secs, 18)` and `expect_lt(r$secs, 20)` go. In the signalled cases of both tests `job end` is asserted absent and the job's process gone
+- [x] A new case: a pass fails with a reader present, the stub that ends the sessions holds, and TERM arrives there. The rows still go back, the copy is dropped and the script says "restored". No test sends a signal once the exit handler has started from a plain failure
+- [x] The file passes in both shells it drives (bash 3.2 and the newer one)
+- [x] The fault shown without load: the stub's `job start` line delayed by 11 s, and separately the signal delayed by 3 s. The file from `main` fails each and the new one passes both
+- [x] Broken copies of `data-raw/recompute_parity.sh` through `LNK_TEST_PARITY` each fail at least one test inside the limit: the jobs are not stopped; only the direct job is stopped, not what it started; the signal traps are gone; the trap's body does not ignore the other signals; the exit handler does not (the new case is for this one); the copy is dropped outside the restoring transaction; the rows are not put back. Record which test each fails. One that none fails is reported as redundant code, not counted as proved
 
 ## Phase 3: Batch 79, two research files (#723)
 
@@ -71,17 +71,17 @@ Move 17's province-wide runs hold the local database of the machine this branch 
 
 ## Phase 4: Batch 80, six small steps (#725), and one join
 
-- [ ] Before building: the backlog's members re-check for batch 80, as /planning-init step 4 gives it
-- [ ] **Release hook.** `.claude/release_hook` with `run: Rscript data-raw/vocabulary_version_fill.R {version}` and `writes: inst/extdata/vocabulary.csv`, added with `git add -f`. Proved in a scratch clone by the merge procedure's own hook runner: a planted `next` row is filled and the one file named; with no `next` row nothing changes; before the version is written it refuses and puts the tree back
-- [ ] `CLAUDE.md`'s rule on `next`: the hand step goes, the check on the tag stays, and a merge done without the procedure still says what to run. `RUNBOOK.md`, "Adding a token", says the same
-- [ ] **Overlay refusal.** Failing tests first, in `tests/testthat/test-lnk_config.R`: each of `parameters_habitat_thresholds`, `parameters_habitat_method`, `species_modelled` and `parameters_mapping_code_rules` with an overlay is refused, by name, in a bundle's own manifest and through a parent; a child that declares the entry again without one loads; an overlay on `wsg_species_presence` still loads; every shipped bundle still loads
-- [ ] The refusal in `R/lnk_config.R`, ahead of the check for a missing overlay file so the message names the real fault, its line in the help, and `man/` rebuilt. Grep `R/` once more for a declared file read by path, so the four are all of them
-- [ ] `RUNBOOK.md` §7 ("Never put an overlay on the thresholds or the method table") and the one sentence of `CLAUDE.md` say that it is refused, for the four files
-- [ ] **Scoring floor.** `data-raw/habitat_variants_score.R` defaults to `--floor=expected`: the option, its comment and the usage line. `research/habitat_scoring.md` changes in both places, the default and what the flag does: it sets the label "floor of record", and a model or bundle variant is decided on the expected count whatever it says. The table's record of step 5 (`found`) stays
-- [ ] `RUNBOOK.md` §8d: `--minutes-exclude=KTSU,OKAN` is said to be an example from 2026-10-23, since both groups have been measured again
-- [ ] `RUNBOOK.md` §6d: the last sentence of "Not yet" (flow from wet, #331) goes
-- [ ] **The export and the lift records,** by the owner's answer, (b): the third table, over the last ten files of the batch's Touches line; where that proves more than a small change, it is filed as an issue of its own naming move 56, and #725's box names it
-- [ ] **The join.** The `--bcfp` views of `data-raw/build_species_views.R` join the mapping codes on `id_segment` and `watershed_group_code`. `data-raw/maps/_lnk_map_compare.R` is left
+- [x] Before building: the backlog's members re-check for batch 80, as /planning-init step 4 gives it
+- [x] **Release hook.** `.claude/release_hook` with `run: Rscript data-raw/vocabulary_version_fill.R {version}` and `writes: inst/extdata/vocabulary.csv`, added with `git add -f`. Proved in a scratch clone by the merge procedure's own hook runner: a planted `next` row is filled and the one file named; with no `next` row nothing changes; before the version is written it refuses and puts the tree back
+- [x] `CLAUDE.md`'s rule on `next`: the hand step goes, the check on the tag stays, and a merge done without the procedure still says what to run. `RUNBOOK.md`, "Adding a token", says the same
+- [x] **Overlay refusal.** Failing tests first, in `tests/testthat/test-lnk_config.R`: each of `parameters_habitat_thresholds`, `parameters_habitat_method`, `species_modelled` and `parameters_mapping_code_rules` with an overlay is refused, by name, in a bundle's own manifest and through a parent; a child that declares the entry again without one loads; an overlay on `wsg_species_presence` still loads; every shipped bundle still loads
+- [x] The refusal in `R/lnk_config.R`, ahead of the check for a missing overlay file so the message names the real fault, its line in the help, and `man/` rebuilt. Grep `R/` once more for a declared file read by path, so the four are all of them
+- [x] `RUNBOOK.md` §7 ("Never put an overlay on the thresholds or the method table") and the one sentence of `CLAUDE.md` say that it is refused, for the four files
+- [x] **Scoring floor.** `data-raw/habitat_variants_score.R` defaults to `--floor=expected`: the option, its comment and the usage line. `research/habitat_scoring.md` changes in both places, the default and what the flag does: it sets the label "floor of record", and a model or bundle variant is decided on the expected count whatever it says. The table's record of step 5 (`found`) stays
+- [x] `RUNBOOK.md` §8d: `--minutes-exclude=KTSU,OKAN` is said to be an example from 2026-10-23, since both groups have been measured again
+- [x] `RUNBOOK.md` §6d: the last sentence of "Not yet" (flow from wet, #331) goes
+- [x] **The export and the lift records,** by the owner's answer, (b): the third table, over the last ten files of the batch's Touches line; where that proves more than a small change, it is filed as an issue of its own naming move 56, and #725's box names it
+- [x] **The join.** The `--bcfp` views of `data-raw/build_species_views.R` join the mapping codes on `id_segment` and `watershed_group_code`. `data-raw/maps/_lnk_map_compare.R` is left
 - [ ] #725's boxes ticked in its body, each with what was done
 
 ## Phase 5: The checks that need a free machine, and the pull request

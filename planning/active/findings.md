@@ -155,3 +155,35 @@ Members: #725.
 | km | the export carries the access code | `NEWS.md` 0.85.0 (#423) |
 
 Read and left as they stand: the walk's 1 m rule (`R/lnk_pipeline_access.R`), the rollup's three columns, that the habitat gate stores no flag for the classification, and the two bcfishpass passages, which name the commit they were read at.
+
+## Phase 2, the parity test (2027-01-01)
+
+**What failed on 2026-12-31 was most likely not the clock.** `main`'s file, started from a script with `&`, fails in exactly four tests, the number #732 reports: a signal during a pass, however it ends, a signal during the last restore, a terminal that closes. Only the INT and QUIT cases in them fail. A shell started with `&` in a script without job control inherits INT and QUIT as ignored, passes that on to all it starts, and bash cannot trap a signal that was ignored when it began. The same file, same machine, load 50 to 60, with the signals at their default passes whole. Which lines failed that day was not recorded, so this is a match, not a proof. `run.sh` now starts through perl, which sets the signals back, and a test ignores them first.
+
+**What rested on the clock, and what it was there to show** (`main` at 60736a3a):
+
+| place | shows | now |
+|---|---|---|
+| 100 tries of 0.1 s for the `at` line, then the signal anyway | that the signal lands in the step named | waits to a deadline; past it nothing is sent, the run is killed and ends 98 |
+| the job stub's `sleep 20`, and `1` in "however it ends" | that the job is running when the signal lands | holds until released, 90 s at most |
+| `sleep 2` in `slow_digest`, `slow_restore`, `slow_drop` | the same, for that statement | holds until the signal has been sent |
+| `expect_lt(secs, 18)` and `(secs, 20)` | that the jobs were stopped, not waited for | no `job end` line, and the job's process gone |
+| no limit on a run without a signal | nothing | every run is cut off at 240 s, ends 99, and leaves no process |
+
+**The timing fault without load.** With the stub's `job start` 11 s late, `main`'s "a signal during a pass" fails (4 expectations) and the new one passes. With the signal 3 s late, `main`'s "however it ends" (10) and "last restore" (30) fail and the new ones pass.
+
+**Broken copies** of `data-raw/recompute_parity.sh`, deadlines at 12 s, failed expectations by test:
+
+| copy | during a pass | no reader | however it ends | while put back | last restore | terminal closes | caller ignores | others |
+|---|---|---|---|---|---|---|---|---|
+| jobs not stopped | 4 | 1 | 20 | | | | 3 | |
+| only the direct job stopped | 4 | 1 | 20 | | | | 3 | |
+| no signal traps | 3 | | 17 | | 17 | 15 | 2 | |
+| the trap's body ignores nothing | | | 4 | | | 27 | | |
+| the exit handler ignores nothing | | | | 30 | | | | |
+| copy dropped outside the transaction | 4 | 1 | 24 | 10 | 40 | 100 | 3 | 2 |
+| rows not put back | 4 | 1 | 48 | 10 | | 80 | 3 | 2 |
+
+Every one fails at least one test, so no line of the script proved redundant. Only "while a failed pass is being put back", the new case, catches the exit handler. None hung: the longest shard took 253 s.
+
+On this Mac at a load near 50 the whole file took 68 s in five shards.

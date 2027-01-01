@@ -5,20 +5,32 @@
 # stands in for a pass's jobs.
 # data-raw/ is .Rbuildignore'd: absent under R CMD check, these skip.
 #
-# LNK_TEST_PARITY points the tests at a mutant copy (proving they fail).
+# Nothing here waits for a length of time (link#732). A stub that stands for a slow
+# step writes its line to `calls` and holds until the run has done what the test is
+# about: sent its signal, or let the job go. Every wait has a deadline, and a run that
+# passes one is killed and reported, so a broken script fails and cannot hang.
+#
+# LNK_TEST_PARITY points the tests at a mutant copy (proving they fail), and
+# LNK_TEST_PARITY_HOLD shortens the deadlines for it: seconds a stub holds, 90 when
+# not set. The others follow from it (parity_run).
 
 parity_world <- function(env = parent.frame()) {
   dr <- testthat::test_path("..", "..", "data-raw")
   src <- Sys.getenv("LNK_TEST_PARITY", file.path(dr, "recompute_parity.sh"))
   testthat::skip_if_not(file.exists(src), "data-raw/recompute_parity.sh absent")
   testthat::skip_if_not(nzchar(hosts_bash()), "no bash >= 5.1 found")
+  testthat::skip_if_not(nzchar(Sys.which("perl")), "perl not installed")
   d <- normalizePath(withr::local_tempdir(.local_envir = env))
   for (x in c("bin", "repo/data-raw")) dir.create(file.path(d, x), recursive = TRUE)
   file.copy(src, file.path(d, "repo", "data-raw", "recompute_parity.sh"))
   file.copy(file.path(dr, "study_area_run.sh"), file.path(d, "repo", "data-raw"))
   exe <- function(name, ...) {
     p <- file.path(d, "bin", name)
-    writeLines(c("#!/bin/bash", sprintf("D=%s", shQuote(d)), ...), p)
+    writeLines(c("#!/bin/bash", sprintf("D=%s", shQuote(d)),
+                 # until the run leaves file $1, the deadline passes, or the test is over
+                 "hold() { local end=$((SECONDS + HOLD))",
+                 '  until [ -e "$D/$1" ] || [ "$SECONDS" -ge "$end" ] || [ ! -d "$D" ]; do sleep 0.1; done; }',
+                 ...), p)
     Sys.chmod(p, "755")
   }
   # One line per transaction, by what it does.
@@ -26,11 +38,12 @@ parity_world <- function(env = parent.frame()) {
       'case "$*" in',
       '  *to_regnamespace*) cat "$D/leftover" "$D/copy_there" 2>/dev/null; exit 0 ;;',
       '  *information_schema.tables*) echo streams_habitat_bt; exit 0 ;;',
-      '  *pg_terminate_backend*) echo "end sessions" >> "$D/calls"; exit 0 ;;',
+      '  *pg_terminate_backend*) echo "end sessions" >> "$D/calls"',
+      '    [ ! -f "$D/slow_end" ] || hold signalled; exit 0 ;;',
       '  *pg_stat_activity*) echo 0; exit 0 ;;',
       '  *"count(DISTINCT"*) echo 1; exit 0 ;;',
       '  *recompute_checksum*) echo tbl,wsg,md5',
-      '    [ ! -f "$D/slow_digest" ] || { rm "$D/slow_digest"; echo digest >> "$D/calls"; sleep 2; }',
+      '    [ ! -f "$D/slow_digest" ] || { rm "$D/slow_digest"; echo digest >> "$D/calls"; hold signalled; }',
       '    n=$(grep -c "^job end" "$D/calls"); d=$(cat "$D/differs" 2>/dev/null)',
       '    [ "$n" = "${d:-x}" ] && m=y || m=x',
       '    for t in streams_access streams_habitat_bt streams_mapping_code; do echo "$t,AAAA,$m"; done; exit 0 ;;',
@@ -41,16 +54,17 @@ parity_world <- function(env = parent.frame()) {
       '  *"CREATE SCHEMA"*) echo "copy" >> "$D/calls"; printf "%s\\n" "$in" > "$D/copy.sql"; echo zz > "$D/copy_there" ;;',
       '  *"DELETE FROM"*) echo "restore" >> "$D/calls"; printf "%s\\n" "$in" > "$D/restore.sql"',
       '    [ ! -f "$D/restore_fails" ] || exit 3',
-      '    [ ! -f "$D/slow_restore" ] || { rm "$D/slow_restore"; sleep 2; }',
+      '    [ ! -f "$D/slow_restore" ] || { rm "$D/slow_restore"; hold signalled; }',
       # the copy goes in the transaction that puts its rows back
-      '    case "$in" in *"DROP SCHEMA"*"COMMIT;"*) [ ! -f "$D/slow_drop" ] || { echo last >> "$D/calls"; sleep 2; }',
+      '    case "$in" in *"DROP SCHEMA"*"COMMIT;"*) [ ! -f "$D/slow_drop" ] || { echo last >> "$D/calls"; hold signalled; }',
       '      rm -f "$D/copy_there"; echo "drop copy" >> "$D/calls" ;; esac ;;',
       "esac")
   exe("Rscript",
       'case "$1" in',
       "  *wsg_recompute_one.R)",
-      '    echo "job start" >> "$D/calls"',
-      '    if [ -f "$D/slow" ]; then s=$(cat "$D/slow"); sleep "${s:-20}"; fi',
+      '    echo $$ >> "$D/job_pids"; echo "job start" >> "$D/calls"',
+      '    [ ! -f "$D/slow" ] || hold released',
+      '    while [ -f "$D/stuck" ]; do sleep 0.1; done',
       '    echo "job end" >> "$D/calls"',
       '    [ ! -f "$D/job_fails" ] || exit 1 ;;',
       "  *fanout_judge.R)",
@@ -59,34 +73,66 @@ parity_world <- function(env = parent.frame()) {
   d
 }
 
-# reader_gone: both outputs go to a reader that has ended before the signal, as
-# `... 2>&1 | tee log` leaves them after Ctrl-C.
+# `during`: the signal to send once `calls` holds the line `at`; "0" sends none and
+# lets a held job go instead. `reader_gone`: both outputs go to a reader that has
+# ended before that, as `... 2>&1 | tee log` leaves them after Ctrl-C. `group`: the
+# signal goes to the script and what it is running, as a closed terminal's does.
+#
+# Returns the jobs still there once the script has ended, in `left`. Status 98 is a
+# run that never wrote `at`, 99 one that did not end: both are killed, and fail the
+# test unless it is about them (`cut_off`).
+#
+# A test run started with & or nohup from a script passes its ignored INT, QUIT or HUP
+# on to all it starts, and a shell cannot trap a signal that was ignored when it began.
+# So run.sh starts through perl, which sets them back; `ignored` are signals to ignore
+# first, to show that it does.
 parity_run <- function(d, before = character(), during = NULL, reader_gone = FALSE,
-                       bash = hosts_bash(), at = "job start", group = FALSE) {
+                       bash = hosts_bash(), at = "job start", group = FALSE,
+                       hold = as.numeric(Sys.getenv("LNK_TEST_PARITY_HOLD", "90")), cut_off = FALSE,
+                       ignored = character()) {
   for (f in setdiff(before, list.files(d))) file.create(file.path(d, f))
   sh <- file.path(d, "run.sh")
-  cmd <- sprintf("%s %s AAAA bcfishpass 2", shQuote(bash),
-                 shQuote(file.path(d, "repo", "data-raw", "recompute_parity.sh")))
-  # job control, or a command started with & ignores INT and QUIT
-  writeLines(if (is.null(during)) cmd else c("set -m",
-    if (reader_gone) c(sprintf("mkfifo %1$s; cat %1$s > /dev/null & r=$!",
-                               shQuote(file.path(d, "out"))),
-                       sprintf("%s > %s 2>&1 &", cmd, shQuote(file.path(d, "out"))))
-    else paste(cmd, "&"),
-    "p=$!",
-    sprintf("for i in $(seq 1 100); do grep -qsx '%s' %s && break; sleep 0.1; done",
-            at, shQuote(file.path(d, "calls"))),
-    if (reader_gone) "kill $r; wait $r 2>/dev/null",
-    # the group: the script and what it is running, as a closed terminal does
-    sprintf("kill -%s %s", during, if (group) "-- -$p" else "$p"), "wait $p"), sh)
-  t0 <- Sys.time()
+  writeLines(c(
+    # job control: the script gets a process group of its own, and a command started
+    # with & would ignore INT and QUIT without it
+    "set -m",
+    sprintf("D=%s; cd \"$D\"; export HOLD=%d; r=", shQuote(d), ceiling(hold)),
+    sprintf("AT_S=%d; LIMIT_S=%d; GONE_S=%d", ceiling(hold * 2 / 3), ceiling(hold * 8 / 3), ceiling(hold / 3)),
+    'cut_off() { kill -KILL -- "-$p" $r 2>/dev/null; wait "$p" $r 2>/dev/null; echo "CUT OFF: $2"; exit "$1"; }',
+    sprintf("set -- %s %s AAAA bcfishpass 2", shQuote(bash),
+            shQuote(file.path(d, "repo", "data-raw", "recompute_parity.sh"))),
+    if (reader_gone) c('mkfifo out; cat out > /dev/null & r=$!', '"$@" < /dev/null > out 2>&1 &')
+    else '"$@" < /dev/null &',
+    "p=$!; echo $p > script_pid; SECONDS=0",
+    if (!is.null(during)) c(
+      sprintf("until grep -qsx %s calls; do", shQuote(at)),
+      sprintf('  kill -0 "$p" 2>/dev/null || grep -qsx %1$s calls || cut_off 98 "ended with no line: "%1$s', shQuote(at)),
+      sprintf('  [ "$SECONDS" -lt "$AT_S" ] || cut_off 98 "no line after $AT_S s: "%s', shQuote(at)),
+      "  sleep 0.1", "done",
+      if (reader_gone) 'kill "$r"; wait "$r" 2>/dev/null; r=',
+      # the file stays: a stub the script runs while it ends finds it there
+      if (during == "0") "touch released"
+      else sprintf('kill -%s %s; touch signalled', during, if (group) '-- "-$p"' else '"$p"')),
+    'while kill -0 "$p" 2>/dev/null; do',
+    '  [ "$SECONDS" -lt "$LIMIT_S" ] || cut_off 99 "still running after $LIMIT_S s"',
+    "  sleep 0.1", "done",
+    'wait "$p"; rc=$?',
+    # a job told to stop may take a moment on a busy machine; one left behind holds on
+    "end=$((SECONDS + GONE_S))",
+    "left() { for j in $(cat job_pids 2>/dev/null); do ! kill -0 $j 2>/dev/null || echo $j; done; }",
+    'while [ -n "$(left)" ] && [ "$SECONDS" -lt "$end" ]; do sleep 0.1; done',
+    'left > jobs_left; exit "$rc"'), sh)
   out <- withr::with_envvar(
     c(PATH = paste(file.path(d, "bin"), Sys.getenv("PATH"), sep = ":"), LNK_SCHEMA = NA),
-    suppressWarnings(system2(hosts_bash(), sh, stdout = TRUE, stderr = TRUE)))
-  calls <- file.path(d, "calls")
-  list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L,
-       calls = if (file.exists(calls)) readLines(calls) else character(),
-       secs = as.numeric(difftime(Sys.time(), t0, units = "secs")))
+    suppressWarnings(system2(hosts_bash(), c("-c", shQuote(paste0(
+      if (length(ignored)) sprintf("trap '' %s; ", paste(ignored, collapse = " ")),
+      "exec perl -e '$SIG{$_} = q(DEFAULT) for qw(HUP INT QUIT PIPE TERM); exec @ARGV' ",
+      shQuote(hosts_bash()), " ", shQuote(sh)))), stdout = TRUE, stderr = TRUE)))
+  lines <- function(f) if (file.exists(file.path(d, f))) readLines(file.path(d, f)) else character()
+  r <- list(out = paste(out, collapse = "\n"), status = attr(out, "status") %||% 0L,
+            calls = lines("calls"), left = lines("jobs_left"))
+  if (!cut_off && r$status %in% c(98L, 99L)) testthat::fail(r$out)
+  r
 }
 
 test_that("a clean run puts the rows back and drops its copy once", {
@@ -123,7 +169,7 @@ test_that("a signal during a pass stops its jobs, then puts the rows back", {
     # the job never got to its end, and nothing is put back before its session is over
     expect_identical(r$calls, c("copy", "job start", "end sessions", "restore", "drop copy"),
                      info = sig)
-    expect_lt(r$secs, 18)
+    expect_identical(r$left, character(), info = sig)
   }
 })
 
@@ -131,6 +177,7 @@ test_that("a signal puts the rows back when nothing reads the output any more", 
   d <- parity_world()
   r <- parity_run(d, before = "slow", during = "TERM", reader_gone = TRUE)
   expect_identical(r$calls, c("copy", "job start", "end sessions", "restore", "drop copy"))
+  expect_identical(r$left, character())
   expect_gt(r$status, 0L)
 })
 
@@ -145,15 +192,25 @@ test_that("however it ends, with or without a reader, in either bash, the rows g
     if (sig == "0" && !gone) next   # a clean run, below
     for (fails in if (sig == "0") c(TRUE, FALSE) else FALSE) {
       d <- parity_world()
-      writeLines("1", file.path(d, "slow"))
-      if (fails) file.create(file.path(d, "job_fails"))
-      r <- parity_run(d, during = sig, reader_gone = gone, bash = b)
+      r <- parity_run(d, before = c("slow", if (fails) "job_fails"), during = sig, reader_gone = gone, bash = b)
       what <- paste(b, sig, gone, fails)
       expect_identical(tail(r$calls, 3L), c("end sessions", "restore", "drop copy"), info = what)
       expect_identical(sum(r$calls == "restore"), 1L, info = what)
       expect_gt(r$status, 0L, label = what)
-      expect_lt(r$secs, 20, label = what)
+      expect_identical("job end" %in% r$calls, sig == "0", info = what)
+      expect_identical(r$left, character(), info = what)
     }
+  }
+})
+
+test_that("a signal while a failed pass is being put back does not stop that", {
+  for (b in parity_shells()) for (sig in c("TERM", "INT", "HUP", "QUIT", "PIPE")) {
+    r <- parity_run(parity_world(), before = c("job_fails", "slow_end"), during = sig, bash = b,
+                    at = "end sessions")
+    expect_identical(r$status, 1L, info = paste(b, sig))
+    expect_identical(r$calls, c("copy", "job start", "job end", "end sessions", "restore", "drop copy"),
+                     info = paste(b, sig))
+    expect_match(r$out, "restored; fresh is as it was", info = paste(b, sig))
   }
 })
 
@@ -216,4 +273,35 @@ test_that("a copy left by an earlier run is refused, and nothing is touched", {
   expect_identical(r$status, 1L)
   expect_match(r$out, "FATAL: the schema zz_lnk_parity_bak is there", fixed = TRUE)
   expect_length(r$calls, 0L)
+})
+
+# The harness itself: a script that waits for ever fails a test, and leaves nothing.
+test_that("a run that does not end is cut off, with its jobs", {
+  d <- parity_world()
+  r <- parity_run(d, before = "stuck", hold = 3, cut_off = TRUE)
+  expect_identical(r$status, 99L, info = r$out)
+  expect_match(r$out, "CUT OFF: still running after 8 s", fixed = TRUE)
+  pids <- as.integer(c(readLines(file.path(d, "script_pid")), readLines(file.path(d, "job_pids"))))
+  expect_length(pids, 2L)
+  # a killed job's entry goes when the system has collected it
+  for (i in 1:100) if (any(tools::pskill(pids, 0L))) Sys.sleep(0.1)
+  expect_false(any(tools::pskill(pids, 0L)))
+})
+
+test_that("a line that never comes sends no signal", {
+  d <- parity_world()
+  r <- parity_run(d, before = "slow", during = "TERM", at = "never", hold = 3, cut_off = TRUE)
+  expect_identical(r$status, 98L, info = r$out)
+  expect_match(r$out, "CUT OFF: no line after 2 s: never", fixed = TRUE)
+  expect_false(file.exists(file.path(d, "signalled")))
+  r <- parity_run(parity_world(), during = "TERM", at = "never", cut_off = TRUE)
+  expect_match(r$out, "CUT OFF: ended with no line: never", fixed = TRUE)
+})
+
+test_that("signals the caller ignores still reach the script", {
+  for (sig in c("INT", "QUIT", "HUP")) {
+    r <- parity_run(parity_world(), before = "slow", during = sig, ignored = c("INT", "QUIT", "HUP"))
+    expect_identical(r$calls, c("copy", "job start", "end sessions", "restore", "drop copy"), info = sig)
+    expect_identical(r$left, character(), info = sig)
+  }
 })
