@@ -145,3 +145,7 @@ mandate; the merge stays with me.
 - `default`'s last copy took 53.7 min against 16 to 17 for the other two: the dispatcher was short of memory and shared with other jobs.
 - Host speeds and build minutes recorded from both runs; the dispatcher's leg of the minimal run is left out by the script (LNTH).
 - Phases 3 to 5 and the publish are held on fresh#435 (`task_plan.md`, Phase 3).
+
+- Stopped here (20:35 UTC): the owner decides what follows once fresh#435 is measured: whether both builds stand or are built again with a fix, then Phase 3 or a rebuild, and the publish of `default`. Before the next gate: merge `origin/main`.
+
+waits-on: owner
