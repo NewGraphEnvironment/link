@@ -75,15 +75,15 @@ The gate is asked when move 56 is planned, not by this pass. Batch 80 holds its 
 - [x] Step 7: after a duplicate search, file the split issue first and write its number over #90002, then file the umbrella and write its number over #90001. Run the tick check, `lanes` and the model check. No closure is posted
 - [x] The hand edits `findings.md` lists: the bodies of #723, #725, #203 and #731, and one line in the infrastructure repository. Then step 7's umbrella block with `MOVES="56"`, and again after any later edit to `planning/backlog.md`; its member tables read #723's and #725's new titles
 - [x] Step 8 on this branch, never the default branch
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push
 - [ ] `/planning-archive`
 - [ ] `/gh-pr-push`, after the push re-read over the archived `findings.md` (`FROZEN=`), the PR body carrying `Closes #734` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the tick check and coverage check stand in)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes; the tick check and coverage check stand in)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
