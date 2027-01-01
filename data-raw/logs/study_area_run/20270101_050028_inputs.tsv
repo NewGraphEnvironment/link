@@ -1,0 +1,17 @@
+host	table_name	version_id	content_md5	n_rows	loaded_at	notes
+dispatcher	bcfishobs.observations	1798523115359		375962	2027-01-01T05:01:48Z	
+dispatcher	cabd.dams		9c1a9af326bd00e3e5e5ecd0b736a667	2605	2027-01-01T05:00:58Z	CABD API; no version handle
+dispatcher	fresh.modelled_stream_crossings	1798577373989		523341	2027-01-01T05:01:26Z	
+dispatcher	whse_fish.pscis_assessment_svw		1005340342bc1882b5794ff735e53203	19905	2027-01-01T05:00:54Z	bcdata bc2pg; no version handle
+job1	bcfishobs.observations	1798523115359		375962	2027-01-01T05:31:52Z	
+job1	cabd.dams		9c1a9af326bd00e3e5e5ecd0b736a667	2605	2027-01-01T05:31:23Z	CABD API; no version handle
+job1	fresh.modelled_stream_crossings	1798577373989		523341	2027-01-01T05:31:38Z	
+job1	whse_fish.pscis_assessment_svw		1005340342bc1882b5794ff735e53203	19905	2027-01-01T05:31:20Z	bcdata bc2pg; no version handle
+job2	bcfishobs.observations	1798523115359		375962	2027-01-01T05:31:43Z	
+job2	cabd.dams		9c1a9af326bd00e3e5e5ecd0b736a667	2605	2027-01-01T05:31:15Z	CABD API; no version handle
+job2	fresh.modelled_stream_crossings	1798577373989		523341	2027-01-01T05:31:29Z	
+job2	whse_fish.pscis_assessment_svw		1005340342bc1882b5794ff735e53203	19905	2027-01-01T05:31:12Z	bcdata bc2pg; no version handle
+job3	bcfishobs.observations	1798523115359		375962	2027-01-01T05:31:34Z	
+job3	cabd.dams		9c1a9af326bd00e3e5e5ecd0b736a667	2605	2027-01-01T05:31:07Z	CABD API; no version handle
+job3	fresh.modelled_stream_crossings	1798577373989		523341	2027-01-01T05:31:22Z	
+job3	whse_fish.pscis_assessment_svw		1005340342bc1882b5794ff735e53203	19905	2027-01-01T05:31:05Z	bcdata bc2pg; no version handle

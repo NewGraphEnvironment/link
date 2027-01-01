@@ -1,0 +1,2 @@
+sampled_utc	wsg	role	pid	leader_pid	blocks_pid	state	wait_event_type	wait_event	query_start	query	load1	load5	load15	n_active
+2027-01-01T07:08:02Z	QUES	leader	36820			active			2027-01-01T06:57:51Z	CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line_key, downstream_route_measure, wscode_ltre	4.92	6.81	12.89	1

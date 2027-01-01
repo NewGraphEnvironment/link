@@ -1,0 +1,15 @@
+logs: data-raw/logs/default_run_502/checks/run_default_minimal
+driver exit                  PASS
+study_area_verify.sql        PASS
+verify negative cases        PASS
+TS names the run_uid         PASS
+recompute_audit.R            FAIL: exit 1, pairs '2191', ok '2172' (see recompute_audit.log)
+phases: model on dispatcher  PASS
+phases: model on job1        PASS
+phases: model on job2        PASS
+phases: model on job3        PASS
+no host kept                 PASS
+cloud hosts burned           PASS
+outside_readers.tsv          PASS
+REHEARSAL: FAIL
+check exit 1

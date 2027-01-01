@@ -1,0 +1,14 @@
+last build finished, per theunterminated quoted string
+
+        last_build_end         
+-------------------------------
+ 2027-01-01 11:32:20.494706+00
+(1 row)
+
+eachunterminated quoted string
+
+ groups |          first_start          |           last_end           | started_after_every_build | unfinished 
+--------+-------------------------------+------------------------------+---------------------------+------------
+    241 | 2027-01-01 11:36:56.766455+00 | 2027-01-01 11:51:17.52101+00 |                       241 |          0
+(1 row)
+

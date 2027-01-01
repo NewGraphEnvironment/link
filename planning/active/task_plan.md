@@ -66,14 +66,16 @@ Mechanism, decided in the plan (2026-12-30):
 - [x] `lnk_vocabulary_resolve()` for every bundle to be run, saved. Expected before #717: `cut-min-2` and `cut-full-top-5`, both `acc-v11 grad-seg q-fwapg` (`tokens_expected.csv`: as expected, all `acc-v11`)
 - [x] Pre-run gates for `default_minimal`, then `default`. 13 picks each (QUES, BULK, SETN, TOAD, LFRA, TAKL, HARR, OKAN, CLRH, UPCE, UNRS, HORS, SAJR), about an hour each on a quiet database (both pass, 13 of 13, at `2b93094c`)
 - [x] Pack with `study_area_buckets.R --atom=group --focal=<all 246 groups> --minutes-schema=fresh_default --host-names=<...> --plan-out=<...>`. The printed lists total 241 before anything is launched. No `--minutes-exclude`: KTSU's and OKAN's November minutes are normal; the run decisions written to `progress.md`, one line each
-- [ ] `--preflight-only` for both, then launch `default_minimal` detached: `--buckets-exact --refresh-primitives --recompute-jobs=8 --statement-timeout=30 --auto-install`
-- [ ] Its checks (below), then the same for `default`, from the same commit. If the observations moved in between: the gate again with no `--since`, then minimal again
-- [ ] A group that fails is modelled again under the same run_uid, then `--recompute-only`. A host the driver keeps holds the only copy of its groups: it is never deleted before they are copied
-- [ ] `host_speeds_calibrate.R` and `build_minutes_append.R` after each cloud run
+- [x] `--preflight-only` for both, then launch `default_minimal` detached: `--buckets-exact --refresh-primitives --recompute-jobs=8 --statement-timeout=30 --auto-install`
+- [x] Its checks (below), then the same for `default`, from the same commit. If the observations moved in between: the gate again with no `--since`, then minimal again
+- [x] A group that fails is modelled again under the same run_uid, then `--recompute-only`. A host the driver keeps holds the only copy of its groups: it is never deleted before they are copied
+- [x] `host_speeds_calibrate.R` and `build_minutes_append.R` after each cloud run
 
 **Checks for every run:** `rehearsal_418/check.sh` at 241 groups; `provincial_246/verify_extra.sql`; the tokens, one clean link commit and one fresh commit on every row of the run; no host kept and no cloud machine left. A run on the dispatcher alone writes no `<TS>_consolidate_state.tsv`, so there `check.sh` fails its audit line: read the audit from `<TS>_recompute_audit.log`; `<schema>.pscis` filled (#529); `run.log` redacted before it is committed.
 
 ## Phase 3: The parent table and the parent build (#490)
+
+**HELD (the owner, 2027-01-01, #502's body, "Settled before the runs"):** nothing in Phases 3 to 5 starts until fresh#435 (`frs_barriers_minimal()` can lose every barrier on a line) is measured and the owner has seen what it found. Decision 5's publish of `default` (Phase 6) waits with it, since a fix could change what `default` holds.
 
 - [ ] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
 - [ ] `streams_parent_build.R` on the new pair, then `--verify`, into `data-raw/logs/streams_parent_502/`: 241 groups, none stale

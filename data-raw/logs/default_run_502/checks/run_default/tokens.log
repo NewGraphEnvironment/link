@@ -1,0 +1,16 @@
+every log row of the run, by finished state, tokens and versions
+ finished |   token_cut    | token_acc | token_grad | token_flow |   link   | link_dirty | fresh_version |  fresh   | fresh_dirty | crate_version | config_drift | bcfp_model_version  | n_rows | n_groups 
+----------+----------------+-----------+------------+------------+----------+------------+---------------+----------+-------------+---------------+--------------+---------------------+--------+----------
+ t        | cut-full-top-5 | acc-v11   | grad-seg   | q-fwapg    | 2ef9b9ec | f          | 0.68.1        | 958b6f93 | f           | 0.29.0        | f            | v0.7.15-60-gff36d9f |    241 |      241
+(1 row)
+
+ n_groups | not_this_run 
+----------+--------------
+      241 |            0
+(1 row)
+
+ pscis_rows | pscis_groups 
+------------+--------------
+      16916 |          130
+(1 row)
+

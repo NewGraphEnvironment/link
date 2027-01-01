@@ -1,0 +1,100 @@
+From https://github.com/NewGraphEnvironment/link
+   2da2db35..9557e8be  main                  -> origin/main
+ * [new branch]        441-leftover-run-logs -> origin/441-leftover-run-logs
+ * [new branch]        480-leftover-run-logs-link-480-run -> origin/480-leftover-run-logs-link-480-run
+ * [new branch]        502-backlog-move-17-province-wide-builds-at -> origin/502-backlog-move-17-province-wide-builds-at
+ * [new branch]        593-leftover-run-logs-link-593-build -> origin/593-leftover-run-logs-link-593-build
+ * [new branch]        734-backlog-sweep-2027-01-01 -> origin/734-backlog-sweep-2027-01-01
+   8f6beb74..ff1226f3  gh-pages              -> origin/gh-pages
+ * [new tag]           v0.100.0              -> v0.100.0
+ * [new tag]           v0.101.0              -> v0.101.0
+ * [new tag]           v0.101.1              -> v0.101.1
+ * [new tag]           v0.102.0              -> v0.102.0
+ * [new tag]           v0.103.0              -> v0.103.0
+ * [new tag]           v0.104.0              -> v0.104.0
+ * [new tag]           v0.105.0              -> v0.105.0
+ * [new tag]           v0.106.0              -> v0.106.0
+ * [new tag]           v0.106.1              -> v0.106.1
+ * [new tag]           v0.107.0              -> v0.107.0
+ * [new tag]           v0.107.1              -> v0.107.1
+ * [new tag]           v0.108.0              -> v0.108.0
+ * [new tag]           v0.108.1              -> v0.108.1
+ * [new tag]           v0.108.2              -> v0.108.2
+ * [new tag]           v0.109.0              -> v0.109.0
+ * [new tag]           v0.110.0              -> v0.110.0
+ * [new tag]           v0.111.0              -> v0.111.0
+ * [new tag]           v0.112.0              -> v0.112.0
+ * [new tag]           v0.112.1              -> v0.112.1
+ * [new tag]           v0.112.2              -> v0.112.2
+ * [new tag]           v0.112.3              -> v0.112.3
+ * [new tag]           v0.112.4              -> v0.112.4
+ * [new tag]           v0.113.0              -> v0.113.0
+ * [new tag]           v0.114.0              -> v0.114.0
+ * [new tag]           v0.114.1              -> v0.114.1
+ * [new tag]           v0.114.2              -> v0.114.2
+ * [new tag]           v0.115.0              -> v0.115.0
+ * [new tag]           v0.115.1              -> v0.115.1
+ * [new tag]           v0.115.2              -> v0.115.2
+ * [new tag]           v0.115.3              -> v0.115.3
+ * [new tag]           v0.116.0              -> v0.116.0
+ * [new tag]           v0.117.0              -> v0.117.0
+ * [new tag]           v0.117.1              -> v0.117.1
+ * [new tag]           v0.118.0              -> v0.118.0
+ * [new tag]           v0.119.0              -> v0.119.0
+ * [new tag]           v0.120.0              -> v0.120.0
+ * [new tag]           v0.121.0              -> v0.121.0
+ * [new tag]           v0.121.1              -> v0.121.1
+ * [new tag]           v0.122.0              -> v0.122.0
+ * [new tag]           v0.123.0              -> v0.123.0
+ * [new tag]           v0.124.0              -> v0.124.0
+ * [new tag]           v0.125.0              -> v0.125.0
+ * [new tag]           v0.126.0              -> v0.126.0
+ * [new tag]           v0.127.0              -> v0.127.0
+ * [new tag]           v0.128.0              -> v0.128.0
+ * [new tag]           v0.129.0              -> v0.129.0
+ * [new tag]           v0.129.1              -> v0.129.1
+ * [new tag]           v0.129.2              -> v0.129.2
+ * [new tag]           v0.129.3              -> v0.129.3
+ * [new tag]           v0.84.0               -> v0.84.0
+ * [new tag]           v0.85.0               -> v0.85.0
+ * [new tag]           v0.86.0               -> v0.86.0
+ * [new tag]           v0.86.1               -> v0.86.1
+ * [new tag]           v0.87.0               -> v0.87.0
+ * [new tag]           v0.88.0               -> v0.88.0
+ * [new tag]           v0.89.0               -> v0.89.0
+ * [new tag]           v0.90.0               -> v0.90.0
+ * [new tag]           v0.91.0               -> v0.91.0
+ * [new tag]           v0.92.0               -> v0.92.0
+ * [new tag]           v0.93.0               -> v0.93.0
+ * [new tag]           v0.94.0               -> v0.94.0
+ * [new tag]           v0.95.0               -> v0.95.0
+ * [new tag]           v0.95.1               -> v0.95.1
+ * [new tag]           v0.95.2               -> v0.95.2
+ * [new tag]           v0.96.0               -> v0.96.0
+ * [new tag]           v0.97.0               -> v0.97.0
+ * [new tag]           v0.98.0               -> v0.98.0
+ * [new tag]           v0.99.0               -> v0.99.0
+branch '502-backlog-move-17-province-wide-builds-at' set up to track 'origin/502-backlog-move-17-province-wide-builds-at'.
+HEAD is now at 2ef9b9ec Both pre-run gates pass; the source data's load stamps (#502)
+✔ Built link 0.129.3 (22.9s)
+✔ Installed link 0.129.3 (local) (270ms)
+✔ 1 pkg + 55 deps: kept 44, upd 3, dld 3 (NA B) [1m 25.5s]
+=== provenance: link_sha=2ef9b9ecc207 dirty=false fresh_sha=958b6f938d62
+[preflight] fresh 0.68.1 (floor 0.68.1) - OK, all required symbols present
+=== link: 0.129.3 fresh: 0.68.1
+NOTICE:  column "content_md5" of relation "source_artifact" already exists, skipping
+
+[artifact] probed 252 artifacts (0 without a version id)
+Stamped data-raw/logs/bcfp_baselines.csv with bcfp build v0.7.15-60-gff36d9f (head_sha=ff36d9f)
+snapshot_bcfp.sh: complete.
+
+NOTICE:  column "outcome" of relation "log_parameters_barrier_rules" already exists, skipping
+
+NOTICE:  column "date" of relation "log_parameters_barrier_rules" already exists, skipping
+
+NOTICE:  column "source" of relation "log_parameters_barrier_rules" already exists, skipping
+
+NOTICE:  column "notes" of relation "log_parameters_barrier_rules" already exists, skipping
+
+=== lnk_persist_init done
+=== READY

@@ -1,0 +1,89 @@
+=== study_area_run 20270101_121114 ===
+  run_uid:      20270101_121114-405b75de
+  run_label:    default-provincial-502
+  config:       default
+  branch:       502-backlog-move-17-province-wide-builds-at (cyphers run this ref)
+  persist:      fresh_default
+  cyphers:      job1 job2 job3 (3)
+  workers:      <none> (0; persistent, never burned)
+  log dir:      /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run
+  vintage max:  7 d
+  recompute -j: 8
+  recompute:    early (each group once it and every group it reads have landed; link#374)
+  statement:    30 min per modelling statement (PGOPTIONS, both legs); recompute 10 min (wsg_recompute_one.R)
+  stall:        samples after 10 (or half the bound, if shorter) min on one statement (LNK_STALL_AFTER_MIN, both legs; <TS>_stall_<WSG>.tsv)
+  buckets:      exact (--buckets-exact; each --focal= list as given; the recompute settles access)
+  MODE:         --preflight-only (no spend; writes only its own logs)
+=== pre-flight (local; pre-spend) ===
+  ✓ dispatcher fresh provides what the pipeline calls
+  ✓ output tokens: cut-full-top-5 acc-v11 grad-seg q-fwapg 
+  ✓ origin/502-backlog-move-17-province-wide-builds-at is at HEAD
+  ✓ fwapg_sha 9d1ed83bb53a (exported to all hosts)
+  ✓ fresh_sha 958b6f938d62 (clean)
+  ✓ pre-run gate: gate passed at 2b93094ccab7 (2027-01-01 04:58 UTC), range from 4dfbfa4980eb: QUES:pass,BULK:pass,SETN:pass,LFRA:pass,TOAD:pass,OKAN:pass,HARR:pass,TAKL:pass,UPCE:pass,CLRH:pass,HORS:pass,UNRS:pass,SAJR:pass
+  ✓ bcfp reference pinned at v0.7.15-60-gff36d9f, built 2026-12-30T03:37:58Z (exported to all hosts)
+    ok   discharge (fwapg) loaded: whse_basemapping.fwa_stream_networks_discharge
+  ✓ discharge (fwapg) loaded on the dispatcher
+    [preflight] primitive vintage (window 7 d) - OK, oldest 0.3 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, statistics: 0, none: 0]
+  ✓ dispatcher primitives within 7 d
+  WARN: 3 cloud host(s) load primitives at prep; the real launch needs
+        --refresh-primitives so the dispatcher loads minutes before them
+  ✓ doctl token valid (DO API reachable)
+  ✓ tofu do_token valid (HTTP 200 /v2/account)
+  ✓ tofu s3 backend reachable
+  ✓ pre-flight clean (tunnel-free)
+=== --preflight-only: local gates passed; exiting before spin ===
+=== decisions for this run ===
+  config:       default (alternative: bcfishpass, the parity bundle)
+  persist:      fresh_default (alternative: fresh, which the bcfishpass build writes)
+  focal / closure / species (config x presence):
+  focal FRCN,LNIC,LNTH,DOGC,SHUL,TWAC,NARC,SAJR,QUES,TASR,HORS,TABR,EUCH,NAZR,WILL,STUR,UFRA,CHES,FRAN,LNRS,LTRE,UTRE,UEUT,MMUS,MDEA,DEAL,LBTN,PINE,PCEA,MILL,UHAF,CRKD,INGR,OSPK,FIRE,LISR,STIR,MESC,MSTR,TUYR,KAKC,KLAR,PITR,USTK,LARL,KOTL,SLOC,KOTR,COLR,KLUM,ZYMO,SUST,USKE,KINR,LBIR,UBIR,TESR,SWIR,NAHR,LPET,TSEA,GOLD,HOLB,KLIN,KUMR,MBNK,NECL,SQAM,TAHS,TOBA,UNUR: 71 kept
+    BT,CH,CM,CO,KO,PK,RB,SK,ST: 4 groups (FRCN,KLUM,KLIN,SQAM)
+    BT,CH,CO,KO,PK,RB,ST: 1 group (LNIC)
+    BT,CH,CO,KO,PK,RB,SK,ST: 3 groups (LNTH,QUES,ZYMO)
+    BT,CH,CO,PK,RB,SK: 1 group (DOGC)
+    BT,CH,CO,KO,PK,RB,SK,ST,WCT: 1 group (SHUL)
+    BT,CH,CO,KO,RB: 2 groups (TWAC,WILL)
+    BT,CH,CO,KO,PK,RB: 1 group (NARC)
+    CO,KO,PK,RB,SK: 1 group (SAJR)
+    BT,CH,CO,KO,RB,SK,ST: 2 groups (TASR,HORS)
+    BT,CH,RB: 1 group (TABR)
+    BT,CH,KO,RB: 1 group (EUCH)
+    CH,CO,KO,RB: 1 group (NAZR)
+    BT,CH,RB,SK: 1 group (STUR)
+    BT,CH,KO,RB,SK: 4 groups (UFRA,CHES,FRAN,LTRE)
+    KO,RB: 1 group (LNRS)
+    BT,RB,SK: 1 group (UTRE)
+    BT,KO,RB: 1 group (UEUT)
+    BT,GR,RB: 6 groups (MMUS,MDEA,LBTN,PINE,UHAF,KLAR)
+    BT,GR: 1 group (DEAL)
+    BT,GR,KO,RB: 4 groups (PCEA,INGR,OSPK,FIRE)
+    GR: 3 groups (MILL,LPET,TSEA)
+    BT,RB: 1 group (CRKD)
+    BT,CH,CM,CO,GR,PK,RB,SK,ST: 1 group (LISR)
+    CH,CO,GR,PK,RB,SK,ST: 1 group (STIR)
+    CH,RB,ST: 1 group (MESC)
+    BT,GR,RB,ST: 1 group (MSTR)
+    BT,CH,CO,GR,KO,SK: 1 group (TUYR)
+    CO,RB,SK: 1 group (KAKC)
+    RB: 1 group (PITR)
+    GR,RB,SK,ST: 1 group (USTK)
+    BT,KO,RB,WCT: 4 groups (LARL,KOTL,SLOC,COLR)
+    BT,RB,WCT: 1 group (KOTR)
+    BT,CH,CM,CO,PK,RB,SK,ST: 1 group (SUST)
+    BT,CH,CO,RB,SK,ST: 2 groups (USKE,LBIR)
+    BT,CH,CO,PK,RB,SK,ST: 1 group (KINR)
+    BT,CH,CO,RB,ST: 1 group (UBIR)
+    CH,GR,RB: 1 group (TESR)
+    BT,CH,GR: 1 group (SWIR)
+    CH,CO,GR,KO,PK,RB,SK,ST: 1 group (NAHR)
+    CH,CM,CO,KO,PK,RB,SK,ST: 5 groups (GOLD,HOLB,KUMR,NECL,TOBA)
+    CM,CO,PK,SK: 1 group (MBNK)
+    CH,CM,CO,PK,RB,SK,ST: 1 group (TAHS)
+    BT,CH,CM,CO,PK,RB,SK: 1 group (UNUR)
+  line rule:    no groups added (--buckets-exact lists are the operator's; alternative: closure mode adds them, link#546)
+  primitives:   not reloaded; [preflight] primitive vintage (window 7 d) - OK, oldest 0.3 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, s
+  working:      each working_<wsg> dropped once its log row closes (alternative: --keep-working)
+  post-condition: every group the 241 checked run group(s)' recompute checks read is in the run or held in fresh_default (0.0 s)
+  NOT CHECKED (require live cyphers): host parity, cypher primitive vintage.
+  ✓ redacted host addresses in 1 log file(s)

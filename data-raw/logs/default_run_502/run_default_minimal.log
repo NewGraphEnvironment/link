@@ -1,0 +1,358 @@
+=== study_area_run 20270101_050028 ===
+  run_uid:      20270101_050028-584503ba
+  run_label:    default_minimal-provincial-502
+  config:       default_minimal
+  branch:       502-backlog-move-17-province-wide-builds-at (cyphers run this ref)
+  persist:      fresh_default_minimal
+  cyphers:      job1 job2 job3 (3)
+  workers:      <none> (0; persistent, never burned)
+  log dir:      /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run
+  vintage max:  7 d
+  recompute -j: 8
+  recompute:    early (each group once it and every group it reads have landed; link#374)
+  statement:    30 min per modelling statement (PGOPTIONS, both legs); recompute 10 min (wsg_recompute_one.R)
+  stall:        samples after 10 (or half the bound, if shorter) min on one statement (LNK_STALL_AFTER_MIN, both legs; <TS>_stall_<WSG>.tsv)
+  buckets:      exact (--buckets-exact; each --focal= list as given; the recompute settles access)
+  phases:       /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_phases.tsv
+=== --refresh-primitives: snapshot_bcfp.sh --with-bcfp-views --force ===
+  ✓ primitives refreshed (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_snapshot.log)
+  [phase] refresh ok 2027-01-01T05:00:29Z -> 2027-01-01T05:21:19Z (20.8 min)
+=== pre-flight (local; pre-spend) ===
+  ✓ dispatcher fresh provides what the pipeline calls
+  ✓ output tokens: cut-min-2 acc-v11 grad-seg q-fwapg 
+  ✓ origin/502-backlog-move-17-province-wide-builds-at is at HEAD
+  ✓ fwapg_sha 9d1ed83bb53a (exported to all hosts)
+  ✓ fresh_sha 958b6f938d62 (clean)
+  ✓ pre-run gate: gate passed at 2b93094ccab7 (2027-01-01 03:34 UTC), range from 193cb8aa4013: QUES:pass,BULK:pass,SETN:pass,TOAD:pass,LFRA:pass,TAKL:pass,HARR:pass,OKAN:pass,CLRH:pass,UPCE:pass,UNRS:pass,HORS:pass,SAJR:pass
+  ✓ bcfp reference pinned at v0.7.15-60-gff36d9f, built 2026-12-30T03:37:58Z (exported to all hosts)
+    ok   discharge (fwapg) loaded: whse_basemapping.fwa_stream_networks_discharge
+  ✓ discharge (fwapg) loaded on the dispatcher
+    [preflight] primitive vintage (window 7 d) - OK, oldest 0.0 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, statistics: 0, none: 0]
+  ✓ dispatcher primitives within 7 d
+  ✓ doctl token valid (DO API reachable)
+  ✓ tofu do_token valid (HTTP 200 /v2/account)
+  ✓ tofu s3 backend reachable
+  ✓ pre-flight clean (tunnel-free)
+=== resolve exact buckets (--buckets-exact; order as given, species filter only) ===
+  dispatcher (focal=LFRA,CHWK,LNTH,ADMS,DOGC,NICL,SHUL,USHU,LCHR,BIGC,SAJR,QUES,TASR,HORS,TABR,EUCL,LSAL,NAZR,BOWR,CHIL,FRAN,LEUT,DRIR,MFRT,LMUS,ULRD,LKEC,MPRO,USIK,MDEA,DEAL,TURN,GATA,UBTN,CARP,FINL,LOMI,OSPK,FOXR,LISR,ISKR,MSTR,KAKC,UISR,SPAT,LARL,SLOC,UARL,CLRH,KOTR,KHOR,LKEL,MORR,USKE,KINR,LBIR,TAYR,GLAR,TSEA,SAHD,TUTR,ATNA,TSAY,KITL,JERV,KHTZ,KLIN,KTSU,OWIK,SIML,TAHS,TOBA): LFRA,CHWK,LNTH,ADMS,DOGC,NICL,SHUL,USHU,LCHR,BIGC,SAJR,QUES,TASR,HORS,TABR,EUCL,LSAL,NAZR,BOWR,CHIL,FRAN,LEUT,DRIR,MFRT,LMUS,ULRD,LKEC,MPRO,USIK,MDEA,DEAL,TURN,GATA,UBTN,CARP,FINL,LOMI,OSPK,FOXR,LISR,ISKR,MSTR,KAKC,UISR,SPAT,LARL,SLOC,UARL,CLRH,KOTR,KHOR,LKEL,MORR,USKE,KINR,LBIR,TAYR,GLAR,TSEA,SAHD,TUTR,ATNA,TSAY,KITL,JERV,KHTZ,KLIN,KTSU,OWIK,SIML,TAHS,TOBA
+  cy[job1] (focal=BONP,DEAD,LNIC,STHM,CLWR,UNTH,MFRA,TWAC,BLAR,LCHL,MORK,NECR,CHES,STUL,LNRS,UTRE,DUNE,LFRT,LIAR,UFRT,LRAN,UPRO,KISK,MURR,UPCE,PCEA,MILL,PARA,FINA,INGR,MESI,TOOD,MESC,PITR,KOTL,BULL,COLR,KLUM,KISP,SUST,LNAR,UNAR,NAKR,KUSR,BELA,LDEN,CLAY,GOLD,HOLB,HOMA,KITR,MORI,NEVI,PARK,SEYM,SMOK): BONP,DEAD,LNIC,STHM,CLWR,UNTH,MFRA,TWAC,BLAR,LCHL,MORK,NECR,CHES,STUL,LNRS,UTRE,DUNE,LFRT,LIAR,UFRT,LRAN,UPRO,KISK,MURR,UPCE,PCEA,MILL,PARA,FINA,INGR,MESI,TOOD,MESC,PITR,KOTL,BULL,COLR,KLUM,KISP,SUST,LNAR,UNAR,NAKR,KUSR,BELA,LDEN,CLAY,GOLD,HOLB,HOMA,KITR,MORI,NEVI,PARK,SEYM,SMOK
+  cy[job2] (focal=FRCN,BBAR,GUIC,MAHD,MURT,BRID,CHIR,NARC,UCHR,COTR,MCGR,MUSK,UFRA,HERR,LTRE,MIDR,TAKL,BEAV,FONT,LPRO,LSIK,DEAR,BLUR,UKEC,FROG,PINE,LHAF,UHAF,NATR,CRKD,FIRE,LSTR,BARR,TAHR,USTK,SMAR,CANO,LSKE,BULK,MSKE,JENR,SWIR,UJER,INKR,BRKS,COWN,KEEC,KNIG,KSHR,LRDO,NBNK,NIMP,PORI,SQAM,UNUR,WORC): FRCN,BBAR,GUIC,MAHD,MURT,BRID,CHIR,NARC,UCHR,COTR,MCGR,MUSK,UFRA,HERR,LTRE,MIDR,TAKL,BEAV,FONT,LPRO,LSIK,DEAR,BLUR,UKEC,FROG,PINE,LHAF,UHAF,NATR,CRKD,FIRE,LSTR,BARR,TAHR,USTK,SMAR,CANO,LSKE,BULK,MSKE,JENR,SWIR,UJER,INKR,BRKS,COWN,KEEC,KNIG,KSHR,LRDO,NBNK,NIMP,PORI,SQAM,UNUR,WORC
+  cy[job3] (focal=HARR,LILL,SETN,THOM,GRNL,CARR,EUCH,WILL,SALR,STUR,UEUT,UNRS,TOAD,COAL,MMUS,KAHN,UMUS,CRYL,LPCE,LBTN,PARS,UOMI,STIR,TUYR,KLAR,DUNC,REVL,ELKR,ZYMO,BABR,BABL,NASR,UBIR,TESR,NAHR,SHER,LPET,UPET,ATLL,UDEN,ALBN,CAMB,COMX,GRAI,KETL,KUMR,MBNK,NASC,NECL,NIEL,OKAN,SALM,SANJ,SKGT,TATR,TSIT,VICT): HARR,LILL,SETN,THOM,GRNL,CARR,EUCH,WILL,SALR,STUR,UEUT,UNRS,TOAD,COAL,MMUS,KAHN,UMUS,CRYL,LPCE,LBTN,PARS,UOMI,STIR,TUYR,KLAR,DUNC,REVL,ELKR,ZYMO,BABR,BABL,NASR,UBIR,TESR,NAHR,SHER,LPET,UPET,ATLL,UDEN,ALBN,CAMB,COMX,GRAI,KETL,KUMR,MBNK,NASC,NECL,NIEL,OKAN,SALM,SANJ,SKGT,TATR,TSIT,VICT
+=== decisions for this run ===
+  config:       default_minimal (alternative: bcfishpass, the parity bundle)
+  persist:      fresh_default_minimal (alternative: fresh, which the bcfishpass build writes)
+  focal / closure / species (config x presence):
+  focal LFRA,CHWK,LNTH,ADMS,DOGC,NICL,SHUL,USHU,LCHR,BIGC,SAJR,QUES,TASR,HORS,TABR,EUCL,LSAL,NAZR,BOWR,CHIL,FRAN,LEUT,DRIR,MFRT,LMUS,ULRD,LKEC,MPRO,USIK,MDEA,DEAL,TURN,GATA,UBTN,CARP,FINL,LOMI,OSPK,FOXR,LISR,ISKR,MSTR,KAKC,UISR,SPAT,LARL,SLOC,UARL,CLRH,KOTR,KHOR,LKEL,MORR,USKE,KINR,LBIR,TAYR,GLAR,TSEA,SAHD,TUTR,ATNA,TSAY,KITL,JERV,KHTZ,KLIN,KTSU,OWIK,SIML,TAHS,TOBA: 72 kept
+    BT,CH,CM,CO,KO,PK,RB,SK,ST: 5 groups (LFRA,CHWK,LKEL,JERV,KLIN)
+    BT,CH,CO,KO,PK,RB,SK,ST: 2 groups (LNTH,QUES)
+    BT,CH,CO,PK,RB,SK: 2 groups (ADMS,DOGC)
+    CH,CO,KO,RB: 2 groups (NICL,NAZR)
+    BT,CH,CO,KO,PK,RB,SK,ST,WCT: 1 group (SHUL)
+    BT,CH,CO,KO,PK,RB,SK,WCT: 1 group (USHU)
+    BT,CH,CO,KO,RB,SK,ST: 3 groups (LCHR,TASR,HORS)
+    BT,RB: 2 groups (BIGC,CARP)
+    CO,KO,PK,RB,SK: 1 group (SAJR)
+    BT,CH,RB: 2 groups (TABR,LSAL)
+    BT,CH,KO,RB: 2 groups (EUCL,CHIL)
+    BT,CH,CO,KO,RB,SK: 1 group (BOWR)
+    BT,CH,KO,RB,SK: 1 group (FRAN)
+    KO,RB: 1 group (LEUT)
+    BT,CH,RB,SK: 1 group (DRIR)
+    GR: 4 groups (MFRT,TSEA,SAHD,TUTR)
+    BT,GR,RB: 9 groups (LMUS,ULRD,MPRO,USIK,MDEA,TURN,UBTN,FOXR,...)
+    BT,GR: 3 groups (LKEC,DEAL,GATA)
+    BT,GR,KO,RB: 3 groups (FINL,LOMI,OSPK)
+    BT,CH,CM,CO,GR,PK,RB,SK,ST: 1 group (LISR)
+    BT,RB,SK,ST: 1 group (ISKR)
+    BT,GR,RB,ST: 1 group (MSTR)
+    CO,RB,SK: 1 group (KAKC)
+    RB: 1 group (UISR)
+    BT,KO,RB,WCT: 5 groups (LARL,SLOC,UARL,CLRH,KHOR)
+    BT,RB,WCT: 1 group (KOTR)
+    BT,CH,CO,PK,RB,SK,ST: 2 groups (MORR,KINR)
+    BT,CH,CO,RB,SK,ST: 2 groups (USKE,LBIR)
+    BT,RB,ST: 1 group (TAYR)
+    CH,GR: 1 group (GLAR)
+    CH,CM,CO,PK,RB,SK,ST: 4 groups (ATNA,TSAY,KITL,TAHS)
+    CH,CM,CO,KO,PK,RB,SK,ST: 3 groups (KHTZ,OWIK,TOBA)
+    CH,CM,CO,PK,SK,ST: 1 group (KTSU)
+    BT,KO,RB: 1 group (SIML)
+  focal BONP,DEAD,LNIC,STHM,CLWR,UNTH,MFRA,TWAC,BLAR,LCHL,MORK,NECR,CHES,STUL,LNRS,UTRE,DUNE,LFRT,LIAR,UFRT,LRAN,UPRO,KISK,MURR,UPCE,PCEA,MILL,PARA,FINA,INGR,MESI,TOOD,MESC,PITR,KOTL,BULL,COLR,KLUM,KISP,SUST,LNAR,UNAR,NAKR,KUSR,BELA,LDEN,CLAY,GOLD,HOLB,HOMA,KITR,MORI,NEVI,PARK,SEYM,SMOK: 56 kept
+    BT,CH,CO,KO,PK,RB,ST: 2 groups (BONP,LNIC)
+    BT,CH,CO,KO,PK,RB,SK,ST: 2 groups (DEAD,STHM)
+    BT,CH,CO,KO,RB: 3 groups (CLWR,MFRA,TWAC)
+    BT,CH,CO,RB,SK: 1 group (UNTH)
+    BT,CH,CO,KO,RB,SK: 2 groups (BLAR,NECR)
+    BT,CH,CO,KO,PK,RB,SK: 1 group (LCHL)
+    BT,CH,KO,RB,SK: 3 groups (MORK,CHES,STUL)
+    KO,RB: 1 group (LNRS)
+    BT,RB,SK: 1 group (UTRE)
+    BT,GR,RB: 7 groups (DUNE,LIAR,UPRO,KISK,MURR,MESI,SMOK)
+    GR,RB: 1 group (LFRT)
+    GR: 2 groups (UFRT,MILL)
+    BT,GR: 1 group (LRAN)
+    BT,GR,KO,RB: 6 groups (UPCE,PCEA,PARA,FINA,INGR,TOOD)
+    CH,RB,ST: 1 group (MESC)
+    RB: 1 group (PITR)
+    BT,KO,RB,WCT: 3 groups (KOTL,BULL,COLR)
+    BT,CH,CM,CO,KO,PK,RB,SK,ST: 4 groups (KLUM,LNAR,KITR,PARK)
+    BT,CH,CM,CO,PK,RB,SK,ST: 4 groups (KISP,SUST,LDEN,HOMA)
+    BT,CH,CO,RB,SK,ST: 1 group (UNAR)
+    CH,CO,GR,PK,RB,SK: 1 group (NAKR)
+    CH,GR: 1 group (KUSR)
+    CH,CM,CO,PK,RB,SK,ST: 1 group (BELA)
+    CH,CM,CO,KO,PK,RB,SK,ST: 5 groups (CLAY,GOLD,HOLB,MORI,SEYM)
+    CM,CO,KO,PK,RB,SK,ST: 1 group (NEVI)
+  focal FRCN,BBAR,GUIC,MAHD,MURT,BRID,CHIR,NARC,UCHR,COTR,MCGR,MUSK,UFRA,HERR,LTRE,MIDR,TAKL,BEAV,FONT,LPRO,LSIK,DEAR,BLUR,UKEC,FROG,PINE,LHAF,UHAF,NATR,CRKD,FIRE,LSTR,BARR,TAHR,USTK,SMAR,CANO,LSKE,BULK,MSKE,JENR,SWIR,UJER,INKR,BRKS,COWN,KEEC,KNIG,KSHR,LRDO,NBNK,NIMP,PORI,SQAM,UNUR,WORC: 56 kept
+    BT,CH,CM,CO,KO,PK,RB,SK,ST: 5 groups (FRCN,LSKE,BULK,BRKS,SQAM)
+    BT,CH,CO,KO,RB,SK,ST: 2 groups (BBAR,CHIR)
+    BT,CH,CO,KO,RB,ST: 1 group (GUIC)
+    BT,CH,KO,RB: 3 groups (MAHD,MUSK,HERR)
+    KO,RB: 2 groups (MURT,BRID)
+    BT,CH,CO,KO,PK,RB: 1 group (NARC)
+    BT,CH,KO,RB,ST: 1 group (UCHR)
+    BT,CH,CO,PK,RB: 1 group (COTR)
+    BT,CH,RB,SK: 1 group (MCGR)
+    BT,CH,KO,RB,SK: 4 groups (UFRA,LTRE,MIDR,TAKL)
+    BT,GR: 6 groups (BEAV,FONT,LPRO,DEAR,BLUR,FROG)
+    GR: 1 group (LSIK)
+    BT,GR,RB: 4 groups (UKEC,PINE,LHAF,UHAF)
+    BT,GR,KO,RB: 2 groups (NATR,FIRE)
+    BT,RB: 1 group (CRKD)
+    CH,CM,CO,PK,RB,SK: 1 group (LSTR)
+    BT,CH,CM,CO,PK,RB,SK: 2 groups (BARR,UNUR)
+    BT,CH,CO,PK,RB,SK,ST: 1 group (TAHR)
+    GR,RB,SK,ST: 1 group (USTK)
+    BT,KO,RB,WCT: 1 group (SMAR)
+    BT,KO,RB: 1 group (CANO)
+    BT,CH,CO,GR,PK,RB,SK,ST: 1 group (MSKE)
+    CH,GR: 2 groups (JENR,UJER)
+    BT,CH,GR: 1 group (SWIR)
+    BT,CH,CM,CO,GR,KO,PK,RB,SK,ST: 1 group (INKR)
+    BT,CH,CM,CO,KO,PK,RB,ST: 1 group (COWN)
+    CM,CO,PK,SK: 2 groups (KEEC,NBNK)
+    CH,CM,CO,KO,PK,RB,SK,ST: 4 groups (KNIG,LRDO,NIMP,WORC)
+    CH,CM,CO,PK,RB,SK,ST: 1 group (KSHR)
+    CH,CM,CO,PK,RB,ST: 1 group (PORI)
+  focal HARR,LILL,SETN,THOM,GRNL,CARR,EUCH,WILL,SALR,STUR,UEUT,UNRS,TOAD,COAL,MMUS,KAHN,UMUS,CRYL,LPCE,LBTN,PARS,UOMI,STIR,TUYR,KLAR,DUNC,REVL,ELKR,ZYMO,BABR,BABL,NASR,UBIR,TESR,NAHR,SHER,LPET,UPET,ATLL,UDEN,ALBN,CAMB,COMX,GRAI,KETL,KUMR,MBNK,NASC,NECL,NIEL,OKAN,SALM,SANJ,SKGT,TATR,TSIT,VICT: 57 kept
+    BT,CH,CM,CO,KO,PK,RB,SK,ST: 3 groups (HARR,LILL,SETN)
+    BT,CH,CO,KO,PK,RB,SK,ST: 5 groups (THOM,ZYMO,BABR,BABL,NASR)
+    KO,RB: 1 group (GRNL)
+    BT,CH,CO,KO,RB,SK: 1 group (CARR)
+    BT,CH,KO,RB: 2 groups (EUCH,SALR)
+    BT,CH,CO,KO,RB: 1 group (WILL)
+    BT,CH,RB,SK: 1 group (STUR)
+    BT,KO,RB: 2 groups (UEUT,UNRS)
+    BT,GR: 2 groups (TOAD,COAL)
+    BT,GR,RB: 6 groups (MMUS,UMUS,LPCE,LBTN,UOMI,KLAR)
+    GR: 4 groups (KAHN,CRYL,LPET,UPET)
+    BT,GR,KO,RB: 1 group (PARS)
+    CH,CO,GR,PK,RB,SK,ST: 1 group (STIR)
+    BT,CH,CO,GR,KO,SK: 1 group (TUYR)
+    BT,KO,RB,WCT: 2 groups (DUNC,REVL)
+    BT,GR,KO,RB,WCT: 1 group (ELKR)
+    BT,CH,CO,RB,ST: 1 group (UBIR)
+    CH,GR,RB: 1 group (TESR)
+    CH,CO,GR,KO,PK,RB,SK,ST: 1 group (NAHR)
+    CH,CO,RB,SK,ST: 1 group (SHER)
+    GR,RB: 1 group (ATLL)
+    BT,RB: 2 groups (UDEN,SKGT)
+    CH,CM,CO,KO,PK,RB,SK,ST: 10 groups (ALBN,COMX,GRAI,KUMR,NASC,NECL,NIEL,SALM,...)
+    CH,CM,CO,GR,KO,PK,RB,SK,ST: 1 group (CAMB)
+    KO,RB,WCT: 1 group (KETL)
+    CM,CO,PK,SK: 1 group (MBNK)
+    BT,CH,KO,RB,SK: 1 group (OKAN)
+    CH,CO,GR,RB,SK,ST: 1 group (TATR)
+    CH,CM,CO,KO,PK,RB,ST: 1 group (VICT)
+  line rule:    no groups added (--buckets-exact lists are the operator's; alternative: closure mode adds them, link#546)
+  primitives:   reloaded in this dispatch (--refresh-primitives)
+  working:      each working_<wsg> dropped once its log row closes (alternative: --keep-working)
+  post-condition: every group the 241 checked run group(s)' recompute checks read is in the run or held in fresh_default_minimal (0.0 s)
+  run groups: /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_run_wsgs.tsv
+=== dispatcher persist (fresh_default_minimal): init ===
+  ✓ fresh_default_minimal initialised (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_persist_init.log)
+=== early recompute: log tables, barrier views, dependency map ===
+  ✓ log tables present in fresh_default_minimal
+  ✓ barrier views built once for fresh_default_minimal
+  [phase] views ok 2027-01-01T05:21:41Z -> 2027-01-01T05:21:44Z (0.1 min)
+=== dispatcher persist (fresh_default_minimal): backup in the background ===
+  backup -> /Users/airvine/.local/state/link/backup/fresh_default_minimal_pre_run_20270101_050028.dump (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_backup.log)
+=== spin cyphers: job1 job2 job3 ===
+  cy[job1] = <host>
+  cy[job2] = <host>
+  cy[job3] = <host>
+=== prep cyphers (cypher_prep.sh) ===
+  [phase] prep job1 ok 2027-01-01T05:21:44Z -> 2027-01-01T05:32:18Z (10.6 min)
+  [phase] prep job2 ok 2027-01-01T05:21:44Z -> 2027-01-01T05:32:12Z (10.5 min)
+  [phase] prep job3 ok 2027-01-01T05:21:44Z -> 2027-01-01T05:31:59Z (10.2 min)
+  ✓ cyphers prepped
+=== pre-flight (hosts; post-prep, pre-write) ===
+[preflight] host parity - OK across 4 host(s): m4, cypher-job1, cypher-job2, cypher-job3
+  ✓ host parity clean (4 hosts)
+  ✓ cy[job1] primitives within 7 d
+  ✓ cy[job2] primitives within 7 d
+  ✓ cy[job3] primitives within 7 d
+  ✓ every host holds the same snapshot primitives (/Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_inputs.tsv)
+  [phase] backup ok 2027-01-01T05:21:44Z -> 2027-01-01T05:21:46Z (0.0 min)
+  ✓ pre-run backup taken (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_backup.log)
+  ✓ dependency map: 2211 pairs (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_recompute_deps.log)
+  [phase] prep ok 2027-01-01T05:00:28Z -> 2027-01-01T05:32:44Z (32.3 min, 241 groups)
+=== run buckets (DS-first) ===
+=== legs: each remote host is consolidated when its own leg ends (a cypher then burned, a worker released) ===
+  early recompute scheduler started (-j8; see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_recompute_scheduler.log)
+  [phase] model job3 ok 2027-01-01T05:32:50Z -> 2027-01-01T10:06:54Z (274.1 min, 57 groups)
+=== cy[job3]: leg ended (exit 0); account, consolidate, burn ===
+  ✓ cy[job3]: 57/57 WSGs accounted for (57 finished, 0 SKIP; database)
+  [phase] account job3 ok 2027-01-01T10:06:54Z -> 2027-01-01T10:06:56Z (0.0 min, 57 groups)
+  consolidating cy[job3]: 57 groups (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_consolidate_job3.log)
+  ✓ cy[job3]: consolidated
+  ✓ cy[job3]: no finished group left on the host after consolidate — may be burned
+  [phase] consolidate job3 ok 2027-01-01T10:06:56Z -> 2027-01-01T10:23:03Z (16.1 min, 57 groups)
+=== BURN CYPHERS: job3 ===
+  cy[job3]: 0 tofu resources (expect 0)
+  ✓ burn clean
+  [phase] burn job3 ok 2027-01-01T10:23:03Z -> 2027-01-01T10:23:30Z (0.5 min)
+  [phase] model job2 ok 2027-01-01T05:32:50Z -> 2027-01-01T10:31:30Z (298.7 min, 56 groups)
+=== cy[job2]: leg ended (exit 0); account, consolidate, burn ===
+  ✓ cy[job2]: 56/56 WSGs accounted for (56 finished, 0 SKIP; database)
+  [phase] account job2 ok 2027-01-01T10:31:30Z -> 2027-01-01T10:31:32Z (0.0 min, 56 groups)
+  consolidating cy[job2]: 56 groups (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_consolidate_job2.log)
+  ✓ cy[job2]: consolidated
+  ✓ cy[job2]: no finished group left on the host after consolidate — may be burned
+  [phase] consolidate job2 ok 2027-01-01T10:31:32Z -> 2027-01-01T10:44:42Z (13.2 min, 56 groups)
+=== BURN CYPHERS: job2 ===
+  cy[job2]: 0 tofu resources (expect 0)
+  ✓ burn clean
+  [phase] burn job2 ok 2027-01-01T10:44:42Z -> 2027-01-01T10:45:08Z (0.4 min)
+  [phase] model dispatcher ok 2027-01-01T05:32:44Z -> 2027-01-01T10:36:04Z (303.3 min, 72 groups)
+  [phase] model job1 ok 2027-01-01T05:32:50Z -> 2027-01-01T10:51:40Z (318.8 min, 56 groups)
+=== cy[job1]: leg ended (exit 0); account, consolidate, burn ===
+  ✓ cy[job1]: 56/56 WSGs accounted for (56 finished, 0 SKIP; database)
+  [phase] account job1 ok 2027-01-01T10:51:40Z -> 2027-01-01T10:51:42Z (0.0 min, 56 groups)
+  consolidating cy[job1]: 56 groups (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_consolidate_job1.log)
+  ✓ cy[job1]: consolidated
+  ✓ cy[job1]: no finished group left on the host after consolidate — may be burned
+  [phase] consolidate job1 ok 2027-01-01T10:51:42Z -> 2027-01-01T11:06:26Z (14.7 min, 56 groups)
+=== BURN CYPHERS: job1 ===
+  cy[job1]: 0 tofu resources (expect 0)
+  ✓ burn clean
+  [phase] burn job1 ok 2027-01-01T11:06:26Z -> 2027-01-01T11:06:53Z (0.5 min)
+  ✓ host runs finished (per-WSG soft-fail; gaps surface in compare)
+=== dispatcher completeness (database) ===
+  ✗ dispatcher: only 71/72 WSGs accounted for; not finished: LNTH (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_run_local.log)
+  [phase] account dispatcher failed 2027-01-01T11:06:53Z -> 2027-01-01T11:06:53Z (0.0 min, 72 groups)
+  WARN: consolidated only the WSGs each host finished. The run will
+        finish so nothing already computed is lost, then exit non-zero.
+=== verify WSG coverage in fresh_default_minimal (run_uid 20270101_050028-584503ba) ===
+  240/241 run WSGs have rows from a build this run finished
+  ✗ no rows in fresh_default_minimal.streams: LNTH
+  classes: /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_coverage.tsv
+  NOTE: recomputing only the 240 WSGs above; the rest keep
+        whatever rows they hold, and the run will exit non-zero.
+  [phase] coverage failed 2027-01-01T11:06:54Z -> 2027-01-01T11:06:57Z (0.1 min, 241 groups)
+=== groups outside the run that read it (fresh_default_minimal) ===
+  ✓ outside readers: 0 to recompute, 0 named (/Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_outside_readers.tsv)
+=== post-consolidate recompute (lnk_access, 240 WSGs, -j8) ===
+  55 of 240 group(s) recomputed while the legs ran (see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_recompute_scheduler.log)
+[fanout] recompute - FAILED (partial): 233/240 job(s) succeeded
+  7 job(s) exited non-zero: MURT(rc=1), CLWR(rc=1), THOM(rc=1), MAHD(rc=1), BRID(rc=1), UNTH(rc=1), OWIK(rc=1)
+  ✗ recompute incomplete; see /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_recompute.log and /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_recompute.d/
+    MURT FAILED (post-condition): MURT BLOCKED (link#386) — 1 modelled group(s) touching a line on MURT's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: LNTH.
+    CLWR FAILED (post-condition): CLWR BLOCKED (link#386) — 1 modelled group(s) touching a line on CLWR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: LNTH.
+    THOM FAILED (post-condition): THOM BLOCKED (link#386) — 1 modelled group(s) touching a line on THOM's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: LNTH.
+    MAHD FAILED (post-condition): MAHD BLOCKED (link#386) — 1 modelled group(s) touching a line on MAHD's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: LNTH.
+    BRID FAILED (post-condition): BRID BLOCKED (link#386) — 1 modelled group(s) touching a line on BRID's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: LNTH.
+    UNTH FAILED (post-condition): UNTH BLOCKED (link#386) — 1 modelled group(s) touching a line on UNTH's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: LNTH.
+    OWIK FAILED (recompute): Failed to fetch row : ERROR:  canceling statement due to statement timeout
+  ✓ recompute audit: no group started before a group it reads had landed
+  [phase] recompute failed 2027-01-01T09:54:21Z -> 2027-01-01T11:18:22Z (84.0 min, 240 groups)
+=== compare (tunnel-free) ===
+  ✓ compare CSV: /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_compare.csv
+  [phase] compare ok 2027-01-01T11:18:22Z -> 2027-01-01T11:26:55Z (8.6 min, 240 groups)
+=== summary ===
+  phases (/Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_phases.tsv):
+    phase       host       start_utc            end_utc              minutes groups status
+    refresh                2027-01-01T05:00:29Z 2027-01-01T05:21:19Z    20.8        ok
+    views                  2027-01-01T05:21:41Z 2027-01-01T05:21:44Z     0.1        ok
+    backup                 2027-01-01T05:21:44Z 2027-01-01T05:21:46Z     0.0        ok
+    prep        job3       2027-01-01T05:21:44Z 2027-01-01T05:31:59Z    10.2        ok
+    prep        job2       2027-01-01T05:21:44Z 2027-01-01T05:32:12Z    10.5        ok
+    prep        job1       2027-01-01T05:21:44Z 2027-01-01T05:32:18Z    10.6        ok
+    prep                   2027-01-01T05:00:28Z 2027-01-01T05:32:44Z    32.3    241 ok
+    model       job3       2027-01-01T05:32:50Z 2027-01-01T10:06:54Z   274.1     57 ok
+    account     job3       2027-01-01T10:06:54Z 2027-01-01T10:06:56Z     0.0     57 ok
+    consolidate job3       2027-01-01T10:06:56Z 2027-01-01T10:23:03Z    16.1     57 ok
+    burn        job3       2027-01-01T10:23:03Z 2027-01-01T10:23:30Z     0.5        ok
+    model       job2       2027-01-01T05:32:50Z 2027-01-01T10:31:30Z   298.7     56 ok
+    account     job2       2027-01-01T10:31:30Z 2027-01-01T10:31:32Z     0.0     56 ok
+    model       dispatcher 2027-01-01T05:32:44Z 2027-01-01T10:36:04Z   303.3     72 ok
+    consolidate job2       2027-01-01T10:31:32Z 2027-01-01T10:44:42Z    13.2     56 ok
+    burn        job2       2027-01-01T10:44:42Z 2027-01-01T10:45:08Z     0.4        ok
+    model       job1       2027-01-01T05:32:50Z 2027-01-01T10:51:40Z   318.8     56 ok
+    account     job1       2027-01-01T10:51:40Z 2027-01-01T10:51:42Z     0.0     56 ok
+    consolidate job1       2027-01-01T10:51:42Z 2027-01-01T11:06:26Z    14.7     56 ok
+    burn        job1       2027-01-01T11:06:26Z 2027-01-01T11:06:53Z     0.5        ok
+    account     dispatcher 2027-01-01T11:06:53Z 2027-01-01T11:06:53Z     0.0     72 failed
+    coverage               2027-01-01T11:06:54Z 2027-01-01T11:06:57Z     0.1    241 failed
+    recompute              2027-01-01T09:54:21Z 2027-01-01T11:18:22Z    84.0    240 failed
+    compare                2027-01-01T11:18:22Z 2027-01-01T11:26:55Z     8.6    240 ok
+  critical path: 386.4 min (first start to last end)
+  longest model leg: 318.8 min (job1)
+  consolidate tail: 14.8 min (last consolidate end past the last model end)
+  learn host speeds from this run's legs (a plan packed on --minutes-schema):
+    Rscript data-raw/host_speeds_calibrate.R --plan=<study_area_buckets.R --plan-out> \
+      --phases=/Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_phases.tsv [--skip=<name>:<reason>] [--dry-run]
+  record this run's build minutes for the pre-run gate (then commit the file):
+    Rscript data-raw/build_minutes_append.R --schema=fresh_default_minimal --run-uid=20270101_050028-584503ba
+  habitat export: not republished from an incomplete run; republish once a
+    --recompute-only finishes it (RUNBOOK section 8d, After the run)
+  run WSGs:        ADMS,ALBN,ATLL,ATNA,BABL,BABR,BARR,BBAR,BEAV,BELA,BIGC,BLAR,BLUR,BONP,BOWR,BRID,BRKS,BULK,BULL,CAMB,CANO,CARP,CARR,CHES,CHIL,CHIR,CHWK,CLAY,CLRH,CLWR,COAL,COLR,COMX,COTR,COWN,CRKD,CRYL,DEAD,DEAL,DEAR,DOGC,DRIR,DUNC,DUNE,ELKR,EUCH,EUCL,FINA,FINL,FIRE,FONT,FOXR,FRAN,FRCN,FROG,GATA,GLAR,GOLD,GRAI,GRNL,GUIC,HARR,HERR,HOLB,HOMA,HORS,INGR,INKR,ISKR,JENR,JERV,KAHN,KAKC,KEEC,KETL,KHOR,KHTZ,KINR,KISK,KISP,KITL,KITR,KLAR,KLIN,KLUM,KNIG,KOTL,KOTR,KSHR,KTSU,KUMR,KUSR,LARL,LBIR,LBTN,LCHL,LCHR,LDEN,LEUT,LFRA,LFRT,LHAF,LIAR,LILL,LISR,LKEC,LKEL,LMUS,LNAR,LNIC,LNRS,LNTH,LOMI,LPCE,LPET,LPRO,LRAN,LRDO,LSAL,LSIK,LSKE,LSTR,LTRE,MAHD,MBNK,MCGR,MDEA,MESC,MESI,MFRA,MFRT,MIDR,MILL,MMUS,MORI,MORK,MORR,MPRO,MSKE,MSTR,MURR,MURT,MUSK,NAHR,NAKR,NARC,NASC,NASR,NATR,NAZR,NBNK,NECL,NECR,NEVI,NICL,NIEL,NIMP,OKAN,OSPK,OWIK,PARA,PARK,PARS,PCEA,PINE,PITR,PORI,QUES,REVL,SAHD,SAJR,SALM,SALR,SANJ,SETN,SEYM,SHER,SHUL,SIML,SKGT,SLOC,SMAR,SMOK,SPAT,SQAM,STHM,STIR,STUL,STUR,SUST,SWIR,TABR,TAHR,TAHS,TAKL,TASR,TATR,TAYR,TESR,THOM,TOAD,TOBA,TOOD,TSAY,TSEA,TSIT,TURN,TUTR,TUYR,TWAC,UARL,UBIR,UBTN,UCHR,UDEN,UEUT,UFRA,UFRT,UHAF,UISR,UJER,UKEC,ULRD,UMUS,UNAR,UNRS,UNTH,UNUR,UOMI,UPCE,UPET,UPRO,USHU,USIK,USKE,USTK,UTRE,VICT,WILL,WORC,ZYMO
+  recomputed WSGs: ADMS,ALBN,ATLL,ATNA,BABL,BABR,BARR,BBAR,BEAV,BELA,BIGC,BLAR,BLUR,BONP,BOWR,BRID,BRKS,BULK,BULL,CAMB,CANO,CARP,CARR,CHES,CHIL,CHIR,CHWK,CLAY,CLRH,CLWR,COAL,COLR,COMX,COTR,COWN,CRKD,CRYL,DEAD,DEAL,DEAR,DOGC,DRIR,DUNC,DUNE,ELKR,EUCH,EUCL,FINA,FINL,FIRE,FONT,FOXR,FRAN,FRCN,FROG,GATA,GLAR,GOLD,GRAI,GRNL,GUIC,HARR,HERR,HOLB,HOMA,HORS,INGR,INKR,ISKR,JENR,JERV,KAHN,KAKC,KEEC,KETL,KHOR,KHTZ,KINR,KISK,KISP,KITL,KITR,KLAR,KLIN,KLUM,KNIG,KOTL,KOTR,KSHR,KTSU,KUMR,KUSR,LARL,LBIR,LBTN,LCHL,LCHR,LDEN,LEUT,LFRA,LFRT,LHAF,LIAR,LILL,LISR,LKEC,LKEL,LMUS,LNAR,LNIC,LNRS,LOMI,LPCE,LPET,LPRO,LRAN,LRDO,LSAL,LSIK,LSKE,LSTR,LTRE,MAHD,MBNK,MCGR,MDEA,MESC,MESI,MFRA,MFRT,MIDR,MILL,MMUS,MORI,MORK,MORR,MPRO,MSKE,MSTR,MURR,MURT,MUSK,NAHR,NAKR,NARC,NASC,NASR,NATR,NAZR,NBNK,NECL,NECR,NEVI,NICL,NIEL,NIMP,OKAN,OSPK,OWIK,PARA,PARK,PARS,PCEA,PINE,PITR,PORI,QUES,REVL,SAHD,SAJR,SALM,SALR,SANJ,SETN,SEYM,SHER,SHUL,SIML,SKGT,SLOC,SMAR,SMOK,SPAT,SQAM,STHM,STIR,STUL,STUR,SUST,SWIR,TABR,TAHR,TAHS,TAKL,TASR,TATR,TAYR,TESR,THOM,TOAD,TOBA,TOOD,TSAY,TSEA,TSIT,TURN,TUTR,TUYR,TWAC,UARL,UBIR,UBTN,UCHR,UDEN,UEUT,UFRA,UFRT,UHAF,UISR,UJER,UKEC,ULRD,UMUS,UNAR,UNRS,UNTH,UNUR,UOMI,UPCE,UPET,UPRO,USHU,USIK,USKE,USTK,UTRE,VICT,WILL,WORC,ZYMO
+  stall samples: /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_stall_LNTH.tsv
+  stall samples: /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_stall_QUES.tsv
+  compare CSV: /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_compare.csv
+There were 38 warnings (use warnings() to see them)
+[study_area_compare] NOTE: 20 group(s) with no species the reference models skipped: ATLL (GR,RB), BRID (RB), CRYL (GR), GRNL (KO,RB), KAHN (GR), LEUT (KO,RB), LFRT (GR,RB), LNRS (KO,RB), LPET (GR), LSIK (GR), MFRT (GR), MILL (GR), MURT (KO,RB), PITR (RB), SAHD (GR), TSEA (GR), TUTR (GR), UFRT (GR), UISR (RB), UPET (GR)
+[study_area_compare] 787 rows across 220/240 WSGs -> /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_compare.csv
+# A tibble: 787 × 7
+   wsg   species total_segs match_pct n_diffs top_pattern      top_pattern_count
+ * <chr> <chr>        <int>     <dbl>   <int> <chr>                        <int>
+ 1 ADMS  BT           11909      95.8     494 REAR;NONE | ACC…               189
+ 2 ADMS  CH           11909      94.7     628 REAR;NONE | ACC…               441
+ 3 ADMS  CO           11909      95.0     601 REAR;NONE | ACC…               424
+ 4 ADMS  PK           11909      91.4    1019 SPAWN;NONE | AC…               750
+ 5 ADMS  SK           11909      95.7     513 SPAWN;NONE | AC…               332
+ 6 ALBN  CH           18146      91.3    1573 REAR;NONE | ACC…               461
+ 7 ALBN  CM           18146      96.7     599 SPAWN;NONE | SP…               168
+ 8 ALBN  CO           18146      90.4    1751 REAR;NONE | ACC…               511
+ 9 ALBN  PK           18146      86.9    2385 SPAWN;NONE | AC…              1129
+10 ALBN  SK           18146      95.8     766 SPAWN;DAM | ACC…               150
+# ℹ 777 more rows
+=== study_area_run INCOMPLETE ===
+  These run WSGs have no rows from a build this run finished, so they
+  were NOT recomputed or compared: LNTH
+    no rows:                         LNTH
+    statement bound hit:             LNTH
+      LNTH (bound 30min): CREATE TEMP TABLE pg_temp.frs_near_river_walk AS WITH origins AS ( SELECT id_segment, watershed_group_code, channel_width::double precision AS val, blue_line...
+        samples: /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_stall_LNTH.tsv
+  Re-model each of these under this run_uid: LNTH
+    The bound below is the run's; raise it for LNTH if the statement is genuinely slow:
+    PGOPTIONS='-c statement_timeout=30min' \
+    LNK_RUN_UID=20270101_050028-584503ba LNK_RUN_LABEL=default_minimal-provincial-502 LNK_SCHEMA=fresh_default_minimal \
+      LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0 LNK_LOAD=loadall \
+      Rscript data-raw/wsg_run_one.R <WSG> default_minimal
+  Then recompute the whole run (every group: a re-modelled group's
+  barriers change access upstream of it):
+    bash data-raw/study_area_run.sh --recompute-only --run-uid=20270101_050028-584503ba \
+      --config=default_minimal --schema=fresh_default_minimal --run-label=default_minimal-provincial-502 --wsgs=ADMS,ALBN,ATLL,ATNA,BABL,BABR,BARR,BBAR,BEAV,BELA,BIGC,BLAR,BLUR,BONP,BOWR,BRID,BRKS,BULK,BULL,CAMB,CANO,CARP,CARR,CHES,CHIL,CHIR,CHWK,CLAY,CLRH,CLWR,COAL,COLR,COMX,COTR,COWN,CRKD,CRYL,DEAD,DEAL,DEAR,DOGC,DRIR,DUNC,DUNE,ELKR,EUCH,EUCL,FINA,FINL,FIRE,FONT,FOXR,FRAN,FRCN,FROG,GATA,GLAR,GOLD,GRAI,GRNL,GUIC,HARR,HERR,HOLB,HOMA,HORS,INGR,INKR,ISKR,JENR,JERV,KAHN,KAKC,KEEC,KETL,KHOR,KHTZ,KINR,KISK,KISP,KITL,KITR,KLAR,KLIN,KLUM,KNIG,KOTL,KOTR,KSHR,KTSU,KUMR,KUSR,LARL,LBIR,LBTN,LCHL,LCHR,LDEN,LEUT,LFRA,LFRT,LHAF,LIAR,LILL,LISR,LKEC,LKEL,LMUS,LNAR,LNIC,LNRS,LNTH,LOMI,LPCE,LPET,LPRO,LRAN,LRDO,LSAL,LSIK,LSKE,LSTR,LTRE,MAHD,MBNK,MCGR,MDEA,MESC,MESI,MFRA,MFRT,MIDR,MILL,MMUS,MORI,MORK,MORR,MPRO,MSKE,MSTR,MURR,MURT,MUSK,NAHR,NAKR,NARC,NASC,NASR,NATR,NAZR,NBNK,NECL,NECR,NEVI,NICL,NIEL,NIMP,OKAN,OSPK,OWIK,PARA,PARK,PARS,PCEA,PINE,PITR,PORI,QUES,REVL,SAHD,SAJR,SALM,SALR,SANJ,SETN,SEYM,SHER,SHUL,SIML,SKGT,SLOC,SMAR,SMOK,SPAT,SQAM,STHM,STIR,STUL,STUR,SUST,SWIR,TABR,TAHR,TAHS,TAKL,TASR,TATR,TAYR,TESR,THOM,TOAD,TOBA,TOOD,TSAY,TSEA,TSIT,TURN,TUTR,TUYR,TWAC,UARL,UBIR,UBTN,UCHR,UDEN,UEUT,UFRA,UFRT,UHAF,UISR,UJER,UKEC,ULRD,UMUS,UNAR,UNRS,UNTH,UNUR,UOMI,UPCE,UPET,UPRO,USHU,USIK,USKE,USTK,UTRE,VICT,WILL,WORC,ZYMO
+  The post-consolidate recompute did not complete for every WSG.
+  Those WSGs' streams_access / streams_mapping_code still hold their
+  PRE-consolidate values, so cross-WSG access — hence token1/token2
+  and ;DAM — is WRONG for them, and their habitat was never settled
+  on access (the model leg runs ungated). This is bad output, not missing
+  output: the compare CSV above will look complete.
+  See /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_recompute.log (and /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270101_050028_recompute.tsv for per-WSG exit status).
+  Re-run just those, no full run needed:
+    LNK_RUN_UID=20270101_050028-584503ba LNK_RUN_LABEL=default_minimal-provincial-502 LNK_SCHEMA=fresh_default_minimal \
+      LNK_LOAD=loadall Rscript data-raw/wsg_recompute_one.R <WSG> default_minimal
+  ✓ redacted host addresses in 534 log file(s)

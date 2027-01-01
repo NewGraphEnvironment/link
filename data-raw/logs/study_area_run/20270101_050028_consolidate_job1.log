@@ -1,0 +1,153 @@
+NOTICE:  schema "fresh_default_minimal" already exists, skipping
+
+NOTICE:  relation "log" already exists, skipping
+
+NOTICE:  relation "log_recompute" already exists, skipping
+
+NOTICE:  relation "log_input" already exists, skipping
+
+NOTICE:  relation "log_parameters_fresh" already exists, skipping
+
+NOTICE:  relation "log_parameters_habitat_thresholds" already exists, skipping
+
+NOTICE:  relation "log_dimensions" already exists, skipping
+
+NOTICE:  relation "log_parameters_barrier_lifts" already exists, skipping
+
+NOTICE:  relation "log_parameters_barrier_rules" already exists, skipping
+
+[03:51:47] cypher@<host> -> COPY (bucket-filtered) for 22 tables
+NOTICE:  table "barrier_override_evidence" does not exist, skipping
+
+[03:51:49] cypher@<host> -> barrier_override_evidence staged in 2.3 s
+NOTICE:  table "barrier_overrides" does not exist, skipping
+
+[03:51:50] cypher@<host> -> barrier_overrides staged in 1.1 s
+NOTICE:  table "barriers" does not exist, skipping
+
+[03:52:40] cypher@<host> -> barriers staged in 50.2 s
+NOTICE:  table "log" does not exist, skipping
+
+[03:52:41] cypher@<host> -> log staged in 1.2 s
+NOTICE:  table "log_input" does not exist, skipping
+
+[03:52:43] cypher@<host> -> log_input staged in 1.5 s
+NOTICE:  table "log_recompute" does not exist, skipping
+
+[03:52:44] cypher@<host> -> log_recompute staged in 0.9 s
+NOTICE:  table "pscis" does not exist, skipping
+
+[03:52:45] cypher@<host> -> pscis staged in 1.1 s
+NOTICE:  table "streams" does not exist, skipping
+
+[03:56:25] cypher@<host> -> streams staged in 220.1 s
+NOTICE:  table "streams_access" does not exist, skipping
+
+[03:56:36] cypher@<host> -> streams_access staged in 11.3 s
+NOTICE:  table "streams_habitat_bt" does not exist, skipping
+
+[03:56:40] cypher@<host> -> streams_habitat_bt staged in 3.6 s
+NOTICE:  table "streams_habitat_ch" does not exist, skipping
+
+[03:56:43] cypher@<host> -> streams_habitat_ch staged in 2.9 s
+NOTICE:  table "streams_habitat_cm" does not exist, skipping
+
+[03:56:44] cypher@<host> -> streams_habitat_cm staged in 1.5 s
+NOTICE:  table "streams_habitat_co" does not exist, skipping
+
+[03:56:46] cypher@<host> -> streams_habitat_co staged in 2.2 s
+NOTICE:  table "streams_habitat_gr" does not exist, skipping
+
+[03:56:48] cypher@<host> -> streams_habitat_gr staged in 2.0 s
+NOTICE:  table "streams_habitat_ko" does not exist, skipping
+
+[03:56:51] cypher@<host> -> streams_habitat_ko staged in 2.9 s
+NOTICE:  table "streams_habitat_pk" does not exist, skipping
+
+[03:56:54] cypher@<host> -> streams_habitat_pk staged in 2.2 s
+NOTICE:  table "streams_habitat_rb" does not exist, skipping
+
+[03:56:57] cypher@<host> -> streams_habitat_rb staged in 3.8 s
+NOTICE:  table "streams_habitat_sk" does not exist, skipping
+
+[03:57:00] cypher@<host> -> streams_habitat_sk staged in 2.4 s
+NOTICE:  table "streams_habitat_st" does not exist, skipping
+
+[03:57:01] cypher@<host> -> streams_habitat_st staged in 1.7 s
+NOTICE:  table "streams_habitat_wct" does not exist, skipping
+
+[03:57:03] cypher@<host> -> streams_habitat_wct staged in 1.3 s
+NOTICE:  table "streams_mapping_code" does not exist, skipping
+
+[03:57:12] cypher@<host> -> streams_mapping_code staged in 9.8 s
+NOTICE:  table "streams_near_river" does not exist, skipping
+
+[03:57:14] cypher@<host> -> streams_near_river staged in 1.6 s
+[03:57:14] cypher@<host> -> replace the bucket (56 WSGs) in 19 tables; 3 log tables keep their history
+[04:06:04] cypher@<host> -> DELETE bucket from source (post-COPY cleanup)
+$sources
+$sources$`cypher@<host>`
+$sources$`cypher@<host>`$ok
+[1] TRUE
+
+$sources$`cypher@<host>`$stage
+[1] "complete"
+
+$sources$`cypher@<host>`$rows
+barrier_override_evidence         barrier_overrides                  barriers 
+                   169780                     10211                   1920177 
+                      log                 log_input             log_recompute 
+                       56                       672                         0 
+                    pscis                   streams            streams_access 
+                     2838                   1207907                   1207907 
+       streams_habitat_bt        streams_habitat_ch        streams_habitat_cm 
+                   962231                    660630                    327320 
+       streams_habitat_co        streams_habitat_gr        streams_habitat_ko 
+                   565514                    478485                    678709 
+       streams_habitat_pk        streams_habitat_rb        streams_habitat_sk 
+                   434409                   1142803                    560788 
+       streams_habitat_st       streams_habitat_wct      streams_mapping_code 
+                   438373                     76156                   1207907 
+       streams_near_river 
+                   103687 
+
+$sources$`cypher@<host>`$copied
+ [1] "barrier_override_evidence" "barrier_overrides"        
+ [3] "barriers"                  "log"                      
+ [5] "log_input"                 "log_recompute"            
+ [7] "pscis"                     "streams"                  
+ [9] "streams_access"            "streams_habitat_bt"       
+[11] "streams_habitat_ch"        "streams_habitat_cm"       
+[13] "streams_habitat_co"        "streams_habitat_gr"       
+[15] "streams_habitat_ko"        "streams_habitat_pk"       
+[17] "streams_habitat_rb"        "streams_habitat_sk"       
+[19] "streams_habitat_st"        "streams_habitat_wct"      
+[21] "streams_mapping_code"      "streams_near_river"       
+
+$sources$`cypher@<host>`$errored
+character(0)
+
+$sources$`cypher@<host>`$skipped_source_only
+character(0)
+
+$sources$`cypher@<host>`$skipped_dest_only
+character(0)
+
+
+
+$tables
+ [1] "barrier_override_evidence"         "barrier_overrides"                
+ [3] "barriers"                          "log"                              
+ [5] "log_dimensions"                    "log_input"                        
+ [7] "log_parameters_barrier_lifts"      "log_parameters_barrier_rules"     
+ [9] "log_parameters_fresh"              "log_parameters_habitat_thresholds"
+[11] "log_pretest"                       "log_recompute"                    
+[13] "pscis"                             "streams"                          
+[15] "streams_access"                    "streams_habitat_bt"               
+[17] "streams_habitat_ch"                "streams_habitat_cm"               
+[19] "streams_habitat_co"                "streams_habitat_gr"               
+[21] "streams_habitat_ko"                "streams_habitat_pk"               
+[23] "streams_habitat_rb"                "streams_habitat_sk"               
+[25] "streams_habitat_st"                "streams_habitat_wct"              
+[27] "streams_mapping_code"              "streams_near_river"               
+

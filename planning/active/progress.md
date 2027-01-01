@@ -128,3 +128,20 @@ mandate; the merge stays with me.
 - The dispatcher's source data reloaded (02:20 UTC, bcfishpass build `v0.7.15-60-gff36d9f`; `hosts_ready_510/`).
 - Gates, one after the other (02:20 to 04:58 UTC): `default_minimal` and `default` both pass, 13 of 13. QUES is the longest at 15.0 and 14.5 min. Most groups ran longer than in November (SETN 11.0 against 6.7 and 11.8 against 7.0 expected); every one is inside its bound.
 - m4's database functions stay as they are until the last run's checks and follow-ups are done: the cloud machines hold the same old ones (answered to the session that owns that update, 2027-01-01).
+
+### The two runs (05:00 to 20:19 UTC, both at `2ef9b9ec`)
+
+| | `default_minimal` | `default` |
+|---|---|---|
+| run id | `20270101_050028-584503ba` | `20270101_121209-1e9c5324` |
+| first pass | 6.4 h, 240 of 241 groups | 7.8 h, 241 of 241 |
+| finish | LNTH alone in 4.4 min, then `--recompute-only` (`20270101_113238`), 14.4 min | none needed |
+| checks (`default_run_502/checks/run_<config>/`) | pass, but for one audit line explained below | all pass |
+
+- `default_minimal`: LNTH was cancelled at 30 min in the near-river walk (`stall_sample_487/lnth_20270101/`). Six groups upstream of it (MAHD, BRID, MURT, THOM, CLWR, UNTH) were refused a recompute while it held no rows. OWIK's recompute hit that step's own 10 min bound while a cloud machine's groups were being copied in; the second pass took it without trouble. Why it was slow is not known.
+- `check.sh`'s audit line fails for `default_minimal` (19 of 2,191 pairs, all LNTH) because it reads the first pass's launch times, and `--recompute-only` writes none. `recompute_order.log`: all 241 last recomputes started after the last build ended.
+- QUES passed the sampler's 10 min mark in the same walk and finished: the mark is normal for the largest groups (`stall_sample_487/ques_20270101/`, the same plan shape as LNTH's).
+- Source data: the same versions and hashes in both runs, on every machine. The PSCIS assessments differ from those the gates read (same 19,905 rows, another hash); the other three do not.
+- `default`'s last copy took 53.7 min against 16 to 17 for the other two: the dispatcher was short of memory and shared with other jobs.
+- Host speeds and build minutes recorded from both runs; the dispatcher's leg of the minimal run is left out by the script (LNTH).
+- Phases 3 to 5 and the publish are held on fresh#435 (`task_plan.md`, Phase 3).

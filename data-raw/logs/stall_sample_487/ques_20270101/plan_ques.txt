@@ -1,0 +1,69 @@
+GroupAggregate  (cost=24799.22..24799.30 rows=1 width=25)
+  Group Key: walked.origin_id, walked.watershed_group_code
+  ->  Incremental Sort  (cost=24799.22..24799.26 rows=2 width=25)
+        Sort Key: walked.origin_id, walked.watershed_group_code
+        Presorted Key: walked.origin_id
+        ->  Subquery Scan on walked  (cost=24306.19..24799.21 rows=1 width=25)
+              Filter: ((NOT walked.cut) AND (walked.path_m <= '64347.29657'::double precision) AND (walked.val >= '15'::double precision) AND (walked.edge_type <> ALL ('{1400,1450}'::integer[])) AND ((walked.origin_val IS NULL) OR (walked.origin_val < '15'::double precision)) AND ((walked.path_m - walked.connector_m) <= '1000'::double precision))
+              ->  WindowAgg  (cost=24306.19..24799.08 rows=5 width=106)
+                    ->  Incremental Sort  (cost=24306.19..24727.65 rows=5 width=1013)
+                          Sort Key: downstream.origin_id, downstream.wscode_ltree DESC, downstream.downstream_route_measure DESC, downstream.id_segment DESC
+                          Presorted Key: downstream.origin_id
+                          ->  WindowAgg  (cost=24200.87..24727.42 rows=5 width=1013)
+                                ->  Incremental Sort  (cost=24200.87..24262.52 rows=5 width=1005)
+                                      Sort Key: downstream.origin_id, downstream.waterbody_key, downstream.wscodeGroupAggregate  (cost=24799.22..24799.30 rows=1 width=25)
+  Group Key: walked.origin_id, walked.watershed_group_code
+  ->  Incremental Sort  (cost=24799.22..24799.26 rows=2 width=25)
+        Sort Key: walked.origin_id, walked.watershed_group_code
+        Presorted Key: walked.origin_id
+        ->  Subquery Scan on walked  (cost=24306.19..24799.21 rows=1 width=25)
+              Filter: ((NOT walked.cut) AND (walked.path_m <= '64347.29657'::double precision) AND (walked.val >= '15'::double precision) AND (walked.edge_type <> ALL ('{1400,1450}'::integer
+              ->  WindowAgg  (cost=24306.19..24799.08 rows=5 width=106)
+                    ->  Incremental Sort  (cost=24306.19..24727.65 rows=5 width=1013)
+                          Sort Key: downstream.origin_id, downstream.wscode_ltree DESC, downstream.downstream_route_measure DESC, downstream.id_segment DESC
+                          Presorted Key: downstream.origin_id
+                          ->  WindowAgg  (cost=24200.87..24727.42 rows=5 width=1013)
+                                ->  Incremental Sort  (cost=24200.87..24262.52 rows=5 width=1005)
+                                      Sort Key: downstream.origin_id, downstream.waterbody_key, downstream.wscode_ltree DESC, downstream.downstream_route_measure DESC, downstream.id_segment 
+                                      Presorted Key: downstream.origin_id
+                                      ->  Subquery Scan on downstream  (cost=24185.50..24262.29 rows=5 width=1005)
+                                            ->  WindowAgg  (cost=24185.50..24262.24 rows=5 width=1005)
+                                                  ->  Sort  (cost=24185.50..24185.52 rows=5 width=1947)
+                                                        Sort Key: streams.id_segment, t.wscode_ltree DESC, t.downstream_route_measure DESC, t.id_segment DESC
+                                                        ->  Gather  (cost=1006.86..24185.45 rows=5 width=1947)
+                                                              Workers Planned: 3
+                                                              ->  Nested Loop  (cost=6.86..23184.95 rows=2 width=1947)
+                                                                    ->  Parallel Seq Scan on streams t  (cost=0.00..22323.05 rows=42 width=999)
+                                                                          Filter: (blue_line_key = watershed_key)
+                                                                    ->  Bitmap Heap Scan on streams  (cost=6.86..20.51 rows=1 width=988)
+                                                                          Recheck Cond: ((blue_line_key = t.blue_line_key) OR (wscode_ltree <@ t.wscode_ltree))
+                                                                          Filter: ((localcode_ltree IS NOT NULL) AND ((channel_width IS NULL) OR (channel_width < '15'::double precision)) AND
+                                                                          ->  BitmapAnd  (cost=6.86..6.86 rows=1 width=0)
+                                                                                ->  Bitmap Index Scan on streams_geom_gist_idx  (cost=0.00..1.17 rows=3 width=0)
+                                                                                      Index Cond: (geom && st_expand(t.geom, '64347.29657'::double precision))
+                                                                                ->  BitmapOr  (cost=5.45..5.45 rows=262 width=0)
+                                                                                      ->  Bitmap Index Scan on streams_blk_idx  (cost=0.00..0.68 rows=4 width=0)
+                                                                                            Index Cond: (blue_line_key = t.blue_line_key)
+                                                                                      ->  Bitmap Index Scan on streams_wscode_gist_idx  (cost=0.00..4.77 rows=258 width=0)
+                                                                                            Index Cond: (wscode_ltree <@ t.wscode_ltree)
+                                                  SubPlan 2
+                                                    ->  Subquery Scan on r  (cost=2.52..15.07 rows=1 width=0)
+                                                          Filter: (((r.blue_line_key <> streams.blue_line_key) OR (r.downstream_route_measure < streams.downstream_route_measure)) AND (((stre
+                                                          ->  Limit  (cost=2.52..2.53 rows=1 width=971)
+                                                                ->  Sort  (cost=2.52..2.53 rows=1 width=971)
+                                                                      Sort Key: r_1.downstream_route_measure
+                                                                      ->  Bitmap Heap Scan on streams r_1  (cost=1.40..2.51 rows=1 width=971)
+                                                                            Recheck Cond: ((blue_line_key = t.blue_line_key) AND (downstream_route_measure > t.downstream_route_measure))
+                                                                            ->  Bitmap Index Scan on streams_blk_drm_idx  (cost=0.00..1.40 rows=1 width=0)
+                                                                                  Index Cond: ((blue_line_key = t.blue_line_key) AND (downstream_route_measure > t.downstream_route_measure))
+                                SubPlan 1
+                                  ->  Aggregate  (cost=79.56..79.57 rows=1 width=8)
+                                        ->  Append  (cost=0.29..11.42 rows=5 width=1643)
+                                              ->  Index Scan using fwa_rivers_waterbody_key_idx on fwa_rivers_poly  (cost=0.29..2.51 rows=1 width=3859)
+                                                    Index Cond: (waterbody_key = downstream.waterbody_key)
+                                              ->  Index Scan using fwa_lakes_waterbody_key_idx on fwa_lakes_poly  (cost=0.42..2.64 rows=1 width=667)
+                                                    Index Cond: (waterbody_key = downstream.waterbody_key)
+                                              ->  Index Scan using fwa_mmdwbdy_waterbody_key_idx on fwa_manmade_waterbodies_poly  (cost=0.28..2.50 rows=1 width=459)
+                                                    Index Cond: (waterbody_key = downstream.waterbody_key)
+                                              ->  Index Scan using fwa_wetlands_waterbody_key_idx on fwa_wetlands_poly  (cost=0.42..3.75 rows=2 width=1615)
+                                                    Index Cond: (waterbody_key = downstream.waterbody_key)

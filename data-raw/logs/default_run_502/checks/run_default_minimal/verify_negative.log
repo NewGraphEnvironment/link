@@ -1,0 +1,43 @@
+=== negative test of study_area_verify.sql against run 20270101_050028-584503ba ===
+NOTICE:  schema "zz_lnk_verify_negative" does not exist, skipping
+  scratch schema zz_lnk_verify_negative built: 241 WSG(s)
+  habitat copied settled: bt in ADMS
+  ✓ 1. healthy data              -> PASS (as expected)
+  ✓ 2. ADMS recompute deleted -> FAIL (as expected)
+  ✓ 3. expected_n=242 (wrong)  -> FAIL (as expected)
+  ✓ 4a. unpinned, no reason      -> FAIL (as expected)
+  ✓ 4b. unpinned + written reason-> PASS (as expected)
+  ✓ 4c. unpinned + blank reason  -> FAIL (as expected)
+  ✓ 5. fresh_sha NULLed -> FAIL (as expected)
+  ✓ 6. observations version gone -> FAIL (as expected)
+  ✓ 6a. one host on another observations version -> FAIL (as expected)
+  ✓ 6u. dams load time gone -> FAIL, on its own message (as expected)
+  ✓ 6v. dams row gone -> FAIL, on its own message (as expected)
+  ✓ 6w. assessments load time gone -> FAIL, on its own message (as expected)
+  ✓ 6z. re-modelled with load times -> PASS (as expected)
+  ✓ 6x. one access row gone -> FAIL, on its own message (as expected)
+  ✓ 6y. no streams_access -> FAIL, on its own message (as expected)
+  ✓ 6b. fresh_dirty=TRUE         -> FAIL (as expected)
+  ✓ 6c. m4 on a different fresh -> FAIL (as expected)
+  ✓ 6d. bt row un-settled -> FAIL (as expected)
+NOTICE:  column "habitat_gate_lifted" of relation "log_recompute" already exists, skipping
+  ✓ 6e. ADMS lifted 3      -> FAIL (as expected)
+  ✓ 6f. ZYMO open row, superseded -> PASS (as expected)
+  ✓ 6g. ZYMO open row, not superseded -> FAIL (as expected)
+  ✓ 6h. outside reader recomputed -> PASS (as expected)
+  ✓ 6i. outside reader lifted 3   -> PASS, reported (as expected)
+  ✓ 6j. evidence judged          -> PASS (as expected)
+  ✓ 6p. a rule's evidence below its threshold -> FAIL (as expected)
+  ✓ 6k. ADMS BT lift with no evidence -> FAIL (as expected)
+  ✓ 6l. ADMS BT evidence for no lift -> FAIL (as expected)
+  ✓ 6m. one holder judged (241 group(s)) -> PASS (as expected)
+  ✓ 6n. ADMS also holds SETN's gradient row -> FAIL (as expected)
+  ✓ 6o. ADMS override beside no barrier of its own -> FAIL (as expected)
+  ✓ 6q. PSCIS placement judged (241 group(s)) -> PASS (as expected)
+  ✓ 6r. LARL PSCIS 1005 placement deleted -> FAIL (as expected)
+  ✓ 6s. LARL PSCIS 1005 measure moved -> FAIL (as expected)
+  ✓ 6t. ADMS also places LARL's PSCIS 1002 -> FAIL (as expected)
+  ✓ 7. healthy data, post-restore-> PASS (as expected)
+
+=== negative test PASSED: the verify script fails when it should, and
+    passes when it should ===

@@ -1,0 +1,2 @@
+[05:25:30] backup local fresh_default -> /Users/airvine/.local/state/link/backup/fresh_default_pre_run_20270101_121209.dump (provenance.source_artifact is not in it: after restoring, re-run snapshot_bcfp.sh --force so the load records match the tables)
+[05:25:31] backup ok: 0.1 MB

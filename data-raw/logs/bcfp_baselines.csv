@@ -39,3 +39,5 @@ run_started_pdt,host,run_label,link_schema,bcfp_model_run_id,bcfp_model_version,
 2026-12-19 12:36,m4,snapshot-20261219,n/a,,v0.7.15-60-gff36d9f,2026-12-16T03:21:19Z,manual snapshot via data-raw/snapshot_bcfp.sh; --with-bcfp-views; head_sha=ff36d9f
 2026-12-25 11:47,m4,snapshot-20261225,n/a,,v0.7.15-60-gff36d9f,2026-12-23T03:42:22Z,manual snapshot via data-raw/snapshot_bcfp.sh; --with-bcfp-views; head_sha=ff36d9f
 2026-12-31 19:20,m4,snapshot-20270101,n/a,,v0.7.15-60-gff36d9f,2026-12-30T03:37:58Z,manual snapshot via data-raw/snapshot_bcfp.sh; --with-bcfp-views; head_sha=ff36d9f
+2026-12-31 22:21,m4,snapshot-20270101,n/a,,v0.7.15-60-gff36d9f,2026-12-30T03:37:58Z,manual snapshot via data-raw/snapshot_bcfp.sh; --with-bcfp-views; head_sha=ff36d9f
+2027-01-01 05:25,m4,snapshot-20270101,n/a,,v0.7.15-60-gff36d9f,2026-12-30T03:37:58Z,manual snapshot via data-raw/snapshot_bcfp.sh; --with-bcfp-views; head_sha=ff36d9f

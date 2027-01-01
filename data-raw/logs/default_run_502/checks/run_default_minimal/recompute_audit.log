@@ -1,0 +1,7 @@
+[recompute_audit] 241 recomputed groups, 2191 dependency pairs in the run: 2172 ok, 0 whose dependency never landed, 0 started by the fallback pool, 0 with no recompute row, 13 with no recorded start, 6 EARLY
+  EARLY: THOM started before LNTH (dispatcher) landed
+  EARLY: MAHD started before LNTH (dispatcher) landed
+  EARLY: BRID started before LNTH (dispatcher) landed
+  EARLY: CLWR started before LNTH (dispatcher) landed
+  EARLY: UNTH started before LNTH (dispatcher) landed
+  EARLY: MURT started before LNTH (dispatcher) landed
