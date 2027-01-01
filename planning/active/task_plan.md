@@ -60,14 +60,14 @@ Move 17's province-wide runs hold the local database of the machine this branch 
 
 ## Phase 3: Batch 79, two research files (#723)
 
-- [ ] Before building: the backlog's members re-check for batch 79, as /planning-init step 4 gives it
-- [ ] `research/observation_breaks.md`, each section read against `R/lnk_pipeline_break.R`, `R/lnk_observation_records.R`, `R/lnk_pipeline_access.R` and `RUNBOOK.md` §2c. "Owed" goes or says what is true: the province-wide `default` build of 2026-11-03 (link 0.78.2) has the tops. It says that since 0.84.0 a species' records include its alias codes, so its highest record can be filed under another code, and that a record's date can keep it out
-- [ ] `research/known_suspected_km.md`, read against `R/lnk_observation_records.R`, `R/lnk_pipeline_access.R`, `R/lnk_rollup_wsg.R` and `RUNBOOK.md` §2c. The header no longer says #398 and #400 block it (both closed 2026-11-17). "What will move these numbers" becomes what moved after them. The export's access column is done (#423, link 0.85.0)
-- [ ] Each file says, for each group of tables, the link version and commit it was built at, since a before and an after build can share a version (0.69.1 for both of #396's). The source is the log's README or stamp, or `DESCRIPTION` at the commit it names. Each also says that the record rule of 0.84.0 came after them. The October measurements stay, dated
-- [ ] No build is called "the next run": each is named by date and version
-- [ ] Each `**Verified:**` line carries the date of this read and says that nothing was built again
-- [ ] `research/README.md`: the two rows change only where they no longer describe the file ("what will move them" in the second one)
-- [ ] Every statement changed is listed in `findings.md` with the line of code or the issue that settles it
+- [x] Before building: the backlog's members re-check for batch 79, as /planning-init step 4 gives it
+- [x] `research/observation_breaks.md`, each section read against `R/lnk_pipeline_break.R`, `R/lnk_observation_records.R`, `R/lnk_pipeline_access.R` and `RUNBOOK.md` §2c. "Owed" goes or says what is true: the province-wide `default` build of 2026-11-03 (link 0.78.2) has the tops. It says that since 0.84.0 a species' records include its alias codes, so its highest record can be filed under another code, and that a record's date can keep it out
+- [x] `research/known_suspected_km.md`, read against `R/lnk_observation_records.R`, `R/lnk_pipeline_access.R`, `R/lnk_rollup_wsg.R` and `RUNBOOK.md` §2c. The header no longer says #398 and #400 block it (both closed 2026-11-17). "What will move these numbers" becomes what moved after them. The export's access column is done (#423, link 0.85.0)
+- [x] Each file says, for each group of tables, the link version and commit it was built at, since a before and an after build can share a version (0.69.1 for both of #396's). The source is the log's README or stamp, or `DESCRIPTION` at the commit it names. Each also says that the record rule of 0.84.0 came after them. The October measurements stay, dated
+- [x] No build is called "the next run": each is named by date and version
+- [x] Each `**Verified:**` line carries the date of this read and says that nothing was built again
+- [x] `research/README.md`: the two rows change only where they no longer describe the file ("what will move them" in the second one)
+- [x] Every statement changed is listed in `findings.md` with the line of code or the issue that settles it
 
 ## Phase 4: Batch 80, six small steps (#725), and one join
 

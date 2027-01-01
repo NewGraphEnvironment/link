@@ -135,3 +135,23 @@ Members: #725.
 - **A slip the tests caught:** a refusal after `terraform.tfvars` had been read left its token in the caller's variable. The function now sets both variables only on success.
 - **With the old read in the function's place** five of the six new tests fail; the sixth reads the driver's source.
 - Test files are run here with every Postgres connection refused, in shards, so nothing reaches the database move 17's runs use.
+
+## Phase 3, each research statement changed and what settles it (2027-01-01)
+
+| file | statement now | settled by |
+|---|---|---|
+| both | the version and commit each table was built at | the logs' READMEs and stamps, and `DESCRIPTION` at each commit: `43e34096`, `71ccc2ce` 0.69.1; `735349e0` 0.71.0; `804276e6`, `9a84317d` 0.71.1; `47bb3dfa`, `ff6e7ea2` 0.72.0 |
+| both | the record rule came after every table, and was measured on eight other `default` groups | `NEWS.md` 0.84.0; `data-raw/logs/record_rule_470/README.md` |
+| both | the `default` build of 2026-11-03 is link 0.78.2, before 0.84.0 | `research/study_area_run.md`; `research/access_columns.md` |
+| breaks | a top can be filed under another code | `.lnk_pipeline_break_obs()` groups on `species_code`, the model species that `.lnk_observation_table_build()` writes; RUNBOOK §2c and §7 |
+| breaks | RB's top is the higher of the RB and steelhead tops since 0.91.0 | `inst/extdata/vocabulary.csv`, `cut-full-top-3` and `acc-v7` |
+| breaks | a date before 1990, or none, keeps a salmon, steelhead, grayling or kokanee record out | the join in `.lnk_observation_table_build()`; `observation_date_min` in `default`'s `parameters_fresh.csv`; `observation_record_date: lift_floor` |
+| breaks | two readers of code 2 | `R/lnk_rollup_wsg.R`; `access` in `R/lnk_scenario_export.R` (`NEWS.md` 0.85.0) |
+| breaks | `bcfishpass` lost its cutthroat alias breaks: 1 segment in BULK, 0 in PARS, 66 in SQAM | `data-raw/logs/record_rule_470/README.md` |
+| breaks | "Owed" holds nothing | #398, #400, #470 closed 2026-11-17; #401 and #399 in October; #402 on 2026-11-24; #403 on 2026-10-30 |
+| km | no longer blocked; "What will move" is now what moved | the same closures; `vocabulary.csv` `acc-v6`, `acc-v7`, `acc-v9`, `acc-v10` |
+| km | lifts take 2 salmon records, not 5 | `NEWS.md` 0.84.0 (#427); `observation_threshold` in `parameters_fresh.csv` |
+| km | kokanee is modelled in all five groups | `lnk_load_overrides()` on `default` at this branch |
+| km | the export carries the access code | `NEWS.md` 0.85.0 (#423) |
+
+Read and left as they stand: the walk's 1 m rule (`R/lnk_pipeline_access.R`), the rollup's three columns, that the habitat gate stores no flag for the classification, and the two bcfishpass passages, which name the commit they were read at.
