@@ -1,0 +1,130 @@
+# Findings — Backlog move 56 (#736)
+
+## Issue context
+
+**If we do it:** the check before a cloud run tests the token that run will use, a red test means a defect on a busy machine too, and six small gaps left by the `CLAUDE.md` cut are closed. **If we never do:** a good run can be stopped, or a bad token passed, by that check, and full test runs on a loaded machine go on failing at random.
+
+Move 56 of link's backlog, [`planning/backlog.md`](../blob/main/planning/backlog.md). Start it with `/planning-init <this issue>`: one phase per batch, one PR. `/gh-pr-merge` ticks the move on merge. When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 56, and places it nowhere in the backlog file.
+
+**Waits on:** no other move.
+
+## Batch 78: The driver's token check, and a test that fails on a busy machine
+
+**Why here:** the test copies the driver, and the script it tests takes its pool from it, so both are proved by stub tests of the driver's scripts
+
+**Touches:** `data-raw/study_area_run.sh`, `data-raw/study_area_hosts.sh`, `tests/testthat/test-study_area_hosts.R`, `tests/testthat/helper-study_area_hosts.R`, `tests/testthat/test-recompute_parity.R`
+
+#731 (the pre-run check in `data-raw/study_area_run.sh` reads `do_token` from `terraform.tfvars` alone, while `tofu` prefers a value in
+any `*.auto.tfvars` beside it). What the plan has to know:
+(1) The read sits inside `preflight_local()`, which no test runs. A test for each row of the issue's table needs the read in a
+function of its own; `data-raw/study_area_hosts.sh` is the driver's library whose tests already run over stub directories.
+(2) The token stays out of the command line and out of every message: the message names the file, never the value. The tests write made-up
+tokens to a temporary directory and never read a real one.
+(3) The check covers the two kinds of file the issue names. Where a JSON variable file lies beside them, it stops and names that file rather
+than guess. Where no file has a token, its message says whether `TF_VAR_do_token` is set. Confirm the order of these in OpenTofu's documentation.
+(4) `data-raw/recompute_parity.sh` takes `csv_lines()`, `recompute_one()` and `run_recompute_pool()` out of the driver by their first lines, so
+those three keep their shape.
+(5) A request open in the infrastructure repository asks the same pre-flight to compare the accounts behind the two credentials. It is
+not part of this batch.
+#732 (`tests/testthat/test-recompute_parity.R` failed in four tests on a busy machine and passed alone). Which lines failed was not
+recorded. Three things in the file rest on the clock, read on 2027-01-01 and not run under load: the wait for the line that says where
+to send the signal gives up after 100 tries 0.1 s apart and sends it anyway; some stubs hold a step open for only 1 or 2 s and the signal
+has to land inside that; and two tests cap the whole run at 18 and 20 s. Move 55 settled the same fault in `tests/testthat/test-study_area_legs.R` by having
+the stubs wait, up to a deadline, for what they need (#707). The proof is the file passing while the machine is loaded, and still failing on a
+broken copy of the script (`LNK_TEST_PARITY`).
+Neither this load proof nor the full test suite runs on the machine that is building move 17 while one of its gates or runs is going: the
+live tests use the same database, and the runs' minutes set how the next one is packed. Use another machine, or the time between runs.
+Move 17's runs start from its own branch, and its plan takes nothing from `main` until the last run's checks pass, so this move's code
+reaches none of them. **One order holds all the same:** merging #731 lets the place the token is kept be changed, and that branch's driver still
+reads the old place. That change waits until move 17's last cloud run has launched, or until its branch carries #731.
+Gate: none. Closes when #731's four proposals and (3) are met and #732's file waits for what it needs, with a deadline so that it can fail and
+cannot hang.
+Members: #731, #732.
+
+| issue | title |
+|---|---|
+| #731 | study_area_run.sh: the pre-run check reads do_token only from terraform.tfvars, not the *.auto.tfvars tofu prefers |
+| #732 | test-recompute_parity.R fails on a busy machine |
+
+## Batch 79: Two research files on fish records re-read against the code
+
+**Why here:** both files rest on the same rule for which records count, and both still call closed issues work to come; no code moves
+
+**Touches:** `research/observation_breaks.md`, `research/known_suspected_km.md`, `research/README.md`
+
+#723 (`research/observation_breaks.md` lists work as owed that is done, and its measurements are from before the rule that a species' records
+include its alias codes). The research check flags `research/known_suspected_km.md` on age too, last verified 2026-10-31, and #723 takes it
+in whole since 2027-01-01, so the batch re-reads both files and dates both. Stale in the second file at this read: its header says #398 and #400
+block it, and "What will move these numbers" has them to come, while both closed on 2026-11-17; the same section leaves `fresh_default` to be modelled again at "the next provincial run"; "Not done, and not filed" still has the export's
+access column to build, which #423 added. Read them against `R/lnk_pipeline_break.R`, `R/lnk_observation_records.R`, `R/lnk_pipeline_access.R`,
+`R/lnk_rollup_wsg.R` and `RUNBOOK.md` §2c. The October measurements stay, as dated measurements of the builds they name. Nothing is built again for
+this: each file says which link version its tables were built at, and that the record rule of 0.84.0 came after them.
+A build is named by its date and version, never as "the next run", since move 17's `default` run is about to be one.
+`research/README.md` changes only where a file's row no longer describes it.
+Gate: none. Closes when #723's list is met for the first file and the second carries a current date with its stale statements corrected.
+Members: #723.
+
+| issue | title |
+|---|---|
+| #723 | Re-verify research/observation_breaks.md and research/known_suspected_km.md |
+
+## Batch 80: Six small steps from the `CLAUDE.md` cut
+
+**Why here:** each is too small for a move of its own, and batch 78 needs the same full suite run
+
+**Touches:** `R/lnk_config.R`, `tests/testthat/test-lnk_config.R`, a new `.claude/release_hook`, `data-raw/habitat_variants_score.R`, `data-raw/build_species_views.R`, `research/habitat_scoring.md`, `RUNBOOK.md`, `CLAUDE.md`, `R/lnk_export_groups.R`, `R/lnk_downstream.R`, `data-raw/habitat_publish.R`, `R/lnk_scenario_export.R`, `tests/testthat/test-lnk_export_groups.R`, `tests/testthat/test-lnk_downstream.R`, `tests/testthat/helper-export.R`, `man/lnk_scenario_export.Rd`, `man/lnk_downstream_files.Rd`, `man/lnk_downstream_load.Rd`
+
+#725 (small steps that stood in the old `CLAUDE.md` or came out of its reviews, and were in no other issue). The two that wait for a book were split from it as #735; the six it
+holds are this batch. What the plan has to know:
+(1) **The release hook.** The merge procedure runs a tracked `.claude/release_hook` once the version is written: a `run:` line with
+`{version}` and a `writes:` line. `data-raw/vocabulary_version_fill.R` takes the version as its one argument and refuses a version already tagged, which
+fits. A global ignore rule can hide `.claude/`, so the file is added with `git add -f`. `.Rbuildignore` leaves the folder out of the package
+already. The hand step in `CLAUDE.md`'s rule on `next` goes; the check on the tag can stay.
+(2) **The overlay refusal.** The model reads four files by path: the thresholds, the method table, `species_modelled.csv` and
+`parameters_mapping_code_rules` (`.lnk_mc_rules()` in `R/lnk_mapping_code_rules.R`), which `bcfishpass` and `default` declare, neither with an overlay. The
+refusal covers all four where a bundle is loaded, a parent bundle's overlay included. `RUNBOOK.md` §7 ("Never put an overlay on the thresholds or the method
+table") and one sentence of `CLAUDE.md` then say that it is refused.
+(3) `R/lnk_config.R` and the driver (batch 78) are both on the modelling path in `data-raw/pretest_inputs.csv`, so each voids the pre-run gate's
+record for the next run from `main`. Move 17's runs are not touched (batch 78 says why).
+(4) **The scoring floor.** `data-raw/habitat_variants_score.R` defaults to `--floor=found`, which `research/habitat_scoring.md` says can hardly ever
+reject a loosening. Since #480 the script refuses ladder rows, and the flag sets only the label "floor of record" in a run's `stamp_score.txt`: a model or
+bundle variant is decided on the expected count whatever the flag says. The default becomes `expected`, so that the label names the count that decides; no
+verdict moves. The research file states the default and says that the flag picks the reading a run reports, and both sentences change with it.
+(5) Two passages of `RUNBOOK.md`: §8d's `--minutes-exclude=KTSU,OKAN` is said to be an example, since both groups have been measured again, and the last sentence of §6d's "Not yet" paragraph, on discharge from wet, goes, since
+the export has read it since #331.
+(6) With them, one line #203's audit turns up: the `--bcfp` views of `data-raw/build_species_views.R` join the mapping codes on `id_segment`
+alone, so on a schema that holds more than one group a segment repeats once for each group that uses its number. The join takes `watershed_group_code` too, and a view then has as many
+rows as `streams`, shown in a scratch schema and never in one move 17 is building. An old map helper, `data-raw/maps/_lnk_map_compare.R`, has the same join on
+a table link no longer writes, and is left. #203 stays open, a single: the pull request names it without closing it.
+
+**Gate:** whether the habitat export carries the records behind each lifted barrier (`barrier_override_evidence`). (a) Recommended: no. The records stay in the database
+of the machine that built them, where the one reader found, in the knowledge repository, takes them, and `RUNBOOK.md` §6d, which says nothing of them today, gains a sentence that they are left out on purpose. Nothing
+published changes. (b) yes, as a third table for each group from the next export on. Someone who reads the published barriers can then see which
+fish records lifted one; the records' keys and dates become public with the rest when `habitat/fwa/v1/` is opened, link's own sightings among them.
+A link from before the change refuses a one-group run against an export that holds the third table, so every machine is updated first. `default`, as
+move 17 publishes it, will not hold it until it is exported again, and move 25 may change the table's columns once more. For the builder: one-group runs
+fetch every table in `.lnk_export_group_tables()` and refuse a manifest that lists others, so the new reader takes both kinds of export and does not load
+this table; its two `date` columns have no Parquet mapping yet; and the last ten files on the Touches line are edited for this answer alone. If it proves more than a small change, it becomes an issue of its own.
+
+**Done when:** #725's six boxes are ticked, the export's by the owner's answer, and (6)'s view has as many rows as `streams` on two or more
+groups.
+Members: #725.
+
+| issue | title |
+|---|---|
+| #725 | Six small steps the old CLAUDE.md and its reviews left |
+
+
+## Read while planning (2027-01-01, `origin/main` at 60736a3a, code only, no database)
+
+- **The token read** is inline in `preflight_local()` (`data-raw/study_area_run.sh:1453`), `sed … terraform.tfvars | head -1`. Its pattern needs a non-empty double-quoted value.
+- **OpenTofu's order** (its documentation, "Variable Definition Precedence", v1.13 page): environment variables, `terraform.tfvars`, `terraform.tfvars.json`, then `*.auto.tfvars` and `*.auto.tfvars.json` "processed in lexical order of their filenames". It says nothing about names that begin with a dot.
+- **The parity test** sends its signal after 100 tries of 0.1 s whether or not the line it waits for came. A 1 s job (`slow` holding `1`) can end before the signal lands, and the run is then in a later step. Which lines failed on 2026-12-31 was not recorded, and nothing was run to find out.
+- **The script's own waits** work for a stub that holds: `pool_stop` ends the jobs by process tree, and a foreground `psql` must end before its shell acts on a signal sent to the shell alone.
+- **A declared file read by path** in `R/`: the thresholds and the method table (`.lnk_habitat_thresholds_csv()`, `.lnk_habitat_method_csv()`), `species_modelled` (`lnk_config()`), `parameters_mapping_code_rules` (`.lnk_mc_rules()`). Every other `$path` read is in `data-raw/` analysis scripts. Only `wsg_species_presence` carries an overlay, in `bcfishpass` and `default`.
+- **The vocabulary has no `next` row now,** so at this pull request's own release the hook changes nothing.
+- **Build facts for batch 79:** #398, #400 and #470 closed 2026-11-17 (link 0.84.0); #423 closed 2026-11-17 (0.85.0); #402 closed 2026-11-24.
+- **Move 17's branch** changes no tracked file this move touches: outside `planning/` and its logs its diff against `main` is empty. An open pull request edits `RUNBOOK.md` and `data-raw/README.md`.
+- **OpenTofu 1.11.7, measured offline with made-up values in an empty directory:** `a.auto.tfvars` beats `B.auto.tfvars`, and `_x` beats `B` (byte order); `.z.auto.tfvars` is read; a later `n.auto.tfvars` beats `m.auto.tfvars.json`, which beats `terraform.tfvars`; an `*.auto.tfvars` that is a link with no target, or a directory, stops it ("Failed to read variables file"); a `terraform.tfvars` that is a link with no target is passed over in silence, and `TF_VAR_do_token` is then used; two assignments in one file stop it ("Attribute redefined"); an assignment inside `/* */` is not one.
+- **`system2(timeout = 2)` over a job in its own process group** returned 124 after 7 s, when the 7 s job ended. It does not bound the parity test's runs.
+- **Both of #396's builds are link 0.69.1** (`43e34096` before, `71ccc2ce` after). #399's before-build is 0.71.1 (`804276e6`), #401's 0.72.0 (`47bb3dfa`).
