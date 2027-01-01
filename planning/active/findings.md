@@ -102,3 +102,13 @@ Moved from the old status sections of `CLAUDE.md` on 2026-12-30 (#695).
 - [ ] Move 53 has merged (#712, link 0.128.0): `default` now draws bull trout rearing to 13.49 %. The published maps, the habitat review set and its tiles stay at 10.49 % until `default` is exported again after these runs.
 - [ ] Read what that value moves under `mad` from the `default_mad` run, and record it in `research/habitat_baselines.md`, which says it is not measured.
 
+## From the first two runs (2027-01-01), for Phase 7's records
+
+- **`--recompute-only` writes no `<TS>_recompute_launched.tsv`.** So after a run finished that way, `check.sh`'s audit reads the first pass's launch times and fails on the groups that pass could not do. The order that counts is in `<schema>.log_recompute`: every group's newest `date_start` after the run's last `log.date_end` (`checks/run_default_minimal/recompute_order.log`).
+- **The driver redacts its own logs, not the launcher's.** `run_<config>.log`, the shell redirect of the driver's output, still held each cloud machine's address after both runs; it is masked by hand before it is committed.
+- **One group that stalls costs its neighbours too.** While LNTH held no rows, the six groups upstream of it were refused a recompute, so the whole run needed a second recompute (14 min) besides LNTH (4.4 min).
+- **Cloud legs ran 1.55 to 1.9 times their packed minutes** in both runs (274 to 319 against 176; 326 to 360 against 190); the dispatcher's 1.2 times in `default`. The speeds are updated from it, so the next pack gives the dispatcher more.
+- **The dispatcher's first half hour in the minimal run was up to four times slower than in the gate** (LFRA 15.5 min, CHWK 12.5), then near plan after LNTH's cancel. Cause not known: it was short of memory in both periods.
+- **A run's groups cannot be moved between hosts while it goes.** The local leg's list is held in memory, and `--run-uid=` is refused outside `--recompute-only`. By hand: stop the local leg, hold the cloud machines, build the groups with `wsg_run_one.R` under the run's id. Not tried. For `RUNBOOK.md` section 8d.
+- **A library built by `R CMD INSTALL` records no commit.** `remotes::install_github('<repo>@<tag>', lib =, dependencies = FALSE, upgrade = 'never', force = TRUE)` installs one package alone with its commit recorded. For `RUNBOOK.md` section 8d.
+- link places barriers with `fwa_locatealong()` (`R/lnk_barriers_unify.R`) and falls back to the nearest segment, so the corrected database functions, due after the last run, could move some barrier points. How many is not measured.

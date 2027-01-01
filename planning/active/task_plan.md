@@ -79,6 +79,7 @@ Mechanism, decided in the plan (2026-12-30):
 
 - [ ] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
 - [ ] `streams_parent_build.R` on the new pair, then `--verify`, into `data-raw/logs/streams_parent_502/`: 241 groups, none stale
+- [ ] `streams_parent_502/proof.R` has never been run: try it on the dated November schemas (4 groups) before it is relied on
 - [ ] The parent gate, `--since` the November commit
 - [ ] `default_parent` into `fresh_default_parent`, on the dispatcher alone, one hand-made list of the 241 groups in the packer's downstream-first order, with no reload of the primitives. About 11 hours by November's minutes
 - [ ] The checks, and against `default`: segments and access identical, every habitat difference on a changed slope or in a cluster holding one (`tuned_parent_540/proof.R` is the pattern). `token_grad` is `grad-parent-2` on all 241
@@ -113,6 +114,7 @@ Mechanism, decided in the plan (2026-12-30):
 ## Phase 7: Records
 
 - [ ] `research/study_area_run.md`: a row per run and what was learned, older subsections cut to keep it under 3,000 words (2,863 now); `research/minimal_network.md` (2,873 now) and `research/habitat_discharge.md`
+- [ ] `RUNBOOK.md` section 8d and the run record take what `findings.md`, "From the first two runs", holds
 - [ ] A README in each new evidence folder; RUNBOOK statements that name the November builds as current; `CLAUDE.md` only where its rules after #713 ask for it
 - [ ] An issue for building the tuned bundles again, naming move 17: #717 moves their `config_hash` and they read the old flow; the review builds follow it
 - [ ] #502, #490, #510 and #687, and the last box of #389 (closed), edited to what was done; `git merge origin/main`; the test suite
@@ -120,6 +122,7 @@ Mechanism, decided in the plan (2026-12-30):
 ## Owed at the end (reported, done after merge)
 
 - [ ] Tell the knowledge repository the five schemas, run ids, tokens, the flow load, and the renamed schemas it was reading
+- [ ] The renamed November schemas cannot go before the leftover `working_*` schemas of 53 groups, whose views read them
 - [ ] Ask the owner before dropping the renamed schemas, the old flow table, the scratch schemas and the library
 - [ ] #510's boxes for the second Mac, at a quiet time there, if they were not done here
 
