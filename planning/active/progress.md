@@ -15,6 +15,8 @@
 
 - Code review: round 1 (6 findings, fixed in `6df9e92e`); round 2 (4 findings, `review-round2.md`), some inside round 1's fixes, so the loop ends only by an enumeration. Next: fix round 2, round 3, then enumerate; then tick #725's boxes, the full suite elsewhere at the final commit, archive, pull request
 
+- 2027-01-01, later: the review ran five rounds (`6df9e92e`, `59d7951c`, `32d61b51`, `a0fc3b78`, `f443a9fa`, `64de8f28`) and ended by enumeration; the full suite ran elsewhere and found four moved line references, fixed in `64de8f28`. Left: archive, pull request, its checks
+
 ### Resume
 
 ```

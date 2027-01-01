@@ -89,10 +89,10 @@ Move 17's province-wide runs hold the local database of the machine this branch 
 - [x] #502's newest comments read again, and the place for these checks chosen by the section above
 - [x] The load proof: with about twice as many busy loops as the machine has cores, the new parity test passes three times, and its time on a quiet machine is recorded beside the old one's. The file from `main` is run under the same load and its failing lines recorded. Where it passes, that is said, and the proof without load (Phase 2) stands for the fault
 - [x] The view proof: a scratch schema of this branch's own with small `streams`, `streams_habitat_bt` and `streams_mapping_code` tables in which two groups share `id_segment` values. The script from `main` gives more rows than `streams`; the new one gives exactly as many, each with its own group's code. The schema is dropped after, and the output kept under `data-raw/logs/`
-- [ ] The full suite through `data-raw/source_tests_run.R`, with its skip list read
-- [ ] `lintr` on the changed R files against `main`: nothing new
+- [x] The full suite, file by file on the other machine against its database, with its skips read (`findings.md`); `data-raw/source_tests_run.R` itself runs on the pull request
+- [x] `lintr` on the changed R files against `main`: nothing new in `R/` or `data-raw/`; the test files add lines of the kinds they already trip
 - [x] `NEWS.md` under a development heading, in the package's own terms
-- [ ] `origin/main` merged in (an open pull request also edits `RUNBOOK.md` and `data-raw/README.md`), and the changed files' tests run again
+- [x] `origin/main` fetched again before the pull request: nothing had landed since the merge at the start, so there was nothing to merge. As planned: `origin/main` merged in (an open pull request also edits `RUNBOOK.md` and `data-raw/README.md`), and the changed files' tests run again
 - [ ] The pull request says that #203 stays open, and that `R/lnk_config.R` and the driver are on the modelling path, so the pre-run gate's record is void for the next run started from `main`. Move 17's branch carries neither
 - [ ] It closes #736, #731, #732 and #723, and #725 once its six boxes are ticked. It also says that it adds `.claude/release_hook`, a command every release will run, so the merge is the owner's to make
 
@@ -102,9 +102,9 @@ Move 17's province-wide runs hold the local database of the machine this branch 
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` over the branch, five rounds, ended by enumeration (`review-verdict.md`). As planned: `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: #731 by a test per row that fails on the old read; #732 by the old file failing and the new one passing with the same delays, by the new one passing under load, and by broken copies that still fail; #723 by a claim-by-evidence list; the hook by its runner in a scratch clone; the refusal by tests that fail without it; the view by row counts on two groups.
