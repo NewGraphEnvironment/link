@@ -75,8 +75,8 @@ Members: #731, #732.
 **Touches:** `research/observation_breaks.md`, `research/known_suspected_km.md`, `research/README.md`
 
 #723 (`research/observation_breaks.md` lists work as owed that is done, and its measurements are from before the rule that a species' records
-include its alias codes). The research check flags `research/known_suspected_km.md` on age too, last verified 2026-10-31, and #723 already names two
-sentences of it, so the batch re-reads both files whole and dates both. Stale in the second file at this read: its header says #398 and #400
+include its alias codes). The research check flags `research/known_suspected_km.md` on age too, last verified 2026-10-31, and #723 takes it
+in whole since 2027-01-01, so the batch re-reads both files and dates both. Stale in the second file at this read: its header says #398 and #400
 block it, and "What will move these numbers" has them to come, while both closed on 2026-11-17; the same section leaves `fresh_default` to be modelled again at "the next provincial run"; "Not done, and not filed" still has the export's
 access column to build, which #423 added. Read them against `R/lnk_pipeline_break.R`, `R/lnk_observation_records.R`, `R/lnk_pipeline_access.R`,
 `R/lnk_rollup_wsg.R` and `RUNBOOK.md` §2c. The October measurements stay, as dated measurements of the builds they name. Nothing is built again for
@@ -92,22 +92,22 @@ Members: #723.
 
 **Touches:** `R/lnk_config.R`, `tests/testthat/test-lnk_config.R`, a new `.claude/release_hook`, `data-raw/habitat_variants_score.R`, `data-raw/build_species_views.R`, `research/habitat_scoring.md`, `RUNBOOK.md`, `CLAUDE.md`, `R/lnk_export_groups.R`, `R/lnk_downstream.R`, `data-raw/habitat_publish.R`, `R/lnk_scenario_export.R`, `tests/testthat/test-lnk_export_groups.R`, `tests/testthat/test-lnk_downstream.R`, `tests/testthat/helper-export.R`
 
-#725 (small steps that stood in the old `CLAUDE.md` and in no issue). Its first two boxes wait for a book and are #90002 now; the other six are
-this batch. What the plan has to know:
+#725 (small steps that stood in the old `CLAUDE.md` or came out of its reviews, and were in no other issue). The two that wait for a book were split from it as #90002; the six it
+holds are this batch. What the plan has to know:
 (1) **The release hook.** The merge procedure runs a tracked `.claude/release_hook` once the version is written: a `run:` line with
 `{version}` and a `writes:` line. `data-raw/vocabulary_version_fill.R` takes the version as its one argument and refuses a version already tagged, which
 fits. A global ignore rule can hide `.claude/`, so the file is added with `git add -f`. `.Rbuildignore` leaves the folder out of the package
 already. The hand step in `CLAUDE.md`'s rule on `next` goes; the check on the tag can stay.
-(2) **The overlay refusal.** #725 names three files the model reads by path: the thresholds, the method table and `species_modelled.csv`. A
-fourth is read the same way, `parameters_mapping_code_rules` (`.lnk_mc_rules()` in `R/lnk_mapping_code_rules.R`), which `bcfishpass` and `default` declare, neither with an overlay. The
+(2) **The overlay refusal.** The model reads four files by path: the thresholds, the method table, `species_modelled.csv` and
+`parameters_mapping_code_rules` (`.lnk_mc_rules()` in `R/lnk_mapping_code_rules.R`), which `bcfishpass` and `default` declare, neither with an overlay. The
 refusal covers all four where a bundle is loaded, a parent bundle's overlay included. `RUNBOOK.md` §7 ("Never put an overlay on the thresholds or the method
 table") and one sentence of `CLAUDE.md` then say that it is refused.
 (3) `R/lnk_config.R` and the driver (batch 78) are both on the modelling path in `data-raw/pretest_inputs.csv`, so each voids the pre-run gate's
 record for the next run from `main`. Move 17's runs are not touched (batch 78 says why).
 (4) **The scoring floor.** `data-raw/habitat_variants_score.R` defaults to `--floor=found`, which `research/habitat_scoring.md` says can hardly ever
 reject a loosening. The default becomes `expected`, the floor of record since #302; both readings are written whichever is named, and `found` stays an
-option. The same file states the default, so it changes with it. A command on record that names no floor was run under `found`: where a page
-gives one to run again, it gains the flag.
+option. The same file states the default, so it changes with it. Two run records name the command with no floor
+(`default_tuned_480` and `grayling_default_580`, under the logs folder). Both ran under `found`; they say what was run, so they are left.
 (5) Two passages of `RUNBOOK.md`: §8d's `--minutes-exclude=KTSU,OKAN` is said to be an example, since both groups have been measured again, and the last sentence of §6d's "Not yet" paragraph, on discharge from wet, goes, since
 the export has read it since #331.
 (6) With them, one line #203's audit turns up: the `--bcfp` views of `data-raw/build_species_views.R` join the mapping codes on `id_segment`
@@ -116,7 +116,7 @@ rows as `streams`, shown in a scratch schema and never in one move 17 is buildin
 a table link no longer writes, and is left. #203 stays open, a single: the pull request names it without closing it.
 
 **Gate:** whether the habitat export carries the records behind each lifted barrier (`barrier_override_evidence`). (a) Recommended: no. The records stay in the database
-of the machine that built them, where the one reader found, in the knowledge repository, takes them, and `RUNBOOK.md` §6d says that they are left out on purpose. Nothing
+of the machine that built them, where the one reader found, in the knowledge repository, takes them, and `RUNBOOK.md` §6d, which says nothing of them today, gains a sentence that they are left out on purpose. Nothing
 published changes. (b) yes, as a third table for each group from the next export on. Someone who reads the published barriers can then see which
 fish records lifted one; the records' keys and dates become public with the rest when `habitat/fwa/v1/` is opened, link's own sightings among them.
 A link from before the change refuses a one-group run against an export that holds the third table, so every machine is updated first. `default`, as
@@ -124,7 +124,7 @@ move 17 publishes it, will not hold it until it is exported again, and move 25 m
 fetch every table in `.lnk_export_group_tables()` and refuse a manifest that lists others, so the new reader takes both kinds of export and does not load
 this table; its two `date` columns have no Parquet mapping yet; and the last seven files on the Touches line are edited for this answer alone. If it proves more than a small change, it becomes an issue of its own.
 
-**Done when:** #725's six remaining boxes are ticked, the export's by the owner's answer, and (6)'s view has as many rows as `streams` on two or more
+**Done when:** #725's six boxes are ticked, the export's by the owner's answer, and (6)'s view has as many rows as `streams` on two or more
 groups.
 Members: #725.
 
