@@ -11,7 +11,7 @@
 # of any copy whose upstream content differs from the recorded checksum.
 #
 # Source: `s3://fresh-bc/bcfishpass/csvs/` -- populated weekly by
-# NewGraphEnvironment/db_newgraph (workflow dump-bcfishpass-csvs.yaml).
+# a dump workflow managed outside this repo.
 # That workflow pins to the SHA from the latest successful smnorris/
 # bcfishpass:ng-prod run, so every CSV in the prefix is at the same
 # upstream commit -- no per-file SHA walking needed here.
