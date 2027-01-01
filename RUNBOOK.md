@@ -12,12 +12,13 @@ file in the same commit.
 
 ------------------------------------------------------------------------
 
-## 0. Getting going (operate on a fresh machine — e.g. M1)
+## 0. Getting going (operate on a fresh machine)
 
 The modelling runs against a local Postgres (docker `fresh-db`) holding
 the bcfp inputs. DB state is **machine-local** — rebuild it from public
 sources, no DB dump needed. One-time prereqs (GDAL+Parquet driver, uv,
-bcdata, psql) install via kdot `install_geo.sh`.
+bcdata, psql) install as `data-raw/README.md`, “Install paths by host”,
+says.
 
 ``` bash
 # 1. Docker daemon + local fwapg
@@ -1290,7 +1291,7 @@ EXCEPT SELECT watershed_group_code FROM <persist>.log;
   parquet, and `pg_stat_user_tables` for it is empty (bulk-restored,
   never analyzed).
 - **`fwapg_sha` is not FWA provenance.** It is the HEAD of the fwapg
-  checkout **when the model runs** (on cyphers, the dispatcher’s,
+  checkout **when the model runs** (on cloud hosts, the dispatcher’s,
   exported as `FWAPG_GIT_SHA`), not the commit that ran `load.sh`, and
   it moves on any fwapg commit. To tell whether two runs read the same
   FWA data, compare `log_input`’s row counts and sizes, and
@@ -1364,8 +1365,8 @@ EXCEPT SELECT watershed_group_code FROM <persist>.log;
   AccessDenied), so an id not recorded at load time is gone for good. At
   run open `.lnk_log_inputs()` copies this host’s rows into
   `log_input.artifact_*` (the stream network row names the run’s own
-  `<WSG>.parquet`), which is what carries the identity home from a
-  cypher before it is burned.
+  `<WSG>.parquet`), which is what carries the identity home from a cloud
+  host before it is burned.
   [`lnk_artifact_read()`](https://newgraphenvironment.github.io/link/reference/lnk_artifact_read.md)
   lists every expected artifact, `missing` where nothing is recorded and
   `table_absent` where the record outlived its table (a `fresh` dropped
@@ -1777,11 +1778,11 @@ routine, would otherwise merge.
 
 **Both legs or nothing.** The driver exports `LNK_RUN_UID`,
 `LNK_RUN_LABEL` and `LNK_BCFP_MODEL_VERSION` to the local `Rscript` loop
-*and* inside the cypher ssh command string. An export in the
+*and* inside the cloud host ssh command string. An export in the
 dispatcher’s environment does not cross ssh, so setting only the local
-one lands the id on the dispatcher’s WSGs and NULL on every cypher’s — a
-half-labelled run that looks fine until someone queries it. This is the
-same trap `LNK_GUARD_DOWNSTREAM` hit in §8c.
+one lands the id on the dispatcher’s WSGs and NULL on every cloud host’s
+— a half-labelled run that looks fine until someone queries it. This is
+the same trap `LNK_GUARD_DOWNSTREAM` hit in §8c.
 
 ### `<schema>.log_recompute`
 
@@ -1878,7 +1879,8 @@ linear model.
 also holds `csv-sync-` rows (`sync_bcfishpass_csvs.R`, which loads
 nothing) and snapshot rows without `--with-bcfp-views` (every cloud
 host’s prep). Taking the newest row of any kind pinned \#440’s parity
-run at `-51-g3bd2824` while m1’s views were `-50-g620dbe4` (link#446).
+run at `-51-g3bd2824` while the running host’s views were `-50-g620dbe4`
+(link#446).
 
 Tier 0 exists because the ledger is **per host**, and only the
 dispatcher’s views are the compare reference: a cloud host writes its
@@ -2193,8 +2195,8 @@ counted per config (`configs[].streams_digest`) and on each run.
 
 **How PUBLISH talks to S3 (#488).** Each `aws` process costs a fixed
 start-up and round trip whatever it moves (about 2.4 s each on the cloud
-host that measured 53.5 min for a province, about 0.55 s on m1), so
-PUBLISH spends as few processes as it can and runs the rest
+host that measured 53.5 min for a province, about 0.55 s on a local
+machine), so PUBLISH spends as few processes as it can and runs the rest
 concurrently. The checks read one `list-objects-v2` of the prefix (the
 current ETag of every key), not a `head-object` per key. Every put
 (parts, changed per-group parts, the dependency map, new write-once
@@ -3105,8 +3107,8 @@ Each bundle also declares, or inherits, `parameters_habitat_method.csv`
 [`lnk_pipeline_classify()`](https://newgraphenvironment.github.io/link/reference/lnk_pipeline_classify.md)
 passes it to `fresh::frs_habitat_classify(params_method =)`. That needs
 fresh \>= 0.35.0; the preflight asserts the argument
-(`required_formals`), not the version, so **a cypher image still on an
-older fresh hard-fails at preflight — re-prep hosts before the next
+(`required_formals`), not the version, so **a cloud host image still on
+an older fresh hard-fails at preflight — re-prep hosts before the next
 dispatch.**
 
 - **`default`, `bcfishpass` and the two `default_*breaks` bundles are
@@ -3816,12 +3818,12 @@ schema holding the streams but not the barriers.
 **Modes.** `LNK_GUARD_DOWNSTREAM=error` (default) \| `warn` \| `ignore`.
 `study_area_run.sh` exports **`warn` on both legs** (local subshell
 *and* inside the ssh string) because on a multi-host run a downstream
-group is legitimately mid-flight on another cypher. That is a deferral,
-not a hole: `wsg_recompute_one.R` re-runs the guard in `error` mode
-after consolidate, when everything must be persisted. A hard pre-flight
-there would be worse than the bug — per-WSG failures soft-fail, so the
-WSG would be **skipped**, and `lnk_access(merge = TRUE)` cannot repair a
-WSG that was never modelled.
+group is legitimately mid-flight on another cloud host. That is a
+deferral, not a hole: `wsg_recompute_one.R` re-runs the guard in `error`
+mode after consolidate, when everything must be persisted. A hard
+pre-flight there would be worse than the bug — per-WSG failures
+soft-fail, so the WSG would be **skipped**, and
+`lnk_access(merge = TRUE)` cannot repair a WSG that was never modelled.
 
 **Override** requires a written justification
 (`LNK_GUARD_DOWNSTREAM_NOTE`); a bare `TRUE` is rejected. The note lands
@@ -3857,22 +3859,23 @@ groups split a main stem (NECR’s holds both TWAC and NARC), so the
 refusal can ask for a group the path only touches at a bank. A closure
 that errors refuses; before \#464 it read as an empty set and passed.
 
-**What the guard costs (link#461).** On the full province (m4,
-2026-11-17) it takes 0.2 s a group, and the same on a six-group database
-built by the cloud sessions’ loader. \#461’s 371 s, in a cloud session’s
-six-group Postgres, did not reproduce on m4. What reproduces it is the
-65 m nearest-stream snap of all 2,593 CABD dams with no usable GiST
-index on `fwa_stream_networks_sp.geom`: 273 s for HARR on that six-group
-database with the index dropped. So the guard snaps only the dams within
-65 m of the downstream groups’ `fwa_watershed_groups_poly` rows: a dam
-it can report snapped to a stream of one of them, and a group’s streams
-lie inside its polygon, so the answer is unchanged (246 groups, both a
-populated and an empty persist schema, identical before and after), and
-HARR’s 273 s becomes 8 s with no index. Where a downstream group’s
-polygon is absent it snaps every dam, as before. Its result carries
-`steps_s` (outlets, fwa_downstream, closure, loaded, near, probe,
-persisted), and `wsg_run_one.R` and `wsg_recompute_one.R` print the
-check’s seconds, so a slow run names its slow step.
+**What the guard costs (link#461).** On the full province (a local
+machine, 2026-11-17) it takes 0.2 s a group, and the same on a six-group
+database built by the cloud sessions’ loader. \#461’s 371 s, in a cloud
+session’s six-group Postgres, did not reproduce on the local machine.
+What reproduces it is the 65 m nearest-stream snap of all 2,593 CABD
+dams with no usable GiST index on `fwa_stream_networks_sp.geom`: 273 s
+for HARR on that six-group database with the index dropped. So the guard
+snaps only the dams within 65 m of the downstream groups’
+`fwa_watershed_groups_poly` rows: a dam it can report snapped to a
+stream of one of them, and a group’s streams lie inside its polygon, so
+the answer is unchanged (246 groups, both a populated and an empty
+persist schema, identical before and after), and HARR’s 273 s becomes 8
+s with no index. Where a downstream group’s polygon is absent it snaps
+every dam, as before. Its result carries `steps_s` (outlets,
+fwa_downstream, closure, loaded, near, probe, persisted), and
+`wsg_run_one.R` and `wsg_recompute_one.R` print the check’s seconds, so
+a slow run names its slow step.
 
 ------------------------------------------------------------------------
 
@@ -3886,8 +3889,8 @@ A study-area run spends money and writes to a shared persist, so the
 gates in `study_area_run.sh` sit in **two** blocks answering two
 different questions.
 
-**Why two, not one.** A cypher’s software is *predictable* from the
-dispatcher before the cypher exists: its link comes from
+**Why two, not one.** A cloud host’s software is *predictable* from the
+dispatcher before the cloud host exists: its link comes from
 `git reset --hard origin/$LINK_BRANCH`, its fresh from link’s
 `DESCRIPTION`. So `preflight_local()` validates what the workers are
 *going to get* — free, before the spin — and `preflight_hosts()`
@@ -3897,17 +3900,17 @@ checking early and checking truthfully.
 
 `preflight_hosts()` genuinely cannot run earlier, and that is fine: it
 runs before any `wsg_run_one.R` touches the persist, and a failure exits
-1, which trips the EXIT trap and burns the cyphers. The loss is bounded
-at spin + prep rather than a whole run of two mixed model versions
-landing in one schema with no `log` table to tell them apart.
+1, which trips the EXIT trap and burns the cloud hosts. The loss is
+bounded at spin + prep rather than a whole run of two mixed model
+versions landing in one schema with no `log` table to tell them apart.
 
 **No global bypass, on purpose.** An unconditional `--skip-preflight` is
 the affordance that let this class of failure happen.
 `--preflight-note="<why>"` downgrades *only* vintage and parity, and
 only with a written justification — the same position
 `lnk_wsg_downstream_check(override=)` takes. `--auto-install` is
-remediation, not a skip: it re-runs the cyphers’ install stage (which
-re-runs the fresh assertion) and re-checks exactly once.
+remediation, not a skip: it re-runs the cloud hosts’ install stage
+(which re-runs the fresh assertion) and re-checks exactly once.
 
 **A fresh bump reaches every host only through that assertion.**
 [`lnk_preflight_fresh()`](https://newgraphenvironment.github.io/link/reference/lnk_preflight_fresh.md)
@@ -4189,11 +4192,11 @@ The pick holds the gate to one of three histories, writes which to
 | `ancestor` | it extends a config, and its own builds do not cover it | the **nearest** config on its `extends` chain with finished builds on this database, in the schema holding the most of that config’s groups, then the newest (`pretest_ancestor_pick()`; scratch `fresh_pretest_*` and `zz_*` schemas are not candidates); or the one `--history-schema` / `--history-config` name |
 | `every_input` | it has no build of its own here and no ancestor with builds here (a parentless bundle on a new database, or `default` today) | no diff: every query in `data-raw/pretest/` counts as changed, two picks each over the groups the config models; `since_sha = until_sha = HEAD` |
 
-On m1 (2026-11-12), `--config=default_minimal` against a schema with no
-log found `default`’s 241 builds in `fresh_default` with no flags, and
-`--config=default` against an empty schema picked on every input: SETN,
-BULK, QUES, LFRA, TOAD, HARR, UPCE, OKAN, TAKL, HORS and SAJR, the same
-11 the \#454 gate picked from a hand-seeded log
+On one host (2026-11-12), `--config=default_minimal` against a schema
+with no log found `default`’s 241 builds in `fresh_default` with no
+flags, and `--config=default` against an empty schema picked on every
+input: SETN, BULK, QUES, LFRA, TOAD, HARR, UPCE, OKAN, TAKL, HORS and
+SAJR, the same 11 the \#454 gate picked from a hand-seeded log
 (`data-raw/logs/gate_history_450/`).
 
 - **Minutes are a group’s, not a schema’s.** Each eligible group (every
@@ -4233,9 +4236,9 @@ BULK, QUES, LFRA, TOAD, HARR, UPCE, OKAN, TAKL, HORS and SAJR, the same
 ### Every host holds the same primitives, judged before any write (link#276)
 
 A multi-host run once modelled on two input states: on 2026-09-01 a
-cloud host pulled PSCIS live at prep while m1 modelled on a load 33
-hours old, and every row carried the same `fwapg_sha`. Three pieces now
-stop that:
+cloud host pulled PSCIS live at prep while the dispatcher modelled on a
+load 33 hours old, and every row carried the same `fwapg_sha`. Three
+pieces now stop that:
 
 - **The skip guard reads the build, not the commit.**
   [`lnk_baseline_current()`](https://newgraphenvironment.github.io/link/reference/lnk_baseline_current.md)
@@ -4244,10 +4247,10 @@ stop that:
   and is current only when that row’s `bcfp_model_version` **and**
   `bcfp_date_completed` equal `log.json`’s. `model_version` is a code
   identity: on 2026-11-12 upstream held `v0.7.15-51-g3bd2824` built
-  2026-11-11, m1’s newest snapshot the same version built 2026-10-28,
-  and the old version-only guard would have skipped. It keys on
-  `.lnk_host()`, the name rows are written under (it read the node name,
-  so on a host with `LNK_HOST_ALIAS` it never matched).
+  2026-11-11, the host’s newest snapshot the same version built
+  2026-10-28, and the old version-only guard would have skipped. It keys
+  on `.lnk_host()`, the name rows are written under (it read the node
+  name, so on a host with `LNK_HOST_ALIAS` it never matched).
   `snapshot_bcfp.sh` loads link from the checkout for the guard and the
   stamp, as `artifact_record.R` does.
 - **Cloud hosts mean the dispatcher reloads too.** Cloud hosts snapshot
@@ -4328,7 +4331,7 @@ unstamped table as context. The message says which source judged each
 table.
 
 **Rollout.** Every host is unstamped until it snapshots with this code.
-The cyphers snapshot during prep. The dispatcher only does under
+The cloud hosts snapshot during prep. The dispatcher only does under
 `--refresh-primitives`, so the first dispatcher preflight after this
 lands fails until `bash data-raw/snapshot_bcfp.sh --with-bcfp-views` has
 run. It loads without `--force` where a primitive has no `loader`
@@ -4368,7 +4371,7 @@ cloud hosts, or build all of it again after the source moved.
 | looks like | actually |
 |----|----|
 | a provisioning tool’s `plan` proves its credential | against a zero-resource workspace it plans without contacting the provider at all. The orchestrator and the provisioner also use *separate* credentials, which expire independently. Probe each against the provider’s account endpoint. Details are infrastructure, and are not kept here |
-| comparing `link_sha` across hosts | it is a real SHA on the `load_all` dispatcher and `NA` on every pak-installed cypher, so it can only ever fail. Key on **`repo_sha`**, read on each host from the checkout it installed from. `fresh_sha` was excluded alongside it on the grounds that it was `NA` everywhere and could only ever pass — that half was measured false on 2026-09-01 and the field is a real key since link#264 |
+| comparing `link_sha` across hosts | it is a real SHA on the `load_all` dispatcher and `NA` on every pak-installed cloud host, so it can only ever fail. Key on **`repo_sha`**, read on each host from the checkout it installed from. `fresh_sha` was excluded alongside it on the grounds that it was `NA` everywhere and could only ever pass — that half was measured false on 2026-09-01 and the field is a real key since link#264 |
 | `max(last_analyze)` for vintage | NULL on all ten primitives, measured. Empty in bash reads as “nothing to see”. Use `GREATEST(last_analyze, last_autoanalyze)`, and since link#265 only as context beside the load stamp |
 
 ### The prep sentinel
@@ -4377,9 +4380,9 @@ cloud hosts, or build all of it again after the source moved.
 **anchored** (`grep -qx`). Do not revert this to
 `snapshot_bcfp.sh: complete`, which was wrong in both directions: the
 snapshot emits it *before* `lnk_persist_init` runs, so a persist_init
-FATAL passed the gate and WSGs ran against a half-prepped cypher; and
-the snapshot’s legitimate skip-if-current path never emits it at all, so
-a skipped load read as FATAL. The `-x` anchor is what stops
+FATAL passed the gate and WSGs ran against a half-prepped cloud host;
+and the snapshot’s legitimate skip-if-current path never emits it at
+all, so a skipped load read as FATAL. The `-x` anchor is what stops
 `=== READY (install stage only; ...)` satisfying a full-prep check.
 
 ### Two post-conditions, and why they are not optional
@@ -4439,7 +4442,7 @@ dispatcher after consolidate:
 `date_start`, the rule `schema_consolidate.R` uses for which build a
 group’s persist rows hold) is the run_uid’s and has `date_end` set.
 Consolidate copies a group’s log rows home (link#354), and the driver
-adds the dispatcher’s `done` markers and each cypher’s consolidated
+adds the dispatcher’s `done` markers and each cloud host’s consolidated
 bucket. A failed build leaves its row open (`.lnk_log_run_fail` sets
 only `notes`), and its pre-persist can leave `streams` rows, so rows
 alone do not make a group “this run’s”. “Newest” matters for a
@@ -4546,7 +4549,7 @@ handles.
   `PGOPTIONS='-c statement_timeout=<N>min'` on **both** modelling legs:
   the local leg (after any `PGOPTIONS` the operator set) and the ssh
   command string (replacing the dispatcher’s, whose tuning is not the
-  cyphers’). `LNK_STATEMENT_TIMEOUT_MIN=<N>` goes with it, and
+  cloud hosts’). `LNK_STATEMENT_TIMEOUT_MIN=<N>` goes with it, and
   `wsg_run_one.R` refuses to model on a connection whose bound (from
   `pg_settings`, in ms; `SHOW` reads 60min as `1h`) is any other, so a
   leg that lost `PGOPTIONS` fails its first group rather than running
@@ -4558,9 +4561,9 @@ handles.
 - **Why 30:** the longest group that finished on 2026-10-23 took 16.3
   min in total (SETN, then LNAR 13.8 and BULK 13.7;
   `fresh_default.log`), and no statement outlasts its group. Those are
-  whole-group minutes from one run, and cyphers ran up to 2.9x the
+  whole-group minutes from one run, and cloud hosts ran up to 2.9x the
   dispatcher’s time, so raise the bound when a top group is placed on a
-  cypher by hand. A bound too tight costs one re-model and a
+  cloud host by hand. A bound too tight costs one re-model and a
   `--recompute-only`; no bound cost four hours on 2026-10-23.
 - **The recompute is not given it.** `wsg_recompute_one.R` keeps its own
   `SET statement_timeout = 10 min` and `lock_timeout = 1 min` (§6). A
@@ -4733,7 +4736,7 @@ speed change is measured off a file, run after run (#377).
 |----|----|
 | `run_uid` | the run’s uid; under `--recompute-only`, the uid of the run it finishes |
 | `phase` | below |
-| `host` | `dispatcher`, a cypher workspace or a worker’s key (`worker1`, …); blank for a run-wide phase |
+| `host` | `dispatcher`, a cloud host workspace or a worker’s key (`worker1`, …); blank for a run-wide phase |
 | `start_utc`, `end_utc` | ISO 8601, UTC |
 | `minutes` | end − start, one decimal |
 | `groups` | groups the phase covered; blank where it covers none |
@@ -4741,9 +4744,9 @@ speed change is measured off a file, run after run (#377).
 
 - **The phases, in run order:**
   - `prep`, run-wide: driver start to dispatch. It holds `refresh`,
-    every cypher’s prep, both pre-flights and the bucket resolve.
-  - `prep`, per cypher: from the spin to the end of its own prep. `ok`
-    needs exit 0 and the `=== READY` line the gate reads.
+    every cloud host’s prep, both pre-flights and the bucket resolve.
+  - `prep`, per cloud host: from the spin to the end of its own prep.
+    `ok` needs exit 0 and the `=== READY` line the gate reads.
   - `refresh`: `snapshot_bcfp.sh` under `--refresh-primitives`;
     otherwise skipped.
   - `backup`, run-wide: the run’s one `pg_dump` of the persist schema,
@@ -4753,17 +4756,17 @@ speed change is measured off a file, run after run (#377).
     its loop ends. The status is the session’s exit, which is 0 even
     when every group failed (each group soft-fails); `account` says
     whether the hosts finished.
-  - `account`, per host: completeness from each database, a cypher’s as
-    soon as its leg ends, the dispatcher’s after every leg. `failed`
+  - `account`, per host: completeness from each database, a cloud host’s
+    as soon as its leg ends, the dispatcher’s after every leg. `failed`
     when the host did not account for its bucket.
   - `consolidate`, per remote host: its copy and the release that reads
     it again, as soon as its leg ends (link#369); for a worker, also the
     drop of its partial groups (link#376). `failed` when it copied
     nothing or its consolidate failed; skipped with no remote hosts.
-  - `burn`, per cypher: the burn right after its release, not the EXIT
-    trap’s. `failed` when the host was free to burn and is still up. A
-    held host is the kept-hosts report’s to name. A worker’s row is
-    always `skipped`.
+  - `burn`, per cloud host: the burn right after its release, not the
+    EXIT trap’s. `failed` when the host was free to burn and is still
+    up. A held host is the kept-hosts report’s to name. A worker’s row
+    is always `skipped`.
   - `coverage`: `failed` when a run group has no rows from this run.
   - `views`: the log-table step and `barriers_views_build.R`.
   - `recompute`: the pool, ordering and judge included; skipped when
@@ -4772,12 +4775,12 @@ speed change is measured off a file, run after run (#377).
   - `compare`.
   - The tail is skipped when no group has rows.
 - **Rows overlap, so never sum them.** The run-wide `prep` holds
-  `refresh`, `backup` and every cypher’s prep, the model legs run side
-  by side, and a cypher’s consolidate overlaps the legs still modelling.
-  The summary prints the **critical path**, which is the first start to
-  the last end, the longest model leg, and the **consolidate tail**: how
-  far the last consolidate ran past the last model leg’s end, 0 when
-  every copy overlapped a leg still modelling.
+  `refresh`, `backup` and every cloud host’s prep, the model legs run
+  side by side, and a cloud host’s consolidate overlaps the legs still
+  modelling. The summary prints the **critical path**, which is the
+  first start to the last end, the longest model leg, and the
+  **consolidate tail**: how far the last consolidate ran past the last
+  model leg’s end, 0 when every copy overlapped a leg still modelling.
 - **A row per tracker cell.** “Longest leg” is the longest `model` row.
   “Consolidate on the critical path” is the summary’s consolidate tail
   (before link#369 it was the one `consolidate` row, which waited on
@@ -4806,14 +4809,15 @@ speed change is measured off a file, run after run (#377).
 
 ### Each cloud host is consolidated when its own leg ends (link#369)
 
-Until \#369 the driver waited for every leg, consolidated every cypher
-in one `schema_consolidate()` call and then burned them, so a cypher
-that finished early sat idle and billed, holding the only copy of its
-groups: about 3 host-hours on 2026-10-17 and about 20 on 2026-10-23. Now
-`legs_wait` (`data-raw/study_area_legs.sh`) takes the legs in the order
-they end, and for each cypher accounts it, consolidates that one source,
-releases it and burns it while the other legs keep modelling.
-`--keep-cyphers` consolidates each host the same way and burns none.
+Until \#369 the driver waited for every leg, consolidated every cloud
+host in one `schema_consolidate()` call and then burned them, so a cloud
+host that finished early sat idle and billed, holding the only copy of
+its groups: about 3 host-hours on 2026-10-17 and about 20 on 2026-10-23.
+Now `legs_wait` (`data-raw/study_area_legs.sh`) takes the legs in the
+order they end, and for each cloud host accounts it, consolidates that
+one source, releases it and burns it while the other legs keep
+modelling. `--keep-cyphers` consolidates each host the same way and
+burns none.
 
 - **One consolidate at a time, in the main shell**, in the order the
   legs end: the hold, burn and outcome maps live there. `CONSOLIDATING`
@@ -4869,12 +4873,12 @@ releases it and burns it while the other legs keep modelling.
     refuses a newer source; run
     [`lnk_persist_init()`](https://newgraphenvironment.github.io/link/reference/lnk_persist_init.md)
     on a persist schema that takes a consolidate outside a driver run.
-  - A dispatcher group reads a cypher group either as it was or as it is
-    now, never some tables of each within one statement: the replace is
-    one transaction. Which of the two it reads depends on timing, and so
-    do the downstream guard’s warnings and `log.wsg_upstream`; the
-    recompute settles access, mapping code and the gated flags whatever
-    it read.
+  - A dispatcher group reads a cloud host group either as it was or as
+    it is now, never some tables of each within one statement: the
+    replace is one transaction. Which of the two it reads depends on
+    timing, and so do the downstream guard’s warnings and
+    `log.wsg_upstream`; the recompute settles access, mapping code and
+    the gated flags whatever it read.
   - That transaction holds its locks from its first table to its last,
     so a dispatcher statement that needs a stronger one waits for it.
     The log tables, which every group writes, are replaced last.
@@ -5075,7 +5079,7 @@ rules now, all in `data-raw/study_area_hosts.sh`:
   `run_uid` NULL. Both probes are framed by sentinels, because ssh can
   exit 0 whatever the remote command did; no sentinels means
   **unknown**, never “nothing”.
-- **A cypher is held from dispatch.** It is released only when its
+- **A cloud host is held from dispatch.** It is released only when its
   dispatch session exited 0 and, **after** consolidate, its database
   holds no **finished** group: one with `<persist>.streams` rows left
   that this run finished there by any signal (database, log `done`, or
@@ -5085,7 +5089,7 @@ rules now, all in `data-raw/study_area_hosts.sh`:
   with `streams` rows and no other signal is **partial** (it failed
   after the pre-persist, `R/lnk_pipeline_run.R:240`); it does not hold
   the host and is never consolidated.
-- **Provenance and settledness are checked, not assumed.** A cypher
+- **Provenance and settledness are checked, not assumed.** A cloud host
   spins from a warm image and `lnk_persist_init` keeps rows, so before
   dispatch the driver records which of each bucket already have
   `streams` or `streams_mapping_code` rows (`host_baseline`); their
@@ -5093,7 +5097,7 @@ rules now, all in `data-raw/study_area_hosts.sh`:
   signal of this run is `groups_unknown`, never partial. With no
   baseline, mapping-code rows count as `groups_unknown` too. Unknown
   groups hold the host and are never recovered. After dispatch the
-  driver writes to a cypher in exactly two ways, the dispatch ssh
+  driver writes to a cloud host in exactly two ways, the dispatch ssh
   session and `schema_consolidate` (which copies, then deletes from the
   source). A killed driver runs its EXIT trap while either keeps going,
   so a host is **unsettled** unless its session ended 0 (`legs_wait` and
@@ -5113,9 +5117,10 @@ rules now, all in `data-raw/study_area_hosts.sh`:
 - **A host whose database did not answer is left out of consolidate**:
   the same route would fail there and take the other hosts’ consolidate
   with it.
-- **Pre-flight fails on a cypher already up in this run’s workspaces**:
-  that is most likely a host an earlier run kept, and `cypher_up` would
-  adopt it. Others warn, except the long-lived default `cypher`.
+- **Pre-flight fails on a cloud host already up in this run’s
+  workspaces**: that is most likely a host an earlier run kept, and
+  `cypher_up` would adopt it. Others warn, except the long-lived default
+  `cypher`.
 
 To recover a kept host: run its `ip_command` (a worker’s is the
 `--workers=` target the operator gave), consolidate its `groups` with
@@ -5154,7 +5159,7 @@ consolidate recorded no outcome keeps its groups `in_flight` and out of
 the recompute (link#369): check what reached the dispatcher before
 consolidating them again. A missing `<schema>.streams` or
 `streams_mapping_code` on a host reads as unknown, not empty: every
-dispatched cypher has both. Tests:
+dispatched cloud host has both. Tests:
 `tests/testthat/test-study_area_hosts.R` runs the lib in bash with
 stubbed ssh, psql, tofu and doctl, and
 `tests/testthat/test-study_area_legs.R` runs `legs_wait` over real
@@ -5165,11 +5170,12 @@ background legs of different lengths with a stub consolidate.
 A third kind of host: a machine that already exists and stays up,
 reached over ssh, which the driver neither spins nor burns.
 `--workers=<ssh target>,...`, one `--focal=` list per worker after the
-dispatcher’s and before the cyphers’ (`study_area_buckets.R --workers=N`
-prints them in that order). Each is keyed `worker1..N` in the order
-given, and the key is all a log, `phases.tsv` or `kept_hosts.tsv`
-records: the target is the operator’s infrastructure, and
-`remote_redact_targets` replaces it with `<workerN>` in the run’s logs.
+dispatcher’s and before the cloud hosts’
+(`study_area_buckets.R --workers=N` prints them in that order). Each is
+keyed `worker1..N` in the order given, and the key is all a log,
+`phases.tsv` or `kept_hosts.tsv` records: the target is the operator’s
+infrastructure, and `remote_redact_targets` replaces it with `<workerN>`
+in the run’s logs.
 
 - **What it must be.** A target of `A-Z a-z 0-9 . _ @ -`, not starting
   with `-` (an ssh option), not `local` (the hosts lib’s name for the
@@ -5194,7 +5200,7 @@ records: the target is the operator’s infrastructure, and
   dispatcher’s) is checked, and
   [`lnk_persist_init()`](https://newgraphenvironment.github.io/link/reference/lnk_persist_init.md)
   runs without `force_recreate`. Vintage and parity are the host
-  pre-flight’s, as for a cypher.
+  pre-flight’s, as for a cloud host.
 - **What the worker sets for R is refused.** R reads `~/.Renviron` after
   the environment, so a line there beats anything the driver exports
   (measured 2026-10-24), and an empty export does not clear it. Prep
@@ -5232,29 +5238,29 @@ records: the target is the operator’s infrastructure, and
   macOS gets PATH `/usr/local/bin:/usr/bin:/bin`, without `psql`,
   `ogr2ogr` or `bcdata`. The leg itself needs only `Rscript`, `git` and
   `docker`, which resolve there. Evidence: `data-raw/logs/worker_376/`.
-- **The leg** is a cypher’s (`remote_leg_cmd`, the same exports), run
-  from the clone with `LNK_LOAD=loadall`. Before each group it checks
-  the clone’s HEAD against the run’s commit, and runs no group once it
-  has moved (a second run’s prep, a hand `git checkout`): each group
-  loads the code afresh.
-- **After its leg:** account, consolidate and release, as for a cypher
-  (`host_finish_leg`). Then no burn: consolidate already deleted what it
-  copied, and a released worker’s partial groups (failed builds whose
-  pre-persist left rows, `HOST_PARTIAL`) are dropped from its persist
-  tables (`host_drop_partials`), so the next run’s prior-rows check
-  finds it clean. Their log rows stay, because the open row is the only
-  record of the failure. The drop runs only on a settled worker whose
-  rows before dispatch were known and empty, never on unknown-provenance
-  groups. A drop that does not finish leaves rows, and the next run
-  refuses the worker: it fails closed.
+- **The leg** is a cloud host’s (`remote_leg_cmd`, the same exports),
+  run from the clone with `LNK_LOAD=loadall`. Before each group it
+  checks the clone’s HEAD against the run’s commit, and runs no group
+  once it has moved (a second run’s prep, a hand `git checkout`): each
+  group loads the code afresh.
+- **After its leg:** account, consolidate and release, as for a cloud
+  host (`host_finish_leg`). Then no burn: consolidate already deleted
+  what it copied, and a released worker’s partial groups (failed builds
+  whose pre-persist left rows, `HOST_PARTIAL`) are dropped from its
+  persist tables (`host_drop_partials`), so the next run’s prior-rows
+  check finds it clean. Their log rows stay, because the open row is the
+  only record of the failure. The drop runs only on a settled worker
+  whose rows before dispatch were known and empty, never on
+  unknown-provenance groups. A drop that does not finish leaves rows,
+  and the next run refuses the worker: it fails closed.
 - **A worker’s consolidate runs at the speed of its path from the
   dispatcher.** Workers are reached by their ssh target, which on the
   tailnet may go through a relay; cloud hosts are reached at their
-  droplets’ public addresses. Mid-copy in \#441’s run m4 reached m1
-  `via DERP(sea)` (one `tailscale ping m1`: direct connection not
-  established), and m1’s `barriers` and `streams` copied at about 550
-  and 870 kB/s, 47.6 min against about 13 for each cloud host’s 48;
-  about two hours later the same probe went direct
+  droplets’ public addresses. Mid-copy in \#441’s run the dispatcher
+  reached the worker `via DERP(sea)` (one `tailscale ping`: direct
+  connection not established), and the worker’s `barriers` and `streams`
+  copied at about 550 and 870 kB/s, 47.6 min against about 13 for each
+  cloud host’s 48; about two hours later the same probe went direct
   (`research/study_area_run.md`). The path can change between runs, so
   check `tailscale ping <worker>` just before launch, and pack less onto
   a relayed worker or put it first to finish.
@@ -5265,7 +5271,7 @@ records: the target is the operator’s infrastructure, and
   (`streams_vw_bcfp`, `crossings_vw_bcfp`) carry `watershed_group_code`
   too. Before link#376 consolidate copied them as well, putting a
   source’s primitive rows over the dispatcher’s for its bucket, and step
-  5 deleted them from the source: harmless on a cypher about to be
+  5 deleted them from the source: harmless on a cloud host about to be
   burned, not on a worker.
 - **Redaction** covers the target, the host part of `user@host`, the
   HostName ssh resolves an alias to (`ssh -G`), and the name the worker
@@ -5275,9 +5281,9 @@ records: the target is the operator’s infrastructure, and
   redact it again before committing. Only the driver’s own `<TS>_*` logs
   are covered: a launcher’s saved stdout (`run.log`) still holds
   addresses, so redact it by hand before committing it.
-- **Held, it is kept and reported** like a cypher, with no droplet,
-  address or burn command, also on a run with no cyphers (`WORKERS_UP`).
-  `--keep-cyphers` keeps cloud hosts only.
+- **Held, it is kept and reported** like a cloud host, with no droplet,
+  address or burn command, also on a run with no cloud hosts
+  (`WORKERS_UP`). `--keep-cyphers` keeps cloud hosts only.
 - **Speed.** A worker’s speed is learned like any host’s once it has run
   under a name passed in `--host-names` (“Learned host speeds”, below);
   until then it takes the median of the learned state. To set one by
@@ -5291,7 +5297,7 @@ records: the target is the operator’s infrastructure, and
 Some ssh servers exit 0 whatever the remote command returned; Tailscale
 SSH to macOS does. So no exit status the driver acts on is read from
 `ssh`. ssh’s own non-zero status (it could not connect, or the link
-dropped) still wins, and the rule holds for cyphers too, which loses
+dropped) still wins, and the rule holds for cloud hosts too, which loses
 nothing.
 
 | call | verdict from |
@@ -5385,13 +5391,13 @@ as logged) (`research/study_area_run.md`, “How hosts are packed”).
 **Speeds are keyed by name, not by the driver’s role key.**
 `--host-names=` gives each host’s alias in the driver’s order (default:
 this machine’s short name, `worker1..N`, `cloud` for every cloud host).
-The dispatcher moved from m1 to m4, so a factor keyed `dispatcher` would
-carry m1’s speed onto m4. Every cloud host is one class, `cloud`: one
-droplet size, so three legs of evidence a run. A worker gets a learned
-speed only under a name passed in `--host-names`. The names reach a
-committed file, so the packer and the calibrator refuse anything with
-`@`, `:`, `/`, a dot or an address shape. Give an alias, never an ssh
-target.
+The dispatcher has moved from one machine to another, so a factor keyed
+`dispatcher` would carry the first’s speed onto the second. Every cloud
+host is one class, `cloud`: one droplet size, so three legs of evidence
+a run. A worker gets a learned speed only under a name passed in
+`--host-names`. The names reach a committed file, so the packer and the
+calibrator refuse anything with `@`, `:`, `/`, a dot or an address
+shape. Give an alias, never an ssh target.
 
 **After a run.** The summary prints the command, and the operator runs
 it (not after a closure run that added groups by the line rule: the
@@ -5474,7 +5480,7 @@ normalized by the current learned speed of the host that measured them,
 so a group that moves is predicted at the estimated ratio, and the
 estimate’s error drives the damped correction. On 2026-10-23 only 10 of
 239 groups had moved class since 2026-10-17. That is why the state was
-seeded equal (m1 1, cloud 1) and not from a fit.
+seeded equal (every host 1) and not from a fit.
 
 ------------------------------------------------------------------------
 
