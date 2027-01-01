@@ -1726,7 +1726,8 @@ the rows the other groups wrote. The export carries them:
   barriers, and is public when they are, link's own `lnk_` records among them. No walk reads it
   (`walk = FALSE` in `.lnk_export_group_tables()`), so `lnk_downstream_files()` does not list it and nothing
   loads it, and an export with or without it is read alike. A group built before 0.84.0 recorded none and
-  has no such part (a message names it); where the records and the overrides disagree the export stops. **A link
+  has no such part (a message names it); a later build whose records and overrides disagree, or whose records are
+  gone, stops the export. **A link
   from before this table refuses a one-group run against an export that holds it,** so update every
   machine first. A tree published before it gains it when its configs are exported again.
 - **The dependency map** (`dependencies` in the manifest): for every group,

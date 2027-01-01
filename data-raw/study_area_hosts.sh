@@ -471,6 +471,8 @@ host_drop_partials() {
       u = t; gsub(/""/, "", u)
       if (t ~ /\/\*/) why = "holds a /* comment"
       if (t ~ /<</) why = "holds a heredoc"
+      # a template can hold quotes of its own, which would throw the count below out
+      if (raw ~ /[$%]\{/) why = "holds a template"
       if (u ~ /"/) why = "holds a quote that is not closed on its line"
       if (depth == 0) {
         if (t ~ /^[ \t]*do_token[ \t]*=/) {
@@ -487,8 +489,10 @@ host_drop_partials() {
         }
       }
       depth += gsub(/[[{(]/, "", u) - gsub(/[]})]/, "", u)
+      if (depth < 0) why = "closes a bracket it did not open"
     }
     END {
+      if (depth > 0 && why == "") why = "leaves a bracket open"
       if (n > 1) print "DUP"
       else if (seen && why != "") print "DOUBT it " why
       else if (n == 1 && bad != "") print "DOUBT its do_token " bad

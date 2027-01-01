@@ -97,8 +97,8 @@
   spec <- .lnk_export_group_tables()[[table]]
   if (is.null(spec)) stop("not a per-group export table: ", table, call. = FALSE)
   if (!.lnk_table_exists(conn, paste0(schema, ".", table))) {
-    # a schema last written before 0.84.0 has no evidence table, and every
-    # build in it is then one that recorded none
+    # a schema last written before 0.84.0 has no evidence table;
+    # .lnk_export_evidence_recorded() judges whether this build should
     if (!spec$walk) return(NULL)
     stop(schema, ".", table, " does not exist: every persist schema holds it ",
          "(lnk_persist_init()), and the export cannot say what a downstream ",
@@ -107,6 +107,15 @@
   sel <- vapply(names(spec$cols), function(n) {
     .lnk_export_group_col(n, spec$cols[[n]])$select
   }, character(1))
+  # a table last written before 0.93.0 has no `lift_rule`, and the export
+  # writes nothing to a persist schema: read as lnk_persist_init() fills it
+  have <- .lnk_schema_columns(conn, schema)
+  have <- have$column_name[have$table_name == table]
+  if ("lift_rule" %in% names(sel) && !"lift_rule" %in% have) {
+    sel[["lift_rule"]] <- paste(
+      "CASE WHEN evidence = 'habitat' THEN 'habitat' ELSE 'own' END",
+      "AS lift_rule")
+  }
   .lnk_df_plain(DBI::dbGetQuery(conn, sprintf(
     "SELECT %s FROM %s.%s WHERE watershed_group_code = $1",
     paste(sel, collapse = ", "), schema, table), params = list(wsg)))
@@ -116,18 +125,21 @@
 #'
 #' One part per table, written even when the group holds no rows (a reader
 #' must tell "none" from "missing"). Missing is a build from before 0.84.0,
-#' which lifted barriers and did not record on what: it gets no evidence part.
-#' @param run_id The build the parts come from (the group's exported log row).
+#' which did not record what its overrides rest on: it gets no evidence part.
+#' @param run_id,link_version The build the parts come from, and the link that
+#'   made it (the group's exported log row).
 #' @return A data frame of `group_parts` entries: key, dataset, config, wsg,
 #'   run_id, rows, bytes, md5.
 #' @noRd
-.lnk_export_group_parts <- function(conn, schema, config, wsg, run_id, stage) {
+.lnk_export_group_parts <- function(conn, schema, config, wsg, run_id,
+                                    link_version, stage) {
   tabs <- .lnk_export_group_tables()
   held <- lapply(stats::setNames(nm = names(tabs)), function(t) {
     .lnk_export_group_rows(conn, schema, t, wsg)
   })
   if (!.lnk_export_evidence_recorded(held$barrier_overrides,
-                                     held$barrier_override_evidence, wsg)) {
+                                     held$barrier_override_evidence, wsg,
+                                     link_version)) {
     tabs$barrier_override_evidence <- NULL
   }
   do.call(rbind, lapply(names(tabs), function(t) {
@@ -144,26 +156,32 @@
 
 #' Whether a group's build recorded what its overrides rest on.
 #'
-#' FALSE for a build from before 0.84.0 (overrides, and no evidence at all).
-#' Otherwise the evidence must name the same (barrier, species) pairs as the
-#' overrides, as `study_area_verify.sql` holds a run to: a part that left one
-#' out would read as an override resting on nothing.
+#' Builds do from link 0.84.0, which the build's logged version says. Where it
+#' should have, or any rows are there, they must name the same (barrier,
+#' species) pairs as the overrides, as `study_area_verify.sql` holds a run to:
+#' a part that left one out, or all of them, would read as overrides resting on
+#' nothing. A build that logged no version is judged by its rows alone.
 #' @param overrides,evidence The group's rows; `evidence` NULL with no table.
+#' @param link_version The link that made the build, as its log row has it.
 #' @noRd
-.lnk_export_evidence_recorded <- function(overrides, evidence, wsg) {
-  if (is.null(evidence)) return(FALSE)
-  if (nrow(evidence) == 0L) return(nrow(overrides) == 0L)
+.lnk_export_evidence_recorded <- function(overrides, evidence, wsg,
+                                          link_version) {
+  none <- is.null(evidence) || nrow(evidence) == 0L
+  if (none && (is.na(link_version) ||
+                 package_version(link_version) < "0.84.0")) return(FALSE)
   pairs <- function(x) {
+    if (is.null(x) || nrow(x) == 0L) return(character(0))
     unique(paste(x$blue_line_key, sprintf("%.17g", x$downstream_route_measure),
                  x$species_code))
   }
   o <- pairs(overrides)
   e <- pairs(evidence)
-  if (!setequal(o, e)) {
+  if (is.null(evidence) || !setequal(o, e)) {
     stop("the barrier overrides of ", wsg, " and the records they rest on ",
          "disagree: ", length(setdiff(o, e)), " override(s) with no record, ",
-         length(setdiff(e, o)), " recorded with no override. Model the group ",
-         "again before exporting it.", call. = FALSE)
+         length(setdiff(e, o)), " recorded with no override",
+         if (is.null(evidence)) ", and no barrier_override_evidence table",
+         ". Model the group again before exporting it.", call. = FALSE)
   }
   TRUE
 }

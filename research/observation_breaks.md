@@ -148,7 +148,7 @@ reach a rule's gradient is taken over, rather than in a large gradient shift.
 ## Who reads code 2 (question 4)
 
 When this was measured nothing in link told 2 from 1: every reader tested `access IN (1, 2)`,
-`> 0` or `= 0`. Two things do now: `lnk_rollup_wsg()` splits accessible km by it (#403, link 0.71.0), and
+`> 0` or `= 0`. Two things do now: `lnk_rollup_wsg()` splits accessible km by it (#403, link 0.71.1), and
 the habitat export carries the code itself as its `access` column (#423, link 0.85.0).
 The QGIS styles and project files in the sibling repos read bcfishpass's text
 `model_access_<sp>`, not link's integer. bcfishpass's own `aw_linear_summary()` sums
@@ -235,7 +235,8 @@ only code 1 to 2 moved, 25.98 km under `default` and 0.05 km under `bcfishpass`
 
 - **The `default` build of 2026-11-03** (run `20261103_163715-269b585a`, link 0.78.2, all 241 groups) has
   #396's tops, #399's reading and #401's province-wide records. It is older than the record rule of 0.84.0,
-  so its breaks and its code 2 still count pre-1990 salmon records and give each alias a top of its own.
+  so its breaks and its code 2 still count pre-1990 salmon records, and its breaks give each cutthroat alias
+  (`CCT`, `ACT`, `CT/RB`) a top of its own.
 - **A `bcfishpass` build** breaks at every record before and after #396. The record rule takes its
   cutthroat alias breaks out: one segment of 42,989 in BULK, none in PARS, 66 of 33,203 in SQAM.
 - **Nothing in this file is owed.** The known-against-suspected work it once listed is done: #398 and #400 by

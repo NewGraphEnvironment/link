@@ -129,29 +129,64 @@ test_that("a build that recorded no evidence has no part of it, and is named", {
     k <- vapply(m$group_parts, function(x) x$key, character(1))
     sort(k[startsWith(k, "barrier_override_evidence/")], method = "radix")
   }
-  # ADMS lifted a barrier and recorded nothing; BULK and LFRA lifted none
+  # records lost since the build stop the export
   DBI::dbExecute(conn, sprintf("DELETE FROM %s.barrier_override_evidence", schema))
+  expect_error(lnk_scenario_export(conn, c(testcfg = schema), withr::local_tempdir()),
+               "overrides of ADMS and the records they rest on disagree")
+  # a build that never recorded any has no part, a group that lifted none included
+  DBI::dbExecute(conn, sprintf(
+    "UPDATE %s.log SET link_version = '0.83.0' WHERE watershed_group_code IN ('ADMS', 'BULK')",
+    schema))
   expect_message(p <- lnk_scenario_export(conn, c(testcfg = schema),
                                           withr::local_tempdir()),
-                 "no records behind the barrier overrides of ADMS, whose")
-  expect_identical(parts_of(p), sprintf(
-    "barrier_override_evidence/config=testcfg/part-%s.parquet", c("BULK", "LFRA")))
+                 "no records behind the barrier overrides of ADMS, BULK, whose builds \\(link 0.83.0\\)")
+  expect_identical(parts_of(p), "barrier_override_evidence/config=testcfg/part-LFRA.parquet")
   # a schema from before the table: no group has one
   DBI::dbExecute(conn, sprintf("DROP TABLE %s.barrier_override_evidence", schema))
+  DBI::dbExecute(conn, sprintf("UPDATE %s.log SET link_version = '0.83.0'", schema))
   expect_message(p <- lnk_scenario_export(conn, c(testcfg = schema),
                                           withr::local_tempdir()),
                  "overrides of ADMS, BULK, LFRA, whose")
   expect_length(parts_of(p), 0L)
 })
 
+test_that("an evidence table from before lift_rule is read as its migration fills it", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  DBI::dbExecute(conn, sprintf(
+    "ALTER TABLE %s.barrier_override_evidence DROP COLUMN lift_rule", schema))
+  DBI::dbExecute(conn, sprintf(
+    "UPDATE %s.barrier_override_evidence SET evidence = 'habitat' WHERE evidence_key = 'rec-b'",
+    schema))
+  root <- withr::local_tempdir()
+  lnk_scenario_export(conn, c(testcfg = schema), root)
+  e <- read_parquet_duck(file.path(
+    root, "barrier_override_evidence/config=testcfg/part-ADMS.parquet"))
+  expect_identical(names(e), names(link:::cols_barrier_override_evidence))
+  expect_identical(e$lift_rule[match(c("lnk_000009", "rec-b"), e$evidence_key)], c("own", "habitat"))
+})
+
 test_that("evidence that disagrees with the overrides is refused", {
   ov <- data.frame(blue_line_key = c(10L, 10L), downstream_route_measure = c(50, 60.1),
                    species_code = c("CH", "CO"))
-  rec <- function(o, e) link:::.lnk_export_evidence_recorded(o, e, "ADMS")
+  rec <- function(o, e, v = "0.84.0") link:::.lnk_export_evidence_recorded(o, e, "ADMS", v)
   expect_true(rec(ov, ov[c(1, 2, 2), ]))
   expect_true(rec(ov[0, ], ov[0, ]))
-  expect_false(rec(ov, ov[0, ]))
-  expect_false(rec(ov, NULL))
+  # a build from before 0.84.0 recorded none, whether it lifted any or not
+  for (v in c("0.83.0", NA)) {
+    expect_false(rec(ov, ov[0, ], v))
+    expect_false(rec(ov, NULL, v))
+    expect_false(rec(ov[0, ], ov[0, ], v))
+    expect_error(rec(ov, ov[1, ], v), "disagree")
+  }
+  # from 0.84.0 on, rows that are gone are lost, not never recorded
+  for (v in c("0.84.0", "0.129.3")) {
+    expect_error(rec(ov, ov[0, ], v), "2 override\\(s\\) with no record")
+    expect_error(rec(ov, NULL, v), "no barrier_override_evidence table")
+    expect_error(rec(ov[0, ], NULL, v), "no barrier_override_evidence table")
+  }
   expect_error(rec(ov, ov[1, ]), "ADMS.*1 override\\(s\\) with no record, 0 recorded")
   expect_error(rec(ov[1, ], ov), "0 override\\(s\\) with no record, 1 recorded")
   expect_error(rec(ov[0, ], ov), "2 recorded with no override")

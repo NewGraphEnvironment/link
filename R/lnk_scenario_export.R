@@ -1163,7 +1163,7 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
     for (i in seq_len(nrow(r_cf))) {
       group_parts[[length(group_parts) + 1L]] <- .lnk_export_group_parts(
         conn, r_cf$schema_export[[i]], cf, r_cf$watershed_group_code[[i]],
-        r_cf$run_id[[i]], stage)
+        r_cf$run_id[[i]], as.character(r_cf$link_version[[i]]), stage)
     }
     no_ev <- setdiff(r_cf$watershed_group_code, unlist(lapply(
       group_parts[-1], function(g) {
@@ -1172,8 +1172,10 @@ lnk_scenario_export <- function(conn, configs, root, wsgs = NULL,
       })))
     if (length(no_ev) > 0L) {
       message("config '", cf, "': no records behind the barrier overrides of ",
-              paste(sort(no_ev), collapse = ", "), ", whose builds (before ",
-              "link 0.84.0) did not record them")
+              paste(sort(no_ev), collapse = ", "), ", whose builds (link ",
+              paste(sort(unique(r_cf$link_version[
+                r_cf$watershed_group_code %in% no_ev]), na.last = TRUE),
+                collapse = ", "), ") did not record them: link does from 0.84.0")
     }
 
     prov <- .lnk_export_provenance(conn, r_cf, root)

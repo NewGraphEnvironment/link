@@ -137,16 +137,17 @@ local_export_fixture <- function(conn, env = parent.frame()) {
   DBI::dbExecute(conn, sprintf(
     "INSERT INTO %s.log (run_id, watershed_group_code, date_start, date_end,
                          run_uid, host, config_name, config_hash,
-                         discharge_fill, schema_persist, species, link_sha)
+                         discharge_fill, schema_persist, species, link_sha,
+                         link_version)
      VALUES
        ('r1', 'ADMS', '2026-10-01T00:00:00Z', '2026-10-01T01:00:00Z', 'U1',
-        'h1', 'testcfg', 'sha256:A', false, '%1$s', '{BT}', 'abc'),
+        'h1', 'testcfg', 'sha256:A', false, '%1$s', '{BT}', 'abc', '0.129.3'),
        ('r2', 'BULK', '2026-10-01T00:00:00Z', '2026-10-01T01:00:00Z', 'U1',
-        'h1', 'testcfg', 'sha256:A', false, '%1$s', '{CO}', 'abc'),
+        'h1', 'testcfg', 'sha256:A', false, '%1$s', '{CO}', 'abc', '0.129.3'),
        ('r0', 'LFRA', '2026-08-01T00:00:00Z', '2026-08-01T01:00:00Z', NULL,
-        'h2', 'othercfg', 'sha256:B', NULL, '%1$s', '{BT}', 'old'),
+        'h2', 'othercfg', 'sha256:B', NULL, '%1$s', '{BT}', 'old', '0.60.0'),
        ('r3', 'LFRA', '2026-09-01T00:00:00Z', '2026-09-01T01:00:00Z', NULL,
-        'h2', 'testcfg', 'sha256:B', NULL, '%1$s', '{BT}', 'def')",
+        'h2', 'testcfg', 'sha256:B', NULL, '%1$s', '{BT}', 'def', '0.129.3')",
     schema))
   DBI::dbExecute(conn, sprintf(
     "INSERT INTO %s.log_recompute (recompute_id, watershed_group_code,

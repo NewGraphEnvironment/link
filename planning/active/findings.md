@@ -187,3 +187,14 @@ Read and left as they stand: the walk's 1 m rule (`R/lnk_pipeline_access.R`), th
 Every one fails at least one test, so no line of the script proved redundant. Only "while a failed pass is being put back", the new case, catches the exit handler. None hung: the longest shard took 253 s.
 
 On this Mac at a load near 50 the whole file took 68 s in five shards.
+
+## Phase 5, the checks on a free machine (2027-01-01)
+
+- **The load proof.** On a 10-core machine with 20 busy loops added to what it was already doing (1-minute load 46 to 113), three runs of the new parity test at once all pass: 14 tests, 437 expectations, 289 to 292 s each. `main`'s file beside them, with its signals at the default, passes as well (10 tests, 262 s). So load alone did not bring back the failure of 2026-12-31, and the proof for the clock stands on the planted delays; the ignored signals bring back four failing tests every time.
+- **Quiet times** were not taken: neither machine was quiet that day. At a load near 50 on 16 cores the new file took 177 s and `main`'s 163 s, summed over shards.
+- **The views** (`data-raw/logs/build_species_views_725/`): 13 rows for 7 segments from `main`'s script, 7 from the new one.
+- **The export against a database:** `test-lnk_export_groups.R`, `test-lnk_downstream.R`, `test-lnk_scenario_export.R`, `test-lnk_db_load.R`: 73 tests, 458 expectations, no failure, no skip.
+
+## Code review, round 1 (2027-01-01)
+
+Six findings, all confirmed at their sources and fixed: an evidence table from before 0.93.0 (no `lift_rule`) stopped the export; a later build that had lost every evidence row was exported as if it had never recorded any (now judged by the build's logged link version, as the run's verifier does); a nested template or an open bracket hid a `do_token` line from the token scan; and three statements in the two research files. The list of what moved the kilometres is now taken from every `acc` token of `default` after `acc-v3`, not from memory.

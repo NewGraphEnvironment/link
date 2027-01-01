@@ -1123,7 +1123,11 @@ test_that("a value the check cannot be sure of is refused by file, never passed 
     heredoc = c("do_token = <<EOT", "made_x", "EOT"), twice = c(tok("made_1"), tok("made_2")),
     block_comment = c("/*", tok("made_old"), "*/"), one_line_map = 'x = { do_token = "made_x" }',
     quoted_name = '"do_token" = "made_x"', open_quote = 'do_token = "made_x',
-    byte_order_mark = paste0("\ufeff", tok("made_x")), bare = "do_token = made_x"
+    byte_order_mark = paste0("\ufeff", tok("made_x")), bare = "do_token = made_x",
+    # each of these hid the line from the count of brackets
+    nested_template = c('x = "${"{"}"', tok("made_x")),
+    template_pair = c('x = "${"{"}"', tok("made_x"), 'y = "${"}"}"'),
+    open_bracket = c("x = [", tok("made_x")), stray_bracket = c("}", tok("made_x"), "x = {")
   )
   for (n in names(bad)) {
     r <- tofu_token(list(terraform.tfvars = tok("made_base"), x.auto.tfvars = bad[[n]]))
