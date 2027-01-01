@@ -456,8 +456,8 @@ host_drop_partials() {
   return 1
 }
 
-# Droplet name for a tofu workspace (rtj env/do/dev/cypher/main.tf:25-26); a
-# worker has none.
+# Droplet name for a tofu workspace, the same name its OpenTofu code gives the
+# droplet; a worker has none.
 host_droplet_name() {
   if .hosts_is_worker "$1"; then echo "-"; return; fi
   if [ "$1" = "default" ]; then echo "cypher"; else echo "cypher-${1//_/-}"; fi
