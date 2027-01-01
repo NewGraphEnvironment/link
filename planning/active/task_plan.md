@@ -57,15 +57,15 @@ Mechanism, decided in the plan (2026-12-30):
 - [x] Seed `log` in the new `fresh_default` and `fresh_default_minimal` from the renamed ones; 241 groups' newest builds in each
 - [x] #510: `lnk_persist_init()` on `fresh` (the renamed schemas are records and are left alone), after a list of what holds a lock on it (`hosts_ready_510/persist_init_fresh.log`)
 - [x] #510: the variants bases. `score480_*` and `score712*` already have the current near-river layout; tick it with that evidence, or name the one that has not (all four `score480_*` bases carry `linear_feature_id`; `score712*` is already dropped)
-- [ ] `data-raw/snapshot_bcfp.sh --with-bcfp-views --force` on the dispatcher; load stamps to `data-raw/logs/hosts_ready_510/`
+- [x] `data-raw/snapshot_bcfp.sh --with-bcfp-views --force` on the dispatcher; load stamps to `data-raw/logs/hosts_ready_510/`
 - [x] Every launcher written and committed before the first gate (`data-raw/logs/default_run_502/launch_<config>.sh`), on `default_run_454/launch.sh`'s pattern (one `launch.sh <config>` and one `gate.sh <config>` in place of a file per bundle; the two flow runs are packed just before they start)
 
 ## Phase 2: The minimal and `default` runs
 
-- [ ] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
-- [ ] `lnk_vocabulary_resolve()` for every bundle to be run, saved. Expected before #717: `cut-min-2` and `cut-full-top-5`, both `acc-v11 grad-seg q-fwapg`
-- [ ] Pre-run gates for `default_minimal`, then `default`. 13 picks each (QUES, BULK, SETN, TOAD, LFRA, TAKL, HARR, OKAN, CLRH, UPCE, UNRS, HORS, SAJR), about an hour each on a quiet database
-- [ ] Pack with `study_area_buckets.R --atom=group --focal=<all 246 groups> --minutes-schema=fresh_default --host-names=<...> --plan-out=<...>`. The printed lists total 241 before anything is launched. No `--minutes-exclude`: KTSU's and OKAN's November minutes are normal; the run decisions written to `progress.md`, one line each
+- [x] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
+- [x] `lnk_vocabulary_resolve()` for every bundle to be run, saved. Expected before #717: `cut-min-2` and `cut-full-top-5`, both `acc-v11 grad-seg q-fwapg` (`tokens_expected.csv`: as expected, all `acc-v11`)
+- [x] Pre-run gates for `default_minimal`, then `default`. 13 picks each (QUES, BULK, SETN, TOAD, LFRA, TAKL, HARR, OKAN, CLRH, UPCE, UNRS, HORS, SAJR), about an hour each on a quiet database (both pass, 13 of 13, at `2b93094c`)
+- [x] Pack with `study_area_buckets.R --atom=group --focal=<all 246 groups> --minutes-schema=fresh_default --host-names=<...> --plan-out=<...>`. The printed lists total 241 before anything is launched. No `--minutes-exclude`: KTSU's and OKAN's November minutes are normal; the run decisions written to `progress.md`, one line each
 - [ ] `--preflight-only` for both, then launch `default_minimal` detached: `--buckets-exact --refresh-primitives --recompute-jobs=8 --statement-timeout=30 --auto-install`
 - [ ] Its checks (below), then the same for `default`, from the same commit. If the observations moved in between: the gate again with no `--since`, then minimal again
 - [ ] A group that fails is modelled again under the same run_uid, then `--recompute-only`. A host the driver keeps holds the only copy of its groups: it is never deleted before they are copied

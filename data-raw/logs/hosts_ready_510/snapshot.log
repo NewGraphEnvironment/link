@@ -1,0 +1,157 @@
+snapshot_bcfp: the database is postgresql://postgres@localhost:5432/fwapg
+snapshot_bcfp: --force given; bypassing ledger skip-if-current guard.
+artifact_record: link 0.129.3 (source tree)
+NOTICE:  schema "provenance" already exists, skipping
+
+NOTICE:  relation "source_artifact" already exists, skipping
+
+NOTICE:  column "host" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "table_name" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "url" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "kind" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "version_id" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "etag" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "last_modified" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "n_rows" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "loaded_at" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "recorded_at" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "recorded_by" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "notes" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "content_md5" of relation "source_artifact" already exists, skipping
+
+artifact_record: cleared 4 loader rows for host m4
+NOTICE:  schema "whse_fish" already exists, skipping
+CREATE SCHEMA
+NOTICE:  schema "cabd" already exists, skipping
+CREATE SCHEMA
+NOTICE:  schema "fresh" already exists, skipping
+CREATE SCHEMA
+NOTICE:  schema "bcfishobs" already exists, skipping
+CREATE SCHEMA
+2026-12-31 18:58:48,241:INFO:bcdata.wfs: Total features requested: 19905
+2026-12-31 18:58:50,960:INFO:bcdata.wfs: https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=WHSE_FISH.PSCIS_ASSESSMENT_SVW&outputFormat=json&SRSNAME=EPSG%3A3005&sortby=STREAM_CROSSING_ID&startIndex=0&count=10000
+2026-12-31 18:58:51,671:INFO:bcdata.database: Creating table whse_fish.pscis_assessment_svw
+2026-12-31 18:58:51,764:INFO:bcdata.bc2pg: Writing WHSE_FISH.PSCIS_ASSESSMENT_SVW to database as whse_fish.pscis_assessment_svw
+2026-12-31 18:58:55,353:INFO:bcdata.wfs: https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=WHSE_FISH.PSCIS_ASSESSMENT_SVW&outputFormat=json&SRSNAME=EPSG%3A3005&sortby=STREAM_CROSSING_ID&startIndex=10000&count=9905
+2026-12-31 18:58:55,584:INFO:bcdata.bc2pg: Writing WHSE_FISH.PSCIS_ASSESSMENT_SVW to database as whse_fish.pscis_assessment_svw
+2026-12-31 18:58:55,932:INFO:bcdata.database: Logging download date to bcdata.log
+2026-12-31 18:58:55,939:INFO:bcdata.cli: Load of whse_fish.pscis_assessment_svw to whse_fish.pscis_assessment_svw in postgresql://postgres@localhost:5432/fwapg complete
+bc2pg whse_fish.pscis_assessment_svw: 19905 rows on attempt 1 of 3
+2026-12-31 18:58:57,333:INFO:bcdata.wfs: Total features requested: 147
+2026-12-31 18:58:57,791:INFO:bcdata.wfs: https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=WHSE_FISH.PSCIS_DESIGN_PROPOSAL_SVW&outputFormat=json&SRSNAME=EPSG%3A3005&count=147
+2026-12-31 18:58:58,364:INFO:bcdata.database: Creating table whse_fish.pscis_design_proposal_svw
+2026-12-31 18:58:58,405:INFO:bcdata.bc2pg: Writing WHSE_FISH.PSCIS_DESIGN_PROPOSAL_SVW to database as whse_fish.pscis_design_proposal_svw
+2026-12-31 18:58:58,429:INFO:bcdata.database: Logging download date to bcdata.log
+2026-12-31 18:58:58,431:INFO:bcdata.cli: Load of whse_fish.pscis_design_proposal_svw to whse_fish.pscis_design_proposal_svw in postgresql://postgres@localhost:5432/fwapg complete
+bc2pg whse_fish.pscis_design_proposal_svw: 147 rows on attempt 1 of 3
+2026-12-31 18:59:00,043:INFO:bcdata.wfs: Total features requested: 410
+2026-12-31 18:59:00,739:INFO:bcdata.wfs: https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=WHSE_FISH.PSCIS_HABITAT_CONFIRMATION_SVW&outputFormat=json&SRSNAME=EPSG%3A3005&count=410
+2026-12-31 18:59:01,292:INFO:bcdata.database: Creating table whse_fish.pscis_habitat_confirmation_svw
+2026-12-31 18:59:01,335:INFO:bcdata.bc2pg: Writing WHSE_FISH.PSCIS_HABITAT_CONFIRMATION_SVW to database as whse_fish.pscis_habitat_confirmation_svw
+2026-12-31 18:59:01,381:INFO:bcdata.database: Logging download date to bcdata.log
+2026-12-31 18:59:01,383:INFO:bcdata.cli: Load of whse_fish.pscis_habitat_confirmation_svw to whse_fish.pscis_habitat_confirmation_svw in postgresql://postgres@localhost:5432/fwapg complete
+bc2pg whse_fish.pscis_habitat_confirmation_svw: 410 rows on attempt 1 of 3
+2026-12-31 18:59:02,884:INFO:bcdata.wfs: Total features requested: 177
+2026-12-31 18:59:03,365:INFO:bcdata.wfs: https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=WHSE_FISH.PSCIS_REMEDIATION_SVW&outputFormat=json&SRSNAME=EPSG%3A3005&count=177
+2026-12-31 18:59:03,916:INFO:bcdata.database: Creating table whse_fish.pscis_remediation_svw
+2026-12-31 18:59:03,960:INFO:bcdata.bc2pg: Writing WHSE_FISH.PSCIS_REMEDIATION_SVW to database as whse_fish.pscis_remediation_svw
+2026-12-31 18:59:03,990:INFO:bcdata.database: Logging download date to bcdata.log
+2026-12-31 18:59:03,994:INFO:bcdata.cli: Load of whse_fish.pscis_remediation_svw to whse_fish.pscis_remediation_svw in postgresql://postgres@localhost:5432/fwapg complete
+bc2pg whse_fish.pscis_remediation_svw: 177 rows on attempt 1 of 3
+NOTICE:  table "dams_load" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+artifact_record: link 0.129.3 (source tree)
+NOTICE:  schema "provenance" already exists, skipping
+
+NOTICE:  relation "source_artifact" already exists, skipping
+
+NOTICE:  column "host" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "table_name" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "url" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "kind" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "version_id" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "etag" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "last_modified" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "n_rows" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "loaded_at" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "recorded_at" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "recorded_by" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "notes" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "content_md5" of relation "source_artifact" already exists, skipping
+
+                      table_name    version_id
+          bcfishobs.observations 1798523115359
+                       cabd.dams          <NA>
+ fresh.modelled_stream_crossings 1798577373989
+  whse_fish.pscis_assessment_svw          <NA>
+                               etag       last_modified n_rows
+   edffd6d8260d2f0dfa2357ef34dcfadc 2026-12-29 05:45:15 375962
+                               <NA>                <NA>   2605
+ 6ab57239002f09c9bfa607a52050386c-6 2026-12-29 20:49:33 523341
+                               <NA>                <NA>  19905
+           loaded_at
+ 2027-01-01 02:01:22
+ 2027-01-01 01:59:07
+ 2027-01-01 01:59:30
+ 2027-01-01 01:59:04
+artifact_record: recorded 4 loader rows
+artifact_record: link 0.129.3 (source tree)
+NOTICE:  schema "provenance" already exists, skipping
+
+NOTICE:  relation "source_artifact" already exists, skipping
+
+NOTICE:  column "host" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "table_name" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "url" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "kind" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "version_id" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "etag" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "last_modified" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "n_rows" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "loaded_at" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "recorded_at" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "recorded_by" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "notes" of relation "source_artifact" already exists, skipping
+
+NOTICE:  column "content_md5" of relation "source_artifact" already exists, skipping
+
+[artifact] probed 252 artifacts (0 without a version id)
+Stamped data-raw/logs/bcfp_baselines.csv with bcfp build v0.7.15-60-gff36d9f (head_sha=ff36d9f)
+snapshot_bcfp.sh: complete.
+snapshot exit 0

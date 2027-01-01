@@ -1,0 +1,82 @@
+=== pre-run gate (link#372) ===
+  config:          default_minimal
+  history schema:  resolved by the pick (own builds in fresh_default_minimal, else an ancestor config with builds here, else every input)
+  minutes:         from the history schema, or build_minutes.csv where newer
+  record schema:   fresh_default_minimal
+  scratch schema:  fresh_pretest_default_minimal (dropped and rebuilt)
+  range:           <earliest newest build in fresh_default_minimal.log>..HEAD
+  bound:           3 x last minutes, floor 5 min; statements <= 30 min
+  out:             /Users/airvine/Projects/repo/link-502/data-raw/logs/pretest/20270101_022029_default_minimal
+--since from fresh_default_minimal.log: the earliest of the groups' newest builds, link 193cb8aa4013
+Changed and NOT exercised by the gate: link data-raw/schema_consolidate.R, link data-raw/study_area_run.sh, link data-raw/wsg_recompute_one.R, link R/lnk_access.R, link R/lnk_habitat_gate.R
+171 changed file(s), inputs: crossings, dams, gradient, lake_vertices, near_river_conn, obs_upstream, observations, segments
+  pick QUES  [near_river_conn]  last 16.1 min on cypher-job3, bound 48.4 min
+  pick BULK  [crossings]  last 8.3 min on cypher-job1, bound 24.8 min
+  pick SETN  [gradient,segments]  last 6.7 min on m4, bound 20.0 min
+  pick TOAD  [gradient,segments]  last 4.4 min on cypher-job3, bound 13.2 min
+  pick LFRA  [obs_upstream,observations]  last 4.3 min on cypher-job2, bound 13.0 min
+  pick TAKL  [near_river_conn]  last 4.0 min on m1, bound 12.0 min
+  pick HARR  [obs_upstream]  last 2.9 min on m1, bound 8.8 min
+  pick OKAN  [dams]  last 2.8 min on m4, bound 8.4 min
+  pick CLRH  [lake_vertices]  last 2.4 min on m1, bound 7.1 min
+  pick UPCE  [observations]  last 1.7 min on m4, bound 5.1 min
+  pick UNRS  [lake_vertices]  last 1.7 min on cypher-job2, bound 5.0 min
+  pick HORS  [crossings]  last 1.5 min on m1, bound 5.0 min
+  pick SAJR  [dams]  last 1.1 min on cypher-job2, bound 5.0 min
+  held to:         own (fresh_default_minimal)
+=== scratch schema fresh_pretest_default_minimal (tables of fresh_default_minimal, no rows) ===
+  1 tables, 4 indexes
+=== QUES [near_river_conn] last 16.1 min on cypher-job3; bound 48.4 min, statements 30 min ===
+  [wsg_run_one] QUES done in 15.0 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 905 s; other active sessions seen: up to 0
+=== BULK [crossings] last 8.3 min on cypher-job1; bound 24.8 min, statements 25 min ===
+  [wsg_run_one] BULK done in 7.2 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 436 s; other active sessions seen: up to 0
+=== SETN [gradient,segments] last 6.7 min on m4; bound 20.0 min, statements 21 min ===
+  [wsg_run_one] SETN done in 11.1 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 669 s; other active sessions seen: up to 0
+=== TOAD [gradient,segments] last 4.4 min on cypher-job3; bound 13.2 min, statements 14 min ===
+  [wsg_run_one] TOAD done in 5.7 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 350 s; other active sessions seen: up to 0
+=== LFRA [obs_upstream,observations] last 4.3 min on cypher-job2; bound 13.0 min, statements 13 min ===
+  [wsg_run_one] LFRA done in 4.1 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 246 s; other active sessions seen: up to 0
+=== TAKL [near_river_conn] last 4.0 min on m1; bound 12.0 min, statements 12 min ===
+  [wsg_run_one] TAKL done in 4.2 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 256 s; other active sessions seen: up to 0
+=== HARR [obs_upstream] last 2.9 min on m1; bound 8.8 min, statements 9 min ===
+  [wsg_run_one] HARR done in 4.0 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 244 s; other active sessions seen: up to 0
+=== OKAN [dams] last 2.8 min on m4; bound 8.4 min, statements 9 min ===
+  [wsg_run_one] OKAN done in 3.8 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 236 s; other active sessions seen: up to 0
+=== CLRH [lake_vertices] last 2.4 min on m1; bound 7.1 min, statements 8 min ===
+  [wsg_run_one] CLRH done in 4.5 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 273 s; other active sessions seen: up to 0
+=== UPCE [observations] last 1.7 min on m4; bound 5.1 min, statements 6 min ===
+  [wsg_run_one] UPCE done in 4.8 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 291 s; other active sessions seen: up to 0
+=== UNRS [lake_vertices] last 1.7 min on cypher-job2; bound 5.0 min, statements 5 min ===
+  [wsg_run_one] UNRS done in 3.3 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 201 s; other active sessions seen: up to 0
+=== HORS [crossings] last 1.5 min on m1; bound 5.0 min, statements 5 min ===
+  [wsg_run_one] HORS done in 2.8 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 172 s; other active sessions seen: up to 0
+=== SAJR [dams] last 1.1 min on cypher-job2; bound 5.0 min, statements 5 min ===
+  [wsg_run_one] SAJR done in 2.0 min (persist=fresh_pretest_default_minimal)
+  exit 0 after 125 s; other active sessions seen: up to 0
+  QUES pass    last  16.1  bound  48.4  this run 15.0
+  BULK pass    last   8.3  bound  24.8  this run 7.2
+  SETN pass    last   6.7  bound  20.0  this run 11.0
+  TOAD pass    last   4.4  bound  13.2  this run 5.7
+  LFRA pass    last   4.3  bound  13.0  this run 4.0
+  TAKL pass    last   4.0  bound  12.0  this run 4.2
+  HARR pass    last   2.9  bound   8.8  this run 4.0
+  OKAN pass    last   2.8  bound   8.4  this run 3.8
+  CLRH pass    last   2.4  bound   7.1  this run 4.4
+  UPCE pass    last   1.7  bound   5.1  this run 4.8
+  UNRS pass    last   1.7  bound   5.0  this run 3.2
+  HORS pass    last   1.5  bound   5.0  this run 2.8
+  SAJR pass    last   1.1  bound   5.0  this run 2.0
+GATE PASS (recorded in fresh_default_minimal.log_pretest)
+report: /Users/airvine/Projects/repo/link-502/data-raw/logs/pretest/20270101_022029_default_minimal/pretest.md

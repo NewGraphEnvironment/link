@@ -1,0 +1,3 @@
+range_source=own
+history_schema=fresh_default_minimal
+history_config=default_minimal

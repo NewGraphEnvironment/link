@@ -124,3 +124,7 @@ mandate; the merge stays with me.
 | source data | reloaded at launch | reloaded at launch |
 | recompute, statement bound | 8 jobs, 30 min | the same |
 | mapping codes, dams | on | on |
+
+- The dispatcher's source data reloaded (02:20 UTC, bcfishpass build `v0.7.15-60-gff36d9f`; `hosts_ready_510/`).
+- Gates, one after the other (02:20 to 04:58 UTC): `default_minimal` and `default` both pass, 13 of 13. QUES is the longest at 15.0 and 14.5 min. Most groups ran longer than in November (SETN 11.0 against 6.7 and 11.8 against 7.0 expected); every one is inside its bound.
+- m4's database functions stay as they are until the last run's checks and follow-ups are done: the cloud machines hold the same old ones (answered to the session that owns that update, 2027-01-01).
