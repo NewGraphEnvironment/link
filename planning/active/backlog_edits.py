@@ -21,7 +21,7 @@ is flagged on age too, and #723 already names part of it; open work in the organ
 knowledge repository that reads the lift evidence from a build's own tables; link's fresh pin is v0.68.1 (#730), so the condition
 #203 was waiting on is met, and its line says what is left; the outside waits re-read: crate's snapshot contract (move 15), fwapg's
 decision on the default downstream walk (#366) and the map that reads the review set (move 25), all still open; move 17 was claimed
-at this read, its Phase 1 nearly done and no run started; the research check (3 files flagged: the 2026-05-11 parity record on
+at this read, both its pre-run gates passed and no run started; the research check (3 files flagged: the 2026-05-11 parity record on
 sections, a historical file move 24 left as it is, and the two files of batch 79 on age) · the pass's own issue, #734 · one umbrella
 filed, for move 56, and one issue split from #725
 

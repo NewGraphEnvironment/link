@@ -94,3 +94,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2027-01-01 (resumed, 05:13 UTC)
+
+- `origin/main` still at 9557e8be, so no plan file moved; the plan has no open decisions and #734 no answers.
+- The go's re-read: 24 open issues against 24 frozen, nothing edited, closed or claimed. Move 17 has passed both its pre-run gates since the park and has launched no run, so one clause of the `**Verified:**` block changed (`backlog_edits.py`); batch 78's two paragraphs on move 17 hold as written.
+- `planning/backlog.md` written from the draft. Coverage: all 24 placed. Lanes: the one clash named in the plan (25 with 56). Every open move ticks on a copy. The scan read clean.
+- Filed: #735, the two boxes split from #725, and #736, the umbrella of move 56.
+- Bodies edited: #725 (retitled, six boxes), #723 (retitled, both files), #203 and #731 (one dated note each), and the infrastructure repository's request that waits on #731. The umbrella's member tables carry the new titles.
