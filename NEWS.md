@@ -1,3 +1,14 @@
+# link (development version)
+
+- **The habitat export carries what each lifted barrier rests on** ([#725](https://github.com/NewGraphEnvironment/link/issues/725)). `barrier_override_evidence` is a third table with one part per watershed group: for each barrier lifted for a species, the fish records (key, recorded code, date, group) or habitat rows that lifted it, with the rule as applied. A group built before 0.84.0 recorded none, has no such part, and is named in a message. An export whose records and lifted barriers disagree stops.
+  - **Update every machine before its next one-group run.** `lnk_downstream_files()` in an earlier link refuses an export that holds the third table. This one reads an export with or without it, lists the two tables a downstream walk needs, and refuses a table it does not know.
+- **An overlay on a file the model reads by its path is an error when the bundle loads** ([#725](https://github.com/NewGraphEnvironment/link/issues/725)): the thresholds, the method table, `species_modelled` and the mapping-code rules, a parent bundle's included. Before, the overlay changed the loaded table and the run log, and never the model. No shipped bundle has one.
+- **The check before a cloud run tests the token `tofu` will use** ([#731](https://github.com/NewGraphEnvironment/link/issues/731)). It read `terraform.tfvars` alone, while a value in any `*.auto.tfvars` beside it wins. Its messages name the file, never the value, and it stops on a file it cannot read for certain.
+- `data-raw/build_species_views.R --bcfp` joins mapping codes on `id_segment` and `watershed_group_code`, so on a schema of several groups a segment is drawn once ([#725](https://github.com/NewGraphEnvironment/link/issues/725)).
+- `data-raw/habitat_variants_score.R` names `expected` as its floor of record by default, which is the count that decides a variant. No verdict moves.
+- `research/observation_breaks.md` and `research/known_suspected_km.md` are read again against the code, and name the build behind each measurement ([#723](https://github.com/NewGraphEnvironment/link/issues/723)).
+- The pre-run gate runs again before the next provincial run, since `R/lnk_config.R` and `data-raw/study_area_run.sh` changed. No output token moves.
+
 # link 0.129.3
 
 - **link pins fresh v0.68.1, from v0.62.0, and crate v0.29.0, from v0.28.0** ([#730](https://github.com/NewGraphEnvironment/link/issues/730)), so the next province-wide builds run on the current releases. No output, output token or `config_hash` moves: seven builds on each fresh, in five watershed groups under five configs, are identical in every persisted table, the run logs' own times, versions and ids aside (`data-raw/logs/fresh_pin_730/`).
