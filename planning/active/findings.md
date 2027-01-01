@@ -145,7 +145,7 @@ Members: #725.
 | both | the `default` build of 2026-11-03 is link 0.78.2, before 0.84.0 | `research/study_area_run.md`; `research/access_columns.md` |
 | breaks | a top can be filed under another code | `.lnk_pipeline_break_obs()` groups on `species_code`, the model species that `.lnk_observation_table_build()` writes; RUNBOOK §2c and §7 |
 | breaks | RB's top is the higher of the RB and steelhead tops since 0.91.0 | `inst/extdata/vocabulary.csv`, `cut-full-top-3` and `acc-v7` |
-| breaks | a date before 1990, or none, keeps a salmon, steelhead, grayling or kokanee record out | the join in `.lnk_observation_table_build()`; `observation_date_min` in `default`'s `parameters_fresh.csv`; `observation_record_date: lift_floor` |
+| breaks | a date before 1990, or none, keeps a salmon, steelhead, grayling or kokanee record out for its own species (a steelhead one still counts as RB) | the join in `.lnk_observation_table_build()`; `observation_date_min` in `default`'s `parameters_fresh.csv`; `observation_record_date: lift_floor` |
 | breaks | two readers of code 2 | `R/lnk_rollup_wsg.R`; `access` in `R/lnk_scenario_export.R` (`NEWS.md` 0.85.0) |
 | breaks | `bcfishpass` lost its cutthroat alias breaks: 1 segment in BULK, 0 in PARS, 66 in SQAM | `data-raw/logs/record_rule_470/README.md` |
 | breaks | "Owed" holds nothing | #398, #400, #470 closed 2026-11-17; #401 and #399 in October; #402 on 2026-11-24; #403 on 2026-10-30 |
@@ -198,3 +198,7 @@ On this Mac at a load near 50 the whole file took 68 s in five shards.
 ## Code review, round 1 (2027-01-01)
 
 Six findings, all confirmed at their sources and fixed: an evidence table from before 0.93.0 (no `lift_rule`) stopped the export; a later build that had lost every evidence row was exported as if it had never recorded any (now judged by the build's logged link version, as the run's verifier does); a nested template or an open bracket hid a `do_token` line from the token scan; and three statements in the two research files. The list of what moved the kilometres is now taken from every `acc` token of `default` after `acc-v3`, not from memory.
+
+## Code review, round 2 (2027-01-01)
+
+Four findings, all confirmed. Two were inside round 1's fixes: the section on what moved the kilometres said nothing had been measured since, and a failed catalog read was taken for an old table. The first was wider than found: a search of every log for the five groups gave later observed km for BULK, ELKR and PARS as well as LKEL, so the section now opens with those numbers, generated from the two logs. The other two narrowed a sentence each: an old steelhead record still counts as rainbow trout, and the token check does not stop on every file OpenTofu refuses. With defects found inside fixes, the review ends by an enumeration.

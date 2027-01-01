@@ -156,15 +156,40 @@ Steelhead stays apart, as above.
 
 ## What has moved these numbers since
 
-These rows have not been measured again, so how far each moved is not known. What `default`'s access
-rules (the `acc` tokens of `inst/extdata/vocabulary.csv`) changed after the last table, where it reaches these groups:
+**Measured again in four of the five groups, for some species.** The last table's `default` rows (link 0.73.0's code,
+`data-raw/logs/obs_province_401/rollup.csv`) beside the newest build in this repository that reports observed km:
+BULK, ELKR and PARS at link 0.105.0 (`data-raw/logs/default_tuned_480/summary.csv`, variant `default`), LKEL on the branch
+that became 0.91.0 (`data-raw/logs/rb_return_501/km.csv`, state `ship`):
+
+| group | species | accessible km | observed km |
+|---|---|---|---|
+| BULK | BT | 7,661.08, the same | 519.97 → 1,238.23 |
+| BULK | CH | 5,164.47, the same | 452.86 → 443.18 |
+| BULK | CO | 5,164.47, the same | 628.18 → 562.82 |
+| BULK | ST | 6,553.47, the same | 513.44 → 448.37 |
+| ELKR | BT | 4,320.75, the same | 809.31 → 828.42 |
+| LKEL | BT | 405.00, the same | 54.14, the same |
+| LKEL | CH | 332.03, the same | 63.33 → 53.66 |
+| LKEL | CM | 332.03, the same | 48.22 → 32.17 |
+| LKEL | CO | 332.03 → 332.02 | 132.59 → 100.44 |
+| LKEL | PK | 332.03, the same | 56.77 → 22.70 |
+| LKEL | RB | 407.36 → 407.57 | 98.84 → 108.63 |
+| LKEL | ST | 370.19, the same | 63.18 → 30.11 |
+| PARS | BT | 6,882.15, the same | 815.31 → 953.86 |
+| PARS | GR | 4,441.86 → 4,608.68 | 590.11 → 369.82 |
+
+So the accessible totals here hardly moved and the observed ones did, both ways. UPCE and the other species have no later
+observed km. These builds differ from the last table in every release between them, so no one change is measured alone.
+
+What changed in `default`'s access rules (the `acc` tokens of `inst/extdata/vocabulary.csv`) after the last table, where
+it reaches these groups:
 
 | link | token | change | here |
 |---|---|---|---|
 | 0.75.0 | `acc-v4` | species presence reviewed against the records (#402) | adds CM in BULK and SK in LKEL, rows the baseline lacks |
 | 0.76.0 | `acc-v5` | kokanee and rainbow trout paused (#432) | no RB or KO rows until they return, below |
 | 0.84.0 | `acc-v6` | the record rule (#470; #398, #400, #427) | see after the table |
-| 0.91.0 | `acc-v7` | rainbow trout back, steelhead records counting as it (#497) | RB rows again, with more observed km where steelhead are recorded |
+| 0.91.0 | `acc-v7` | rainbow trout back, steelhead records counting as it (#497) | RB rows again; steelhead records make its code 2 and lift barriers for it |
 | 0.93.0 | `acc-v8` | a barrier control applies by position, whatever group it is filed under (#386) | can move accessible km near a group's edge |
 | 0.100.0 | `acc-v9` | two or more salmon records since 1990 also lift a barrier for bull trout (#520) | can add to BT's accessible km |
 | 0.109.0 | `acc-v10` | kokanee back, on a presence rule of its own (#516) | KO in all five groups; the baseline has it in PARS alone |
@@ -172,12 +197,10 @@ rules (the `acc` tokens of `inst/extdata/vocabulary.csv`) changed after the last
 `acc-v11` (0.116.0) marks coho present in NAZR and reaches none of them.
 
 **The record rule** says which records make code 2 and which lift a barrier. A salmon, steelhead, grayling or kokanee
-record dated before 1990, or undated, no longer makes code 2, which takes observed km away; alias codes count as
-their species, which adds some. Salmon, steelhead, grayling and kokanee lift a barrier on 2 records where they needed 5.
-DV records count as BT, and lift for it, only where the two names mean one species: in BULK, ELKR, PARS and
-UPCE, not in LKEL, where BT can lose lifts. Of the eight `default` groups it was measured on, none of them among these, LSKE lost the
-most: 1,172 km of observed across six species (`data-raw/logs/record_rule_470/`). Under `bcfishpass`, built for BULK,
-PARS and SQAM, no access moved.
+record dated before 1990, or undated, no longer counts for those species, which takes observed km away (a steelhead one
+counts as rainbow trout all the same, since 0.91.0); alias codes count as their species, and DV records as BT where the two
+names mean one species (BULK, ELKR, PARS and UPCE, not LKEL), which add some. Salmon, steelhead, grayling and kokanee lift
+a barrier on 2 records where they needed 5.
 
 **The `default` build of 2026-11-03** (run `20261103_163715-269b585a`, link 0.78.2, all 241 groups) has #399, #401 and
 the first two rows of the table: the two added species, and neither rainbow trout nor kokanee. So its RB and KO rows

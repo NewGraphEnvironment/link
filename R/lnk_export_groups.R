@@ -111,6 +111,10 @@
   # writes nothing to a persist schema: read as lnk_persist_init() fills it
   have <- .lnk_schema_columns(conn, schema)
   have <- have$column_name[have$table_name == table]
+  if (!"blue_line_key" %in% have) {
+    stop("the columns of ", schema, ".", table, " could not be read",
+         call. = FALSE)
+  }
   if ("lift_rule" %in% names(sel) && !"lift_rule" %in% have) {
     sel[["lift_rule"]] <- paste(
       "CASE WHEN evidence = 'habitat' THEN 'habitat' ELSE 'own' END",

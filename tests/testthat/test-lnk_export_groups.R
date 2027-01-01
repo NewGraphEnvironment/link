@@ -168,6 +168,20 @@ test_that("an evidence table from before lift_rule is read as its migration fill
   expect_identical(e$lift_rule[match(c("lnk_000009", "rec-b"), e$evidence_key)], c("own", "habitat"))
 })
 
+test_that("a column list that could not be read stops the export of a part", {
+  # an empty list would otherwise read as a table from before lift_rule
+  none <- data.frame(table_name = character(0), column_name = character(0))
+  testthat::local_mocked_bindings(
+    .lnk_table_exists = function(...) TRUE,
+    .lnk_schema_columns = function(...) none, .package = "link")
+  testthat::local_mocked_bindings(
+    dbGetQuery = function(...) stop("a part was read"), .package = "DBI")
+  for (t in names(link:::.lnk_export_group_tables())) {
+    expect_error(link:::.lnk_export_group_rows(NULL, "fresh_x", t, "ADMS"),
+                 "the columns of fresh_x.* could not be read")
+  }
+})
+
 test_that("evidence that disagrees with the overrides is refused", {
   ov <- data.frame(blue_line_key = c(10L, 10L), downstream_route_measure = c(50, 60.1),
                    species_code = c("CH", "CO"))

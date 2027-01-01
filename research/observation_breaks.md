@@ -39,8 +39,9 @@ species' top under `default`:
   species, and since link 0.91.0 a steelhead record as RB where RB is present. So RB's top on a line is the
   higher of the RB and steelhead tops.
 - **A record's date can keep it out.** A salmon, steelhead, grayling or kokanee record dated before
-  1990-01-01, or with no date, neither breaks the stream nor makes code 2, however far up the line it is.
-  A species with no lift floor (bull trout, rainbow, the cutthroats) counts every record.
+  1990-01-01, or with no date, neither breaks the stream nor makes code 2 for that species, however far up
+  the line it is. A species with no lift floor (bull trout, rainbow, the cutthroats) counts every record, so
+  where RB is present such a steelhead record still breaks the stream, as RB, and makes RB's code 2.
 
 Under `bcfishpass` a record counts under its own code only, whatever its date, as bcfishpass reads it, so
 the cutthroat aliases no longer break.

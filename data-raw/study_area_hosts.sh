@@ -508,8 +508,9 @@ host_drop_partials() {
 # tofu reads, later ones winning: TF_VAR_do_token, terraform.tfvars,
 # terraform.tfvars.json, then *.auto.tfvars and *.auto.tfvars.json by file name, in
 # byte order, a name that begins with a dot included. JSON is not read here, so one
-# of those stops the check, as does a file tofu itself stops on. terraform.tfvars has
-# to be there whoever holds the token: cypher_up.sh does not start without it.
+# of those stops the check. A file tofu would refuse for another reason can pass:
+# tofu then stops on it, and uses no token. terraform.tfvars has to be there whoever
+# holds the token: cypher_up.sh does not start without it.
 hosts_tofu_token() {
   local dir="$1" f got name names=() last="" why="" val=""
   HOSTS_TOKEN=""; HOSTS_TOKEN_FILE=""
