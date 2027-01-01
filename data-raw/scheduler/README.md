@@ -1,20 +1,20 @@
 # Scheduler templates for `data-raw/snapshot_bcfp.sh`
 
-Per-host install for the weekly bcfp snapshot. Each host (M4, M1, cypher) runs the script Wed 5:00 AM PDT (Wed 12:00 UTC) so users wake Wednesday morning to a fully-fresh local fwapg.
+Per-host install for the weekly bcfp snapshot. Each host runs the script Wed 5:00 AM PDT (Wed 12:00 UTC) so users wake Wednesday morning to a fully-fresh local fwapg.
 
 ## Cadence chain
 
 ```
 Tue ~1:25 PM PDT (20:25 UTC)  → smnorris/bcfishpass:ng-prod fires
 Tue ~9:15 PM – ~11:31 PM PDT  → ng-prod finishes (worst observed n=2)
-Wed 3 AM PDT (10:00 UTC)      → db_newgraph: dump-bcfishpass-csvs (s3 bundle)
+Wed 3 AM PDT (10:00 UTC)      → upstream dump job (s3 bundle)
 Wed 4 AM PDT (11:00 UTC)      → link: sync-bcfishpass-csvs (override CSV PRs)
 Wed 5 AM PDT (12:00 UTC)      → THIS: snapshot_bcfp.sh on each host
 ```
 
 ## Per-host install
 
-### macOS (M4, M1) — launchd
+### macOS — launchd
 
 1. **Install link package + dependencies** (R + GDAL + bcdata, see `data-raw/snapshot_bcfp.sh` prereqs).
 
@@ -62,7 +62,7 @@ Wed 5 AM PDT (12:00 UTC)      → THIS: snapshot_bcfp.sh on each host
 
    Verify `data-raw/logs/bcfp_baselines.csv` gained a row for this host.
 
-### Linux (cypher) — cron
+### Linux — cron
 
 1. **Install link package + dependencies** (same as macOS).
 

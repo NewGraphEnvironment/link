@@ -212,8 +212,8 @@ suppressPackageStartupMessages({
 # persisted. A default that reads `fresh.streams` would give a different
 # answer before and after the Phase 3 wipe, which is the opposite of what a
 # reproducible derivation is for. These are the 93 groups persisted as of
-# 2026-08-30 plus Columbia's KOTL / LARL / SLOC
-# (rtj/scripts/gis/projects/nelson/project.yml).
+# 2026-08-30 plus Columbia's KOTL / LARL / SLOC, which a
+# field project there uses.
 FOCAL_DEFAULT <- c(
   "ALBN", "BBAR", "BONP", "BRKS", "BULK", "CARP", "CARR", "CHES", "CHIR",
   "CHWK", "CLRH", "COAL", "COTR", "COWN", "CRKD", "DOGC", "DUNC", "ELKR",
