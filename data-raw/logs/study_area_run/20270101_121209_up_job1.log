@@ -1,4 +1,4 @@
-[cypher_up] workspace: job1  (logs: /Users/airvine/Projects/repo/rtj/scripts/cypher/logs/202701010525_cypher_up_job1.txt)
+[cypher_up] workspace: job1  (logs: <infrastructure repo>/scripts/cypher/logs/202701010525_cypher_up_job1.txt)
 
 OpenTofu used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:

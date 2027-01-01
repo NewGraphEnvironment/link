@@ -142,4 +142,4 @@ Changes to Outputs:
 Destroy complete! Resources: 2 destroyed.
 [0m
 [cypher_down] complete. Workspace 'job1' state empty (still listed).
-Delete the workspace with: cd /Users/airvine/Projects/repo/rtj/env/do/dev/cypher && tofu workspace select default && tofu workspace delete job1
+Delete the workspace with: cd <infrastructure repo>/env/do/dev/cypher && tofu workspace select default && tofu workspace delete job1
