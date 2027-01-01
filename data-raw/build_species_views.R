@@ -132,7 +132,8 @@ build_bcfp_view <- function(conn, schema, sp) {
       %s AS species_code
     FROM %s s
     LEFT JOIN %s mc
-      ON s.id_segment = mc.id_segment",
+      ON s.id_segment = mc.id_segment
+     AND s.watershed_group_code = mc.watershed_group_code",
     view_name, mc_col,
     DBI::dbQuoteLiteral(conn, sp),
     streams_tbl, mc_tbl)

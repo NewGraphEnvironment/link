@@ -219,11 +219,11 @@ Before any modelling run, state what is being chosen and get an answer: **config
 
 ### A vocabulary row names its release `next`; the release fills it
 
-A row added to `inst/extdata/vocabulary.csv` carries `next` in `introduced`, and a token retired on a branch carries `next` in `retired`. The PR changes no version and its body says `Bump: minor`. At the release, once the new version is in `DESCRIPTION` and `NEWS.md`, the merging session runs `Rscript data-raw/vocabulary_version_fill.R <version>` in the release tree and stages the file with the release commit. It needs git and R and no installed package. A merge that cuts no version leaves `next` for the next one.
+A row added to `inst/extdata/vocabulary.csv` carries `next` in `introduced`, and a token retired on a branch carries `next` in `retired`. The PR changes no version and its body says `Bump: minor`. At the release `/gh-pr-merge` runs `.claude/release_hook`, which fills the version in and stages the file. A release cut without it runs `Rscript data-raw/vocabulary_version_fill.R <version>` by hand, once the new version is in `DESCRIPTION` and `NEWS.md`, and stages the file with the release commit. The script needs git and R and no installed package. A merge that cuts no version leaves `next` for the next one.
 
 **Why:** the merge cuts the version, so a branch cannot know it, and two token releases in flight would name the same one (#523).
 
-**How to apply:** the reader refuses anything there but a version or `next`; the append-only test lets `next` become a version, never the reverse ("merge main" means the default branch has released the row). Until `/gh-pr-merge` runs the fill itself, run it at its step 7, stage at step 8, then check the tag's last two fields:
+**How to apply:** the reader refuses anything there but a version or `next`; the append-only test lets `next` become a version, never the reverse ("merge main" means the default branch has released the row). After the release, check the tag's last two fields:
 
 ```bash
 f=$(mktemp) && git show v<version>:inst/extdata/vocabulary.csv > "$f" && awk -F, 'NR > 1 && ($NF ~ /next/ || $(NF-1) ~ /next/) { n++ } END { print (NR > 1 ? n + 0 : "EMPTY") }' "$f"
@@ -237,7 +237,7 @@ A bundle file copied from bcfishpass stays byte for byte as published, and the w
 
 **Why:** an edit inside a copy hides what link adds, and the sync then reports drift forever or overwrites it. As rows with reasons, link's departures can be read, offered upstream one by one, and retired when bcfishpass adopts them (operator, #429).
 
-**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell goes in the overlay, where the loader takes one on that file. An overlay on the thresholds or the method table is loaded and never modelled, so never write one. Which files take an overlay is in `RUNBOOK.md` §7, "Copies and overlays"; where a threshold is changed is in "Where habitat thresholds live".
+**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell goes in the overlay, where the loader takes one on that file. An overlay on a file the model reads by path (the thresholds, the method table, `species_modelled`, the mapping-code rules) is refused when the bundle loads. Which files take an overlay is in `RUNBOOK.md` §7, "Copies and overlays"; where a threshold is changed is in "Where habitat thresholds live".
 
 ### Groom inputs before the engine; never add a switch inside it
 

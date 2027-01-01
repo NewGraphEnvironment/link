@@ -27,7 +27,12 @@ classifies (parsed from \code{rules.yaml} top-level keys)
 with \code{path} (resolved absolute path) and optionally \code{source}
 (free-text provenance label) and \code{canonical_schema}
 (\code{"<source>/<file_name>"} — keys into crate's registry to
-dispatch ingest via \code{\link[crate:crt_ingest]{crate::crt_ingest()}})
+dispatch ingest via \code{\link[crate:crt_ingest]{crate::crt_ingest()}}). An entry may also carry
+\code{overlay}, a file of cell changes that \code{\link[=lnk_load_overrides]{lnk_load_overrides()}} applies
+to the loaded table. One on a file the model reads by its path
+(\code{parameters_habitat_thresholds}, \code{parameters_habitat_method},
+\code{parameters_mapping_code_rules}, \code{species_modelled}) is an error at
+load, since the model would never see it
 \item \code{pipeline} — named list of pipeline knobs
 (\code{apply_habitat_overlay}, \code{break_order}, \code{observation_breaks},
 \code{observation_upstream}, \code{observation_record_date}, \code{cluster},

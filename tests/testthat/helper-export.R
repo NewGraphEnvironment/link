@@ -104,6 +104,16 @@ local_export_fixture <- function(conn, env = parent.frame()) {
                   link:::cols_barrier_overrides, collapse = ", ")))
   DBI::dbExecute(conn, sprintf(
     "INSERT INTO %s.barrier_overrides VALUES (10, 50, 'CH', 'ADMS')", schema))
+  # what that override rests on (#434): one dated record, one with no date
+  DBI::dbExecute(conn, sprintf("CREATE TABLE %s.barrier_override_evidence (%s)",
+    schema, paste(names(link:::cols_barrier_override_evidence),
+                  link:::cols_barrier_override_evidence, collapse = ", ")))
+  DBI::dbExecute(conn, sprintf(
+    "INSERT INTO %s.barrier_override_evidence VALUES
+       (10, 50, 'CH', 'observation', 'rec-b', 'CO', '1995-08-02', 'LFRA', 1,
+        '1990-01-01', 'CH;CO', 20, 'own', 'ADMS'),
+       (10, 50, 'CH', 'observation', 'lnk_000009', 'CH', NULL, 'ADMS', 1,
+        NULL, 'CH;CO', 20, 'own', 'ADMS')", schema))
 
   DBI::dbExecute(conn, sprintf(
     "CREATE TABLE %s.discharge (linear_feature_id bigint,
@@ -154,7 +164,7 @@ local_export_fixture <- function(conn, env = parent.frame()) {
 
 # A second schema's copy of the fixture's barrier tables, every group's rows.
 export_copy_barriers <- function(conn, from, to) {
-  for (t in c("barriers", "barrier_overrides")) {
+  for (t in c("barriers", "barrier_overrides", "barrier_override_evidence")) {
     DBI::dbExecute(conn, sprintf(
       "CREATE TABLE %s.%s AS SELECT * FROM %s.%s", to, t, from, t))
   }

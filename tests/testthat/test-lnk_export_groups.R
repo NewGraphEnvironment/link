@@ -1,7 +1,7 @@
 # Per-group parts of the habitat export (#465): the barrier and override rows
 # another group's downstream walk reads, one part per group per config.
 
-test_that("the export writes a barriers and an overrides part per exported group", {
+test_that("the export writes a part of each per-group table per exported group", {
   skip_if_not_installed("duckdb")
   conn <- skip_if_no_db()
   schema <- local_export_fixture(conn)
@@ -15,6 +15,8 @@ test_that("the export writes a barriers and an overrides part per exported group
   expect_setequal(keys, c(
     sprintf("barriers/config=testcfg/part-%s.parquet", c("ADMS", "BULK", "LFRA")),
     sprintf("barrier_overrides/config=testcfg/part-%s.parquet",
+            c("ADMS", "BULK", "LFRA")),
+    sprintf("barrier_override_evidence/config=testcfg/part-%s.parquet",
             c("ADMS", "BULK", "LFRA"))))
   rows <- stats::setNames(vapply(gp, function(x) as.integer(x$rows), integer(1)),
                           keys)
@@ -23,8 +25,10 @@ test_that("the export writes a barriers and an overrides part per exported group
     "barriers/config=testcfg/part-BULK.parquet",
     "barriers/config=testcfg/part-LFRA.parquet",
     "barrier_overrides/config=testcfg/part-ADMS.parquet",
-    "barrier_overrides/config=testcfg/part-BULK.parquet")]),
-    c(2L, 0L, 1L, 1L, 0L))
+    "barrier_overrides/config=testcfg/part-BULK.parquet",
+    "barrier_override_evidence/config=testcfg/part-ADMS.parquet",
+    "barrier_override_evidence/config=testcfg/part-BULK.parquet")]),
+    c(2L, 0L, 1L, 1L, 0L, 2L, 0L))
   # each part names the build it came from, and its md5 is the file's
   runs <- c(ADMS = "r1", BULK = "r2", LFRA = "r3")
   for (x in gp) {
@@ -33,10 +37,11 @@ test_that("the export writes a barriers and an overrides part per exported group
     expect_identical(unname(tools::md5sum(f)), x$md5, info = x$key)
     expect_identical(as.numeric(file.size(f)), as.numeric(x$bytes))
   }
-  # the manifest describes both datasets' columns
+  # the manifest describes each dataset's columns
   ds <- vapply(m$datasets, function(x) x$dataset, character(1))
   expect_true(all(c("habitat/fwa/v1/barriers",
-                    "habitat/fwa/v1/barrier_overrides") %in% ds))
+                    "habitat/fwa/v1/barrier_overrides",
+                    "habitat/fwa/v1/barrier_override_evidence") %in% ds))
   # lnk_catalog() still reads the segment parts alone
   expect_true(all(startsWith(lnk_catalog(p)$key, "segment/")))
 })
@@ -95,6 +100,78 @@ test_that("a persist schema without its barrier tables is refused", {
                "barrier_overrides does not exist")
 })
 
+test_that("an evidence part holds the records each override rests on, dates as dates", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  root <- withr::local_tempdir()
+  expect_no_message(lnk_scenario_export(conn, c(testcfg = schema), root),
+                    message = "no records behind")
+  f <- file.path(root, "barrier_override_evidence/config=testcfg/part-ADMS.parquet")
+  e <- read_parquet_duck(f)
+  expect_identical(names(e), names(link:::cols_barrier_override_evidence))
+  # in key order, whatever order the table holds them in
+  expect_identical(e$evidence_key, c("lnk_000009", "rec-b"))
+  expect_identical(e$observation_date, as.Date(c(NA, "1995-08-02")))
+  expect_identical(e$observation_date_min, as.Date(c(NA, "1990-01-01")))
+  expect_identical(e$species_code_recorded, c("CH", "CO"))
+  expect_identical(e$evidence_wsg, c("ADMS", "LFRA"))
+})
+
+test_that("a build that recorded no evidence has no part of it, and is named", {
+  skip_if_not_installed("duckdb")
+  conn <- skip_if_no_db()
+  schema <- local_export_fixture(conn)
+  local_export_discharge(schema)
+  parts_of <- function(p) {
+    m <- jsonlite::fromJSON(p, simplifyVector = FALSE)
+    k <- vapply(m$group_parts, function(x) x$key, character(1))
+    sort(k[startsWith(k, "barrier_override_evidence/")], method = "radix")
+  }
+  # ADMS lifted a barrier and recorded nothing; BULK and LFRA lifted none
+  DBI::dbExecute(conn, sprintf("DELETE FROM %s.barrier_override_evidence", schema))
+  expect_message(p <- lnk_scenario_export(conn, c(testcfg = schema),
+                                          withr::local_tempdir()),
+                 "no records behind the barrier overrides of ADMS, whose")
+  expect_identical(parts_of(p), sprintf(
+    "barrier_override_evidence/config=testcfg/part-%s.parquet", c("BULK", "LFRA")))
+  # a schema from before the table: no group has one
+  DBI::dbExecute(conn, sprintf("DROP TABLE %s.barrier_override_evidence", schema))
+  expect_message(p <- lnk_scenario_export(conn, c(testcfg = schema),
+                                          withr::local_tempdir()),
+                 "overrides of ADMS, BULK, LFRA, whose")
+  expect_length(parts_of(p), 0L)
+})
+
+test_that("evidence that disagrees with the overrides is refused", {
+  ov <- data.frame(blue_line_key = c(10L, 10L), downstream_route_measure = c(50, 60.1),
+                   species_code = c("CH", "CO"))
+  rec <- function(o, e) link:::.lnk_export_evidence_recorded(o, e, "ADMS")
+  expect_true(rec(ov, ov[c(1, 2, 2), ]))
+  expect_true(rec(ov[0, ], ov[0, ]))
+  expect_false(rec(ov, ov[0, ]))
+  expect_false(rec(ov, NULL))
+  expect_error(rec(ov, ov[1, ]), "ADMS.*1 override\\(s\\) with no record, 0 recorded")
+  expect_error(rec(ov[1, ], ov), "0 override\\(s\\) with no record, 1 recorded")
+  expect_error(rec(ov[0, ], ov), "2 recorded with no override")
+  near <- ov
+  near$downstream_route_measure[2] <- 60.1 + 1e-12
+  expect_error(rec(ov, near), "disagree")
+})
+
+test_that("every column of every per-group table has a Parquet form", {
+  for (t in names(link:::.lnk_export_group_tables())) {
+    spec <- link:::.lnk_export_group_spec(t)
+    tab <- link:::.lnk_export_group_tables()[[t]]
+    expect_identical(vapply(spec, function(x) x$name, ""), names(tab$cols), info = t)
+    expect_true(all(tab$order %in% names(tab$cols)), info = t)
+  }
+  expect_identical(link:::.lnk_export_group_col("d", "date"),
+                   list(select = "d", parquet = "date", load = "d::date"))
+  expect_identical(names(link:::.lnk_export_walk_tables()), c("barriers", "barrier_overrides"))
+})
+
 test_that("re-exporting one config keeps the other's per-group parts", {
   skip_if_not_installed("duckdb")
   conn <- skip_if_no_db()
@@ -121,8 +198,8 @@ test_that("re-exporting one config keeps the other's per-group parts", {
   p <- lnk_scenario_export(conn, c(testcfg = schema), root)
   m <- jsonlite::fromJSON(p, simplifyVector = FALSE)
   cfgs <- vapply(m$group_parts, function(x) x$config, character(1))
-  expect_identical(sum(cfgs == "cfg2"), 6L)
-  expect_identical(sum(cfgs == "testcfg"), 6L)
+  expect_identical(sum(cfgs == "cfg2"), 9L)
+  expect_identical(sum(cfgs == "testcfg"), 9L)
   # a kept per-group part changed on disk: refuse rather than publish it
   k <- m$group_parts[[which(cfgs == "cfg2")[1]]]$key
   write("x", file.path(root, k), append = TRUE)

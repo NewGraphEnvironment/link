@@ -44,7 +44,12 @@
 #'     with `path` (resolved absolute path) and optionally `source`
 #'     (free-text provenance label) and `canonical_schema`
 #'     (`"<source>/<file_name>"` — keys into crate's registry to
-#'     dispatch ingest via [crate::crt_ingest()])
+#'     dispatch ingest via [crate::crt_ingest()]). An entry may also carry
+#'     `overlay`, a file of cell changes that [lnk_load_overrides()] applies
+#'     to the loaded table. One on a file the model reads by its path
+#'     (`parameters_habitat_thresholds`, `parameters_habitat_method`,
+#'     `parameters_mapping_code_rules`, `species_modelled`) is an error at
+#'     load, since the model would never see it
 #'   - `pipeline` — named list of pipeline knobs
 #'     (`apply_habitat_overlay`, `break_order`, `observation_breaks`,
 #'     `observation_upstream`, `observation_record_date`, `cluster`,
@@ -312,9 +317,18 @@ print.lnk_config <- function(x, ...) {
   grepl("^([A-Za-z]:)?[/\\\\]", p)
 }
 
+# The files the model reads from their own path, not from the table
+# lnk_load_overrides() returns, which is where an overlay is applied. One on any
+# of them would change the loaded table, and for the thresholds the run log, but
+# never the model (#725).
+.lnk_files_by_path <- c("parameters_habitat_thresholds",
+                        "parameters_habitat_method",
+                        "parameters_mapping_code_rules", "species_modelled")
+
 # Resolve each `files:` entry's path. Already-absolute paths (e.g.
 # inherited via extends) are kept; relative paths are resolved
-# against `dir`.
+# against `dir`. Runs on the merged manifest, so a parent's overlay on a file
+# read by path is refused through its child too.
 .lnk_config_resolve_files <- function(files, dir) {
   if (is.null(files)) return(list())
   lapply(names(files), function(key) {
@@ -333,6 +347,12 @@ print.lnk_config <- function(x, ...) {
     # An overlay is link's cell changes on a copied file (#429), resolved
     # like the path it changes.
     if (!is.null(entry$overlay)) {
+      if (key %in% .lnk_files_by_path) {
+        stop("config.yaml `files$", key, "` declares an overlay (",
+             entry$overlay, "), and the model reads ", entry$path, " itself, ",
+             "so the overlay would change nothing it does. Put the change in ",
+             "the bundle's own copy of the file.", call. = FALSE)
+      }
       if (!.lnk_path_is_absolute(entry$overlay)) {
         entry$overlay <- file.path(dir, entry$overlay)
       }
