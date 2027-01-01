@@ -4,41 +4,32 @@
 
 Members: #490, #510, #687. The operator's word for the runs was given on 2026-12-30.
 
-## Open decisions
-
-1. **Run the province on this Mac plus three rented cloud machines?** Four runs are planned: the minimal network, `default`, `default` on the minimal network's slopes, and `default` sized by flow. The third can only run on this Mac. This Mac's model database is busy for about two days in all, and other modelling sessions on it have to wait. Its present November builds are renamed and kept; work that reads them by name stops until the new ones are in place.
-   - (a) Recommended: yes. The other three runs take roughly 4 hours each, and cost roughly 15 to 25 dollars together, or 20 to 33 dollars with the run in decision 2. That is November's estimate of 5 to 8 dollars a run, not a bill. The rented machines are deleted as each finishes its share; nothing else is.
-   - (b) yes, and use the second Mac as well. Each of the three runs is about an hour shorter. The second Mac's own November builds have to be renamed first and its `fresh` package put back to an older version, which other work there uses. Both can be undone.
-   - (c) this Mac alone. No cost, but each run takes about 11 hours, so about three days in all.
-   If not answered: nothing is run.
-2. **Also run the minimal network sized by flow (`default_minimal_mad`) for the whole province?** The knowledge repository's next retune of the flow limits waits for it, and it has been owed since move 37.
-   - (a) Recommended: yes, last. About 4 more hours and 5 to 8 dollars. It adds a build; the five groups held now are renamed and kept. The review map's own builds read those five, so they cannot be made again until `default_tuned` is rebuilt too, which this move already leaves owed.
-   - (b) no. It gets an issue of its own, and the retune goes on waiting.
-   If not answered: it is run, as (a), once 1 is answered yes.
-3. **Also rebuild the `bcfishpass` comparison build for the whole province?** It is for checking link against bcfishpass; the one other reader is link's Parsnip article, which draws bull trout from its Parsnip group. The groups it holds were built at different times and are cut differently.
-   - (a) Recommended: no, and the issue says so. A check builds the few groups it needs in a schema of its own, as the last ones did. The old build stays as it is.
-   - (b) yes. About 4 more hours and 5 to 8 dollars. It overwrites the 217 groups held now, which cannot be undone without building them again at the old version.
-   If not answered: it is not run, as (a).
-4. **Reload the published river flow now, though the review map's grades cannot be made again on this database until the knowledge repository's next promotion?** The runs sized by flow need the new flow. The review map already published does not change.
-   - (a) Recommended: yes, after the first three runs. The old flow is renamed and kept whole, so it can be put back if a grade has to be made again.
-   - (b) wait until a new round of the review map is done. The first three runs go ahead; the runs sized by flow become an issue of their own.
-   If not answered: it is reloaded after the first three runs, as (a).
-5. **Publish the new `default` build to the private map data once its checks pass?** The published maps draw bull trout rearing at the old slope limit until `default` is published again.
-   - (a) Recommended: yes, `default` alone. It replaces the published `default` files; the bucket keeps the earlier files for at least 30 days, so it can be put back until then. If crossings or fish records have changed since, the review map cannot be rebuilt until its own builds are made again; the one published stays. The other builds stay in the database.
-   - (b) no. The published maps stay as they are until the next scheduled publish.
-   If not answered: nothing is published, as (b), and #510's box on publishing stays open.
-
 ## Decided at the gate
 
-No plan gate ran in this pane: parked for the coordinator's plan gate. Mechanism, decided in the plan (2026-12-30):
+The owner's answers, 2027-01-01 (#502, "Answered at the plan gate"), (a) to each:
 
-- **#717 merges first.** The owner answered (c) on 2026-12-31: cutthroat's upper flow limit opens in `default` too. That moves `config_hash` for the whole `default` family, so builds made before it would be owed again. It is open today, so this is a wait.
+1. The province runs on this Mac plus three rented cloud machines. The November builds here are renamed and kept. The rented machines are deleted as each finishes its share; nothing else is.
+2. `default_minimal_mad` runs too, last. The five groups held now are renamed and kept.
+3. `bcfishpass` is not rebuilt into `fresh`, and #502 says so.
+4. The river flow is reloaded after the first three runs. The old flow is renamed and kept whole.
+5. The new `default` build, alone, is published once its checks pass.
+
+From #502's "Settled before the runs" (2026-12-31), which hold over the lines below where they differ:
+
+- **fresh v0.68.1 and crate v0.29.0** are what every library the runs use installs (#730, link 0.129.3; no output moved), not v0.62.0 and v0.28.0.
+- The renamed November builds are deleted once the new builds pass their checks **and** the knowledge repository no longer reads them. The PR says when both hold.
+- The `score712*` schemas are dropped. `score480_default_bt1349` stays until Phase 6 has renewed the PARS data, then it goes.
+- Several groups built at once on this database stalled in the near-river walk (#487), so the dispatcher builds one group at a time.
+
+Mechanism, decided in the plan (2026-12-30):
+
+- **#717 merged first** (link 0.129.0), so the builds carry cutthroat's open flow limit.
 - **Order: minimal, `default`, parent, then the flow runs.** A run with cloud machines must reload the primitives first. The parent build needs `default`'s exact segments, and crossings cut them, so nothing may reload between `default` and the parent build. Minimal is cut by no crossing, so it goes before. The parent run takes no `--refresh-primitives`.
 - **Minimal and `default` launch from one commit, on the same side of the weekly bcfishpass rebuild (Tuesday evening).** The two bucket objects are compared before the second launch; if the observations moved, minimal is run again, since they decide lifts and so access.
 - **The builds now in place are renamed, not overwritten:** the knowledge repository's published work reads the November minimal and full builds. The renamed `fresh_default` keeps its `streams_parent`, whose rows name the minimal schema by its old name.
 - **The gate's history is seeded** from the renamed logs into the new `fresh_default` and `fresh_default_minimal`, as move #454 did. `fresh_default_mad`'s 19 December builds are from a dirty tree and the gate refuses them (tried 2026-12-30); renaming that schema clears it.
 - **The parent, `default_mad` and `default_minimal_mad` gates name their range by hand** (`--since`, the November build's commit). After the `default` run the nearest history is the same commit, so the gate would find nothing changed and model nothing, though the parent and flow code has never run province-wide.
-- **fresh stays at the pin, v0.62.0.** The dispatcher's shared library holds 0.68.0, which other work uses, so every step runs with `R_LIBS` naming a library of its own. No open issue asks for a newer pin, and it would change what is built.
+- **fresh is at the pin, v0.68.1** (superseded 2026-12-31: this said v0.62.0). The dispatcher's shared library holds 0.68.0, which link now refuses and other work uses, so every step runs with `R_LIBS` naming a library of its own.
 - **#687's count is measured two ways** (Phase 4), because the new builds differ from December's by link changes as well as flow.
 - **The partial run goes into `fresh_default_mad`,** after that run's checks. In `fresh_default` it would put one group's parents out of date.
 - **#510 may stay open.** Its boxes for the second Mac are done only under decision 1 (b) or at a quiet time there (it was at a load above 130 on 2026-12-30). The PR closes #490 and #687, and #510 only if every box is ticked.
@@ -54,20 +45,20 @@ No plan gate ran in this pane: parked for the coordinator's plan gate. Mechanism
 
 ## Phase 1: Ready to run (no spend)
 
-- [ ] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
-- [ ] The owner's answers are recorded here and in #502; the phases they drop are struck out
-- [ ] Decision 1 is answered yes. If not, stop here: nothing below is started
-- [ ] #717 has merged. If not, stop here. #720's line in `R/lnk_log.R` (#722) has merged, or is held until the last run ends, said on #722
-- [ ] `git merge origin/main`, then not again until the last run's checks pass: a gate record speaks for one state of the code
-- [ ] A library with fresh v0.62.0 and crate v0.28.0, each commit checked against its tag; `R_LIBS` set in every launcher and gate
-- [ ] No other session is modelling on the database, and at least 150 GB is free (291 GB on 2026-12-30; the new builds and the second flow table need about 130). Read again before each launch; under 100 GB, stop
-- [ ] Say on the knowledge repository's side which schemas are about to be renamed, and wait for any run there that reads them
-- [ ] Rename `fresh_default`, `fresh_default_minimal` and `fresh_default_parent` to `<name>_<date of its last build>`. Auto mode has refused this before: if it does, give the owner the one command
-- [ ] Seed `log` in the new `fresh_default` and `fresh_default_minimal` from the renamed ones; 241 groups' newest builds in each
-- [ ] #510: `lnk_persist_init()` on `fresh` (the renamed schemas are records and are left alone), after a list of what holds a lock on it
-- [ ] #510: the variants bases. `score480_*` and `score712*` already have the current near-river layout; tick it with that evidence, or name the one that has not
+- [x] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
+- [x] The owner's answers are recorded here and in #502; the phases they drop are struck out
+- [x] Decision 1 is answered yes. If not, stop here: nothing below is started
+- [x] #717 has merged. If not, stop here. #720's line in `R/lnk_log.R` (#722) has merged, or is held until the last run ends, said on #722 (0.129.0 and 0.129.2)
+- [x] `git merge origin/main`, then not again until the last run's checks pass: a gate record speaks for one state of the code (merged at `e5df5d25`, link 0.129.3)
+- [x] A library with fresh v0.68.1 and crate v0.29.0, each commit checked against its tag; `R_LIBS` set in every launcher and gate
+- [x] No other session is modelling on the database, and at least 150 GB is free (291 GB on 2026-12-30; the new builds and the second flow table need about 130). Read again before each launch; under 100 GB, stop (333 GB free, 2027-01-01)
+- [x] Say on the knowledge repository's side which schemas are about to be renamed, and wait for any run there that reads them (its issue on the pick report; nothing was connected)
+- [x] Rename `fresh_default`, `fresh_default_minimal` and `fresh_default_parent` to `<name>_<date of its last build>`. Auto mode has refused this before: if it does, give the owner the one command (`rename_seed.sql`: `_20261103`, `_20261102`, `_20261113`)
+- [x] Seed `log` in the new `fresh_default` and `fresh_default_minimal` from the renamed ones; 241 groups' newest builds in each
+- [x] #510: `lnk_persist_init()` on `fresh` (the renamed schemas are records and are left alone), after a list of what holds a lock on it (`hosts_ready_510/persist_init_fresh.log`)
+- [x] #510: the variants bases. `score480_*` and `score712*` already have the current near-river layout; tick it with that evidence, or name the one that has not (all four `score480_*` bases carry `linear_feature_id`; `score712*` is already dropped)
 - [ ] `data-raw/snapshot_bcfp.sh --with-bcfp-views --force` on the dispatcher; load stamps to `data-raw/logs/hosts_ready_510/`
-- [ ] Every launcher written and committed before the first gate (`data-raw/logs/default_run_502/launch_<config>.sh`), on `default_run_454/launch.sh`'s pattern
+- [x] Every launcher written and committed before the first gate (`data-raw/logs/default_run_502/launch_<config>.sh`), on `default_run_454/launch.sh`'s pattern (one `launch.sh <config>` and one `gate.sh <config>` in place of a file per bundle; the two flow runs are packed just before they start)
 
 ## Phase 2: The minimal and `default` runs
 

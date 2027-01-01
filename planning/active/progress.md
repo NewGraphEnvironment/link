@@ -104,3 +104,23 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2027-01-01 (resumed, 01:54 UTC)
+
+- Main merged at `e5df5d25` (link 0.129.3). Of the plan's files that moved, none changes a step: the flow manifest's address in `R/lnk_log.R`, a comment in `cypher_prep.sh`, cutthroat's open flow limit in `default`, and prose. The fresh pin is corrected to v0.68.1. Nothing is re-planned.
+- The five answers are recorded, (a) to each. The three members are free.
+- Library: fresh v0.68.1 (`958b6f93`) and crate v0.29.0 (`55d411a9`), installed from their tags so each records its commit.
+- The November builds are renamed in one transaction and the new logs seeded, 241 groups each at one commit. Leftover `working_*` views of 53 groups read the renamed schemas: dropping those schemas later needs them dropped first.
+- `fresh.streams_near_river` has `linear_feature_id` now (it held no rows).
+- Packed on the four hosts: `default_minimal` 72, 56, 56 and 57 groups, longest about 177 dispatcher-equivalent minutes; `default` 71, 56, 57 and 57, about 191; the parent build alone about 630.
+
+### Run decisions
+
+| | `default_minimal` | `default` |
+|---|---|---|
+| schema | `fresh_default_minimal` | `fresh_default` |
+| groups | 241, exact lists (`focal_<config>.txt`) | the same 241 |
+| hosts | the dispatcher, job1, job2, job3 | the same |
+| source data | reloaded at launch | reloaded at launch |
+| recompute, statement bound | 8 jobs, 30 min | the same |
+| mapping codes, dams | on | on |

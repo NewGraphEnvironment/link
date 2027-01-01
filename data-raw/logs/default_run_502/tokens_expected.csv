@@ -1,0 +1,6 @@
+"config","schema","cut","acc","grad","flow"
+"default_minimal","fresh_default_minimal","cut-min-2","acc-v11","grad-seg","q-fwapg"
+"default","fresh","cut-full-top-5","acc-v11","grad-seg","q-fwapg"
+"default_parent","fresh_default_parent","cut-full-top-5","acc-v11","grad-parent-2","q-fwapg"
+"default_mad","fresh_default_mad","cut-full-top-5","acc-v11","grad-seg","q-wet-fill"
+"default_minimal_mad","fresh_default_minimal_mad","cut-min-2","acc-v11","grad-seg","q-wet-fill"

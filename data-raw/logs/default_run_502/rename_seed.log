@@ -1,0 +1,29 @@
+SET
+BEGIN
+ALTER SCHEMA
+ALTER SCHEMA
+ALTER SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+INSERT 0 241
+INSERT 0 241
+DO
+COMMIT
+            nspname             
+--------------------------------
+ fresh_default
+ fresh_default_20261103
+ fresh_default_dev_20261103
+ fresh_default_history
+ fresh_default_mad
+ fresh_default_minimal
+ fresh_default_minimal_20261102
+ fresh_default_minimal_mad
+ fresh_default_parent_20261113
+ fresh_default_tuned
+ fresh_default_tuned_parent
+ fresh_default_tuned_review
+(12 rows)
+
