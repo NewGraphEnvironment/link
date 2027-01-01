@@ -490,12 +490,13 @@ host_drop_partials() {
       }
       depth += gsub(/[[{(]/, "", u) - gsub(/[]})]/, "", u)
       if (depth < 0) why = "closes a bracket it did not open"
+      # assignments read before any doubt; a later one may be in a comment or a heredoc
+      if (why == "") sure = n
     }
     END {
       if (depth > 0 && why == "") why = "leaves a bracket open"
-      # first: a line counted in a comment or a heredoc is no second assignment
-      if (seen && why != "") print "DOUBT it " why
-      else if (n > 1) print "DUP"
+      if (sure > 1) print "DUP"
+      else if (seen && why != "") print "DOUBT it " why
       else if (n == 1 && bad != "") print "DOUBT its do_token " bad
       else if (n == 1) print "OK " v
       else print "NONE"
@@ -549,7 +550,7 @@ hosts_tofu_token() {
     return 1
   fi
   if [ -z "$val" ]; then
-    echo "  ✗ could not read do_token from $last, the file tofu takes it from: ${why:-nothing was read}"
+    echo "  ✗ could not read do_token from $last, the last file that may set it: ${why:-nothing was read}"
     return 1
   fi
   HOSTS_TOKEN="$val"; HOSTS_TOKEN_FILE="$last"

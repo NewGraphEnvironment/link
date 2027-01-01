@@ -284,6 +284,8 @@ test_that("a run that does not end is cut off, with its jobs", {
   r <- parity_run(d, before = "stuck", hold = 3, cut_off = TRUE)
   expect_identical(r$status, 99L, info = r$out)
   expect_match(r$out, "CUT OFF: still running after 8 s", fixed = TRUE)
+  # left alone, the job ends by itself after the cut-off, and the call waits for it
+  expect_false("job end" %in% r$calls)
   pids <- as.integer(c(readLines(file.path(d, "script_pid")), readLines(file.path(d, "job_pids"))))
   expect_length(pids, 2L)
   # a killed job's entry goes when the system has collected it

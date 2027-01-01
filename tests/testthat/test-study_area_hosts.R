@@ -1140,7 +1140,9 @@ test_that("a value the check cannot be sure of is refused by file, never passed 
   # where the comment is in the file that counts, the message says so
   r <- tofu_token(list(terraform.tfvars = c("/*", tok("made_old"), "*/", tok("made_new"))))
   expect_no_token(r, c("/tf/terraform.tfvars", "holds a /* comment"))
-  # two in an earlier file stop tofu whatever a later one says
+  # two in an earlier file stop tofu whatever a later one says, or a comment after them
+  expect_no_token(tofu_token(list(terraform.tfvars = c(bad$twice, "/* old */"), x.auto.tfvars = tok("made_auto"))),
+                  c("/tf/terraform.tfvars", "more than once"))
   expect_no_token(tofu_token(list(terraform.tfvars = bad$twice, x.auto.tfvars = tok("made_auto"))),
                   c("/tf/terraform.tfvars", "more than once"))
 })

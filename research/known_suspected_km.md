@@ -28,7 +28,7 @@ Versions alone do not tell a before from an after, so each has its commit:
 | "After #399" | `804276e6` before, `9a84317d` after (both 0.71.1) | 2026-10-30 |
 | "After #401" | `47bb3dfa` before, `ff6e7ea2` after (both 0.72.0) | 2026-10-30 and 31 |
 | "What has moved these numbers since", LKEL | `5b649456`, #501's branch on `b89d3150` (0.89.0); `data-raw/logs/rb_return_501/km.csv`, state `ship` | 2026-11-23 |
-| the same, BULK, and GR in PARS | `3eda2d94` (0.105.0); `data-raw/logs/default_tuned_480/summary.csv` | 2026-12-04 |
+| the same, BULK, and GR in PARS | `7ddccb74`, scored at `3eda2d94` (both 0.105.0); `data-raw/logs/default_tuned_480/summary.csv` | 2026-12-04 |
 | the same, BT in ELKR and PARS | `d5ac3acd` (0.127.0); `data-raw/logs/bull_trout_default_697/` | 2026-12-30 |
 
 ## How much of the accessible network has a record upstream
