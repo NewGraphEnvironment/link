@@ -568,12 +568,17 @@ test_that("PUBLISH puts the roll-up table, names its version, and refuses to dro
   expect_match(r$out, "published .* tiles, the roll-up table;")
 
   # unchanged on a second publish: not put again, its version from a listing;
-  # a key under rollup/ the manifest does not name is stale
-  gone <- "habitat/fwa/v1/rollup/v1/old.csv"
-  writeLines("old", file.path(d, "store", gone))
+  # a key under rollup/ the manifest does not name is stale, as is one of a
+  # per-group table (#725)
+  gone <- c("habitat/fwa/v1/barrier_override_evidence/config=old/part-AAAA.parquet",
+            "habitat/fwa/v1/rollup/v1/old.csv")
+  for (g in file.path(d, "store", gone)) {
+    dir.create(dirname(g), recursive = TRUE, showWarnings = FALSE)
+    writeLines("old", g)
+  }
   vf <- file.path(d, "versions.json")
   v <- jsonlite::fromJSON(vf, simplifyVector = FALSE)
-  v[[gone]] <- "v-old"
+  v[gone] <- "v-old"
   jsonlite::write_json(v, vf, auto_unbox = TRUE)
   unlink(file.path(d, "log.jsonl"))
   r <- run_publish(root)
@@ -583,7 +588,7 @@ test_that("PUBLISH puts the roll-up table, names its version, and refuses to dro
   expect_match(r$out, "the roll-up table is unchanged")
   expect_no_match(r$out, "put [^\n]*roll-up table")
   expect_identical(pub()$rollup[[1]]$version_id, v1)
-  expect_identical(lg$key[lg$op == "delete-object"], gone)
+  expect_setequal(lg$key[lg$op == "delete-object"], gone)
   expect_true(file.exists(file.path(d, "store", key)))
 
   # filled under another contract

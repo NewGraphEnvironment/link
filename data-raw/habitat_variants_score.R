@@ -23,7 +23,7 @@
 #     --variants=data-raw/habitat_score/variants_<n>.csv \
 #     --roles=data-raw/habitat_score/wsg_roles_<n>.csv \
 #     --prefix=score<n>_ --out=data-raw/logs/<dir> \   (all four required)
-#     [--wsgs=...] [--buffers=0,100] [--floor=found|expected]
+#     [--wsgs=...] [--buffers=0,100] [--floor=expected|found]
 #     --base=<bundle>    (required) the base bundle, as habitat_variants_build.R took it
 #
 # Absences come from knowledge's published FISS site files at a pinned tag,
@@ -103,8 +103,11 @@ ratio_min <- 0.5
 # Which n-floor is the verdict of record (both are always written): `found`
 # (locations found in the band, #284's) or `expected` (locations the band
 # would hold at the core's rate, link#302's: a walk that only loosens from a
-# tight anchor is where the found-count floor cannot refuse).
-floor_of_record <- opt("floor", "found")
+# tight anchor is where the found-count floor cannot refuse). Since link#480
+# refused ladder rows this sets only the "floor of record" label: a model or
+# bundle variant is decided on the expected count whatever it says, so that is
+# the default (link#725).
+floor_of_record <- opt("floor", "expected")
 if (!floor_of_record %in% c("found", "expected")) {
   stop("--floor must be found or expected", call. = FALSE)
 }

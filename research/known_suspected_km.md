@@ -1,6 +1,6 @@
 # Accessible km with and without the species recorded upstream
 
-**Verified:** 2026-10-31 · **Issues:** #403 (from #396; blocked by #398, #400; #399 and #401 done) · **Produced by:** `data-raw/logs/known_suspected_403/` (its README indexes it): `rollup.R`, `parity_pieces.sql`; after #399, `data-raw/logs/record_at_start_399/`; after #401, `data-raw/logs/obs_province_401/` · **Status:** the split ships in `lnk_rollup_wsg()`'s default; the first tables below are a baseline taken before #399, and "After #399" and "After #401" have the same groups since
+**Verified:** 2027-01-01, every section read against the code; nothing was built or measured again, so each table keeps its own date and build ("Which builds the numbers come from") · **Issues:** #403 (from #396), #399, #401, #470 (#398 and #400), #423, #723 · **Produced by:** `data-raw/logs/known_suspected_403/` (its README indexes it): `rollup.R`, `parity_pieces.sql`; after #399, `data-raw/logs/record_at_start_399/`; after #401, `data-raw/logs/obs_province_401/` · **Status:** the split ships in `lnk_rollup_wsg()`'s default; the first tables below are a baseline taken before #399, "After #399" and "After #401" have the same groups after each, and those tables are all older than the record rule of link 0.84.0; "What has moved these numbers since" sets later builds beside them
 
 ## The rule
 
@@ -17,6 +17,19 @@ What the columns report is whatever the access walk wrote. Since #399 the walk's
 measure test counts a record as upstream of a segment only when it lies at least 1 m above
 the segment's start, as in bcfishpass (`RUNBOOK.md` §2c). The tables up to "After #399" were taken before it, when
 the walk also counted a record within 1 m of the start.
+
+## Which builds the numbers come from
+
+Versions alone do not tell a before from an after, so each has its commit:
+
+| tables | builds | built |
+|---|---|---|
+| the baseline, "Against bcfishpass" | `default` at `71ccc2ce`, its change column against `43e34096`; `bcfishpass` at `71ccc2ce` (all link 0.69.1); summed by the rollup at `735349e0` (0.71.0) | 2026-10-28 |
+| "After #399" | `804276e6` before, `9a84317d` after (both 0.71.1) | 2026-10-30 |
+| "After #401" | `47bb3dfa` before, `ff6e7ea2` after (both 0.72.0) | 2026-10-30 and 31 |
+| "What has moved these numbers since", LKEL | `5b649456`, #501's branch on `b89d3150` (0.89.0); `data-raw/logs/rb_return_501/km.csv`, state `ship` | 2026-11-23 |
+| the same, BULK, and GR in PARS | `7ddccb74`, scored at `3eda2d94` (both 0.105.0); `data-raw/logs/default_tuned_480/summary.csv` | 2026-12-04 |
+| the same, BT in ELKR and PARS | `d5ac3acd` (0.127.0); `data-raw/logs/bull_trout_default_697/` | 2026-12-30 |
 
 ## How much of the accessible network has a record upstream
 
@@ -83,8 +96,9 @@ steelhead the same observed km as sockeye (312.53), against link's 523.55. At th
 reference build, bcfishpass coded steelhead's code 2 from sockeye records
 (`model/01_access/sql/load_streams_access.sql`, the `access_st` case tests `'SK'`, at
 `smnorris/bcfishpass@620dbe43`). Upstream fixed it on 2026-10-23
-(`smnorris/bcfishpass@3bd2824c`; their issue 938). The view on m4 predates the fix, so
-steelhead needs a re-score against a newer reference (still so after #399, below).
+(`smnorris/bcfishpass@3bd2824c`; their issue 938). The view read here predates the fix, and so
+does the one read after #399, so steelhead's observed km have not been compared with a
+reference that has it.
 
 ## After #399
 
@@ -143,13 +157,55 @@ BT, CH, CO, PK and SK, PARS BT and UPCE BT, whose −0.05 km before #401 was two
 bcfishpass read 2 from a record in another group (`parity_bcfp.csv`, `parity_pieces.csv`).
 Steelhead stays apart, as above.
 
-## What will move these numbers
+## What has moved these numbers since
 
-- **#400** decides which records count as "recorded", and can move every row.
-- **#398** gives CT its aliases. None of these five groups models CT under `default`.
+**Later builds under `default`** reported observed km for some of these rows. Here they are beside the "After #401"
+build (`data-raw/logs/obs_province_401/rollup.csv`); "Which builds the numbers come from" has each one's commit:
 
-`fresh_default` needs a re-model at the next provincial run before its numbers carry
-any of these.
+| group | species | accessible km | observed km |
+|---|---|---|---|
+| BULK | BT | 7,661.08, the same | 519.97 → 1,238.23 |
+| BULK | CH | 5,164.47, the same | 452.86 → 443.18 |
+| BULK | CO | 5,164.47, the same | 628.18 → 562.82 |
+| BULK | ST | 6,553.47, the same | 513.44 → 448.37 |
+| ELKR | BT | 4,320.75, the same | 809.31 → 828.42 |
+| LKEL | BT | 405.00, the same | 54.14, the same |
+| LKEL | CH | 332.03, the same | 63.33 → 53.66 |
+| LKEL | CM | 332.03, the same | 48.22 → 32.17 |
+| LKEL | CO | 332.03 → 332.02 | 132.59 → 100.44 |
+| LKEL | PK | 332.03, the same | 56.77 → 22.70 |
+| LKEL | RB | 407.36 → 407.57 | 98.84 → 108.63 |
+| LKEL | ST | 370.19, the same | 63.18 → 30.11 |
+| PARS | BT | 6,882.15, the same | 815.31 → 953.72 |
+| PARS | GR | 4,441.86 → 4,608.68 | 590.11 → 369.82 |
+
+The accessible totals moved by less than 0.1 % but for GR in PARS (+3.8 %); the observed ones moved both ways. UPCE, and the
+baseline's species not listed, have no later observed km in these logs. Everything released between two builds is in the difference, so no one change is measured alone.
+
+What changed in `default`'s access rules (the `acc` tokens of `inst/extdata/vocabulary.csv`) after the last table, where
+it reaches these groups:
+
+| link | token | change | here |
+|---|---|---|---|
+| 0.75.0 | `acc-v4` | species presence reviewed against the records (#402) | adds CM in BULK and SK in LKEL, rows the baseline lacks |
+| 0.76.0 | `acc-v5` | kokanee and rainbow trout paused (#432) | no RB or KO rows until they return, below |
+| 0.84.0 | `acc-v6` | the record rule (#470; #398, #400, #427) | see after the table |
+| 0.91.0 | `acc-v7` | rainbow trout back, steelhead records counting as it (#497) | RB rows again; steelhead records make its code 2 and lift barriers for it |
+| 0.93.0 | `acc-v8` | a barrier control applies by position, whatever group it is filed under (#386) | can move accessible km near a group's edge |
+| 0.100.0 | `acc-v9` | two or more salmon records since 1990 also lift a barrier for bull trout (#520) | can add to BT's accessible km |
+| 0.109.0 | `acc-v10` | kokanee back, on a presence rule of its own (#516) | KO in all five groups; the baseline has it in PARS alone |
+
+`acc-v11` (0.116.0) marks coho present in NAZR and reaches none of them.
+
+**The record rule** says which records make code 2 and which lift a barrier. A salmon, steelhead, grayling or kokanee
+record dated before 1990, or undated, no longer counts for those species, which takes observed km away (a steelhead one
+counts as rainbow trout all the same, since 0.91.0); alias codes count as their species, and DV records as BT where the two
+names mean one species (BULK, ELKR, PARS and UPCE, not LKEL), which add some. Salmon, steelhead, grayling and kokanee lift
+a barrier on 2 records where they needed 5.
+
+**The `default` build of 2026-11-03** (run `20261103_163715-269b585a`, link 0.78.2, all 241 groups) has #399, #401 and
+the first two rows of the table: the two added species, and neither rainbow trout nor kokanee. So its RB and KO rows
+cannot be compared with the baseline's, and its other rows are older than the record rule.
 
 ## What bcfishpass tabulates
 
@@ -169,11 +225,13 @@ per assessment watershed:
 Both come with `_access_a` (no dam or PSCIS barrier downstream) and `_access_b` (no
 anthropogenic barrier downstream) variants.
 
+## In the export since
+
+`lnk_scenario_export()` carries the access code itself as its `access` column (0, 1 or 2) since link
+0.85.0 (#423), so the split can be made from the published habitat per segment.
+
 ## Not done, and not filed
 
-- **The split in `lnk_scenario_export()`.** Its Parquet carries habitat flags, not access
-  codes. A column there is stored data; it waited for #401, which has landed, so it can be
-  built now: filed as #423.
 - **A habitat split by the user habitat classification,** matching bcfishpass's
   `spawningrearing_obsrvd`. link matches the classification at gate time and persists no flag
   (`R/lnk_habitat_gate.R`), so this needs that flag first.

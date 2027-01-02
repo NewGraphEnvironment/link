@@ -26,6 +26,10 @@
 #'   not among them, so the provincial walk read no rows of it either;
 #' - `not_exported`: the export named its groups and left this one out.
 #'
+#' An export can also carry, per group, the fish and habitat records each
+#' override rests on (`barrier_override_evidence`). No walk reads them, so they
+#' are not listed here.
+#'
 #' The target's own rows are not listed: its run writes them. `fwa_url` names
 #' the dependency's FWA stream object, which a machine needs loaded for the
 #' downstream check ([lnk_wsg_downstream_check()]) and for the target's own
@@ -100,7 +104,8 @@ lnk_downstream_files <- function(manifest, wsg, config,
   }
   fwa <- .lnk_input_primitives()
   fwa_tmpl <- fwa$url[fwa$table_name == "whse_basemapping.fwa_stream_networks_sp"]
-  tables <- names(.lnk_export_group_tables())
+  tables <- names(.lnk_export_walk_tables())
+  known <- .lnk_export_group_dataset(names(.lnk_export_group_tables()))
   skipped <- entry$skipped %||% list()
   scope <- entry$scope %||% "named"
   # NULL in a manifest from before it: then no group counts as not held
@@ -120,11 +125,16 @@ lnk_downstream_files <- function(manifest, wsg, config,
     if (length(mine) > 0L) {
       have <- vapply(mine, function(x) x$dataset, character(1))
       want <- .lnk_export_group_dataset(tables)
-      if (!setequal(have, want)) {
+      # a table this link does not know may be one a walk has to read
+      if (!all(want %in% have) || !all(have %in% known)) {
         stop(manifest, " lists ", paste(have, collapse = ", "), " for ", w,
-             " but not every per-group table (", paste(want, collapse = ", "),
-             ")", call. = FALSE)
+             ", where a walk needs ", paste(want, collapse = ", "),
+             " and this link knows no other than ",
+             paste(setdiff(known, want), collapse = ", "),
+             ". A table it does not know means the export is from a later ",
+             "link: update this one.", call. = FALSE)
       }
+      mine <- mine[have %in% want]
       r <- run_of(w)
       out <- do.call(rbind, lapply(mine, function(x) {
         b <- base_row
@@ -346,7 +356,7 @@ lnk_downstream_load <- function(conn, files, cfg, replace = FALSE,
   } else {
     character(0)
   }
-  held <- unique(unlist(lapply(names(.lnk_export_group_tables()), function(t) {
+  held <- unique(unlist(lapply(names(.lnk_export_walk_tables()), function(t) {
     DBI::dbGetQuery(conn, sprintf(
       "SELECT DISTINCT watershed_group_code::text AS w FROM %s.%s
         WHERE watershed_group_code = ANY($1)", schema, t),
@@ -367,7 +377,7 @@ lnk_downstream_load <- function(conn, files, cfg, replace = FALSE,
          call. = FALSE)
   }
 
-  tabs <- .lnk_export_group_tables()
+  tabs <- .lnk_export_walk_tables()
   duck <- DBI::dbConnect(duckdb::duckdb())
   on.exit(DBI::dbDisconnect(duck, shutdown = TRUE), add = TRUE)
   link_sha <- .lnk_pkg_git_sha("link")

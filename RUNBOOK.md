@@ -409,7 +409,8 @@ point against point
 Until #403 nothing in link told 2 from 1 (every reader tested `IN (1, 2)`, `> 0` or `= 0`;
 `data-raw/logs/observation_breaks_396/readers_code2.md`). Now `lnk_rollup_wsg()`'s default
 `accessible_observed_km` / `accessible_unobserved_km` do, as bcfishpass's `aw_linear_summary()`
-does on its own tables (`length_naturallyaccessible_obsrvd_<sp>` / `_model_<sp>`).
+does on its own tables (`length_naturallyaccessible_obsrvd_<sp>` / `_model_<sp>`), and the habitat
+export, the map tiles and the review set carry the code itself.
 
 **The access changes follow from one fact: a segment's codes depend only on where it
 starts.** Both tests in the walk are monotone in the start: the same-line measure test
@@ -1241,8 +1242,9 @@ before any spend.
 
 **Adding a token.** Add a row with `token`, `axis`, `definition` (prose that still makes
 sense in years), `spec` (paste the one the error printed), `introduced` (`next`: the
-merge cuts the version, and the release writes it into every `next` with
-`data-raw/vocabulary_version_fill.R <version>`, which needs git and R only, staged with the release commit, link#523)
+merge cuts the version, and the release writes it into every `next` by running
+`data-raw/vocabulary_version_fill.R <version>`, which needs git and R only, link#523: the merge procedure does it
+through `.claude/release_hook`; a release cut without it runs that by hand and stages the file with the release commit)
 and an empty `retired`. A token retired on a branch takes `next` in `retired` the same
 way. The PR bumps no version. Then add a test of the config resolving to it in
 `test-lnk_vocabulary.R`.
@@ -1588,6 +1590,7 @@ s3://fresh-bc/habitat/fwa/v1/            (private until opened; read with creden
   config/sha256-<hex>/<the files config_hash was computed over>
   barriers/config=<config>/part-<WSG>.parquet           one group's persisted barriers (#465)
   barrier_overrides/config=<config>/part-<WSG>.parquet  one group's persisted overrides
+  barrier_override_evidence/config=<config>/part-<WSG>.parquet  the records behind each override (#725)
   dependencies/rule=line.parquet                        which groups each group's walk reads
   tiles/v2/config=<config>.pmtiles                      one config's map tiles (#335, #630)
   rollup/v1/habitat_km.csv                              every config's habitat km (#631)
@@ -1670,7 +1673,7 @@ record is a changed build). PUBLISH makes every check before its first write
 (the root must not lose anything live, per the judgement below; each
 write-once key absent or already these bytes), then puts new write-once keys with `--if-none-match`
 and deletes only under `segment/`, `barriers/`, `barrier_overrides/`,
-`tiles/` and `rollup/`. A root rebuilt on another host re-serialises
+`barrier_override_evidence/`, `tiles/` and `rollup/`. A root rebuilt on another host re-serialises
 provenance to other bytes, so seed it from the bucket (`aws s3 sync`) before
 building; PUBLISH refuses rather than overwrite.
 
@@ -1718,6 +1721,16 @@ the rows the other groups wrote. The export carries them:
   config and carried forward like `parts`; the regressions judgement refuses
   an export that drops one. A paused-only group (#432) has barrier parts and
   no segment parts.
+- **Beside them, what each override rests on** (`barrier_override_evidence`, §5, "What each lift
+  rests on"; the owner, 2027-01-01, #725), as a third part per group: each record's key, recorded code,
+  date and group, or the habitat row, with the rule as applied. It is for a reader of the published
+  barriers, and is public when they are, link's own `lnk_` records among them. No walk reads it
+  (`walk = FALSE` in `.lnk_export_group_tables()`), so `lnk_downstream_files()` does not list it and nothing
+  loads it, and an export with or without it is read alike. A group built before 0.84.0 recorded none and
+  has no such part (a message names it); a later build whose records and overrides disagree, or whose records are
+  gone, stops the export. **A link
+  from before this table refuses a one-group run against an export that holds it,** so update every
+  machine first. A tree published before it gains it when its configs are exported again.
 - **The dependency map** (`dependencies` in the manifest): for every group,
   every group touching a blue line that carries one of its codes or their
   ancestors (the line rule, `.lnk_wsg_deps_line()`, `R/lnk_wsg_deps.R`, the
@@ -1743,7 +1756,7 @@ the rows the other groups wrote. The export carries them:
   leaves rows and no streams. Otherwise it is `not_exported` (a gap).
 
 On the one-group machine: `lnk_downstream_files(manifest, wsg, config)` lists
-the target's dependencies, each `exported` (its two parts, with the build's
+the target's dependencies, each `exported` (the two parts a walk reads, with the build's
 `run_id`, `config_hash` and link), `skipped` (the export had no finished build
 of it), `not_held` or `not_exported`, with the FWA object each needs loaded.
 `lnk_downstream_load(conn, files, cfg)` fetches and checks every part before
@@ -2204,8 +2217,7 @@ budget and anomaly alerts; it will grant `s3:GetObjectVersion` beside
 owner 2026-11-29). The grant goes on `habitat/fwa/v1/`, not `habitat/`, which
 would take in the review sets above (link#718). That prefix also holds two
 tuned configs, `default_tuned_parent` and `default_tuned_review`, which need a
-decision before the grant. Nor yet: discharge from wet's
-`discharge.fwa_v1_segment_monthly` (#331).
+decision before the grant.
 
 ## 7. Where every rule lives
 
@@ -2406,10 +2418,12 @@ NATR,ko,t,"kept present in the #516 review (2026-12-12; the knowledge repository
 - **A copy that reads badly is fixed in the reader, not the file.** The local read
   muffles only R's "incomplete final line" warning, which a short copy with no
   final newline raises (`cabd_blkey_xref.csv`; #347 had added a newline to it).
-- **Never put an overlay on the thresholds or the method table.** Classify reads both by path,
-  and connect the thresholds, while an overlay changes only the table in memory. For the
-  thresholds that is the table the run log records, so the log would show a value the model
-  never read; the method table is in no log table. Neither gives a warning. Where a bundle's
+- **An overlay on a file the model reads by path is refused** when the bundle loads (#725), a
+  parent's included: `parameters_habitat_thresholds`, `parameters_habitat_method`,
+  `species_modelled` and `parameters_mapping_code_rules` (`.lnk_files_by_path`, `R/lnk_config.R`).
+  An overlay changes only the table in memory, so the model would never see it, and for the
+  thresholds the run log would show a value the model never read. A new by-path read adds its
+  key there. Where a bundle's
   thresholds are changed, and which are frozen, is "Where habitat thresholds live" below.
 - **A table whose key column repeats takes no overlay:** the loader refuses one on
   `user_barriers_definite.csv` and `user_barriers_definite_control.csv`, which have no unique column.
@@ -4544,8 +4558,9 @@ Rscript data-raw/host_speeds_calibrate.R --plan=<the packer's --plan-out> \
   (`LNK_HOST_ALIAS`), and the next calibration learns it.
 - **A group whose newest minutes are a stall** would weigh the plan wrong and
   then teach the calibrator a leg as fast as the stall was long (KTSU: 65.4 min
-  on 2026-10-23, 1.3 the week before). Pack with `--minutes-exclude=KTSU,OKAN`
-  until a run re-measures them: an excluded group takes the median weight and
+  on 2026-10-23, 1.3 the week before). Pack with the stalled groups in
+  `--minutes-exclude` until a run re-measures them, as `--minutes-exclude=KTSU,OKAN` did then (an
+  example: both have been measured again since): an excluded group takes the median weight and
   carries no minutes into the plan.
 - **Cloud hosts are matched to the run's by their groups,** not their keys: the
   packer keys them `job1..N` by position, and the driver by the

@@ -50,6 +50,10 @@ not among them, so the provincial walk read no rows of it either;
 \item \code{not_exported}: the export named its groups and left this one out.
 }
 
+An export can also carry, per group, the fish and habitat records each
+override rests on (\code{barrier_override_evidence}). No walk reads them, so they
+are not listed here.
+
 The target's own rows are not listed: its run writes them. \code{fwa_url} names
 the dependency's FWA stream object, which a machine needs loaded for the
 downstream check (\code{\link[=lnk_wsg_downstream_check]{lnk_wsg_downstream_check()}}) and for the target's own

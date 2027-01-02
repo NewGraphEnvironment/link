@@ -67,6 +67,33 @@ test_that("an export of named groups classes a left-out group not_exported", {
   expect_identical(f$class[f$wsg == "BULK"], "not_exported")
 })
 
+test_that("the lister reads an export with the evidence table and one without, and refuses a table it does not know", {
+  skip_if_not_installed("duckdb")
+  root <- withr::local_tempdir()
+  link:::.lnk_parquet_write(data.frame(wsg = "ADMS", dep = "LFRA"), file.path(root, "deps.parquet"))
+  e <- link:::.lnk_file_entry(root, "deps.parquet")
+  files <- function(tables) {
+    m <- list(manifest_version = 1L, built = "2027-01-01T00:00:00Z",
+              dependencies = list(key = "deps.parquet", bytes = e$bytes, md5 = e$md5,
+                                  groups = I(c("ADMS", "LFRA"))),
+              configs = list(list(config = "cfgx", scope = "held", runs = list())),
+              group_parts = lapply(tables, function(t) {
+                list(key = paste0(t, "/config=cfgx/part-LFRA.parquet"),
+                     dataset = paste0("habitat/fwa/v1/", t), config = "cfgx", wsg = "LFRA",
+                     run_id = "r1", rows = 1, bytes = 1, md5 = "x")
+              }))
+    p <- file.path(root, "manifest.json")
+    jsonlite::write_json(m, p, auto_unbox = TRUE)
+    lnk_downstream_files(p, "ADMS", "cfgx", cache_dir = withr::local_tempdir())
+  }
+  walk <- c("barriers", "barrier_overrides")
+  before <- files(walk)
+  expect_identical(before$table, c("barrier_overrides", "barriers"))
+  expect_identical(files(c(walk, "barrier_override_evidence")), before)
+  expect_error(files(c(walk, "barrier_something")), "later link: update this one")
+  expect_error(files(c("barriers", "barrier_override_evidence")), "a walk needs")
+})
+
 test_that("a manifest without a dependency map is refused by name", {
   root <- local_export_tree()
   expect_error(lnk_downstream_files(file.path(root, "manifest.json"), "ADMS",

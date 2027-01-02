@@ -1,0 +1,2 @@
+run: Rscript data-raw/vocabulary_version_fill.R {version}
+writes: inst/extdata/vocabulary.csv

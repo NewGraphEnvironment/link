@@ -1,0 +1,14 @@
+== zz_old_views.R
+Done. In QGIS, add via Browser → PostgreSQL → fwapg → zz736_views — drag any streams_<sp>_vw or streams_<sp>_bcfp_vw onto the canvas.
+ streams | view_rows | segments | own_code 
+---------+-----------+----------+----------
+       7 |        13 |        7 |        7
+(1 row)
+
+== build_species_views.R
+Done. In QGIS, add via Browser → PostgreSQL → fwapg → zz736_views — drag any streams_<sp>_vw or streams_<sp>_bcfp_vw onto the canvas.
+ streams | view_rows | segments | own_code 
+---------+-----------+----------+----------
+       7 |         7 |        7 |        7
+(1 row)
+
