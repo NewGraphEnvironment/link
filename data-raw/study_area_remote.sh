@@ -98,14 +98,15 @@ REMOTE_LEG_VARS="LNK_LOAD LNK_TEST_STALL_WSG LNK_SCHEMA LNK_GUARD_DOWNSTREAM LNK
 # would change the code under later groups. Each group first checks the
 # clone's HEAD against the run's (RUN_SHA) and is not run when it moved.
 #
-# LNK_TEST_STALL_WSG (link#371's stall hook) crosses ssh only as a group code;
+# LNK_TEST_STALL_WSG (link#371's stall hook) crosses ssh only as a group code,
+# with or without `:1` (the first try alone, link#745);
 # anything else returns 1 and prints nothing of it.
 remote_leg_cmd() {
   local host="$1" groups="$2" stall="" guard=""
   if [ -n "${LNK_TEST_STALL_WSG:-}" ]; then
     # Whole value: grep -x would pass one with an embedded newline.
-    if ! [[ "$LNK_TEST_STALL_WSG" =~ ^[A-Z]{4}$ ]]; then
-      echo "FATAL: LNK_TEST_STALL_WSG must be one four-letter group code" >&2
+    if ! [[ "$LNK_TEST_STALL_WSG" =~ ^[A-Z]{4}(:1)?$ ]]; then
+      echo "FATAL: LNK_TEST_STALL_WSG must be one four-letter group code, with :1 after it to stall the first try alone" >&2
       return 1
     fi
     stall="export LNK_TEST_STALL_WSG='$LNK_TEST_STALL_WSG' && "

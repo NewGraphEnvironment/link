@@ -536,9 +536,10 @@ if [ "$PREFLIGHT_ONLY" = "0" ] && [ "$RECOMPUTE_ONLY" = "0" ]; then
   fi
 fi
 # The stall hook (link#371) reaches remote legs too (link#376), so it is
-# checked here, before anything runs, as well as where it is used.
-if [ -n "${LNK_TEST_STALL_WSG:-}" ] && ! [[ "$LNK_TEST_STALL_WSG" =~ ^[A-Z]{4}$ ]]; then
-  echo "FATAL: LNK_TEST_STALL_WSG must be one four-letter group code" >&2
+# checked here, before anything runs, as well as where it is used. `:1` after
+# the code stalls the group's first try alone (link#745).
+if [ -n "${LNK_TEST_STALL_WSG:-}" ] && ! [[ "$LNK_TEST_STALL_WSG" =~ ^[A-Z]{4}(:1)?$ ]]; then
+  echo "FATAL: LNK_TEST_STALL_WSG must be one four-letter group code, with :1 after it to stall the first try alone" >&2
   exit 1
 fi
 
@@ -692,7 +693,7 @@ echo "  recompute -j: $RECOMPUTE_JOBS"
 [ "$RECOMPUTE_ONLY" = "1" ] || echo "  stall:        samples after ${STALL_AFTER_MIN:-10 (or half the bound, if shorter)} min on one statement (LNK_STALL_AFTER_MIN, both legs; <TS>_stall_<WSG>.tsv)"
 # The stall hook (link#371) rides the driver's environment onto the local leg,
 # so one left exported in the operator's shell would stall a real group.
-[ -z "${LNK_TEST_STALL_WSG:-}" ] || echo "  TEST HOOK:    LNK_TEST_STALL_WSG=$LNK_TEST_STALL_WSG (that group stalls until the statement bound cancels it)"
+[ -z "${LNK_TEST_STALL_WSG:-}" ] || echo "  TEST HOOK:    LNK_TEST_STALL_WSG=$LNK_TEST_STALL_WSG (that group stalls until the statement bound cancels it; with :1, on its first try alone)"
 [ "$BUCKETS_EXACT" = "0" ] && echo "  buckets:      closure (each --focal= expanded to its drainage closure, DS-first)" \
                             || echo "  buckets:      exact (--buckets-exact; each --focal= list as given; the recompute settles access)"
 [ "$PREFLIGHT_ONLY" = "0" ] || echo "  MODE:         --preflight-only (no spend; writes only its own logs)"

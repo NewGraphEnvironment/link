@@ -96,3 +96,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2027-01-02, resumed
+
+- Resume checks passed: nothing the plan names moved on origin/main, no open decision, no answer subsection in the issue
+- Another build is running on the local database, so every test run in Phases 1 to 3 goes through a sandbox that refuses
+  all outbound connections (checked: a connection to the local database is refused, on both addresses). Tests that need the database skip there
+  and wait for Phase 4's window
+- Phase 1 done. All ten tests in `test-wsg_run_try.R` failed before the code, and two in `test-study_area_remote.R`.
+  They caught one slip on the way: the try number was read lazily, so a bad one passed when no hook was set

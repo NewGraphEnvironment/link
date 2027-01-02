@@ -18,12 +18,22 @@
 #
 # Statement bound (link#371). study_area_run.sh sets
 # PGOPTIONS='-c statement_timeout=<N>min' on both modelling legs, so a statement
-# that runs past it is cancelled server-side and the group fails like any other
-# error. Each group prints the bound in effect (SHOW statement_timeout) and,
+# that runs past it is cancelled server-side and the group fails, with an exit
+# status of its own (below). Each group prints the bound in effect (SHOW statement_timeout) and,
 # given LNK_STATEMENT_TIMEOUT_MIN, refuses to run on any other; a
 # cancelled statement is named on a `TIMEOUT` line the driver's report reads.
-#   LNK_TEST_STALL_WSG=<WSG>  -> that group runs SELECT pg_sleep(3600) first, to
-#                                exercise the bound; refused when none is set.
+#   LNK_TEST_STALL_WSG=<WSG>    -> that group runs SELECT pg_sleep(3600) first, to
+#                                  exercise the bound; refused when none is set.
+#   LNK_TEST_STALL_WSG=<WSG>:1  -> only on its first try.
+#
+# Exit status (link#745, data-raw/wsg_run_try.R): 0 done or skipped; 75 a
+# statement was cancelled by the bound; 1 any other error; 2 refused before
+# anything ran. A run's loop (data-raw/wsg_run_bucket.sh) builds a group that
+# exited 75 once more, in a new process and session. The stall belongs to the
+# session, which keeps the plan it was given. A second try starts clean:
+# lnk_pipeline_setup() drops working_<wsg> and makes it again, and the persist
+# step replaces every table's rows for the group, so nothing the first try
+# left half-written survives it.
 #
 # Stall samples (link#487). Beside each group, data-raw/wsg_stall_sample.R
 # watches this connection's backend from a second one. While one statement runs
@@ -39,12 +49,14 @@
 # LNK_KEEP_WORKING=1 keeps working_<wsg> after the run; otherwise it is dropped
 # once the run's log row is closed (link#525).
 #
-# Usage: [LNK_LOAD=loadall] Rscript wsg_run_one.R <WSG> <config>
+# Usage: [LNK_LOAD=loadall] Rscript wsg_run_one.R <WSG> <config> [<try>]
+#   <try>            -> 1 (the default) or 2: which try of a run this is. Only
+#                       the stall hook reads it.
 #   LNK_LOAD=loadall -> pkgload::load_all() (dispatcher dev checkout)
 #   default          -> library(link)       (pak-installed, e.g. cyphers)
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) < 1L) stop("usage: wsg_run_one.R <WSG> <config>", call. = FALSE)
+if (length(args) < 1L) stop("usage: wsg_run_one.R <WSG> <config> [<try>]", call. = FALSE)
 wsg    <- toupper(args[1])
 config <- if (length(args) >= 2L && nzchar(args[2])) args[2] else ""
 if (!nzchar(config)) {
@@ -64,9 +76,18 @@ if (!grepl("^([a-z_][a-z0-9_]*)?$", Sys.getenv("LNK_SCHEMA"))) {
           "(lower-case letters, digits, underscore).")
   quit(status = 2)
 }
-source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])),
-                "run_label_check.R"))
+script_dir <- dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1]))
+source(file.path(script_dir, "run_label_check.R"))
+source(file.path(script_dir, "wsg_run_try.R"))
 run_label_require("wsg_run_one.R")
+# Read here, before anything connects, so a typo refuses at once.
+stall <- tryCatch({
+  try_n <- wsg_try_number(args)
+  wsg_stall_hook(Sys.getenv("LNK_TEST_STALL_WSG"), wsg, try_n)
+}, error = function(e) {
+  message("wsg_run_one.R: ", conditionMessage(e))
+  quit(status = 2)
+})
 
 if (identical(Sys.getenv("LNK_LOAD"), "loadall")) {
   suppressPackageStartupMessages(pkgload::load_all(quiet = TRUE))
@@ -184,9 +205,9 @@ if (!isTRUE(stall_after_min > 0 && stall_after_min <= 1440 &&
                           })
   }
 }
-# A calling handler, so the stack still holds the cancelled statement; the
-# error then carries on as before (non-zero exit, the log row left open).
-# Naming must never replace the error it names.
+# Called by wsg_try() from a calling handler, so the stack still holds the
+# cancelled statement; the try then ends with its exit status, the log row
+# left open. Naming must never replace the error it names.
 name_timeout <- function(e) {
   tryCatch({
     s <- link:::.lnk_timeout_statement(e, sys.frames())
@@ -202,17 +223,12 @@ name_timeout <- function(e) {
 }
 
 guard_note <- Sys.getenv("LNK_GUARD_DOWNSTREAM_NOTE", "")
-guard <- tryCatch(
-  withCallingHandlers(
-    lnk_wsg_downstream_check(
-      conn, aoi = wsg, cfg = cfg, loaded = loaded,
-      on_fail = guard_mode,
-      override = if (nzchar(guard_note)) guard_note else NA_character_),
-    error = name_timeout),
-  error = function(e) {
-    message(conditionMessage(e))
-    quit(status = 1)
-  })
+guard <- wsg_try(
+  lnk_wsg_downstream_check(
+    conn, aoi = wsg, cfg = cfg, loaded = loaded,
+    on_fail = guard_mode,
+    override = if (nzchar(guard_note)) guard_note else NA_character_),
+  name_timeout, message_only = TRUE)
 # The check's own seconds, beside the pipeline's below (link#461): the run's
 # "done in" clock starts after it.
 cat(sprintf("[wsg_run_one] %s downstream check %s in %.1f s (%s)\n",
@@ -227,20 +243,19 @@ gate_env <- Sys.getenv("LNK_HABITAT_GATE", "1")
 if (!gate_env %in% c("0", "1")) {
   stop("LNK_HABITAT_GATE must be 0 or 1 (got '", gate_env, "')", call. = FALSE)
 }
-stall <- identical(Sys.getenv("LNK_TEST_STALL_WSG"), wsg)
 if (stall && bound_ms == 0) {
   stop("LNK_TEST_STALL_WSG=", wsg, " needs a statement bound (PGOPTIONS=",
        "'-c statement_timeout=<N>min'); without one it would sleep an hour",
        call. = FALSE)
 }
-withCallingHandlers({
+invisible(wsg_try({
   if (stall) DBI::dbExecute(conn, "SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG")
   lnk_pipeline_run(conn, aoi = wsg, cfg = cfg, loaded = loaded,
                    schema = paste0("working_", tolower(wsg)),
                    mapping_code = TRUE, cleanup_working = FALSE,
                    habitat_gate = identical(gate_env, "1"),
                    notes = guard$note)
-}, error = name_timeout)
+}, name_timeout))
 cat(sprintf("[wsg_run_one] %s done in %.1f min (persist=%s)\n",
             wsg, as.numeric(difftime(Sys.time(), t0, units = "mins")),
             cfg$pipeline$schema))

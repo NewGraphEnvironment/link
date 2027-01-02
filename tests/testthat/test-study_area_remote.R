@@ -239,9 +239,13 @@ test_that("the stall hook crosses ssh only as one group code", {
     "remote_leg_cmd a AAAA"
   ))
   expect_match(r$out, "export LNK_TEST_STALL_WSG='ADMS' && ", fixed = TRUE)
+  # ... with `:1`, for a stall on the first try alone (link#745).
+  r <- run_remote(w, c(worker_globals, "LNK_TEST_STALL_WSG=ADMS:1", "remote_leg_cmd a AAAA"))
+  expect_match(r$out, "export LNK_TEST_STALL_WSG='ADMS:1' && ", fixed = TRUE)
   r <- run_remote(w, c(worker_globals, "remote_leg_cmd a AAAA"))
   expect_no_match(r$out, "LNK_TEST_STALL_WSG", fixed = TRUE)
-  for (bad in c("\"A'; rm -rf x\"", "$'ABCD\\n'\"'\"'; rm -rf x'")) {
+  for (bad in c("\"A'; rm -rf x\"", "$'ABCD\\n'\"'\"'; rm -rf x'", "$'ABCD:1\\n'\"'\"'; rm -rf x'",
+                "ADMS:2", "ADMS:", "$'ADMS:1\\n'")) {
     r <- run_remote(w, c(
       worker_globals, paste0("LNK_TEST_STALL_WSG=", bad),
       "remote_leg_cmd a AAAA && echo RC=0 || echo RC=$?"
@@ -370,7 +374,7 @@ test_that("the driver counts one --focal per worker, and refuses workers when fi
 
 test_that("the driver refuses a stall hook that is not one group code", {
   skip_if_no_remote_lib()
-  for (bad in c("AB; rm", "ABCD\n'$(id)'")) {
+  for (bad in c("AB; rm", "ABCD\n'$(id)'", "NBNK:2", "NBNK:", "NBNK:1\n")) {
     r <- withr::with_envvar(
       c(LNK_TEST_STALL_WSG = bad),
       run_driver("--workers=wk", "--focal=A", "--focal=B")
@@ -378,6 +382,15 @@ test_that("the driver refuses a stall hook that is not one group code", {
     expect_equal(r$status, 1L, info = bad)
     expect_match(r$out, "LNK_TEST_STALL_WSG must be one four-letter group code", fixed = TRUE)
   }
+  # The form for the first try alone (link#745) passes this check and stops at
+  # the next one (--config=default needs a --schema=), before anything runs.
+  drv <- normalizePath(testthat::test_path("..", "..", "data-raw", "study_area_run.sh"))
+  out <- withr::with_envvar(
+    c(LNK_TEST_STALL_WSG = "NBNK:1"),
+    suppressWarnings(system2(hosts_bash(), c(shQuote(drv), "--config=default", "--focal=A"),
+                             stdout = TRUE, stderr = TRUE)))
+  expect_equal(attr(out, "status"), 1L)
+  expect_match(paste(out, collapse = "\n"), "requires an explicit --schema=", fixed = TRUE)
 })
 
 test_that("the driver refuses a branch name a remote command could not carry", {

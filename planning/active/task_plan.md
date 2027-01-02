@@ -86,20 +86,20 @@ What stays in `wsg_run_one.R`'s own text, because the pre-run gate and existing 
 to `lnk_pipeline_run()`, `lnk_wsg_downstream_check()` and `.lnk_timeout_statement()`, `name_timeout()`, and the
 formats of its `TIMEOUT` and `stall samples` lines.
 
-- [ ] Tests first, failing, on small functions the script sources (`data-raw/wsg_run_try.R`): reading the
+- [x] Tests first, failing, on small functions the script sources (`data-raw/wsg_run_try.R`): reading the
       hook's value with the try number (`NBNK`, `NBNK:1`, and every malformed form refused), and the exit
       status for an error. A stub that raises `canceling statement due to statement timeout` gives 75, and its
       `on.exit` has run; any other error gives 1 with R's usual message; `due to user request` and a lock
       timeout give 1
-- [ ] `data-raw/wsg_run_one.R` uses those functions for both the downstream check (today its own
+- [x] `data-raw/wsg_run_one.R` uses those functions for both the downstream check (today its own
       `quit(status = 1)`) and the pipeline call; a structural test holds both to the one function. A timeout on
       dropping the working schema after the group is done stays a warning, exit 0
-- [ ] `data-raw/wsg_run_one.R`: third argument, the try number (default 1; only 1 or 2 accepted)
-- [ ] The hook's two other checks take the new form and still refuse anything else: the driver (before
+- [x] `data-raw/wsg_run_one.R`: third argument, the try number (default 1; only 1 or 2 accepted)
+- [x] The hook's two other checks take the new form and still refuse anything else: the driver (before
       anything runs) and `remote_leg_cmd`. Existing refusal tests kept, `NBNK:2`, `NBNK:` and a newline
       added
-- [ ] Header comments: the exit statuses, the third argument, the hook
-- [ ] `test-pretest.R` passes at the end of the phase, since it reads this script's calls
+- [x] Header comments: the exit statuses, the third argument, the hook
+- [x] `test-pretest.R` passes at the end of the phase, since it reads this script's calls
 
 ## Phase 2: one loop for every leg, with the second try
 
