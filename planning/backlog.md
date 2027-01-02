@@ -462,7 +462,7 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 53 | #712 | 72: bull trout's rearing gradient in `default` from the literature (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/726 | E | — | opus |
 | - [x] 54 | #713 | 73, 74: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/727 | F | — | opus |
 | - [x] 55 | #722 | 75, 76, 77: the published files read at their new address, two tests that depend on the machine they run on, two lines of documentation (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/729 | W | — | sonnet |
-| - [ ] 56 | #736 | 78, 79, 80: the driver's token check and a test that fails on a busy machine, two research files on fish records, six small steps from the `CLAUDE.md` cut (4 issues) | open | X | — | opus |
+| - [x] 56 | #736 | 78, 79, 80: the driver's token check and a test that fails on a busy machine, two research files on fish records, six small steps from the `CLAUDE.md` cut (4 issues) | done: https://github.com/NewGraphEnvironment/link/pull/742 | X | — | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
@@ -1938,7 +1938,7 @@ Members: #718, #719.
 
 ### 78. The driver's token check, and a test that fails on a busy machine
 
-- [ ] Carried by move 56, #736
+- [x] Carried by move 56, #736 (merged in https://github.com/NewGraphEnvironment/link/pull/742)
 
 **Touches:** `data-raw/study_area_run.sh`, `data-raw/study_area_hosts.sh`, `tests/testthat/test-study_area_hosts.R`, `tests/testthat/helper-study_area_hosts.R`, `tests/testthat/test-recompute_parity.R`
 
@@ -1971,7 +1971,7 @@ Members: #731, #732.
 
 ### 79. Two research files on fish records re-read against the code
 
-- [ ] Carried by move 56, #736
+- [x] Carried by move 56, #736 (merged in https://github.com/NewGraphEnvironment/link/pull/742)
 
 **Touches:** `research/observation_breaks.md`, `research/known_suspected_km.md`, `research/README.md`
 
@@ -1989,7 +1989,7 @@ Members: #723.
 
 ### 80. Six small steps from the `CLAUDE.md` cut
 
-- [ ] Carried by move 56, #736
+- [x] Carried by move 56, #736 (merged in https://github.com/NewGraphEnvironment/link/pull/742)
 
 **Touches:** `R/lnk_config.R`, `tests/testthat/test-lnk_config.R`, a new `.claude/release_hook`, `data-raw/habitat_variants_score.R`, `data-raw/build_species_views.R`, `research/habitat_scoring.md`, `RUNBOOK.md`, `CLAUDE.md`, `R/lnk_export_groups.R`, `R/lnk_downstream.R`, `data-raw/habitat_publish.R`, `R/lnk_scenario_export.R`, `tests/testthat/test-lnk_export_groups.R`, `tests/testthat/test-lnk_downstream.R`, `tests/testthat/helper-export.R`, `man/lnk_scenario_export.Rd`, `man/lnk_downstream_files.Rd`, `man/lnk_downstream_load.Rd`
 
