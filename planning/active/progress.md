@@ -111,3 +111,6 @@ mandate; the merge stays with me.
   script; the loop as a process of its own is a standing arm of the kill test
 - The no-limit defect at first looped for ever instead of failing. The stub now stops being stuck after six calls
 - `test-wsg_run_bucket.R` runs outside the sandbox: it reads `ps`, which the sandbox refuses, and uses no database
+- Phase 3 done but for one pin. The report's tests read logs the real loop wrote, and the `--skip` test runs the
+  calibrator's own two lines. The `run_stalls` pin is shown to fail on a copy that forgets the first try's rows. The
+  `recompute_landed` pin is written and needs the database: its box stays open until Phase 4's window

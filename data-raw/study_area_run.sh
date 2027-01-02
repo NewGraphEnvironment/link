@@ -160,9 +160,12 @@
 #                           reaches every connection of the run and nothing
 #                           else (a role setting reaches every session on the
 #                           host and must be reset). A
-#                           statement past it is cancelled server-side, the
-#                           group fails like any other, and the report names it
-#                           with the statement. Default from 2026-10-23: the
+#                           statement past it is cancelled server-side, and
+#                           the group is built once more at once, in a new
+#                           process and session (wsg_run_bucket.sh, link#745).
+#                           Cancelled again, it fails like any other, and the
+#                           report names it with the statement. Either way the
+#                           report gives both tries. Default from 2026-10-23: the
 #                           longest finished group took 16.3 min in total
 #                           (SETN), while OKAN sat 4 h in one statement. Raise
 #                           it when a top group is placed on a cypher by hand:

@@ -137,16 +137,16 @@ formats of its `TIMEOUT` and `stall samples` lines.
 
 ## Phase 3: the run's report names every retried group
 
-- [ ] Tests first, failing: a run whose retried group finished is complete, names it with its host and both
+- [x] Tests first, failing: a run whose retried group finished is complete, names it with its host and both
       times, and does not list it under `statement bound hit`; stuck on both tries: INCOMPLETE, named with
       both times, its statement and samples as now; second try failed for another reason, and second try not
       run, each with the reason the loop gave; a first try with nothing after it (a leg that died) says so;
       nothing printed when nothing was retried
-- [ ] `run_retries` in `study_area_finish.sh`, beside `run_timeouts`: reads the `[wsg_run_bucket]` lines of
+- [x] `run_retries` in `study_area_finish.sh`, beside `run_timeouts`: reads the `[wsg_run_bucket]` lines of
       the run_uid's host logs, unanchored and byte-wise, never fatal. It only collects, and runs first in
       `run_finish_report`, before the host-speed hint that needs it; the lines are printed before the
       INCOMPLETE branch, so a complete run shows them too
-- [ ] The host-speed hint: where a leg held a retried group, the hint prints the quoted
+- [x] The host-speed hint: where a leg held a retried group, the hint prints the quoted
       `--skip="<host key>:<reason>"` that leaves it out. A complete run can now hold a 30 minute stall, which
       would be learned as a slow host. The dispatcher's log is named `local` and the calibrator knows it only as
       `dispatcher`, so the name is mapped, and a test reads the printed argument as the calibrator does. The
@@ -155,7 +155,7 @@ formats of its `TIMEOUT` and `stall samples` lines.
       `run_stalls` test gains a second pid, so both tries' samples are told apart in the one file. And
       `recompute_landed`'s query does not count a group whose newest row is open, and does once a later row is
       closed: a small scratch schema, written now and run in Phase 4's window
-- [ ] `RUNBOOK.md`: the sections on a runaway statement, the stall samples, a missing group and persistent
+- [x] `RUNBOOK.md`: the sections on a runaway statement, the stall samples, a missing group and persistent
       workers, and the paragraph on killing a run; `data-raw/README.md`'s table; the driver's header. `NEWS.md` entry under the development
       heading: what changed for someone running a build, that the pre-run gate runs again, since
       `wsg_run_one.R` and the driver changed, and that a parent table pairs two builds only when both were

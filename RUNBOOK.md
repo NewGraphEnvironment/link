@@ -3669,7 +3669,9 @@ copies a group's log rows home (link#354), and the driver adds the
 dispatcher's `done` markers and each cloud host's consolidated bucket. A failed
 build leaves its row open (`.lnk_log_run_fail` sets only `notes`), and its
 pre-persist can leave `streams` rows, so rows alone do not make a group
-"this run's". "Newest" matters for a `--recompute-only` days later: a group a
+"this run's". A group built twice in the run ("A stuck group is built once more", below) has an open
+row and a later closed one, and counts as finished by the later. "Newest" also matters for a
+`--recompute-only` days later: a group a
 later run rebuilt, or a hand re-run under the same uid that failed after its
 pre-persist, has a closed row for the uid that no longer names its rows. The
 classes are written to `<TS>_coverage.tsv`, beside the compare CSV, which
@@ -3756,8 +3758,9 @@ On 2026-10-23 OKAN sat 4 h in one statement (fresh's near-river walk,
 idled on it. The same statement on the same tables took 59 s afterwards, so
 the stall was neither the SQL nor the data. Nothing bounded a statement, and
 the operator found it in `pg_stat_activity`. Now each modelling statement is
-bounded, and one that runs past the bound fails its group like any other
-error, which the path above already handles.
+bounded. One that runs past the bound is cancelled, and its group is built once
+more (the next section). Cancelled again, the group fails like any other, which
+the path above already handles.
 
 - **The bound:** `--statement-timeout=<minutes>`, default 30, 1 to 1440, with
   no unbounded mode. The driver sets it as
@@ -3776,8 +3779,10 @@ error, which the path above already handles.
   total (SETN, then LNAR 13.8 and BULK 13.7; `fresh_default.log`), and no
   statement outlasts its group. Those are whole-group minutes from one run, and
   cloud hosts ran up to 2.9x the dispatcher's time, so raise the bound when a top
-  group is placed on a cloud host by hand. A bound too tight costs one re-model and a
-  `--recompute-only`; no bound cost four hours on 2026-10-23.
+  group is placed on a cloud host by hand. A bound too tight costs a second try, then a re-model and a
+  `--recompute-only`; no bound cost four hours on 2026-10-23. Both tries have
+  the same bound: a whole group has since taken 27.0 min and finished (QUES,
+  2026-11-03), so the record supports no shorter first one.
 - **The recompute is not given it.** `wsg_recompute_one.R` keeps its own
   `SET statement_timeout = 10 min` and `lock_timeout = 1 min` (§6). A session
   `SET` overrides `PGOPTIONS` either way, and the driver does not export it
@@ -3788,10 +3793,11 @@ error, which the path above already handles.
   the stack in a calling handler (`.lnk_timeout_statement()`; fresh's bare
   `dbExecute` leaves it out of the error), or from `.lnk_db_execute()`'s
   `Statement:` when a transaction re-threw it. The downstream guard's queries
-  run under the same handler. Then the usual
-  `[WARN] … failed (continuing)`. The log row stays open with notes, as for
-  any failed build.
-- **What the summary shows:** the group is in the "no rows" (or "earlier or
+  run under the same handler (`wsg_try()`, `data-raw/wsg_run_try.R`), and the
+  script exits 75. Then a `[wsg_run_bucket]` line, and the usual
+  `[WARN] … failed (continuing)` after a second cancel. The log row stays open
+  with notes, as for any failed build.
+- **What the summary shows:** for a group cancelled on both tries, the group is in the "no rows" (or "earlier or
   partial") class, and under it `statement bound hit:` lists each such group
   with its statement (`run_timeouts`, read from the run_uid's
   `<ts>_run_*.log`, matched mid-line and byte-wise). Recover as above: the
@@ -3802,9 +3808,47 @@ error, which the path above already handles.
 - **Exercising it:** `LNK_TEST_STALL_WSG=<WSG>` makes that group's
   `wsg_run_one.R` run `SELECT pg_sleep(3600)` first. It crosses ssh only as a
   four-letter group code (`remote_leg_cmd`), and `wsg_run_one.R` refuses it
-  when no bound is in effect. With `--statement-timeout=1` the group fails after a
-  minute, and the run carries on. The banner prints a `TEST HOOK:` line
+  when no bound is in effect. With `--statement-timeout=1` the group fails after two
+  tries of a minute each, and the run carries on. `LNK_TEST_STALL_WSG=<WSG>:1` stalls the first try alone, so
+  the second finishes and the run ends complete. The banner prints a `TEST HOOK:` line
   whenever the variable is set. Evidence: `data-raw/logs/statement_timeout_371/`.
+
+### A stuck group is built once more (link#745)
+
+A stall belongs to the session and not to the group: the same groups built
+again on a quieter database finished in minutes (LNTH 4.4 min). So a run does
+that itself, and a provincial run ends complete.
+
+- **When:** only when `wsg_run_one.R` exits 75, which it does when the
+  statement bound cancelled a statement and for nothing else
+  (`data-raw/wsg_run_try.R`). Any other failure is one try. Never a third try.
+- **Where:** in `data-raw/wsg_run_bucket.sh`, the one loop over a host's
+  groups. The dispatcher's leg sources it and calls the function; a cloud host
+  or a worker runs the file. On a worker the second try asks for the clone's
+  HEAD again, as every try does, and is not run when it moved.
+- **At once, before the next group.** The likely cause (#487) is an open
+  writer at the moment the walk is planned: PostgreSQL leaves an index built
+  just after an in-place update out of every plan while another transaction
+  that has written is still open, and the session keeps the plan it was given.
+  A second try plans again about 30 minutes later. Waiting until the leg's
+  other groups are done would put it where the run's own consolidates write.
+- **Clean start:** `lnk_pipeline_setup()` drops `working_<wsg>` and makes it
+  again, and the persist step replaces the group's rows in every table, so
+  nothing the first try left half-written stays. The first try's log row stays
+  open, or there is none when it was stopped before the pipeline opened one.
+- **What the run shows:** the host log has one line per try,
+  `[wsg_run_bucket] <WSG> try 1: cancelled at the statement bound after <m> min`
+  and `try 2: finished in <m> min` (or how it failed). The summary prints
+  `first try stopped by the statement bound:` with each group, its host and both
+  tries (`run_retries`), on a complete run as well.
+- **Host speeds:** the calibration command the summary prints already carries
+  the `--skip` for a leg that held such a group. Without it a complete run
+  would teach the stall as a slow host.
+- **When both tries stick:** look in `<TS>_phases.tsv` for a `consolidate` that
+  ran across both, and for another session's long build. One writer open over
+  both is the case this does not cover.
+- **The pre-run gate does not do this** (`pretest_run.sh` calls
+  `wsg_run_one.R` itself): it measures slowdowns, so a stall there is a failure.
 
 ### Working schemas are dropped; `lnk_working_schemas()` lists what is left (link#525)
 
@@ -3869,6 +3913,8 @@ went with the cancel. So each group is watched while it runs.
   `$LOG_DIR/<ts>_stall_<WSG>.tsv` (`<ts>` the run_uid's timestamp) in the
   summary, before the INCOMPLETE branch, and rewrites them on each call: a
   driver killed before `run_finish` splits nothing until a `--recompute-only`.
+  A group built twice has both tries' rows in its one file, in log order:
+  `pid` and `query_start` tell them apart.
   The summary prints `stall samples: <file>` for every group that has one (a
   group can stall past N and still finish). A cancelled group prints
   `[wsg_run_one] <WSG> stall samples: the [wsg_stall] <WSG> lines above
@@ -3974,8 +4020,10 @@ measured off a file, run after run (#377).
   running leg, so that leg later writes its own row too. For one phase, host and
   start, the later row is the leg's real end. Each leg's wrapper is a subshell of
   the driver and carries its command line, so `pkill -f study_area_run` kills the
-  wrappers as well. Their legs (`wsg_run_one.R`, the ssh session) run on, but
-  write no later row. A phase a leg had already closed
+  wrappers as well, the dispatcher's loop over its groups among them: the
+  driver sources `wsg_run_bucket.sh` for that reason. The group being built
+  (`wsg_run_one.R`) runs on to its end and no other follows it; an ssh session
+  runs on, and the remote host builds the rest of its bucket. Neither writes a later row. A phase a leg had already closed
   is not closed again. The file has every phase only on a run that reached its
   summary: a coverage FATAL, for one, leaves no tail rows.
 - **`--recompute-only` writes its own `<its TS>_phases.tsv`**, with a `prep` row
@@ -4366,8 +4414,8 @@ one `--focal=` list per worker after the dispatcher's and before the cloud hosts
   itself needs only `Rscript`, `git` and `docker`, which resolve there. Evidence:
   `data-raw/logs/worker_376/`.
 - **The leg** is a cloud host's (`remote_leg_cmd`, the same exports), run from the
-  clone with `LNK_LOAD=loadall`. Before each group it checks the clone's HEAD
-  against the run's commit, and runs no group once it has moved (a second
+  clone with `LNK_LOAD=loadall`. Before each group, and before a second try at
+  one, it checks the clone's HEAD against the run's commit, and runs no group once it has moved (a second
   run's prep, a hand `git checkout`): each group loads the code afresh.
 - **After its leg:** account, consolidate and release, as for a cloud host
   (`host_finish_leg`). Then no burn: consolidate already deleted what it
@@ -4422,7 +4470,7 @@ the rule holds for cloud hosts too, which loses nothing.
 | call | verdict from |
 |---|---|
 | stamp, vintage, auto-install, reachability (`remote_run`, `data-raw/study_area_remote.sh`) | `__LNK_RC__=<n>` printed after the command, run in a subshell so an `exit` still reaches it; none printed is 255 |
-| the modelling leg (`remote_leg_cmd`, `remote_leg_status`) | `__LNK_LEG_END__`, printed after the loop inside the braces its `cd` guards, matched anywhere on a line; absent, the leg failed and the host is not released |
+| the modelling leg (`remote_leg_cmd`, `remote_leg_status`) | `__LNK_LEG_END__`, printed only when `wsg_run_bucket.sh` exited 0, which it does at the end of its loop, matched anywhere on a line; absent, the leg failed and the host is not released |
 | every consolidate call (`consolidate_remote()`, `schema_consolidate.R`) | the same trailer on stderr, captured per call, so it stays out of a COPY's data on stdout |
 | a persist table's copy | psql's `COPY n` must equal the lines sent, or the table is not copied and its source rows stay |
 | database probes, prior rows, identity, partial drop (`.hosts_psql`) | `__LNK_BEGIN__` / `__LNK_END__` framing, as since link#347 |
