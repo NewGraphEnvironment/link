@@ -105,3 +105,9 @@ mandate; the merge stays with me.
   and wait for Phase 4's window
 - Phase 1 done. All ten tests in `test-wsg_run_try.R` failed before the code, and two in `test-study_area_remote.R`.
   They caught one slip on the way: the try number was read lazily, so a bad one passed when no hook was set
+- Phase 2 done: one loop, `data-raw/wsg_run_bucket.sh`, sourced by the dispatcher's leg and run by remote legs. Its
+  tests run under bash 5 and macOS's 3.2. Defects put back and seen to fail: a retry with no limit, a retry for any
+  failure, an empty `--head=` read as no guard, a non-zero end, 75 for every error, the end marker after a failed
+  script; the loop as a process of its own is a standing arm of the kill test
+- The no-limit defect at first looped for ever instead of failing. The stub now stops being stuck after six calls
+- `test-wsg_run_bucket.R` runs outside the sandbox: it reads `ps`, which the sandbox refuses, and uses no database

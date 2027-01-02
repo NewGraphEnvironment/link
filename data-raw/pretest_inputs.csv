@@ -198,6 +198,8 @@ fresh,^R/zzz\.R$,none,"not reached from link's modelling path at fresh v0.44.0 a
 link,^R/lnk_habitat_gate\.R$,unexercised,"a run models with LNK_HABITAT_GATE=0 and settles in the recompute, which the gate does not run"
 link,^DESCRIPTION$,none,"the fresh pin is compared as fresh's own changed files and by the record check; other dependency versions (crate, DBI) are not recorded (RUNBOOK §8d)"
 link,^data-raw/wsg_run_one\.R$,any,the per-group entry point every pick runs
+link,^data-raw/wsg_run_try\.R$,any,how wsg_run_one.R ends a try (#745)
+link,^data-raw/wsg_run_bucket\.sh$,unexercised,"the loop over a host's groups, and its second try; the gate calls wsg_run_one.R itself and never tries twice (#745)"
 link,^data-raw/wsg_stall_sample\.R$,any,started by wsg_run_one.R beside every group (#487)
 link,^data-raw/wsg_recompute_one\.R$,unexercised,the post-consolidate recompute
 link,^data-raw/schema_consolidate\.R$,unexercised,copies cloud hosts' groups into the dispatcher's persist

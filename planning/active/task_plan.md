@@ -103,7 +103,7 @@ formats of its `TIMEOUT` and `stall samples` lines.
 
 ## Phase 2: one loop for every leg, with the second try
 
-- [ ] Tests first, failing, with a stub `Rscript` that exits by group and try, run under both bash 5 and
+- [x] Tests first, failing, with a stub `Rscript` that exits by group and try, run under both bash 5 and
       `/bin/bash` where that is 3.2:
       - nothing stuck: every group once (the normal case)
       - stuck on the first try alone: that group again straight away, then the rest; script exits 0
@@ -116,21 +116,21 @@ formats of its `TIMEOUT` and `stall samples` lines.
         starts. Shown to fail with the loop as a separate process
       - HEAD moved: no group runs; moved between the tries: no second try, and the line says why
       - `--head=` given but empty: nothing runs (today an empty SHA matches no HEAD)
-- [ ] `data-raw/wsg_run_bucket.sh [--head=<sha>] <host label> <config> <WSG>...`: everything in the function,
+- [x] `data-raw/wsg_run_bucket.sh [--head=<sha>] <host label> <config> <WSG>...`: everything in the function,
       and the call and `exit` on one last line, since bash reads a running script from disk as it goes and
       this one runs for hours. For a group that exited
       75 it prints one `[wsg_run_bucket] <WSG> try <n>: ...` line per try, with the minutes and how it ended.
       No line may match what the accounting reads (`[wsg_run_one] <WSG> done` or `SKIP`). Other failures keep
       the `[WARN]` line
-- [ ] The dispatcher's leg in `study_area_run.sh` sources it and calls the function, with the same
+- [x] The dispatcher's leg in `study_area_run.sh` sources it and calls the function, with the same
       environment as now, and starts no bash of its own for the loop (a structural test)
-- [ ] `remote_leg_cmd` calls it; the worker's HEAD check moves into it, and covers the second try. The end
+- [x] `remote_leg_cmd` calls it; the worker's HEAD check moves into it, and covers the second try. The end
       marker prints only if the script ran to its end, so a missing script or a killed loop is not read as
       an ended leg
-- [ ] Update the tests that read the old loop's text: `test-lnk_pipeline_prepare.R`,
+- [x] Update the tests that read the old loop's text: `test-lnk_pipeline_prepare.R`,
       `test-study_area_finish.R`, `test-study_area_remote.R`. Each keeps what it guards (gate off, bound,
       threshold, run identity on both legs); the two that run the remote loop run the script instead
-- [ ] The new files join `PRETEST_LINK_PATHS` and `data-raw/pretest_inputs.csv` (the loop `unexercised`, as
+- [x] The new files join `PRETEST_LINK_PATHS` and `data-raw/pretest_inputs.csv` (the loop `unexercised`, as
       the driver is; the R file `any`, as `wsg_run_one.R` is). The two checks for a run still alive on a host
       learn the loop's name: `state_clean.sh`'s list, with its test, and the `pgrep` advice in
       `study_area_hosts.sh`, which today finds the loop only because the ssh string names `wsg_run_one.R`

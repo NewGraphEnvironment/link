@@ -12,7 +12,8 @@
 #   remote_run       a short command: its status is printed after it as
 #                    `__LNK_RC__=<n>`, and no trailer at all is a failure.
 #   remote_leg_cmd   the modelling leg's command, which prints
-#                    `__LNK_LEG_END__` once its loop has run to the end.
+#                    `__LNK_LEG_END__` once its loop (wsg_run_bucket.sh) has
+#                    run to the end.
 #   remote_leg_status  the leg's status: ssh's when non-zero, else 0 only
 #                    when its log holds the end marker.
 #
@@ -90,13 +91,16 @@ REMOTE_LEG_VARS="LNK_LOAD LNK_TEST_STALL_WSG LNK_SCHEMA LNK_GUARD_DOWNSTREAM LNK
 # remote_leg_cmd <host> <groups, space-separated>: the modelling leg's remote
 # command. Every export the leg needs crosses ssh in the command itself: an
 # export in the driver's environment does not (link#227, link#262, link#371).
-# The loop soft-fails each group, and `__LNK_LEG_END__` is printed after it,
-# inside the braces the `cd` guards, so a failed `cd` prints no marker.
+# The loop over the groups is wsg_run_bucket.sh, the same one the dispatcher's
+# leg runs (link#745). It soft-fails each group and exits 0 at its end, and
+# `__LNK_LEG_END__` is printed only then: a failed `cd`, a missing script and
+# a killed loop print no marker.
 #
 # On a worker every group runs load_all afresh from the clone, so a change to
 # the clone after the parity gate (another run's prep, a hand `git checkout`)
-# would change the code under later groups. Each group first checks the
-# clone's HEAD against the run's (RUN_SHA) and is not run when it moved.
+# would change the code under later groups. --head= has the loop check the
+# clone's HEAD against the run's (RUN_SHA) before each try, and not run it when
+# it moved. An empty RUN_SHA is passed on as such, and runs nothing.
 #
 # LNK_TEST_STALL_WSG (link#371's stall hook) crosses ssh only as a group code,
 # with or without `:1` (the first try alone, link#745);
@@ -112,9 +116,9 @@ remote_leg_cmd() {
     stall="export LNK_TEST_STALL_WSG='$LNK_TEST_STALL_WSG' && "
   fi
   if [ "${HOST_KIND[$host]:-cypher}" = "worker" ]; then
-    guard="[ \"\$(git rev-parse HEAD)\" = '${RUN_SHA:-}' ] || { echo \"[WARN] worker WSG \$w not run: HEAD moved off ${RUN_SHA:-}\"; continue; }; "
+    guard="--head='${RUN_SHA:-}' "
   fi
-  printf '%s' "$(.remote_cd "$host") && ${stall}export LNK_SCHEMA='$SCHEMA' && export LNK_GUARD_DOWNSTREAM=warn && export LNK_HABITAT_GATE=0 && export LNK_KEEP_WORKING='${KEEP_WORKING:-0}' && export PGOPTIONS='-c statement_timeout=${STATEMENT_TIMEOUT_MIN}min' && export LNK_STATEMENT_TIMEOUT_MIN='$STATEMENT_TIMEOUT_MIN' && export LNK_STALL_AFTER_MIN='${STALL_AFTER_MIN:-}' && export FWAPG_GIT_SHA='${FWAPG_GIT_SHA:-}' && export LNK_RUN_UID='$RUN_UID' && export LNK_RUN_LABEL='${RUN_LABEL:-}' && export LNK_BCFP_MODEL_VERSION='${LNK_BCFP_MODEL_VERSION:-}' && export LNK_BCFP_DATE_COMPLETED='${LNK_BCFP_DATE_COMPLETED:-}' && { for w in $groups; do ${guard}Rscript data-raw/wsg_run_one.R \$w '$CONFIG' || echo \"[WARN] cy WSG \$w failed\"; done; echo __LNK_LEG_END__; }"
+  printf '%s' "$(.remote_cd "$host") && ${stall}export LNK_SCHEMA='$SCHEMA' && export LNK_GUARD_DOWNSTREAM=warn && export LNK_HABITAT_GATE=0 && export LNK_KEEP_WORKING='${KEEP_WORKING:-0}' && export PGOPTIONS='-c statement_timeout=${STATEMENT_TIMEOUT_MIN}min' && export LNK_STATEMENT_TIMEOUT_MIN='$STATEMENT_TIMEOUT_MIN' && export LNK_STALL_AFTER_MIN='${STALL_AFTER_MIN:-}' && export FWAPG_GIT_SHA='${FWAPG_GIT_SHA:-}' && export LNK_RUN_UID='$RUN_UID' && export LNK_RUN_LABEL='${RUN_LABEL:-}' && export LNK_BCFP_MODEL_VERSION='${LNK_BCFP_MODEL_VERSION:-}' && export LNK_BCFP_DATE_COMPLETED='${LNK_BCFP_DATE_COMPLETED:-}' && bash data-raw/wsg_run_bucket.sh ${guard}'$host' '$CONFIG' $groups && echo __LNK_LEG_END__"
 }
 
 # worker_prep_env <host>: the environment worker_prep.sh reads, as words to

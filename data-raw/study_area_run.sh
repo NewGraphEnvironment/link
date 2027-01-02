@@ -726,6 +726,10 @@ source "$REPO_ROOT/data-raw/study_area_recompute.sh"
 # (link#376).
 # shellcheck source=study_area_remote.sh
 source "$REPO_ROOT/data-raw/study_area_remote.sh"
+# wsg_run_bucket: the loop over the dispatcher's groups, and the second try at
+# one the statement bound cancelled (link#745). Remote legs run the file.
+# shellcheck source=wsg_run_bucket.sh
+source "$REPO_ROOT/data-raw/wsg_run_bucket.sh"
 # lines_check: the groups a run leaves out that its recompute reads (link#531);
 # line_added: the groups one level of the line rule adds to a closure run
 # (link#546).
@@ -2252,6 +2256,10 @@ fi
 # cyphers' data on 2026-05-25 (one species-less WSG -> exit 1 -> FATAL -> burn).
 # Missing WSGs surface as gaps in the final compare, not as data loss.
 #
+# Both legs run their groups through one loop, wsg_run_bucket.sh (link#745). A
+# group whose statement the bound cancelled is built once more there, in a new
+# process and session; any other failure is not.
+#
 # LNK_HABITAT_GATE=0 on BOTH legs (link#349): the habitat gate is one-way, and a
 # group modelled here reads other hosts' barriers and overrides as this host
 # holds them, possibly a previous run's. Gating then would blank habitat the
@@ -2306,13 +2314,13 @@ phase_begin model dispatcher
 # off, so a failed cd would otherwise model every group from the wrong directory.
 ( mrc=0
   ( cd "$REPO_ROOT" || exit 1
-  for w in $(echo "$DISP_BUCKET" | tr ',' ' '); do
-    PGOPTIONS="${PGOPTIONS:+$PGOPTIONS }-c statement_timeout=${STATEMENT_TIMEOUT_MIN}min" \
-    LNK_STATEMENT_TIMEOUT_MIN="$STATEMENT_TIMEOUT_MIN" LNK_STALL_AFTER_MIN="$STALL_AFTER_MIN" \
-    LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0 LNK_KEEP_WORKING="$KEEP_WORKING" \
-      Rscript data-raw/wsg_run_one.R "$w" "$CONFIG" \
-      || echo "[WARN] dispatcher WSG $w failed (continuing)"
-  done ) > "$LOG_DIR/${TS}_run_local.log" 2>&1 || mrc=$?
+  # The function, never `bash data-raw/wsg_run_bucket.sh`: a process of its own
+  # would go on through the bucket after the driver was killed (link#745).
+  PGOPTIONS="${PGOPTIONS:+$PGOPTIONS }-c statement_timeout=${STATEMENT_TIMEOUT_MIN}min" \
+  LNK_STATEMENT_TIMEOUT_MIN="$STATEMENT_TIMEOUT_MIN" LNK_STALL_AFTER_MIN="$STALL_AFTER_MIN" \
+  LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0 LNK_KEEP_WORKING="$KEEP_WORKING" \
+    wsg_run_bucket dispatcher "$CONFIG" $(echo "$DISP_BUCKET" | tr ',' ' ')
+  ) > "$LOG_DIR/${TS}_run_local.log" 2>&1 || mrc=$?
   phase_end model dispatcher "$(csv_count "$DISP_BUCKET")" \
     "$([ "$mrc" = "0" ] && echo ok || echo failed)" quiet
   exit "$mrc" ) >> "$LOG_DIR/${TS}_run_local.log" 2>&1 &

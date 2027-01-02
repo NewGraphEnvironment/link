@@ -302,6 +302,8 @@ test_that("every file under inst/extdata, DESCRIPTION and the run's data-raw scr
   f <- list.files(file.path(root, "inst", "extdata"), recursive = TRUE)
   f <- c(file.path("inst/extdata", f), "DESCRIPTION",
          grep("^data-raw/", e$PRETEST_LINK_PATHS, value = TRUE))
+  # How a try ends and the loop that reads it are part of a run (link#745).
+  expect_true(all(c("data-raw/wsg_run_try.R", "data-raw/wsg_run_bucket.sh") %in% f))
   bundle <- ifelse(grepl("^inst/extdata/configs/[^/]+/", f),
                    sub("^inst/extdata/configs/([^/]+)/.*$", "\\1", f), "")
   unmapped <- character()

@@ -134,6 +134,18 @@ test_that("a leg that reached the end of its loop says so, and only then", {
   expect_match(r$out, "RC=1", fixed = TRUE)
 })
 
+# Run a leg's command as the remote shell would, in bucket_world()'s checkout
+# in place of the host's.
+run_leg_cmd <- function(world, cmd) {
+  here <- sub("cd ~/Projects/repo/link(_worker)?( |$)", paste0("cd ", shQuote(file.path(world, "repo")), " "), cmd)
+  expect_false(identical(here, cmd))
+  # `exit 0`: the output is what is judged, and system2() raises on a 127.
+  withr::with_envvar(
+    c(PATH = paste(file.path(world, "bin"), Sys.getenv("PATH"), sep = ":")),
+    as.character(suppressWarnings(system2("sh", c("-c", shQuote(paste0("( ", here, " ); exit 0"))),
+                                          stdout = TRUE, stderr = TRUE))))
+}
+
 test_that("the leg command prints its end marker only after the loop, and not after a failed cd", {
   skip_if_no_remote_lib()
   w <- remote_world()
@@ -144,13 +156,28 @@ test_that("the leg command prints its end marker only after the loop, and not af
   ))
   cmd <- r$out
   expect_match(cmd, "__LNK_LEG_END__", fixed = TRUE)
-  # The marker is inside the braces the cd guards.
-  expect_match(cmd, "&& { for w in AAAA BBBB; do ", fixed = TRUE)
-  expect_match(cmd, "; done; echo __LNK_LEG_END__; }$")
-  # Run it with a cd that fails: no marker.
+  # The loop is wsg_run_bucket.sh's (link#745), and the marker follows it only
+  # when it ended.
+  expect_match(cmd, "&& bash data-raw/wsg_run_bucket.sh 'a' 'c' AAAA BBBB && echo __LNK_LEG_END__$")
+  b <- bucket_world()
+  out <- run_leg_cmd(b, cmd)
+  expect_identical(bucket_calls(b), c("AAAA c 1", "BBBB c 1"))
+  expect_identical(out[length(out)], "__LNK_LEG_END__")
+  ended <- function(out) any(grepl("__LNK_LEG_END__", out, fixed = TRUE))
+  # A group that fails does not fail the leg.
+  b <- bucket_world()
+  bucket_do(b, "AAAA", 1, "exit 1")
+  expect_true(ended(run_leg_cmd(b, cmd)))
+  # No marker: a cd that fails, a loop that was killed, a script not there.
   bad_cd <- sub("cd ~/Projects/repo/link", "cd /nonexistent_lnk_dir", cmd, fixed = TRUE)
-  out <- suppressWarnings(system2("sh", c("-c", shQuote(bad_cd)), stdout = TRUE, stderr = TRUE))
-  expect_false(any(grepl("__LNK_LEG_END__", out, fixed = TRUE)))
+  expect_false(ended(suppressWarnings(system2("sh", c("-c", shQuote(bad_cd)), stdout = TRUE, stderr = TRUE))))
+  b <- bucket_world()
+  bucket_do(b, "AAAA", 1, "kill -15 $PPID; exit 0")
+  expect_false(ended(run_leg_cmd(b, cmd)))
+  expect_identical(bucket_calls(b), "AAAA c 1")
+  b <- bucket_world()
+  unlink(file.path(b, "repo", "data-raw", "wsg_run_bucket.sh"))
+  expect_false(ended(run_leg_cmd(b, cmd)))
 })
 
 test_that("the leg command exports the run's identity and bound", {
@@ -170,10 +197,15 @@ test_that("the leg command exports the run's identity and bound", {
     "export LNK_RUN_UID='T0-1'",
     "export LNK_RUN_LABEL='lab'", "export LNK_BCFP_MODEL_VERSION='v1'",
     "export LNK_BCFP_DATE_COMPLETED='2026-10-21T04:33:41Z'",
-    "Rscript data-raw/wsg_run_one.R $w 'default'"
+    "bash data-raw/wsg_run_bucket.sh 'a' 'default' AAAA"
   )) {
     expect_match(r$out, s, fixed = TRUE)
   }
+  # ... and what it exports reaches each build, the second try included.
+  b <- bucket_world()
+  bucket_do(b, "AAAA", 1, "exit 75")
+  got <- grep("^GROUP", run_leg_cmd(b, r$out), value = TRUE)
+  expect_identical(got, sprintf("GROUP AAAA try %d bound=-c statement_timeout=45min gate=0", 1:2))
   # Retired by link#451: a set BCFISHOBS_GIT_SHA no longer reaches a leg.
   expect_no_match(r$out, "BCFISHOBS", fixed = TRUE)
 })
@@ -210,25 +242,25 @@ test_that("a worker's leg runs no group once its clone's HEAD has moved", {
   w <- remote_world()
   r <- run_remote(w, c(worker_globals, "remote_leg_cmd worker1 'AAAA BBBB'"))
   cmd <- r$out
-  expect_match(cmd, paste0("[ \"$(git rev-parse HEAD)\" = 'abc123' ] || ",
-                           "{ echo \"[WARN] worker WSG $w not run: HEAD moved off abc123\"; continue; };"),
-    fixed = TRUE
-  )
-  # Run the loop part with a HEAD that is not the run's: no group runs.
-  d <- withr::local_tempdir()
-  system2("git", c("-C", d, "init", "-q"))
-  system2("git", c(
-    "-C", d, "-c", "user.email=t@t", "-c", "user.name=t",
-    "commit", "-q", "--allow-empty", "-m", "x"
-  ))
-  loop <- sub("^.*&& \\{", "{", cmd)
-  loop <- gsub("Rscript data-raw/wsg_run_one.R $w 'c'", "echo RAN $w", loop, fixed = TRUE)
-  out <- suppressWarnings(system2("sh", c("-c", shQuote(paste("cd", shQuote(d), "&&", loop))),
-    stdout = TRUE, stderr = TRUE
-  ))
-  expect_false(any(grepl("^RAN", out)))
+  expect_match(cmd, "bash data-raw/wsg_run_bucket.sh --head='abc123' 'worker1' 'c' AAAA BBBB && ", fixed = TRUE)
+  # Run in a clone whose HEAD is not the run's: no group runs, and the leg ends.
+  b <- bucket_world()
+  out <- run_leg_cmd(b, cmd)
+  expect_length(bucket_calls(b), 0L)
   expect_length(grep("not run: HEAD moved", out, fixed = TRUE), 2L)
   expect_true(any(grepl("__LNK_LEG_END__", out, fixed = TRUE)))
+  # At the run's HEAD both run.
+  at <- sub("abc123", bucket_head(b), cmd, fixed = TRUE)
+  run_leg_cmd(b, at)
+  expect_identical(bucket_calls(b), c("AAAA c 1", "BBBB c 1"))
+  # No commit to hold the clone to is not "no check".
+  r <- run_remote(w, c(worker_globals, "RUN_SHA=", "remote_leg_cmd worker1 AAAA"))
+  b <- bucket_world()
+  run_leg_cmd(b, r$out)
+  expect_length(bucket_calls(b), 0L)
+  # A cloud host is not checked: it was prepped for this run alone.
+  r <- run_remote(w, c(worker_globals, "remote_leg_cmd a AAAA"))
+  expect_no_match(r$out, "--head", fixed = TRUE)
 })
 
 test_that("the stall hook crosses ssh only as one group code", {
