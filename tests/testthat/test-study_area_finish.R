@@ -1240,7 +1240,8 @@ test_that("a group stuck on both tries is named with both, in a run that is inco
   r <- report(w, "RUN_INCOMPLETE=1; COV_MISSING=BBBB; COV_NOROWS=BBBB")
   expect_equal(r$status, 1L, info = r$out)
   expect_match(r$out, "study_area_run INCOMPLETE", fixed = TRUE)
-  expect_match(r$out, "BBBB on job1: try 1: cancelled at the statement bound after 0\\.[0-9] min; try 2: cancelled at the statement bound again after 0\\.[0-9] min")
+  expect_match(r$out, paste0("BBBB on job1: try 1: cancelled at the statement bound after 0\\.[0-9] min; ",
+                             "try 2: cancelled at the statement bound again after 0\\.[0-9] min"))
   # The statement, as before.
   expect_match(r$out, "statement bound hit:             BBBB", fixed = TRUE)
   expect_match(r$out, "BBBB (bound 30min): SELECT 1", fixed = TRUE)
@@ -1268,10 +1269,10 @@ test_that("run_retries gives the reason a second try failed, or was not run, or 
   expect_equal(r$status, 0L, info = r$out)
   expect_identical(printed(r, "R"), "AAAA,BBBB,CCCC")
   expect_match(r$out, "AAAA on dispatcher: try 1: cancelled .*; try 2: failed \\(exit 1\\) after 0\\.[0-9] min")
-  expect_match(r$out, "BBBB on worker1: try 1: cancelled at the statement bound after 30.2 min; try 2: not run, HEAD moved off abc123",
-               fixed = TRUE)
-  expect_match(r$out, "CCCC on job1: try 1: cancelled at the statement bound after 30.1 min; no second try recorded (the leg ended first)",
-               fixed = TRUE)
+  expect_match(r$out, paste0("BBBB on worker1: try 1: cancelled at the statement bound after 30.2 min; ",
+                             "try 2: not run, HEAD moved off abc123"), fixed = TRUE)
+  expect_match(r$out, paste0("CCCC on job1: try 1: cancelled at the statement bound after 30.1 min; ",
+                             "no second try recorded (the leg ended first)"), fixed = TRUE)
   expect_no_match(r$out, "XXXX", fixed = TRUE)
   expect_match(r$out, "REACHED_END", fixed = TRUE)
 })
