@@ -1,6 +1,6 @@
 # Changelog
 
-## link (development version)
+## link 0.130.0
 
 - **The habitat export carries what each lifted barrier rests on**
   ([\#725](https://github.com/NewGraphEnvironment/link/issues/725)).
@@ -42,6 +42,7 @@
 - The pre-run gate runs again before the next provincial run, since
   `R/lnk_config.R` and `data-raw/study_area_run.sh` changed. No output
   token moves.
+- The wording of `RUNBOOK.md` is tightened.
 
 ## link 0.129.3
 

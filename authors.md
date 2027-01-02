@@ -15,19 +15,19 @@
 Source:
 [`inst/CITATION`](https://github.com/NewGraphEnvironment/link/blob/main/inst/CITATION)
 
-Irvine A (2026). *link: Develop, Test and Communicate Intrinsic Habitat
+Irvine A (2027). *link: Develop, Test and Communicate Intrinsic Habitat
 and Connectivity Models for the BC Freshwater Atlas Stream Network*. New
 Graph Environment Ltd.
 [doi:10.5281/zenodo.23264990](https://doi.org/10.5281/zenodo.23264990).
-Version 0.129.3, <https://github.com/NewGraphEnvironment/link>.
+Version 0.130.0, <https://github.com/NewGraphEnvironment/link>.
 
     @Manual{link,
       title = {link: Develop, Test and Communicate Intrinsic Habitat and Connectivity Models for the BC Freshwater Atlas Stream Network},
       author = {Allan Irvine},
       organization = {New Graph Environment Ltd.},
-      year = {2026},
-      version = {0.129.3},
-      note = {Version 0.129.3},
+      year = {2027},
+      version = {0.130.0},
+      note = {Version 0.130.0},
       url = {https://github.com/NewGraphEnvironment/link},
       doi = {10.5281/zenodo.23264990},
     }
