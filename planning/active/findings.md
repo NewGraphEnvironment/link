@@ -121,3 +121,10 @@ Moved from the old status sections of `CLAUDE.md` on 2026-12-30 (#695).
 - **"could not truncate file … Input/output error" in a run's log is harmless where the file it names is gone afterwards.** It comes on dropping a temporary or scratch table. Seen in three runs; check the server's log and the file before dismissing one.
 - **fresh#444 names the likely cause of the stall:** another transaction writing while a group's indexes are built, the driver's own early recompute included. Its fix is built and waits on its proof.
 - `gate.sh` and `launch.sh` need bash 5.1 or later; under the system's 3.2 the gate refuses.
+
+## Before the flow reload (2027-01-02, read from wet's repository and manifest, not from the database)
+
+- **The published flow is now a full refit, not only the correction #687 describes.** It was built on 2027-01-01 (wet 0.18.1's code, `e482b727`; wet 0.19.0 in its news): the balance is fitted again on the newest federal flow record, twelve gauges have another area and seven another segment. So old against new holds the correction, the refit and everything between 2026-10-24 and now. The count splits by `area_source`, which marks the corrected segments, and by nothing else.
+- **Load with wet 0.17.3, the installed one.** The cloud hosts install link's pin, v0.4.7, and a cloud host stops unless its load's label is the dispatcher's. The label holds the manifest's address, and wet 0.20.0 reads from a new one. Both 0.4.7 and 0.17.3 give `... from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2027-01-01T14:28:32Z, wet e482b727)` today.
+- **A new wet publish between this load and a cloud host's prep stops that run,** since the host can then only load the newer build. Read the manifest's `built` just before each launch.
+- The 43 monthly parts (1.16 GB) are in the cache, md5s right.

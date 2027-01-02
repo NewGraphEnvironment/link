@@ -88,7 +88,7 @@ Mechanism, decided in the plan (2026-12-30):
 
 **The owner, 2027-01-02 (#502's body):** no further province-wide run of this move starts until #745 (a stuck group is built once more) has merged. fresh#444's fix for the stall is not waited for. This phase has no province-wide run, so it goes on meanwhile, in the database's order given on #502: #745's proof, the export of `default`, fresh#444, fresh#436, then this phase.
 
-- [ ] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
+- [x] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
 - [ ] Before the reload: `default_mad` on BULK, MORR, ELKR, PARS and LNIC into `zz502_mad_flow_old`, by `wsg_run_one.R` per group with the gate's environment (`LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0`, `LNK_SCHEMA`, a run label)
 - [ ] Read the table's comment. It named the 2026-10-24 load, whole (29 GB), on 2026-12-30. `wet::wet_catalog()` reads the manifest before anything is touched
 - [ ] With nothing reading it, rename the table to `fwa_v1_segment_monthly_20261024`, and its key and indexes, whose names the new table would take. Never drop it

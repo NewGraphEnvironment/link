@@ -178,3 +178,6 @@ mandate; the merge stays with me.
 - **Against the export it replaced** (run `20261230_131328-1dc82bc1`, link 0.127.0; `compare_live.R`): 29,391,567 rows on both sides, every one matched, no access value differs. Bull trout rearing differs on 40,196 segments, 255,622 to 267,057 km, which is the slope limit's move to 13.49 %. No other species' spawning or rearing differs.
 - Read back from the bucket: 11 files across the parts and the evidence match their md5s.
 - The database went to #745's proof (19:31 to 20:14 UTC), then the export, then fresh#444. #745 is in PR #751.
+
+- Main merged at `af49018f` (link 0.131.0): #745 is in, so a group cancelled at the bound is built once more in the same run, and the province-wide runs are no longer held. Members of batch 25 free. `wsg_run_one.R` and `study_area_run.sh` changed with it, so the gate runs again before the next run.
+- Phase 4's scripts are written and not yet run (`data-raw/logs/wet_reload_687/`): `builds.sh`, `reload.R`, `count_province.R`, `count_groups.R`. They wait for the database (fresh#444 has it from 20:25 UTC, then fresh#436).
