@@ -81,10 +81,12 @@ Mechanism, decided in the plan (2026-12-30):
 - [x] `streams_parent_build.R` on the new pair, then `--verify`, into `data-raw/logs/streams_parent_502/`: 241 groups, none stale
 - [x] `streams_parent_502/proof.R` has never been run: try it on the dated November schemas (4 groups) before it is relied on
 - [x] The parent gate, `--since` the November commit
-- [ ] `default_parent` into `fresh_default_parent`, on the dispatcher alone, one hand-made list of the 241 groups in the packer's downstream-first order, with no reload of the primitives. About 11 hours by November's minutes
-- [ ] The checks, and against `default`: segments and access identical, every habitat difference on a changed slope or in a cluster holding one (`tuned_parent_540/proof.R` is the pattern). `token_grad` is `grad-parent-2` on all 241
+- [x] `default_parent` into `fresh_default_parent`, on the dispatcher alone, one hand-made list of the 241 groups in the packer's downstream-first order, with no reload of the primitives. About 11 hours by November's minutes
+- [x] The checks, and against `default`: segments and access identical, every habitat difference on a changed slope or in a cluster holding one (`tuned_parent_540/proof.R` is the pattern). `token_grad` is `grad-parent-2` on all 241
 
 ## Phase 4: The new river flow (#687), as decision 4 is answered
+
+**The owner, 2027-01-02 (#502's body):** no further province-wide run of this move starts until #745 (a stuck group is built once more) has merged. fresh#444's fix for the stall is not waited for. This phase has no province-wide run, so it goes on meanwhile, in the database's order given on #502: #745's proof, the export of `default`, fresh#444, fresh#436, then this phase.
 
 - [ ] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
 - [ ] Before the reload: `default_mad` on BULK, MORR, ELKR, PARS and LNIC into `zz502_mad_flow_old`, by `wsg_run_one.R` per group with the gate's environment (`LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0`, `LNK_SCHEMA`, a run label)

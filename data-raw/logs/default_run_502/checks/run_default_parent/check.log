@@ -1,0 +1,11 @@
+logs: /Users/airvine/Projects/repo/link-502/data-raw/logs/default_run_502/checks/run_default_parent
+driver exit                  PASS
+study_area_verify.sql        PASS
+verify negative cases        FAIL: see verify_negative.log
+TS names the run_uid         PASS
+recompute_audit.R            FAIL: missing or empty: data-raw/logs/study_area_run/20270102_040424_consolidate_state.tsv
+phases: model on dispatcher  PASS
+no host kept                 PASS
+cloud hosts burned           PASS
+outside_readers.tsv          PASS
+REHEARSAL: FAIL

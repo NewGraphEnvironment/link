@@ -112,3 +112,12 @@ Moved from the old status sections of `CLAUDE.md` on 2026-12-30 (#695).
 - **A run's groups cannot be moved between hosts while it goes.** The local leg's list is held in memory, and `--run-uid=` is refused outside `--recompute-only`. By hand: stop the local leg, hold the cloud machines, build the groups with `wsg_run_one.R` under the run's id. Not tried. For `RUNBOOK.md` section 8d.
 - **A library built by `R CMD INSTALL` records no commit.** `remotes::install_github('<repo>@<tag>', lib =, dependencies = FALSE, upgrade = 'never', force = TRUE)` installs one package alone with its commit recorded. For `RUNBOOK.md` section 8d.
 - link places barriers with `fwa_locatealong()` (`R/lnk_barriers_unify.R`) and falls back to the nearest segment, so the corrected database functions, due after the last run, could move some barrier points. How many is not measured.
+
+## From the parent build (2027-01-02), for Phase 7's records
+
+- **After a run with a failed group, rebuild and recompute before committing anything.** A commit in between moves HEAD, and the run's rows would then name two link commits. For `RUNBOOK.md` section 8d.
+- **A run on one machine cannot pass `check.sh` whole.** The audit reads a file only the copy step writes, and two negative cases count as failures when one machine built every group.
+- **The dispatcher alone took 14.3 h against about 11 by November's minutes,** groups in downstream-first order.
+- **"could not truncate file … Input/output error" in a run's log is harmless where the file it names is gone afterwards.** It comes on dropping a temporary or scratch table. Seen in three runs; check the server's log and the file before dismissing one.
+- **fresh#444 names the likely cause of the stall:** another transaction writing while a group's indexes are built, the driver's own early recompute included. Its fix is built and waits on its proof.
+- `gate.sh` and `launch.sh` need bash 5.1 or later; under the system's 3.2 the gate refuses.

@@ -151,3 +151,23 @@ mandate; the merge stays with me.
 - `streams_parent` built on the new pair (241 groups, 4.2 min) and verified: none stale (`streams_parent_502/build/`, `verify/`). Members of batch 25 still free.
 - `proof.R` tried on November's four parent groups (`streams_parent_502/proof_20261113/`): every segment matched, gradients are the parents', no access difference, no unexplained habitat difference on SETN, MORK, BULK and COTR. It fails them on one line only, the builds' tokens, which are November's (`acc-v5`, `grad-parent`): right, since it holds both sides to today's bundles.
 - The parent gate passes, 13 of 13, held to `default`'s minutes, `--since=4dfbfa4980eb` (`default`'s November commit, which reaches further back than the four-group parent build's).
+
+### The parent build (2027-01-02, 04:04 to 19:09 UTC, at `0d309884`)
+
+- Run id `20270102_040424-549857f9`, 241 groups on the dispatcher alone. First pass 14.3 h: 240 groups built, STUL cancelled at 30 min in the near-river walk (`stall_sample_487/stul_20270102/`). Eight groups upstream of it (MIDR, LCHL, STUR, NATR, UTRE, LTRE, DRIR, TAKL) were refused a recompute.
+- STUL alone under the same run id: 5.4 min, by the driver's printed command. Then `--recompute-only` (`20270102_183048`): 241 of 241 in 20.1 min, each started after the last build ended (`recompute_order.log`). Nothing was committed between the run and that recompute, so every row names one commit.
+- Checks (`default_run_502/checks/run_default_parent/`): verify, verify_extra, tokens (`grad-parent-2` on all 241) and pscis (16,916 rows in 130 groups) pass. `check.sh` ends in FAIL on two lines, both for want of a second machine: its audit reads `<TS>_consolidate_state.tsv`, which a run on one machine never writes (the driver's own audit: 2,160 of 2,168 pairs, the other 8 waiting on STUL), and negative cases 6a and 6c need two machines to disagree. Both passed on `default`'s run.
+- **Against `default` (`streams_parent_502/proof_20270102/`, four shares, 4.5 min): all 241 groups pass.** The same 5,645,608 segments, no access value differs. The slope differs on 890,256 segments (284,779 km). 110,796 habitat flags differ: 97,525 on a segment whose slope changed, 13,271 in a cluster holding one, none unexplained.
+- Kilometres, `default` to `default_parent`, summed over the groups:
+
+| | spawning | rearing |
+|---|---|---|
+| bull trout | 137,526 to 137,427 | 267,057 to 268,265 |
+| chinook | 51,761 to 51,775 | 104,227 to 106,119 |
+| coho | 58,053 to 58,136 | 91,583 to 92,126 |
+| steelhead | 40,414 to 40,378 | 84,174 to 85,543 |
+| sockeye | 8,966 to 8,887 | 17,427 to 17,410 |
+| kokanee | 3,787 to 4,151 | 27,784 to 27,771 |
+
+- Build minutes recorded. Host speeds are not: `host_speeds_calibrate.R` leaves out a leg with a failed group, and this run has one leg.
+- Publish of `default`: the live export holds no tiles, change tiles or roll-up table, so BUILD takes no flag for them and nothing live is dropped. Worktree at v0.130.0, root copied down. BUILD waits for its turn on the database.
