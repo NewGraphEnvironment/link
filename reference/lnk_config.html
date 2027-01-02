@@ -76,7 +76,12 @@ classifies (parsed from <code>rules.yaml</code> top-level keys)</p></li>
 with <code>path</code> (resolved absolute path) and optionally <code>source</code>
 (free-text provenance label) and <code>canonical_schema</code>
 (<code>"&lt;source&gt;/&lt;file_name&gt;"</code> — keys into crate's registry to
-dispatch ingest via <code><a href="https://newgraphenvironment.github.io/crate/reference/crt_ingest.html" class="external-link">crate::crt_ingest()</a></code>)</p></li>
+dispatch ingest via <code><a href="https://newgraphenvironment.github.io/crate/reference/crt_ingest.html" class="external-link">crate::crt_ingest()</a></code>). An entry may also carry
+<code>overlay</code>, a file of cell changes that <code><a href="lnk_load_overrides.html">lnk_load_overrides()</a></code> applies
+to the loaded table. One on a file the model reads by its path
+(<code>parameters_habitat_thresholds</code>, <code>parameters_habitat_method</code>,
+<code>parameters_mapping_code_rules</code>, <code>species_modelled</code>) is an error at
+load, since the model would never see it</p></li>
 <li><p><code>pipeline</code> — named list of pipeline knobs
 (<code>apply_habitat_overlay</code>, <code>break_order</code>, <code>observation_breaks</code>,
 <code>observation_upstream</code>, <code>observation_record_date</code>, <code>cluster</code>,

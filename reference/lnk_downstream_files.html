@@ -103,7 +103,10 @@ unless told to go on without them;</p></li>
 <li><p><code>not_held</code>: the export took every group its schemas held and this one was
 not among them, so the provincial walk read no rows of it either;</p></li>
 <li><p><code>not_exported</code>: the export named its groups and left this one out.</p></li>
-</ul><p>The target's own rows are not listed: its run writes them. <code>fwa_url</code> names
+</ul><p>An export can also carry, per group, the fish and habitat records each
+override rests on (<code>barrier_override_evidence</code>). No walk reads them, so they
+are not listed here.</p>
+<p>The target's own rows are not listed: its run writes them. <code>fwa_url</code> names
 the dependency's FWA stream object, which a machine needs loaded for the
 downstream check (<code><a href="lnk_wsg_downstream_check.html">lnk_wsg_downstream_check()</a></code>) and for the target's own
 gradient search, which runs along whole lines.</p>

@@ -41,7 +41,13 @@ An `lnk_config` S3 list with these slots:
   `path` (resolved absolute path) and optionally `source` (free-text
   provenance label) and `canonical_schema` (`"<source>/<file_name>"` —
   keys into crate's registry to dispatch ingest via
-  [`crate::crt_ingest()`](https://newgraphenvironment.github.io/crate/reference/crt_ingest.html))
+  [`crate::crt_ingest()`](https://newgraphenvironment.github.io/crate/reference/crt_ingest.html)).
+  An entry may also carry `overlay`, a file of cell changes that
+  [`lnk_load_overrides()`](https://newgraphenvironment.github.io/link/reference/lnk_load_overrides.md)
+  applies to the loaded table. One on a file the model reads by its path
+  (`parameters_habitat_thresholds`, `parameters_habitat_method`,
+  `parameters_mapping_code_rules`, `species_modelled`) is an error at
+  load, since the model would never see it
 
 - `pipeline` — named list of pipeline knobs (`apply_habitat_overlay`,
   `break_order`, `observation_breaks`, `observation_upstream`,

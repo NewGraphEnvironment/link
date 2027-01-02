@@ -75,6 +75,7 @@ The manifest path, invisibly.
     <root>/segment/config=<config>/species=<sp>/part-<code>.parquet
     <root>/barriers/config=<config>/part-<group>.parquet
     <root>/barrier_overrides/config=<config>/part-<group>.parquet
+    <root>/barrier_override_evidence/config=<config>/part-<group>.parquet
     <root>/dependencies/rule=line.parquet
     <root>/inputs/<cabd_dams|pscis_assessment>/<content md5>.parquet
     <root>/provenance/run_uid=<uid>/run_id=<id>/{log,log_input}.parquet
@@ -106,6 +107,12 @@ Rules the export holds to:
 - **Ratios.** Use the thresholds the run logged at its `config_hash`. A
   build that logged none (before link's \#282) has NA ratios for
   spawning and rearing.
+
+- **What an override rests on.** `barrier_override_evidence` lists, for
+  each barrier lifted for a species, the fish records (key, recorded
+  code, date and group) or habitat rows that lifted it, with the rule as
+  applied. A build from before link 0.84.0 recorded none: its group has
+  no such part, and a message names it.
 
 - **Bundle files.** Published under `config/` only when today's bundle
   hashes the same as the build; otherwise the manifest records why not.

@@ -62,6 +62,10 @@ Each dependency is one of:
 
 - `not_exported`: the export named its groups and left this one out.
 
+An export can also carry, per group, the fish and habitat records each
+override rests on (`barrier_override_evidence`). No walk reads them, so
+they are not listed here.
+
 The target's own rows are not listed: its run writes them. `fwa_url`
 names the dependency's FWA stream object, which a machine needs loaded
 for the downstream check
