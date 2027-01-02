@@ -3817,11 +3817,11 @@ the path above already handles.
 
 A stall belongs to the session and not to the group: the same groups built
 again on a quieter database finished in minutes (LNTH 4.4 min). So a run does
-that itself, and a provincial run ends complete.
+that itself.
 
-- **When:** only when `wsg_run_one.R` exits 75, which it does when the
-  statement bound cancelled a statement and for nothing else
-  (`data-raw/wsg_run_try.R`). Any other failure is one try. Never a third try.
+- **When:** only when `wsg_run_one.R` exits 75, which means the group failed
+  on a statement the bound cancelled (`data-raw/wsg_run_try.R`). A cancelled
+  log write or final drop is a warning on a group that is done. Any other failure is one try. Never a third try.
 - **Where:** in `data-raw/wsg_run_bucket.sh`, the one loop over a host's
   groups. The dispatcher's leg sources it and calls the function; a cloud host
   or a worker runs the file. On a worker the second try asks for the clone's

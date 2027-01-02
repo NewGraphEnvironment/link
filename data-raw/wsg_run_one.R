@@ -26,8 +26,8 @@
 #                                  exercise the bound; refused when none is set.
 #   LNK_TEST_STALL_WSG=<WSG>:1  -> only on its first try.
 #
-# Exit status (link#745, data-raw/wsg_run_try.R): 0 done or skipped; 75 a
-# statement was cancelled by the bound; 1 any other error; 2 refused before
+# Exit status (link#745, data-raw/wsg_run_try.R): 0 done or skipped; 75 failed
+# on a statement the bound cancelled; 1 any other error; 2 refused before
 # anything ran. A run's loop (data-raw/wsg_run_bucket.sh) builds a group that
 # exited 75 once more, in a new process and session. The stall belongs to the
 # session, which keeps the plan it was given. A second try starts clean:

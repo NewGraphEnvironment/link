@@ -460,7 +460,7 @@ run_timeouts() {
 # for each try of such a group, into the host logs run_timeouts reads, and the
 # lines are matched as it matches its own. Never fatal: it only collects, and
 # run_finish_report prints. run_timeouts is asked about missing groups alone,
-# so a group its second try finished is named here and nowhere else. Sets:
+# so `statement bound hit:` does not name a group its second try finished. Sets:
 #   RETRIED      the groups, sorted, comma-separated;
 #   RETRY_LINES  one line per group and host, with both tries;
 #   RETRY_SKIPS  a quoted `--skip="<host key>:<reason>"` for each host that

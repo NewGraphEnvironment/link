@@ -24,7 +24,8 @@
 # the script did not (killed, or called wrongly).
 #
 # The second try comes at once, before the next group. wsg_run_one.R exits 75
-# when, and only when, the bound cancelled a statement (data-raw/wsg_run_try.R).
+# only when the group failed on a statement the bound cancelled
+# (data-raw/wsg_run_try.R).
 # A stuck statement is the session's and not the group's, so a new process and
 # a new session plan it again. There are never more than two tries, under the
 # same bound. A group that was tried twice gets one line per try, which the

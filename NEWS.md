@@ -1,7 +1,7 @@
 # link (development version)
 
 - **A run builds a watershed group once more when a stuck statement is cancelled at the bound** ([#745](https://github.com/NewGraphEnvironment/link/issues/745)). The second try starts at once, in a new process and a new database session, on whichever host the group was on. Any other failure is still one try. A group stuck twice fails as before, and the run is INCOMPLETE. The summary names every group whose first try was stopped, with its host and both times, on a complete run too, and the host-speed command it prints leaves that leg out.
-  - `data-raw/wsg_run_one.R` exits 75 when the statement bound cancelled it, and 1 for any other error.
+  - `data-raw/wsg_run_one.R` exits 75 when a group failed on a statement the bound cancelled, and 1 for any other error.
   - `LNK_TEST_STALL_WSG=<WSG>:1` stalls a group's first try alone.
   - The pre-run gate runs again before the next provincial run, since `data-raw/wsg_run_one.R` and `data-raw/study_area_run.sh` changed.
   - `data-raw/streams_parent_build.R` pairs two builds only when both were made before this release or both after it, for the same reason. No output and no output token moves.

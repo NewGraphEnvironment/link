@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# driver_proof.sh <NBNK:1|NBNK> <out file>: a whole run of two small groups into
+# a scratch schema with one of them stalled by the test hook (link#745). Refuses
+# beside any other build: it would be measured, and could stick, with it.
+set -euo pipefail
+cd "$(dirname "$0")/../../.."
+hook="$1"; out="$2"
+if ps -axo command= | grep -E 'study_area_run|wsg_run_one|wsg_recompute_one|schema_consolidate' | grep -v grep | grep -q .; then
+  echo "REFUSE: another build is running here" >&2; exit 1
+fi
+n=$(PGPASSWORD=postgres psql -h localhost -U postgres -d fwapg -XAtc \
+  "SELECT count(*) FROM pg_stat_activity WHERE datname = 'fwapg' AND state <> 'idle' AND pid <> pg_backend_pid() AND backend_type = 'client backend'")
+[ "$n" = "0" ] || { echo "REFUSE: $n other session(s) at work on the database" >&2; exit 1; }
+rc=0
+LNK_TEST_STALL_WSG="$hook" LNK_STALL_EVERY_S=15 \
+LNK_GUARD_DOWNSTREAM_NOTE="driver test of the second try (#745), scratch schema" \
+  /opt/homebrew/bin/bash data-raw/study_area_run.sh --config=default --schema=fresh_745 \
+  --buckets-exact --focal=NBNK,EUCH --statement-timeout=2 --stall-sample-after=1 \
+  --run-label=745-driver --pretest-note="driver test of the second try (#745), scratch schema; not a product run" \
+  > "$out" 2>&1 || rc=$?
+echo "exit $rc" | tee -a "$out"

@@ -6,9 +6,13 @@
 # log's text:
 #
 #   0    the group is done, or was skipped (no modelled species)
-#   75   a statement was cancelled by the statement bound
+#   75   the group failed on a statement the statement bound cancelled
 #   1    any other error
 #   2    refused before anything ran (a missing or malformed setting)
+#
+# A cancelled statement the script catches for itself is no failure: the drop
+# of the working schema after the group is done, and the run-log writes that
+# only warn (R/lnk_log.R). The group is done and the status is 0.
 #
 # 75 and not 124: the pre-run gate reads 124 as its own kill at the wall-clock
 # bound (pretest_verdict()).
