@@ -2057,7 +2057,7 @@ Members: #725.
 (1) **After move 17's last run.** Its builds are on v0.68.1, and its branch takes `main` again before its next run that rents machines, so a pin merged before then would put two freshes in one set of builds.
 (2) **New tokens.** `RUNBOOK.md` ("Code changes can need a token too") has a change to this function retire and replace the `cut`
 tokens: `cut-full-top-5`, `cut-full-ssf-all-4` and `cut-min-2`, each with a successor on the same spec. `grad-parent-2` names `cut-min-2` in its spec, so it
-gets a successor too. Both columns take `next`, and the pull request is a minor bump. What follows, for `NEWS.md`: stored builds stand, but a group built again under a parent bundle is refused until both its
+gets a successor too, on a spec that names the new one. Both columns take `next`, and the pull request is a minor bump. What follows, for `NEWS.md`: stored builds stand, but a group built again under a parent bundle is refused until both its
 networks are built at the new tokens, in any group and not in the 19 alone, and `data-raw/barriers_seed.R` refuses rows from an older build.
 (3) **Which release.** v0.69.0, or a later one that moves no output of link's. Two faults still open in fresh move access by more than this one (about 52 and 33 km): a release that holds either goes to the owner first.
 (4) **#744's last box, the rebuild of what is stored, is not this pull request's work.** The build files it as an issue of its own, naming move 57, before the pull request that closes #744. It is owed in the 19 groups #744 lists, in
@@ -2065,8 +2065,8 @@ every build made on fresh 0.68.1 or earlier. The issue quotes the owner's decisi
 (3), and says that #203 is read before it.
 (5) The test builds take the groups #744 names, none of which has been built on the fix: some of CLRH, FINL, LNTH, NASC and TAHR. They go into scratch schemas, while no other build runs on that database. The stored builds of
 2027-01-01 can be the side before only where the source data is still what they read, and move 17's later runs load it again, so expect to build both sides.
-#741 (two rows of the dictionary on the parent stream near a confluence, true up to fresh 0.68.2). `inst/extdata/configs/README.md` is generated from the dictionary. Eleven of its
-rows, those two among them, name lines of fresh's `R/frs_habitat.R` that no longer hold what they cite, so read all eleven again at the new tag.
+#741 (two rows of the dictionary on the parent stream near a confluence, true up to fresh 0.68.2). `inst/extdata/configs/README.md` is generated from the dictionary. Most of its rows,
+those two among them, name lines of code that no longer hold what they cite, in fresh and in link's own `R/lnk_barrier_overrides.R`, so read every line reference in its `consumed_by` column again at the new tag.
 Gate: none. Closes when every box of #744 but the rebuild and both of #741's are ticked, every bundle resolves to live tokens, each changed flag in the test builds is explained, and the rebuild has its own
 issue.
 Members: #744, #741.
@@ -2095,7 +2095,7 @@ Members: #740.
 
 - [ ] Carried by move 58, #748
 
-**Touches:** `data-raw/study_area_run.sh`, `data-raw/study_area_hosts.sh`, `data-raw/schema_consolidate.R`, `data-raw/snapshot_bcfp.sh`, a new `data-raw/parent_inputs_ship.R`, `data-raw/pretest.R`, `data-raw/pretest_inputs.csv`, `data-raw/README.md`, `inst/extdata/configs/default_parent/README.md`, `tests/testthat/test-driver_config.R`, `tests/testthat/test-study_area_hosts.R`, `tests/testthat/test-schema_consolidate.R`, a new `tests/testthat/test-parent_inputs_ship.R`, `RUNBOOK.md`, a new `data-raw/logs/parent_hosts_743/`; also the cloud machines' prep script and its test, in words because the scan of public text refuses their names
+**Touches:** `data-raw/study_area_run.sh`, `data-raw/study_area_hosts.sh`, `data-raw/schema_consolidate.R`, `data-raw/snapshot_bcfp.sh`, a new `data-raw/parent_inputs_ship.R`, `data-raw/pretest.R`, `data-raw/pretest_inputs.csv`, `data-raw/README.md`, `inst/extdata/configs/default_parent/README.md`, `research/minimal_network.md`, `tests/testthat/test-driver_config.R`, `tests/testthat/test-study_area_hosts.R`, `tests/testthat/test-schema_consolidate.R`, a new `tests/testthat/test-parent_inputs_ship.R`, `RUNBOOK.md`, a new `data-raw/logs/parent_hosts_743/`; also the cloud machines' prep script and its test, in words because the scan of public text refuses their names
 
 #743 (send each cloud machine the rows a parent build reads, so that it can share the province with the machine that holds them). What the plan has to know:
 (1) **After move 17, and after #745.** The copy is timed on a database that move 17's runs keep busy until they end, and the hours to compare with are those its `default_parent` run records. #745 changes the same driver files.

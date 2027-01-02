@@ -43,7 +43,7 @@ The gate is asked when move 58 is planned, not by this pass. Batch 83 holds its 
 - #744 does not say that the pin needs new output tokens. With them, a group built again under a parent bundle is refused until both its networks are built at the new tokens, in any group. Builds already stored stand, and the rebuild #744 owes stays the 19 groups.
 - #743 lists the minimal network's `streams` among what a cloud machine needs. The code reads that network's log rows alone, so about 9 GB less has to travel.
 - #743 does not say that the driver refuses cloud machines unless the source data is loaded again, which is what a parent build cannot take. Batch 83 makes that the hard part.
-- Eleven rows of the dictionary #741 corrects, its two among them, point at lines of fresh's code that no longer hold what they cite.
+- Most rows of the dictionary #741 corrects, its two among them, point at lines of code, fresh's and link's own, that no longer hold what they cite.
 
 **The waits:** move 15 on crate's table snapshot contract, still open (since 2026-11-22). Move 25 on the map that reads the review set, in another repository, still to come (since 2026-12-29). Neither names a count to run. #366 still waits on fwapg's decision about the default downstream walk, #270 on the next Freshwater Atlas reload, and #735 on a book.
 
@@ -53,7 +53,7 @@ The gate is asked when move 58 is planned, not by this pass. Batch 83 holds its 
 
 **Claimed branches:** move 17's holds its plan files and run records, and edits no file of the two new moves. #745's holds its plan alone. That plan names the driver, its libraries and `RUNBOOK.md`.
 
-**Lanes the pass makes:** four clashes, none of them a wait, since neither side needs the other's work. Moves 25 and 57 share `R/lnk_pipeline_prepare.R`, `inst/extdata/configs/README.md`, `tests/testthat/test-lnk_vocabulary.R` and `RUNBOOK.md`. Moves 25 and 58 share `RUNBOOK.md`, moves 15 and 58 share `data-raw/snapshot_bcfp.sh`, and moves 57 and 58 share it and `inst/extdata/configs/default_parent/README.md`. Batch 83 names two files in words, which the lane check cannot read: no other open move edits them.
+**Lanes the pass makes:** four clashes, none of them a wait, since neither side needs the other's work. (Review round 1 added a fifth, `research/minimal_network.md` between moves 17 and 58, which 58's wait on 17 already orders.) Moves 25 and 57 share `R/lnk_pipeline_prepare.R`, `inst/extdata/configs/README.md`, `tests/testthat/test-lnk_vocabulary.R` and `RUNBOOK.md`. Moves 25 and 58 share `RUNBOOK.md`, moves 15 and 58 share `data-raw/snapshot_bcfp.sh`, and moves 57 and 58 share it and `inst/extdata/configs/default_parent/README.md`. Batch 83 names two files in words, which the lane check cannot read: no other open move edits them.
 
 **Documents several moves add to:** none. Moves 25, 57 and 58 each edit their own places in `RUNBOOK.md`, as moves 57 and 58 do in `inst/extdata/configs/default_parent/README.md`, and the configs' README is generated.
 
@@ -89,4 +89,4 @@ The gate is asked when move 58 is planned, not by this pass. Batch 83 holds its 
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
-Proof: the coverage check reads every frozen issue placed; the tick check ticks every open move on a copy; `lanes` prints only the four new clashes named above and no `UNKNOWN`; the scan reads clean.
+Proof: the coverage check reads every frozen issue placed; the tick check ticks every open move on a copy; `lanes` prints only the five new clashes named above and no `UNKNOWN`; the scan reads clean.
