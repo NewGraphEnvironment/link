@@ -77,16 +77,16 @@ The gate is asked when move 58 is planned, not by this pass. Batch 83 holds its 
 - [x] Step 7: after a duplicate search, file the two umbrellas and write their numbers over #90001 and #90002, then file the research issue. Run the tick check, `lanes` and the model check. No closure is posted
 - [x] The hand edits `findings.md` lists: the bodies of #744 and #743. Then step 7's umbrella block with `MOVES="57 58"`, and again after any later edit to `planning/backlog.md`
 - [x] Step 8 on this branch, never the default branch
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push
-- [ ] `/planning-archive`
+- [x] `/planning-archive`
 - [ ] `/gh-pr-push`, after the push re-read over the archived `findings.md` (`FROZEN=`), the PR body carrying `Closes #746` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the tick check and coverage check stand in)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass (no code changes; the tick check and coverage check stand in)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Proof: the coverage check reads every frozen issue placed; the tick check ticks every open move on a copy; `lanes` prints only the five new clashes named above and no `UNKNOWN`; the scan reads clean.
