@@ -1,5 +1,5 @@
 # Per-group datasets of the habitat export (#465): the persisted rows another
-# group's downstream walk reads.
+# group's downstream walk reads, and the records each barrier override rests on.
 #
 # A group's access is walked downstream through the persist schema's
 # province-wide `barriers` (through lnk_barriers_views()) and
@@ -7,22 +7,34 @@
 # run on a machine that holds only some groups reads the right access only
 # when the rows other groups wrote are there. The export carries them one part
 # per group, per config, from the same build its segment parts come from, and
-# lnk_downstream_load() puts them back.
+# lnk_downstream_load() puts them back. The records behind the overrides
+# (`barrier_override_evidence`, #725) go beside them for a reader of the
+# published barriers; no walk reads them, so no one-group run loads them.
 
 # nolint start: indentation_linter
 #' The per-group tables the export carries, with their column shape (the one
 #' persist definition, `cols_barriers` / `cols_barrier_overrides`) and the
 #' order a part's rows are written in (a key, so parts are byte-reproducible).
+#' `walk`: whether another group's downstream walk reads the table, so that a
+#' one-group run needs its rows.
 #' @noRd
 .lnk_export_group_tables <- function() {
   list(
     barriers = list(cols = cols_barriers,
-                    order = "id_barrier"),
+                    order = "id_barrier", walk = TRUE),
     barrier_overrides = list(cols = cols_barrier_overrides,
                              order = c("blue_line_key",
                                        "downstream_route_measure",
-                                       "species_code"))
+                                       "species_code"), walk = TRUE),
+    barrier_override_evidence = list(cols = cols_barrier_override_evidence,
+                                     order = .lnk_evidence_pk, walk = FALSE)
   )
+}
+
+#' The per-group tables a downstream walk reads.
+#' @noRd
+.lnk_export_walk_tables <- function() {
+  Filter(function(x) x$walk, .lnk_export_group_tables())
 }
 
 #' Dataset ID of a per-group table.
@@ -59,7 +71,7 @@
                 parquet = sprintf("string (%s text form)", t),
                 load = sprintf("%s::%s", name, t)))
   }
-  if (t %in% c("integer", "double precision", "text") ||
+  if (t %in% c("integer", "double precision", "text", "date") ||
       grepl("^varchar\\([0-9]+\\)$", t)) {
     return(list(select = name, parquet = t,
                 load = sprintf("%s::%s", name, t)))
@@ -85,6 +97,9 @@
   spec <- .lnk_export_group_tables()[[table]]
   if (is.null(spec)) stop("not a per-group export table: ", table, call. = FALSE)
   if (!.lnk_table_exists(conn, paste0(schema, ".", table))) {
+    # a schema last written before 0.84.0 has no evidence table;
+    # .lnk_export_evidence_recorded() judges whether this build should
+    if (!spec$walk) return(NULL)
     stop(schema, ".", table, " does not exist: every persist schema holds it ",
          "(lnk_persist_init()), and the export cannot say what a downstream ",
          "walk reads without it", call. = FALSE)
@@ -92,6 +107,19 @@
   sel <- vapply(names(spec$cols), function(n) {
     .lnk_export_group_col(n, spec$cols[[n]])$select
   }, character(1))
+  # a table last written before 0.93.0 has no `lift_rule`, and the export
+  # writes nothing to a persist schema: read as lnk_persist_init() fills it
+  have <- .lnk_schema_columns(conn, schema)
+  have <- have$column_name[have$table_name == table]
+  if (!"blue_line_key" %in% have) {
+    stop("the columns of ", schema, ".", table, " could not be read",
+         call. = FALSE)
+  }
+  if ("lift_rule" %in% names(sel) && !"lift_rule" %in% have) {
+    sel[["lift_rule"]] <- paste(
+      "CASE WHEN evidence = 'habitat' THEN 'habitat' ELSE 'own' END",
+      "AS lift_rule")
+  }
   .lnk_df_plain(DBI::dbGetQuery(conn, sprintf(
     "SELECT %s FROM %s.%s WHERE watershed_group_code = $1",
     paste(sel, collapse = ", "), schema, table), params = list(wsg)))
@@ -100,15 +128,26 @@
 #' Write a group's per-group parts into `stage`.
 #'
 #' One part per table, written even when the group holds no rows (a reader
-#' must tell "none" from "missing").
-#' @param run_id The build the parts come from (the group's exported log row).
+#' must tell "none" from "missing"). Missing is a build from before 0.84.0,
+#' which did not record what its overrides rest on: it gets no evidence part.
+#' @param run_id,link_version The build the parts come from, and the link that
+#'   made it (the group's exported log row).
 #' @return A data frame of `group_parts` entries: key, dataset, config, wsg,
 #'   run_id, rows, bytes, md5.
 #' @noRd
-.lnk_export_group_parts <- function(conn, schema, config, wsg, run_id, stage) {
+.lnk_export_group_parts <- function(conn, schema, config, wsg, run_id,
+                                    link_version, stage) {
   tabs <- .lnk_export_group_tables()
+  held <- lapply(stats::setNames(nm = names(tabs)), function(t) {
+    .lnk_export_group_rows(conn, schema, t, wsg)
+  })
+  if (!.lnk_export_evidence_recorded(held$barrier_overrides,
+                                     held$barrier_override_evidence, wsg,
+                                     link_version)) {
+    tabs$barrier_override_evidence <- NULL
+  }
   do.call(rbind, lapply(names(tabs), function(t) {
-    rows <- .lnk_export_group_rows(conn, schema, t, wsg)
+    rows <- held[[t]]
     key <- sprintf("%s/config=%s/part-%s.parquet", t, config, wsg)
     .lnk_parquet_write(rows, file.path(stage, key), order_by = tabs[[t]]$order)
     e <- .lnk_file_entry(stage, key)
@@ -119,6 +158,38 @@
   }))
 }
 
+#' Whether a group's build recorded what its overrides rest on.
+#'
+#' Builds do from link 0.84.0, which the build's logged version says. Where it
+#' should have, or any rows are there, they must name the same (barrier,
+#' species) pairs as the overrides, as `study_area_verify.sql` holds a run to:
+#' a part that left one out, or all of them, would read as overrides resting on
+#' nothing. A build that logged no version is judged by its rows alone.
+#' @param overrides,evidence The group's rows; `evidence` NULL with no table.
+#' @param link_version The link that made the build, as its log row has it.
+#' @noRd
+.lnk_export_evidence_recorded <- function(overrides, evidence, wsg,
+                                          link_version) {
+  none <- is.null(evidence) || nrow(evidence) == 0L
+  if (none && (is.na(link_version) ||
+                 package_version(link_version) < "0.84.0")) return(FALSE)
+  pairs <- function(x) {
+    if (is.null(x) || nrow(x) == 0L) return(character(0))
+    unique(paste(x$blue_line_key, sprintf("%.17g", x$downstream_route_measure),
+                 x$species_code))
+  }
+  o <- pairs(overrides)
+  e <- pairs(evidence)
+  if (is.null(evidence) || !setequal(o, e)) {
+    stop("the barrier overrides of ", wsg, " and the records they rest on ",
+         "disagree: ", length(setdiff(o, e)), " override(s) with no record, ",
+         length(setdiff(e, o)), " recorded with no override",
+         if (is.null(evidence)) ", and no barrier_override_evidence table",
+         ". Model the group again before exporting it.", call. = FALSE)
+  }
+  TRUE
+}
+
 #' Groups holding rows in a set of persist schemas' `barriers` or
 #' `barrier_overrides`: what a downstream walk reads. A group can hold them
 #' without a build in `streams` (a build that died between unifying and
@@ -127,7 +198,7 @@
 .lnk_export_barrier_holders <- function(conn, schemas) {
   sort(unique(unlist(lapply(schemas, function(s) {
     .lnk_validate_identifier(s, "schema")
-    unlist(lapply(names(.lnk_export_group_tables()), function(t) {
+    unlist(lapply(names(.lnk_export_walk_tables()), function(t) {
       if (!.lnk_table_exists(conn, paste0(s, ".", t))) return(NULL)
       DBI::dbGetQuery(conn, sprintf(
         "SELECT DISTINCT watershed_group_code::text AS w FROM %s.%s", s, t))$w

@@ -374,6 +374,34 @@ flagged: the 2026-05-11 parity record on sections, a historical file move 24 lef
 which is #689, and `research/observation_breaks.md` on age, for which one issue is filed) · the pass's own issue, #721 · one
 umbrella filed, for move 55
 
+**Verified:** 2027-01-01 against 24 open issues · **Produced by:** a read of the four open issues the file did
+not place (#732, #731, #725, #723; no comments on any) and of the bodies of the placed ones; each premise against `origin/main`
+(9557e8be, link 0.129.3): the driver's token check still reads one file; `recompute_parity.sh` takes three functions out of that
+driver, and its test copies it; the release hook #725 asks for is supported by the merge procedure now; four files are read by path
+where #725 names three; #203's audit finds one live join on `id_segment` alone, in a script that builds views for QGIS; #725's first two boxes wait for a book, so they become an issue of their own; `research/known_suspected_km.md`
+is flagged on age too, and #723 already names part of it; open work in the organization's other repositories on the same subjects
+(`org:NewGraphEnvironment is:open do_token`, `... barrier_override_evidence` and `... barrier override evidence`, `... release_hook`,
+`... McPhail 2007`): requests in the infrastructure repository on the same credential, one of which waits on #731, and one in the
+knowledge repository that reads the lift evidence from a build's own tables; link's fresh pin is v0.68.1 (#730), so the condition
+#203 was waiting on is met, and its line says what is left; the outside waits re-read: crate's snapshot contract (move 15), fwapg's
+decision on the default downstream walk (#366) and the map that reads the review set (move 25), all still open; move 17 was claimed
+at this read, both its pre-run gates passed and no run started; the research check (3 files flagged: the 2026-05-11 parity record on
+sections, a historical file move 24 left as it is, and the two files of batch 79 on age) · the pass's own issue, #734 · one umbrella
+filed, for move 56, and one issue split from #725
+
+**Verified:** 2027-01-02 against 26 open issues · **Produced by:** a read of the six open issues the file did
+not place (#746, #745, #744, #743, #741, #740) and their comments (#745's claim alone) and of the bodies of the placed ones; each premise against
+`origin/main` (b9bcb58b, link 0.130.0): link pins fresh v0.68.1 and fresh's latest release is v0.69.0; nothing compares a reduced barrier
+table with the one it came from; the dictionary's text on the parent stream is as #741 quotes it; `RUNBOOK.md` asks for new `cut` tokens whenever
+`frs_barriers_minimal()` changes, which #744 did not say before this pass; of the minimal network a parent build reads the log rows alone, so less has to be
+copied than #743 listed, while the driver refuses cloud machines on an earlier load of the source data, which #743 did not say (both bodies now do); open work in the organization's fresh, knowledge, crate and infrastructure repositories on the same subjects
+(`is:open frs_barriers_minimal`, `... barriers minimal`, `... default_parent`, `... streams_parent`, `... statement timeout`, `... species paused`): two
+faults in how fresh places and walks barriers, and one on the near-river walk that stalls, all open in fresh, and two issues in the knowledge repository that wait for
+link's new builds; the outside waits re-read: crate's snapshot contract (move 15), fwapg's decision on the default downstream walk (#366) and the
+map that reads the review set (move 25), all still open; move 17 was claimed at this read, with its `default_parent` run going, and #745 was claimed on a branch of its own; the
+research check (2 files flagged: the 2026-05-11 parity record on sections, a historical file move 24 left as it is, and
+`research/species_paused.md` on age, for which one issue is filed) · the pass's own issue, #746 · two umbrellas filed, for moves 57 and 58
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 A move that waits only on other moves is `open`, with them in `waits on`; `**waiting**` is for
@@ -447,11 +475,14 @@ counts them): run `/backlog-sweep` again, the backlog is not finished.
 | - [x] 53 | #712 | 72: bull trout's rearing gradient in `default` from the literature (1 issue) | done: https://github.com/NewGraphEnvironment/link/pull/726 | E | — | opus |
 | - [x] 54 | #713 | 73, 74: `research/recompute_cost.md` re-read, and `CLAUDE.md` cut to its working rules (2 issues) | done: https://github.com/NewGraphEnvironment/link/pull/727 | F | — | opus |
 | - [x] 55 | #722 | 75, 76, 77: the published files read at their new address, two tests that depend on the machine they run on, two lines of documentation (5 issues) | done: https://github.com/NewGraphEnvironment/link/pull/729 | W | — | sonnet |
+| - [x] 56 | #736 | 78, 79, 80: the driver's token check and a test that fails on a busy machine, two research files on fish records, six small steps from the `CLAUDE.md` cut (4 issues) | done: https://github.com/NewGraphEnvironment/link/pull/742 | X | — | opus |
+| - [ ] 57 | #747 | 81, 82: fresh 0.69.0 and the tokens it moves, a check that the reduced barriers hold (3 issues) | open | Y | 17 | opus |
+| - [ ] 58 | #748 | 83: cloud machines in a province-wide build under a parent bundle (1 issue) | open | Z | 17 | opus |
 
 Rows are in the order to take them (moves 13 and 14 first since 2026-11-22); a move's number is its name.
 
 Tracks are separate efforts, not moves: speed (`track:speed`; its umbrella is in the skills repository: #377,
-#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (closed by PR #680), #332, the habitat layer the review map reads, a GeoParquet file (closed by PR #693), its tiles, #694 (closed by PR #698), the upper flow limits, #690 (closed by PR #699), the Elk River group, #700 (closed by PR #701), the 0.5 m outlet-drop rule under both models, #711 (closed by PR #716), what fish records show for cutthroat and bull trout on the large rivers, #717 (its plan is on its own branch), #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on what its body lists under "Before it" and on the operator's word (the first item, an export that carries `access`, was met on 2026-12-25); #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #480 and #490, are placed in their moves) and minimal-run
+#410, #411, #418, #487 (its sampler shipped in 0.83.0; the fix waits on a captured plan), #616 (placed in batch 60, move 45), next #418; a follow-on from #369, hosts finished one at a time so a cloud host's consolidate waited 10.0 min at run 20261103, is for this track), provenance (`track:provenance`; umbrella likewise: #466), publish (`track:habitat-map`, renamed from `track:publish`; its umbrella is in the knowledge repository: #540, MORR, BULK, PINE and SETN drawn on the parent gradient (closed by PR #680), #332, the habitat layer the review map reads, a GeoParquet file (closed by PR #693), its tiles, #694 (closed by PR #698), the upper flow limits, #690 (closed by PR #699), the Elk River group, #700 (closed by PR #701), the 0.5 m outlet-drop rule under both models, #711 (closed by PR #716), what fish records show for cutthroat and bull trout on the large rivers, #717 (closed by PR #728), #566, the BULK and MORR tiles trial (closed by PR #578), #593, `default` against `default_tuned` on BULK and MORR with a diff layer (closed by PR #618), and #577, the province's tiles PUBLISH, which waits on what its body lists under "Before it" and on the operator's word (the first item, an export that carries `access`, was met on 2026-12-25); #566, #577 and #490 also carry `track:wedzin-webmap`, whose umbrella is in a private repository; the publish track's other members here, #480 and #490, are placed in their moves) and minimal-run
 (knowledge#120, a task issue labelled `track:minimal-run`: #418). Track members are placed by this line,
 not by a batch.
 
@@ -540,6 +571,12 @@ built and knowledge#120 reads it.
 | 75 | #722 | the published files read at their new address: #720 | 1 | — | likely | one address in five places; its one line in `R/lnk_log.R` merges before move 17's pre-run gate or after its runs |
 | 76 | #722 | two tests that depend on the machine they run on: #707, #715 | 2 | — | likely | both are test-only fixes to a result that changes with the machine or the database, and batch 75 needs the same full suite run |
 | 77 | #722 | two lines of documentation: #718, #719 | 2 | — | likely | a sentence or two each, too small for a move of their own |
+| 78 | #736 | the driver's token check, and a test that fails on a busy machine: #731, #732 | 2 | — | likely | the test copies the driver, and the script it tests takes its pool from it, so both are proved by stub tests of the driver's scripts |
+| 79 | #736 | two research files on fish records re-read against the code: #723 | 1 | — | likely | both files rest on the same rule for which records count, and both still call closed issues work to come; no code moves |
+| 80 | #736 | six small steps from the `CLAUDE.md` cut: #725 | 1 | whether the habitat export carries the records behind each lifted barrier | — | each is too small for a move of its own, and batch 78 needs the same full suite run |
+| 81 | #747 | fresh 0.69.0 and the tokens it moves: #744, #741 | 2 | — | likely | one pin; the dictionary's text stops being true at it, and the next province-wide rebuild needs it |
+| 82 | #747 | a check that the reduced barriers hold: #740 | 1 | — | likely | it stops groups on the old fresh, so it comes after the pin; one pre-run gate on the branch serves both |
+| 83 | #748 | cloud machines in a province-wide build under a parent bundle: #743 | 1 | whether one cloud machine is rented for the measurement and the proof | — | it edits the driver and the cloud prep, which the other two batches leave alone |
 
 ### 1. The parent gradient and the grad tokens
 
@@ -1917,15 +1954,188 @@ Gate: none. Closes when the paragraph names `habitat/fwa/v1/` and says the two t
 line is in.
 Members: #718, #719.
 
+### 78. The driver's token check, and a test that fails on a busy machine
+
+- [x] Carried by move 56, #736 (merged in https://github.com/NewGraphEnvironment/link/pull/742)
+
+**Touches:** `data-raw/study_area_run.sh`, `data-raw/study_area_hosts.sh`, `tests/testthat/test-study_area_hosts.R`, `tests/testthat/helper-study_area_hosts.R`, `tests/testthat/test-recompute_parity.R`
+
+#731 (the pre-run check in `data-raw/study_area_run.sh` reads `do_token` from `terraform.tfvars` alone, while `tofu` prefers a value in
+any `*.auto.tfvars` beside it). What the plan has to know:
+(1) The read sits inside `preflight_local()`, which no test runs. A test for each row of the issue's table needs the read in a
+function of its own; `data-raw/study_area_hosts.sh` is the driver's library whose tests already run over stub directories.
+(2) The token stays out of the command line and out of every message: the message names the file, never the value. The tests write made-up
+tokens to a temporary directory and never read a real one.
+(3) The check covers the two kinds of file the issue names. Where a JSON variable file lies beside them, it stops and names that file rather
+than guess. Where no file has a token, its message says whether `TF_VAR_do_token` is set. Confirm the order of these in OpenTofu's documentation.
+(4) `data-raw/recompute_parity.sh` takes `csv_lines()`, `recompute_one()` and `run_recompute_pool()` out of the driver by their first lines, so
+those three keep their shape.
+(5) A request open in the infrastructure repository asks the same pre-flight to compare the accounts behind the two credentials. It is
+not part of this batch.
+#732 (`tests/testthat/test-recompute_parity.R` failed in four tests on a busy machine and passed alone). Which lines failed was not
+recorded. Three things in the file rest on the clock, read on 2027-01-01 and not run under load: the wait for the line that says where
+to send the signal gives up after 100 tries 0.1 s apart and sends it anyway; some stubs hold a step open for only 1 or 2 s and the signal
+has to land inside that; and two tests cap the whole run at 18 and 20 s. Move 55 settled the same fault in `tests/testthat/test-study_area_legs.R` by having
+the stubs wait, up to a deadline, for what they need (#707). The proof is the file passing while the machine is loaded, and still failing on a
+broken copy of the script (`LNK_TEST_PARITY`).
+Neither this load proof nor the full test suite runs on the machine that is building move 17 while one of its gates or runs is going: the
+live tests use the same database, and the runs' minutes set how the next one is packed. Use another machine, or the time between runs.
+Move 17's runs start from its own branch, and its plan takes nothing from `main` until the last run's checks pass, so this move's code
+reaches none of them. **One order holds all the same:** merging #731 lets the place the token is kept be changed, and that branch's driver still
+reads the old place. That change waits until move 17's last cloud run has launched, or until its branch carries #731.
+Gate: none. Closes when #731's four proposals and (3) are met and #732's file waits for what it needs, with a deadline so that it can fail and
+cannot hang.
+Members: #731, #732.
+
+### 79. Two research files on fish records re-read against the code
+
+- [x] Carried by move 56, #736 (merged in https://github.com/NewGraphEnvironment/link/pull/742)
+
+**Touches:** `research/observation_breaks.md`, `research/known_suspected_km.md`, `research/README.md`
+
+#723 (`research/observation_breaks.md` lists work as owed that is done, and its measurements are from before the rule that a species' records
+include its alias codes). The research check flags `research/known_suspected_km.md` on age too, last verified 2026-10-31, and #723 takes it
+in whole since 2027-01-01, so the batch re-reads both files and dates both. Stale in the second file at this read: its header says #398 and #400
+block it, and "What will move these numbers" has them to come, while both closed on 2026-11-17; the same section leaves `fresh_default` to be modelled again at "the next provincial run"; "Not done, and not filed" still has the export's
+access column to build, which #423 added. Read them against `R/lnk_pipeline_break.R`, `R/lnk_observation_records.R`, `R/lnk_pipeline_access.R`,
+`R/lnk_rollup_wsg.R` and `RUNBOOK.md` §2c. The October measurements stay, as dated measurements of the builds they name. Nothing is built again for
+this: each file says which link version its tables were built at, and that the record rule of 0.84.0 came after them.
+A build is named by its date and version, never as "the next run", since move 17's `default` run is about to be one.
+`research/README.md` changes only where a file's row no longer describes it.
+Gate: none. Closes when #723's list is met for the first file and the second carries a current date with its stale statements corrected.
+Members: #723.
+
+### 80. Six small steps from the `CLAUDE.md` cut
+
+- [x] Carried by move 56, #736 (merged in https://github.com/NewGraphEnvironment/link/pull/742)
+
+**Touches:** `R/lnk_config.R`, `tests/testthat/test-lnk_config.R`, a new `.claude/release_hook`, `data-raw/habitat_variants_score.R`, `data-raw/build_species_views.R`, `research/habitat_scoring.md`, `RUNBOOK.md`, `CLAUDE.md`, `R/lnk_export_groups.R`, `R/lnk_downstream.R`, `data-raw/habitat_publish.R`, `R/lnk_scenario_export.R`, `tests/testthat/test-lnk_export_groups.R`, `tests/testthat/test-lnk_downstream.R`, `tests/testthat/helper-export.R`, `man/lnk_scenario_export.Rd`, `man/lnk_downstream_files.Rd`, `man/lnk_downstream_load.Rd`
+
+#725 (small steps that stood in the old `CLAUDE.md` or came out of its reviews, and were in no other issue). The two that wait for a book were split from it as #735; the six it
+holds are this batch. What the plan has to know:
+(1) **The release hook.** The merge procedure runs a tracked `.claude/release_hook` once the version is written: a `run:` line with
+`{version}` and a `writes:` line. `data-raw/vocabulary_version_fill.R` takes the version as its one argument and refuses a version already tagged, which
+fits. A global ignore rule can hide `.claude/`, so the file is added with `git add -f`. `.Rbuildignore` leaves the folder out of the package
+already. The hand step in `CLAUDE.md`'s rule on `next` goes; the check on the tag can stay.
+(2) **The overlay refusal.** The model reads four files by path: the thresholds, the method table, `species_modelled.csv` and
+`parameters_mapping_code_rules` (`.lnk_mc_rules()` in `R/lnk_mapping_code_rules.R`), which `bcfishpass` and `default` declare, neither with an overlay. The
+refusal covers all four where a bundle is loaded, a parent bundle's overlay included. `RUNBOOK.md` §7 ("Never put an overlay on the thresholds or the method
+table") and one sentence of `CLAUDE.md` then say that it is refused.
+(3) `R/lnk_config.R` and the driver (batch 78) are both on the modelling path in `data-raw/pretest_inputs.csv`, so each voids the pre-run gate's
+record for the next run from `main`. Move 17's runs are not touched (batch 78 says why).
+(4) **The scoring floor.** `data-raw/habitat_variants_score.R` defaults to `--floor=found`, which `research/habitat_scoring.md` says can hardly ever
+reject a loosening. Since #480 the script refuses ladder rows, and the flag sets only the label "floor of record" in a run's `stamp_score.txt`: a model or
+bundle variant is decided on the expected count whatever the flag says. The default becomes `expected`, so that the label names the count that decides; no
+verdict moves. The research file states the default and says that the flag picks the reading a run reports, and both sentences change with it.
+(5) Two passages of `RUNBOOK.md`: §8d's `--minutes-exclude=KTSU,OKAN` is said to be an example, since both groups have been measured again, and the last sentence of §6d's "Not yet" paragraph, on discharge from wet, goes, since
+the export has read it since #331.
+(6) With them, one line #203's audit turns up: the `--bcfp` views of `data-raw/build_species_views.R` join the mapping codes on `id_segment`
+alone, so on a schema that holds more than one group a segment repeats once for each group that uses its number. The join takes `watershed_group_code` too, and a view then has as many
+rows as `streams`, shown in a scratch schema and never in one move 17 is building. An old map helper, `data-raw/maps/_lnk_map_compare.R`, has the same join on
+a table link no longer writes, and is left. #203 stays open, a single: the pull request names it without closing it.
+
+**Gate:** whether the habitat export carries the records behind each lifted barrier (`barrier_override_evidence`). (a) Recommended: no. The records stay in the database
+of the machine that built them, where the one reader found, in the knowledge repository, takes them, and `RUNBOOK.md` §6d, which says nothing of them today, gains a sentence that they are left out on purpose. Nothing
+published changes. (b) yes, as a third table for each group from the next export on. Someone who reads the published barriers can then see which
+fish records lifted one; the records' keys and dates become public with the rest when `habitat/fwa/v1/` is opened, link's own sightings among them.
+A link from before the change refuses a one-group run against an export that holds the third table, so every machine is updated first. `default`, as
+move 17 publishes it, will not hold it until it is exported again, and move 25 may change the table's columns once more. For the builder: one-group runs
+fetch every table in `.lnk_export_group_tables()` and refuse a manifest that lists others, so the new reader takes both kinds of export and does not load
+this table; its two `date` columns have no Parquet mapping yet; and the last ten files on the Touches line are edited for this answer alone. If it proves more than a small change, it becomes an issue of its own.
+
+**Done when:** #725's six boxes are ticked, the export's by the owner's answer, and (6)'s view has as many rows as `streams` on two or more
+groups.
+Members: #725.
+
+### 81. fresh 0.69.0, and the tokens it moves
+
+- [ ] Carried by move 57, #747
+
+**Touches:** `DESCRIPTION`, `R/lnk_preflight_fresh.R`, `inst/extdata/vocabulary.csv`, `inst/extdata/configs/dictionary_parameters_fresh.csv`, `inst/extdata/configs/README.md`, `inst/extdata/configs/default_mad/README.md`, `inst/extdata/configs/default_minimal/README.md`, `inst/extdata/configs/default_minimal_mad/README.md`, `inst/extdata/configs/default_parent/README.md`, `inst/extdata/configs/default_tuned_xing/README.md`, `inst/extdata/configs/default_xing/README.md`, `tests/testthat/test-lnk_vocabulary.R`, `tests/testthat/test-lnk_gradient_parent.R`, `tests/testthat/test-lnk_log.R`, `research/output_vocabulary.md`, `research/habitat_thresholds.md`, `research/bcfp_segmentation_parity.md`, `RUNBOOK.md`, a new `data-raw/logs/fresh_pin_744/`
+
+#744 (pin fresh v0.69.0, whose `frs_barriers_minimal()` keeps a barrier on every blocked path, so cuts come back in 19 groups). What the plan has to know:
+(1) **After move 17's last run.** Its builds are on v0.68.1, and its branch takes `main` again before its next run that rents machines, so a pin merged before then would put two freshes in one set of builds.
+(2) **New tokens.** `RUNBOOK.md` ("Code changes can need a token too") has a change to this function retire and replace the `cut`
+tokens: `cut-full-top-5`, `cut-full-ssf-all-4` and `cut-min-2`, each with a successor on the same spec. `grad-parent-2` names `cut-min-2` in its spec, so it
+gets a successor too, on a spec that names the new one. Both columns take `next`, and the pull request is a minor bump. What follows, for `NEWS.md`: stored builds stand, but a group built again under a parent bundle is refused until both its
+networks are built at the new tokens, in any group and not in the 19 alone, and `data-raw/barriers_seed.R` refuses rows from an older build.
+(3) **Which release.** v0.69.0, or a later one that moves no output of link's. Two faults still open in fresh move access by more than this one (about 52 and 33 km): a release that holds either goes to the owner first.
+(4) **#744's last box, the rebuild of what is stored, is not this pull request's work.** The build files it as an issue of its own, naming move 57, before the pull request that closes #744. It is owed in the 19 groups #744 lists, in
+every build made on fresh 0.68.1 or earlier. The issue quotes the owner's decision of 2027-01-01 that the fix goes into the next province-wide rebuild, asks the owner how much is built again and whether it waits for the two faults in
+(3), and says that #203 is read before it.
+(5) The test builds take the groups #744 names, none of which has been built on the fix: some of CLRH, FINL, LNTH, NASC and TAHR. They go into scratch schemas, while no other build runs on that database. The stored builds of
+2027-01-01 can be the side before only where the source data is still what they read, and move 17's later runs load it again, so expect to build both sides.
+#741 (two rows of the dictionary on the parent stream near a confluence, true up to fresh 0.68.2). `inst/extdata/configs/README.md` is generated from the dictionary. Most of its rows,
+those two among them, name lines of code that no longer hold what they cite, in fresh and in link's own `R/lnk_barrier_overrides.R`, so read every line reference in its `consumed_by` column again at the new tag,
+after batch 82's last edit to `R/lnk_pipeline_prepare.R`, which one of them names.
+Gate: none. Closes when every box of #744 but the rebuild and both of #741's are ticked, every bundle resolves to live tokens, each changed flag in the test builds is explained, and the rebuild has its own
+issue.
+Members: #744, #741.
+
+### 82. A check that the reduced barriers hold
+
+- [ ] Carried by move 57, #747
+
+**Touches:** `R/lnk_pipeline_prepare.R`, `man/lnk_pipeline_prepare.Rd`, `tests/testthat/test-lnk_pipeline_prepare.R`, `tests/testthat/test-lnk_pipeline_load.R`, `RUNBOOK.md`, a new `data-raw/logs/barriers_hold_740/`
+
+#740 (after each species' reduction, every barrier is in the reduced table or has a kept one at or below it, or the group stops). What the plan has to know:
+(1) It comes after batch 81 in the same branch: on fresh 0.68.1 the check stops the groups that lost a cut.
+(2) The place is the loop in `.lnk_pipeline_prep_minimal()`, right after the call to `fresh::frs_barriers_minimal()`, where `barriers_<sp>` and `barriers_<sp>_min` both still stand in the
+working schema.
+(3) The rule is the issue's. On one line the measures alone answer: the kept barrier is the same one, a lower one, or no more than the tolerance above. Between two lines `fwa_upstream()` answers. Asked on one line too, it
+can contradict the measures, and the fault passes. On one line fresh itself wants both the function's yes and the lower measure, so the check is the looser of the two there.
+(4) The tests of this step run on a stand-in connection that records statements and returns no rows, so the check is a function of its own that they can replace. The two new tests in the issue, the
+reduction that drops a needed barrier and the one on ordinary codes, run on a database.
+(5) `R/lnk_pipeline_prepare.R` voids the pre-run gate's record, as the pin does, so one gate on the branch, after both batches, serves #744's box. The release then fills `next` in the vocabulary, which voids that record too, so
+the gate runs again at the release commit before the next provincial run (`RUNBOOK.md` §8d).
+(6) The time it adds is measured on the largest groups, against each group's whole build, and goes into `RUNBOOK.md` with what to do when it stops a group.
+Gate: none. Closes when #740's five boxes are ticked.
+Members: #740.
+
+### 83. Cloud machines in a province-wide build under a parent bundle
+
+- [ ] Carried by move 58, #748
+
+**Touches:** `data-raw/study_area_run.sh`, `data-raw/study_area_hosts.sh`, `data-raw/schema_consolidate.R`, `data-raw/snapshot_bcfp.sh`, a new `data-raw/parent_inputs_ship.R`, `data-raw/pretest.R`, `data-raw/pretest_inputs.csv`, `data-raw/README.md`, `inst/extdata/configs/default_parent/README.md`, `inst/extdata/configs/default_parent/config.yaml`, `inst/extdata/configs/default_tuned_parent/config.yaml`, `research/minimal_network.md`, `tests/testthat/test-driver_config.R`, `tests/testthat/test-study_area_hosts.R`, `tests/testthat/test-schema_consolidate.R`, a new `tests/testthat/test-parent_inputs_ship.R`, `RUNBOOK.md`, a new `data-raw/logs/parent_hosts_743/`; also the cloud machines' prep script and its test, in words because the scan of public text refuses their names
+
+#743 (send each cloud machine the rows a parent build reads, so that it can share the province with the machine that holds them). What the plan has to know:
+(1) **After move 17, and after #745.** The copy is timed on a database that move 17's runs keep busy until they end, and the hours to compare with are those its `default_parent` run records. #745 changes the same driver files.
+(2) **Measure first.** The issue's own rule: where the copy takes most of the hours it saves, it is closed and says so.
+(3) **Of the minimal network, only its `log` rows have to travel.** The two judgements read the minimal network's `log` rows and never its `streams` (`.lnk_streams_parent_builds()`, `.lnk_gradient_parent_apply()`), so that is one
+`streams` table of about 9 GB for the province, and not two. Whether any barrier rows have to travel is the first box's question: a run on exact lists under another bundle sends none, and its recompute
+settles access at the end.
+(4) **The source data is the hard part.** This build needs the data its full network was built on. Today a cloud machine's prep loads that day's data, and the driver refuses a run with cloud machines unless the machine that starts it loads again too.
+That load moves the crossings, and the build then refuses its groups. So the driver's rule gets an exception for a parent bundle, the machines take their source tables from the machine that starts the run, and the check compares them with what
+the full build's `log_input` recorded, where today it compares machines with each other. `RUNBOOK.md` §8d says to build such a chain without cloud machines, and changes with it.
+(5) **The proof builds one group new, and touches no stored build:** both networks, the parent rows, then the parent build on each of the two machines, all in scratch schemas and on one load of the source data. A parent bundle names its
+minimal network by bundle and takes that bundle's own schema, so scratch schemas need a pair of bundles that stand on the branch for the test alone and are gone before the merge. Built so, the proof does not depend on whether
+move 57 has merged.
+(6) `R/lnk_gradient_parent.R` does not change. Both judgements are expected to pass on a cloud machine as they stand, and the proof shows whether they do.
+(7) For `NEWS.md`: the driver and `data-raw/schema_consolidate.R` are files the pre-run gate watches, so the merge voids its record, and a parent table then pairs only two networks built on the same side of it.
+(8) Five files say that such a build runs on one machine only: `RUNBOOK.md`, the bundle's `README.md`, `research/minimal_network.md` and the two `config.yaml` files named above. A `config.yaml` is hashed whole (`.lnk_config_hash()`), so
+correcting those two moves the `config_hash` of `default_parent`, `default_tuned_parent` and `default_tuned_review` with no output changed: their stored builds then read as another bundle's, and `data-raw/barriers_seed.R` refuses them as a source.
+So the plan says whether the two sentences change with this pull request or with the next rebuild of those bundles, and `NEWS.md` says which.
+
+**Gate:** whether one cloud machine is rented for the measurement and the proof. (a) Recommended: yes, one machine for up to a day, about 6 dollars at the 0.25 dollars an hour of the January runs. It
+holds copies only, and is deleted at the end. (b) no. The time the copy would take is an estimate from its size, and the change is tested without a real machine. The group built both ways then becomes an issue of its own, and a province-wide run does not use
+the change until that is done.
+
+**Done when:** #743's boxes are ticked, the group built both ways in this move or, under (b), in an issue of its own; or the measured copy takes most of the hours it saves and #743 is closed with those numbers.
+Members: #743.
+
 ## Singles
 
-- #203: a globally unique `id_segment` re-models every persist schema and changes the export key. fresh's half is done (v0.64.0, 2026-12-24): it keeps the number per watershed group and matches rows on the parent line and both measures where both tables carry them, so what is left is link's own choice, best read again when link's fresh pin reaches v0.64.0.
+- #203: a globally unique `id_segment` re-models every persist schema; the export's key is the stream line and its measures, and stays. fresh's half is done (v0.64.0, 2026-12-24): it keeps the number per watershed group and matches rows on the parent line and both measures where both tables carry them, so what is left is link's own choice. link's pin passed that version on 2026-12-31 (v0.68.1, #730) and no output moved. Move 56 mended the one live join that used the number alone (PR #742). The change would owe a new province-wide build of every schema, so read it again before the provincial builds that follow move 17's; batch 81 files the issue for the next of them.
 - #366: the downstream checks reviewed against fwapg's walk measurement; waits on fwapg#36.
 - #224: why bcfishpass flags reservoir-inflow sub-basins dam-free; a question about bcfishpass, no link change.
 - #270: fwapg's load trace as `loader` rows; move 6 (PR #485) shipped the wrapper, which can be checked only at the next Freshwater Atlas reload.
+- #735: eleven presence calls to check against McPhail (2007), and the native-or-introduced table; split from #725, and waits for the book, which the owner would have to get.
+- #745: a second try for a group whose statement hit its time limit. Its plan is on its own branch, parked on 2027-01-02, and its own pull request closes it. Move 17's later runs wait for it (the owner, 2027-01-02), and move 58 edits the same driver files after both.
 
 ## Closed and transferred
 
+- #730: closed 2026-12-31 by PR #733 (0.129.3), on its own: fresh v0.68.1 and crate v0.29.0 pinned before move 17's runs, no output moved.
+- #717: closed 2026-12-31 by PR #728 (0.129.0), on the publish track: no upper flow limit on westslope cutthroat rearing in `default` and `default_tuned`.
 - #711: closed 2026-12-30 by PR #716 (0.127.0), on the publish track: the Bulkley and Morice rebuilt under the 0.5 m outlet-drop rule for `default` and `default_tuned`, with a roll-up table and a crossing layer.
 - #700: closed 2026-12-29 by PR #701 (0.121.0), on the publish track: the Elk River in the habitat review groups, with westslope cutthroat's tuned rearing rule drawn (`default_tuned_review`).
 - #690: closed 2026-12-28 by PR #699 (0.120.0), on the publish track: no upper flow limit on chinook, coho and steelhead rearing in the tuned bundles.

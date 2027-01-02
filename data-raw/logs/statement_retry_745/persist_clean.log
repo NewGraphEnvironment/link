@@ -1,0 +1,4 @@
+[wsg_run_one] EUCH statement_timeout=2min
+[wsg_run_one] EUCH downstream check warn in 1.0 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 0.6, holders 0.0, fwa_absent 0.0, probe 0.4)
+[wsg_run_one] EUCH done in 1.7 min (persist=fresh_745)
+[wsg_run_one] EUCH dropped working_euch in 0.4 s

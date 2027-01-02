@@ -219,11 +219,11 @@ Before any modelling run, state what is being chosen and get an answer: **config
 
 ### A vocabulary row names its release `next`; the release fills it
 
-A row added to `inst/extdata/vocabulary.csv` carries `next` in `introduced`, and a token retired on a branch carries `next` in `retired`. The PR changes no version and its body says `Bump: minor`. At the release, once the new version is in `DESCRIPTION` and `NEWS.md`, the merging session runs `Rscript data-raw/vocabulary_version_fill.R <version>` in the release tree and stages the file with the release commit. It needs git and R and no installed package. A merge that cuts no version leaves `next` for the next one.
+A row added to `inst/extdata/vocabulary.csv` carries `next` in `introduced`, and a token retired on a branch carries `next` in `retired`. The PR changes no version and its body says `Bump: minor`. At the release `/gh-pr-merge` runs `.claude/release_hook`, which fills the version in and stages the file. A release cut without it runs `Rscript data-raw/vocabulary_version_fill.R <version>` by hand, once the new version is in `DESCRIPTION` and `NEWS.md`, and stages the file with the release commit. The script needs git and R and no installed package. A merge that cuts no version leaves `next` for the next one.
 
 **Why:** the merge cuts the version, so a branch cannot know it, and two token releases in flight would name the same one (#523).
 
-**How to apply:** the reader refuses anything there but a version or `next`; the append-only test lets `next` become a version, never the reverse ("merge main" means the default branch has released the row). Until `/gh-pr-merge` runs the fill itself, run it at its step 7, stage at step 8, then check the tag's last two fields:
+**How to apply:** the reader refuses anything there but a version or `next`; the append-only test lets `next` become a version, never the reverse ("merge main" means the default branch has released the row). After the release, check the tag's last two fields:
 
 ```bash
 f=$(mktemp) && git show v<version>:inst/extdata/vocabulary.csv > "$f" && awk -F, 'NR > 1 && ($NF ~ /next/ || $(NF-1) ~ /next/) { n++ } END { print (NR > 1 ? n + 0 : "EMPTY") }' "$f"
@@ -237,7 +237,7 @@ A bundle file copied from bcfishpass stays byte for byte as published, and the w
 
 **Why:** an edit inside a copy hides what link adds, and the sync then reports drift forever or overwrites it. As rows with reasons, link's departures can be read, offered upstream one by one, and retired when bcfishpass adopts them (operator, #429).
 
-**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell goes in the overlay, where the loader takes one on that file. An overlay on the thresholds or the method table is loaded and never modelled, so never write one. Which files take an overlay is in `RUNBOOK.md` §7, "Copies and overlays"; where a threshold is changed is in "Where habitat thresholds live".
+**How to apply:** a copy that reads badly is fixed in link's reader, not the file. A new column or cell goes in the overlay, where the loader takes one on that file. An overlay on a file the model reads by path (the thresholds, the method table, `species_modelled`, the mapping-code rules) is refused when the bundle loads. Which files take an overlay is in `RUNBOOK.md` §7, "Copies and overlays"; where a threshold is changed is in "Where habitat thresholds live".
 
 ### Groom inputs before the engine; never add a switch inside it
 
@@ -757,7 +757,7 @@ fenced block, ready to paste. Never prefix it with `!`: here it does not run, or
   dropped flag shows before anything is written.
 - **Several commands go on one line.** A multi-line paste can run only its first line, with no
   error: join them with `&&` or a `for` loop over the list, still short enough not to wrap;
-  past that, hand one per turn.
+  past that, or for a hidden value, hand one per turn.
 
 **A file under `~/Downloads` may be unreadable by the agent process.** Probe with
 `ls ~/Downloads >/dev/null 2>&1 && echo readable || echo blocked`; Desktop and Documents are
@@ -1034,7 +1034,7 @@ Skip names that start with a dot when you list inputs with `pathlib.Path.glob()`
 # Code Check — R
 Traps in R: the language and base/utils behaviour, package internals (`R CMD build`, `.Rbuildignore`, roxygen, lintr, `data-raw/`, testthat, pak), and the DBI/duckdb/arrow data layer.
 
-*Index only: each rule's heading and first sentence. 51 rules no review has applied are left out; `/code-check` still lists them. The full text is soul's `conventions/code-check-r.md`; read it before writing or reviewing code in its area. `/code-check` loads it in full.*
+*Index only: each rule's heading and first sentence. 52 rules no review has applied are left out; `/code-check` still lists them. The full text is soul's `conventions/code-check-r.md`; read it before writing or reviewing code in its area. `/code-check` loads it in full.*
 
 ### Read-back shape must match write-back shape
 A script that reads a file and writes it **back to the same path** is idempotent only if the reader accepts what the writer produces.
@@ -1104,6 +1104,9 @@ Set whole named fields, `x[names(val)] <- val`, with every element of `val` name
 
 ### A database driver's value is not a base R type — and it fails twice
 A column fetched through DBI does not arrive as the base type its SQL type suggests.
+
+### RPostgres can commit nothing and still return TRUE
+Run optional queries under a savepoint.
 
 ### A value compared as `::text` in SQL has PostgreSQL's spelling, not R's
 Write native types from R and cast once in SQL.
@@ -1312,7 +1315,7 @@ Refit a mixed count or binary model at `nAGQ = 25` before reading its AIC or slo
 # Code Check — Shell
 Tool-level traps in bash, sed, git and `gh`, and in the host toolchain those commands depend on.
 
-*Index only: each rule's heading and first sentence. 28 rules no review has applied are left out; `/code-check` still lists them. The full text is soul's `conventions/code-check-shell.md`; read it before writing or reviewing code in its area. `/code-check` loads it in full.*
+*Index only: each rule's heading and first sentence. 30 rules no review has applied are left out; `/code-check` still lists them. The full text is soul's `conventions/code-check-shell.md`; read it before writing or reviewing code in its area. `/code-check` loads it in full.*
 
 ### Reading a file line-by-line drops the last line without a trailing newline
 - `while IFS= read -r line; do ...; done < file` skips a final line that has no newline after it.
@@ -2389,16 +2392,23 @@ and each missing piece fails quietly in its own way. Verify anything structural 
 cross-references — against the built page the first time you use it. Numbered captions
 are not on the site at all: `r-packages.md`, Vignettes, says why and what `as_is` costs.
 
-## Tables in an article: a footnote goes through kableExtra on an HTML kable
+## Tables in an article: a note goes in a paragraph under the table
 
-Write a table that needs a note as `knitr::kable(x, format = "html", caption = ) |>
-kableExtra::kable_styling(full_width = FALSE) |> kableExtra::footnote(general = , general_title = "")`,
-with `kableExtra` in `Suggests`. A pandoc footnote is dropped (above), and a note long enough to
-need one does not belong in the caption. Both pieces matter: `footnote()` on a bare `kable()`
-numbers the caption twice ("Table 2: Table 3:") and writes `NA` into the table's `style`
-attribute, and adding `kable_styling()` without `format = "html"` still doubles the caption.
+A footnote, `gt`'s and `flextable`'s included, is as wide as its table, so under a wide one a phone
+reader scrolls sideways. A caption is as wide too: keep `chf_kable()`'s short, and name a wide
+`chf_lt()` table in the text above, not in `caption_text`, which a phone does not show.
 
-*10 lines of evidence for the rules above are in `conventions/pkgdown-publishing.md`.*
+Build the table with `chef::chf_kable(x, caption_text = , scroll = FALSE, row.names = FALSE)` or
+`chef::chf_lt(x)` (`chef` in `Suggests` and `Remotes`).
+
+Keep a footnote for a short mark on a table that fits a phone: `chf_kable(footnote_text = )`, or
+`knitr::kable(x, format = "html", caption = ) |> kableExtra::kable_styling(full_width = FALSE) |>
+kableExtra::footnote(general = , general_title = "")`, with `kableExtra` in `Suggests`. Both pieces
+matter: `footnote()` on a bare `kable()` numbers the caption twice ("Table 2: Table 3:") and
+writes `NA` into the table's `style` attribute, and adding `kable_styling()` without
+`format = "html"` still doubles the caption. A pandoc footnote is dropped (above).
+
+*22 lines of evidence for the rules above are in `conventions/pkgdown-publishing.md`.*
 
 # Planning Conventions
 How Claude manages structured planning for complex tasks using planning-with-files (PWF).
@@ -2802,7 +2812,7 @@ exclusions: list(
 
 ### Scaffold checklist
 
-- Right after `gh repo create`, the repo's `ecosystem.yml` row, with a tagline, in its own soul PR with soul's README re-rendered (`uv run --script scripts/ecosystem/ecosystem_registry.py render --readme README.md`), merged within 7 days, when the daily registry check starts failing a repo with no row
+- Right after `gh repo create`, the repo's `ecosystem.yml` row, with a tagline, in its own soul PR with soul's README re-rendered (`uv run --no-config --locked --script scripts/ecosystem/ecosystem_registry.py render --readme README.md`), merged within 7 days, when the daily registry check starts failing a repo with no row
 - `usethis::create_package(".")`
 - `usethis::use_mit_license("New Graph Environment Ltd.")`; `Authors@R` as in `/citation-cff`
 - `usethis::use_testthat(edition = 3)`, with one real test: git keeps no empty `tests/testthat/`, and testthat aborts on one with `No test files found.`

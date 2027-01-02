@@ -1,0 +1,98 @@
+
+=== run under verification ===
+         run_uid          | run_label | n_attempted | n_completed | n_hosts |   bcfp_reference    | bcfp_pin_source |            started            |           finished            
+--------------------------+-----------+-------------+-------------+---------+---------------------+-----------------+-------------------------------+-------------------------------
+ 20270102_195829-745proof | 745-proof |           1 |           1 |       1 | v0.7.15-60-gff36d9f | ledger          | 2027-01-02 20:00:20.672946+00 | 2027-01-02 20:05:46.231339+00
+(1 row)
+
+ scope_assertion 
+-----------------
+ expected_n = 1
+(1 row)
+
+
+=== 1. Provenance per host ===
+ host | n_wsg | has_link_sha | has_fresh_sha | has_fwapg_sha | has_obs_version | n_finished | has_bcfp_version | n_dirty | n_dirty_unknown |          first_done           |           last_done           
+------+-------+--------------+---------------+---------------+-----------------+------------+------------------+---------+-----------------+-------------------------------+-------------------------------
+ dispatcher   |     2 |            2 |             2 |             2 |               2 |          1 |                2 |       0 |               0 | 2027-01-02 20:05:46.231339+00 | 2027-01-02 20:05:46.231339+00
+(1 row)
+
+
+=== 1b. Provenance verdict (per host) ===
+ host | verdict 
+------+---------
+ dispatcher   | OK
+(1 row)
+
+
+=== 1c. Started but never finished (must be empty, or every row superseded) ===
+ host | watershed_group_code |          date_start           |                            notes                             | superseded 
+------+----------------------+-------------------------------+--------------------------------------------------------------+------------
+ dispatcher   | EUCH                 | 2027-01-02 20:00:20.672946+00 | link#386 guard(warn): 23 group(s) on its lines holding no ba | t
+(1 row)
+
+
+=== 2. The distinct SHAs -- all hosts must agree ===
+                 link_sha                 |                fresh_sha                 |                fwapg_sha                 | bcfp_model_version  |    bcfp_date_completed    
+------------------------------------------+------------------------------------------+------------------------------------------+---------------------+---------------------------
+ 7a9bfd9607761e9f43246c76cdf845f73041efa9 | 4102bbc9c661359638723fb2a9b901b17c005575 | 9d1ed83bb53a75f66214087568bcbec99b8bf8ce | v0.7.15-60-gff36d9f | 2026-12-23T03:42:22+00:00
+(1 row)
+
+
+=== 2b. Inputs every host must agree on (must be one row) ===
+ n_distinct_input_sets | verdict 
+-----------------------+---------
+                     1 | OK
+(1 row)
+
+
+=== 2c. Loaded inputs every host must agree on (link#451) ===
+           table_name            | n_versions | n_no_version | n_md5 | n_no_md5 | verdict 
+---------------------------------+------------+--------------+-------+----------+---------
+ bcfishobs.observations          |          1 |            0 |     0 |        1 | OK
+ cabd.dams                       |          0 |            1 |     1 |        0 | OK
+ fresh.modelled_stream_crossings |          1 |            0 |     0 |        1 | OK
+ whse_fish.pscis_assessment_svw  |          0 |            1 |     1 |        0 | OK
+(4 rows)
+
+
+=== 3. Coverage: every WSG of this run has streams rows ===
+ wsg  | n_segments 
+------+------------
+ EUCH |       7659
+(1 row)
+
+
+=== 4. Modelled vs recomputed -- the difference, per WSG ===
+ wsg  | modelled | recomputed |          model_done           |        recompute_done         | state 
+------+----------+------------+-------------------------------+-------------------------------+-------
+ EUCH | t        | t          | 2027-01-02 20:05:46.231339+00 | 2027-01-02 20:06:28.034226+00 | ok
+(1 row)
+
+
+=== 5. Whole-schema picture: the mixture this run leaves behind ===
+ wsg_in_streams 
+----------------
+              2
+(1 row)
+
+ wsg_with_any_log 
+------------------
+                2
+(1 row)
+
+ runs_ever_labelled 
+--------------------
+                  4
+(1 row)
+
+
+=== 6. ASSERTIONS (raise, so this script can actually fail) ===
+psql:data-raw/study_area_verify.sql:1104: NOTICE:  NOTE: 1 failed attempt(s) superseded by a finished row of the same run_uid: EUCH
+psql:data-raw/study_area_verify.sql:1104: NOTICE:  NOTE: 1 group(s) recomputed unchecked, the post-condition overridden (reason in fresh_745.log_recompute.notes; link#546): EUCH
+psql:data-raw/study_area_verify.sql:1104: NOTICE:  one holder per position (link#386): judged 1 group(s) built at 0.93.0 or later
+psql:data-raw/study_area_verify.sql:1104: NOTICE:  PSCIS placement (link#529): judged 1 group(s) built at 0.96.0 or later
+psql:data-raw/study_area_verify.sql:1104: NOTICE:  PASS: run 20270102_195829-745proof -- 1 WSG(s), all modelled, recomputed, settled, segmented and provenanced
+DO
+
+=== verify: OK ===

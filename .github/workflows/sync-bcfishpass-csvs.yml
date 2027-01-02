@@ -1,6 +1,6 @@
 # Weekly sync of bcfishpass-sourced override CSVs from the NGE-owned
-# bucket s3://fresh-bc/bcfishpass/ (populated by NewGraphEnvironment/db_newgraph
-# weekly Wed 12:00 UTC, pinned to the SHA from the latest successful
+# bucket s3://fresh-bc/bcfishpass/ (populated by a dump managed outside this repo,
+# weekly Wed 10:00 UTC, pinned to the SHA from the latest successful
 # smnorris/bcfishpass:ng-prod run).
 #
 # Drift kinds:
@@ -25,15 +25,15 @@
 # Cadence rationale: bcfishpass tunnel rebuilds Tuesdays ~13:25 PDT
 # (smnorris/bcfishpass:ng-prod scheduled run); finishes Tue 9:15 PM PDT
 # best, Tue 11:31 PM PDT worst observed (Wed 04:15-06:31 UTC; n=2).
-# NewGraphEnvironment/db_newgraph dumps to s3://fresh-bc at Wed 3 AM
+# The dump job, managed outside this repo, writes to s3://fresh-bc at Wed 3 AM
 # PDT (10:00 UTC), 3.5h past worst-case completion. The dump itself
 # completes in ~30 s. This workflow runs at Wed 4 AM PDT (11:00 UTC),
-# 1h after the upstream dump. Host snapshot scripts (M4, M1, cypher)
+# 1h after the upstream dump. Host snapshot scripts
 # fire at Wed 5 AM PDT (12:00 UTC), 1h after this. Users wake to a
 # fully-fresh local fwapg.
 #
-# Source flipped from gh api -> s3://fresh-bc on 2026-05-07 (link#117 +
-# NewGraphEnvironment/db_newgraph#4 / PR #5). Eliminates GitHub-API
+# Source flipped from gh api -> s3://fresh-bc on 2026-05-07 (link#117 and
+# its upstream counterpart). Eliminates GitHub-API
 # SHA-walking and pins each sync to the exact rebuild SHA.
 #
 # Two jobs. `compare` installs link, runs the sync and link's test suite,
@@ -53,7 +53,7 @@ name: sync-bcfishpass-csvs
 
 on:
   schedule:
-    - cron: '0 11 * * WED'  # 11:00 UTC Wed = 4 AM PDT, 1h after upstream dump (db_newgraph#7 cadence)
+    - cron: '0 11 * * WED'  # 11:00 UTC Wed = 4 AM PDT, 1h after the upstream dump
   workflow_dispatch:
 
 permissions: {}

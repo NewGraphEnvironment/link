@@ -1179,7 +1179,8 @@ test_that("study_area_run.sh models with the gate off on both legs (#349)", {
   f <- testthat::test_path("..", "..", "data-raw", "study_area_run.sh")
   skip_if_not(file.exists(f), "data-raw is not shipped with the package")
   src <- readLines(f)
-  local_leg <- grep("Rscript data-raw/wsg_run_one.R \"\\$w\"", src) - 1L
+  # Each leg sets it for the loop over its groups (wsg_run_bucket.sh, link#745).
+  local_leg <- grep("^ *wsg_run_bucket dispatcher \"\\$CONFIG\"", src) - 1L
   expect_length(local_leg, 1L)
   expect_match(src[local_leg], "LNK_HABITAT_GATE=0", fixed = TRUE)
   # The ssh leg's command is built by remote_leg_cmd (study_area_remote.sh,
@@ -1188,7 +1189,7 @@ test_that("study_area_run.sh models with the gate off on both legs (#349)", {
   remote <- readLines(testthat::test_path("..", "..", "data-raw", "study_area_remote.sh"))
   # Comment lines may name the script; only the command counts.
   remote <- grep("^\\s*#", remote, invert = TRUE, value = TRUE)
-  ssh_leg <- grep("wsg_run_one.R", remote, value = TRUE)
+  ssh_leg <- grep("bash data-raw/wsg_run_bucket.sh", remote, value = TRUE)
   expect_length(ssh_leg, 1L)
   expect_match(ssh_leg, "export LNK_HABITAT_GATE=0 &&", fixed = TRUE)
 })

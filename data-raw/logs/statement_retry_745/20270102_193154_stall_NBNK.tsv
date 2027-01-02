@@ -1,0 +1,5 @@
+sampled_utc	wsg	role	pid	leader_pid	blocks_pid	state	wait_event_type	wait_event	query_start	query	load1	load5	load15	n_active
+2027-01-02T19:38:08Z	NBNK	leader	58552			active	Timeout	PgSleep	2027-01-02T19:37:07Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	10.4	13.43	16.93	1
+2027-01-02T19:38:24Z	NBNK	leader	58552			active	Timeout	PgSleep	2027-01-02T19:37:07Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	10.21	13.23	16.8	1
+2027-01-02T19:38:38Z	NBNK	leader	58552			active	Timeout	PgSleep	2027-01-02T19:37:07Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	9.82	12.99	16.65	1
+2027-01-02T19:38:54Z	NBNK	leader	58552			active	Timeout	PgSleep	2027-01-02T19:37:07Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	8.98	12.65	16.47	1

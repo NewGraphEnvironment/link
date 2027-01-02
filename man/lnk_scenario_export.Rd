@@ -56,6 +56,7 @@ into PostgreSQL.
 <root>/segment/config=<config>/species=<sp>/part-<code>.parquet
 <root>/barriers/config=<config>/part-<group>.parquet
 <root>/barrier_overrides/config=<config>/part-<group>.parquet
+<root>/barrier_override_evidence/config=<config>/part-<group>.parquet
 <root>/dependencies/rule=line.parquet
 <root>/inputs/<cabd_dams|pscis_assessment>/<content md5>.parquet
 <root>/provenance/run_uid=<uid>/run_id=<id>/\{log,log_input\}.parquet
@@ -80,6 +81,11 @@ logged fill, so \verb{*_ratio_mad} agrees with the flags.
 \item \strong{Ratios.} Use the thresholds the run logged at its \code{config_hash}. A build
 that logged none (before link's #282) has NA ratios for spawning and
 rearing.
+\item \strong{What an override rests on.} \code{barrier_override_evidence} lists, for each
+barrier lifted for a species, the fish records (key, recorded code, date
+and group) or habitat rows that lifted it, with the rule as applied. A
+build from before link 0.84.0 recorded none: its group has no such part,
+and a message names it.
 \item \strong{Bundle files.} Published under \verb{config/} only when today's bundle
 hashes the same as the build; otherwise the manifest records why not.
 \item \strong{Provenance.} Written once: a provenance file that already exists with

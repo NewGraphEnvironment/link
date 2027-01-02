@@ -62,7 +62,7 @@
 #   3. Every put goes on one pool of LNK_PUBLISH_JOBS aws processes (default
 #      8; link#488, where one at a time took 53 min for a province): parts,
 #      per-group parts whose ETag is not already their md5 (barriers/,
-#      barrier_overrides/, #465), tiles whose ETag is not already their md5
+#      barrier_overrides/, #465; barrier_override_evidence/, #725), tiles whose ETag is not already their md5
 #      (tiles/, #335), the roll-up table under the same test (rollup/, #631),
 #      the dependency map (replaced), and the new
 #      provenance/ and config/ keys, which go with --if-none-match, so they are
@@ -78,7 +78,8 @@
 #      another publish got there first, PUBLISH stops before step 6: this
 #      root's parts are already up, and the message says what repairs that. A
 #      publish whose own manifest is not up yet is not seen: run one at a time.
-#   6. Keys under segment/, barriers/, barrier_overrides/, tiles/ and rollup/
+#   6. Keys under segment/, barriers/, barrier_overrides/,
+#      barrier_override_evidence/, tiles/ and rollup/
 #      that the manifest no longer names are deleted (on the pool). Nothing outside
 #      them is ever deleted.
 #   7. The published manifest is read back and must list the same parts,
@@ -506,8 +507,8 @@ if (identical(Sys.getenv("LNK_PUBLISH"), "1")) {
                                   m$tiles_diff, m$rollup),
                                 function(p) p$key, character(1)), sep = "/")
   stale <- character(0)
-  for (d in c("segment", "barriers", "barrier_overrides", "tiles",
-              "rollup")) {
+  for (d in c("segment", "barriers", "barrier_overrides",
+              "barrier_override_evidence", "tiles", "rollup")) {
     seg <- paste0(prefix, "/", d, "/")
     keys <- names(.lnk_publish_list(bucket, seg, "etag"))
     st <- setdiff(keys, named)

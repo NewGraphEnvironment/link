@@ -104,6 +104,16 @@ local_export_fixture <- function(conn, env = parent.frame()) {
                   link:::cols_barrier_overrides, collapse = ", ")))
   DBI::dbExecute(conn, sprintf(
     "INSERT INTO %s.barrier_overrides VALUES (10, 50, 'CH', 'ADMS')", schema))
+  # what that override rests on (#434): one dated record, one with no date
+  DBI::dbExecute(conn, sprintf("CREATE TABLE %s.barrier_override_evidence (%s)",
+    schema, paste(names(link:::cols_barrier_override_evidence),
+                  link:::cols_barrier_override_evidence, collapse = ", ")))
+  DBI::dbExecute(conn, sprintf(
+    "INSERT INTO %s.barrier_override_evidence VALUES
+       (10, 50, 'CH', 'observation', 'rec-b', 'CO', '1995-08-02', 'LFRA', 1,
+        '1990-01-01', 'CH;CO', 20, 'own', 'ADMS'),
+       (10, 50, 'CH', 'observation', 'lnk_000009', 'CH', NULL, 'ADMS', 1,
+        NULL, 'CH;CO', 20, 'own', 'ADMS')", schema))
 
   DBI::dbExecute(conn, sprintf(
     "CREATE TABLE %s.discharge (linear_feature_id bigint,
@@ -127,16 +137,17 @@ local_export_fixture <- function(conn, env = parent.frame()) {
   DBI::dbExecute(conn, sprintf(
     "INSERT INTO %s.log (run_id, watershed_group_code, date_start, date_end,
                          run_uid, host, config_name, config_hash,
-                         discharge_fill, schema_persist, species, link_sha)
+                         discharge_fill, schema_persist, species, link_sha,
+                         link_version)
      VALUES
        ('r1', 'ADMS', '2026-10-01T00:00:00Z', '2026-10-01T01:00:00Z', 'U1',
-        'h1', 'testcfg', 'sha256:A', false, '%1$s', '{BT}', 'abc'),
+        'h1', 'testcfg', 'sha256:A', false, '%1$s', '{BT}', 'abc', '0.129.3'),
        ('r2', 'BULK', '2026-10-01T00:00:00Z', '2026-10-01T01:00:00Z', 'U1',
-        'h1', 'testcfg', 'sha256:A', false, '%1$s', '{CO}', 'abc'),
+        'h1', 'testcfg', 'sha256:A', false, '%1$s', '{CO}', 'abc', '0.129.3'),
        ('r0', 'LFRA', '2026-08-01T00:00:00Z', '2026-08-01T01:00:00Z', NULL,
-        'h2', 'othercfg', 'sha256:B', NULL, '%1$s', '{BT}', 'old'),
+        'h2', 'othercfg', 'sha256:B', NULL, '%1$s', '{BT}', 'old', '0.60.0'),
        ('r3', 'LFRA', '2026-09-01T00:00:00Z', '2026-09-01T01:00:00Z', NULL,
-        'h2', 'testcfg', 'sha256:B', NULL, '%1$s', '{BT}', 'def')",
+        'h2', 'testcfg', 'sha256:B', NULL, '%1$s', '{BT}', 'def', '0.129.3')",
     schema))
   DBI::dbExecute(conn, sprintf(
     "INSERT INTO %s.log_recompute (recompute_id, watershed_group_code,
@@ -154,7 +165,7 @@ local_export_fixture <- function(conn, env = parent.frame()) {
 
 # A second schema's copy of the fixture's barrier tables, every group's rows.
 export_copy_barriers <- function(conn, from, to) {
-  for (t in c("barriers", "barrier_overrides")) {
+  for (t in c("barriers", "barrier_overrides", "barrier_override_evidence")) {
     DBI::dbExecute(conn, sprintf(
       "CREATE TABLE %s.%s AS SELECT * FROM %s.%s", to, t, from, t))
   }

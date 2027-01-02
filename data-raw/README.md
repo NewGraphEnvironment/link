@@ -31,8 +31,8 @@ One-time setup so `lnk_pipeline_crossings()` (link#138) and parity comparisons c
 
 | Host | GDAL | bcdata | Canonical installer |
 |------|------|--------|---------------------|
-| M4 / m1 (macOS) | Homebrew (`brew install gdal`) | `uv tool install bcdata==0.16.0.post1` | `kdot install_geo.sh` |
-| cypher (Ubuntu) | conda-forge via micromamba | `uv tool install bcdata==0.16.0.post1` | rtj cloud-init |
+| A Mac | Homebrew (`brew install gdal`) | `uv tool install bcdata==0.16.0.post1` | Homebrew; uv with `brew install uv`; `psql` with `brew install libpq && brew link --force libpq` |
+| A cloud host (Ubuntu) | conda-forge via micromamba | `uv tool install bcdata==0.16.0.post1` | its cloud-init |
 
 #### Verify your setup
 
@@ -78,7 +78,8 @@ After running this script, `lnk_pipeline_crossings()` (link#138) and `lnk_pipeli
 
 | Script | Calls | Purpose |
 |--------|-------|---------|
-| `study_area_run.sh` | `study_area_wsgs.R`, `wsg_run_one.R`, `schema_consolidate.R`, `study_area_compare.R` | **Lean tunnel-free, M1-as-dispatcher** study-area parity runner (link#175). No M4, no `:63333`. Drainage-closed DS-first buckets (one study area per host), per-WSG soft-fail, consolidate cyphers→M1, burn, tunnel-free `lnk_compare_mapping_code` → CSV. Full procedure + gotchas: `research/study_area_run.md`. |
+| `study_area_run.sh` | `study_area_wsgs.R`, `wsg_run_bucket.sh`, `wsg_run_one.R`, `schema_consolidate.R`, `study_area_compare.R` | **Lean tunnel-free, one machine as dispatcher** study-area parity runner (link#175). No second Mac, no `:63333`. Drainage-closed DS-first buckets (one study area per host), per-WSG soft-fail, consolidate cloud hosts→dispatcher, burn, tunnel-free `lnk_compare_mapping_code` → CSV. Full procedure + gotchas: `research/study_area_run.md`. |
+| `wsg_run_bucket.sh` | `wsg_run_one.R` | The loop over one host's groups, the same on every host. It builds a group once more, straight away, when the statement bound cancelled its first try (exit status 75, `wsg_run_try.R`). RUNBOOK §8d, "A stuck group is built once more". |
 | `compare_bcfishpass_wsg.R` | `lnk_pipeline_*` family | Single-WSG end-to-end runner. Sources both connections (local fwapg + bcfp tunnel), runs the 6-phase pipeline, persists, emits comparison rollup tibble (link vs bcfp). The atomic unit of work in every multi-WSG run above. |
 
 ## Pipeline support
@@ -159,7 +160,7 @@ filenames where possible (newest-by-mtime wins).
 
 ## Disk capacity per worker host
 
-Trifecta workers (M1, cypher) hold short-lived per-WSG scratch + a
+Workers hold short-lived per-WSG scratch + a
 single bundle's persistent schema. Rough footprints on a 232-WSG run:
 
 | Working state | Disk on a worker |
@@ -170,13 +171,13 @@ single bundle's persistent schema. Rough footprints on a 232-WSG run:
 | fwapg base data (whse_basemapping, bcfishobs, etc.) | ~30–40 GB |
 | **Recommended free disk per worker (single bundle in flight)** | **60 GB minimum** |
 
-The 2026-05-04 cypher disk-full incident filled a 96 GB droplet with
+The 2026-05-04 cloud-host disk-full incident filled a 96 GB droplet with
 3 accumulated bundles + 60 working schemas at once. After the v0.29.0
 hygiene fixes (`compare_bcfishpass_wsg(cleanup_working = TRUE)` drops
 working schemas on completion; `schema_consolidate(keep_source = FALSE)`
 drops source persistent schema after successful pg_restore), a
 single-bundle-in-flight worker holds ~60 GB total — comfortable on the
-existing 96 GB cypher tier.
+existing 96 GB cloud-host tier.
 
 Per-run footprint is recorded in `data-raw/logs/bcfp_baselines.csv`
 (bcfp build + run label) — cross-reference with `du -sh` on

@@ -1,0 +1,27 @@
+[wsg_run_one] NBNK statement_timeout=2min
+[wsg_run_one] NBNK downstream check pass in 0.4 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 0.3, holders 0.0, fwa_absent 0.0, probe 0.0)
+[wsg_stall] NBNK	sampled_utc	wsg	role	pid	leader_pid	blocks_pid	state	wait_event_type	wait_event	query_start	query	load1	load5	load15	n_active
+[wsg_stall] NBNK	2027-01-02T19:52:38Z	NBNK	leader	60167			active	Timeout	PgSleep	2027-01-02T19:51:37Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	24.57	23.1	20.18	1
+[wsg_stall] NBNK	2027-01-02T19:52:54Z	NBNK	leader	60167			active	Timeout	PgSleep	2027-01-02T19:51:37Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	23.44	22.92	20.17	1
+[wsg_stall] NBNK	2027-01-02T19:53:08Z	NBNK	leader	60167			active	Timeout	PgSleep	2027-01-02T19:51:37Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	22.66	22.77	20.16	1
+[wsg_stall] NBNK	2027-01-02T19:53:24Z	NBNK	leader	60167			active	Timeout	PgSleep	2027-01-02T19:51:37Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	21.19	22.44	20.09	1
+[wsg_run_one] NBNK TIMEOUT after 2min: SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG
+[wsg_run_one] NBNK stall samples: the [wsg_stall] NBNK lines above (20270102_194241_stall_NBNK.tsv in a driver run)
+Error: Failed to fetch row : ERROR:  canceling statement due to statement timeout
+[wsg_run_bucket] NBNK try 1: cancelled at the statement bound after 2.0 min
+[wsg_run_one] NBNK statement_timeout=2min
+[wsg_run_one] NBNK downstream check pass in 0.4 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 0.3, holders 0.0, fwa_absent 0.0, probe 0.0)
+[wsg_stall] NBNK	sampled_utc	wsg	role	pid	leader_pid	blocks_pid	state	wait_event_type	wait_event	query_start	query	load1	load5	load15	n_active
+[wsg_stall] NBNK	2027-01-02T19:54:40Z	NBNK	leader	60371			active	Timeout	PgSleep	2027-01-02T19:53:39Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	17.63	21.2	19.83	1
+[wsg_stall] NBNK	2027-01-02T19:54:56Z	NBNK	leader	60371			active	Timeout	PgSleep	2027-01-02T19:53:39Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	16.67	20.82	19.71	1
+[wsg_stall] NBNK	2027-01-02T19:55:10Z	NBNK	leader	60371			active	Timeout	PgSleep	2027-01-02T19:53:39Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	17.12	20.7	19.69	1
+[wsg_stall] NBNK	2027-01-02T19:55:26Z	NBNK	leader	60371			active	Timeout	PgSleep	2027-01-02T19:53:39Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	17.02	20.51	19.64	1
+[wsg_run_one] NBNK TIMEOUT after 2min: SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG
+[wsg_run_one] NBNK stall samples: the [wsg_stall] NBNK lines above (20270102_194241_stall_NBNK.tsv in a driver run)
+Error: Failed to fetch row : ERROR:  canceling statement due to statement timeout
+[wsg_run_bucket] NBNK try 2: cancelled at the statement bound again after 2.0 min
+[WARN] dispatcher WSG NBNK failed (continuing)
+[wsg_run_one] EUCH statement_timeout=2min
+[wsg_run_one] EUCH downstream check override in 1.2 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 0.6, holders 0.0, fwa_absent 0.0, probe 0.4)
+[wsg_run_one] EUCH done in 1.9 min (persist=fresh_745)
+[wsg_run_one] EUCH dropped working_euch in 0.6 s

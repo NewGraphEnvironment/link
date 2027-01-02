@@ -35,7 +35,8 @@
 #   consolidate_state_write reads HOST_ARR HOST_BUCKET_DONE HOST_CONS_FAIL
 #   HOST_CONS_STATE HOST_CONS_UTC;
 #   run_expected_recompute_only writes RO_EXPECT RO_EXCLUDED; run_timeouts
-#   writes TIMED_OUT TIMEOUT_LINES RUN_BOUND
+#   writes TIMED_OUT TIMEOUT_LINES RUN_BOUND; run_retries writes RETRIED
+#   RETRY_LINES RETRY_SKIPS
 #
 # Needs bash >= 4, as the driver does.
 
@@ -429,7 +430,9 @@ run_expected_recompute_only() {
 # a dropped session holds bytes macOS sed refuses in a UTF-8 locale. Never
 # fatal, under the driver's set -e: it only adds lines to the report. Only
 # groups in the argument are named, so a group re-modelled since its timeout is
-# not; a group that hit it twice keeps its last line. Sets:
+# not, and neither is one whose host finished it afterwards, on its second try
+# (link#745): if that one is missing, the bound is not why. A group that hit it
+# twice keeps its last line. Sets:
 #   TIMED_OUT      the groups, sorted, comma-separated;
 #   TIMEOUT_LINES  one `<WSG> (bound <bound>): <statement>` line per group;
 #   RUN_BOUND      the run's bound as its groups reported it (Postgres text, which
@@ -445,12 +448,50 @@ run_timeouts() {
     | LC_ALL=C sed -nE 's/.*\[wsg_run_one\] [A-Z]{4} statement_timeout=([0-9]+(ms|s|min|h|d))([^0-9a-z].*)?$/\1/p' \
     | LC_ALL=C awk '$0 != "0" { b = $0 } END { print b }') || RUN_BOUND=""
   [ -n "$want" ] || return 0
-  TIMEOUT_LINES=$(printf '%s\n' "$logs" | while IFS= read -r f; do cat "$f" 2>/dev/null || true; done \
-    | LC_ALL=C sed -nE 's/.*\[wsg_run_one\] ([A-Z]{4}) TIMEOUT after ([^:]+): (.*)$/\1\t\2\t\3/p' \
-    | LC_ALL=C awk -F'\t' -v want=",$want," 'index(want, "," $1 ",") { last[$1] = $1 " (bound " $2 "): " $3 }
+  # Each log on its own, in its own order, for what its host did last.
+  TIMEOUT_LINES=$(printf '%s\n' "$logs" | while IFS= read -r f; do
+      LC_ALL=C sed -nE -e 's/.*\[wsg_run_one\] ([A-Z]{4}) TIMEOUT after ([^:]+): (.*)$/\1\t\2\t\3/p' \
+          -e 's/.*\[wsg_run_one\] ([A-Z]{4}) done in .*$/\1/p' "$f" 2>/dev/null \
+        | LC_ALL=C awk -F'\t' 'NF == 1 { delete last[$1]; next } { last[$1] = $0 }
+            END { for (w in last) print last[w] }' || true
+    done | LC_ALL=C awk -F'\t' -v want=",$want," 'index(want, "," $1 ",") { last[$1] = $1 " (bound " $2 "): " $3 }
         END { for (w in last) print last[w] }' | LC_ALL=C sort) || TIMEOUT_LINES=""
   TIMED_OUT=$(printf '%s\n' "$TIMEOUT_LINES" | LC_ALL=C sed -nE 's/^([A-Z]{4}) .*/\1/p' | paste -sd, -) \
     || TIMED_OUT=""
+}
+
+# run_retries: the groups whose first try the statement bound stopped, on any
+# host, and how the second went (link#745). The loop over a host's groups
+# (wsg_run_bucket.sh) writes `[wsg_run_bucket] <WSG> try <n>: <how it ended>`
+# for each try of such a group, into the host logs run_timeouts reads, and the
+# lines are matched as it matches its own. Never fatal: it only collects, and
+# run_finish_report prints. Sets:
+#   RETRIED      the groups, sorted, comma-separated;
+#   RETRY_LINES  one line per group and host, with both tries;
+#   RETRY_SKIPS  a quoted `--skip="<host key>:<reason>"` for each host that
+#                held one, for run_calibrate_hint: a run that ends complete can
+#                hold a stall, which would be learned as a slow host. The
+#                dispatcher's log is named `local`; its key is `dispatcher`.
+run_retries() {
+  local ts="${RUN_UID%-*}" f host rows
+  RETRIED=""; RETRY_LINES=""; RETRY_SKIPS=""
+  rows=$(find "$LOG_DIR" -maxdepth 1 -name "${ts}_run_*.log" 2>/dev/null | sort | while IFS= read -r f; do
+      host="${f##*/"${ts}"_run_}"; host="${host%.log}"
+      [ "$host" != "local" ] || host="dispatcher"
+      LC_ALL=C sed -nE 's/.*\[wsg_run_bucket\] ([A-Z]{4}) try ([12]): (.*)$/\1\t\2\t\3/p' "$f" 2>/dev/null \
+        | LC_ALL=C awk -v h="$host" '{ print h "\t" $0 }' || true
+    done | LC_ALL=C awk -F'\t' '
+      $3 == "1" { first[$1 FS $2] = $4; delete second[$1 FS $2] }
+      $3 == "2" { second[$1 FS $2] = $4 }
+      END { for (k in first) print k FS first[k] FS ((k in second) ? "try 2: " second[k] : "no second try recorded (the leg ended first)") }' \
+    | LC_ALL=C sort -t "$(printf '\t')" -k2,2 -k1,1) || rows=""
+  [ -n "$rows" ] || return 0
+  RETRIED=$(printf '%s\n' "$rows" | cut -f2 | sort -u | paste -sd, -) || RETRIED=""
+  RETRY_LINES=$(printf '%s\n' "$rows" | LC_ALL=C awk -F'\t' '{ print $2 " on " $1 ": try 1: " $3 "; " $4 }') || RETRY_LINES=""
+  RETRY_SKIPS=$(printf '%s\n' "$rows" | LC_ALL=C awk -F'\t' '
+      { g[$1] = ($1 in g) ? g[$1] "," $2 : $2; if (!($1 in n)) { n[$1] = ++c; h[c] = $1 } }
+      END { for (i = 1; i <= c; i++) printf "%s--skip=\"%s:%s stuck at the statement bound\"", (i > 1 ? " " : ""), h[i], g[h[i]] }') \
+    || RETRY_SKIPS=""
 }
 
 # run_stalls: split the run's stall samples (link#487) out of its host logs.
@@ -830,7 +871,9 @@ run_finish_compare() {
 # (link#259). Printed, never run: the operator decides whether a leg with a
 # stall is left out (--skip). Only where the phases file has a model row, so a
 # --recompute-only pass prints nothing; the plan is the packer's --plan-out,
-# which the driver does not know. RUNBOOK section 8d, "Learned host speeds".
+# which the driver does not know. A leg that held a stuck statement is named in
+# its --skip already (run_retries, link#745). RUNBOOK section 8d, "Learned host
+# speeds".
 run_calibrate_hint() {
   [ -n "${PHASES_TSV:-}" ] && [ -s "$PHASES_TSV" ] || return 0
   awk -F'\t' '$2 == "model" { found = 1 } END { exit !found }' "$PHASES_TSV" || return 0
@@ -841,8 +884,10 @@ run_calibrate_hint() {
     echo "  rule, which the packer's plan never weighed; link#546)"
   else
     echo "  learn host speeds from this run's legs (a plan packed on --minutes-schema):"
+    [ -z "${RETRY_SKIPS:-}" ] || \
+      echo "  (--skip leaves out a leg that held a stuck statement, which would be learned as a slow host)"
     echo "    Rscript data-raw/host_speeds_calibrate.R --plan=<study_area_buckets.R --plan-out> \\"
-    echo "      --phases=$PHASES_TSV [--skip=<name>:<reason>] [--dry-run]"
+    echo "      --phases=$PHASES_TSV${RETRY_SKIPS:+ $RETRY_SKIPS} [--skip=<name>:<reason>] [--dry-run]"
   fi
   # The pre-run gate bounds its picks on these minutes (link#450), so a new database
   # or a new bundle gets a real gate without a copied log. Commit the file it writes.
@@ -984,6 +1029,8 @@ run_unchecked_report() {
 
 run_finish_report() {
   echo "=== summary ==="
+  # First: run_calibrate_hint prints what it finds (link#745).
+  run_retries
   # Before the INCOMPLETE branch below, which exits (link#375).
   phases_report
   run_calibrate_hint
@@ -992,6 +1039,11 @@ run_finish_report() {
   echo "  recomputed WSGs: ${ALL_WSGS:-<none>}"
   [ -z "${READERS_RECOMPUTE:-}" ] || echo "    of them outside the run (readers of it): $READERS_RECOMPUTE"
   run_unchecked_report
+  # A complete run shows these too: a stall it got past is still a stall.
+  if [ -n "${RETRIED:-}" ]; then
+    echo "  first try stopped by the statement bound: $RETRIED"
+    printf '%s\n' "$RETRY_LINES" | while IFS= read -r rl; do echo "    $rl"; done
+  fi
   # Before the INCOMPLETE branch, which exits; a group can stall past the
   # sampler's threshold and still finish (link#487).
   run_stalls

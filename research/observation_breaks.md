@@ -1,6 +1,6 @@
 # Where a fish observation breaks a stream
 
-**Verified:** 2026-10-30 ("The rule" and "Since #399"; the rest 2026-10-28) · **Issues:** #396, #399 (from #326's break history; #283 the validator, #294 observation positions as threshold evidence) · **Produced by:** `data-raw/logs/observation_breaks_396/` (its README indexes it): `build_obs.R`, `cuts.sql`, `province.sql`, `code2_class.sql`, `redundancy.sql`, `run.sh`, `pre_post_diff.R`, `bias.R`, `data-raw/breaks_diff.R`; `data-raw/logs/record_at_start_399/` for "Since #399" · **Status:** `default` breaks at each species' top observation per line, measured on five groups; `bcfishpass` unchanged; the smaller near-exact set below is dropped (2026-10-28); since #399 each species turns from 2 to 1 at its own top
+**Verified:** 2027-01-01, every section read against the code; nothing was built or measured again, so each measurement keeps its own date and build ("Which builds the numbers come from") · **Issues:** #396, #399, #401, #470, #723 (from #326's break history; #283 the validator, #294 observation positions as threshold evidence) · **Produced by:** `data-raw/logs/observation_breaks_396/` (its README indexes it): `build_obs.R`, `cuts.sql`, `province.sql`, `code2_class.sql`, `redundancy.sql`, `run.sh`, `pre_post_diff.R`, `bias.R`, `data-raw/breaks_diff.R`; `data-raw/logs/record_at_start_399/` for "Since #399"; `data-raw/logs/obs_province_401/` for "Since #401" · **Status:** `default` breaks at each species' top observation per line, measured on five groups; #396 left `bcfishpass` unchanged; the smaller near-exact set below is dropped (2026-10-28); since #399 each species turns from 2 to 1 at its own top; since #470 (link 0.84.0) which records count, and as which species, is one rule, later than every measurement here
 
 ## The rule
 
@@ -21,7 +21,7 @@ value of `observation_breaks`. RUNBOOK §2c has what keeps 2 above a top: record
 counts by watershed code (tributaries, and fwapg's side-channel clause, which ignores
 measure), and a top within 1 m of an FWA line end, which does not cut.
 
-Before #399, which every measurement in this file was made under, the walk counted a record
+Before #399, which every measurement above "Since #399" was made under, the walk counted a record
 above the segment's start or within 1 m of it. A species' own top break then never changed
 its own code: the segment starting at the top still read 2, and the species turned at the
 first cut more than 1 m above its top, whatever made that cut. Under `all` that was often
@@ -29,6 +29,37 @@ another species' lower record; under `top_per_species` the next FWA line end, ot
 source or other species' top. #396 chose the tops on the premise that a species' top is
 where its own code changes; under that walk it was not (code-check round 2, verified against
 fwapg's `fwa_upstream`), and #399 made it so.
+
+**Which records count, and as which species,** is the record rule since #470 (link 0.84.0;
+RUNBOOK §7, "The record rule"), for the breaks and for code 2 alike. Two things follow for a
+species' top under `default`:
+
+- **It can be filed under another code.** A species' records include its alias codes and what the
+  bundle pools into it: `CCT` as CT, `SST` as ST, DV as BT in the groups where the two names mean one
+  species, and since link 0.91.0 a steelhead record as RB where RB is present. So RB's top on a line is the
+  higher of the RB and steelhead tops.
+- **A record's date can keep it out.** A salmon, steelhead, grayling or kokanee record dated before
+  1990-01-01, or with no date, neither breaks the stream nor makes code 2 for that species, however far up
+  the line it is. A species with no lift floor (bull trout, rainbow, the cutthroats) counts every record, so
+  where RB is present such a steelhead record still breaks the stream, as RB, and makes RB's code 2.
+
+Under `bcfishpass` a record counts under its own code only, whatever its date, as bcfishpass reads it, so
+the cutthroat aliases no longer break.
+
+## Which builds the numbers come from
+
+Versions alone do not tell a before from an after, so each has its commit:
+
+| numbers | before | after | built |
+|---|---|---|---|
+| questions 1 to 3 and 6 | `43e34096` (link 0.69.1) | `71ccc2ce` (link 0.69.1) | 2026-10-28 |
+| "Since #399" | `804276e6` (0.71.1) | `9a84317d` (0.71.1) | 2026-10-30 |
+| "Since #401" | `47bb3dfa` (0.72.0) | `ff6e7ea2` (0.72.0) | 2026-10-30 and 31 |
+
+The counts taken from the records and not from a build (`cuts.csv`, `province.csv`, `exact_set.csv`,
+`redundancy.csv`) are of the same days as #396's builds. The record rule of 0.84.0 came after all of them, and
+was measured on other groups (`data-raw/logs/record_rule_470/`): eight under `default`, none of them
+among the five here. So today's tops in these five groups are not the counted ones.
 
 ## A smaller set that keeps code 2 nearly as `all` does
 
@@ -55,7 +86,7 @@ operator.
 
 ## How many cuts go (question 1)
 
-Measured on m4's local fwapg, `default` built at main (every observation breaks) and at the
+Measured on one host's local fwapg, `default` built at main (every observation breaks) and at the
 branch (`top_per_species`) into two scratch schemas (`run.sh`, `status.tsv`):
 
 | group | observation positions, `all` → tops | segments before → after | change |
@@ -118,7 +149,9 @@ reach a rule's gradient is taken over, rather than in a large gradient shift.
 ## Who reads code 2 (question 4)
 
 When this was measured nothing in link told 2 from 1: every reader tested `access IN (1, 2)`,
-`> 0` or `= 0`. Since #403 `lnk_rollup_wsg()` splits accessible km by it.
+`> 0` or `= 0`. Since then `lnk_rollup_wsg()` splits accessible km by it (#403, link 0.71.1), and the code
+itself is carried by the habitat export (its `access` column, #423, link 0.85.0), the map tiles
+(`<species>_access`) and the review set's segments (`access`).
 The QGIS styles and project files in the sibling repos read bcfishpass's text
 `model_access_<sp>`, not link's integer. bcfishpass's own `aw_linear_summary()` sums
 `access_<sp> = 2` km as `length_naturallyaccessible_obsrvd_<sp>`; it runs on bcfishpass's
@@ -193,17 +226,21 @@ line, except where RUNBOOK §2c's other records or an uncut top keep 2 above it.
 
 ## Since #401
 
-Code 2 now counts a record of the species in any group upstream (`default`), or in any group
+Since link 0.73.0 code 2 counts a record of the species in any group upstream (`default`), or in any group
 with one of the segment's own group upstream as well (`bcfishpass`, bcfishpass's gate). Breaks
 still read the group's own records, so the tops above, and every segment, do not move: built
 before and after on #396's five groups plus LNTH, segment counts and starts are identical, and
 only code 1 to 2 moved, 25.98 km under `default` and 0.05 km under `bcfishpass`
 (`data-raw/logs/obs_province_401/`).
 
-## Owed
+## What is built with it
 
-- Every persisted `default` group re-segments again at the next provincial run, stacked on
-  #326's owed re-model. The `bcfishpass` schema does not.
-- Known-vs-suspected fish under `default`, #398 to #403: #398 (CT aliases; done by #470), #399 (a record at a
-  segment's start; done, above), #400 (what counts as known; done by #470), #401 (every group's records; done,
-  above), #402 (presence checked against the records; done), #403 (the rollup; done, above).
+- **The `default` build of 2026-11-03** (run `20261103_163715-269b585a`, link 0.78.2, all 241 groups) has
+  #396's tops, #399's reading and #401's province-wide records. It is older than the record rule of 0.84.0,
+  so its breaks and its code 2 still count pre-1990 salmon records, and its breaks give each cutthroat alias
+  (`CCT`, `ACT`, `CT/RB`) a top of its own.
+- **A `bcfishpass` build** breaks at every record before and after #396. The record rule takes its
+  cutthroat alias breaks out: one segment of 42,989 in BULK, none in PARS, 66 of 33,203 in SQAM.
+- **Nothing in this file is owed.** The known-against-suspected work it once listed is done: #398 and #400 by
+  #470, #399, #401, #402 (presence checked against the records) and #403 (the rollup;
+  [`known_suspected_km.md`](known_suspected_km.md)).

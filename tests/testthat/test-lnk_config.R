@@ -1106,3 +1106,48 @@ test_that("no bundle carries bcfishpass's misc crossings (#611)", {
     expect_false("user_crossings_misc" %in% names(lnk_load_overrides(cfg)), info = b)
   }
 })
+
+test_that("an overlay on a file the model reads by path is refused at load (#725)", {
+  bundle <- function(files, extends = NULL, env = parent.frame()) {
+    dir <- withr::local_tempdir(.local_envir = env)
+    writeLines("BT:\n  spawn: []", file.path(dir, "rules.yaml"))
+    writeLines("species\nBT", file.path(dir, "dimensions.csv"))
+    writeLines("watershed_group_code,bt\nADMS,t", file.path(dir, "copy.csv"))
+    writeLines("species_code,modelled,reason,date,issue\nBT,t,,,",
+               file.path(dir, "species.csv"))
+    writeLines("watershed_group_code,column,value,reason,issue\nADMS,bt,f,why,#1",
+               file.path(dir, "overlay.csv"))
+    yaml::write_yaml(c(list(name = basename(dir)), if (!is.null(extends)) list(extends = extends),
+                       list(rules = "rules.yaml", dimensions = "dimensions.csv", files = files)),
+                     file.path(dir, "config.yaml"))
+    dir
+  }
+  for (key in c("parameters_habitat_thresholds", "parameters_habitat_method",
+                "species_modelled", "parameters_mapping_code_rules")) {
+    path <- if (key == "species_modelled") "species.csv" else "copy.csv"
+    bare <- stats::setNames(list(list(path = path)), key)
+    over <- stats::setNames(list(list(path = path, overlay = "overlay.csv")), key)
+    parent <- bundle(over)
+    expect_error(lnk_config(parent), paste0("files$", key, "` declares an overlay"),
+                 fixed = TRUE, info = key)
+    # a parent's, through a child that says nothing of it
+    expect_error(lnk_config(bundle(stats::setNames(list(), character()), extends = parent)),
+                 paste0("files$", key, "` declares an overlay"), fixed = TRUE, info = key)
+    # a child's entry replaces its parent's whole, the overlay with it
+    expect_s3_class(lnk_config(bundle(bare, extends = parent)), "lnk_config")
+    # the overlay is the fault named, not that its file is missing
+    gone <- over
+    gone[[key]]$overlay <- "absent.csv"
+    expect_error(lnk_config(bundle(gone)), "reads .*copy.csv|reads .*species.csv", info = key)
+  }
+  # a file the loaded table is read from still takes one
+  ok <- lnk_config(bundle(list(wsg_species_presence = list(path = "copy.csv", overlay = "overlay.csv"))))
+  expect_identical(basename(ok$files$wsg_species_presence$overlay), "overlay.csv")
+})
+
+test_that("every shipped bundle loads, and none overlays a file read by path", {
+  dirs <- list.dirs(system.file("extdata", "configs", package = "link"), recursive = FALSE)
+  dirs <- dirs[file.exists(file.path(dirs, "config.yaml"))]
+  expect_gt(length(dirs), 5L)
+  for (d in dirs) expect_s3_class(lnk_config(d), "lnk_config")
+})

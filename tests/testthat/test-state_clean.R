@@ -354,7 +354,9 @@ test_that("--schemas= kills nothing", {
 test_that("a live run on any named host stops the call before any kill or drop", {
   live <- c("bash data-raw/study_area_run.sh --config=x", "bash cypher_run.sh",
             "Rscript data-raw/wsg_run_one.R ADMS default", "Rscript run_provincial.R",
-            "Rscript -e source('data-raw/schema_consolidate.R')")
+            "Rscript -e source('data-raw/schema_consolidate.R')",
+            # a remote leg's loop, between two groups (link#745)
+            "bash data-raw/wsg_run_bucket.sh job1 default ADMS")
   scopes <- c("--all --hosts=hosta", "--schemas=fresh_x --hosts=hosta",
               "--tables=fresh.t --cy-workspaces=job1")
   for (i in seq_along(live)) {
