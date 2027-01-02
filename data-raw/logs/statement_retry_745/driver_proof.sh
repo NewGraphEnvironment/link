@@ -5,9 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 hook="$1"; out="$2"
-if ps -axo command= | grep -E 'study_area_run|wsg_run_one|wsg_recompute_one|schema_consolidate' | grep -v grep | grep -q .; then
-  echo "REFUSE: another build is running here" >&2; exit 1
-fi
+# Captured, then tested: under pipefail a `| grep -q` can turn a match into none.
+found=$(ps -axo command= | grep -E 'study_area_run|wsg_run_one|wsg_recompute_one|schema_consolidate' | grep -v grep || true)
+[ -z "$found" ] || { echo "REFUSE: another build is running here" >&2; exit 1; }
 n=$(PGPASSWORD=postgres psql -h localhost -U postgres -d fwapg -XAtc \
   "SELECT count(*) FROM pg_stat_activity WHERE datname = 'fwapg' AND state <> 'idle' AND pid <> pg_backend_pid() AND backend_type = 'client backend'")
 [ "$n" = "0" ] || { echo "REFUSE: $n other session(s) at work on the database" >&2; exit 1; }

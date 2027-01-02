@@ -842,6 +842,24 @@ test_that("run_timeouts names the missing groups whose statement hit the bound, 
   expect_false(grepl("XXXX (bound", r$out, fixed = TRUE))
 })
 
+test_that("run_timeouts leaves out a group its host then finished, on that host alone", {
+  # A group its second try finished can still be missing here: its host was not
+  # consolidated, or its rows were lost there (link#745). The bound is not why.
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  to <- function(g) sprintf("[wsg_run_one] %s TIMEOUT after 30min: SELECT 1", g)
+  done <- function(g) sprintf("[wsg_run_one] %s done in 4.4 min (persist=x)", g)
+  run_log(w, "job1", c(to("AAAA"), done("AAAA"), to("BBBB"), to("BBBB"), to("CCCC"),
+                       # Finished, then cancelled: the last word is the cancel.
+                       done("DDDD"), to("DDDD")))
+  # Another host's build of the group says nothing of this one's.
+  run_log(w, "job2", done("CCCC"))
+  r <- run_finish_sh(w, "unused", c("run_timeouts AAAA,BBBB,CCCC,DDDD; echo \"TO=$TIMED_OUT\"", "echo REACHED_END"))
+  expect_equal(r$status, 0L, info = r$out)
+  expect_identical(printed(r, "TO"), "BBBB,CCCC,DDDD")
+  expect_match(r$out, "REACHED_END", fixed = TRUE)
+})
+
 test_that("the report names a missing group that timed out, and its statement", {
   skip_if_no_finish_lib()
   conn <- skip_if_no_db()

@@ -430,7 +430,9 @@ run_expected_recompute_only() {
 # a dropped session holds bytes macOS sed refuses in a UTF-8 locale. Never
 # fatal, under the driver's set -e: it only adds lines to the report. Only
 # groups in the argument are named, so a group re-modelled since its timeout is
-# not; a group that hit it twice keeps its last line. Sets:
+# not, and neither is one whose host finished it afterwards, on its second try
+# (link#745): if that one is missing, the bound is not why. A group that hit it
+# twice keeps its last line. Sets:
 #   TIMED_OUT      the groups, sorted, comma-separated;
 #   TIMEOUT_LINES  one `<WSG> (bound <bound>): <statement>` line per group;
 #   RUN_BOUND      the run's bound as its groups reported it (Postgres text, which
@@ -446,9 +448,13 @@ run_timeouts() {
     | LC_ALL=C sed -nE 's/.*\[wsg_run_one\] [A-Z]{4} statement_timeout=([0-9]+(ms|s|min|h|d))([^0-9a-z].*)?$/\1/p' \
     | LC_ALL=C awk '$0 != "0" { b = $0 } END { print b }') || RUN_BOUND=""
   [ -n "$want" ] || return 0
-  TIMEOUT_LINES=$(printf '%s\n' "$logs" | while IFS= read -r f; do cat "$f" 2>/dev/null || true; done \
-    | LC_ALL=C sed -nE 's/.*\[wsg_run_one\] ([A-Z]{4}) TIMEOUT after ([^:]+): (.*)$/\1\t\2\t\3/p' \
-    | LC_ALL=C awk -F'\t' -v want=",$want," 'index(want, "," $1 ",") { last[$1] = $1 " (bound " $2 "): " $3 }
+  # Each log on its own, in its own order, for what its host did last.
+  TIMEOUT_LINES=$(printf '%s\n' "$logs" | while IFS= read -r f; do
+      LC_ALL=C sed -nE -e 's/.*\[wsg_run_one\] ([A-Z]{4}) TIMEOUT after ([^:]+): (.*)$/\1\t\2\t\3/p' \
+          -e 's/.*\[wsg_run_one\] ([A-Z]{4}) done in .*$/\1/p' "$f" 2>/dev/null \
+        | LC_ALL=C awk -F'\t' 'NF == 1 { delete last[$1]; next } { last[$1] = $0 }
+            END { for (w in last) print last[w] }' || true
+    done | LC_ALL=C awk -F'\t' -v want=",$want," 'index(want, "," $1 ",") { last[$1] = $1 " (bound " $2 "): " $3 }
         END { for (w in last) print last[w] }' | LC_ALL=C sort) || TIMEOUT_LINES=""
   TIMED_OUT=$(printf '%s\n' "$TIMEOUT_LINES" | LC_ALL=C sed -nE 's/^([A-Z]{4}) .*/\1/p' | paste -sd, -) \
     || TIMED_OUT=""
@@ -459,8 +465,7 @@ run_timeouts() {
 # (wsg_run_bucket.sh) writes `[wsg_run_bucket] <WSG> try <n>: <how it ended>`
 # for each try of such a group, into the host logs run_timeouts reads, and the
 # lines are matched as it matches its own. Never fatal: it only collects, and
-# run_finish_report prints. run_timeouts is asked about missing groups alone,
-# so `statement bound hit:` does not name a group its second try finished. Sets:
+# run_finish_report prints. Sets:
 #   RETRIED      the groups, sorted, comma-separated;
 #   RETRY_LINES  one line per group and host, with both tries;
 #   RETRY_SKIPS  a quoted `--skip="<host key>:<reason>"` for each host that

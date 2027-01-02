@@ -10,9 +10,9 @@
 #   1    any other error
 #   2    refused before anything ran (a missing or malformed setting)
 #
-# A cancelled statement the script catches for itself is no failure: the drop
-# of the working schema after the group is done, and the run-log writes that
-# only warn (R/lnk_log.R). The group is done and the status is 0.
+# A cancel that is caught where it happens never gets here, so it is a warning
+# and no second try: the final drop of the working schema, and the run-log
+# writes that only warn (R/lnk_log.R).
 #
 # 75 and not 124: the pre-run gate reads 124 as its own kill at the wall-clock
 # bound (pretest_verdict()).
