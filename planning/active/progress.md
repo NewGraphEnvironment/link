@@ -95,3 +95,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Build, 2027-01-02
+
+- Resumed at 16:26 UTC: none of the plan's files moved on `main` since the park, the issue holds no answers, and the plan has no open decisions.
+- The go's re-read found nothing closed, new, edited, claimed or merged; the 26 frozen issues are all placed.
+- Filed: #747 (move 57), #748 (move 58), #749 (the research issue, for the next pass to place).
+- Bodies of #744 and #743 edited as `findings.md` lists. #744 also says that a fresh release holding either open fault goes to the owner first, as batch 81 does.
+- Two headings and one paragraph of the file said what those two bodies lacked. They were reworded once the bodies were edited, and the umbrella bodies written again from the file.

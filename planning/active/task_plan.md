@@ -71,12 +71,12 @@ The gate is asked when move 58 is planned, not by this pass. Batch 83 holds its 
 
 ## Phase 1: write the pass, file the issues, open the PR
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty. The record stays in `findings.md`, where the go reads it
-- [ ] `/backlog-sweep` step 5 with `SWEEP_ISSUE=746`: the re-read makes the draft with `planning/active/backlog_edits.py` over origin's file. Apply each line it prints, and correct what has moved since, above all what #745 and move 17 have done: in the `**Verified:**` block, in the single for #745, in batch 81's (1) and in batch 83's (1). Then the draft becomes `planning/backlog.md`. Run the coverage check
-- [ ] Step 6: draft the two umbrella bodies (each head from `findings.md`, then the script's output for moves 57 and 58) and the research issue's body; run the scan
-- [ ] Step 7: after a duplicate search, file the two umbrellas and write their numbers over #90001 and #90002, then file the research issue. Run the tick check, `lanes` and the model check. No closure is posted
-- [ ] The hand edits `findings.md` lists: the bodies of #744 and #743. Then step 7's umbrella block with `MOVES="57 58"`, and again after any later edit to `planning/backlog.md`
-- [ ] Step 8 on this branch, never the default branch
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty. The record stays in `findings.md`, where the go reads it
+- [x] `/backlog-sweep` step 5 with `SWEEP_ISSUE=746`: the re-read makes the draft with `planning/active/backlog_edits.py` over origin's file. Apply each line it prints, and correct what has moved since, above all what #745 and move 17 have done: in the `**Verified:**` block, in the single for #745, in batch 81's (1) and in batch 83's (1). Then the draft becomes `planning/backlog.md`. Run the coverage check
+- [x] Step 6: draft the two umbrella bodies (each head from `findings.md`, then the script's output for moves 57 and 58) and the research issue's body; run the scan
+- [x] Step 7: after a duplicate search, file the two umbrellas and write their numbers over #90001 and #90002, then file the research issue. Run the tick check, `lanes` and the model check. No closure is posted
+- [x] The hand edits `findings.md` lists: the bodies of #744 and #743. Then step 7's umbrella block with `MOVES="57 58"`, and again after any later edit to `planning/backlog.md`
+- [x] Step 8 on this branch, never the default branch
 - [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8's re-read with `MODE=push` before each push
 - [ ] `/planning-archive`
