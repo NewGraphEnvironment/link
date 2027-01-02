@@ -1,4 +1,4 @@
-# link (development version)
+# link 0.130.0
 
 - **The habitat export carries what each lifted barrier rests on** ([#725](https://github.com/NewGraphEnvironment/link/issues/725)). `barrier_override_evidence` is a third table with one part per watershed group: for each barrier lifted for a species, the fish records (key, recorded code, date, group) or habitat rows that lifted it, with the rule as applied. A group built before 0.84.0 recorded none, has no such part, and is named in a message. Where a later build's records and lifted barriers disagree the export stops.
   - **Update every machine before its next one-group run.** `lnk_downstream_files()` in an earlier link refuses an export that holds the third table. This one reads an export with or without it, lists the two tables a downstream walk needs, and refuses a table it does not know.
@@ -8,6 +8,7 @@
 - `data-raw/habitat_variants_score.R` names `expected` as its floor of record by default, which is the count that decides a variant. No verdict moves.
 - `research/observation_breaks.md` and `research/known_suspected_km.md` are read again against the code, and name the build behind each measurement ([#723](https://github.com/NewGraphEnvironment/link/issues/723)).
 - The pre-run gate runs again before the next provincial run, since `R/lnk_config.R` and `data-raw/study_area_run.sh` changed. No output token moves.
+- The wording of `RUNBOOK.md` is tightened.
 
 # link 0.129.3
 
