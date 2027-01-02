@@ -6,8 +6,8 @@ reference `v0.7.15-60-gff36d9f`, statement bound 2 minutes. The groups are NBNK 
 statement is `LNK_TEST_STALL_WSG`'s sleep in the two driver runs, and a real `DELETE` held by another session's lock in
 the third proof.
 
-The two groups' downstream groups are not in the schema, so their access is not a product and nothing here says anything
-about it. Home paths and host names are redacted, and the host logs are cut to the lines that tell the order of events.
+EUCH reads 23 groups that are not in the schema, so its access is not a product; NBNK reads no other group. Home
+paths and host names are redacted, and the host logs are cut to the lines that tell the order of events.
 
 | proof | what it showed | files |
 |---|---|---|
@@ -19,7 +19,8 @@ about it. Home paths and host names are redacted, and the host logs are cut to t
 
 - the third proof builds without recomputing, so EUCH was recomputed by hand before the check. Before that the check
   refused, rightly: EUCH "modelled but not recomputed", and 24 segments not settled on access
+- the first run was checked after the third proof, so the EUCH rows its file judged are the third proof's
 - the third proof's log holds the first try's open row, which the check reads as superseded by the second try's
 
-To run them again: `driver_proof.sh <NBNK:1|NBNK> <out file>` and `persist_proof.R`. Both refuse while another build
-is running.
+To run them again: `driver_proof.sh <NBNK:1|NBNK> <out file>` and `persist_proof.R`. Both refuse beside
+another build, known by its process name or by a statement or transaction it has open.

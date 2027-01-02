@@ -29,7 +29,8 @@ db <- function() {
             user = "postgres", password = "postgres")
 }
 conn <- db()
-# Refused beside any other build, as driver_proof.sh is: wsg_run_one.R drops
+# Refused beside another build, known by its process name or by a statement or
+# transaction it has open, as driver_proof.sh is: wsg_run_one.R drops
 # and makes again working_<wsg>, a name every session on the database shares.
 # A Claude session's own command line holds its launch prompt, which can name
 # these scripts: not a build.

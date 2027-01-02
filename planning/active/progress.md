@@ -154,3 +154,5 @@ Phase 4, in order, from this checkout, after a comment on #502 that it has start
   not test "newest". A third row, open again, was added; the pin now fails on both breaks and passes on the code as is.
   That was run in a throwaway worktree at the same commit, because the suite was reading this one
 - `fresh_745` dropped; #502 told the database is free
+- Review round 4, the enumeration over what changed since round 3: 85 sentences, numbers, boxes and code lines walked,
+  and every added file for private text. Four findings, all in prose, three of them in round 3's own fixes; fixed

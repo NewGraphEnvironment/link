@@ -3796,8 +3796,8 @@ the path above already handles.
   run under the same handler (`wsg_try()`, `data-raw/wsg_run_try.R`), and the
   script exits 75. Then a `[wsg_run_bucket]` line, and the usual
   `[WARN] … failed (continuing)` after a second cancel. The log row stays open
-  with notes, as for any failed build; a cancel in the guard comes before the
-  pipeline opens one, and leaves none.
+  with notes, as for any failed build, or there is none when the cancel came
+  before the pipeline opened one, as in the guard.
 - **What the summary shows:** for a group cancelled on both tries, the group is in the "no rows" (or "earlier or
   partial") class, and under it `statement bound hit:` lists each such group
   with its statement (`run_timeouts`, read from the run_uid's
