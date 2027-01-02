@@ -2066,7 +2066,8 @@ every build made on fresh 0.68.1 or earlier. The issue quotes the owner's decisi
 (5) The test builds take the groups #744 names, none of which has been built on the fix: some of CLRH, FINL, LNTH, NASC and TAHR. They go into scratch schemas, while no other build runs on that database. The stored builds of
 2027-01-01 can be the side before only where the source data is still what they read, and move 17's later runs load it again, so expect to build both sides.
 #741 (two rows of the dictionary on the parent stream near a confluence, true up to fresh 0.68.2). `inst/extdata/configs/README.md` is generated from the dictionary. Most of its rows,
-those two among them, name lines of code that no longer hold what they cite, in fresh and in link's own `R/lnk_barrier_overrides.R`, so read every line reference in its `consumed_by` column again at the new tag.
+those two among them, name lines of code that no longer hold what they cite, in fresh and in link's own `R/lnk_barrier_overrides.R`, so read every line reference in its `consumed_by` column again at the new tag,
+after batch 82's last edit to `R/lnk_pipeline_prepare.R`, which one of them names.
 Gate: none. Closes when every box of #744 but the rebuild and both of #741's are ticked, every bundle resolves to live tokens, each changed flag in the test builds is explained, and the rebuild has its own
 issue.
 Members: #744, #741.
