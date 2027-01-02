@@ -147,5 +147,4 @@ mandate; the merge stays with me.
 - Phases 3 to 5 and the publish are held on fresh#435 (`task_plan.md`, Phase 3).
 
 - Stopped here (20:35 UTC): the owner decides what follows once fresh#435 is measured: whether both builds stand or are built again with a fix, then Phase 3 or a rebuild, and the publish of `default`. Before the next gate: merge `origin/main`.
-
-waits-on: owner
+- Resumed 2027-01-02, 02:43 UTC: the owner has lifted the hold (#502's body). The parent build starts from this commit's code, which is `default`'s (`2ef9b9ec`: only logs and plan files differ).

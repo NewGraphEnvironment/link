@@ -75,7 +75,7 @@ Mechanism, decided in the plan (2026-12-30):
 
 ## Phase 3: The parent table and the parent build (#490)
 
-**HELD (the owner, 2027-01-01, #502's body, "Settled before the runs"):** nothing in Phases 3 to 5 starts until fresh#435 (`frs_barriers_minimal()` can lose every barrier on a line) is measured and the owner has seen what it found. Decision 5's publish of `default` (Phase 6) waits with it, since a fix could change what `default` holds.
+**Was held, now lifted (the owner, 2027-01-01, #502's body, "Settled before the runs"):** fresh#435 was measured (2.9 km of access wrong in `default_minimal`, 2.5 km in `default`) and the owner has seen it. Phases 3 to 5 go on in this order; the fixes of fresh#435, fresh#439 and fresh#440 wait for the next province-wide rebuild, so the runs stay on fresh 0.68.1. `default` is published as it stands, with link 0.130.0 or later, so that the export carries `barrier_override_evidence`. This branch takes main in only after the parent build, which has to be on `default`'s own code; before the first run that rents machines it must (#731: the token check).
 
 - [ ] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
 - [ ] `streams_parent_build.R` on the new pair, then `--verify`, into `data-raw/logs/streams_parent_502/`: 241 groups, none stale
