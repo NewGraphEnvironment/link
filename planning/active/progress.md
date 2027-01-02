@@ -114,3 +114,27 @@ mandate; the merge stays with me.
 - Phase 3 done but for one pin. The report's tests read logs the real loop wrote, and the `--skip` test runs the
   calibrator's own two lines. The `run_stalls` pin is shown to fail on a copy that forgets the first try's rows. The
   `recompute_landed` pin is written and needs the database: its box stays open until Phase 4's window
+
+### State at 2027-01-02 18:00 UTC
+
+- Commits: Phase 1 `4b0fe938`, Phase 2 `0b6a1601`, Phase 3 `4372b0b5` and `bdb52353`; review fixes `c3d09bc4`, `f26b7690`, `79a5a900`
+- `/code-check branch`: three rounds run (`review-round1.md` to `review-round3.md`). Rounds 2 and 3 found defects inside
+  earlier fixes, so the loop ends by enumeration. Round 3 listed 97 claims (11 false, fixed since) and 22 log readers (all
+  sound). **Still to run: round 4**, after Phase 4 is committed, over round 3's fixes and the evidence. Then the verdict
+  block (ENDED=enumeration, INSIDE=yes)
+- Whole suite with no database, three files at a time: 93 of 119 files ended before the 25 minute limit. No failure; the 5
+  errors are parallel's own local sockets, which the sandbox refuses too. The other 26 files wait for Phase 4, where
+  the suite runs without the sandbox
+- **Phase 4 waits for a comment on #502** saying the database is free. Asked for there on 2027-01-02; that session gives
+  the gap after the parent build's checks and proof, and holds its publish until a comment says this proof is done. Do
+  not start without that comment
+
+Phase 4, in order, from this checkout, after a comment on #502 that it has started:
+
+1. `bash data-raw/logs/statement_retry_745/driver_proof.sh NBNK:1 data-raw/logs/statement_retry_745/driver_first_try.out`
+   (wants `exit 0`), then the same with `NBNK` and `driver_both_tries.out` (wants `exit 1`)
+2. `Rscript data-raw/logs/statement_retry_745/persist_proof.R | tee data-raw/logs/statement_retry_745/persist_proof.out`
+   (wants `PERSIST PROOF PASSED`), then `study_area_verify.sql` with `-v schema=fresh_745` and the run_uid it wrote
+3. The whole suite, files in parallel, and the `recompute_landed` pin broken once on a copy
+4. Copy the two runs' small files from `data-raw/logs/study_area_run/` into the evidence folder, redact home paths and
+   host names, write its README; drop `fresh_745`, `working_nbnk` and `working_euch`; comment on #502 that it is free
