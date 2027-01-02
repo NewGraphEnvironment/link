@@ -8,11 +8,7 @@
 #   0    the group is done, or was skipped (no modelled species)
 #   75   the group failed on a statement the statement bound cancelled
 #   1    any other error
-#   2    refused before anything ran (a missing or malformed setting)
-#
-# A cancel that is caught where it happens never gets here, so it is a warning
-# and no second try: the final drop of the working schema, and the run-log
-# writes that only warn (R/lnk_log.R).
+#   2    refused before link was loaded; a setting refused later exits 1
 #
 # 75 and not 124: the pre-run gate reads 124 as its own kill at the wall-clock
 # bound (pretest_verdict()).

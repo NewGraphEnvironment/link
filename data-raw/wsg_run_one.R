@@ -28,7 +28,7 @@
 #
 # Exit status (link#745, data-raw/wsg_run_try.R): 0 done or skipped; 75 failed
 # on a statement the bound cancelled; 1 any other error; 2 refused before
-# anything ran. A run's loop (data-raw/wsg_run_bucket.sh) builds a group that
+# link was loaded. A run's loop (data-raw/wsg_run_bucket.sh) builds a group that
 # exited 75 once more, in a new process and session. The stall belongs to the
 # session, which keeps the plan it was given. A second try starts clean:
 # lnk_pipeline_setup() drops working_<wsg> and makes it again, and the persist
@@ -206,8 +206,8 @@ if (!isTRUE(stall_after_min > 0 && stall_after_min <= 1440 &&
   }
 }
 # Called by wsg_try() from a calling handler, so the stack still holds the
-# cancelled statement; the try then ends with its exit status, the log row
-# left open. Naming must never replace the error it names.
+# cancelled statement; the try then ends with its exit status, and its log
+# row, if it had opened one, stays open. Naming must never replace the error it names.
 name_timeout <- function(e) {
   tryCatch({
     s <- link:::.lnk_timeout_statement(e, sys.frames())

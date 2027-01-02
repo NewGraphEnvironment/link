@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # driver_proof.sh <NBNK:1|NBNK> <out file>: a whole run of two small groups into
 # a scratch schema with one of them stalled by the test hook (link#745). Refuses
-# beside any other build: it would be measured, and could stick, with it.
+# beside another build here, by its process name or a statement it is running: a
+# build would be measured, and could stick, with it.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 hook="$1"; out="$2"
 # Captured, then tested: under pipefail a `| grep -q` can turn a match into none.
-found=$(ps -axo command= | grep -E 'study_area_run|wsg_run_one|wsg_recompute_one|schema_consolidate' | grep -v grep || true)
+found=$(ps -axo command= | grep -E 'study_area_run|wsg_run_(one|bucket)|wsg_recompute_one|schema_consolidate|habitat_variants_build' | grep -v grep || true)
 [ -z "$found" ] || { echo "REFUSE: another build is running here" >&2; exit 1; }
 n=$(PGPASSWORD=postgres psql -h localhost -U postgres -d fwapg -XAtc \
   "SELECT count(*) FROM pg_stat_activity WHERE datname = 'fwapg' AND state <> 'idle' AND pid <> pg_backend_pid() AND backend_type = 'client backend'")

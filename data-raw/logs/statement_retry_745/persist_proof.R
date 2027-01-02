@@ -32,7 +32,7 @@ conn <- db()
 # Refused beside any other build, as driver_proof.sh is: wsg_run_one.R drops
 # and makes again working_<wsg>, a name every session on the database shares.
 ps <- system2("ps", c("-axo", "command="), stdout = TRUE)
-busy <- grep("study_area_run|wsg_run_one|wsg_recompute_one|schema_consolidate", ps, value = TRUE)
+busy <- grep("study_area_run|wsg_run_(one|bucket)|wsg_recompute_one|schema_consolidate|habitat_variants_build", ps, value = TRUE)
 must(length(ps) > 0L && length(busy) == 0L, "no other build is running here")
 at_work <- dbGetQuery(conn, "SELECT count(*)::int AS n FROM pg_stat_activity WHERE datname = 'fwapg'
   AND state <> 'idle' AND pid <> pg_backend_pid() AND backend_type = 'client backend'")$n

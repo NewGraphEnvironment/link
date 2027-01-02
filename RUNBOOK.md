@@ -962,7 +962,7 @@ of a: the record goes first. The rules that would fail a record are the operator
   blocked DROP VIEW fails fast instead of wedging. `data-raw/wsg_recompute_one.R`
   sets these on its conn for exactly this reason. The modelling legs of
   `study_area_run.sh` are bounded too, through `PGOPTIONS` (§8d, "A runaway
-  statement fails its group").
+  statement is cancelled at the bound").
 - **AOI-scoping streams to a VIEW (not a real table) makes the planner pick
   the wrong join driver.** Caught 2026-05-25 (link#205): scoping
   `fresh.streams` to one WSG via `CREATE VIEW … WHERE wsg = 'FINA'` left
@@ -3751,7 +3751,7 @@ And it does not close the log row a failed attempt left open on the dispatcher.
 group and `run_uid` supersedes, and fails only on one nothing supersedes (#361).
 Tests: `tests/testthat/test-study_area_finish.R`, on a scratch schema.
 
-### A runaway statement fails its group (link#371)
+### A runaway statement is cancelled at the bound (link#371)
 
 On 2026-10-23 OKAN sat 4 h in one statement (fresh's near-river walk,
 `CREATE TEMP TABLE pg_temp.frs_near_river_walk AS …`), and the cloud hosts
@@ -3796,7 +3796,8 @@ the path above already handles.
   run under the same handler (`wsg_try()`, `data-raw/wsg_run_try.R`), and the
   script exits 75. Then a `[wsg_run_bucket]` line, and the usual
   `[WARN] … failed (continuing)` after a second cancel. The log row stays open
-  with notes, as for any failed build.
+  with notes, as for any failed build; a cancel in the guard comes before the
+  pipeline opens one, and leaves none.
 - **What the summary shows:** for a group cancelled on both tries, the group is in the "no rows" (or "earlier or
   partial") class, and under it `statement bound hit:` lists each such group
   with its statement (`run_timeouts`, read from the run_uid's
@@ -3807,7 +3808,7 @@ the path above already handles.
   at `pg_stat_activity` while it runs.
 - **Exercising it:** `LNK_TEST_STALL_WSG=<WSG>` makes that group's
   `wsg_run_one.R` run `SELECT pg_sleep(3600)` first. It crosses ssh only as a
-  four-letter group code (`remote_leg_cmd`), and `wsg_run_one.R` refuses it
+  four-letter group code, with or without `:1` (`remote_leg_cmd`), and `wsg_run_one.R` refuses it
   when no bound is in effect. With `--statement-timeout=1` the group fails after two
   tries of a minute each, and the run carries on. `LNK_TEST_STALL_WSG=<WSG>:1` stalls the first try alone, so
   the second finishes and the run ends complete. The banner prints a `TEST HOOK:` line
