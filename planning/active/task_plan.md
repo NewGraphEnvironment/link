@@ -80,7 +80,7 @@ Mechanism, decided in the plan (2026-12-30):
 - [x] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
 - [x] `streams_parent_build.R` on the new pair, then `--verify`, into `data-raw/logs/streams_parent_502/`: 241 groups, none stale
 - [x] `streams_parent_502/proof.R` has never been run: try it on the dated November schemas (4 groups) before it is relied on
-- [ ] The parent gate, `--since` the November commit
+- [x] The parent gate, `--since` the November commit
 - [ ] `default_parent` into `fresh_default_parent`, on the dispatcher alone, one hand-made list of the 241 groups in the packer's downstream-first order, with no reload of the primitives. About 11 hours by November's minutes
 - [ ] The checks, and against `default`: segments and access identical, every habitat difference on a changed slope or in a cluster holding one (`tuned_parent_540/proof.R` is the pattern). `token_grad` is `grad-parent-2` on all 241
 

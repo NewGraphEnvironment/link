@@ -150,3 +150,4 @@ mandate; the merge stays with me.
 - Resumed 2027-01-02, 02:43 UTC: the owner has lifted the hold (#502's body). The parent build starts from this commit's code, which is `default`'s (`2ef9b9ec`: only logs and plan files differ).
 - `streams_parent` built on the new pair (241 groups, 4.2 min) and verified: none stale (`streams_parent_502/build/`, `verify/`). Members of batch 25 still free.
 - `proof.R` tried on November's four parent groups (`streams_parent_502/proof_20261113/`): every segment matched, gradients are the parents', no access difference, no unexplained habitat difference on SETN, MORK, BULK and COTR. It fails them on one line only, the builds' tokens, which are November's (`acc-v5`, `grad-parent`): right, since it holds both sides to today's bundles.
+- The parent gate passes, 13 of 13, held to `default`'s minutes, `--since=4dfbfa4980eb` (`default`'s November commit, which reaches further back than the four-group parent build's).
