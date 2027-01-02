@@ -171,3 +171,10 @@ mandate; the merge stays with me.
 
 - Build minutes recorded. Host speeds are not: `host_speeds_calibrate.R` leaves out a leg with a failed group, and this run has one leg.
 - Publish of `default`: the live export holds no tiles, change tiles or roll-up table, so BUILD takes no flag for them and nothing live is dropped. Worktree at v0.130.0, root copied down. BUILD waits for its turn on the database.
+
+### `default` published (2027-01-02, 20:29 UTC)
+
+- BUILD 8.8 min from a clean worktree at v0.130.0, PUBLISH 3.5 min (`data-raw/logs/default_publish_502/`). 187 parts, 241 groups, run `20270101_121209-1e9c5324`; the two review sets' parts carried forward unchanged; `barrier_override_evidence` added for all 241 groups. The previous manifest is version `_TwToPLXiJ7ghojPpde_kX_ctn4_WlMx`.
+- **Against the export it replaced** (run `20261230_131328-1dc82bc1`, link 0.127.0; `compare_live.R`): 29,391,567 rows on both sides, every one matched, no access value differs. Bull trout rearing differs on 40,196 segments, 255,622 to 267,057 km, which is the slope limit's move to 13.49 %. No other species' spawning or rearing differs.
+- Read back from the bucket: 11 files across the parts and the evidence match their md5s.
+- The database went to #745's proof (19:31 to 20:14 UTC), then the export, then fresh#444. #745 is in PR #751.

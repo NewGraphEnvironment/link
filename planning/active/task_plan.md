@@ -110,7 +110,7 @@ Mechanism, decided in the plan (2026-12-30):
 - [ ] What bull trout's 13.49 % moves under `mad`, into `research/habitat_baselines.md`: `default_mad`'s rearing between the old and new limits, read as a band, with what connectivity adds named as not separated
 - [ ] #510's two re-runs of `query_habitat_thresholds_mad.R` with exact sums (#356)
 - [ ] PARS: `wsg_vignette_data.R`, committing `pars.gpkg` (it holds the grayling layer) and `pars_overlap.rds`, and restoring the other four: `pars_tuned.*` as #712 made them, and the two comparisons with bcfishpass, whose `fresh` side is not rebuilt (committed too under decision 3 b); the README's PARS km. The article builds
-- [ ] Decision 5 (a): export and publish `default`, its minutes recorded for #510
+- [x] Decision 5 (a): export and publish `default`, its minutes recorded for #510
 - [ ] #259's re-fit of the packing on the new minutes
 
 ## Phase 7: Records
