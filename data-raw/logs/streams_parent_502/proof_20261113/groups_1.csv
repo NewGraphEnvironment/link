@@ -1,0 +1,5 @@
+"wsg","n_control","n_parent","n_matched","n_c","n_p","n_not_minimal","n_changed","km_changed","km","n_a","n_b","n_access","verdict","why"
+"SETN",80538,80538,80538,80538,80538,0,13433,3728.65559959619,26020.2414780514,80538,80538,0,"fail","builds: not closed, clean and on its own tokens"
+"MORK",51930,51930,51930,51930,51930,0,10113,3315.91586482985,17887.8754202796,51930,51930,0,"fail","builds: not closed, clean and on its own tokens"
+"BULK",42458,42458,42458,42458,42458,0,10053,3776.95364165562,14642.2139158521,42458,42458,0,"fail","builds: not closed, clean and on its own tokens"
+"COTR",28473,28473,28473,28473,28473,0,10827,3501.19469295518,8267.52957199013,28473,28473,0,"fail","builds: not closed, clean and on its own tokens"

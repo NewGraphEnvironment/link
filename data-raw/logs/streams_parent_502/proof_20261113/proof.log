@@ -1,0 +1,6 @@
+[proof] FAILED:
+  SETN builds: not closed, clean and on its own tokens
+  MORK builds: not closed, clean and on its own tokens
+  BULK builds: not closed, clean and on its own tokens
+  COTR builds: not closed, clean and on its own tokens
+proof exit 1

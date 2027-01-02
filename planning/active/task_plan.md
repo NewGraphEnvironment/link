@@ -77,9 +77,9 @@ Mechanism, decided in the plan (2026-12-30):
 
 **Was held, now lifted (the owner, 2027-01-01, #502's body, "Settled before the runs"):** fresh#435 was measured (2.9 km of access wrong in `default_minimal`, 2.5 km in `default`) and the owner has seen it. Phases 3 to 5 go on in this order; the fixes of fresh#435, fresh#439 and fresh#440 wait for the next province-wide rebuild, so the runs stay on fresh 0.68.1. `default` is published as it stands, with link 0.130.0 or later, so that the export carries `barrier_override_evidence`. This branch takes main in only after the parent build, which has to be on `default`'s own code; before the first run that rents machines it must (#731: the token check).
 
-- [ ] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
-- [ ] `streams_parent_build.R` on the new pair, then `--verify`, into `data-raw/logs/streams_parent_502/`: 241 groups, none stale
-- [ ] `streams_parent_502/proof.R` has never been run: try it on the dated November schemas (4 groups) before it is relied on
+- [x] Before building: the backlog's members re-check for batch 25, as /planning-init step 4 gives it
+- [x] `streams_parent_build.R` on the new pair, then `--verify`, into `data-raw/logs/streams_parent_502/`: 241 groups, none stale
+- [x] `streams_parent_502/proof.R` has never been run: try it on the dated November schemas (4 groups) before it is relied on
 - [ ] The parent gate, `--since` the November commit
 - [ ] `default_parent` into `fresh_default_parent`, on the dispatcher alone, one hand-made list of the 241 groups in the packer's downstream-first order, with no reload of the primitives. About 11 hours by November's minutes
 - [ ] The checks, and against `default`: segments and access identical, every habitat difference on a changed slope or in a cluster holding one (`tuned_parent_540/proof.R` is the pattern). `token_grad` is `grad-parent-2` on all 241

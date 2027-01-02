@@ -1,0 +1,485 @@
+[streams_parent] pair passes: fresh_default (2ef9b9ecc207f2c8a12c915f200c8a0a1560d64c) on fresh_default_minimal (2ef9b9ecc207f2c8a12c915f200c8a0a1560d64c)
+SETN: 81010 full segments on 72851 minimal, 26020.2 km, 3 straddle (max 1.00 m)
+[streams_parent] 1/241 SETN done in 0.07 min
+TOAD: 64499 full segments on 63808 minimal, 21354.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 2/241 TOAD done in 0.06 min
+LIAR: 58569 full segments on 57910 minimal, 19651.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 3/241 LIAR done in 0.05 min
+OWIK: 54305 full segments on 51426 minimal, 18810.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 4/241 OWIK done in 0.05 min
+MORK: 51941 full segments on 45865 minimal, 17887.9 km, 1 straddle (max 1.00 m)
+[streams_parent] 5/241 MORK done in 0.05 min
+PINE: 46777 full segments on 40917 minimal, 14814.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 6/241 PINE done in 0.04 min
+PARS: 46192 full segments on 41977 minimal, 13867.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 7/241 PARS done in 0.04 min
+GRAI: 45969 full segments on 41405 minimal, 13690.1 km, 2 straddle (max 1.00 m)
+[streams_parent] 8/241 GRAI done in 0.06 min
+KETL: 45330 full segments on 32346 minimal, 14184.4 km, 1 straddle (max 1.00 m)
+[streams_parent] 9/241 KETL done in 0.05 min
+TOOD: 43364 full segments on 42998 minimal, 13897.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 10/241 TOOD done in 0.04 min
+HOMA: 43102 full segments on 41505 minimal, 15061.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 11/241 HOMA done in 0.04 min
+MMUS: 43084 full segments on 42805 minimal, 13513.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 12/241 MMUS done in 0.05 min
+SIML: 42884 full segments on 33306 minimal, 14070.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 13/241 SIML done in 0.04 min
+BULK: 42534 full segments on 36371 minimal, 14642.2 km, 4 straddle (max 1.00 m)
+[streams_parent] 14/241 BULK done in 0.04 min
+USIK: 41330 full segments on 37931 minimal, 13643.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 15/241 USIK done in 0.04 min
+FINL: 41308 full segments on 40202 minimal, 14048.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 16/241 FINL done in 0.04 min
+KNIG: 41043 full segments on 36059 minimal, 13626.3 km, 4 straddle (max 1.00 m)
+[streams_parent] 17/241 KNIG done in 0.06 min
+COAL: 41024 full segments on 40837 minimal, 12391.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 18/241 COAL done in 0.04 min
+TOBA: 40298 full segments on 35226 minimal, 14712.8 km, 2 straddle (max 1.00 m)
+[streams_parent] 19/241 TOBA done in 0.03 min
+FRAN: 40237 full segments on 33020 minimal, 11836.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 20/241 FRAN done in 0.04 min
+INKR: 39627 full segments on 39208 minimal, 12904.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 21/241 INKR done in 0.03 min
+PCEA: 39431 full segments on 37149 minimal, 14315.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 22/241 PCEA done in 0.03 min
+KOTL: 39403 full segments on 30379 minimal, 15092.8 km, 3 straddle (max 1.00 m)
+[streams_parent] 23/241 KOTL done in 0.03 min
+KLIN: 38800 full segments on 37229 minimal, 13596.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 24/241 KLIN done in 0.03 min
+ELKR: 38402 full segments on 31392 minimal, 12486.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 25/241 ELKR done in 0.04 min
+MSTR: 37866 full segments on 37317 minimal, 14103.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 26/241 MSTR done in 0.03 min
+KOTR: 37702 full segments on 33125 minimal, 13911.4 km, 1 straddle (max 1.00 m)
+[streams_parent] 27/241 KOTR done in 0.02 min
+LSKE: 37364 full segments on 35375 minimal, 12272.7 km, 2 straddle (max 1.00 m)
+[streams_parent] 28/241 LSKE done in 0.03 min
+ULRD: 36809 full segments on 36249 minimal, 9754.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 29/241 ULRD done in 0.02 min
+UHAF: 36707 full segments on 34573 minimal, 9798.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 30/241 UHAF done in 0.03 min
+TATR: 36349 full segments on 36137 minimal, 15037.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 31/241 TATR done in 0.03 min
+TURN: 36223 full segments on 35550 minimal, 14415.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 32/241 TURN done in 0.02 min
+SMOK: 36222 full segments on 34441 minimal, 11501.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 33/241 SMOK done in 0.05 min
+MURR: 36030 full segments on 31573 minimal, 12690.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 34/241 MURR done in 0.02 min
+UFRA: 35583 full segments on 33543 minimal, 14134.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 35/241 UFRA done in 0.02 min
+LARL: 35120 full segments on 26118 minimal, 12289.4 km, 2 straddle (max 1.00 m)
+[streams_parent] 36/241 LARL done in 0.02 min
+LNTH: 35096 full segments on 26383 minimal, 9261.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 37/241 LNTH done in 0.03 min
+COLR: 34945 full segments on 29811 minimal, 11428.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 38/241 COLR done in 0.02 min
+SMAR: 34936 full segments on 28661 minimal, 12084.1 km, 4 straddle (max 1.00 m)
+[streams_parent] 39/241 SMAR done in 0.02 min
+LNAR: 34344 full segments on 32088 minimal, 12929.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 40/241 LNAR done in 0.02 min
+NATR: 33989 full segments on 30542 minimal, 11741.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 41/241 NATR done in 0.02 min
+LILL: 33339 full segments on 29845 minimal, 12431.6 km, 1 straddle (max 1.00 m)
+[streams_parent] 42/241 LILL done in 0.02 min
+KHOR: 33149 full segments on 28819 minimal, 11565.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 43/241 KHOR done in 0.02 min
+UMUS: 32967 full segments on 32511 minimal, 11721.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 44/241 UMUS done in 0.02 min
+KITL: 32873 full segments on 32413 minimal, 10976.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 45/241 KITL done in 0.02 min
+FIRE: 32865 full segments on 32362 minimal, 10542.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 46/241 FIRE done in 0.02 min
+SQAM: 32642 full segments on 27367 minimal, 10470.1 km, 2 straddle (max 1.00 m)
+[streams_parent] 47/241 SQAM done in 0.02 min
+OKAN: 32554 full segments on 21387 minimal, 11535.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 48/241 OKAN done in 0.02 min
+BABL: 32419 full segments on 27308 minimal, 11547.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 49/241 BABL done in 0.04 min
+LHAF: 32284 full segments on 28588 minimal, 10615.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 50/241 LHAF done in 0.02 min
+FROG: 32146 full segments on 32138 minimal, 11655.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 51/241 FROG done in 0.02 min
+ATLL: 31994 full segments on 31160 minimal, 12087.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 52/241 ATLL done in 0.02 min
+NASC: 31925 full segments on 30464 minimal, 10302.9 km, 4 straddle (max 1.00 m)
+[streams_parent] 53/241 NASC done in 0.02 min
+TUTR: 31702 full segments on 31539 minimal, 11976.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 54/241 TUTR done in 0.02 min
+KLUM: 31438 full segments on 28269 minimal, 10436.9 km, 1 straddle (max 1.00 m)
+[streams_parent] 55/241 KLUM done in 0.02 min
+MORI: 31117 full segments on 28183 minimal, 8285.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 56/241 MORI done in 0.02 min
+KITR: 31023 full segments on 28560 minimal, 10307.2 km, 1 straddle (max 1.00 m)
+[streams_parent] 57/241 KITR done in 0.02 min
+UARL: 30731 full segments on 26832 minimal, 11985.7 km, 4 straddle (max 1.00 m)
+[streams_parent] 58/241 UARL done in 0.02 min
+KISP: 30702 full segments on 27471 minimal, 11082.8 km, 2 straddle (max 1.00 m)
+[streams_parent] 59/241 KISP done in 0.05 min
+UNAR: 30235 full segments on 30192 minimal, 10315.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 60/241 UNAR done in 0.02 min
+QUES: 30207 full segments on 25804 minimal, 12482.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 61/241 QUES done in 0.02 min
+FINA: 30057 full segments on 26732 minimal, 11733.1 km, 1 straddle (max 1.00 m)
+[streams_parent] 62/241 FINA done in 0.02 min
+CLRH: 29997 full segments on 27564 minimal, 13169.1 km, 1 straddle (max 1.00 m)
+[streams_parent] 63/241 CLRH done in 0.02 min
+MSKE: 29967 full segments on 29427 minimal, 10990.4 km, 1 straddle (max 1.00 m)
+[streams_parent] 64/241 MSKE done in 0.02 min
+UNTH: 29799 full segments on 24768 minimal, 9754.5 km, 3 straddle (max 1.00 m)
+[streams_parent] 65/241 UNTH done in 0.02 min
+FOXR: 29468 full segments on 29391 minimal, 10966.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 66/241 FOXR done in 0.02 min
+FRCN: 29408 full segments on 23109 minimal, 10478.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 67/241 FRCN done in 0.02 min
+SANJ: 29198 full segments on 20000 minimal, 7275.6 km, 4 straddle (max 1.00 m)
+[streams_parent] 68/241 SANJ done in 0.02 min
+NIEL: 29038 full segments on 27142 minimal, 8989.6 km, 2 straddle (max 1.00 m)
+[streams_parent] 69/241 NIEL done in 0.02 min
+UISR: 28961 full segments on 28542 minimal, 10457.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 70/241 UISR done in 0.02 min
+MORR: 28868 full segments on 26788 minimal, 9033.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 71/241 MORR done in 0.02 min
+UNRS: 28802 full segments on 26846 minimal, 9844.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 72/241 UNRS done in 0.02 min
+LKEC: 28641 full segments on 28589 minimal, 8833.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 73/241 LKEC done in 0.05 min
+COTR: 28503 full segments on 21843 minimal, 8267.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 74/241 COTR done in 0.02 min
+BABR: 28500 full segments on 27089 minimal, 8921.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 75/241 BABR done in 0.02 min
+KUMR: 28490 full segments on 27641 minimal, 7913.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 76/241 KUMR done in 0.02 min
+SHER: 27576 full segments on 27310 minimal, 9718.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 77/241 SHER done in 0.02 min
+NECR: 27557 full segments on 21876 minimal, 8049.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 78/241 NECR done in 0.02 min
+LBTN: 27324 full segments on 22908 minimal, 9432.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 79/241 LBTN done in 0.02 min
+REVL: 27289 full segments on 24380 minimal, 10858.5 km, 2 straddle (max 1.00 m)
+[streams_parent] 80/241 REVL done in 0.02 min
+USKE: 27245 full segments on 27083 minimal, 9221.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 81/241 USKE done in 0.02 min
+INGR: 27146 full segments on 26777 minimal, 10453.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 82/241 INGR done in 0.02 min
+BEAV: 27116 full segments on 26646 minimal, 11213.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 83/241 BEAV done in 0.02 min
+ALBN: 26745 full segments on 19812 minimal, 7529.8 km, 5 straddle (max 1.00 m)
+[streams_parent] 84/241 ALBN done in 0.02 min
+NAKR: 26637 full segments on 26449 minimal, 9701.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 85/241 NAKR done in 0.02 min
+BONP: 26596 full segments on 20924 minimal, 7583.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 86/241 BONP done in 0.02 min
+KLAR: 26443 full segments on 26272 minimal, 9129.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 87/241 KLAR done in 0.02 min
+DUNC: 26427 full segments on 24604 minimal, 10557.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 88/241 DUNC done in 0.02 min
+LFRA: 26335 full segments on 20342 minimal, 8507.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 89/241 LFRA done in 0.02 min
+UPRO: 25725 full segments on 25263 minimal, 9500.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 90/241 UPRO done in 0.02 min
+SEYM: 25641 full segments on 22688 minimal, 8298.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 91/241 SEYM done in 0.01 min
+NECL: 25633 full segments on 24858 minimal, 7403.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 92/241 NECL done in 0.01 min
+JERV: 25555 full segments on 19931 minimal, 8744.3 km, 1 straddle (max 1.00 m)
+[streams_parent] 93/241 JERV done in 0.02 min
+DEAL: 25372 full segments on 24873 minimal, 9278.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 94/241 DEAL done in 0.02 min
+MCGR: 25283 full segments on 22372 minimal, 7421.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 95/241 MCGR done in 0.02 min
+USTK: 25085 full segments on 25054 minimal, 7687.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 96/241 USTK done in 0.01 min
+GATA: 25068 full segments on 25051 minimal, 9420.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 97/241 GATA done in 0.03 min
+UBTN: 25017 full segments on 19966 minimal, 8500.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 98/241 UBTN done in 0.02 min
+BBAR: 24977 full segments on 20445 minimal, 7877.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 99/241 BBAR done in 0.02 min
+THOM: 24934 full segments on 18399 minimal, 7815.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 100/241 THOM done in 0.02 min
+KSHR: 24876 full segments on 24450 minimal, 8871.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 101/241 KSHR done in 0.02 min
+ISKR: 24787 full segments on 24315 minimal, 8008.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 102/241 ISKR done in 0.02 min
+LMUS: 24671 full segments on 23362 minimal, 8559.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 103/241 LMUS done in 0.02 min
+DUNE: 24623 full segments on 23671 minimal, 10065.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 104/241 DUNE done in 0.02 min
+KHTZ: 24595 full segments on 23679 minimal, 8206.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 105/241 KHTZ done in 0.02 min
+OSPK: 24408 full segments on 23963 minimal, 8369.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 106/241 OSPK done in 0.02 min
+WORC: 24155 full segments on 23180 minimal, 7703.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 107/241 WORC done in 0.01 min
+CLWR: 23948 full segments on 22738 minimal, 7824.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 108/241 CLWR done in 0.01 min
+ZYMO: 23858 full segments on 21787 minimal, 7386.2 km, 1 straddle (max 1.00 m)
+[streams_parent] 109/241 ZYMO done in 0.01 min
+LNIC: 23801 full segments on 17639 minimal, 7300.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 110/241 LNIC done in 0.01 min
+UPCE: 23777 full segments on 20384 minimal, 8433.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 111/241 UPCE done in 0.01 min
+MAHD: 23690 full segments on 19672 minimal, 6394.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 112/241 MAHD done in 0.01 min
+LDEN: 23601 full segments on 23369 minimal, 8107.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 113/241 LDEN done in 0.01 min
+TUYR: 23511 full segments on 23488 minimal, 8213.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 114/241 TUYR done in 0.01 min
+TSAY: 23365 full segments on 22317 minimal, 8587.4 km, 4 straddle (max 1.00 m)
+[streams_parent] 115/241 TSAY done in 0.01 min
+MDEA: 22934 full segments on 22492 minimal, 8309.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 116/241 MDEA done in 0.04 min
+SUST: 22848 full segments on 22254 minimal, 8005.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 117/241 SUST done in 0.04 min
+CLAY: 22738 full segments on 19496 minimal, 7223.2 km, 1 straddle (max 1.00 m)
+[streams_parent] 118/241 CLAY done in 0.01 min
+LBIR: 22736 full segments on 21887 minimal, 8190.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 119/241 LBIR done in 0.01 min
+BRKS: 22673 full segments on 16690 minimal, 5433.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 120/241 BRKS done in 0.01 min
+UEUT: 22611 full segments on 22082 minimal, 8691.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 121/241 UEUT done in 0.01 min
+STHM: 22601 full segments on 16633 minimal, 6605.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 122/241 STHM done in 0.01 min
+SPAT: 22473 full segments on 22424 minimal, 7970.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 123/241 SPAT done in 0.01 min
+NAHR: 22340 full segments on 22271 minimal, 7957.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 124/241 NAHR done in 0.01 min
+KUSR: 21558 full segments on 21333 minimal, 7087.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 125/241 KUSR done in 0.01 min
+SLOC: 21471 full segments on 17803 minimal, 7521.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 126/241 SLOC done in 0.01 min
+LCHR: 21403 full segments on 18121 minimal, 6554.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 127/241 LCHR done in 0.01 min
+GOLD: 21358 full segments on 15769 minimal, 6109.3 km, 2 straddle (max 1.00 m)
+[streams_parent] 128/241 GOLD done in 0.01 min
+NAZR: 21337 full segments on 18777 minimal, 6092.9 km, 1 straddle (max 1.00 m)
+[streams_parent] 129/241 NAZR done in 0.01 min
+BULL: 21302 full segments on 15966 minimal, 6919.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 130/241 BULL done in 0.01 min
+LSTR: 21189 full segments on 20878 minimal, 7553.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 131/241 LSTR done in 0.01 min
+CRKD: 20859 full segments on 17182 minimal, 5410.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 132/241 CRKD done in 0.01 min
+LRDO: 20741 full segments on 20008 minimal, 5529.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 133/241 LRDO done in 0.01 min
+USHU: 20628 full segments on 16000 minimal, 7678.6 km, 1 straddle (max 1.00 m)
+[streams_parent] 134/241 USHU done in 0.01 min
+NASR: 20599 full segments on 19145 minimal, 6651.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 135/241 NASR done in 0.01 min
+BOWR: 20322 full segments on 16973 minimal, 6268.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 136/241 BOWR done in 0.01 min
+UDEN: 20305 full segments on 18973 minimal, 5856.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 137/241 UDEN done in 0.01 min
+LOMI: 20224 full segments on 18779 minimal, 7161.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 138/241 LOMI done in 0.01 min
+LRAN: 19816 full segments on 19618 minimal, 5769.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 139/241 LRAN done in 0.01 min
+ATNA: 19671 full segments on 18982 minimal, 5636.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 140/241 ATNA done in 0.01 min
+TESR: 19553 full segments on 19513 minimal, 7374.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 141/241 TESR done in 0.01 min
+LCHL: 19510 full segments on 15209 minimal, 5775.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 142/241 LCHL done in 0.01 min
+COWN: 19375 full segments on 12248 minimal, 4942.3 km, 5 straddle (max 1.00 m)
+[streams_parent] 143/241 COWN done in 0.01 min
+NARC: 19284 full segments on 15055 minimal, 5764.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 144/241 NARC done in 0.01 min
+LISR: 19224 full segments on 18861 minimal, 6293.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 145/241 LISR done in 0.01 min
+NIMP: 19180 full segments on 14197 minimal, 5068.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 146/241 NIMP done in 0.05 min
+LSIK: 19080 full segments on 16826 minimal, 7238.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 147/241 LSIK done in 0.01 min
+SWIR: 18720 full segments on 18564 minimal, 5908.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 148/241 SWIR done in 0.01 min
+WILL: 18584 full segments on 14686 minimal, 5274.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 149/241 WILL done in 0.01 min
+SHUL: 18480 full segments on 14257 minimal, 7271.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 150/241 SHUL done in 0.01 min
+UCHR: 18374 full segments on 16495 minimal, 5789.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 151/241 UCHR done in 0.01 min
+UOMI: 18263 full segments on 17538 minimal, 7115.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 152/241 UOMI done in 0.01 min
+FONT: 18072 full segments on 17274 minimal, 5171.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 153/241 FONT done in 0.01 min
+PARA: 17899 full segments on 15753 minimal, 6569.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 154/241 PARA done in 0.01 min
+HARR: 17747 full segments on 12942 minimal, 6169.7 km, 2 straddle (max 1.00 m)
+[streams_parent] 155/241 HARR done in 0.01 min
+HERR: 17618 full segments on 16449 minimal, 5433.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 156/241 HERR done in 0.01 min
+MESI: 17587 full segments on 16426 minimal, 6376.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 157/241 MESI done in 0.01 min
+UFRT: 17581 full segments on 16769 minimal, 5710.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 158/241 UFRT done in 0.01 min
+STIR: 17168 full segments on 16870 minimal, 6456.5 km, 1 straddle (max 1.00 m)
+[streams_parent] 159/241 STIR done in 0.01 min
+BLAR: 16970 full segments on 14346 minimal, 5469.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 160/241 BLAR done in 0.01 min
+TSIT: 16791 full segments on 11967 minimal, 4230.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 161/241 TSIT done in 0.01 min
+UKEC: 16727 full segments on 16605 minimal, 6278.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 162/241 UKEC done in 0.01 min
+BARR: 16650 full segments on 16576 minimal, 7140.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 163/241 BARR done in 0.01 min
+CARR: 16461 full segments on 14989 minimal, 6206.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 164/241 CARR done in 0.01 min
+STUL: 16337 full segments on 13872 minimal, 5674.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 165/241 STUL done in 0.01 min
+CARP: 16303 full segments on 14105 minimal, 4615.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 166/241 CARP done in 0.01 min
+TASR: 16297 full segments on 15511 minimal, 5493.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 167/241 TASR done in 0.01 min
+TAKL: 16222 full segments on 14138 minimal, 7365.0 km, 1 straddle (max 1.00 m)
+[streams_parent] 168/241 TAKL done in 0.01 min
+UBIR: 16096 full segments on 15877 minimal, 5250.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 169/241 UBIR done in 0.01 min
+CHIR: 16055 full segments on 15335 minimal, 6762.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 170/241 CHIR done in 0.01 min
+KINR: 15923 full segments on 15260 minimal, 5195.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 171/241 KINR done in 0.01 min
+KISK: 15841 full segments on 13694 minimal, 5518.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 172/241 KISK done in 0.01 min
+ADMS: 15783 full segments on 11985 minimal, 5475.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 173/241 ADMS done in 0.01 min
+DEAR: 15692 full segments on 15507 minimal, 4848.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 174/241 DEAR done in 0.01 min
+MESC: 15581 full segments on 15430 minimal, 5747.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 175/241 MESC done in 0.01 min
+BELA: 15520 full segments on 14636 minimal, 6068.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 176/241 BELA done in 0.01 min
+LFRT: 15383 full segments on 14161 minimal, 6048.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 177/241 LFRT done in 0.01 min
+MURT: 15249 full segments on 15223 minimal, 5260.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 178/241 MURT done in 0.01 min
+PITR: 14840 full segments on 14836 minimal, 5633.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 179/241 PITR done in 0.01 min
+HORS: 14683 full segments on 12224 minimal, 4475.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 180/241 HORS done in 0.01 min
+NICL: 14668 full segments on 11696 minimal, 4398.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 181/241 NICL done in 0.01 min
+UJER: 14436 full segments on 14433 minimal, 4005.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 182/241 UJER done in 0.01 min
+GLAR: 14351 full segments on 14279 minimal, 5223.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 183/241 GLAR done in 0.01 min
+BLUR: 14217 full segments on 14114 minimal, 4043.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 184/241 BLUR done in 0.01 min
+KTSU: 14155 full segments on 13816 minimal, 2631.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 185/241 KTSU done in 0.01 min
+SALM: 13791 full segments on 9730 minimal, 3658.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 186/241 SALM done in 0.01 min
+UNUR: 13513 full segments on 13232 minimal, 4526.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 187/241 UNUR done in 0.01 min
+MPRO: 13424 full segments on 12534 minimal, 5295.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 188/241 MPRO done in 0.01 min
+STUR: 13283 full segments on 11435 minimal, 3704.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 189/241 STUR done in 0.01 min
+DOGC: 13230 full segments on 11304 minimal, 4588.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 190/241 DOGC done in 0.01 min
+JENR: 13112 full segments on 13106 minimal, 4566.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 191/241 JENR done in 0.01 min
+KAHN: 12859 full segments on 11330 minimal, 4767.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 192/241 KAHN done in 0.01 min
+EUCL: 12830 full segments on 12332 minimal, 4256.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 193/241 EUCL done in 0.01 min
+KEEC: 12752 full segments on 12632 minimal, 2538.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 194/241 KEEC done in 0.03 min
+COMX: 12739 full segments on 9373 minimal, 3435.5 km, 2 straddle (max 1.00 m)
+[streams_parent] 195/241 COMX done in 0.01 min
+TAHS: 12699 full segments on 9615 minimal, 3305.3 km, 1 straddle (max 1.00 m)
+[streams_parent] 196/241 TAHS done in 0.01 min
+TABR: 12639 full segments on 9695 minimal, 3731.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 197/241 TABR done in 0.01 min
+TWAC: 12359 full segments on 9674 minimal, 2890.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 198/241 TWAC done in 0.01 min
+HOLB: 12324 full segments on 9005 minimal, 2900.8 km, 3 straddle (max 1.00 m)
+[streams_parent] 199/241 HOLB done in 0.01 min
+DEAD: 12292 full segments on 10235 minimal, 2986.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 200/241 DEAD done in 0.01 min
+TAYR: 11970 full segments on 11941 minimal, 4032.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 201/241 TAYR done in 0.01 min
+LNRS: 11892 full segments on 10175 minimal, 4574.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 202/241 LNRS done in 0.01 min
+MFRT: 11797 full segments on 10576 minimal, 4240.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 203/241 MFRT done in 0.01 min
+LSAL: 11455 full segments on 9392 minimal, 3174.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 204/241 LSAL done in 0.01 min
+KAKC: 11361 full segments on 11244 minimal, 4559.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 205/241 KAKC done in 0.01 min
+CANO: 11156 full segments on 10319 minimal, 5521.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 206/241 CANO done in 0.01 min
+TAHR: 11124 full segments on 11054 minimal, 3775.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 207/241 TAHR done in 0.01 min
+DRIR: 10984 full segments on 10284 minimal, 4003.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 208/241 DRIR done in 0.01 min
+LPCE: 10878 full segments on 8956 minimal, 4052.6 km, 0 straddle (max 0.00 m)
+[streams_parent] 209/241 LPCE done in 0.01 min
+SALR: 10675 full segments on 9268 minimal, 3384.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 210/241 SALR done in 0.01 min
+NEVI: 10648 full segments on 9362 minimal, 2814.7 km, 2 straddle (max 1.00 m)
+[streams_parent] 211/241 NEVI done in 0.01 min
+TSEA: 10570 full segments on 9389 minimal, 3985.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 212/241 TSEA done in 0.01 min
+LTRE: 10351 full segments on 8904 minimal, 3078.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 213/241 LTRE done in 0.01 min
+CAMB: 10350 full segments on 8933 minimal, 3681.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 214/241 CAMB done in 0.01 min
+MIDR: 9623 full segments on 8126 minimal, 3517.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 215/241 MIDR done in 0.01 min
+CRYL: 9622 full segments on 9620 minimal, 4034.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 216/241 CRYL done in 0.01 min
+GUIC: 9515 full segments on 7068 minimal, 2561.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 217/241 GUIC done in 0.01 min
+SAJR: 9508 full segments on 7598 minimal, 2352.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 218/241 SAJR done in 0.01 min
+CHIL: 9475 full segments on 8094 minimal, 2862.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 219/241 CHIL done in 0.01 min
+LPET: 9384 full segments on 8709 minimal, 3715.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 220/241 LPET done in 0.01 min
+CHES: 9283 full segments on 7978 minimal, 3380.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 221/241 CHES done in 0.01 min
+MFRA: 9112 full segments on 7511 minimal, 2721.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 222/241 MFRA done in 0.01 min
+MILL: 8889 full segments on 7384 minimal, 3218.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 223/241 MILL done in 0.01 min
+GRNL: 8705 full segments on 7733 minimal, 1845.1 km, 0 straddle (max 0.00 m)
+[streams_parent] 224/241 GRNL done in 0.01 min
+CHWK: 8660 full segments on 6711 minimal, 2629.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 225/241 CHWK done in 0.01 min
+SKGT: 8393 full segments on 7690 minimal, 3072.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 226/241 SKGT done in 0.01 min
+MBNK: 8282 full segments on 8146 minimal, 1307.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 227/241 MBNK done in 0.01 min
+BIGC: 8233 full segments on 7621 minimal, 2913.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 228/241 BIGC done in 0.01 min
+MUSK: 8043 full segments on 6727 minimal, 2048.3 km, 0 straddle (max 0.00 m)
+[streams_parent] 229/241 MUSK done in 0.01 min
+LPRO: 7722 full segments on 7002 minimal, 3016.8 km, 0 straddle (max 0.00 m)
+[streams_parent] 230/241 LPRO done in 0.01 min
+LEUT: 7698 full segments on 7298 minimal, 3076.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 231/241 LEUT done in 0.01 min
+BRID: 7693 full segments on 6276 minimal, 1972.2 km, 0 straddle (max 0.00 m)
+[streams_parent] 232/241 BRID done in 0.01 min
+EUCH: 7659 full segments on 6714 minimal, 2298.0 km, 0 straddle (max 0.00 m)
+[streams_parent] 233/241 EUCH done in 0.01 min
+PARK: 7345 full segments on 4665 minimal, 2209.2 km, 1 straddle (max 1.00 m)
+[streams_parent] 234/241 PARK done in 0.01 min
+UTRE: 7074 full segments on 6045 minimal, 2702.8 km, 1 straddle (max 1.00 m)
+[streams_parent] 235/241 UTRE done in 0.01 min
+SAHD: 7047 full segments on 5936 minimal, 2513.5 km, 0 straddle (max 0.00 m)
+[streams_parent] 236/241 SAHD done in 0.01 min
+PORI: 6330 full segments on 6017 minimal, 1572.7 km, 0 straddle (max 0.00 m)
+[streams_parent] 237/241 PORI done in 0.00 min
+UPET: 5100 full segments on 4747 minimal, 2201.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 238/241 UPET done in 0.00 min
+NBNK: 3922 full segments on 3883 minimal, 567.9 km, 0 straddle (max 0.00 m)
+[streams_parent] 239/241 NBNK done in 0.01 min
+VICT: 3521 full segments on 1994 minimal, 829.2 km, 1 straddle (max 1.00 m)
+[streams_parent] 240/241 VICT done in 0.00 min
+LKEL: 3297 full segments on 2715 minimal, 1115.4 km, 0 straddle (max 0.00 m)
+[streams_parent] 241/241 LKEL done in 0.00 min
+[streams_parent] built 241 group(s) into fresh_default.streams_parent
+build exit 0
