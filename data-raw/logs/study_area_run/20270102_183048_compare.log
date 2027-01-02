@@ -1,0 +1,17 @@
+There were 38 warnings (use warnings() to see them)
+[study_area_compare] NOTE: 20 group(s) with no species the reference models skipped: ATLL (GR,RB), BRID (RB), CRYL (GR), GRNL (KO,RB), KAHN (GR), LEUT (KO,RB), LFRT (GR,RB), LNRS (KO,RB), LPET (GR), LSIK (GR), MFRT (GR), MILL (GR), MURT (KO,RB), PITR (RB), SAHD (GR), TSEA (GR), TUTR (GR), UFRT (GR), UISR (RB), UPET (GR)
+[study_area_compare] 793 rows across 221/241 WSGs -> /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run/20270102_183048_compare.csv
+# A tibble: 793 × 7
+   wsg   species total_segs match_pct n_diffs top_pattern      top_pattern_count
+ * <chr> <chr>        <int>     <dbl>   <int> <chr>                        <int>
+ 1 ADMS  BT           15697      96.0     634 REAR;NONE | ACC…               209
+ 2 ADMS  CH           15697      95.5     706 REAR;NONE | ACC…               480
+ 3 ADMS  CO           15697      95.7     675 REAR;NONE | ACC…               463
+ 4 ADMS  PK           15697      92.3    1211 SPAWN;NONE | AC…               850
+ 5 ADMS  SK           15697      96.3     580 SPAWN;NONE | AC…               362
+ 6 ALBN  CH           25016      92.6    1848 REAR;NONE | ACC…               494
+ 7 ALBN  CM           25016      96.9     767 SPAWN;NONE | SP…               194
+ 8 ALBN  CO           25016      92.1    1977 REAR;NONE | ACC…               528
+ 9 ALBN  PK           25016      87.4    3162 SPAWN;NONE | AC…              1404
+10 ALBN  SK           25016      96.4     909 SPAWN;DAM | ACC…               176
+# ℹ 783 more rows

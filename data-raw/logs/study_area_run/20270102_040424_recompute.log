@@ -1,0 +1,2456 @@
+[1] 0
+[1] 0
+[wsg_recompute_one] TSEA prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_tsea" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tsea" does not exist, skipping
+
+[wsg_recompute_one] TSEA downstream check pass in 0.8 s
+[wsg_recompute_one] TSEA habitat gate: 8 segments (2.807 km) settled
+[wsg_recompute_one] TSEA recomputed in 0.10 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] DUNE prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_dune" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_dune" does not exist, skipping
+
+[wsg_recompute_one] DUNE downstream check pass in 1.3 s
+[wsg_recompute_one] DUNE habitat gate: 162 segments (82.834 km) settled
+[wsg_recompute_one] DUNE recomputed in 0.32 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NEVI prologue 1.10 s
+NOTICE:  table "zz_lnk_access_prior_nevi" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nevi" does not exist, skipping
+
+[wsg_recompute_one] NEVI downstream check pass in 0.4 s
+[wsg_recompute_one] NEVI habitat gate: 273 segments (56.105 km) settled
+[wsg_recompute_one] NEVI recomputed in 0.15 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TOOD prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_tood" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tood" does not exist, skipping
+
+[wsg_recompute_one] TOOD downstream check pass in 1.5 s
+[wsg_recompute_one] TOOD habitat gate: 588 segments (341.178 km) settled
+[wsg_recompute_one] TOOD recomputed in 0.58 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] WORC prologue 1.69 s
+NOTICE:  table "zz_lnk_access_prior_worc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_worc" does not exist, skipping
+
+[wsg_recompute_one] WORC downstream check pass in 1.2 s
+[wsg_recompute_one] WORC habitat gate: 977 segments (327.354 km) settled
+[wsg_recompute_one] WORC recomputed in 0.96 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KLIN prologue 1.03 s
+NOTICE:  table "zz_lnk_access_prior_klin" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_klin" does not exist, skipping
+
+[wsg_recompute_one] KLIN downstream check pass in 1.1 s
+[wsg_recompute_one] KLIN habitat gate: 2286 segments (988.887 km) settled
+[wsg_recompute_one] KLIN recomputed in 0.50 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NATR prologue 1.66 s
+NOTICE:  table "zz_lnk_access_prior_natr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_natr" does not exist, skipping
+
+[wsg_recompute_one] NATR FAILED (post-condition): NATR BLOCKED (link#386) — 1 modelled group(s) touching a line on NATR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+NATR BLOCKED (link#386) — 1 modelled group(s) touching a line on NATR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG NATR failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] TURN prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_turn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_turn" does not exist, skipping
+
+[wsg_recompute_one] TURN downstream check pass in 1.3 s
+[wsg_recompute_one] TURN habitat gate: 364 segments (173.001 km) settled
+[wsg_recompute_one] TURN recomputed in 0.46 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SUST prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_sust" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sust" does not exist, skipping
+
+[wsg_recompute_one] SUST downstream check pass in 1.3 s
+[wsg_recompute_one] SUST habitat gate: 808 segments (492.307 km) settled
+[wsg_recompute_one] SUST recomputed in 0.55 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UCHR prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_uchr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_uchr" does not exist, skipping
+
+[wsg_recompute_one] UCHR downstream check pass in 1.4 s
+[wsg_recompute_one] UCHR habitat gate: 59 segments (25.894 km) settled
+[wsg_recompute_one] UCHR recomputed in 0.27 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KETL prologue 1.04 s
+NOTICE:  table "zz_lnk_access_prior_ketl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ketl" does not exist, skipping
+
+[wsg_recompute_one] KETL downstream check pass in 1.5 s
+[wsg_recompute_one] KETL habitat gate: 356 segments (128.507 km) settled
+[wsg_recompute_one] KETL recomputed in 0.46 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SPAT prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_spat" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_spat" does not exist, skipping
+
+[wsg_recompute_one] SPAT downstream check pass in 2.2 s
+[wsg_recompute_one] SPAT habitat gate: 178 segments (103.215 km) settled
+[wsg_recompute_one] SPAT recomputed in 0.38 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BEAV prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_beav" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_beav" does not exist, skipping
+
+[wsg_recompute_one] BEAV downstream check pass in 2.2 s
+[wsg_recompute_one] BEAV habitat gate: 414 segments (241.202 km) settled
+[wsg_recompute_one] BEAV recomputed in 0.34 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MESI prologue 1.04 s
+NOTICE:  table "zz_lnk_access_prior_mesi" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mesi" does not exist, skipping
+
+[wsg_recompute_one] MESI downstream check pass in 0.7 s
+[wsg_recompute_one] MESI habitat gate: 138 segments (71.273 km) settled
+[wsg_recompute_one] MESI recomputed in 0.18 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] PARS prologue 1.04 s
+NOTICE:  table "zz_lnk_access_prior_pars" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_pars" does not exist, skipping
+
+[wsg_recompute_one] PARS downstream check pass in 1.7 s
+[wsg_recompute_one] PARS habitat gate: 562 segments (184.900 km) settled
+[wsg_recompute_one] PARS recomputed in 0.49 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UISR prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_uisr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_uisr" does not exist, skipping
+
+[wsg_recompute_one] UISR downstream check pass in 1.9 s
+[wsg_recompute_one] UISR habitat gate: 164 segments (112.408 km) settled
+[wsg_recompute_one] UISR recomputed in 0.37 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] HARR prologue 1.36 s
+NOTICE:  table "zz_lnk_access_prior_harr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_harr" does not exist, skipping
+
+[wsg_recompute_one] HARR downstream check pass in 1.8 s
+[wsg_recompute_one] HARR habitat gate: 1562 segments (570.226 km) settled
+[wsg_recompute_one] HARR recomputed in 0.40 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TSIT prologue 1.03 s
+NOTICE:  table "zz_lnk_access_prior_tsit" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tsit" does not exist, skipping
+
+[wsg_recompute_one] TSIT downstream check pass in 0.5 s
+[wsg_recompute_one] TSIT habitat gate: 528 segments (76.098 km) settled
+[wsg_recompute_one] TSIT recomputed in 0.26 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SMAR prologue 1.10 s
+NOTICE:  table "zz_lnk_access_prior_smar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_smar" does not exist, skipping
+
+[wsg_recompute_one] SMAR downstream check pass in 1.2 s
+[wsg_recompute_one] SMAR habitat gate: 479 segments (165.536 km) settled
+[wsg_recompute_one] SMAR recomputed in 0.49 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TAYR prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_tayr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tayr" does not exist, skipping
+
+[wsg_recompute_one] TAYR downstream check pass in 0.7 s
+[wsg_recompute_one] TAYR habitat gate: 189 segments (123.547 km) settled
+[wsg_recompute_one] TAYR recomputed in 0.15 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BONP prologue 1.20 s
+NOTICE:  table "zz_lnk_access_prior_bonp" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bonp" does not exist, skipping
+
+[wsg_recompute_one] BONP downstream check pass in 1.5 s
+[wsg_recompute_one] BONP habitat gate: 162 segments (61.644 km) settled
+[wsg_recompute_one] BONP recomputed in 0.54 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BOWR prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_bowr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bowr" does not exist, skipping
+
+[wsg_recompute_one] BOWR downstream check pass in 1.4 s
+[wsg_recompute_one] BOWR habitat gate: 360 segments (138.111 km) settled
+[wsg_recompute_one] BOWR recomputed in 0.36 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LDEN prologue 1.15 s
+NOTICE:  table "zz_lnk_access_prior_lden" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lden" does not exist, skipping
+
+[wsg_recompute_one] LDEN downstream check pass in 1.1 s
+[wsg_recompute_one] LDEN habitat gate: 662 segments (398.258 km) settled
+[wsg_recompute_one] LDEN recomputed in 0.32 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KOTR prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_kotr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kotr" does not exist, skipping
+
+[wsg_recompute_one] KOTR downstream check pass in 1.6 s
+[wsg_recompute_one] KOTR habitat gate: 310 segments (172.778 km) settled
+[wsg_recompute_one] KOTR recomputed in 0.74 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] PORI prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_pori" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_pori" does not exist, skipping
+
+[wsg_recompute_one] PORI downstream check pass in 0.3 s
+[wsg_recompute_one] PORI habitat gate: 40 segments (10.620 km) settled
+[wsg_recompute_one] PORI recomputed in 0.06 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SALM prologue 1.11 s
+NOTICE:  table "zz_lnk_access_prior_salm" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_salm" does not exist, skipping
+
+[wsg_recompute_one] SALM downstream check pass in 0.4 s
+[wsg_recompute_one] SALM habitat gate: 415 segments (81.076 km) settled
+[wsg_recompute_one] SALM recomputed in 0.19 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CHWK prologue 1.25 s
+NOTICE:  table "zz_lnk_access_prior_chwk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_chwk" does not exist, skipping
+
+[wsg_recompute_one] CHWK downstream check pass in 0.9 s
+[wsg_recompute_one] CHWK habitat gate: 789 segments (175.164 km) settled
+[wsg_recompute_one] CHWK recomputed in 0.27 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LILL prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_lill" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lill" does not exist, skipping
+
+[wsg_recompute_one] LILL downstream check pass in 1.8 s
+[wsg_recompute_one] LILL habitat gate: 1321 segments (501.191 km) settled
+[wsg_recompute_one] LILL recomputed in 0.84 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LEUT prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_leut" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_leut" does not exist, skipping
+
+[wsg_recompute_one] LEUT downstream check pass in 1.1 s
+[wsg_recompute_one] LEUT habitat gate: 77 segments (29.989 km) settled
+[wsg_recompute_one] LEUT recomputed in 0.11 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UTRE prologue 1.45 s
+NOTICE:  table "zz_lnk_access_prior_utre" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_utre" does not exist, skipping
+
+[wsg_recompute_one] UTRE FAILED (post-condition): UTRE BLOCKED (link#386) — 1 modelled group(s) touching a line on UTRE's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+UTRE BLOCKED (link#386) — 1 modelled group(s) touching a line on UTRE's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG UTRE failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] MORR prologue 1.15 s
+NOTICE:  table "zz_lnk_access_prior_morr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_morr" does not exist, skipping
+
+[wsg_recompute_one] MORR downstream check pass in 1.5 s
+[wsg_recompute_one] MORR habitat gate: 1313 segments (653.351 km) settled
+[wsg_recompute_one] MORR recomputed in 0.74 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] ISKR prologue 1.15 s
+NOTICE:  table "zz_lnk_access_prior_iskr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_iskr" does not exist, skipping
+
+[wsg_recompute_one] ISKR downstream check pass in 1.3 s
+[wsg_recompute_one] ISKR habitat gate: 845 segments (417.908 km) settled
+[wsg_recompute_one] ISKR recomputed in 0.50 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SETN prologue 1.26 s
+NOTICE:  table "zz_lnk_access_prior_setn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_setn" does not exist, skipping
+
+[wsg_recompute_one] SETN downstream check pass in 2.9 s
+[wsg_recompute_one] SETN habitat gate: 4822 segments (1393.170 km) settled
+[wsg_recompute_one] SETN recomputed in 1.78 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MAHD prologue 1.19 s
+NOTICE:  table "zz_lnk_access_prior_mahd" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mahd" does not exist, skipping
+
+[wsg_recompute_one] MAHD downstream check pass in 1.8 s
+[wsg_recompute_one] MAHD habitat gate: 160 segments (69.589 km) settled
+[wsg_recompute_one] MAHD recomputed in 0.49 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] GRNL prologue 1.24 s
+NOTICE:  table "zz_lnk_access_prior_grnl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_grnl" does not exist, skipping
+
+[wsg_recompute_one] GRNL downstream check pass in 1.3 s
+[wsg_recompute_one] GRNL habitat gate: 18 segments (4.127 km) settled
+[wsg_recompute_one] GRNL recomputed in 0.15 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TOBA prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_toba" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_toba" does not exist, skipping
+
+[wsg_recompute_one] TOBA downstream check pass in 1.2 s
+[wsg_recompute_one] TOBA habitat gate: 1317 segments (473.548 km) settled
+[wsg_recompute_one] TOBA recomputed in 0.59 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CRKD prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_crkd" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_crkd" does not exist, skipping
+
+[wsg_recompute_one] CRKD downstream check pass in 0.7 s
+[wsg_recompute_one] CRKD habitat gate: 12 segments (3.860 km) settled
+[wsg_recompute_one] CRKD recomputed in 0.15 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] DRIR prologue 1.77 s
+NOTICE:  table "zz_lnk_access_prior_drir" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_drir" does not exist, skipping
+
+[wsg_recompute_one] DRIR FAILED (post-condition): DRIR BLOCKED (link#386) — 1 modelled group(s) touching a line on DRIR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+DRIR BLOCKED (link#386) — 1 modelled group(s) touching a line on DRIR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG DRIR failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] UNAR prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_unar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_unar" does not exist, skipping
+
+[wsg_recompute_one] UNAR downstream check pass in 1.1 s
+[wsg_recompute_one] UNAR habitat gate: 1107 segments (772.183 km) settled
+[wsg_recompute_one] UNAR recomputed in 0.42 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] DUNC prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_dunc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_dunc" does not exist, skipping
+
+[wsg_recompute_one] DUNC downstream check pass in 1.4 s
+[wsg_recompute_one] DUNC habitat gate: 1015 segments (490.979 km) settled
+[wsg_recompute_one] DUNC recomputed in 0.43 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] STUR prologue 1.52 s
+NOTICE:  table "zz_lnk_access_prior_stur" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_stur" does not exist, skipping
+
+[wsg_recompute_one] STUR FAILED (post-condition): STUR BLOCKED (link#386) — 1 modelled group(s) touching a line on STUR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+STUR BLOCKED (link#386) — 1 modelled group(s) touching a line on STUR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG STUR failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] ELKR prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_elkr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_elkr" does not exist, skipping
+
+[wsg_recompute_one] ELKR downstream check pass in 1.6 s
+[wsg_recompute_one] ELKR habitat gate: 12901 segments (3561.299 km) settled
+[wsg_recompute_one] ELKR recomputed in 0.82 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SEYM prologue 1.10 s
+NOTICE:  table "zz_lnk_access_prior_seym" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_seym" does not exist, skipping
+
+[wsg_recompute_one] SEYM downstream check pass in 0.7 s
+[wsg_recompute_one] SEYM habitat gate: 1291 segments (465.714 km) settled
+[wsg_recompute_one] SEYM recomputed in 0.30 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LRAN prologue 1.11 s
+NOTICE:  table "zz_lnk_access_prior_lran" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lran" does not exist, skipping
+
+[wsg_recompute_one] LRAN downstream check pass in 1.0 s
+[wsg_recompute_one] LRAN habitat gate: 145 segments (68.494 km) settled
+[wsg_recompute_one] LRAN recomputed in 0.21 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BELA prologue 1.05 s
+NOTICE:  table "zz_lnk_access_prior_bela" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bela" does not exist, skipping
+
+[wsg_recompute_one] BELA downstream check pass in 0.6 s
+[wsg_recompute_one] BELA habitat gate: 253 segments (76.116 km) settled
+[wsg_recompute_one] BELA recomputed in 0.20 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LNIC prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_lnic" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lnic" does not exist, skipping
+
+[wsg_recompute_one] LNIC downstream check pass in 1.5 s
+[wsg_recompute_one] LNIC habitat gate: 637 segments (125.126 km) settled
+[wsg_recompute_one] LNIC recomputed in 0.51 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] ALBN prologue 0.91 s
+NOTICE:  table "zz_lnk_access_prior_albn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_albn" does not exist, skipping
+
+[wsg_recompute_one] ALBN downstream check pass in 0.5 s
+[wsg_recompute_one] ALBN habitat gate: 1607 segments (500.627 km) settled
+[wsg_recompute_one] ALBN recomputed in 0.31 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UHAF prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_uhaf" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_uhaf" does not exist, skipping
+
+[wsg_recompute_one] UHAF downstream check pass in 1.6 s
+[wsg_recompute_one] UHAF habitat gate: 181 segments (65.115 km) settled
+[wsg_recompute_one] UHAF recomputed in 0.58 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KUSR prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_kusr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kusr" does not exist, skipping
+
+[wsg_recompute_one] KUSR downstream check pass in 0.9 s
+[wsg_recompute_one] KUSR habitat gate: 552 segments (241.480 km) settled
+[wsg_recompute_one] KUSR recomputed in 0.17 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LPCE prologue 1.20 s
+NOTICE:  table "zz_lnk_access_prior_lpce" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lpce" does not exist, skipping
+
+[wsg_recompute_one] LPCE downstream check pass in 0.7 s
+[wsg_recompute_one] LPCE habitat gate: 243 segments (111.422 km) settled
+[wsg_recompute_one] LPCE recomputed in 0.14 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] VICT prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_vict" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_vict" does not exist, skipping
+
+[wsg_recompute_one] VICT downstream check pass in 0.2 s
+[wsg_recompute_one] VICT habitat gate: 20 segments (2.980 km) settled
+[wsg_recompute_one] VICT recomputed in 0.06 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LFRA prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_lfra" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lfra" does not exist, skipping
+
+[wsg_recompute_one] LFRA downstream check pass in 1.3 s
+[wsg_recompute_one] LFRA habitat gate: 1173 segments (498.105 km) settled
+[wsg_recompute_one] LFRA recomputed in 0.51 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UNUR prologue 1.39 s
+NOTICE:  table "zz_lnk_access_prior_unur" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_unur" does not exist, skipping
+
+[wsg_recompute_one] UNUR downstream check pass in 0.7 s
+[wsg_recompute_one] UNUR habitat gate: 1079 segments (520.241 km) settled
+[wsg_recompute_one] UNUR recomputed in 0.23 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] INGR prologue 0.99 s
+NOTICE:  table "zz_lnk_access_prior_ingr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ingr" does not exist, skipping
+
+[wsg_recompute_one] INGR downstream check pass in 1.1 s
+[wsg_recompute_one] INGR habitat gate: 416 segments (235.008 km) settled
+[wsg_recompute_one] INGR recomputed in 0.26 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UBTN prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_ubtn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ubtn" does not exist, skipping
+
+[wsg_recompute_one] UBTN downstream check pass in 1.3 s
+[wsg_recompute_one] UBTN habitat gate: 168 segments (63.302 km) settled
+[wsg_recompute_one] UBTN recomputed in 0.36 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LFRT prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_lfrt" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lfrt" does not exist, skipping
+
+[wsg_recompute_one] LFRT downstream check pass in 1.8 s
+[wsg_recompute_one] LFRT habitat gate: 18 segments (7.978 km) settled
+[wsg_recompute_one] LFRT recomputed in 0.22 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KITR prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_kitr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kitr" does not exist, skipping
+
+[wsg_recompute_one] KITR downstream check pass in 0.9 s
+[wsg_recompute_one] KITR habitat gate: 1710 segments (658.703 km) settled
+[wsg_recompute_one] KITR recomputed in 0.45 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UARL prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_uarl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_uarl" does not exist, skipping
+
+[wsg_recompute_one] UARL downstream check pass in 2.8 s
+[wsg_recompute_one] UARL habitat gate: 652 segments (281.001 km) settled
+[wsg_recompute_one] UARL recomputed in 0.60 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] HERR prologue 1.11 s
+NOTICE:  table "zz_lnk_access_prior_herr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_herr" does not exist, skipping
+
+[wsg_recompute_one] HERR downstream check pass in 1.0 s
+[wsg_recompute_one] HERR habitat gate: 236 segments (87.746 km) settled
+[wsg_recompute_one] HERR recomputed in 1.27 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] GOLD prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_gold" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_gold" does not exist, skipping
+
+[wsg_recompute_one] GOLD downstream check pass in 0.6 s
+[wsg_recompute_one] GOLD habitat gate: 569 segments (124.757 km) settled
+[wsg_recompute_one] GOLD recomputed in 0.26 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MSTR prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_mstr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mstr" does not exist, skipping
+
+[wsg_recompute_one] MSTR downstream check pass in 1.8 s
+[wsg_recompute_one] MSTR habitat gate: 1051 segments (648.408 km) settled
+[wsg_recompute_one] MSTR recomputed in 0.54 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] JERV prologue 1.05 s
+NOTICE:  table "zz_lnk_access_prior_jerv" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_jerv" does not exist, skipping
+
+[wsg_recompute_one] JERV downstream check pass in 0.7 s
+[wsg_recompute_one] JERV habitat gate: 639 segments (158.490 km) settled
+[wsg_recompute_one] JERV recomputed in 0.37 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] PARA prologue 1.04 s
+NOTICE:  table "zz_lnk_access_prior_para" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_para" does not exist, skipping
+
+[wsg_recompute_one] PARA downstream check pass in 0.8 s
+[wsg_recompute_one] PARA habitat gate: 160 segments (48.032 km) settled
+[wsg_recompute_one] PARA recomputed in 0.16 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NECL prologue 1.05 s
+NOTICE:  table "zz_lnk_access_prior_necl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_necl" does not exist, skipping
+
+[wsg_recompute_one] NECL downstream check pass in 0.9 s
+[wsg_recompute_one] NECL habitat gate: 947 segments (328.683 km) settled
+[wsg_recompute_one] NECL recomputed in 0.30 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TATR prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_tatr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tatr" does not exist, skipping
+
+[wsg_recompute_one] TATR downstream check pass in 1.2 s
+[wsg_recompute_one] TATR habitat gate: 3468 segments (1967.128 km) settled
+[wsg_recompute_one] TATR recomputed in 0.44 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SMOK prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_smok" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_smok" does not exist, skipping
+
+[wsg_recompute_one] SMOK downstream check pass in 1.1 s
+[wsg_recompute_one] SMOK habitat gate: 660 segments (296.864 km) settled
+[wsg_recompute_one] SMOK recomputed in 0.35 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] INKR prologue 1.23 s
+NOTICE:  table "zz_lnk_access_prior_inkr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_inkr" does not exist, skipping
+
+[wsg_recompute_one] INKR downstream check pass in 1.8 s
+[wsg_recompute_one] INKR habitat gate: 3530 segments (1912.989 km) settled
+[wsg_recompute_one] INKR recomputed in 0.79 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LOMI prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_lomi" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lomi" does not exist, skipping
+
+[wsg_recompute_one] LOMI downstream check pass in 0.8 s
+[wsg_recompute_one] LOMI habitat gate: 456 segments (228.370 km) settled
+[wsg_recompute_one] LOMI recomputed in 0.23 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BABL prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_babl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_babl" does not exist, skipping
+
+[wsg_recompute_one] BABL downstream check pass in 1.3 s
+[wsg_recompute_one] BABL habitat gate: 562 segments (199.954 km) settled
+[wsg_recompute_one] BABL recomputed in 0.55 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] FONT prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_font" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_font" does not exist, skipping
+
+[wsg_recompute_one] FONT downstream check pass in 0.8 s
+[wsg_recompute_one] FONT habitat gate: 18 segments (10.365 km) settled
+[wsg_recompute_one] FONT recomputed in 0.13 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KISP prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_kisp" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kisp" does not exist, skipping
+
+[wsg_recompute_one] KISP downstream check pass in 1.7 s
+[wsg_recompute_one] KISP habitat gate: 1104 segments (437.595 km) settled
+[wsg_recompute_one] KISP recomputed in 0.52 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BBAR prologue 1.25 s
+NOTICE:  table "zz_lnk_access_prior_bbar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bbar" does not exist, skipping
+
+[wsg_recompute_one] BBAR downstream check pass in 1.6 s
+[wsg_recompute_one] BBAR habitat gate: 2464 segments (946.123 km) settled
+[wsg_recompute_one] BBAR recomputed in 0.57 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NAKR prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_nakr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nakr" does not exist, skipping
+
+[wsg_recompute_one] NAKR downstream check pass in 2.1 s
+[wsg_recompute_one] NAKR habitat gate: 767 segments (498.379 km) settled
+[wsg_recompute_one] NAKR recomputed in 0.38 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NASC prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_nasc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nasc" does not exist, skipping
+
+[wsg_recompute_one] NASC downstream check pass in 1.1 s
+[wsg_recompute_one] NASC habitat gate: 791 segments (247.402 km) settled
+[wsg_recompute_one] NASC recomputed in 0.41 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BRID prologue 1.26 s
+NOTICE:  table "zz_lnk_access_prior_brid" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_brid" does not exist, skipping
+
+[wsg_recompute_one] BRID downstream check pass in 1.2 s
+[wsg_recompute_one] BRID habitat gate: 2088 segments (550.791 km) settled
+[wsg_recompute_one] BRID recomputed in 0.16 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CHIL prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_chil" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_chil" does not exist, skipping
+
+[wsg_recompute_one] CHIL downstream check pass in 1.4 s
+[wsg_recompute_one] CHIL habitat gate: 15 segments (8.595 km) settled
+[wsg_recompute_one] CHIL recomputed in 0.18 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] EUCH prologue 1.15 s
+NOTICE:  table "zz_lnk_access_prior_euch" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_euch" does not exist, skipping
+
+[wsg_recompute_one] EUCH downstream check pass in 1.1 s
+[wsg_recompute_one] EUCH habitat gate: 24 segments (6.838 km) settled
+[wsg_recompute_one] EUCH recomputed in 0.11 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MURR prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_murr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_murr" does not exist, skipping
+
+[wsg_recompute_one] MURR downstream check pass in 2.2 s
+[wsg_recompute_one] MURR habitat gate: 454 segments (196.008 km) settled
+[wsg_recompute_one] MURR recomputed in 0.62 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SAHD prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_sahd" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sahd" does not exist, skipping
+
+[wsg_recompute_one] SAHD downstream check pass in 0.7 s
+[wsg_recompute_one] SAHD habitat gate: 2 segments (1.205 km) settled
+[wsg_recompute_one] SAHD recomputed in 0.08 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NBNK prologue 1.00 s
+NOTICE:  table "zz_lnk_access_prior_nbnk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nbnk" does not exist, skipping
+
+[wsg_recompute_one] NBNK downstream check pass in 0.2 s
+[wsg_recompute_one] NBNK habitat gate: 28 segments (8.472 km) settled
+[wsg_recompute_one] NBNK recomputed in 0.03 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UNRS prologue 1.19 s
+NOTICE:  table "zz_lnk_access_prior_unrs" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_unrs" does not exist, skipping
+
+[wsg_recompute_one] UNRS downstream check pass in 1.4 s
+[wsg_recompute_one] UNRS habitat gate: 526 segments (260.258 km) settled
+[wsg_recompute_one] UNRS recomputed in 2.95 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] ULRD prologue 1.01 s
+NOTICE:  table "zz_lnk_access_prior_ulrd" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ulrd" does not exist, skipping
+
+[wsg_recompute_one] ULRD downstream check pass in 1.3 s
+[wsg_recompute_one] ULRD habitat gate: 345 segments (153.177 km) settled
+[wsg_recompute_one] ULRD recomputed in 0.26 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TASR prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_tasr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tasr" does not exist, skipping
+
+[wsg_recompute_one] TASR downstream check pass in 1.3 s
+[wsg_recompute_one] TASR habitat gate: 697 segments (437.040 km) settled
+[wsg_recompute_one] TASR recomputed in 0.35 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] REVL prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_revl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_revl" does not exist, skipping
+
+[wsg_recompute_one] REVL downstream check pass in 1.7 s
+[wsg_recompute_one] REVL habitat gate: 730 segments (230.953 km) settled
+[wsg_recompute_one] REVL recomputed in 0.57 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KTSU prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_ktsu" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ktsu" does not exist, skipping
+
+[wsg_recompute_one] KTSU downstream check pass in 0.5 s
+[wsg_recompute_one] KTSU habitat gate: 244 segments (56.837 km) settled
+[wsg_recompute_one] KTSU recomputed in 0.13 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LCHL prologue 1.67 s
+NOTICE:  table "zz_lnk_access_prior_lchl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lchl" does not exist, skipping
+
+[wsg_recompute_one] LCHL FAILED (post-condition): LCHL BLOCKED (link#386) — 1 modelled group(s) touching a line on LCHL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+LCHL BLOCKED (link#386) — 1 modelled group(s) touching a line on LCHL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG LCHL failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] GLAR prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_glar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_glar" does not exist, skipping
+
+[wsg_recompute_one] GLAR downstream check pass in 1.8 s
+[wsg_recompute_one] GLAR habitat gate: 76 segments (53.708 km) settled
+[wsg_recompute_one] GLAR recomputed in 0.16 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BARR prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_barr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_barr" does not exist, skipping
+
+[wsg_recompute_one] BARR downstream check pass in 1.4 s
+[wsg_recompute_one] BARR habitat gate: 1641 segments (1156.436 km) settled
+[wsg_recompute_one] BARR recomputed in 0.36 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KLAR prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_klar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_klar" does not exist, skipping
+
+[wsg_recompute_one] KLAR downstream check pass in 1.5 s
+[wsg_recompute_one] KLAR habitat gate: 249 segments (135.392 km) settled
+[wsg_recompute_one] KLAR recomputed in 0.48 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BULL prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_bull" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bull" does not exist, skipping
+
+[wsg_recompute_one] BULL downstream check pass in 1.2 s
+[wsg_recompute_one] BULL habitat gate: 270 segments (75.243 km) settled
+[wsg_recompute_one] BULL recomputed in 0.44 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] COWN prologue 1.10 s
+NOTICE:  table "zz_lnk_access_prior_cown" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_cown" does not exist, skipping
+
+[wsg_recompute_one] COWN downstream check pass in 0.4 s
+[wsg_recompute_one] COWN habitat gate: 487 segments (110.447 km) settled
+[wsg_recompute_one] COWN recomputed in 0.23 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SKGT prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_skgt" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_skgt" does not exist, skipping
+
+[wsg_recompute_one] SKGT downstream check pass in 0.5 s
+[wsg_recompute_one] SKGT habitat gate: 41 segments (23.231 km) settled
+[wsg_recompute_one] SKGT recomputed in 0.08 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LPET prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_lpet" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lpet" does not exist, skipping
+
+[wsg_recompute_one] LPET downstream check pass in 0.6 s
+[wsg_recompute_one] LPET habitat gate: 34 segments (18.069 km) settled
+[wsg_recompute_one] LPET recomputed in 0.09 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] OWIK prologue 1.03 s
+NOTICE:  table "zz_lnk_access_prior_owik" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_owik" does not exist, skipping
+
+[wsg_recompute_one] OWIK downstream check pass in 1.5 s
+[wsg_recompute_one] OWIK habitat gate: 3613 segments (1500.191 km) settled
+[wsg_recompute_one] OWIK recomputed in 0.61 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] USIK prologue 1.10 s
+NOTICE:  table "zz_lnk_access_prior_usik" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_usik" does not exist, skipping
+
+[wsg_recompute_one] USIK downstream check pass in 1.3 s
+[wsg_recompute_one] USIK habitat gate: 917 segments (409.866 km) settled
+[wsg_recompute_one] USIK recomputed in 0.39 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KUMR prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_kumr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kumr" does not exist, skipping
+
+[wsg_recompute_one] KUMR downstream check pass in 0.9 s
+[wsg_recompute_one] KUMR habitat gate: 2645 segments (838.260 km) settled
+[wsg_recompute_one] KUMR recomputed in 0.34 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LKEC prologue 1.00 s
+NOTICE:  table "zz_lnk_access_prior_lkec" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lkec" does not exist, skipping
+
+[wsg_recompute_one] LKEC downstream check pass in 1.3 s
+[wsg_recompute_one] LKEC habitat gate: 191 segments (79.797 km) settled
+[wsg_recompute_one] LKEC recomputed in 0.24 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] COLR prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_colr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_colr" does not exist, skipping
+
+[wsg_recompute_one] COLR downstream check pass in 1.2 s
+[wsg_recompute_one] COLR habitat gate: 393 segments (114.621 km) settled
+[wsg_recompute_one] COLR recomputed in 0.49 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] DEAD prologue 1.25 s
+NOTICE:  table "zz_lnk_access_prior_dead" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_dead" does not exist, skipping
+
+[wsg_recompute_one] DEAD downstream check pass in 1.1 s
+[wsg_recompute_one] DEAD habitat gate: 19 segments (6.116 km) settled
+[wsg_recompute_one] DEAD recomputed in 0.28 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MMUS prologue 1.05 s
+NOTICE:  table "zz_lnk_access_prior_mmus" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mmus" does not exist, skipping
+
+[wsg_recompute_one] MMUS downstream check pass in 1.5 s
+[wsg_recompute_one] MMUS habitat gate: 918 segments (465.967 km) settled
+[wsg_recompute_one] MMUS recomputed in 0.55 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] FROG prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_frog" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_frog" does not exist, skipping
+
+[wsg_recompute_one] FROG downstream check pass in 1.4 s
+[wsg_recompute_one] FROG habitat gate: 220 segments (122.462 km) settled
+[wsg_recompute_one] FROG recomputed in 0.30 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UMUS prologue 1.04 s
+NOTICE:  table "zz_lnk_access_prior_umus" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_umus" does not exist, skipping
+
+[wsg_recompute_one] UMUS downstream check pass in 1.6 s
+[wsg_recompute_one] UMUS habitat gate: 405 segments (199.186 km) settled
+[wsg_recompute_one] UMUS recomputed in 1.80 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MDEA prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_mdea" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mdea" does not exist, skipping
+
+[wsg_recompute_one] MDEA downstream check pass in 0.9 s
+[wsg_recompute_one] MDEA habitat gate: 122 segments (61.150 km) settled
+[wsg_recompute_one] MDEA recomputed in 0.25 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LPRO prologue 1.10 s
+NOTICE:  table "zz_lnk_access_prior_lpro" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lpro" does not exist, skipping
+
+[wsg_recompute_one] LPRO downstream check pass in 1.0 s
+[wsg_recompute_one] LPRO habitat gate: 23 segments (12.711 km) settled
+[wsg_recompute_one] LPRO recomputed in 0.12 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NASR prologue 1.20 s
+NOTICE:  table "zz_lnk_access_prior_nasr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nasr" does not exist, skipping
+
+[wsg_recompute_one] NASR downstream check pass in 1.7 s
+[wsg_recompute_one] NASR habitat gate: 1237 segments (638.286 km) settled
+[wsg_recompute_one] NASR recomputed in 0.36 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TESR prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_tesr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tesr" does not exist, skipping
+
+[wsg_recompute_one] TESR downstream check pass in 0.9 s
+[wsg_recompute_one] TESR habitat gate: 205 segments (81.123 km) settled
+[wsg_recompute_one] TESR recomputed in 0.18 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MURT prologue 1.36 s
+NOTICE:  table "zz_lnk_access_prior_murt" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_murt" does not exist, skipping
+
+[wsg_recompute_one] MURT downstream check pass in 1.7 s
+[wsg_recompute_one] MURT habitat gate: 588 segments (248.927 km) settled
+[wsg_recompute_one] MURT recomputed in 0.28 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UBIR prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_ubir" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ubir" does not exist, skipping
+
+[wsg_recompute_one] UBIR downstream check pass in 0.9 s
+[wsg_recompute_one] UBIR habitat gate: 591 segments (307.121 km) settled
+[wsg_recompute_one] UBIR recomputed in 0.27 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LSAL prologue 1.25 s
+NOTICE:  table "zz_lnk_access_prior_lsal" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lsal" does not exist, skipping
+
+[wsg_recompute_one] LSAL downstream check pass in 1.3 s
+[wsg_recompute_one] LSAL habitat gate: 9 segments (5.340 km) settled
+[wsg_recompute_one] LSAL recomputed in 0.16 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] STHM prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_sthm" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sthm" does not exist, skipping
+
+[wsg_recompute_one] STHM downstream check pass in 1.5 s
+[wsg_recompute_one] STHM habitat gate: 561 segments (98.266 km) settled
+[wsg_recompute_one] STHM recomputed in 0.53 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] DEAR prologue 1.11 s
+NOTICE:  table "zz_lnk_access_prior_dear" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_dear" does not exist, skipping
+
+[wsg_recompute_one] DEAR downstream check pass in 1.0 s
+[wsg_recompute_one] DEAR habitat gate: 66 segments (37.430 km) settled
+[wsg_recompute_one] DEAR recomputed in 0.16 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] EUCL prologue 1.23 s
+NOTICE:  table "zz_lnk_access_prior_eucl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_eucl" does not exist, skipping
+
+[wsg_recompute_one] EUCL downstream check pass in 1.4 s
+[wsg_recompute_one] EUCL habitat gate: 74 segments (20.068 km) settled
+[wsg_recompute_one] EUCL recomputed in 0.20 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NARC prologue 1.36 s
+NOTICE:  table "zz_lnk_access_prior_narc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_narc" does not exist, skipping
+
+[wsg_recompute_one] NARC downstream check pass in 1.3 s
+[wsg_recompute_one] NARC habitat gate: 116 segments (53.046 km) settled
+[wsg_recompute_one] NARC recomputed in 0.31 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MSKE prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_mske" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mske" does not exist, skipping
+
+[wsg_recompute_one] MSKE downstream check pass in 1.2 s
+[wsg_recompute_one] MSKE habitat gate: 2096 segments (1334.351 km) settled
+[wsg_recompute_one] MSKE recomputed in 0.64 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] PINE prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_pine" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_pine" does not exist, skipping
+
+[wsg_recompute_one] PINE downstream check pass in 2.1 s
+[wsg_recompute_one] PINE habitat gate: 682 segments (298.285 km) settled
+[wsg_recompute_one] PINE recomputed in 0.82 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] COTR prologue 1.25 s
+NOTICE:  table "zz_lnk_access_prior_cotr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_cotr" does not exist, skipping
+
+[wsg_recompute_one] COTR downstream check pass in 1.6 s
+[wsg_recompute_one] COTR habitat gate: 346 segments (164.467 km) settled
+[wsg_recompute_one] COTR recomputed in 0.32 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] FRAN prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_fran" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_fran" does not exist, skipping
+
+[wsg_recompute_one] FRAN downstream check pass in 2.1 s
+[wsg_recompute_one] FRAN habitat gate: 520 segments (161.377 km) settled
+[wsg_recompute_one] FRAN recomputed in 0.61 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] USKE prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_uske" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_uske" does not exist, skipping
+
+[wsg_recompute_one] USKE downstream check pass in 1.6 s
+[wsg_recompute_one] USKE habitat gate: 598 segments (300.722 km) settled
+[wsg_recompute_one] USKE recomputed in 0.65 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BULK prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_bulk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bulk" does not exist, skipping
+
+[wsg_recompute_one] BULK downstream check pass in 1.6 s
+[wsg_recompute_one] BULK habitat gate: 709 segments (214.746 km) settled
+[wsg_recompute_one] BULK recomputed in 0.99 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KEEC prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_keec" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_keec" does not exist, skipping
+
+[wsg_recompute_one] KEEC downstream check pass in 0.6 s
+[wsg_recompute_one] KEEC habitat gate: 432 segments (142.956 km) settled
+[wsg_recompute_one] KEEC recomputed in 0.11 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] FINA prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_fina" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_fina" does not exist, skipping
+
+[wsg_recompute_one] FINA downstream check pass in 1.6 s
+[wsg_recompute_one] FINA habitat gate: 506 segments (232.486 km) settled
+[wsg_recompute_one] FINA recomputed in 0.37 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LNTH prologue 1.28 s
+NOTICE:  table "zz_lnk_access_prior_lnth" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lnth" does not exist, skipping
+
+[wsg_recompute_one] LNTH downstream check pass in 1.7 s
+[wsg_recompute_one] LNTH habitat gate: 797 segments (147.973 km) settled
+[wsg_recompute_one] LNTH recomputed in 0.79 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] OSPK prologue 0.96 s
+NOTICE:  table "zz_lnk_access_prior_ospk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ospk" does not exist, skipping
+
+[wsg_recompute_one] OSPK downstream check pass in 0.8 s
+[wsg_recompute_one] OSPK habitat gate: 444 segments (208.942 km) settled
+[wsg_recompute_one] OSPK recomputed in 0.24 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TSAY prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_tsay" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tsay" does not exist, skipping
+
+[wsg_recompute_one] TSAY downstream check pass in 0.9 s
+[wsg_recompute_one] TSAY habitat gate: 906 segments (321.686 km) settled
+[wsg_recompute_one] TSAY recomputed in 0.32 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LTRE prologue 1.79 s
+NOTICE:  table "zz_lnk_access_prior_ltre" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ltre" does not exist, skipping
+
+[wsg_recompute_one] LTRE FAILED (post-condition): LTRE BLOCKED (link#386) — 1 modelled group(s) touching a line on LTRE's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+LTRE BLOCKED (link#386) — 1 modelled group(s) touching a line on LTRE's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG LTRE failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] UEUT prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_ueut" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ueut" does not exist, skipping
+
+[wsg_recompute_one] UEUT downstream check pass in 1.8 s
+[wsg_recompute_one] UEUT habitat gate: 283 segments (146.565 km) settled
+[wsg_recompute_one] UEUT recomputed in 0.33 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TAHR prologue 1.22 s
+NOTICE:  table "zz_lnk_access_prior_tahr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tahr" does not exist, skipping
+
+[wsg_recompute_one] TAHR downstream check pass in 1.0 s
+[wsg_recompute_one] TAHR habitat gate: 503 segments (341.698 km) settled
+[wsg_recompute_one] TAHR recomputed in 0.22 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] FINL prologue 1.10 s
+NOTICE:  table "zz_lnk_access_prior_finl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_finl" does not exist, skipping
+
+[wsg_recompute_one] FINL downstream check pass in 1.3 s
+[wsg_recompute_one] FINL habitat gate: 424 segments (158.360 km) settled
+[wsg_recompute_one] FINL recomputed in 0.48 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UDEN prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_uden" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_uden" does not exist, skipping
+
+[wsg_recompute_one] UDEN downstream check pass in 1.8 s
+[wsg_recompute_one] UDEN habitat gate: 4 segments (1.744 km) settled
+[wsg_recompute_one] UDEN recomputed in 0.15 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BRKS prologue 0.93 s
+NOTICE:  table "zz_lnk_access_prior_brks" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_brks" does not exist, skipping
+
+[wsg_recompute_one] BRKS downstream check pass in 0.4 s
+[wsg_recompute_one] BRKS habitat gate: 711 segments (155.883 km) settled
+[wsg_recompute_one] BRKS recomputed in 0.28 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LNAR prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_lnar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lnar" does not exist, skipping
+
+[wsg_recompute_one] LNAR downstream check pass in 1.5 s
+[wsg_recompute_one] LNAR habitat gate: 1920 segments (1038.514 km) settled
+[wsg_recompute_one] LNAR recomputed in 0.69 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TUTR prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_tutr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tutr" does not exist, skipping
+
+[wsg_recompute_one] TUTR downstream check pass in 1.7 s
+[wsg_recompute_one] TUTR habitat gate: 363 segments (203.010 km) settled
+[wsg_recompute_one] TUTR recomputed in 0.29 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CHIR prologue 1.19 s
+NOTICE:  table "zz_lnk_access_prior_chir" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_chir" does not exist, skipping
+
+[wsg_recompute_one] CHIR downstream check pass in 1.4 s
+[wsg_recompute_one] CHIR habitat gate: 885 segments (513.851 km) settled
+[wsg_recompute_one] CHIR recomputed in 0.34 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] ZYMO prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_zymo" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_zymo" does not exist, skipping
+
+[wsg_recompute_one] ZYMO downstream check pass in 1.2 s
+[wsg_recompute_one] ZYMO habitat gate: 1232 segments (488.355 km) settled
+[wsg_recompute_one] ZYMO recomputed in 0.63 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LRDO prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_lrdo" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lrdo" does not exist, skipping
+
+[wsg_recompute_one] LRDO downstream check pass in 0.7 s
+[wsg_recompute_one] LRDO habitat gate: 3606 segments (1511.354 km) settled
+[wsg_recompute_one] LRDO recomputed in 0.29 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SAJR prologue 1.23 s
+NOTICE:  table "zz_lnk_access_prior_sajr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sajr" does not exist, skipping
+
+[wsg_recompute_one] SAJR downstream check pass in 1.2 s
+[wsg_recompute_one] SAJR habitat gate: 55 segments (12.364 km) settled
+[wsg_recompute_one] SAJR recomputed in 0.15 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TAHS prologue 0.99 s
+NOTICE:  table "zz_lnk_access_prior_tahs" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tahs" does not exist, skipping
+
+[wsg_recompute_one] TAHS downstream check pass in 0.4 s
+[wsg_recompute_one] TAHS habitat gate: 155 segments (41.109 km) settled
+[wsg_recompute_one] TAHS recomputed in 0.16 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MILL prologue 1.21 s
+NOTICE:  table "zz_lnk_access_prior_mill" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mill" does not exist, skipping
+
+[wsg_recompute_one] MILL downstream check pass in 0.8 s
+[wsg_recompute_one] MILL habitat gate: 5 segments (1.325 km) settled
+[wsg_recompute_one] MILL recomputed in 0.12 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SHUL prologue 1.28 s
+NOTICE:  table "zz_lnk_access_prior_shul" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_shul" does not exist, skipping
+
+[wsg_recompute_one] SHUL downstream check pass in 1.7 s
+[wsg_recompute_one] SHUL habitat gate: 902 segments (298.266 km) settled
+[wsg_recompute_one] SHUL recomputed in 0.61 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KAHN prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_kahn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kahn" does not exist, skipping
+
+[wsg_recompute_one] KAHN downstream check pass in 0.6 s
+[wsg_recompute_one] KAHN habitat gate: 13 segments (7.100 km) settled
+[wsg_recompute_one] KAHN recomputed in 0.62 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NIEL prologue 1.03 s
+NOTICE:  table "zz_lnk_access_prior_niel" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_niel" does not exist, skipping
+
+[wsg_recompute_one] NIEL downstream check pass in 1.1 s
+[wsg_recompute_one] NIEL habitat gate: 805 segments (264.640 km) settled
+[wsg_recompute_one] NIEL recomputed in 0.37 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LCHR prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_lchr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lchr" does not exist, skipping
+
+[wsg_recompute_one] LCHR downstream check pass in 1.7 s
+[wsg_recompute_one] LCHR habitat gate: 807 segments (366.154 km) settled
+[wsg_recompute_one] LCHR recomputed in 0.35 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] PITR prologue 1.11 s
+NOTICE:  table "zz_lnk_access_prior_pitr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_pitr" does not exist, skipping
+
+[wsg_recompute_one] PITR downstream check pass in 0.9 s
+[wsg_recompute_one] PITR habitat gate: 32 segments (22.012 km) settled
+[wsg_recompute_one] PITR recomputed in 0.11 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CHES prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_ches" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ches" does not exist, skipping
+
+[wsg_recompute_one] CHES downstream check pass in 1.2 s
+[wsg_recompute_one] CHES habitat gate: 84 segments (46.311 km) settled
+[wsg_recompute_one] CHES recomputed in 0.20 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BLUR prologue 1.11 s
+NOTICE:  table "zz_lnk_access_prior_blur" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_blur" does not exist, skipping
+
+[wsg_recompute_one] BLUR downstream check pass in 0.9 s
+[wsg_recompute_one] BLUR habitat gate: 112 segments (54.942 km) settled
+[wsg_recompute_one] BLUR recomputed in 0.17 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] OKAN prologue 1.04 s
+NOTICE:  table "zz_lnk_access_prior_okan" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_okan" does not exist, skipping
+
+[wsg_recompute_one] OKAN downstream check pass in 1.3 s
+[wsg_recompute_one] OKAN habitat gate: 621 segments (145.237 km) settled
+[wsg_recompute_one] OKAN recomputed in 0.41 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LISR prologue 1.38 s
+NOTICE:  table "zz_lnk_access_prior_lisr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lisr" does not exist, skipping
+
+[wsg_recompute_one] LISR downstream check pass in 1.8 s
+[wsg_recompute_one] LISR habitat gate: 2123 segments (952.994 km) settled
+[wsg_recompute_one] LISR recomputed in 0.45 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MUSK prologue 1.23 s
+NOTICE:  table "zz_lnk_access_prior_musk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_musk" does not exist, skipping
+
+[wsg_recompute_one] MUSK downstream check pass in 1.1 s
+[wsg_recompute_one] MUSK habitat gate: 8 segments (2.496 km) settled
+[wsg_recompute_one] MUSK recomputed in 0.14 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CLRH prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_clrh" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_clrh" does not exist, skipping
+
+[wsg_recompute_one] CLRH downstream check pass in 1.5 s
+[wsg_recompute_one] CLRH habitat gate: 1055 segments (541.872 km) settled
+[wsg_recompute_one] CLRH recomputed in 0.45 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] HOMA prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_homa" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_homa" does not exist, skipping
+
+[wsg_recompute_one] HOMA downstream check pass in 1.2 s
+[wsg_recompute_one] HOMA habitat gate: 2518 segments (1188.158 km) settled
+[wsg_recompute_one] HOMA recomputed in 0.51 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] ATNA prologue 1.11 s
+NOTICE:  table "zz_lnk_access_prior_atna" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_atna" does not exist, skipping
+
+[wsg_recompute_one] ATNA downstream check pass in 1.6 s
+[wsg_recompute_one] ATNA habitat gate: 625 segments (312.410 km) settled
+[wsg_recompute_one] ATNA recomputed in 0.26 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] STIR prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_stir" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_stir" does not exist, skipping
+
+[wsg_recompute_one] STIR downstream check pass in 1.7 s
+[wsg_recompute_one] STIR habitat gate: 1167 segments (641.044 km) settled
+[wsg_recompute_one] STIR recomputed in 0.40 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] FOXR prologue 1.05 s
+NOTICE:  table "zz_lnk_access_prior_foxr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_foxr" does not exist, skipping
+
+[wsg_recompute_one] FOXR downstream check pass in 1.5 s
+[wsg_recompute_one] FOXR habitat gate: 190 segments (118.544 km) settled
+[wsg_recompute_one] FOXR recomputed in 0.44 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KAKC prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_kakc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kakc" does not exist, skipping
+
+[wsg_recompute_one] KAKC downstream check pass in 0.7 s
+[wsg_recompute_one] KAKC habitat gate: 96 segments (50.385 km) settled
+[wsg_recompute_one] KAKC recomputed in 0.13 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LSTR prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_lstr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lstr" does not exist, skipping
+
+[wsg_recompute_one] LSTR downstream check pass in 1.5 s
+[wsg_recompute_one] LSTR habitat gate: 1812 segments (798.627 km) settled
+[wsg_recompute_one] LSTR recomputed in 0.36 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LARL prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_larl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_larl" does not exist, skipping
+
+[wsg_recompute_one] LARL downstream check pass in 1.1 s
+[wsg_recompute_one] LARL habitat gate: 638 segments (204.921 km) settled
+[wsg_recompute_one] LARL recomputed in 0.40 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TUYR prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_tuyr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tuyr" does not exist, skipping
+
+[wsg_recompute_one] TUYR downstream check pass in 1.4 s
+[wsg_recompute_one] TUYR habitat gate: 249 segments (124.878 km) settled
+[wsg_recompute_one] TUYR recomputed in 0.29 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UFRT prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_ufrt" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ufrt" does not exist, skipping
+
+[wsg_recompute_one] UFRT downstream check pass in 1.2 s
+[wsg_recompute_one] UFRT habitat gate: 27 segments (16.659 km) settled
+[wsg_recompute_one] UFRT recomputed in 0.14 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] USHU prologue 1.30 s
+NOTICE:  table "zz_lnk_access_prior_ushu" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ushu" does not exist, skipping
+
+[wsg_recompute_one] USHU downstream check pass in 1.6 s
+[wsg_recompute_one] USHU habitat gate: 418 segments (182.573 km) settled
+[wsg_recompute_one] USHU recomputed in 0.65 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BLAR prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_blar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_blar" does not exist, skipping
+
+[wsg_recompute_one] BLAR downstream check pass in 1.5 s
+[wsg_recompute_one] BLAR habitat gate: 136 segments (67.162 km) settled
+[wsg_recompute_one] BLAR recomputed in 0.27 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CANO prologue 1.05 s
+NOTICE:  table "zz_lnk_access_prior_cano" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_cano" does not exist, skipping
+
+[wsg_recompute_one] CANO downstream check pass in 0.7 s
+[wsg_recompute_one] CANO habitat gate: 293 segments (165.283 km) settled
+[wsg_recompute_one] CANO recomputed in 0.17 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SLOC prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_sloc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sloc" does not exist, skipping
+
+[wsg_recompute_one] SLOC downstream check pass in 2.2 s
+[wsg_recompute_one] SLOC habitat gate: 408 segments (165.898 km) settled
+[wsg_recompute_one] SLOC recomputed in 0.49 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LBTN prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_lbtn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lbtn" does not exist, skipping
+
+[wsg_recompute_one] LBTN downstream check pass in 1.9 s
+[wsg_recompute_one] LBTN habitat gate: 214 segments (95.128 km) settled
+[wsg_recompute_one] LBTN recomputed in 0.41 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MFRT prologue 1.05 s
+NOTICE:  table "zz_lnk_access_prior_mfrt" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mfrt" does not exist, skipping
+
+[wsg_recompute_one] MFRT downstream check pass in 1.0 s
+[wsg_recompute_one] MFRT habitat gate: 25 segments (12.394 km) settled
+[wsg_recompute_one] MFRT recomputed in 0.11 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KLUM prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_klum" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_klum" does not exist, skipping
+
+[wsg_recompute_one] KLUM downstream check pass in 2.4 s
+[wsg_recompute_one] KLUM habitat gate: 2308 segments (907.752 km) settled
+[wsg_recompute_one] KLUM recomputed in 0.81 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UOMI prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_uomi" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_uomi" does not exist, skipping
+
+[wsg_recompute_one] UOMI downstream check pass in 0.9 s
+[wsg_recompute_one] UOMI habitat gate: 106 segments (87.636 km) settled
+[wsg_recompute_one] UOMI recomputed in 0.19 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CAMB prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_camb" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_camb" does not exist, skipping
+
+[wsg_recompute_one] CAMB downstream check pass in 0.4 s
+[wsg_recompute_one] CAMB habitat gate: 61 segments (26.996 km) settled
+[wsg_recompute_one] CAMB recomputed in 0.16 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KHTZ prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_khtz" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_khtz" does not exist, skipping
+
+[wsg_recompute_one] KHTZ downstream check pass in 0.7 s
+[wsg_recompute_one] KHTZ habitat gate: 696 segments (257.517 km) settled
+[wsg_recompute_one] KHTZ recomputed in 0.30 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] ATLL prologue 1.15 s
+NOTICE:  table "zz_lnk_access_prior_atll" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_atll" does not exist, skipping
+
+[wsg_recompute_one] ATLL downstream check pass in 1.1 s
+[wsg_recompute_one] ATLL habitat gate: 656 segments (298.710 km) settled
+[wsg_recompute_one] ATLL recomputed in 0.36 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] DEAL prologue 1.11 s
+NOTICE:  table "zz_lnk_access_prior_deal" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_deal" does not exist, skipping
+
+[wsg_recompute_one] DEAL downstream check pass in 1.1 s
+[wsg_recompute_one] DEAL habitat gate: 304 segments (152.467 km) settled
+[wsg_recompute_one] DEAL recomputed in 2.30 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KHOR prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_khor" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_khor" does not exist, skipping
+
+[wsg_recompute_one] KHOR downstream check pass in 1.7 s
+[wsg_recompute_one] KHOR habitat gate: 453 segments (171.926 km) settled
+[wsg_recompute_one] KHOR recomputed in 0.64 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SQAM prologue 1.05 s
+NOTICE:  table "zz_lnk_access_prior_sqam" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sqam" does not exist, skipping
+
+[wsg_recompute_one] SQAM downstream check pass in 0.9 s
+[wsg_recompute_one] SQAM habitat gate: 1350 segments (510.993 km) settled
+[wsg_recompute_one] SQAM recomputed in 0.48 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] THOM prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_thom" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_thom" does not exist, skipping
+
+[wsg_recompute_one] THOM downstream check pass in 1.2 s
+[wsg_recompute_one] THOM habitat gate: 2066 segments (165.900 km) settled
+[wsg_recompute_one] THOM recomputed in 0.58 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CRYL prologue 1.10 s
+NOTICE:  table "zz_lnk_access_prior_cryl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_cryl" does not exist, skipping
+
+[wsg_recompute_one] CRYL downstream check pass in 0.8 s
+[wsg_recompute_one] CRYL habitat gate: 64 segments (47.837 km) settled
+[wsg_recompute_one] CRYL recomputed in 0.11 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] HOLB prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_holb" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_holb" does not exist, skipping
+
+[wsg_recompute_one] HOLB downstream check pass in 0.4 s
+[wsg_recompute_one] HOLB habitat gate: 121 segments (22.336 km) settled
+[wsg_recompute_one] HOLB recomputed in 0.14 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TAKL prologue 1.68 s
+NOTICE:  table "zz_lnk_access_prior_takl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_takl" does not exist, skipping
+
+[wsg_recompute_one] TAKL FAILED (post-condition): TAKL BLOCKED (link#386) — 1 modelled group(s) touching a line on TAKL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+TAKL BLOCKED (link#386) — 1 modelled group(s) touching a line on TAKL's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG TAKL failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] KISK prologue 1.20 s
+NOTICE:  table "zz_lnk_access_prior_kisk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kisk" does not exist, skipping
+
+[wsg_recompute_one] KISK downstream check pass in 1.2 s
+[wsg_recompute_one] KISK habitat gate: 188 segments (88.002 km) settled
+[wsg_recompute_one] KISK recomputed in 0.21 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] COMX prologue 1.01 s
+NOTICE:  table "zz_lnk_access_prior_comx" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_comx" does not exist, skipping
+
+[wsg_recompute_one] COMX downstream check pass in 0.3 s
+[wsg_recompute_one] COMX habitat gate: 361 segments (68.768 km) settled
+[wsg_recompute_one] COMX recomputed in 0.14 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] COAL prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_coal" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_coal" does not exist, skipping
+
+[wsg_recompute_one] COAL downstream check pass in 1.4 s
+[wsg_recompute_one] COAL habitat gate: 372 segments (171.749 km) settled
+[wsg_recompute_one] COAL recomputed in 0.43 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] FRCN prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_frcn" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_frcn" does not exist, skipping
+
+[wsg_recompute_one] FRCN downstream check pass in 1.1 s
+[wsg_recompute_one] FRCN habitat gate: 1619 segments (357.398 km) settled
+[wsg_recompute_one] FRCN recomputed in 0.47 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] WILL prologue 1.26 s
+NOTICE:  table "zz_lnk_access_prior_will" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_will" does not exist, skipping
+
+[wsg_recompute_one] WILL downstream check pass in 1.2 s
+[wsg_recompute_one] WILL habitat gate: 174 segments (60.419 km) settled
+[wsg_recompute_one] WILL recomputed in 0.30 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MFRA prologue 1.24 s
+NOTICE:  table "zz_lnk_access_prior_mfra" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mfra" does not exist, skipping
+
+[wsg_recompute_one] MFRA downstream check pass in 1.1 s
+[wsg_recompute_one] MFRA habitat gate: 572 segments (258.994 km) settled
+[wsg_recompute_one] MFRA recomputed in 0.18 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NAHR prologue 1.07 s
+NOTICE:  table "zz_lnk_access_prior_nahr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nahr" does not exist, skipping
+
+[wsg_recompute_one] NAHR downstream check pass in 1.8 s
+[wsg_recompute_one] NAHR habitat gate: 710 segments (386.512 km) settled
+[wsg_recompute_one] NAHR recomputed in 0.33 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BIGC prologue 1.24 s
+NOTICE:  table "zz_lnk_access_prior_bigc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_bigc" does not exist, skipping
+
+[wsg_recompute_one] BIGC downstream check pass in 1.2 s
+[wsg_recompute_one] BIGC habitat gate: 10 segments (5.730 km) settled
+[wsg_recompute_one] BIGC recomputed in 0.13 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UFRA prologue 1.19 s
+NOTICE:  table "zz_lnk_access_prior_ufra" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ufra" does not exist, skipping
+
+[wsg_recompute_one] UFRA downstream check pass in 2.5 s
+[wsg_recompute_one] UFRA habitat gate: 777 segments (362.225 km) settled
+[wsg_recompute_one] UFRA recomputed in 0.79 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UJER prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_ujer" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ujer" does not exist, skipping
+
+[wsg_recompute_one] UJER downstream check pass in 0.7 s
+[wsg_recompute_one] UJER habitat gate: 90 segments (57.168 km) settled
+[wsg_recompute_one] UJER recomputed in 0.12 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LKEL prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_lkel" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lkel" does not exist, skipping
+
+[wsg_recompute_one] LKEL downstream check pass in 1.6 s
+[wsg_recompute_one] LKEL habitat gate: 162 segments (42.316 km) settled
+[wsg_recompute_one] LKEL recomputed in 0.14 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TWAC prologue 1.25 s
+NOTICE:  table "zz_lnk_access_prior_twac" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_twac" does not exist, skipping
+
+[wsg_recompute_one] TWAC downstream check pass in 1.2 s
+[wsg_recompute_one] TWAC habitat gate: 187 segments (52.226 km) settled
+[wsg_recompute_one] TWAC recomputed in 0.23 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LHAF prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_lhaf" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lhaf" does not exist, skipping
+
+[wsg_recompute_one] LHAF downstream check pass in 1.7 s
+[wsg_recompute_one] LHAF habitat gate: 270 segments (120.193 km) settled
+[wsg_recompute_one] LHAF recomputed in 0.52 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] JENR prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_jenr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_jenr" does not exist, skipping
+
+[wsg_recompute_one] JENR downstream check pass in 1.4 s
+[wsg_recompute_one] JENR habitat gate: 120 segments (54.492 km) settled
+[wsg_recompute_one] JENR recomputed in 0.13 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UPCE prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_upce" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_upce" does not exist, skipping
+
+[wsg_recompute_one] UPCE downstream check pass in 1.6 s
+[wsg_recompute_one] UPCE habitat gate: 584 segments (232.443 km) settled
+[wsg_recompute_one] UPCE recomputed in 0.42 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NIMP prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_nimp" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nimp" does not exist, skipping
+
+[wsg_recompute_one] NIMP downstream check pass in 0.5 s
+[wsg_recompute_one] NIMP habitat gate: 1028 segments (388.256 km) settled
+[wsg_recompute_one] NIMP recomputed in 0.24 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NICL prologue 1.24 s
+NOTICE:  table "zz_lnk_access_prior_nicl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nicl" does not exist, skipping
+
+[wsg_recompute_one] NICL downstream check pass in 1.4 s
+[wsg_recompute_one] NICL habitat gate: 45 segments (15.706 km) settled
+[wsg_recompute_one] NICL recomputed in 0.28 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TABR prologue 1.20 s
+NOTICE:  table "zz_lnk_access_prior_tabr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_tabr" does not exist, skipping
+
+[wsg_recompute_one] TABR downstream check pass in 1.4 s
+[wsg_recompute_one] TABR habitat gate: 61 segments (29.295 km) settled
+[wsg_recompute_one] TABR recomputed in 0.18 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CLWR prologue 1.26 s
+NOTICE:  table "zz_lnk_access_prior_clwr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_clwr" does not exist, skipping
+
+[wsg_recompute_one] CLWR downstream check pass in 2.6 s
+[wsg_recompute_one] CLWR habitat gate: 407 segments (152.822 km) settled
+[wsg_recompute_one] CLWR recomputed in 0.59 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MIDR prologue 1.72 s
+NOTICE:  table "zz_lnk_access_prior_midr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_midr" does not exist, skipping
+
+[wsg_recompute_one] MIDR FAILED (post-condition): MIDR BLOCKED (link#386) — 1 modelled group(s) touching a line on MIDR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+MIDR BLOCKED (link#386) — 1 modelled group(s) touching a line on MIDR's downstream paths hold no barrier rows in this schema, or have no FWA streams in this database so the lines they touch cannot be read: STUL.
+
+From link 0.93.0 a gradient barrier is persisted only by the group owning its
+segment, so the walk would read those groups' barriers as open.
+Model them (or load their persisted barriers from a build at 0.93.0 or later:
+lnk_downstream_files() / lnk_downstream_load()), then run again.
+Or override with a written reason (LNK_GUARD_DOWNSTREAM_NOTE="...").
+
+[WARN] recompute WSG MIDR failed (rc=1; continuing)
+[1] 0
+[1] 0
+[wsg_recompute_one] DOGC prologue 1.37 s
+NOTICE:  table "zz_lnk_access_prior_dogc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_dogc" does not exist, skipping
+
+[wsg_recompute_one] DOGC downstream check pass in 1.4 s
+[wsg_recompute_one] DOGC habitat gate: 578 segments (228.228 km) settled
+[wsg_recompute_one] DOGC recomputed in 0.24 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CARR prologue 1.18 s
+NOTICE:  table "zz_lnk_access_prior_carr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_carr" does not exist, skipping
+
+[wsg_recompute_one] CARR downstream check pass in 1.4 s
+[wsg_recompute_one] CARR habitat gate: 370 segments (197.622 km) settled
+[wsg_recompute_one] CARR recomputed in 0.36 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] GATA prologue 0.99 s
+NOTICE:  table "zz_lnk_access_prior_gata" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_gata" does not exist, skipping
+
+[wsg_recompute_one] GATA downstream check pass in 1.2 s
+[wsg_recompute_one] GATA habitat gate: 244 segments (116.982 km) settled
+[wsg_recompute_one] GATA recomputed in 2.41 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UKEC prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_ukec" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ukec" does not exist, skipping
+
+[wsg_recompute_one] UKEC downstream check pass in 1.1 s
+[wsg_recompute_one] UKEC habitat gate: 126 segments (68.587 km) settled
+[wsg_recompute_one] UKEC recomputed in 0.18 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LSIK prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_lsik" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lsik" does not exist, skipping
+
+[wsg_recompute_one] LSIK downstream check pass in 0.9 s
+[wsg_recompute_one] LSIK habitat gate: 49 segments (32.495 km) settled
+[wsg_recompute_one] LSIK recomputed in 0.15 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] GRAI prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_grai" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_grai" does not exist, skipping
+
+[wsg_recompute_one] GRAI downstream check pass in 1.3 s
+[wsg_recompute_one] GRAI habitat gate: 422 segments (95.257 km) settled
+[wsg_recompute_one] GRAI recomputed in 0.49 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UPET prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_upet" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_upet" does not exist, skipping
+
+[wsg_recompute_one] UPET downstream check pass in 0.7 s
+[wsg_recompute_one] UPET habitat gate: 4 segments (0.547 km) settled
+[wsg_recompute_one] UPET recomputed in 0.06 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] ADMS prologue 1.26 s
+NOTICE:  table "zz_lnk_access_prior_adms" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_adms" does not exist, skipping
+
+[wsg_recompute_one] ADMS downstream check pass in 1.1 s
+[wsg_recompute_one] ADMS habitat gate: 503 segments (147.809 km) settled
+[wsg_recompute_one] ADMS recomputed in 0.28 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KOTL prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_kotl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kotl" does not exist, skipping
+
+[wsg_recompute_one] KOTL downstream check pass in 2.5 s
+[wsg_recompute_one] KOTL habitat gate: 913 segments (310.415 km) settled
+[wsg_recompute_one] KOTL recomputed in 0.73 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SWIR prologue 1.00 s
+NOTICE:  table "zz_lnk_access_prior_swir" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_swir" does not exist, skipping
+
+[wsg_recompute_one] SWIR downstream check pass in 1.6 s
+[wsg_recompute_one] SWIR habitat gate: 205 segments (78.648 km) settled
+[wsg_recompute_one] SWIR recomputed in 0.17 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CARP prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_carp" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_carp" does not exist, skipping
+
+[wsg_recompute_one] CARP downstream check pass in 0.7 s
+[wsg_recompute_one] CARP habitat gate: 28 segments (15.106 km) settled
+[wsg_recompute_one] CARP recomputed in 0.12 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] USTK prologue 1.01 s
+NOTICE:  table "zz_lnk_access_prior_ustk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ustk" does not exist, skipping
+
+[wsg_recompute_one] USTK downstream check pass in 1.1 s
+[wsg_recompute_one] USTK habitat gate: 326 segments (176.878 km) settled
+[wsg_recompute_one] USTK recomputed in 0.26 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KNIG prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_knig" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_knig" does not exist, skipping
+
+[wsg_recompute_one] KNIG downstream check pass in 1.1 s
+[wsg_recompute_one] KNIG habitat gate: 1627 segments (588.296 km) settled
+[wsg_recompute_one] KNIG recomputed in 0.52 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KINR prologue 1.14 s
+NOTICE:  table "zz_lnk_access_prior_kinr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kinr" does not exist, skipping
+
+[wsg_recompute_one] KINR downstream check pass in 0.8 s
+[wsg_recompute_one] KINR habitat gate: 281 segments (109.056 km) settled
+[wsg_recompute_one] KINR recomputed in 0.21 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LNRS prologue 1.15 s
+NOTICE:  table "zz_lnk_access_prior_lnrs" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lnrs" does not exist, skipping
+
+[wsg_recompute_one] LNRS downstream check pass in 1.1 s
+[wsg_recompute_one] LNRS habitat gate: 60 segments (33.722 km) settled
+[wsg_recompute_one] LNRS recomputed in 0.13 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NAZR prologue 1.36 s
+NOTICE:  table "zz_lnk_access_prior_nazr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_nazr" does not exist, skipping
+
+[wsg_recompute_one] NAZR downstream check pass in 1.5 s
+[wsg_recompute_one] NAZR habitat gate: 68 segments (22.663 km) settled
+[wsg_recompute_one] NAZR recomputed in 0.32 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KSHR prologue 1.39 s
+NOTICE:  table "zz_lnk_access_prior_kshr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kshr" does not exist, skipping
+
+[wsg_recompute_one] KSHR downstream check pass in 1.4 s
+[wsg_recompute_one] KSHR habitat gate: 1196 segments (595.129 km) settled
+[wsg_recompute_one] KSHR recomputed in 0.44 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SALR prologue 1.24 s
+NOTICE:  table "zz_lnk_access_prior_salr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_salr" does not exist, skipping
+
+[wsg_recompute_one] SALR downstream check pass in 1.3 s
+[wsg_recompute_one] SALR habitat gate: 28 segments (11.924 km) settled
+[wsg_recompute_one] SALR recomputed in 0.16 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MESC prologue 1.17 s
+NOTICE:  table "zz_lnk_access_prior_mesc" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mesc" does not exist, skipping
+
+[wsg_recompute_one] MESC downstream check pass in 1.2 s
+[wsg_recompute_one] MESC habitat gate: 221 segments (136.389 km) settled
+[wsg_recompute_one] MESC recomputed in 0.29 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] TOAD prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_toad" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_toad" does not exist, skipping
+
+[wsg_recompute_one] TOAD downstream check pass in 1.8 s
+[wsg_recompute_one] TOAD habitat gate: 1183 segments (620.281 km) settled
+[wsg_recompute_one] TOAD recomputed in 0.71 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] HORS prologue 1.20 s
+NOTICE:  table "zz_lnk_access_prior_hors" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_hors" does not exist, skipping
+
+[wsg_recompute_one] HORS downstream check pass in 1.5 s
+[wsg_recompute_one] HORS habitat gate: 358 segments (184.068 km) settled
+[wsg_recompute_one] HORS recomputed in 0.33 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] QUES prologue 1.25 s
+NOTICE:  table "zz_lnk_access_prior_ques" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_ques" does not exist, skipping
+
+[wsg_recompute_one] QUES downstream check pass in 1.6 s
+[wsg_recompute_one] QUES habitat gate: 1676 segments (955.296 km) settled
+[wsg_recompute_one] QUES recomputed in 0.71 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MBNK prologue 1.06 s
+NOTICE:  table "zz_lnk_access_prior_mbnk" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mbnk" does not exist, skipping
+
+[wsg_recompute_one] MBNK downstream check pass in 0.3 s
+[wsg_recompute_one] MBNK habitat gate: 100 segments (35.892 km) settled
+[wsg_recompute_one] MBNK recomputed in 0.07 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] CLAY prologue 1.02 s
+NOTICE:  table "zz_lnk_access_prior_clay" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_clay" does not exist, skipping
+
+[wsg_recompute_one] CLAY downstream check pass in 0.5 s
+[wsg_recompute_one] CLAY habitat gate: 843 segments (242.291 km) settled
+[wsg_recompute_one] CLAY recomputed in 0.28 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] PCEA prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_pcea" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_pcea" does not exist, skipping
+
+[wsg_recompute_one] PCEA downstream check pass in 1.8 s
+[wsg_recompute_one] PCEA habitat gate: 1079 segments (478.674 km) settled
+[wsg_recompute_one] PCEA recomputed in 0.68 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] GUIC prologue 1.25 s
+NOTICE:  table "zz_lnk_access_prior_guic" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_guic" does not exist, skipping
+
+[wsg_recompute_one] GUIC downstream check pass in 1.3 s
+[wsg_recompute_one] GUIC habitat gate: 71 segments (21.387 km) settled
+[wsg_recompute_one] GUIC recomputed in 0.26 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SIML prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_siml" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_siml" does not exist, skipping
+
+[wsg_recompute_one] SIML downstream check pass in 1.2 s
+[wsg_recompute_one] SIML habitat gate: 633 segments (213.288 km) settled
+[wsg_recompute_one] SIML recomputed in 0.44 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MORI prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_mori" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mori" does not exist, skipping
+
+[wsg_recompute_one] MORI downstream check pass in 0.7 s
+[wsg_recompute_one] MORI habitat gate: 345 segments (85.737 km) settled
+[wsg_recompute_one] MORI recomputed in 0.37 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MCGR prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_mcgr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mcgr" does not exist, skipping
+
+[wsg_recompute_one] MCGR downstream check pass in 1.4 s
+[wsg_recompute_one] MCGR habitat gate: 397 segments (154.613 km) settled
+[wsg_recompute_one] MCGR recomputed in 0.31 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] PARK prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_park" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_park" does not exist, skipping
+
+[wsg_recompute_one] PARK downstream check pass in 0.3 s
+[wsg_recompute_one] PARK habitat gate: 64 segments (11.390 km) settled
+[wsg_recompute_one] PARK recomputed in 0.09 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LSKE prologue 1.66 s
+NOTICE:  table "zz_lnk_access_prior_lske" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lske" does not exist, skipping
+
+[wsg_recompute_one] LSKE downstream check pass in 2.0 s
+[wsg_recompute_one] LSKE habitat gate: 2760 segments (1003.480 km) settled
+[wsg_recompute_one] LSKE recomputed in 1.26 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UNTH prologue 1.27 s
+NOTICE:  table "zz_lnk_access_prior_unth" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_unth" does not exist, skipping
+
+[wsg_recompute_one] UNTH downstream check pass in 2.2 s
+[wsg_recompute_one] UNTH habitat gate: 445 segments (154.467 km) settled
+[wsg_recompute_one] UNTH recomputed in 0.64 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MPRO prologue 1.11 s
+NOTICE:  table "zz_lnk_access_prior_mpro" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mpro" does not exist, skipping
+
+[wsg_recompute_one] MPRO downstream check pass in 1.1 s
+[wsg_recompute_one] MPRO habitat gate: 92 segments (47.818 km) settled
+[wsg_recompute_one] MPRO recomputed in 0.18 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SANJ prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_sanj" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sanj" does not exist, skipping
+
+[wsg_recompute_one] SANJ downstream check pass in 0.5 s
+[wsg_recompute_one] SANJ habitat gate: 768 segments (189.921 km) settled
+[wsg_recompute_one] SANJ recomputed in 0.34 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] KITL prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_kitl" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_kitl" does not exist, skipping
+
+[wsg_recompute_one] KITL downstream check pass in 2.1 s
+[wsg_recompute_one] KITL habitat gate: 2581 segments (1286.193 km) settled
+[wsg_recompute_one] KITL recomputed in 0.46 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] MORK prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_mork" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_mork" does not exist, skipping
+
+[wsg_recompute_one] MORK downstream check pass in 1.9 s
+[wsg_recompute_one] MORK habitat gate: 990 segments (332.331 km) settled
+[wsg_recompute_one] MORK recomputed in 0.68 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LIAR prologue 1.13 s
+NOTICE:  table "zz_lnk_access_prior_liar" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_liar" does not exist, skipping
+
+[wsg_recompute_one] LIAR downstream check pass in 2.0 s
+[wsg_recompute_one] LIAR habitat gate: 693 segments (345.512 km) settled
+[wsg_recompute_one] LIAR recomputed in 0.65 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] FIRE prologue 1.09 s
+NOTICE:  table "zz_lnk_access_prior_fire" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_fire" does not exist, skipping
+
+[wsg_recompute_one] FIRE downstream check pass in 1.3 s
+[wsg_recompute_one] FIRE habitat gate: 373 segments (170.950 km) settled
+[wsg_recompute_one] FIRE recomputed in 0.41 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LBIR prologue 1.19 s
+NOTICE:  table "zz_lnk_access_prior_lbir" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lbir" does not exist, skipping
+
+[wsg_recompute_one] LBIR downstream check pass in 1.1 s
+[wsg_recompute_one] LBIR habitat gate: 1375 segments (857.812 km) settled
+[wsg_recompute_one] LBIR recomputed in 0.35 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] SHER prologue 1.23 s
+NOTICE:  table "zz_lnk_access_prior_sher" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_sher" does not exist, skipping
+
+[wsg_recompute_one] SHER downstream check pass in 2.1 s
+[wsg_recompute_one] SHER habitat gate: 1355 segments (783.297 km) settled
+[wsg_recompute_one] SHER recomputed in 0.43 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] UPRO prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_upro" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_upro" does not exist, skipping
+
+[wsg_recompute_one] UPRO downstream check pass in 1.1 s
+[wsg_recompute_one] UPRO habitat gate: 313 segments (166.851 km) settled
+[wsg_recompute_one] UPRO recomputed in 1.29 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] NECR prologue 1.16 s
+NOTICE:  table "zz_lnk_access_prior_necr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_necr" does not exist, skipping
+
+[wsg_recompute_one] NECR downstream check pass in 1.3 s
+[wsg_recompute_one] NECR habitat gate: 210 segments (65.556 km) settled
+[wsg_recompute_one] NECR recomputed in 0.42 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] LMUS prologue 1.12 s
+NOTICE:  table "zz_lnk_access_prior_lmus" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_lmus" does not exist, skipping
+
+[wsg_recompute_one] LMUS downstream check pass in 1.4 s
+[wsg_recompute_one] LMUS habitat gate: 81 segments (33.835 km) settled
+[wsg_recompute_one] LMUS recomputed in 0.28 min (persist=fresh_default_parent)
+[1] 0
+[1] 0
+[wsg_recompute_one] BABR prologue 1.08 s
+NOTICE:  table "zz_lnk_access_prior_babr" does not exist, skipping
+
+NOTICE:  table "zz_lnk_streams_babr" does not exist, skipping
+
+[wsg_recompute_one] BABR downstream check pass in 1.4 s
+[wsg_recompute_one] BABR habitat gate: 849 segments (553.998 km) settled
+[wsg_recompute_one] BABR recomputed in 0.59 min (persist=fresh_default_parent)

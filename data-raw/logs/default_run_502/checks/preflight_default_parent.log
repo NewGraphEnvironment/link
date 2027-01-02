@@ -1,0 +1,113 @@
+=== study_area_run 20270102_040409 ===
+  run_uid:      20270102_040409-7b81632c
+  run_label:    default_parent-provincial-502
+  config:       default_parent
+  branch:       502-backlog-move-17-province-wide-builds-at (cyphers run this ref)
+  persist:      fresh_default_parent
+  cyphers:      <none> (0)
+  workers:      <none> (0; persistent, never burned)
+  log dir:      /Users/airvine/Projects/repo/link-502/data-raw/logs/study_area_run
+  vintage max:  7 d
+  recompute -j: 8
+  recompute:    early (each group once it and every group it reads have landed; link#374)
+  statement:    30 min per modelling statement (PGOPTIONS, both legs); recompute 10 min (wsg_recompute_one.R)
+  stall:        samples after 10 (or half the bound, if shorter) min on one statement (LNK_STALL_AFTER_MIN, both legs; <TS>_stall_<WSG>.tsv)
+  buckets:      exact (--buckets-exact; each --focal= list as given; the recompute settles access)
+  MODE:         --preflight-only (no spend; writes only its own logs)
+=== pre-flight (local; pre-spend) ===
+  ✓ dispatcher fresh provides what the pipeline calls
+  ✓ output tokens: cut-full-top-5 acc-v11 grad-parent-2 q-fwapg 
+  ✓ fwapg_sha 9d1ed83bb53a (exported to all hosts)
+  ✓ fresh_sha 958b6f938d62 (clean)
+  ✓ pre-run gate: gate passed at 898d7e820e12 (2027-01-02 03:59 UTC), range from 4dfbfa4980eb: SETN:pass,BULK:pass,QUES:pass,LFRA:pass,TOAD:pass,OKAN:pass,CLRH:pass,HARR:pass,TAKL:pass,UPCE:pass,UNRS:pass,HORS:pass,SAJR:pass
+  ✓ bcfp reference pinned at v0.7.15-60-gff36d9f, built 2026-12-30T03:37:58Z (exported to all hosts)
+    ok   discharge (fwapg) loaded: whse_basemapping.fwa_stream_networks_discharge
+  ✓ discharge (fwapg) loaded on the dispatcher
+    [preflight] primitive vintage (window 7 d) - OK, oldest 0.7 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, statistics: 0, none: 0]
+  ✓ dispatcher primitives within 7 d
+  ✓ pre-flight clean (tunnel-free)
+=== --preflight-only: local gates passed; exiting before spin ===
+=== decisions for this run ===
+  config:       default_parent (alternative: bcfishpass, the parity bundle)
+  persist:      fresh_default_parent (alternative: fresh, which the bcfishpass build writes)
+  focal / closure / species (config x presence):
+  focal LFRA,HARR,CHWK,FRCN,LILL,SETN,THOM,BBAR,BONP,DEAD,LNIC,LNTH,STHM,ADMS,CLWR,DOGC,GRNL,GUIC,NICL,SHUL,UNTH,MAHD,MFRA,MURT,USHU,BRID,LCHR,TWAC,BIGC,CHIR,NARC,SAJR,UCHR,COTR,QUES,TASR,BLAR,CARR,HORS,TABR,EUCH,EUCL,LCHL,LSAL,MORK,NAZR,WILL,BOWR,CHIL,MCGR,MUSK,NECR,SALR,STUR,UFRA,CHES,FRAN,HERR,STUL,LNRS,LTRE,LEUT,UTRE,MIDR,UEUT,UNRS,TAKL,DRIR,DUNE,BEAV,LFRT,LIAR,MFRT,TOAD,COAL,LMUS,UFRT,FONT,LPRO,LSIK,MMUS,ULRD,DEAR,KAHN,LKEC,LRAN,MPRO,UMUS,USIK,BLUR,MDEA,UKEC,UPRO,CRYL,DEAL,FROG,TURN,GATA,LPCE,KISK,LBTN,MURR,PINE,UPCE,LHAF,PCEA,UBTN,MILL,PARA,UHAF,CARP,FINA,NATR,PARS,CRKD,FINL,INGR,LOMI,MESI,OSPK,TOOD,UOMI,FIRE,FOXR,LSTR,LISR,STIR,BARR,ISKR,MESC,MSTR,TAHR,TUYR,KAKC,KLAR,PITR,UISR,USTK,SPAT,LARL,KOTL,SLOC,UARL,BULL,DUNC,REVL,CLRH,ELKR,SMAR,CANO,KOTR,KHOR,COLR,LSKE,KLUM,LKEL,KISP,ZYMO,BULK,MSKE,BABR,MORR,SUST,USKE,BABL,LNAR,NASR,KINR,LBIR,UNAR,TAYR,UBIR,TESR,GLAR,JENR,SWIR,UJER,INKR,NAHR,NAKR,SHER,LPET,TSEA,SAHD,UPET,KUSR,TUTR,ATLL,BELA,ATNA,TSAY,KITL,LDEN,UDEN,ALBN,BRKS,CAMB,CLAY,COMX,COWN,GOLD,GRAI,HOLB,HOMA,JERV,KEEC,KETL,KHTZ,KITR,KLIN,KNIG,KSHR,KTSU,KUMR,LRDO,MBNK,MORI,NASC,NBNK,NECL,NEVI,NIEL,NIMP,OKAN,OWIK,PARK,PORI,SALM,SANJ,SEYM,SIML,SKGT,SMOK,SQAM,TAHS,TATR,TOBA,TSIT,UNUR,VICT,WORC: 241 kept
+    BT,CH,CM,CO,KO,PK,RB,SK,ST: 17 groups (LFRA,HARR,CHWK,FRCN,LILL,SETN,LSKE,KLUM,...)
+    BT,CH,CO,KO,PK,RB,SK,ST: 9 groups (THOM,DEAD,LNTH,STHM,QUES,ZYMO,BABR,BABL,...)
+    BT,CH,CO,KO,RB,SK,ST: 5 groups (BBAR,LCHR,CHIR,TASR,HORS)
+    BT,CH,CO,KO,PK,RB,ST: 2 groups (BONP,LNIC)
+    BT,CH,CO,PK,RB,SK: 2 groups (ADMS,DOGC)
+    BT,CH,CO,KO,RB: 4 groups (CLWR,MFRA,TWAC,WILL)
+    KO,RB: 5 groups (GRNL,MURT,BRID,LNRS,LEUT)
+    BT,CH,CO,KO,RB,ST: 1 group (GUIC)
+    CH,CO,KO,RB: 2 groups (NICL,NAZR)
+    BT,CH,CO,KO,PK,RB,SK,ST,WCT: 1 group (SHUL)
+    BT,CH,CO,RB,SK: 1 group (UNTH)
+    BT,CH,KO,RB: 7 groups (MAHD,EUCH,EUCL,CHIL,MUSK,SALR,HERR)
+    BT,CH,CO,KO,PK,RB,SK,WCT: 1 group (USHU)
+    BT,RB: 5 groups (BIGC,CARP,CRKD,UDEN,SKGT)
+    BT,CH,CO,KO,PK,RB: 1 group (NARC)
+    CO,KO,PK,RB,SK: 1 group (SAJR)
+    BT,CH,KO,RB,ST: 1 group (UCHR)
+    BT,CH,CO,PK,RB: 1 group (COTR)
+    BT,CH,CO,KO,RB,SK: 4 groups (BLAR,CARR,BOWR,NECR)
+    BT,CH,RB: 2 groups (TABR,LSAL)
+    BT,CH,CO,KO,PK,RB,SK: 1 group (LCHL)
+    BT,CH,KO,RB,SK: 9 groups (MORK,UFRA,CHES,FRAN,STUL,LTRE,MIDR,TAKL,...)
+    BT,CH,RB,SK: 3 groups (MCGR,STUR,DRIR)
+    BT,RB,SK: 1 group (UTRE)
+    BT,KO,RB: 4 groups (UEUT,UNRS,CANO,SIML)
+    BT,GR,RB: 26 groups (DUNE,LIAR,LMUS,MMUS,ULRD,MPRO,UMUS,USIK,...)
+    BT,GR: 12 groups (BEAV,TOAD,COAL,FONT,LPRO,DEAR,LKEC,LRAN,...)
+    GR,RB: 2 groups (LFRT,ATLL)
+    GR: 11 groups (MFRT,UFRT,LSIK,KAHN,CRYL,MILL,LPET,TSEA,...)
+    BT,GR,KO,RB: 12 groups (UPCE,PCEA,PARA,FINA,NATR,PARS,FINL,INGR,...)
+    CH,CM,CO,PK,RB,SK: 1 group (LSTR)
+    BT,CH,CM,CO,GR,PK,RB,SK,ST: 1 group (LISR)
+    CH,CO,GR,PK,RB,SK,ST: 1 group (STIR)
+    BT,CH,CM,CO,PK,RB,SK: 2 groups (BARR,UNUR)
+    BT,RB,SK,ST: 1 group (ISKR)
+    CH,RB,ST: 1 group (MESC)
+    BT,GR,RB,ST: 1 group (MSTR)
+    BT,CH,CO,PK,RB,SK,ST: 3 groups (TAHR,MORR,KINR)
+    BT,CH,CO,GR,KO,SK: 1 group (TUYR)
+    CO,RB,SK: 1 group (KAKC)
+    RB: 2 groups (PITR,UISR)
+    GR,RB,SK,ST: 1 group (USTK)
+    BT,KO,RB,WCT: 11 groups (LARL,KOTL,SLOC,UARL,BULL,DUNC,REVL,CLRH,...)
+    BT,GR,KO,RB,WCT: 1 group (ELKR)
+    BT,RB,WCT: 1 group (KOTR)
+    BT,CH,CM,CO,PK,RB,SK,ST: 4 groups (KISP,SUST,LDEN,HOMA)
+    BT,CH,CO,GR,PK,RB,SK,ST: 1 group (MSKE)
+    BT,CH,CO,RB,SK,ST: 3 groups (USKE,LBIR,UNAR)
+    BT,RB,ST: 1 group (TAYR)
+    BT,CH,CO,RB,ST: 1 group (UBIR)
+    CH,GR,RB: 1 group (TESR)
+    CH,GR: 4 groups (GLAR,JENR,UJER,KUSR)
+    BT,CH,GR: 1 group (SWIR)
+    BT,CH,CM,CO,GR,KO,PK,RB,SK,ST: 1 group (INKR)
+    CH,CO,GR,KO,PK,RB,SK,ST: 1 group (NAHR)
+    CH,CO,GR,PK,RB,SK: 1 group (NAKR)
+    CH,CO,RB,SK,ST: 1 group (SHER)
+    CH,CM,CO,PK,RB,SK,ST: 6 groups (BELA,ATNA,TSAY,KITL,KSHR,TAHS)
+    CH,CM,CO,KO,PK,RB,SK,ST: 22 groups (ALBN,CLAY,COMX,GOLD,GRAI,HOLB,KHTZ,KNIG,...)
+    CH,CM,CO,GR,KO,PK,RB,SK,ST: 1 group (CAMB)
+    BT,CH,CM,CO,KO,PK,RB,ST: 1 group (COWN)
+    CM,CO,PK,SK: 3 groups (KEEC,MBNK,NBNK)
+    KO,RB,WCT: 1 group (KETL)
+    CH,CM,CO,PK,SK,ST: 1 group (KTSU)
+    CM,CO,KO,PK,RB,SK,ST: 1 group (NEVI)
+    CH,CM,CO,PK,RB,ST: 1 group (PORI)
+    CH,CO,GR,RB,SK,ST: 1 group (TATR)
+    CH,CM,CO,KO,PK,RB,ST: 1 group (VICT)
+  line rule:    no groups added (--buckets-exact lists are the operator's; alternative: closure mode adds them, link#546)
+  primitives:   not reloaded; [preflight] primitive vintage (window 7 d) - OK, oldest 0.7 d (whse_fish.pscis_assessment_svw) [judged by source ETag: 2 (bcfishobs.observations, fresh.modelled_stream_crossings), load stamp age: 2, s
+  working:      each working_<wsg> dropped once its log row closes (alternative: --keep-working)
+  post-condition: every group the 241 checked run group(s)' recompute checks read is in the run or held in fresh_default_parent (0.0 s)
+  NOT CHECKED (no --cy-workspaces given, so no cypher gates ran):
+    - doctl credential, tofu do_token, tofu s3 backend
+    - branch-pushed assertion
+    - host parity and cypher primitive vintage (need live cyphers)
+  For the full pre-spend set, pass the workspaces you intend to use:
+    bash data-raw/study_area_run.sh --config=default_parent --preflight-only --cy-workspaces=job1,job2,job3
+  ✓ redacted host addresses in 1 log file(s)

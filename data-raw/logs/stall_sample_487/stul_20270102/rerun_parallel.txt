@@ -1,0 +1,102 @@
+SET
+                                                                                                                                                                                                                                                                                                                                                                                                            QUERY PLAN                                                                                                                                                                                                                                                                                                                                                                                                             
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=26568.92..26569.00 rows=1 width=25) (actual time=3122.191..10536.707 rows=784 loops=1)
+   Group Key: walked.origin_id, walked.watershed_group_code
+   Buffers: shared hit=17202672 read=72
+   ->  Incremental Sort  (cost=26568.92..26568.97 rows=2 width=25) (actual time=3122.187..10536.336 rows=1830 loops=1)
+         Sort Key: walked.origin_id, walked.watershed_group_code
+         Presorted Key: walked.origin_id
+         Full-sort Groups: 56  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+         Buffers: shared hit=17202672 read=72
+         ->  Subquery Scan on walked  (cost=25955.63..26568.91 rows=1 width=25) (actual time=2988.388..10535.920 rows=1830 loops=1)
+               Filter: ((NOT walked.cut) AND (walked.path_m <= '8737.131315'::double precision) AND (walked.val >= '15'::double precision) AND (walked.edge_type <> ALL ('{1400,1450}'::integer[])) AND ((walked.origin_val IS NULL) OR (walked.origin_val < '15'::double precision)) AND ((walked.path_m - walked.connector_m) <= '1000'::double precision))
+               Rows Removed by Filter: 758504
+               Buffers: shared hit=17202666 read=72
+               ->  WindowAgg  (cost=25955.63..26568.76 rows=6 width=117) (actual time=2985.823..10506.331 rows=760334 loops=1)
+                     Buffers: shared hit=17202666 read=72
+                     ->  Incremental Sort  (cost=25955.63..26483.04 rows=6 width=927) (actual time=2985.791..9516.981 rows=760334 loops=1)
+                           Sort Key: downstream.origin_id, downstream.wscode_ltree DESC, downstream.downstream_route_measure DESC, downstream.id_segment DESC
+                           Presorted Key: downstream.origin_id
+                           Full-sort Groups: 13680  Sort Method: quicksort  Average Memory: 107kB  Peak Memory: 127kB
+                           Pre-sorted Groups: 3782  Sort Method: quicksort  Average Memory: 102kB  Peak Memory: 104kB
+                           Buffers: shared hit=17193729 read=72
+                           ->  WindowAgg  (cost=25850.20..26482.77 rows=6 width=927) (actual time=2985.413..7976.912 rows=760334 loops=1)
+                                 Buffers: shared hit=14358289 read=72
+                                 ->  Incremental Sort  (cost=25850.20..25924.88 rows=6 width=919) (actual time=2985.406..6947.786 rows=760334 loops=1)
+                                       Sort Key: downstream.origin_id, downstream.waterbody_key, downstream.wscode_ltree DESC, downstream.downstream_route_measure DESC, downstream.id_segment DESC
+                                       Presorted Key: downstream.origin_id
+                                       Full-sort Groups: 13680  Sort Method: quicksort  Average Memory: 107kB  Peak Memory: 126kB
+                                       Pre-sorted Groups: 3782  Sort Method: quicksort  Average Memory: 101kB  Peak Memory: 103kB
+                                       Buffers: shared hit=14340072 read=56
+                                       ->  Subquery Scan on downstream  (cost=25835.30..25924.61 rows=6 width=919) (actual time=2985.133..5815.990 rows=760334 loops=1)
+                                             Buffers: shared hit=12533970 read=56
+                                             ->  WindowAgg  (cost=25835.30..25924.55 rows=6 width=919) (actual time=2985.133..5768.387 rows=760334 loops=1)
+                                                   Buffers: shared hit=12533970 read=56
+                                                   ->  Sort  (cost=25835.30..25835.31 rows=6 width=1786) (actual time=2985.025..3042.078 rows=760334 loops=1)
+                                                         Sort Key: streams.id_segment, t.wscode_ltree DESC, t.downstream_route_measure DESC, t.id_segment DESC
+                                                         Sort Method: quicksort  Memory: 1193110kB
+                                                         Buffers: shared hit=8283258 read=55
+                                                         ->  Gather  (cost=1009.80..25835.22 rows=6 width=1786) (actual time=165.335..1174.932 rows=760334 loops=1)
+                                                               Workers Planned: 3
+                                                               Workers Launched: 3
+                                                               Buffers: shared hit=5758842 read=55
+                                                               ->  Nested Loop  (cost=9.80..24834.62 rows=2 width=1786) (actual time=134.841..1416.083 rows=190084 loops=4)
+                                                                     Buffers: shared hit=5758842 read=55
+                                                                     ->  Parallel Seq Scan on streams t  (cost=0.00..23825.97 rows=43 width=924) (actual time=125.936..159.901 rows=4083 loops=4)
+                                                                           Filter: (blue_line_key = watershed_key)
+                                                                           Rows Removed by Filter: 2
+                                                                           Buffers: shared hit=23719
+                                                                     ->  Bitmap Heap Scan on streams  (cost=9.80..23.45 rows=1 width=913) (actual time=0.130..0.304 rows=47 loops=16331)
+                                                                           Recheck Cond: ((blue_line_key = t.blue_line_key) OR (wscode_ltree <@ t.wscode_ltree))
+                                                                           Filter: ((localcode_ltree IS NOT NULL) AND ((channel_width IS NULL) OR (channel_width < '15'::double precision)) AND ((t.blue_line_key <> blue_line_key) OR (t.downstream_route_measure < downstream_route_measure)) AND (((blue_line_key = t.blue_line_key) AND (t.downstream_route_measure <= (downstream_route_measure - '0.001'::double precision))) OR ((wscode_ltree <@ t.wscode_ltree) AND ((subltree(localcode_ltree, 0, nlevel(t.localcode_ltree)) > t.localcode_ltree) OR ((t.wscode_ltree = t.localcode_ltree) AND (wscode_ltree <> t.wscode_ltree)) OR ((wscode_ltree = t.wscode_ltree) AND (blue_line_key <> t.blue_line_key) AND (localcode_ltree > t.localcode_ltree))))) AND st_dwithin(t.geom, geom, '8737.131315'::double precision))
+                                                                           Rows Removed by Filter: 79
+                                                                           Heap Blocks: exact=128082
+                                                                           Buffers: shared hit=5735123 read=55
+                                                                           ->  BitmapAnd  (cost=9.80..9.80 rows=1 width=0) (actual time=0.111..0.111 rows=0 loops=16331)
+                                                                                 Buffers: shared hit=850835 read=55
+                                                                                 ->  Bitmap Index Scan on streams_geom_gist_idx  (cost=0.00..1.29 rows=3 width=0) (actual time=0.063..0.063 rows=1341 loops=16331)
+                                                                                       Index Cond: (geom && st_expand(t.geom, '8737.131315'::double precision))
+                                                                                       Buffers: shared hit=468865
+                                                                                 ->  BitmapOr  (cost=8.26..8.26 rows=271 width=0) (actual time=0.040..0.040 rows=0 loops=16331)
+                                                                                       Buffers: shared hit=381718 read=55
+                                                                                       ->  Bitmap Index Scan on streams_blk_idx  (cost=0.00..0.76 rows=5 width=0) (actual time=0.003..0.003 rows=27 loops=16331)
+                                                                                             Index Cond: (blue_line_key = t.blue_line_key)
+                                                                                             Buffers: shared hit=33057 read=55
+                                                                                       ->  Bitmap Index Scan on streams_wscode_gist_idx  (cost=0.00..7.50 rows=265 width=0) (actual time=0.037..0.037 rows=338 loops=16331)
+                                                                                             Index Cond: (wscode_ltree <@ t.wscode_ltree)
+                                                                                             Buffers: shared hit=340922
+                                                   SubPlan 2
+                                                     ->  Subquery Scan on r  (cost=0.41..14.60 rows=1 width=0) (actual time=0.003..0.003 rows=0 loops=760334)
+                                                           Filter: (((r.blue_line_key <> streams.blue_line_key) OR (r.downstream_route_measure < streams.downstream_route_measure)) AND (((streams.blue_line_key = r.blue_line_key) AND (r.downstream_route_measure <= (streams.downstream_route_measure - '0.001'::double precision))) OR ((streams.wscode_ltree <@ r.wscode_ltree) AND ((subltree(streams.localcode_ltree, 0, nlevel(r.localcode_ltree)) > r.localcode_ltree) OR ((r.wscode_ltree = r.localcode_ltree) AND (streams.wscode_ltree <> r.wscode_ltree)) OR ((streams.wscode_ltree = r.wscode_ltree) AND (streams.blue_line_key <> r.blue_line_key) AND (streams.localcode_ltree > r.localcode_ltree))))) AND (NOT st_dwithin(r.geom, streams.geom, '8737.131315'::double precision)))
+                                                           Rows Removed by Filter: 1
+                                                           Buffers: shared hit=4247720 read=1
+                                                           ->  Limit  (cost=0.41..2.06 rows=1 width=896) (actual time=0.001..0.001 rows=1 loops=760334)
+                                                                 Buffers: shared hit=3048975 read=1
+                                                                 ->  Index Scan using streams_blk_drm_idx on streams r_1  (cost=0.41..3.70 rows=2 width=896) (actual time=0.001..0.001 rows=1 loops=760334)
+                                                                       Index Cond: ((blue_line_key = t.blue_line_key) AND (downstream_route_measure > t.downstream_route_measure))
+                                                                       Buffers: shared hit=3048975 read=1
+                                 SubPlan 1
+                                   ->  Aggregate  (cost=79.56..79.57 rows=1 width=8) (actual time=1.090..1.090 rows=1 loops=574)
+                                         Buffers: shared hit=15238 read=16
+                                         ->  Append  (cost=0.29..11.42 rows=5 width=1643) (actual time=0.011..0.019 rows=1 loops=574)
+                                               Buffers: shared hit=6531 read=2
+                                               ->  Index Scan using fwa_rivers_waterbody_key_idx on fwa_rivers_poly  (cost=0.29..2.51 rows=1 width=3859) (actual time=0.003..0.003 rows=0 loops=574)
+                                                     Index Cond: (waterbody_key = downstream.waterbody_key)
+                                                     Buffers: shared hit=1256 read=2
+                                               ->  Index Scan using fwa_lakes_waterbody_key_idx on fwa_lakes_poly  (cost=0.42..2.64 rows=1 width=667) (actual time=0.004..0.004 rows=0 loops=574)
+                                                     Index Cond: (waterbody_key = downstream.waterbody_key)
+                                                     Buffers: shared hit=1925
+                                               ->  Index Scan using fwa_mmdwbdy_waterbody_key_idx on fwa_manmade_waterbodies_poly  (cost=0.28..2.50 rows=1 width=459) (actual time=0.002..0.002 rows=0 loops=574)
+                                                     Index Cond: (waterbody_key = downstream.waterbody_key)
+                                                     Buffers: shared hit=1148
+                                               ->  Index Scan using fwa_wetlands_waterbody_key_idx on fwa_wetlands_poly  (cost=0.42..3.75 rows=2 width=1615) (actual time=0.005..0.007 rows=1 loops=574)
+                                                     Index Cond: (waterbody_key = downstream.waterbody_key)
+                                                     Buffers: shared hit=2202
+ Settings: effective_cache_size = '96GB', work_mem = '2GB', max_parallel_workers_per_gather = '8', max_parallel_workers = '14', random_page_cost = '1.1', effective_io_concurrency = '200', temp_buffers = '64MB', search_path = 'public, whse_basemapping, usgs, hydrosheds'
+ Planning:
+   Buffers: shared hit=1362
+ Planning Time: 34.148 ms
+ Execution Time: 10797.201 ms
+(97 rows)
+

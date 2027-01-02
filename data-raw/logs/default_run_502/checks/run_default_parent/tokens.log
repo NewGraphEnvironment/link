@@ -1,0 +1,25 @@
+every log row of the run, by finished state, tokens and versions
+ finished |   token_cut    | token_acc |  token_grad   | token_flow |   link   | link_dirty | fresh_version |  fresh   | fresh_dirty | crate_version | config_drift | bcfp_model_version  | n_rows | n_groups 
+----------+----------------+-----------+---------------+------------+----------+------------+---------------+----------+-------------+---------------+--------------+---------------------+--------+----------
+ f        | cut-full-top-5 | acc-v11   | grad-parent-2 | q-fwapg    | 0d309884 | f          | 0.68.1        | 958b6f93 | f           | 0.29.0        | f            | v0.7.15-60-gff36d9f |      1 |        1
+ t        | cut-full-top-5 | acc-v11   | grad-parent-2 | q-fwapg    | 0d309884 | f          | 0.68.1        | 958b6f93 | f           | 0.29.0        | f            | v0.7.15-60-gff36d9f |    241 |      241
+(2 rows)
+
+groups in streams, and groups without a finished row of this run
+ groups | not_this_run 
+--------+--------------
+    241 |            0
+(1 row)
+
+unfinished rows
+ watershed_group_code | host |          date_start           | date_end 
+----------------------+------+-------------------------------+----------
+ STUL                 | m4   | 2027-01-02 07:24:30.055842+00 | 
+(1 row)
+
+pscis
+ rows  | groups 
+-------+--------
+ 16916 |    130
+(1 row)
+

@@ -1,0 +1,12 @@
+last build finished, per the run log
+        last_build_end         
+-------------------------------
+ 2027-01-02 18:30:47.760842+00
+(1 row)
+
+each group's last recompute of the run
+ groups |          first_start          |           last_end           | started_after_every_build | unfinished 
+--------+-------------------------------+------------------------------+---------------------------+------------
+    241 | 2027-01-02 18:37:44.910297+00 | 2027-01-02 18:57:49.93351+00 |                       241 |          0
+(1 row)
+

@@ -1,0 +1,130 @@
+2027-01-02T07:48:33Z
+  pid  |         backend_start         |          xact_start           |          query_start          | state  | wait_event | backend_xid | backend_xmin 
+-------+-------------------------------+-------------------------------+-------------------------------+--------+------------+-------------+--------------
+ 51937 | 2027-01-02 07:24:25.690044+00 | 2027-01-02 07:25:56.704219+00 | 2027-01-02 07:25:56.708846+00 | active |            |     8002074 |      8002038
+(1 row)
+
+ relname | last_vacuum |        last_autovacuum        |         last_analyze          | last_autoanalyze | n_tup_ins | n_tup_upd | n_tup_hot_upd | n_dead_tup | idx_scan | idx_tup_fetch | seq_scan 
+---------+-------------+-------------------------------+-------------------------------+------------------+-----------+-----------+---------------+------------+----------+---------------+----------
+ streams |             | 2027-01-02 07:27:01.074731+00 | 2027-01-02 07:25:56.640486+00 |                  |     16337 |    169427 |          2499 |          0 |  1630698 |     202385772 |       82
+(1 row)
+
+        indexrelname         | idx_scan | idx_tup_read | idx_tup_fetch | pages 
+-----------------------------+----------+--------------+---------------+-------
+ streams_blk_drm_idx         |  1520669 |      1537005 |       1537005 |   192
+ streams_blk_idx             |    32662 |       875214 |             0 |    52
+ streams_geom_gist_idx       |    32662 |     43809012 |             0 |   248
+ streams_id_segment_idx      |    12043 |    435041528 |     196746491 |    92
+ streams_lfid_idx            |        0 |            0 |             0 |    88
+ streams_localcode_btree_idx |        0 |            0 |             0 |   490
+ streams_localcode_gist_idx  |        0 |            0 |             0 |   805
+ streams_wscode_btree_idx    |        0 |            0 |             0 |   465
+ streams_wscode_gist_idx     |    32662 |     11041864 |             0 |   780
+ streams_wsg_idx             |        0 |            0 |             0 |    44
+(10 rows)
+
+        indexrelname         | idx_scan | idx_tup_read | idx_tup_fetch 
+-----------------------------+----------+--------------+---------------
+ streams_blk_drm_idx         |  1520669 |      1537005 |       1537005
+ streams_blk_idx             |    32662 |       875214 |             0
+ streams_geom_gist_idx       |    32662 |     43809012 |             0
+ streams_id_segment_idx      |    12043 |    435041528 |     196746491
+ streams_lfid_idx            |        0 |            0 |             0
+ streams_localcode_btree_idx |        0 |            0 |             0
+ streams_localcode_gist_idx  |        0 |            0 |             0
+ streams_wscode_btree_idx    |        0 |            0 |             0
+ streams_wscode_gist_idx     |    32662 |     11041864 |             0
+ streams_wsg_idx             |        0 |            0 |             0
+(10 rows)
+
+ locktype |                        relation                         |        mode         | granted 
+----------+---------------------------------------------------------+---------------------+---------
+ relation | working_stul.streams_wsg_idx                            | AccessShareLock     | t
+ relation | working_stul.streams_lfid_idx                           | AccessShareLock     | t
+ relation | working_stul.streams_localcode_btree_idx                | AccessShareLock     | t
+ relation | working_stul.streams_localcode_gist_idx                 | AccessShareLock     | t
+ relation | working_stul.streams_wscode_btree_idx                   | AccessShareLock     | t
+ relation | working_stul.streams_wscode_gist_idx                    | AccessShareLock     | t
+ relation | working_stul.streams_blk_drm_idx                        | AccessShareLock     | t
+ relation | working_stul.streams_blk_idx                            | AccessShareLock     | t
+ relation | working_stul.streams_id_segment_idx                     | AccessShareLock     | t
+ relation | working_stul.streams_habitat_near_river_uk_ddb7bafeef65 | RowExclusiveLock    | t
+ relation | working_stul.streams_habitat_near_river_uk_d7713db8f818 | RowExclusiveLock    | t
+ relation | working_stul.streams_habitat_near_river_lfid_idx        | RowExclusiveLock    | t
+ relation | working_stul.streams_habitat_near_river_wsg_idx         | RowExclusiveLock    | t
+ relation | working_stul.streams_habitat_near_river_seg_idx         | RowExclusiveLock    | t
+ relation | working_stul.streams                                    | AccessShareLock     | t
+ relation | working_stul.streams_habitat_near_river                 | RowExclusiveLock    | t
+ relation | fwa_mmdwbdy_geom_idx                                    | AccessShareLock     | t
+ relation | working_stul.streams_geom_gist_idx                      | AccessShareLock     | t
+ relation | fwa_lakes_wsc_btree_idx                                 | AccessShareLock     | t
+ relation | fwa_manmade_waterbodies_poly                            | AccessShareLock     | t
+ relation | fwa_rivers_wsc_btree_idx                                | AccessShareLock     | t
+ relation | fwa_lakes_gnis_name_1_idx                               | AccessShareLock     | t
+ relation | fwa_wetlands_blue_line_key_idx                          | AccessShareLock     | t
+ relation | fwa_rivers_lc_gist_idx                                  | AccessShareLock     | t
+ relation | fwa_rivers_geom_idx                                     | AccessShareLock     | t
+ relation | fwa_mmdwbdy_watershed_key_idx                           | AccessShareLock     | t
+ relation | fwa_lakes_blue_line_key_idx                             | AccessShareLock     | t
+ relation | fwa_mmdwbdy_lc_gist_idx                                 | AccessShareLock     | t
+ relation | fwa_lakes_watershed_key_idx                             | AccessShareLock     | t
+ relation | fwa_rivers_poly                                         | AccessShareLock     | t
+ relation | fwa_wetlands_wsc_btree_idx                              | AccessShareLock     | t
+ relation | fwa_wetlands_watershed_key_idx                          | AccessShareLock     | t
+ relation | fwa_wetlands_waterbody_key_idx                          | AccessShareLock     | t
+ relation | fwa_lakes_geom_idx                                      | AccessShareLock     | t
+ relation | fwa_lakes_waterbody_key_idx                             | AccessShareLock     | t
+ relation | fwa_lakes_lc_gist_idx                                   | AccessShareLock     | t
+ relation | fwa_wetlands_poly                                       | AccessShareLock     | t
+ relation | fwa_rivers_wsc_gist_idx                                 | AccessShareLock     | t
+ relation | fwa_lakes_watershed_group_code_idx                      | AccessShareLock     | t
+ relation | fwa_mmdwbdy_waterbody_key_idx                           | AccessShareLock     | t
+ relation | fwa_rivers_watershed_key_idx                            | AccessShareLock     | t
+ relation | fwa_lakes_poly                                          | AccessShareLock     | t
+ relation | fwa_lakes_wsc_gist_idx                                  | AccessShareLock     | t
+ relation | fwa_rivers_poly_pkey                                    | AccessShareLock     | t
+ relation | fwa_lakes_poly_pkey                                     | AccessShareLock     | t
+ relation | fwa_wetlands_gnis_name_1_idx                            | AccessShareLock     | t
+ relation | fwa_mmdwbdy_gnis_name_1_idx                             | AccessShareLock     | t
+ relation | fwa_rivers_waterbody_key_idx                            | AccessShareLock     | t
+ relation | fwa_mmdwbdy_watershed_group_code_idx                    | AccessShareLock     | t
+ relation | fwa_wetlands_geom_idx                                   | AccessShareLock     | t
+ relation | fwa_wetlands_wsc_gist_idx                               | AccessShareLock     | t
+ relation | fwa_wetlands_poly_pkey                                  | AccessShareLock     | t
+ relation | fwa_mmdwbdy_wsc_btree_idx                               | AccessShareLock     | t
+ relation | fwa_rivers_watershed_group_code_idx                     | AccessShareLock     | t
+ relation | fwa_wetlands_watershed_group_code_idx                   | AccessShareLock     | t
+ relation | fwa_mmdwbdy_lc_btree_idx                                | AccessShareLock     | t
+ relation | fwa_rivers_gnis_name_1_idx                              | AccessShareLock     | t
+ relation | fwa_manmade_waterbodies_poly_pkey                       | AccessShareLock     | t
+ relation | fwa_mmdwbdy_blue_line_key_idx                           | AccessShareLock     | t
+ relation | fwa_lakes_lc_btree_idx                                  | AccessShareLock     | t
+ relation | 415918196                                               | AccessExclusiveLock | t
+ relation | fwa_rivers_blue_line_key_idx                            | AccessShareLock     | t
+ relation | fwa_wetlands_lc_gist_idx                                | AccessShareLock     | t
+ relation | fwa_rivers_lc_btree_idx                                 | AccessShareLock     | t
+ relation | fwa_wetlands_lc_btree_idx                               | AccessShareLock     | t
+ relation | fwa_mmdwbdy_wsc_gist_idx                                | AccessShareLock     | t
+(66 rows)
+
+              name               | setting  
+---------------------------------+----------
+ autovacuum_naptime              | 60
+ default_statistics_target       | 100
+ effective_cache_size            | 12582912
+ jit                             | on
+ jit_above_cost                  | 100000
+ max_parallel_workers            | 14
+ max_parallel_workers_per_gather | 8
+ plan_cache_mode                 | auto
+ random_page_cost                | 1.1
+ shared_buffers                  | 4194304
+ work_mem                        | 2097152
+(11 rows)
+
+psql (PostgreSQL) 18.6
+                                                              version                                                              
+-----------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.5 (Debian 17.5-1.pgdg110+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+(1 row)
+

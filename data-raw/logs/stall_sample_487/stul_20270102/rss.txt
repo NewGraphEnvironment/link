@@ -1,0 +1,3 @@
+VmRSS:	12120240 kB
+RssAnon:	 1283364 kB
+Threads:	1
