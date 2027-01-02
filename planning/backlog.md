@@ -2095,7 +2095,7 @@ Members: #740.
 
 - [ ] Carried by move 58, #748
 
-**Touches:** `data-raw/study_area_run.sh`, `data-raw/study_area_hosts.sh`, `data-raw/schema_consolidate.R`, `data-raw/snapshot_bcfp.sh`, a new `data-raw/parent_inputs_ship.R`, `data-raw/pretest.R`, `data-raw/pretest_inputs.csv`, `data-raw/README.md`, `inst/extdata/configs/default_parent/README.md`, `research/minimal_network.md`, `tests/testthat/test-driver_config.R`, `tests/testthat/test-study_area_hosts.R`, `tests/testthat/test-schema_consolidate.R`, a new `tests/testthat/test-parent_inputs_ship.R`, `RUNBOOK.md`, a new `data-raw/logs/parent_hosts_743/`; also the cloud machines' prep script and its test, in words because the scan of public text refuses their names
+**Touches:** `data-raw/study_area_run.sh`, `data-raw/study_area_hosts.sh`, `data-raw/schema_consolidate.R`, `data-raw/snapshot_bcfp.sh`, a new `data-raw/parent_inputs_ship.R`, `data-raw/pretest.R`, `data-raw/pretest_inputs.csv`, `data-raw/README.md`, `inst/extdata/configs/default_parent/README.md`, `inst/extdata/configs/default_parent/config.yaml`, `inst/extdata/configs/default_tuned_parent/config.yaml`, `research/minimal_network.md`, `tests/testthat/test-driver_config.R`, `tests/testthat/test-study_area_hosts.R`, `tests/testthat/test-schema_consolidate.R`, a new `tests/testthat/test-parent_inputs_ship.R`, `RUNBOOK.md`, a new `data-raw/logs/parent_hosts_743/`; also the cloud machines' prep script and its test, in words because the scan of public text refuses their names
 
 #743 (send each cloud machine the rows a parent build reads, so that it can share the province with the machine that holds them). What the plan has to know:
 (1) **After move 17, and after #745.** The copy is timed on a database that move 17's runs keep busy until they end, and the hours to compare with are those its `default_parent` run records. #745 changes the same driver files.
@@ -2111,6 +2111,9 @@ minimal network by bundle and takes that bundle's own schema, so scratch schemas
 move 57 has merged.
 (6) `R/lnk_gradient_parent.R` does not change. Both judgements are expected to pass on a cloud machine as they stand, and the proof shows whether they do.
 (7) For `NEWS.md`: the driver and `data-raw/schema_consolidate.R` are files the pre-run gate watches, so the merge voids its record, and a parent table then pairs only two networks built on the same side of it.
+(8) Five files say that such a build runs on one machine only: `RUNBOOK.md`, the bundle's `README.md`, `research/minimal_network.md` and the two `config.yaml` files named above. A `config.yaml` is hashed whole (`.lnk_config_hash()`), so
+correcting those two moves the `config_hash` of `default_parent`, `default_tuned_parent` and `default_tuned_review` with no output changed: their stored builds then read as another bundle's, and `data-raw/barriers_seed.R` refuses them as a source.
+So the plan says whether the two sentences change with this pull request or with the next rebuild of those bundles, and `NEWS.md` says which.
 
 **Gate:** whether one cloud machine is rented for the measurement and the proof. (a) Recommended: yes, one machine for up to a day, about 6 dollars at the 0.25 dollars an hour of the January runs. It
 holds copies only, and is deleted at the end. (b) no. The time the copy would take is an estimate from its size, and the change is tested without a real machine. The group built both ways then becomes an issue of its own, and a province-wide run does not use
