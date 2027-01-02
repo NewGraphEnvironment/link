@@ -93,3 +93,48 @@ hosts_bash <- function() {
   }
   ""
 }
+
+# The loop over a host's groups (data-raw/wsg_run_bucket.sh, link#745), run with
+# no database: a checkout holding the script alone, as a git repo with one
+# commit, and an Rscript on PATH that records `<WSG> <config> <try>` in `calls`
+# and then does what `do_<WSG>_<try>` says (shell text; nothing there: exit 0).
+# Shared by test-wsg_run_bucket.R and test-study_area_remote.R.
+# LNK_TEST_BUCKET_LIB points them at a mutant copy (proving they fail).
+bucket_lib <- function() {
+  p <- Sys.getenv("LNK_TEST_BUCKET_LIB",
+                  testthat::test_path("..", "..", "data-raw", "wsg_run_bucket.sh"))
+  normalizePath(p, mustWork = FALSE)
+}
+
+bucket_world <- function(env = parent.frame()) {
+  d <- normalizePath(withr::local_tempdir(.local_envir = env))
+  for (sub in c("bin", "repo", "repo/data-raw")) dir.create(file.path(d, sub))
+  file.copy(bucket_lib(), file.path(d, "repo", "data-raw", "wsg_run_bucket.sh"))
+  stub <- file.path(d, "bin", "Rscript")
+  writeLines(c(
+    "#!/bin/sh",
+    sprintf("W=%s", shQuote(d)),
+    'echo "$2 $3 $4" >> "$W/calls"',
+    'echo "GROUP $2 try $4 bound=${PGOPTIONS:-} gate=${LNK_HABITAT_GATE:-}"',
+    '[ ! -f "$W/do_$2_$4" ] || . "$W/do_$2_$4"',
+    "exit 0"
+  ), stub)
+  Sys.chmod(stub, "755")
+  git <- function(...) system2("git", c("-C", shQuote(file.path(d, "repo")), ...), stdout = TRUE, stderr = TRUE)
+  git("init", "-q")
+  git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "x")
+  d
+}
+
+bucket_do <- function(world, wsg, try_n, text) {
+  writeLines(text, file.path(world, sprintf("do_%s_%d", wsg, try_n)))
+}
+
+bucket_head <- function(world) {
+  system2("git", c("-C", shQuote(file.path(world, "repo")), "rev-parse", "HEAD"), stdout = TRUE)
+}
+
+bucket_calls <- function(world) {
+  p <- file.path(world, "calls")
+  if (file.exists(p)) readLines(p) else character()
+}

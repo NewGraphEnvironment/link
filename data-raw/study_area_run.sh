@@ -160,9 +160,12 @@
 #                           reaches every connection of the run and nothing
 #                           else (a role setting reaches every session on the
 #                           host and must be reset). A
-#                           statement past it is cancelled server-side, the
-#                           group fails like any other, and the report names it
-#                           with the statement. Default from 2026-10-23: the
+#                           statement past it is cancelled server-side, and
+#                           the group is built once more at once, in a new
+#                           process and session (wsg_run_bucket.sh, link#745).
+#                           Cancelled again, it fails like any other, and the
+#                           report names it with the statement. Either way the
+#                           report gives both tries. Default from 2026-10-23: the
 #                           longest finished group took 16.3 min in total
 #                           (SETN), while OKAN sat 4 h in one statement. Raise
 #                           it when a top group is placed on a cypher by hand:
@@ -536,9 +539,10 @@ if [ "$PREFLIGHT_ONLY" = "0" ] && [ "$RECOMPUTE_ONLY" = "0" ]; then
   fi
 fi
 # The stall hook (link#371) reaches remote legs too (link#376), so it is
-# checked here, before anything runs, as well as where it is used.
-if [ -n "${LNK_TEST_STALL_WSG:-}" ] && ! [[ "$LNK_TEST_STALL_WSG" =~ ^[A-Z]{4}$ ]]; then
-  echo "FATAL: LNK_TEST_STALL_WSG must be one four-letter group code" >&2
+# checked here, before anything runs, as well as where it is used. `:1` after
+# the code stalls the group's first try alone (link#745).
+if [ -n "${LNK_TEST_STALL_WSG:-}" ] && ! [[ "$LNK_TEST_STALL_WSG" =~ ^[A-Z]{4}(:1)?$ ]]; then
+  echo "FATAL: LNK_TEST_STALL_WSG must be one four-letter group code, with :1 after it to stall the first try alone" >&2
   exit 1
 fi
 
@@ -692,7 +696,7 @@ echo "  recompute -j: $RECOMPUTE_JOBS"
 [ "$RECOMPUTE_ONLY" = "1" ] || echo "  stall:        samples after ${STALL_AFTER_MIN:-10 (or half the bound, if shorter)} min on one statement (LNK_STALL_AFTER_MIN, both legs; <TS>_stall_<WSG>.tsv)"
 # The stall hook (link#371) rides the driver's environment onto the local leg,
 # so one left exported in the operator's shell would stall a real group.
-[ -z "${LNK_TEST_STALL_WSG:-}" ] || echo "  TEST HOOK:    LNK_TEST_STALL_WSG=$LNK_TEST_STALL_WSG (that group stalls until the statement bound cancels it)"
+[ -z "${LNK_TEST_STALL_WSG:-}" ] || echo "  TEST HOOK:    LNK_TEST_STALL_WSG=$LNK_TEST_STALL_WSG (that group stalls until the statement bound cancels it; with :1, on its first try alone)"
 [ "$BUCKETS_EXACT" = "0" ] && echo "  buckets:      closure (each --focal= expanded to its drainage closure, DS-first)" \
                             || echo "  buckets:      exact (--buckets-exact; each --focal= list as given; the recompute settles access)"
 [ "$PREFLIGHT_ONLY" = "0" ] || echo "  MODE:         --preflight-only (no spend; writes only its own logs)"
@@ -725,6 +729,10 @@ source "$REPO_ROOT/data-raw/study_area_recompute.sh"
 # (link#376).
 # shellcheck source=study_area_remote.sh
 source "$REPO_ROOT/data-raw/study_area_remote.sh"
+# wsg_run_bucket: the loop over the dispatcher's groups, and the second try at
+# one the statement bound cancelled (link#745). Remote legs run the file.
+# shellcheck source=wsg_run_bucket.sh
+source "$REPO_ROOT/data-raw/wsg_run_bucket.sh"
 # lines_check: the groups a run leaves out that its recompute reads (link#531);
 # line_added: the groups one level of the line rule adds to a closure run
 # (link#546).
@@ -2251,6 +2259,10 @@ fi
 # cyphers' data on 2026-05-25 (one species-less WSG -> exit 1 -> FATAL -> burn).
 # Missing WSGs surface as gaps in the final compare, not as data loss.
 #
+# Both legs run their groups through one loop, wsg_run_bucket.sh (link#745). A
+# group whose statement the bound cancelled is built once more there, in a new
+# process and session; any other failure is not.
+#
 # LNK_HABITAT_GATE=0 on BOTH legs (link#349): the habitat gate is one-way, and a
 # group modelled here reads other hosts' barriers and overrides as this host
 # holds them, possibly a previous run's. Gating then would blank habitat the
@@ -2305,13 +2317,13 @@ phase_begin model dispatcher
 # off, so a failed cd would otherwise model every group from the wrong directory.
 ( mrc=0
   ( cd "$REPO_ROOT" || exit 1
-  for w in $(echo "$DISP_BUCKET" | tr ',' ' '); do
-    PGOPTIONS="${PGOPTIONS:+$PGOPTIONS }-c statement_timeout=${STATEMENT_TIMEOUT_MIN}min" \
-    LNK_STATEMENT_TIMEOUT_MIN="$STATEMENT_TIMEOUT_MIN" LNK_STALL_AFTER_MIN="$STALL_AFTER_MIN" \
-    LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0 LNK_KEEP_WORKING="$KEEP_WORKING" \
-      Rscript data-raw/wsg_run_one.R "$w" "$CONFIG" \
-      || echo "[WARN] dispatcher WSG $w failed (continuing)"
-  done ) > "$LOG_DIR/${TS}_run_local.log" 2>&1 || mrc=$?
+  # The function, never `bash data-raw/wsg_run_bucket.sh`: a process of its own
+  # would go on through the bucket after the driver was killed (link#745).
+  PGOPTIONS="${PGOPTIONS:+$PGOPTIONS }-c statement_timeout=${STATEMENT_TIMEOUT_MIN}min" \
+  LNK_STATEMENT_TIMEOUT_MIN="$STATEMENT_TIMEOUT_MIN" LNK_STALL_AFTER_MIN="$STALL_AFTER_MIN" \
+  LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0 LNK_KEEP_WORKING="$KEEP_WORKING" \
+    wsg_run_bucket dispatcher "$CONFIG" $(echo "$DISP_BUCKET" | tr ',' ' ')
+  ) > "$LOG_DIR/${TS}_run_local.log" 2>&1 || mrc=$?
   phase_end model dispatcher "$(csv_count "$DISP_BUCKET")" \
     "$([ "$mrc" = "0" ] && echo ok || echo failed)" quiet
   exit "$mrc" ) >> "$LOG_DIR/${TS}_run_local.log" 2>&1 &

@@ -1,0 +1,63 @@
+19:58:29Z ok  : no other build is running here
+19:58:29Z ok  : no other session is at work on the database
+19:58:29Z clean build of EUCH (run_uid 20270102_195829-745clean)
+20:00:16Z ok  : the clean build exits 0
+20:00:16Z tables with EUCH rows: barrier_override_evidence, barrier_overrides, barriers, pscis, streams, streams_access, streams_habitat_bt, streams_habitat_ch, streams_habitat_ko, streams_habitat_rb, streams_mapping_code, streams_near_river
+20:00:16Z tables with none: streams_habitat_cm, streams_habitat_co, streams_habitat_gr, streams_habitat_pk, streams_habitat_sk, streams_habitat_st, streams_habitat_wct
+20:00:16Z ok  : the group has rows in at least seven tables
+20:00:16Z   marked barrier_override_evidence: 1 row(s) changed (species_code_recorded), 1 stray
+20:00:16Z   marked barrier_overrides: 0 row(s) changed (none), 1 stray
+20:00:16Z   marked barriers: 1 row(s) changed (blue_line_key), 0 stray
+20:00:16Z   marked pscis: 1 row(s) changed (blue_line_key), 1 stray
+20:00:16Z   marked streams: 1 row(s) changed (edge_type), 1 stray
+20:00:16Z   marked streams_access: 1 row(s) changed (has_barriers_anthropogenic_dnstr), 1 stray
+20:00:16Z   marked streams_habitat_bt: 1 row(s) changed (accessible), 1 stray
+20:00:16Z   marked streams_habitat_ch: 1 row(s) changed (accessible), 1 stray
+20:00:16Z   marked streams_habitat_ko: 1 row(s) changed (accessible), 1 stray
+20:00:16Z   marked streams_habitat_rb: 1 row(s) changed (accessible), 1 stray
+20:00:16Z   marked streams_mapping_code: 1 row(s) changed (mapping_code_bt), 1 stray
+20:00:16Z   marked streams_near_river: 1 row(s) changed (dist_m), 1 stray
+20:00:16Z ok  : every one of their digests moved
+20:00:16Z ok  : no other group's rows did
+[1] 0
+20:00:16Z holding streams_habitat_rb in SHARE mode; building EUCH through the loop (run_uid 20270102_195829-745proof)
+20:00:16Z ok  : the first try was cancelled at the bound
+20:03:53Z   [wsg_run_one] EUCH TIMEOUT after 2min: DELETE FROM fresh_745.streams_habitat_rb WHERE watershed_group_code = 'EUCH'
+20:03:53Z ok  : what it was cancelled on is the DELETE the lock held
+20:03:53Z ok  : streams is the new build's
+20:03:53Z ok  : streams_habitat_rb still holds the marked rows
+20:03:53Z   tables still marked: barrier_override_evidence, barrier_overrides, barriers, pscis, streams_access, streams_habitat_rb, streams_mapping_code, streams_near_river
+20:03:53Z ok  : the first try's log row is open
+20:03:53Z lock released
+20:03:53Z ok  : the second try ended
+20:05:47Z   [wsg_run_bucket] EUCH try 1: cancelled at the statement bound after 3.6 min  [wsg_run_bucket] EUCH try 2: finished in 1.9 min
+20:05:47Z ok  : and finished
+20:05:47Z   barrier_override_evidence    identical
+20:05:47Z   barrier_overrides            identical
+20:05:47Z   barriers                     identical
+20:05:47Z   pscis                        identical
+20:05:47Z   streams                      identical
+20:05:47Z   streams_access               identical
+20:05:47Z   streams_habitat_bt           identical
+20:05:47Z   streams_habitat_ch           identical
+20:05:47Z   streams_habitat_cm           identical
+20:05:47Z   streams_habitat_co           identical
+20:05:47Z   streams_habitat_gr           identical
+20:05:47Z   streams_habitat_ko           identical
+20:05:47Z   streams_habitat_pk           identical
+20:05:47Z   streams_habitat_rb           identical
+20:05:47Z   streams_habitat_sk           identical
+20:05:47Z   streams_habitat_st           identical
+20:05:47Z   streams_habitat_wct          identical
+20:05:47Z   streams_mapping_code         identical
+20:05:47Z   streams_near_river           identical
+20:05:47Z ok  : every table's rows are the clean build's
+20:05:47Z ok  : no other group's rows moved
+           date_start            date_end
+1 2027-01-02 20:00:20                <NA>
+2 2027-01-02 20:03:57 2027-01-02 20:05:46
+                                                                                                                                                                                                                                                 notes
+1 link#386 guard(warn): 23 group(s) on its lines holding no barrier rows at open — BBAR, BLAR, CHES, CHIL, CHWK, COTR, DOGC, EUCL, FRCN, HARR, LCHL, LEUT, LFRA, LNRS, MFRA, MORK, NARC, NECR, SETN, TABR, TWAC, UFRA, UNRS; run failed or interrupted
+2                            link#386 guard(warn): 23 group(s) on its lines holding no barrier rows at open — BBAR, BLAR, CHES, CHIL, CHWK, COTR, DOGC, EUCL, FRCN, HARR, LCHL, LEUT, LFRA, LNRS, MFRA, MORK, NARC, NECR, SETN, TABR, TWAC, UFRA, UNRS
+20:05:47Z ok  : the log holds the first try's open row and a later closed one
+20:05:47Z PERSIST PROOF PASSED

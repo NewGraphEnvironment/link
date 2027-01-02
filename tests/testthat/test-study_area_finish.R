@@ -842,6 +842,24 @@ test_that("run_timeouts names the missing groups whose statement hit the bound, 
   expect_false(grepl("XXXX (bound", r$out, fixed = TRUE))
 })
 
+test_that("run_timeouts leaves out a group its host then finished, on that host alone", {
+  # A group its second try finished can still be missing here: its host was not
+  # consolidated, or its rows were lost there (link#745). The bound is not why.
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  to <- function(g) sprintf("[wsg_run_one] %s TIMEOUT after 30min: SELECT 1", g)
+  done <- function(g) sprintf("[wsg_run_one] %s done in 4.4 min (persist=x)", g)
+  run_log(w, "job1", c(to("AAAA"), done("AAAA"), to("BBBB"), to("BBBB"), to("CCCC"),
+                       # Finished, then cancelled: the last word is the cancel.
+                       done("DDDD"), to("DDDD")))
+  # Another host's build of the group says nothing of this one's.
+  run_log(w, "job2", done("CCCC"))
+  r <- run_finish_sh(w, "unused", c("run_timeouts AAAA,BBBB,CCCC,DDDD; echo \"TO=$TIMED_OUT\"", "echo REACHED_END"))
+  expect_equal(r$status, 0L, info = r$out)
+  expect_identical(printed(r, "TO"), "BBBB,CCCC,DDDD")
+  expect_match(r$out, "REACHED_END", fixed = TRUE)
+})
+
 test_that("the report names a missing group that timed out, and its statement", {
   skip_if_no_finish_lib()
   conn <- skip_if_no_db()
@@ -950,7 +968,7 @@ test_that("the printed re-model carries the bound the run's groups reported", {
 
 # Tagged lines as the sampler writes them: `[wsg_stall] <WSG>\t<fields>`.
 stall_line <- function(wsg, ...) paste0("[wsg_stall] ", wsg, "\t", paste(c(...), collapse = "\t"))
-stall_hdr <- function(wsg) stall_line(wsg, "sampled_utc", "wsg", "role")
+stall_hdr <- function(wsg) stall_line(wsg, "sampled_utc", "wsg", "role", "pid")
 
 test_that("run_stalls splits every host's log into one file per group, the header once", {
   skip_if_no_finish_lib()
@@ -958,16 +976,18 @@ test_that("run_stalls splits every host's log into one file per group, the heade
   run_log(w, "local", c(
     "[wsg_run_one] SANJ statement_timeout=60min",
     stall_hdr("SANJ"),
-    stall_line("SANJ", "2026-11-14T00:05:00Z", "SANJ", "leader"),
+    stall_line("SANJ", "2026-11-14T00:05:00Z", "SANJ", "leader", "101"),
     # Mid-line, as an R warning flushed without a newline leaves it.
-    paste0("  Warning.", stall_line("SANJ", "2026-11-14T00:06:00Z", "SANJ", "blocker")),
-    # A re-model under the same uid starts with its own header.
+    paste0("  Warning.", stall_line("SANJ", "2026-11-14T00:06:00Z", "SANJ", "blocker", "7")),
+    # The second try (link#745), as a re-model under the same uid, starts with
+    # its own header, in a session of its own.
+    "[wsg_run_bucket] SANJ try 1: cancelled at the statement bound after 60.0 min",
     stall_hdr("SANJ"),
-    stall_line("SANJ", "2026-11-14T01:00:00Z", "SANJ", "leader"),
+    stall_line("SANJ", "2026-11-14T01:00:00Z", "SANJ", "leader", "202"),
     "[wsg_stall] sanj\tnot a group code",
     "[wsg_stall_error] SALM could not connect"
   ))
-  run_log(w, "job1", c(stall_hdr("TAHS"), stall_line("TAHS", "2026-11-13T04:00:00Z", "TAHS", "leader")))
+  run_log(w, "job1", c(stall_hdr("TAHS"), stall_line("TAHS", "2026-11-13T04:00:00Z", "TAHS", "leader", "303")))
   # Another run's log: never read.
   writeLines(c(stall_hdr("XXXX"), stall_line("XXXX", "x", "XXXX", "leader")),
              file.path(w, "logs", "20261019_000000_run_local.log"))
@@ -976,12 +996,13 @@ test_that("run_stalls splits every host's log into one file per group, the heade
   expect_identical(printed(r, "STALLS"), "SANJ,TAHS")
   expect_match(r$out, "REACHED_END", fixed = TRUE)
   sanj <- readLines(file.path(w, "logs", "20261018_000000_stall_SANJ.tsv"))
-  expect_identical(sanj, c("sampled_utc\twsg\trole",
-                           "2026-11-14T00:05:00Z\tSANJ\tleader",
-                           "2026-11-14T00:06:00Z\tSANJ\tblocker",
-                           "2026-11-14T01:00:00Z\tSANJ\tleader"))
+  # Neither try's samples write over the other's: the pid tells them apart.
+  expect_identical(sanj, c("sampled_utc\twsg\trole\tpid",
+                           "2026-11-14T00:05:00Z\tSANJ\tleader\t101",
+                           "2026-11-14T00:06:00Z\tSANJ\tblocker\t7",
+                           "2026-11-14T01:00:00Z\tSANJ\tleader\t202"))
   expect_identical(readLines(file.path(w, "logs", "20261018_000000_stall_TAHS.tsv")),
-                   c("sampled_utc\twsg\trole", "2026-11-13T04:00:00Z\tTAHS\tleader"))
+                   c("sampled_utc\twsg\trole\tpid", "2026-11-13T04:00:00Z\tTAHS\tleader\t303"))
   expect_false(file.exists(file.path(w, "logs", "20261018_000000_stall_XXXX.tsv")))
   expect_false(file.exists(file.path(w, "logs", "20261018_000000_stall_SALM.tsv")))
   # Run again: the files are rewritten, not appended to.
@@ -1179,6 +1200,172 @@ test_that("run_finish_report prints the calibration hint before the INCOMPLETE b
   export <- grep("^  run_export_hint$", body)
   expect_length(export, 1)
   expect_true(export > start && export < min(incomplete[incomplete > start]))
+})
+
+# --- a group built a second time (link#745) ----------------------------------
+
+# One host's log of this run, written by the loop itself: `how` maps
+# `<WSG>_<try>` to what that build does (bucket_do()).
+loop_log <- function(w, host, groups, how = list(), env = parent.frame()) {
+  b <- bucket_world(env)
+  for (k in names(how)) bucket_do(b, substr(k, 1, 4), as.integer(substr(k, 6, 6)), how[[k]])
+  out <- withr::with_dir(file.path(b, "repo"), withr::with_envvar(
+    c(PATH = paste(file.path(b, "bin"), Sys.getenv("PATH"), sep = ":")),
+    suppressWarnings(system2(hosts_bash(), c("data-raw/wsg_run_bucket.sh", host, "default", groups),
+                             stdout = TRUE, stderr = TRUE))))
+  run_log(w, host, out)
+}
+
+# The report alone, with no database: what the earlier steps found is given.
+report <- function(w, state = "", model_row = FALSE) {
+  ph <- file.path(w, "logs", "T0_phases.tsv")
+  if (model_row) {
+    writeLines(c("run_uid\tphase\thost\tstart_utc\tend_utc\tminutes\tgroups\tstatus",
+                 sprintf("%s\tmodel\tdispatcher\t2026-11-01T01:00:00Z\t2026-11-01T02:00:00Z\t60.0\t3\tok",
+                         finish_uid)), ph)
+  }
+  run_finish_sh(w, "fresh_x", c(
+    "RUN_WSGS=AAAA,BBBB; ALL_WSGS=AAAA,BBBB; RECOMPUTE_RAN=1",
+    "phases_report() { :; }; run_backup_keep() { :; }",
+    if (model_row) sprintf("PHASES_TSV=%s", shQuote(ph)),
+    state, "run_finish_report"
+  ))
+}
+bound_hit <- "exit 75"
+
+test_that("a run whose stuck group finished on its second try is complete and names it", {
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  loop_log(w, "local", c("AAAA", "BBBB"), list(AAAA_1 = bound_hit))
+  loop_log(w, "job1", "CCCC")
+  r <- report(w)
+  expect_equal(r$status, 0L, info = r$out)
+  expect_match(r$out, "=== study_area_run done ===", fixed = TRUE)
+  out <- strsplit(r$out, "\n")[[1]]
+  i <- grep("^  first try stopped by the statement bound: AAAA$", out)
+  expect_length(i, 1L)
+  expect_match(out[i + 1L], paste0("^    AAAA on dispatcher: try 1: cancelled at the statement bound after ",
+                                   "0\\.[0-9] min; try 2: finished in 0\\.[0-9] min$"))
+  expect_no_match(r$out, "statement bound hit", fixed = TRUE)
+})
+
+test_that("a group stuck on both tries is named with both, in a run that is incomplete", {
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  loop_log(w, "job1", c("AAAA", "BBBB"), list(
+    BBBB_1 = c("echo '[wsg_run_one] BBBB TIMEOUT after 30min: SELECT 1'", bound_hit),
+    BBBB_2 = c("echo '[wsg_run_one] BBBB TIMEOUT after 30min: SELECT 1'", bound_hit)))
+  r <- report(w, "RUN_INCOMPLETE=1; COV_MISSING=BBBB; COV_NOROWS=BBBB")
+  expect_equal(r$status, 1L, info = r$out)
+  expect_match(r$out, "study_area_run INCOMPLETE", fixed = TRUE)
+  expect_match(r$out, paste0("BBBB on job1: try 1: cancelled at the statement bound after 0\\.[0-9] min; ",
+                             "try 2: cancelled at the statement bound again after 0\\.[0-9] min"))
+  # The statement, as before.
+  expect_match(r$out, "statement bound hit:             BBBB", fixed = TRUE)
+  expect_match(r$out, "BBBB (bound 30min): SELECT 1", fixed = TRUE)
+  # Before the branch that exits.
+  expect_match(r$out, "(?s)first try stopped by the statement bound: BBBB.*INCOMPLETE", perl = TRUE)
+})
+
+test_that("run_retries gives the reason a second try failed, or was not run, or says there was none", {
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  loop_log(w, "local", "AAAA", list(AAAA_1 = bound_hit, AAAA_2 = "exit 1"))
+  # Mid-line, as an R warning flushed without a newline leaves it, and a log
+  # cut mid-glyph: both as for run_timeouts.
+  run_log(w, "worker1", c(
+    "  Warning.[wsg_run_bucket] BBBB try 1: cancelled at the statement bound after 30.2 min",
+    "[wsg_run_bucket] BBBB try 2: not run, HEAD moved off abc123"))
+  writeBin(c(charToRaw("[wsg_run_bucket] CCCC try 1: cancelled at the statement bound after 30.1 min\n"),
+             as.raw(c(0xe2, 0x9c)), charToRaw("\n")),
+           file.path(w, "logs", "20261018_000000_run_job1.log"))
+  # Another run's log: never read.
+  writeLines("[wsg_run_bucket] XXXX try 1: cancelled at the statement bound after 30.1 min",
+             file.path(w, "logs", "20261019_000000_run_local.log"))
+  r <- run_finish_sh(w, "unused", c("run_retries", "echo \"R=$RETRIED\"", "printf '%s\\n' \"$RETRY_LINES\"",
+                                    "echo REACHED_END"))
+  expect_equal(r$status, 0L, info = r$out)
+  expect_identical(printed(r, "R"), "AAAA,BBBB,CCCC")
+  expect_match(r$out, "AAAA on dispatcher: try 1: cancelled .*; try 2: failed \\(exit 1\\) after 0\\.[0-9] min")
+  expect_match(r$out, paste0("BBBB on worker1: try 1: cancelled at the statement bound after 30.2 min; ",
+                             "try 2: not run, HEAD moved off abc123"), fixed = TRUE)
+  expect_match(r$out, paste0("CCCC on job1: try 1: cancelled at the statement bound after 30.1 min; ",
+                             "no second try recorded (the leg ended first)"), fixed = TRUE)
+  expect_no_match(r$out, "XXXX", fixed = TRUE)
+  expect_match(r$out, "REACHED_END", fixed = TRUE)
+})
+
+test_that("nothing is said of second tries when there were none, or no log", {
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  r <- report(w, model_row = TRUE)
+  expect_equal(r$status, 0L, info = r$out)
+  loop_log(w, "local", c("AAAA", "BBBB"), list(BBBB_1 = "exit 1"))
+  r <- report(w, model_row = TRUE)
+  expect_equal(r$status, 0L, info = r$out)
+  expect_no_match(r$out, "first try stopped|try [12]:")
+  expect_match(r$out, "host_speeds_calibrate.R --plan=", fixed = TRUE)
+  expect_no_match(r$out, "--skip=\"", fixed = TRUE)
+})
+
+test_that("the host-speed command leaves out a leg that held a stuck statement", {
+  skip_if_no_finish_lib()
+  w <- finish_world()
+  loop_log(w, "local", c("AAAA", "BBBB"), list(AAAA_1 = bound_hit, BBBB_1 = bound_hit))
+  loop_log(w, "job1", "CCCC")
+  loop_log(w, "worker1", "DDDD", list(DDDD_1 = bound_hit))
+  r <- report(w, model_row = TRUE)
+  expect_equal(r$status, 0L, info = r$out)
+  line <- grep("--phases=", strsplit(r$out, "\n")[[1]], fixed = TRUE, value = TRUE)
+  expect_length(line, 1L)
+  # As a shell hands it over, then as the calibrator reads it: its own lines.
+  typed <- sub(" \\[--.*$", "", line)
+  args <- system2(hosts_bash(), c("-c", shQuote(paste("printf '%s\\n'", typed))), stdout = TRUE)
+  src <- readLines(testthat::test_path("..", "..", "data-raw", "host_speeds_calibrate.R"))
+  e <- new.env()
+  e$args <- args
+  for (a in c("^skips <- ", "^skip_reason <- ")) {
+    at <- grep(a, src)
+    expect_length(at, 1L)
+    eval(parse(text = src[at]), envir = e)
+  }
+  expect_length(e$skips, 2L)
+  expect_true(all(grepl("^[^:]+:.+$", e$skips)))
+  # The keys run_wsgs.tsv and the phases file use, never the log's `local`.
+  expect_setequal(names(e$skip_reason), c("dispatcher", "worker1"))
+  expect_match(e$skip_reason[["dispatcher"]], "AAAA,BBBB", fixed = TRUE)
+  expect_match(e$skip_reason[["worker1"]], "DDDD", fixed = TRUE)
+})
+
+test_that("a group whose newest row is open has not landed, and has once its second try closed one", {
+  # A try that fails inside the pipeline leaves its log row open, and the
+  # early recompute must not read that group until the second try has closed
+  # a later one (link#745). Pins recompute_landed's query, which this does
+  # not change.
+  skip_if_no_finish_lib()
+  conn <- skip_if_no_db()
+  sc <- finish_fixture(conn)
+  w <- finish_world()
+  writeLines(c("wsg\thost\tskip\trun_uid",
+               sprintf("%s\tdispatcher\tno\t%s", c("AAAA", "CCCC"), finish_uid)),
+             file.path(w, "logs", "T0_run_wsgs.tsv"))
+  landed <- function() {
+    r <- run_finish_sh(w, sc, c(
+      'x=$(recompute_landed "$LOG_DIR/T0_run_wsgs.tsv" "$LOG_DIR/none.tsv")', 'echo "L=$x"'))
+    expect_equal(r$status, 0L, info = r$out)
+    printed(r, "L")
+  }
+  expect_identical(landed(), "AAAA")
+  log_row <- function(run_id, day, date_end) {
+    DBI::dbExecute(conn, sprintf(paste(
+      "INSERT INTO %s.log (run_id, watershed_group_code, date_start, date_end, run_uid, config_name)",
+      "VALUES ('%s', 'CCCC', '%s', %s, '%s', 'default')"), sc, run_id, day, date_end, finish_uid))
+  }
+  log_row("c2", "2026-10-19", "'2026-10-19'")
+  expect_identical(landed(), "AAAA,CCCC")
+  # built again and open: the closed row before it does not stand in
+  log_row("c3", "2026-10-20", "NULL")
+  expect_identical(landed(), "AAAA")
 })
 
 # --- groups outside the run that read it (link#274) --------------------------

@@ -296,8 +296,10 @@ SELECT host,
 \echo '=== 1c. Started but never finished (must be empty, or every row superseded) ==='
 -- A failed attempt keeps its row open on purpose (.lnk_log_run_fail(): date_end
 -- NULL + notes is "R error or interrupt", NULL + NULL is "nothing ran"). A
--- group re-modelled under the same run_uid after it failed (link#348's path,
--- the one the driver prints) carries that open row beside its finished one;
+-- group built again under the same run_uid after it failed (by the run itself,
+-- when the statement bound cancelled its first try, link#745; or by hand,
+-- link#348's path, the one the driver prints) carries that open row beside its
+-- finished one;
 -- `superseded` is TRUE when a finished row of the same group and run_uid
 -- started later. Only an open row nothing superseded is a failure.
 SELECT o.host, o.watershed_group_code, o.date_start, left(o.notes, 60) AS notes,
@@ -510,8 +512,9 @@ BEGIN
   END IF;
 
   -- An open row (date_end NULL) is a failed or killed attempt. One that a later
-  -- finished row of the same group and run_uid supersedes is the link#348 path
-  -- (fail, re-model by hand under the run_uid, --recompute-only) and is noted;
+  -- finished row of the same group and run_uid supersedes is a
+  -- second try, the run's own (link#745) or a re-model by hand under the
+  -- run_uid (link#348), and is noted;
   -- one nothing supersedes is a group the run never finished (see 1c).
   EXECUTE format(
     'SELECT count(*), string_agg(o.watershed_group_code, '','' ORDER BY o.watershed_group_code)

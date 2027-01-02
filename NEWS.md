@@ -1,3 +1,11 @@
+# link (development version)
+
+- **A run builds a watershed group once more when a stuck statement is cancelled at the bound** ([#745](https://github.com/NewGraphEnvironment/link/issues/745)). The second try starts at once, in a new process and a new database session, on whichever host the group was on. Any other failure is still one try. A group stuck twice fails as before, and the run is INCOMPLETE. The summary names every group whose first try was stopped, with its host and how each try ended, on a complete run too, and the host-speed command it prints leaves that leg out.
+  - `data-raw/wsg_run_one.R` exits 75 when a group failed on a statement the bound cancelled, and 1 for any other error.
+  - `LNK_TEST_STALL_WSG=<WSG>:1` stalls a group's first try alone.
+  - The pre-run gate runs again before the next provincial run, since `data-raw/wsg_run_one.R` and `data-raw/study_area_run.sh` changed.
+  - `data-raw/streams_parent_build.R` pairs two builds only when both were made before this release or both after it, for the same reason. No output and no output token moves.
+
 # link 0.130.0
 
 - **The habitat export carries what each lifted barrier rests on** ([#725](https://github.com/NewGraphEnvironment/link/issues/725)). `barrier_override_evidence` is a third table with one part per watershed group: for each barrier lifted for a species, the fish records (key, recorded code, date, group) or habitat rows that lifted it, with the rule as applied. A group built before 0.84.0 recorded none, has no such part, and is named in a message. Where a later build's records and lifted barriers disagree the export stops.
@@ -842,7 +850,7 @@ No code change. The records behind the minimal provincial run ([#441](https://gi
 
 - **`study_area_run.sh --statement-timeout=<minutes>`** (default 30, 1 to 1440) bounds every modelling statement, as `PGOPTIONS='-c statement_timeout=<N>min'` on both legs, with `LNK_STATEMENT_TIMEOUT_MIN` beside it. `wsg_run_one.R` prints each group's bound and refuses a connection whose bound differs, so a leg that lost the setting fails its first group instead of running unbound. The recompute keeps its own 10 min per statement. The default comes from 2026-10-23, where the longest finished group took 16.3 min in total (SETN).
 - **A cancelled statement is named.** `wsg_run_one.R` writes `TIMEOUT after <bound>: <statement>`, from the stack in a calling handler, or from `.lnk_db_execute()`'s `Statement:` when a transaction re-threw the error. The INCOMPLETE summary lists the group under `statement bound hit:` with a re-model command carrying the run's bound, and `LNK_TEST_STALL_WSG` stalls one group to exercise it.
-- Mechanics: RUNBOOK §8d, "A runaway statement fails its group". Evidence: `data-raw/logs/statement_timeout_371/`.
+- Mechanics: RUNBOOK §8d, "A runaway statement is cancelled at the bound". Evidence: `data-raw/logs/statement_timeout_371/`.
 
 # link 0.68.1
 

@@ -107,6 +107,7 @@ pretest_git <- function(dir, args) {
 # What a run reads from link besides R/: the package data, DESCRIPTION, and
 # the data-raw scripts a run executes.
 PRETEST_LINK_PATHS <- c("R/", "inst/extdata/", "DESCRIPTION", "data-raw/wsg_run_one.R",
+                        "data-raw/wsg_run_try.R", "data-raw/wsg_run_bucket.sh",
                         "data-raw/wsg_recompute_one.R", "data-raw/schema_consolidate.R",
                         "data-raw/study_area_run.sh", "data-raw/wsg_stall_sample.R")
 

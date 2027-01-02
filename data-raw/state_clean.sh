@@ -140,7 +140,7 @@ LOCAL_PSQL=(psql -h localhost -p 5432 -U postgres -d fwapg -X -v ON_ERROR_STOP=1
 # What a run's processes are called, on whichever host. An ERE.
 # its host's prep, the snapshot it loads, its groups, and a consolidate, both where
 # it runs and as the copy it reads from its source.
-LIVE_RE="study_area_run|cypher_run|wsg_run_one|run_provincial|schema_consolidate"
+LIVE_RE="study_area_run|cypher_run|wsg_run_one|wsg_run_bucket|run_provincial|schema_consolidate"
 LIVE_RE="$LIVE_RE|cypher_prep|CYPHER_PREP_|WORKER_PREP_|snapshot_bcfp|COPY .SELECT .* TO STDOUT"
 # A cypher is there for a run and nothing else, so any R on it is a run's.
 # (Rscript becomes `.../bin/exec/R --no-echo ... --file=`, which does not say so.)

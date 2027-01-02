@@ -801,7 +801,7 @@ hosts_kept_report() {
       echo "    finished when probed: ${HOST_UNCONS[$ws]:-nothing}"
       [ -z "${HOST_PARTIAL[$ws]:-}" ] || \
         echo "    NOT finished when probed (may still be building): ${HOST_PARTIAL[$ws]}"
-      echo "    Re-measure once nothing runs there (pgrep -f wsg_run_one on the host)."
+      echo "    Re-measure once nothing runs there (pgrep -f 'wsg_run_(one|bucket)' on the host)."
     else
       echo "    host did not answer; candidates (NOT measured): ${HOST_UNCONS[$ws]:-none}"
     fi

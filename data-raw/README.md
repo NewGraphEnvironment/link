@@ -78,7 +78,8 @@ After running this script, `lnk_pipeline_crossings()` (link#138) and `lnk_pipeli
 
 | Script | Calls | Purpose |
 |--------|-------|---------|
-| `study_area_run.sh` | `study_area_wsgs.R`, `wsg_run_one.R`, `schema_consolidate.R`, `study_area_compare.R` | **Lean tunnel-free, one machine as dispatcher** study-area parity runner (link#175). No second Mac, no `:63333`. Drainage-closed DS-first buckets (one study area per host), per-WSG soft-fail, consolidate cloud hosts→dispatcher, burn, tunnel-free `lnk_compare_mapping_code` → CSV. Full procedure + gotchas: `research/study_area_run.md`. |
+| `study_area_run.sh` | `study_area_wsgs.R`, `wsg_run_bucket.sh`, `wsg_run_one.R`, `schema_consolidate.R`, `study_area_compare.R` | **Lean tunnel-free, one machine as dispatcher** study-area parity runner (link#175). No second Mac, no `:63333`. Drainage-closed DS-first buckets (one study area per host), per-WSG soft-fail, consolidate cloud hosts→dispatcher, burn, tunnel-free `lnk_compare_mapping_code` → CSV. Full procedure + gotchas: `research/study_area_run.md`. |
+| `wsg_run_bucket.sh` | `wsg_run_one.R` | The loop over one host's groups, the same on every host. It builds a group once more, straight away, when the statement bound cancelled its first try (exit status 75, `wsg_run_try.R`). RUNBOOK §8d, "A stuck group is built once more". |
 | `compare_bcfishpass_wsg.R` | `lnk_pipeline_*` family | Single-WSG end-to-end runner. Sources both connections (local fwapg + bcfp tunnel), runs the 6-phase pipeline, persists, emits comparison rollup tibble (link vs bcfp). The atomic unit of work in every multi-WSG run above. |
 
 ## Pipeline support
