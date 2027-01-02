@@ -1,0 +1,20 @@
+[wsg_run_one] NBNK statement_timeout=2min
+[wsg_run_one] NBNK downstream check pass in 0.3 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 0.3, holders 0.0, fwa_absent 0.0, probe 0.0)
+[wsg_stall] NBNK	sampled_utc	wsg	role	pid	leader_pid	blocks_pid	state	wait_event_type	wait_event	query_start	query	load1	load5	load15	n_active
+[wsg_stall] NBNK	2027-01-02T19:38:08Z	NBNK	leader	58552			active	Timeout	PgSleep	2027-01-02T19:37:07Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	10.4	13.43	16.93	1
+[wsg_stall] NBNK	2027-01-02T19:38:24Z	NBNK	leader	58552			active	Timeout	PgSleep	2027-01-02T19:37:07Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	10.21	13.23	16.8	1
+[wsg_stall] NBNK	2027-01-02T19:38:38Z	NBNK	leader	58552			active	Timeout	PgSleep	2027-01-02T19:37:07Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	9.82	12.99	16.65	1
+[wsg_stall] NBNK	2027-01-02T19:38:54Z	NBNK	leader	58552			active	Timeout	PgSleep	2027-01-02T19:37:07Z	SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG	8.98	12.65	16.47	1
+[wsg_run_one] NBNK TIMEOUT after 2min: SELECT pg_sleep(3600) -- LNK_TEST_STALL_WSG
+[wsg_run_one] NBNK stall samples: the [wsg_stall] NBNK lines above (20270102_193154_stall_NBNK.tsv in a driver run)
+Error: Failed to fetch row : ERROR:  canceling statement due to statement timeout
+[wsg_run_bucket] NBNK try 1: cancelled at the statement bound after 2.0 min
+[wsg_run_one] NBNK statement_timeout=2min
+[wsg_run_one] NBNK downstream check pass in 0.3 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 0.3, holders 0.0, fwa_absent 0.0, probe 0.0)
+[wsg_run_one] NBNK done in 1.1 min (persist=fresh_745)
+[wsg_run_one] NBNK dropped working_nbnk in 0.3 s
+[wsg_run_bucket] NBNK try 2: finished in 1.1 min
+[wsg_run_one] EUCH statement_timeout=2min
+[wsg_run_one] EUCH downstream check override in 0.9 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 0.5, holders 0.0, fwa_absent 0.0, probe 0.3)
+[wsg_run_one] EUCH done in 1.9 min (persist=fresh_745)
+[wsg_run_one] EUCH dropped working_euch in 0.7 s

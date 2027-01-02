@@ -1,0 +1,17 @@
+[wsg_run_one] EUCH statement_timeout=2min
+[wsg_run_one] EUCH downstream check warn in 0.9 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 0.5, holders 0.0, fwa_absent 0.0, probe 0.3)
+[wsg_stall] EUCH	sampled_utc	wsg	role	pid	leader_pid	blocks_pid	state	wait_event_type	wait_event	query_start	query	load1	load5	load15	n_active
+[wsg_stall] EUCH	2027-01-02T20:03:19Z	EUCH	leader	61203			active	Lock	relation	2027-01-02T20:01:52Z	DELETE FROM fresh_745.streams_habitat_rb WHERE watershed_group_code = 'EUCH'	10.49	15.04	17.44	1
+[wsg_stall] EUCH	2027-01-02T20:03:19Z	EUCH	blocker	61201		61203	idle in transaction	Client	ClientRead	2027-01-02T20:00:16Z	LOCK TABLE fresh_745.streams_habitat_rb IN SHARE MODE	10.49	15.04	17.44	1
+[wsg_stall] EUCH	2027-01-02T20:03:49Z	EUCH	leader	61203			active	Lock	relation	2027-01-02T20:01:52Z	DELETE FROM fresh_745.streams_habitat_rb WHERE watershed_group_code = 'EUCH'	12.49	15.1	17.38	1
+[wsg_stall] EUCH	2027-01-02T20:03:49Z	EUCH	blocker	61201		61203	idle in transaction	Client	ClientRead	2027-01-02T20:00:16Z	LOCK TABLE fresh_745.streams_habitat_rb IN SHARE MODE	12.49	15.1	17.38	1
+[wsg_run_one] EUCH TIMEOUT after 2min: DELETE FROM fresh_745.streams_habitat_rb WHERE watershed_group_code = 'EUCH'
+[wsg_run_one] EUCH stall samples: the [wsg_stall] EUCH lines above (20270102_195829_stall_EUCH.tsv in a driver run)
+Error: SQL execution failed:
+Failed to prepare query : ERROR:  canceling statement due to statement timeout
+[wsg_run_bucket] EUCH try 1: cancelled at the statement bound after 3.6 min
+[wsg_run_one] EUCH statement_timeout=2min
+[wsg_run_one] EUCH downstream check warn in 1.2 s (outlets 0.0, fwa_downstream 0.0, closure 0.0, loaded 0.0, near 0.0, line_deps 0.6, holders 0.0, fwa_absent 0.0, probe 0.4)
+[wsg_run_one] EUCH done in 1.8 min (persist=fresh_745)
+[wsg_run_one] EUCH dropped working_euch in 0.5 s
+[wsg_run_bucket] EUCH try 2: finished in 1.9 min

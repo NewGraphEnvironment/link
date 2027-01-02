@@ -151,7 +151,7 @@ formats of its `TIMEOUT` and `stall samples` lines.
       would be learned as a slow host. The dispatcher's log is named `local` and the calibrator knows it only as
       `dispatcher`, so the name is mapped, and a test reads the printed argument as the calibrator does. The
       hint's variables have defaults, since tests call it alone
-- [ ] Two pins on code this work does not change, each shown able to fail by breaking that code. The existing
+- [x] Two pins on code this work does not change, each shown able to fail by breaking that code. The existing
       `run_stalls` test gains a second pid, so both tries' samples are told apart in the one file. And
       `recompute_landed`'s query does not count a group whose newest row is open, and does once a later row is
       closed: a small scratch schema, written now and run in Phase 4's window
@@ -167,12 +167,12 @@ Waits until no other build is running on that database. Evidence in `data-raw/lo
 with the environment stamped and host names redacted. Before the change is already on record:
 `data-raw/logs/stall_sample_487/driver_run.out` shows the hook, one try, INCOMPLETE and exit 1.
 
-- [ ] Driver, hook `NBNK:1`, bucket `NBNK,EUCH`: the log's order is NBNK (timeout), NBNK (done), EUCH;
+- [x] Driver, hook `NBNK:1`, bucket `NBNK,EUCH`: the log's order is NBNK (timeout), NBNK (done), EUCH;
       coverage finds both, recompute and compare run, exit 0, and the report names NBNK with both times
-- [ ] Driver, hook `NBNK`, in the same schema: two tries, EUCH still built, INCOMPLETE, NBNK named as holding
+- [x] Driver, hook `NBNK`, in the same schema: two tries, EUCH still built, INCOMPLETE, NBNK named as holding
       an earlier run's rows (the run above built it), exit 1; the one sample file holds two backend pids
-- [ ] The whole test suite against the database, in the same quiet window
-- [ ] **A real timeout part way through the persist step, and nothing half-written survives.** All with
+- [x] The whole test suite against the database, in the same quiet window
+- [x] **A real timeout part way through the persist step, and nothing half-written survives.** All with
       `LNK_SCHEMA=fresh_745 LNK_LOAD=loadall LNK_GUARD_DOWNSTREAM=warn LNK_HABITAT_GATE=0`, a run uid of its
       own in `LNK_RUN_UID`, and the 2 minute bound in both `PGOPTIONS` and `LNK_STATEMENT_TIMEOUT_MIN`:
       1. Build EUCH cleanly. Keep a digest per persisted table for the group (run ids and times aside)
@@ -186,7 +186,7 @@ with the environment stamped and host names redacted. Before the change is alrea
          still marked, so the group really is half-written
       5. After the second try: every digest equals the clean one. The `log` table holds an open row and a
          later closed one, which `study_area_verify.sql`'s query reads as superseded
-- [ ] Drop the scratch schemas
+- [x] Drop the scratch schemas
 
 ## Owed at the end (reported, done after merge)
 
@@ -196,7 +196,7 @@ with the environment stamped and host names redacted. Before the change is alrea
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

@@ -138,3 +138,19 @@ Phase 4, in order, from this checkout, after a comment on #502 that it has start
 3. The whole suite, files in parallel, and the `recompute_landed` pin broken once on a copy
 4. Copy the two runs' small files from `data-raw/logs/study_area_run/` into the evidence folder, redact home paths and
    host names, write its README; drop `fresh_745`, `working_nbnk` and `working_euch`; comment on #502 that it is free
+
+### Phase 4, 2027-01-02, 19:31 to 20:15 UTC
+
+- All three proofs passed on real groups; what each showed and its files are in
+  `data-raw/logs/statement_retry_745/README.md`
+- The driver proof failed once before it ran: `--pretest-note` is recorded in the schema, so the scratch schema has to
+  exist first. `driver_proof.sh` creates it now. The persist proof refused once: its check for another build matched a
+  process whose command line only named these scripts. Both scripts leave such a process out now
+- `study_area_verify.sql` refused both runs at first, rightly: the persist proof had rebuilt EUCH without recomputing
+  it. After `wsg_recompute_one.R` on EUCH, which settled the 24 segments it had named, both runs pass
+- The whole suite against the database, six files at a time, 8 minutes: 120 files, 2,060 tests, 0 failed, 0 errors,
+  5 skipped, 11,832 passed
+- The `recompute_landed` pin failed when an open row counted, and passed when any older closed row counted, so it did
+  not test "newest". A third row, open again, was added; the pin now fails on both breaks and passes on the code as is.
+  That was run in a throwaway worktree at the same commit, because the suite was reading this one
+- `fresh_745` dropped; #502 told the database is free

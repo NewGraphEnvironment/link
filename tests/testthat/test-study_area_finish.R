@@ -1356,10 +1356,16 @@ test_that("a group whose newest row is open has not landed, and has once its sec
     printed(r, "L")
   }
   expect_identical(landed(), "AAAA")
-  DBI::dbExecute(conn, sprintf(paste(
-    "INSERT INTO %s.log (run_id, watershed_group_code, date_start, date_end, run_uid, config_name)",
-    "VALUES ('c2', 'CCCC', '2026-10-19', '2026-10-19', '%s', 'default')"), sc, finish_uid))
+  log_row <- function(run_id, day, date_end) {
+    DBI::dbExecute(conn, sprintf(paste(
+      "INSERT INTO %s.log (run_id, watershed_group_code, date_start, date_end, run_uid, config_name)",
+      "VALUES ('%s', 'CCCC', '%s', %s, '%s', 'default')"), sc, run_id, day, date_end, finish_uid))
+  }
+  log_row("c2", "2026-10-19", "'2026-10-19'")
   expect_identical(landed(), "AAAA,CCCC")
+  # built again and open: the closed row before it does not stand in
+  log_row("c3", "2026-10-20", "NULL")
+  expect_identical(landed(), "AAAA")
 })
 
 # --- groups outside the run that read it (link#274) --------------------------
